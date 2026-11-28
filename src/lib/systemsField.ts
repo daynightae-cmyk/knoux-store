@@ -1,5 +1,5 @@
 /**
- * Systems field â€” the painter behind the KNOuX Systems Register.
+ * Systems field — the painter behind the KNOuX Systems Register.
  *
  * One Canvas 2D renderer, drawn in the same vocabulary as the accepted Hero:
  * deep black, graphite, platinum and silver with KNOuX violet used only as a
@@ -33,7 +33,7 @@ import { UNIVERSE_PALETTE } from '@/lib/universePalette';
 
 /** The plane is squashed vertically so it reads as a surface, not a flat graph. */
 const PLANE_SQUASH = 0.62;
-/** Field dust per tier. The Hero's seed, thinned â€” the same field, not a new one. */
+/** Field dust per tier. The Hero's seed, thinned — the same field, not a new one. */
 export const SYSTEMS_DUST = { high: 190, balanced: 132, low: 74, reduced: 56 } as const;
 
 /** Convert a 6-digit hex token into a valid rgba() canvas colour. */
@@ -107,7 +107,7 @@ function diamond(context: CanvasRenderingContext2D, cx: number, cy: number, r: n
 }
 
 /**
- * KNOUX ONE â€” system control. Modular planes over one nucleus: three stacked
+ * KNOUX ONE — system control. Modular planes over one nucleus: three stacked
  * operating surfaces, each a partial rectangle, with a bounded pulse travelling
  * the spine between them.
  */
@@ -138,7 +138,7 @@ const systemNucleus: MotifPainter = (context, cx, cy, r, t, alpha) => {
 };
 
 /**
- * KForge â€” engineering graph. One trunk resolving into dependency branches and
+ * KForge — engineering graph. One trunk resolving into dependency branches and
  * leaves, with a trace propagating outward as they resolve.
  */
 const repositoryTopology: MotifPainter = (context, cx, cy, r, t, alpha) => {
@@ -205,7 +205,7 @@ const repositoryTopology: MotifPainter = (context, cx, cy, r, t, alpha) => {
 };
 
 /**
- * KNOuX Repair â€” diagnostics. Concentric rings with a bounded scan arc and
+ * KNOuX Repair — diagnostics. Concentric rings with a bounded scan arc and
  * radial sector ticks. The arc is a scan, not a reading: nothing here is
  * presented as a health percentage, a temperature or a pass rate.
  */
@@ -247,7 +247,7 @@ const diagnosticRings: MotifPainter = (context, cx, cy, r, t, alpha) => {
 };
 
 /**
- * SmartOrganizer â€” ordered clusters. A deterministic scatter resolves into three
+ * SmartOrganizer — ordered clusters. A deterministic scatter resolves into three
  * storage lanes. Nothing is deleted and nothing is claimed to be: the motion is
  * about order, which is the product's actual subject.
  */
@@ -284,7 +284,7 @@ const fileClusters: MotifPainter = (context, cx, cy, r, t, alpha) => {
 };
 
 /**
- * KNOuX REC â€” capture field. Corner brackets close on a frame, a waveform ribbon
+ * KNOuX REC — capture field. Corner brackets close on a frame, a waveform ribbon
  * breathes inside it, and two timeline lanes run beneath. The waveform is a
  * drawn shape, not sampled audio.
  */
@@ -339,7 +339,7 @@ const captureTimeline: MotifPainter = (context, cx, cy, r, t, alpha) => {
 };
 
 /**
- * Player X â€” signal architecture. A playback ring over a deterministic spectral
+ * Player X — signal architecture. A playback ring over a deterministic spectral
  * field, with two subtitle tracks beneath. The bars are geometry: no level, no
  * loudness figure and no track name is asserted.
  */
@@ -394,7 +394,7 @@ const mediaSpectrum: MotifPainter = (context, cx, cy, r, t, alpha) => {
 };
 
 /**
- * Clipboard AI â€” the guarded channel. Cards enter a channel, meet an inspection
+ * Clipboard AI — the guarded channel. Cards enter a channel, meet an inspection
  * gate, and resolve to a bounded route. The gate is drawn, not labelled with a
  * verdict: the product's real status is published as text in the record beside
  * it, and the field makes no claim of its own.

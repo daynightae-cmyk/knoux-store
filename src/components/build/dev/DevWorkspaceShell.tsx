@@ -86,7 +86,12 @@ export function DevWorkspaceShell({ children }: { children: ReactNode }) {
   }, [navOpen]);
 
   const landing = pathname === '/build' || pathname === '/build/platform';
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}`}>
+  // The Provider page paints its own cosmic constellation field, so the shell's
+  // shared particle mark rests there. Rendering both put a second animated mark
+  // behind the constellation. The mark stays mounted (its own loop reports the
+  // pause) rather than being removed, so nothing else in the shell changes shape.
+  const constellation = pathname === '/build/providers';
+  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is

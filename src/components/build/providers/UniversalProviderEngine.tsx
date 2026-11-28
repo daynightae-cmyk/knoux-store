@@ -32,7 +32,7 @@ export default function UniversalProviderEngine() {
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.brand}>
-          <span className={styles.dot} aria-hidden="true">ΓÇó</span>
+          <span className={styles.dot} aria-hidden="true">•</span>
           <span className={styles.store}>KNOUX STORE</span>
         </div>
         <h1 className={styles.title}>Universal Provider Engine</h1>
@@ -61,7 +61,7 @@ export default function UniversalProviderEngine() {
               >
                 <ProviderMark mark={p.mark} size={20} />
                 <span>{p.name}</span>
-                <span className={styles.arrow}>ΓåÆ</span>
+                <span className={styles.arrow}>→</span>
               </Link>
             ))}
           </nav>
@@ -155,7 +155,7 @@ export default function UniversalProviderEngine() {
           </svg>
           Get API
         </Link>
-        <p className={styles.ctaNote}>Keys are write-only ΓÇö paste the full key, typing is not required.</p>
+        <p className={styles.ctaNote}>Keys are write-only — paste the full key, typing is not required.</p>
       </footer>
     </div>
   );

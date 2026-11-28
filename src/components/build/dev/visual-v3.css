@@ -18,6 +18,9 @@
 .dev-engine{position:relative;height:160px;isolation:isolate;text-align:center}
 .dev-shell--landing .dev-living-mark{opacity:.9;z-index:1;mask-image:none;filter:none;mix-blend-mode:normal}
 .dev-shell--landing .dev-living-mark canvas{background:none}
+/* The standalone Provider constellation paints its own cosmic field, so the shell mark rests there. */
+.dev-shell--constellation .dev-living-mark{display:none}
+
 .dev-engine p{position:absolute;bottom:0;width:100%;margin:0;display:grid;gap:7px;color:#d6cadf;font:11px var(--mono,monospace)}
 .dev-engine small{font:13px/1.5 var(--sans,Arial);color:#b1aaba}
 .dev-cinematic .dev-floating-compose{border:0;border-radius:18px 18px 8px 8px;background:linear-gradient(150deg,#d8c7ef14,#16161ccf 45%);padding:20px;box-shadow:0 16px 54px #0005}

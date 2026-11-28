@@ -119,7 +119,7 @@ export function ProviderHero({ definitions, selected, connection, discoveredMode
                 disabled={!d}
                 aria-label={'Select ' + name}
                 aria-pressed={selected === id}
-                onClick={() => { if (d) { document.title = 'SELECT:' + d.id; onSelect(d); } }}
+                onClick={() => { if (d) { onSelect(d); } }}
               >
                 <div className={s.nodeMark}>
                   {mark ? (
