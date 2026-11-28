@@ -256,7 +256,7 @@ async function buildStage(root: string, operationId: string, plan: GeneratedProj
     `compiled ${compiledFiles.length} files to ${COMPILED_DIR}/`,
     `${compiledBytes} bytes total`,
     'no shell, no generated server code',
-  ].join(' ┬╖ ');
+  ].join(' · ');
 
   const build: BuildReceipt = {
     command: 'knoux-static-build@1',
