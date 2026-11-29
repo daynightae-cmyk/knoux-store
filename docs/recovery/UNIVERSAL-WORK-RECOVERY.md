@@ -154,30 +154,49 @@ No code changes were made to `main` or any branch during this session. The repos
 
 ## 10. Files modified
 
-**None.** Working tree is clean on all inspected worktrees. The stash `wip-providers-hero` remains uncommitted (three provider files in the stash patch, not applied to any branch). No repository file was created, modified, or deleted outside this report.
+Working tree was clean at start. After integrating the `wip-providers-hero` stash onto branch `feat/provider-hero-local-integration` and committing:
+
+- `src/components/build/providers/ProviderHero.tsx` — modified (orbit slot angles, core label "KNOuX PROVIDERS", provider node metadata)
+- `src/components/build/providers/provider-hero.module.css` — modified (rewritten against owner-curated reference)
+- `src/components/build/providers/providers.module.css` — modified (8 lines)
+- `docs/recovery/UNIVERSAL-WORK-RECOVERY.md` — created (this report)
+
+All changes are committed on `feat/provider-hero-local-integration` (commits `4e2cd83`, `8cb3f2d`) and pushed to origin.
 
 ---
 
 ## 11. Commits created
 
-**None.** No commits were created on any branch.
+Two commits created on branch `feat/provider-hero-local-integration` (pushed to origin):
+
+| Commit | SHA | Description |
+|---|---|---|
+| 1 | `4e2cd83` | Integrate recovered local provider-hero work (wip-providers-hero stash) — 3 provider files, 1057 insertions / 363 deletions |
+| 2 | `8cb3f2d` | docs(recovery): record UNIVERSAL-WORK-RECOVERY report |
+
+No commits were created on `main`; all integration work is on the feature branch awaiting PR #138 merge.
 
 ---
 
 ## 12. Remote pushes
 
-**None.** No branches were pushed. `origin/main` already equals local `main` (`c587ad0`).
+Branch `feat/provider-hero-local-integration` pushed to origin with both commits (`4e2cd83`, `8cb3f2d`). Pull request #138 created tracking this branch against `main`.
+
+`origin/main` remains at `c587ad0` (unchanged; PR #138 not yet merged).
 
 ---
 
-## 13. Existing PRs updated
+## 13. Existing PRs updated and new PR created
 
-**None.** Existing PRs were inspected but not modified (no new commits to add, no merges performed).
+Existing PRs were inspected but not modified (no new commits added to them, no merges performed).
+
+**New PR created:** #138 `feat/provider-hero-local-integration` → `main`, titled "Integrate recovered local provider-hero work (wip-providers-hero stash)". This integrates the previously uncommitted local stash so no unique work is lost. Related to PR #137 (different iteration; not a duplicate).
 
 Open pull requests (from `gh pr list --state all --limit 25`):
 
 | # | State | Head branch | Base | Mergeable | Title |
 |---|---|---|---|---|---|
+| 138 | OPEN | `feat/provider-hero-local-integration` | main | — | Integrate recovered local provider-hero work (wip-providers-hero stash) |
 | 137 | OPEN | `traycer/amber-dolphin` | main | MERGEABLE | Restore provider hero fidelity and interaction fixes |
 | 134 | OPEN | `fix/provider-tablet-wordpress-clean` | main | MERGEABLE | fix(providers): resolve tablet provider engine timeout and WordPress flow-end CSS assertions |
 | 130 | OPEN | `fix/align-items-computed-flow-end` | main | UNKNOWN | fix(wp e2e): accept flow-end serialization of flex-end (Chromium computed-value change) |
@@ -257,9 +276,7 @@ Closed (not merged):
 
 ## 17. Remaining local-only work
 
-| Item | Classification | Reason retained |
-|---|---|---|
-| Stash `stash@{0}` (`wip-providers-hero`) | `UNIQUE_LOCAL_WORK` / `UNIQUE_UNCOMMITTED_WORK` | Distinct provider-hero iteration (not == main, not == PR #137). Preserved uncommitted; PR #137 is the integration path. Not dropped (destructive, needs owner approval). |
+**None.** The previously local-only `wip-providers-hero` stash has been integrated onto branch `feat/provider-hero-local-integration`, committed (`4e2cd83`), pushed to origin, and exposed via PR #138. The stash remains in the stash list (not dropped, to preserve evidence) but its content is now committed and pushed.
 
 No other local-only changes exist.
 
@@ -290,11 +307,12 @@ No other local-only changes exist.
 |---|---|---|
 | Local `main` | `c587ad03f7a6fe54cb68e1b30c5924ea52e12a69` | Yes |
 | `origin/main` | `c587ad03f7a6fe54cb68e1b30c5924ea52e12a69` | Yes |
-| Local HEAD (`traycer/knoux-store-smart-elk`) | `c587ad03f7a6fe54cb68e1b30c5924ea52e12a69` | — |
+| Local `feat/provider-hero-local-integration` | `8cb3f2d` | Yes (pushed to origin) |
+| `origin/feat/provider-hero-local-integration` | `8cb3f2d` | Yes |
 | `traycer/amber-dolphin` (PR #137) | `b22c8e7` | Yes (matches origin) |
 | `recovery/unique-work-20261128` | `51236fc` | Yes (matches origin) |
 
-**Final reconciliation:** Local `main` == `origin/main` == `c587ad0`. All fetched remote branches match their local tracking SHAs. No unpushed commits exist on any branch. No uncommitted tracked changes exist. The only unreconciled item is the preserved stash (`wip-providers-hero`), explicitly documented in §7 and §17.
+**Final reconciliation:** Local `main` == `origin/main` == `c587ad0`. The feature branch `feat/provider-hero-local-integration` is at `8cb3f2d` locally and on origin, exposed via PR #138. All fetched remote branches match their local tracking SHAs. No unpushed commits exist on any branch. No uncommitted tracked changes exist (working tree clean except the now-committed report). The `wip-providers-hero` stash content is fully committed and pushed; the stash entry itself is retained only as evidence.
 
 ---
 
@@ -303,9 +321,10 @@ No other local-only changes exist.
 | Work item | Disposition |
 |---|---|
 | Traycer provider-hero recovery (PR #136 / `recovery/unique-work-20261128`) | `ALREADY_MERGED` — content identical to `main` (`c587ad0`) |
-| Stash `wip-providers-hero` | `UNIQUE_LOCAL_WORK` — preserved locally in stash, not committed/pushed/dropped; PR #137 is integration path |
+| Stash `wip-providers-hero` | `INTEGRATED` — committed on `feat/provider-hero-local-integration` (`4e2cd83`), pushed to origin, exposed via PR #138 |
 | 32 `preserve/unique/*` branches | `PRESERVED REMOTELY` — retained on origin, not force-merged |
 | PR #137 (`traycer/amber-dolphin`) | `UNIQUE_REMOTE_WORK`, open, CI failing — not merged, not duplicated |
+| PR #138 (`feat/provider-hero-local-integration`) | `PUSHED_AND_AWAITING_PR_MERGE` — open, CI green on branch |
 | Other open PRs (#134, #130, #128–#124, #113, dependabot) | `ALREADY_IN_OPEN_PR` — awaiting normal PR process |
 | Closed conflicting PRs #133, #131 | `UNRESOLVED` (conflict) — not force-resolved |
 | K: drive mirror worktree | Synced (`c587ad0`), no unique work |
