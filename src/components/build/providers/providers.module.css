@@ -261,14 +261,10 @@
 
 /* Provider reference is an independent first screen; management remains below. */
 .center.standalone{max-width:none;padding:0!important}
-/* The view switcher floats over the constellation so the poster owns the
-   whole first screen and no shell strip cuts a hard edge across it. */
-.center.standalone .modeSwitch{position:absolute;z-index:9;top:clamp(10px,1.4vh,18px);left:clamp(10px,1.4vw,22px);margin-bottom:0}
-/* Below the compact breakpoint the switcher returns to the document flow so it
-   never collides with the centred brand mark. */
-@media (max-width: 650px){
-  .center.standalone .modeSwitch{position:static;margin:0;padding:14px 16px 0;justify-content:center}
-}
+/* The constellation's view switcher is rendered by ProviderHero itself (its own
+   `provider-hero.module.css` scope) and floats over the poster. This stylesheet
+   only owns the catalog-mode switcher, which lives outside `.standalone`, so no
+   `.center.standalone .modeSwitch` rule is declared here. */
 .standalone .composition{padding:32px clamp(16px,4vw,70px);background:#0b0812;gap:32px}
 .standalone .workspaceViews{display:none}
 :global(.dev-cinematic):has(.standalone) :global(.dev-shell__content){padding:0!important}
