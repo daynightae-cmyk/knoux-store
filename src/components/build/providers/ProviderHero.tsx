@@ -7,12 +7,16 @@ import type { ProviderDefinition } from '@/lib/ai/provider-os/types';
 import { providerMark } from './provider-marks';
 import s from './provider-hero.module.css';
 
-// Providers arranged around a centered elliptical orbit (angle in degrees, 0 = top).
+// Providers arranged around a centered elliptical orbit.
+// Angle convention: 0 = right, 90 = bottom, 180 = left, 270 = top.
+// The slots mirror the owner reference (provider pills left and right of the
+// central instrument) and deliberately leave the top centre free for the
+// KNOuX hub orb, plus the bottom centre free for the primary action.
 const orbitSlots = [
-  ['openai', 'OpenAI', -10], ['anthropic', 'Anthropic', 30],
-  ['gemini', 'Google Gemini', 70], ['openrouter', 'OpenRouter', 110],
-  ['deepseek', 'DeepSeek', 150], ['groq', 'Groq', 190],
-  ['qwen', 'QwenCloud', 230], ['mistral', 'Mistral', 270], ['grok', 'Grok', 310],
+  ['openai', 'OpenAI', 305], ['anthropic', 'Anthropic', 200],
+  ['gemini', 'Google Gemini', 235], ['openrouter', 'OpenRouter', 340],
+  ['deepseek', 'DeepSeek', 165], ['groq', 'Groq', 130],
+  ['qwen', 'QwenCloud', 55], ['mistral', 'Mistral', 95], ['grok', 'Grok', 20],
 ] as const;
 
 // Set of provider IDs that have orbit nodes.
@@ -45,13 +49,14 @@ export function ProviderHero({ definitions, selected, connection, discoveredMode
   const current = definitions.find(definition => definition.id === selected);
   const currentMark = current ? providerMark(current.id) : null;
 
-  // Elliptical orbit position for a given angle (degrees), centered at 53.5% of
-  // the viewport so the upper arc clears the title band while the lower nodes
-  // stay below the central instrument.
+  // Elliptical orbit position for a given angle (degrees). The centre, the
+  // horizontal radius and the vertical radius are shared with the
+  // --orbit-cy / --orbit-rx / --orbit-ry values in provider-hero.module.css so
+  // the pills always ride the same ellipse the central instrument sits on.
   const orbitPosition = (angleDeg: number, rx: number, ry: number) => {
     const rad = (angleDeg * Math.PI) / 180;
     const x = 50 + Math.cos(rad) * rx;
-    const y = 53.5 + Math.sin(rad) * ry;
+    const y = 58 + Math.sin(rad) * ry;
     return { x: `${x}%`, y: `${y}%` };
   };
 
@@ -97,7 +102,7 @@ export function ProviderHero({ definitions, selected, connection, discoveredMode
               ))}
             </svg>
           </div>
-          <span className={s.coreLabel}>Engine Core</span>
+          <span className={s.coreLabel}>KNOuX PROVIDERS</span>
         </div>
 
         {/* Orbiting provider nodes - each connected to real provider selection */}
@@ -125,10 +130,13 @@ export function ProviderHero({ definitions, selected, connection, discoveredMode
                   {mark ? (
                     <Image src={`/providers/${mark}.svg`} alt="" width={40} height={40} loading="eager" className={s.markImg} style={{ filter: 'invert(1) drop-shadow(0 0 10px rgba(201,151,255,0.45))' }} />
                   ) : (
-                    <b data-provider={id} />
+                    <b data-provider={id}>{name.charAt(0)}</b>
                   )}
                 </div>
-                <span className={s.nodeName}>{name}</span>
+                <span className={s.nodeText}>
+                  <span className={s.nodeName}>{name}</span>
+                  <span className={s.nodeMeta}>{d ? d.class.replaceAll('_', ' ') : 'Unavailable'}</span>
+                </span>
               </button>
             </div>
           );
@@ -141,13 +149,13 @@ export function ProviderHero({ definitions, selected, connection, discoveredMode
       {current && (
         <div className={s.instrument} aria-hidden={!current}>
           <div className={s.instrumentMark} aria-hidden="true">
-            {currentMark ? <Image src={`/providers/${currentMark}.svg`} alt="" width={72} height={72} /> : <b data-provider={current.id} />}
+            {currentMark ? <Image src={`/providers/${currentMark}.svg`} alt="" width={72} height={72} /> : <b data-provider={current.id}>{current.name.charAt(0)}</b>}
           </div>
           <div className={s.instrumentBody}>
             <div className={s.instrumentLabel}>
               <span>{current.class.replaceAll('_', ' ')}</span>
               <h2 className={s.instrumentName}>{current.name}</h2>
-              <strong className={s.instrumentStatus}>{connection?.replaceAll('_', ' ') ?? 'Not configured'}</strong>
+              <strong className={s.instrumentStatus} data-state={connection && connection !== 'NOT_CONFIGURED' ? 'ready' : 'idle'}>{connection?.replaceAll('_', ' ') ?? 'Not configured'}</strong>
             </div>
             <dl className={s.instrumentFacts}>
               <div><dt>Transport</dt><dd>{current.transport}</dd></div>
