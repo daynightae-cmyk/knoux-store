@@ -122,7 +122,12 @@ for (const [width, height] of heroViewports) {
     const hero = page.getByRole('region', { name: 'Provider Constellation' });
     await expect(hero.getByRole('heading', { name: 'Provider Constellation' })).toBeVisible();
     const shortcuts = hero.getByRole('button', { name: /^Select / });
-    await expect(shortcuts).toHaveCount(9);
+    // The owner-curated constellation reference draws ten orbit providers:
+    // five down the left arc and five down the right arc. Every one of them is
+    // a registered KNOuX adapter, so the hero renders exactly ten selection
+    // shortcuts. The previous expectation of nine belonged to the retired
+    // orbital-ring layout and was never updated with the redesign.
+    await expect(shortcuts).toHaveCount(10);
     for (const button of await shortcuts.all()) {
       await expect(button).toBeEnabled();
       const box = await button.boundingBox();

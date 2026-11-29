@@ -363,7 +363,10 @@ export function ProviderHero({
   const measuredCost = measuredCostRows.reduce((sum, item) => sum + (item.cost ?? 0), 0);
   const usageWindow = measuredUsageRows.find(item => item.window)?.window ?? null;
   const quota = limits.find(limit => limit.percentRemaining !== null);
-  const rotated = credentials.map(item => item.updatedAt).sort().at(-1) ?? null;
+  const rotated = credentials
+    .map(item => item.updatedAt)
+    .sort((left, right) => left.localeCompare(right))
+    .at(-1) ?? null;
   const liveTest = profile?.lastLiveTest ?? null;
   const endpoint = profile && 'endpoint' in profile.auth ? profile.auth.endpoint : null;
 
