@@ -59,14 +59,15 @@ export async function providerFixture(page: Page) {
 }
 
 export async function openProviderRegistry(page: Page) {
-  // Wait for the OpenCode Console V2 instrument heading inside the Provider
-  // Constellation hero: the central instrument's h2. The context panel shares
-  // the same name but renders an h3, so limit to h2 within the region to avoid
-  // a strict-mode violation.
+  // Wait for the constellation dossier heading inside the Provider
+  // Constellation hero. The dossier's provider name is the h2 of the region;
+  // the shared context panel renders an h3, so limit to h2 within the region to
+  // avoid a strict-mode violation. Which provider is selected on arrival is a
+  // design decision of the constellation, so the heading is matched by role.
   await page
     .getByRole('region', { name: 'Provider Constellation' })
-    .locator('h2')
-    .filter({ hasText: 'OpenCode Console V2' })
+    .getByRole('heading', { level: 2 })
+    .first()
     .waitFor();
   const summary = page.locator('summary').filter({ hasText: 'Browse providers' });
   if (await summary.isVisible() && !(await summary.locator('..').evaluate((details) => (details as HTMLDetailsElement).open))) {

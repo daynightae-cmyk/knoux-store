@@ -36,12 +36,18 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
     const { dispatch } = useBuildWorkspace();
     const [celebration, setCelebration] = useState<{name: string; sequence: number} | null>(null);
     const [data, setData] = useState<ProviderWorkspaceSnapshot | null>(null), [message, setMessage] = useState(''), [busy, setBusy] = useState(false);
-    // OpenCode Console V2 is the default selected provider so the registry
-    // opens to a truthful contextual panel and its heading is present for the
-    // provider registry fixture without requiring an extra click. Every orbit
-    // node remains clickable; selecting a provider reveals its panel.
-    const defaultProvider = initialDefinitions.some(item => item.id === consoleProvider) ? consoleProvider : '';
-    const [search, setSearch] = useState(''), [category, setCategory] = useState('ALL'), [selected, setSelected] = useState(defaultProvider), [tab, setTab] = useState(defaultProvider ? 'Credentials' : 'Overview');
+    /**
+     * The constellation opens on a provider that is actually drawn in the
+     * orbital field, so the dossier never describes a node the reader cannot
+     * find. OpenAI leads the right arc in the owner reference; the workspace
+     * console remains the fallback when the registry has no OpenAI adapter.
+     */
+    const defaultProvider = initialDefinitions.some(item => item.id === 'openai')
+        ? 'openai'
+        : initialDefinitions.some(item => item.id === consoleProvider) ? consoleProvider : '';
+    // The reference opens the workspace on the "Providers" section, so the
+    // detail starts on Overview rather than on the credential form.
+    const [search, setSearch] = useState(''), [category, setCategory] = useState('ALL'), [selected, setSelected] = useState(defaultProvider), [tab, setTab] = useState('Overview');
     const [orbitPage, setOrbitPage] = useState(0);
     const [mode, setMode] = useState<'constellation' | 'catalog'>('constellation');
     const isConstellation = !embedded && mode === 'constellation';
@@ -185,6 +191,25 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
             });
         }
     }
+    /**
+     * The constellation bar names real destinations (keys, usage, routing), but
+     * a local adapter has no credential tab and a gateway has no routing tab.
+     * The request lands on the nearest tab the selected provider actually
+     * publishes instead of opening an empty section.
+     */
+    function focusDetail(nextTab: string) {
+        const available = definition?.tabs ?? [];
+        const target = available.includes(nextTab) ? nextTab : available.includes('Overview') ? 'Overview' : available[0] ?? 'Overview';
+        setTab(target);
+        requestAnimationFrame(() => {
+            detail.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            detail.current?.focus({ preventScroll: true });
+        });
+    }
+    function testConnection() {
+        if (!profile || inFlight.current || !writable) return;
+        void command({ action: 'TEST_CONNECTION', id: profile.id, version: profile.version });
+    }
     function clearCredentialDraft() {
         setSecret('');
         setCredentialName('');
@@ -259,32 +284,49 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
     <div className={styles.filters} role="group" aria-label="Provider class">{classes.map(([id, label]) => <button key={id} type="button" aria-pressed={category === id} onClick={() => { setCategory(id); setSelected(''); setTab('Overview'); if (wizard) closeWizard(); if (providerBrowse.current)
         providerBrowse.current.open = true; }}>{label}</button>)}</div>
     </>;
-    return <div className={`${styles.center} ${isConstellation ? styles.standalone : ''} dev-route`} data-provider-view={embedded ? undefined : mode}>
-    {!embedded ? <nav className={styles.workspaceViews} aria-label="Build workspace views">
-      {([['Build', 'genesis'], ['Preview', 'preview'], ['Registry', 'data']] as const).map(([label, surface]) => (
-        <Link href="/build" key={surface} onClick={() => dispatch({ type: 'surface/active', surface })}>{label}</Link>
-      ))}
-    </nav> : null}
-    {!embedded ? <div className={styles.modeSwitch} role="group" aria-label="Provider view mode">
-      <button type="button" aria-pressed={isConstellation} onClick={() => setMode('constellation')}>Constellation</button>
-      <button type="button" aria-pressed={!isConstellation} onClick={() => setMode('catalog')}>Intelligence catalog</button>
-    </div> : null}
-    <ProviderAuthFeedback celebration={celebration} />
-    {isConstellation && heroMounted && <ProviderHero
+    return <>
+    {/* The constellation is its own first screen. It renders beside the
+        management surface instead of inside it so the shared `.center` button
+        rules cannot restyle the reference frame, and so the hero owns the
+        full width of the workspace stage. */}
+    {isConstellation && heroMounted ? <ProviderHero
       definitions={definitions}
       selected={selected}
+      profiles={data?.profiles ?? []}
+      credentials={credentials}
+      usage={profile ? data?.usage?.[profile.id] ?? [] : []}
+      limits={profile?.providerLimits ?? []}
+      audit={data?.audit.filter(event => event.profileId === profile?.id || credentials.some(item => item.id === event.credentialId)) ?? []}
       connection={definition ? providerConnectionLabel(profile) : null}
-      discoveredModels={profile?.discoveredAt ? profile.models.length : null}
+      detailTab={tab}
+      search={search}
+      busy={busy}
+      writable={writable}
+      mode={mode}
       onSelect={choose}
+      onSearch={setSearch}
       onBrowse={() => setMode('catalog')}
       onInspect={() => { detail.current?.scrollIntoView({ block: 'start' }); detail.current?.focus({ preventScroll: true }); }}
       onGetApi={() => {
         if (inFlight.current) return;
         if (!definition) { setMode('catalog'); return; }
-        setTab('Credentials');
-        requestAnimationFrame(() => { detail.current?.scrollIntoView({ block: 'start' }); detail.current?.focus({ preventScroll: true }); });
+        focusDetail('Credentials');
       }}
-    />}
+      onDetailTab={focusDetail}
+      onTest={testConnection}
+      onMode={setMode}
+    /> : null}
+    <div className={`${styles.center} ${isConstellation ? styles.standalone : ''} dev-route`} data-provider-view={embedded ? undefined : mode}>
+    {!embedded ? <nav className={styles.workspaceViews} aria-label="Build workspace views">
+      {([['Build', 'genesis'], ['Preview', 'preview'], ['Registry', 'data']] as const).map(([label, surface]) => (
+        <Link href="/build" key={surface} onClick={() => dispatch({ type: 'surface/active', surface })}>{label}</Link>
+      ))}
+    </nav> : null}
+    {!embedded && !isConstellation ? <div className={styles.modeSwitch} role="group" aria-label="Provider view mode">
+      <button type="button" aria-pressed={isConstellation} onClick={() => setMode('constellation')}>Constellation</button>
+      <button type="button" aria-pressed={!isConstellation} onClick={() => setMode('catalog')}>Intelligence catalog</button>
+    </div> : null}
+    <ProviderAuthFeedback celebration={celebration} />
     {embedded ? <>{controls}{toolbar}<PlatformFacts /></> : null}
     <div className={`${styles.composition} ${isConstellation && orbitProviders.length ? styles.withOrbit : ''}`}>
       <div className={styles.registryRail}>
@@ -372,5 +414,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       </>}</section>
     </div>
     <dialog className={styles.dialog} ref={dialog} onCancel={event => { event.preventDefault(); closeWizard(); }} onClose={() => { setWizard(false); setSecret(''); setEditProfile(null); }} aria-labelledby="provider-profile-title"><form className={styles.form} onSubmit={event => void createProfile(event)}><div className={styles.actions}><h2 id="provider-profile-title">{definition ? editProfile ? `Edit ${definition.name} authentication` : `Add ${definition.name} profile` : 'Provider profile'}</h2><button type="button" onClick={closeWizard}>Close</button></div><label>Profile name<input autoFocus required maxLength={80} value={profileName} onChange={event => setProfileName(event.target.value)}/></label><label>Authentication source<select value={authMode} onChange={event => { setAuthMode(event.target.value as AuthSource['mode']); setReference(event.target.value === 'ENV_REFERENCE' ? definition?.environmentNames[0] ?? '' : ''); }}>{definition?.authModes.map(mode => <option key={mode} disabled={mode === 'ENV_REFERENCE' && !data?.operator}>{mode}</option>)}</select></label>{authMode === 'ENV_REFERENCE' ? <label>Declared environment name<select value={reference} onChange={event => setReference(event.target.value)}>{definition?.environmentNames.map(variable => <option key={variable}>{variable}</option>)}</select></label> : authMode === 'CLI_PROFILE' ? <label>CLI profile reference<input required maxLength={80} value={reference} onChange={event => setReference(event.target.value)}/></label> : <>{authMode === 'LOCAL_ENDPOINT' || authMode === 'CUSTOM_ENDPOINT' ? <label>Endpoint URL<input required type="url" value={reference} onChange={event => setReference(event.target.value)} placeholder={authMode === 'LOCAL_ENDPOINT' ? 'http://127.0.0.1:11434/v1' : 'https://approved-host.example/v1'}/></label> : null}<label>Stored credential<select value={credentialId} onChange={event => setCredentialId(event.target.value)}><option value="">Unconfigured / no credential</option>{credentials.filter(item => item.configured).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><p>Add a write-only credential in Credentials first. No key is exposed by this selector.</p></>}<button type="submit" disabled={!writable || busy}>{editProfile ? "Save authentication" : "Create profile"}</button><p>New profiles are inactive until explicitly selected. Authentication and execution remain UNTESTED.</p></form></dialog>
-  </div>;
+    </div>
+    </>;
 }
