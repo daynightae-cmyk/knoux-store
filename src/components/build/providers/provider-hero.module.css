@@ -1,801 +1,1526 @@
 /* ───────────────────────────────────────────────────────────────────────────
-   Provider constellation hero — one coherent generation.
+   Provider Constellation
+   Reference: references/owner-curation-20261124/originals/
+              knoux_provider_constellation_dashboard.png  (PRIMARY)
+   Every shape below is drawn in CSS from live registry state. No reference
+   bitmap is pasted into the product, and no provider, model, price or
+   connection state is invented.
 
-   Authored against the two references that define this screen:
-     • references/owner-curation-20261124/originals/
-       knoux_provider_constellation_dashboard.png
-       nebula sky, glowing hub orb above the card, elliptical provider pills
-     • the shipping UniversalProviderEngine picker
-       glowing core, constellation rays, real hover / selection motion
-
-   The hero is a size container, so cqw/cqh preserve the reference
-   proportions at every viewport instead of reflowing into slabs. Every rule
-   below belongs to markup that ProviderHero.tsx actually renders.
-
-   Centring uses `transform` (never the independent `translate` property):
-   the build's CSS minifier folds `translate` into the `transform` shorthand,
-   so a `translate: none` reset would silently stop resetting it.
+   The stylesheet is one coherent system:
+     sky · nebula · stars · orbitField   → the violet atmosphere
+     header · controls                   → the reference title band
+     stage · rail · core · dossier       → the orbital grammar + dossier
+     engineRail                          → the measured engine counts
    ─────────────────────────────────────────────────────────────────────────── */
 
 .hero {
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: max(100%, 640px);
   overflow: hidden;
-  width: 100%;
-  height: calc(100svh - 1px);
-  min-height: 620px;
-  container-type: size;
-  color: #f2e9ff;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 4%, rgba(109, 40, 217, .30), transparent 56%),
-    #07050e url('/creative/build-v3-providers.webp') center center / cover no-repeat;
-
-  /* Composition geometry — shared with ProviderHero.tsx orbit slots. */
-  --orbit-cy: 58%;
-  --orbit-rx: 44%;
-  --orbit-ry: 21%;
-  --hub: 9.5cqw;
-  --hub-gap: 3.4cqh;
-  --hub-y: calc(var(--orbit-cy) - var(--card-h) / 2 - var(--hub-gap) - var(--hub) / 2);
-  --card-w: clamp(260px, 32cqw, 560px);
-  --card-h: 30cqh;
-  --pill-w: 13cqw;
-
-  /* Portrait and tablet viewports leave the title far from the orbit, so the
-     constellation group lifts as one piece to keep the poster composed. */
-  --orbit-shift: 0%;
+  color: #e9def7;
+  background: #07050e;
+  font-family: var(--sans, Arial, Helvetica, sans-serif);
+  --line: rgba(196, 164, 255, .22);
+  --panel: rgba(23, 13, 42, .78);
+  --violet: #a855f7;
+  --violet-soft: #c084fc;
+  --muted: #b9a7d6;
+  --dim: #a99bc4;
 }
 
-/* ── cosmic sky ─────────────────────────────────────────────────────────── */
+/* ── atmosphere ─────────────────────────────────────────────────────────── */
 
-.hero::before {
-  content: '';
+.sky,
+.nebula,
+.stars,
+.orbitField {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url('/creative/build-v3-providers.webp') center center / cover no-repeat;
-  transform: scaleX(-1);
-  opacity: .34;
-  -webkit-mask-image: radial-gradient(ellipse at 84% 14%, #000 0, transparent 46%);
-  mask-image: radial-gradient(ellipse at 84% 14%, #000 0, transparent 46%);
 }
 
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
+.sky {
   background:
-    radial-gradient(ellipse at 50% 112%, rgba(168, 85, 247, .30), transparent 46%),
-    radial-gradient(ellipse at 12% 18%, rgba(217, 70, 239, .10), transparent 44%),
-    linear-gradient(180deg, rgba(7, 5, 14, .66) 0%, rgba(7, 5, 14, .10) 28%, rgba(7, 5, 14, .24) 72%, rgba(7, 5, 14, .82) 100%);
+    radial-gradient(ellipse 58% 44% at 50% 106%, rgba(109, 40, 217, .40), transparent 64%),
+    radial-gradient(ellipse 44% 40% at 16% 6%, rgba(126, 34, 206, .26), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 88% 10%, rgba(59, 7, 100, .52), transparent 66%),
+    linear-gradient(180deg, #0a0618 0%, #07050e 44%, #0b0619 100%);
 }
 
-/* Translucent nebula wash — the curated artwork stays visible underneath. */
-.cosmicBg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+.nebula {
+  inset: -14%;
   background:
-    radial-gradient(ellipse at 50% -6%, rgba(168, 85, 247, .30), transparent 52%),
-    radial-gradient(ellipse at 84% 12%, rgba(217, 70, 239, .16), transparent 42%),
-    radial-gradient(ellipse at 12% 96%, rgba(109, 40, 217, .34), transparent 58%),
-    linear-gradient(180deg, rgba(12, 5, 26, .74) 0%, rgba(10, 4, 22, .30) 42%, rgba(9, 4, 20, .78) 100%);
+    radial-gradient(ellipse 32% 24% at 28% 62%, rgba(168, 85, 247, .30), transparent 72%),
+    radial-gradient(ellipse 28% 22% at 76% 40%, rgba(192, 132, 252, .26), transparent 74%),
+    radial-gradient(ellipse 48% 28% at 50% 98%, rgba(147, 51, 234, .34), transparent 72%);
+  filter: blur(18px);
 }
 
-/* Irregular multi-scale starfield — coprime tiles so no dot lattice appears. */
-.cosmicStars {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: .9;
+.stars {
+  opacity: .62;
   background-image:
-    radial-gradient(1.3px 1.3px at 18% 22%, rgba(255, 255, 255, .95), transparent),
-    radial-gradient(1px 1px at 62% 11%, rgba(255, 255, 255, .8), transparent),
-    radial-gradient(1.7px 1.7px at 84% 63%, rgba(233, 213, 255, .9), transparent),
-    radial-gradient(.9px .9px at 37% 79%, rgba(255, 255, 255, .72), transparent),
-    radial-gradient(1.1px 1.1px at 8% 61%, rgba(196, 181, 253, .85), transparent),
-    radial-gradient(1.4px 1.4px at 71% 87%, rgba(255, 255, 255, .66), transparent);
-  background-size: 263px 191px, 197px 233px, 311px 257px, 149px 181px, 229px 211px, 283px 227px;
-  background-position: 0 0, 53px 71px, 121px 37px, 211px 143px, 83px 197px, 151px 41px;
-  animation: providerTwinkle 7.5s ease-in-out infinite alternate;
+    radial-gradient(rgba(238, 225, 255, .65) .7px, transparent .8px),
+    radial-gradient(rgba(196, 164, 255, .48) .6px, transparent .7px);
+  background-size: 54px 54px, 31px 31px;
+  background-position: 0 0, 17px 23px;
+  animation: providerTwinkle 7s ease-in-out infinite alternate;
 }
 
-.cosmicPlanet {
-  position: absolute;
-  right: -7cqw;
-  bottom: -24cqh;
-  width: 48cqw;
-  height: 48cqw;
+.orbitField {
+  inset: auto;
+  left: 50%;
+  top: 52%;
+  translate: -50% -50%;
+  width: min(1280px, 97%);
+  aspect-ratio: 2.4 / 1;
   border-radius: 50%;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(circle at 32% 26%, rgba(167, 139, 250, .48), rgba(76, 29, 149, .34) 44%, rgba(12, 6, 24, 0) 72%);
+  border: 1px solid rgba(216, 180, 254, .34);
+  box-shadow: 0 0 80px rgba(147, 51, 234, .28), inset 0 0 90px rgba(168, 85, 247, .12);
 }
 
-.cosmicGlow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -12cqh;
-  width: 86cqw;
-  height: 44cqh;
-  margin-inline: auto;
-  pointer-events: none;
-  z-index: 1;
-  background: radial-gradient(ellipse at 50% 50%, rgba(167, 139, 250, .24), transparent 70%);
-  animation: providerBreath 6s ease-in-out infinite;
-}
-
-/* ── chrome ─────────────────────────────────────────────────────────────── */
-
-.hero .brand {
-  position: absolute;
-  top: 2.4cqh;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  width: max-content;
-  margin-inline: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: .5cqw;
-  padding: .5cqw .9cqw;
-  border-radius: 999px;
-  font-size: clamp(13px, 1.5cqw, 20px);
-  font-weight: 600;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: #f6f0ff !important;
-  text-decoration: none !important;
-  background: rgba(18, 10, 32, .42);
-  border: 1px solid rgba(196, 181, 253, .22);
-  backdrop-filter: blur(10px);
-}
-
-.hero .brand i {
-  width: .85cqw;
-  height: .85cqw;
-  min-width: 9px;
-  min-height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #fff, #c4b5fd 45%, #7c3aed 100%);
-  box-shadow: 0 0 12px rgba(167, 139, 250, .8);
-}
-
-.hero .brand span {
-  font-size: .78em;
-  letter-spacing: .34em;
-  color: #b9a7d6;
-}
-
-.hero .title {
-  position: absolute;
-  top: 8cqh;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  padding: 0 4cqw;
-  text-align: center;
-}
-
-.hero .title h1 {
-  margin: 0 !important;
-  font-size: clamp(26px, 4cqw, 54px) !important;
-  font-weight: 400;
-  letter-spacing: -.045em;
-  line-height: 1.05 !important;
-  color: transparent !important;
-  background: linear-gradient(180deg, #ffffff 12%, #cdb6f6 88%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-shadow: 0 0 42px rgba(147, 51, 234, .35);
-}
-
-.hero .title p {
-  margin: .9cqh 0 0 !important;
-  font-size: clamp(11px, 1.05cqw, 14px) !important;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  line-height: 1.4 !important;
-  color: #b6a7d4 !important;
-}
-
-.hero .motionControl {
-  position: absolute;
-  z-index: 8;
-  right: 2cqw;
-  top: 2.4cqh;
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px !important;
-  padding: 8px 16px !important;
-  border: 1px solid rgba(168, 139, 214, .34) !important;
-  border-radius: 999px !important;
-  background: rgba(23, 17, 36, .58) !important;
-  backdrop-filter: blur(12px);
-  color: #ddd0f3 !important;
-  font-size: 11px !important;
-  letter-spacing: .08em;
-  cursor: pointer;
-}
-
-.hero .motionControl:hover {
-  border-color: rgba(196, 181, 253, .6) !important;
-  color: #fff !important;
-}
-
-/* ── orbit stage: rings, rays, hub orb, provider pills ──────────────────── */
-
-.orbitStage {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  transform: translateY(var(--orbit-shift));
-}
-
-/* Constellation rays radiating from behind the central card. */
-.orbitStage::before {
+.orbitField::before,
+.orbitField::after {
   content: '';
   position: absolute;
-  left: 50%;
-  top: var(--orbit-cy);
-  width: calc(var(--orbit-rx) * 2);
-  height: calc(var(--orbit-ry) * 2);
-  transform: translate(-50%, -50%);
+  inset: 9%;
   border-radius: 50%;
-  opacity: .7;
-  background: repeating-conic-gradient(from 8deg at 50% 50%,
-    rgba(232, 121, 249, .46) 0deg .34deg,
-    rgba(167, 139, 250, .16) .34deg .6deg,
-    transparent .6deg 40deg);
-  -webkit-mask-image: radial-gradient(closest-side, transparent 26%, #000 52%, transparent 96%);
-  mask-image: radial-gradient(closest-side, transparent 26%, #000 52%, transparent 96%);
-  animation: providerSpin 90s linear infinite;
+  border: 1px solid rgba(216, 180, 254, .2);
 }
 
-.orbitRingOuter,
-.orbitRingMiddle,
-.orbitRingInner {
-  position: absolute;
-  left: 50%;
-  top: var(--orbit-cy);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(217, 70, 239, .30);
-  pointer-events: none;
+.orbitField::after {
+  inset: 21%;
+  border-color: rgba(216, 180, 254, .15);
 }
 
-.orbitRingOuter {
-  width: calc(var(--orbit-rx) * 2);
-  height: calc(var(--orbit-ry) * 2);
-  box-shadow: 0 0 60px rgba(168, 85, 247, .22) inset;
-}
+/* ── title band ─────────────────────────────────────────────────────────── */
 
-.orbitRingMiddle {
-  width: calc(var(--orbit-rx) * 1.34);
-  height: calc(var(--orbit-ry) * 1.34);
-  border-color: rgba(232, 121, 249, .18);
-  border-style: dashed;
-}
-
-.orbitRingInner {
-  width: calc(var(--orbit-rx) * .72);
-  height: calc(var(--orbit-ry) * .72);
-  border-color: rgba(216, 190, 255, .14);
-}
-
-/* Hub orb — the KNOuX particle mark, parked above the central card. */
-.core {
-  position: absolute;
-  left: 50%;
-  top: var(--hub-y);
-  width: var(--hub);
-  height: var(--hub);
-  transform: translate(-50%, calc(-50% + var(--orbit-shift)));
-  z-index: 3;
-  pointer-events: none;
-}
-
-.coreGlow {
-  position: absolute;
-  inset: -68%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 46%, rgba(217, 70, 239, .62), rgba(147, 51, 234, .26) 42%, transparent 70%);
-  animation: providerBreath 5.5s ease-in-out infinite;
-}
-
-.coreMark {
-  position: absolute;
-  inset: 12%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, .92), rgba(232, 121, 249, .38) 26%, transparent 52%),
-    radial-gradient(circle at 50% 50%, rgba(76, 29, 149, .92), rgba(12, 6, 24, .96) 74%);
-  border: 1px solid rgba(232, 121, 249, .62);
-  box-shadow:
-    inset 0 0 22px rgba(217, 70, 239, .38),
-    0 0 30px rgba(168, 85, 247, .6),
-    0 0 76px rgba(217, 70, 239, .42);
-}
-
-.mark {
-  width: 62%;
-  height: 62%;
-  animation: providerFloat 6s ease-in-out infinite;
-}
-
-.coreLabel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -8%;
-  white-space: nowrap;
-  text-align: center;
-  font-size: clamp(8px, .78cqw, 11px);
-  font-weight: 600;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: #e9dcff;
-  text-shadow: 0 0 16px rgba(167, 139, 250, .85);
-}
-
-/* Provider pills on the ellipse. */
-.nodeWrapper {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  transform: translate(-50%, -50%);
-  pointer-events: auto;
-  z-index: 4;
-}
-
-.hero .orbitNode {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: var(--pill-w);
-  min-height: 44px !important;
-  padding: 8px 12px 8px 8px !important;
-  border: 1px solid rgba(216, 190, 255, .28) !important;
-  border-radius: 16px !important;
-  background: linear-gradient(170deg, rgba(58, 28, 96, .74), rgba(14, 7, 27, .84)) !important;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 18px rgba(124, 58, 237, .12);
-  color: #f4edff !important;
-  font: inherit !important;
-  font-size: clamp(9px, .78cqw, 12px) !important;
-  line-height: 1.2 !important;
-  text-align: left;
-  cursor: pointer;
-  transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .28s, box-shadow .28s, background .28s;
-}
-
-.hero .orbitNode:hover:not(:disabled) {
-  transform: translateY(-4px) scale(1.04);
-  border-color: rgba(232, 121, 249, .78) !important;
-  background: linear-gradient(170deg, rgba(84, 38, 138, .86), rgba(24, 10, 44, .9)) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .55), 0 0 30px rgba(217, 70, 239, .5);
-}
-
-.hero .orbitNode:focus-visible {
-  outline: 2px solid #e879f9;
-  outline-offset: 3px;
-}
-
-.hero .orbitNode[aria-pressed='true'] {
-  transform: translateY(-3px) scale(1.05);
-  border-color: rgba(232, 121, 249, .95) !important;
-  background: linear-gradient(170deg, rgba(112, 52, 168, .92), rgba(28, 12, 50, .92)) !important;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 0 38px rgba(217, 70, 239, .62);
-}
-
-.hero .orbitNode:disabled {
-  opacity: .42;
-  cursor: not-allowed;
-}
-
-.nodeText {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.nodeMeta {
-  font-size: clamp(7px, .58cqw, 9px);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #9b8bb8;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nodeMark {
-  display: grid;
-  place-items: center;
-  width: clamp(26px, 3.4cqw, 46px);
-  height: clamp(26px, 3.4cqw, 46px);
-  flex: none;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .9), rgba(232, 121, 249, .3) 58%, transparent 78%);
-  border: 1px solid rgba(232, 121, 249, .4);
-}
-
-.nodeMark b {
-  display: grid;
-  place-items: center;
-  width: 54%;
-  height: 54%;
-  border-radius: 50%;
-  background: linear-gradient(140deg, #ede9fe, #7c3aed);
-  color: #140b26;
-  font-size: clamp(10px, 1.2cqw, 16px);
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.markImg {
-  width: 54%;
-  height: 54%;
-  object-fit: contain;
-}
-
-.nodeName {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: clamp(9px, .78cqw, 12px);
-  letter-spacing: .02em;
-  color: #ece3ff;
-}
-
-/* ── central provider instrument ────────────────────────────────────────── */
-
-.instrument {
-  position: absolute;
-  left: 50%;
-  top: var(--orbit-cy);
-  width: var(--card-w);
-  height: var(--card-h);
-  transform: translate(-50%, calc(-50% + var(--orbit-shift)));
-  z-index: 5;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(14px, 1.6cqw, 26px);
-  padding: clamp(16px, 1.8cqw, 30px);
-  border-radius: clamp(18px, 2cqw, 28px);
-  border: 1px solid rgba(216, 190, 255, .38);
-  background: linear-gradient(152deg, rgba(58, 24, 96, .86), rgba(14, 6, 28, .92));
-  backdrop-filter: blur(22px);
-  box-shadow:
-    0 34px 90px rgba(0, 0, 0, .62),
-    0 0 46px rgba(147, 51, 234, .26),
-    inset 0 1px 0 rgba(255, 255, 255, .12);
-}
-
-.instrument::after {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(120deg, rgba(216, 190, 255, .22), transparent 42%);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  padding: 1px;
-}
-
-.instrumentMark {
-  display: grid;
-  place-items: center;
-  width: clamp(52px, 5.2cqw, 76px);
-  height: clamp(52px, 5.2cqw, 76px);
-  border-radius: 18px;
-  background: linear-gradient(145deg, rgba(167, 139, 250, .38), rgba(76, 29, 149, .26));
-  border: 1px solid rgba(216, 190, 255, .4);
-  box-shadow: 0 0 28px rgba(124, 58, 237, .35);
-}
-
-.instrumentMark img {
-  width: 62%;
-  height: 62%;
-  object-fit: contain;
-  filter: invert(1) drop-shadow(0 0 10px rgba(201, 151, 255, .45));
-}
-
-.instrumentMark b {
-  display: grid;
-  place-items: center;
-  width: 54%;
-  height: 54%;
-  border-radius: 50%;
-  background: linear-gradient(140deg, #ede9fe, #7c3aed);
-  color: #140b26;
-  font-size: clamp(18px, 2.4cqw, 30px);
-  font-weight: 700;
-}
-
-.instrumentBody {
-  display: grid;
-  align-content: center;
-  gap: clamp(6px, .8cqh, 12px);
-  min-width: 0;
-}
-
-.instrumentLabel {
+.header {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 4px 12px;
+  gap: 10px clamp(14px, 1.6vw, 30px);
+  padding: 20px clamp(14px, 2vw, 34px) 8px;
+}
+
+.headerMain {
   min-width: 0;
 }
 
-.instrumentLabel span {
-  grid-column: 1;
-  grid-row: 1;
-  font-size: clamp(9px, .72cqw, 11px);
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: #b9a7d6;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.instrumentName {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  margin: 0;
-  font-size: clamp(19px, 2cqw, 32px) !important;
-  font-weight: 500;
-  letter-spacing: -.03em;
-  line-height: 1.08 !important;
-  color: #fbf7ff !important;
-}
-
-.instrumentStatus {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  display: inline-flex;
+.titleRow {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(196, 181, 253, .32);
-  background: rgba(124, 58, 237, .2);
-  font-size: clamp(9px, .68cqw, 11px);
-  font-weight: 500;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: #ddd0f3;
-  white-space: nowrap;
-}
-
-.instrumentStatus::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #c4b5fd;
-  box-shadow: 0 0 8px rgba(196, 181, 253, .9);
-}
-
-.instrumentStatus[data-state='ready'] {
-  border-color: rgba(52, 211, 153, .38);
-  background: rgba(16, 185, 129, .16);
-  color: #bbf7d0;
-}
-
-.instrumentStatus[data-state='ready']::before {
-  background: #34d399;
-  box-shadow: 0 0 10px rgba(52, 211, 153, .9);
-}
-
-.instrumentFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-}
-
-.instrumentFacts div {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(196, 181, 253, .18);
-  background: rgba(12, 6, 24, .5);
-}
-
-.instrumentFacts dt {
-  font-size: clamp(8px, .62cqw, 10px);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #8f83a8;
-}
-
-.instrumentFacts dd {
-  margin: 0;
-  font-size: clamp(10px, .78cqw, 12px);
-  color: #e6dcff;
-}
-
-.instrumentActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.hero .instrumentBtn {
-  min-height: 40px !important;
-  padding: 9px 18px !important;
-  border: 1px solid rgba(196, 181, 253, .34) !important;
-  border-radius: 999px !important;
-  background: rgba(124, 58, 237, .2) !important;
-  color: #ece3ff !important;
-  font: inherit !important;
-  font-size: clamp(10px, .78cqw, 12px) !important;
-  letter-spacing: .06em;
-  cursor: pointer;
-  transition: transform .2s, border-color .2s, background .2s;
-}
-
-.hero .instrumentBtn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(216, 190, 255, .7) !important;
-  background: rgba(139, 92, 246, .34) !important;
-}
-
-/* ── contextual rail ────────────────────────────────────────────────────── */
-
-.contextPanel {
-  position: absolute;
-  left: 4cqw;
-  right: 22cqw;
-  bottom: 3.4cqh;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 22px;
-  padding: 12px 20px;
-  border-radius: 18px;
-  border: 1px solid rgba(196, 181, 253, .26);
-  background: linear-gradient(120deg, rgba(38, 19, 68, .78), rgba(11, 6, 22, .84));
-  backdrop-filter: blur(18px);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, .5);
-}
-
-.contextHead {
-  display: flex;
-  align-items: baseline;
   gap: 12px;
-  min-width: 0;
 }
 
-.contextEyebrow {
-  font-size: clamp(8px, .62cqw, 10px);
+/* The reference draws the KNOuX glyph beside the title as a small violet
+   constellation mark. */
+.titleMark {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 254, .34);
+  background: radial-gradient(circle at 50% 42%, rgba(168, 85, 247, .5), rgba(14, 8, 28, .9) 68%);
+  box-shadow: 0 0 22px rgba(168, 85, 247, .5), inset 0 0 14px rgba(216, 180, 254, .24);
+}
+
+.titleMark svg {
+  width: 20px;
+  height: 32px;
+}
+
+.titleMark svg path {
+  fill: #f3e8ff;
+  opacity: .92;
+}
+
+.crumb {
+  margin: 0 0 6px;
+  font: 10px/1.4 var(--font-mono, ui-monospace, monospace);
   letter-spacing: .2em;
   text-transform: uppercase;
   color: #9b8bb8;
-  white-space: nowrap;
 }
 
-.contextTitle {
+.hero h1 {
   margin: 0;
-  font-size: clamp(13px, 1.05cqw, 17px) !important;
+  font-family: var(--serif, Georgia, 'Times New Roman', serif);
+  font-style: italic;
   font-weight: 500;
+  font-size: clamp(20px, 1.9vw, 29px);
+  line-height: 1.12;
   letter-spacing: -.01em;
-  color: #f6f0ff !important;
+  color: #f6ecff;
+  text-shadow: 0 0 28px rgba(168, 85, 247, .45);
+  /* The reference sets the title on one line; the narrow column beside the
+     engine card would otherwise break it in two. */
   white-space: nowrap;
 }
 
-.contextLine {
-  grid-column: 1;
-  margin: 0;
-  font-size: clamp(10px, .72cqw, 12px);
-  color: #c3b5df;
+.lede {
+  margin: 4px 0 0;
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 46ch;
 }
 
-.contextActions {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+.headerAside {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 28px);
+}
+
+.engineCard {
   display: flex;
-  gap: 10px;
-}
-
-.hero .contextBtn {
-  min-height: 40px !important;
-  padding: 9px 18px !important;
-  border: 1px solid rgba(196, 181, 253, .34) !important;
-  border-radius: 999px !important;
-  background: rgba(124, 58, 237, .2) !important;
-  color: #ece3ff !important;
-  font: inherit !important;
-  font-size: clamp(10px, .78cqw, 12px) !important;
-  letter-spacing: .06em;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform .2s, border-color .2s, background .2s;
-}
-
-.hero .contextBtn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(216, 190, 255, .7) !important;
-  background: rgba(139, 92, 246, .34) !important;
-}
-
-.contextNote {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: clamp(8px, .6cqw, 10px);
-  letter-spacing: .04em;
-  color: #8b7ca8;
-}
-
-/* ── primary action ─────────────────────────────────────────────────────── */
-
-.hero .getApi {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 3.4cqh;
-  z-index: 7;
-  width: max-content;
-  margin-inline: auto;
-  display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 46px !important;
-  padding: 12px 24px !important;
-  border: 1px solid rgba(232, 121, 249, .66) !important;
-  border-radius: 999px !important;
-  background: linear-gradient(120deg, rgba(168, 85, 247, .58), rgba(126, 34, 206, .58)) !important;
-  color: #fff !important;
-  font: inherit !important;
-  font-size: clamp(11px, .85cqw, 13px) !important;
-  font-weight: 500;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 14px 40px rgba(126, 34, 206, .55), 0 0 26px rgba(217, 70, 239, .32);
-  transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(192, 132, 252, .42);
+  background: linear-gradient(135deg, rgba(91, 33, 182, .58), rgba(24, 10, 46, .74));
+  box-shadow: 0 0 22px rgba(147, 51, 234, .28), inset 0 0 18px rgba(192, 132, 252, .12);
 }
 
-.hero .getApi svg {
-  width: 16px;
-  height: 16px;
+.engineGlyph {
+  font-size: 15px;
+  line-height: 1;
+  color: #e9d5ff;
+  text-shadow: 0 0 10px rgba(216, 180, 254, .85);
+}
+
+.engineCard strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f3e8ff;
+}
+
+.engineCard small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #cbb9e4;
+  white-space: nowrap;
+}
+
+.chips li .glyph {
+  width: 15px;
+  height: 15px;
+  color: #d8b4fe;
+}
+
+.chips li span {
+  display: grid;
+  gap: 1px;
+}
+
+.chips li small {
+  font-size: 8.5px;
+  color: #9b8bb8;
+}
+
+.chips b {
+  color: #fff;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+/* ── workspace bar ──────────────────────────────────────────────────────── */
+
+.controls {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 0 clamp(14px, 2vw, 34px) 10px;
+}
+
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sections button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(192, 132, 252, .3);
+  background: rgba(38, 18, 66, .5);
+  color: #d6c6ec;
+  font: 10.5px/1.2 var(--sans, Arial, Helvetica, sans-serif);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.sections button:hover {
+  border-color: rgba(216, 180, 254, .6);
+  color: #f1e6ff;
+}
+
+.sections button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(168, 85, 247, .55);
+}
+
+/* The reference draws every workspace control with a line glyph. */
+.glyph {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .82;
+}
+
+.sections button[aria-pressed='true'] .glyph,
+.dossierTabs button[aria-pressed='true'] .glyph {
+  opacity: 1;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchField {
+  position: relative;
+  display: block;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #b9a7d6;
+}
+
+.searchIcon svg {
+  width: 13px;
+  height: 13px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linecap: round;
 }
 
-.hero .getApi:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 52px rgba(109, 40, 217, .65);
+.searchField input {
+  width: clamp(132px, 14vw, 226px);
+  min-height: 32px;
+  padding: 6px 12px 6px 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(192, 132, 252, .34);
+  background: rgba(16, 9, 32, .74);
+  color: #ece2f8;
+  font-size: 11px;
 }
 
-.hero:has(.contextPanel) .getApi {
-  left: auto;
-  right: 4cqw;
-  margin-inline: 0;
+.searchField input::placeholder {
+  color: #9b8bb8;
 }
 
-/* ── auth feedback (shared with ProviderAuthFeedback.tsx) ───────────────── */
+.tool {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid rgba(192, 132, 252, .34);
+  background: rgba(26, 14, 48, .74);
+  color: #ddc9f6;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, box-shadow .2s;
+}
+
+.tool .glyph {
+  width: 15px;
+  height: 15px;
+}
+
+.tool:hover {
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .45);
+}
+
+.modeSwitch {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 132, 252, .3);
+  background: rgba(16, 9, 32, .6);
+}
+
+.modeSwitch button {
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #c3b0e4;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.modeSwitch button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, .5);
+}
+
+/* ── orbital stage ──────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(168px, 1fr) minmax(0, 2.35fr) minmax(168px, 1fr);
+  grid-template-areas: 'left core right';
+  gap: clamp(10px, 1.4vw, 26px);
+  align-items: start;
+  padding: 0 clamp(14px, 2vw, 34px) 16px;
+  min-height: 0;
+}
+
+.stage > :nth-child(1) { grid-area: left; }
+.stage > :nth-child(2) { grid-area: core; }
+.stage > :nth-child(3) { grid-area: right; }
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+/* The reference orbit leans inward at the top: the first node on each arc
+   tucks toward the dossier, the rest fan out to the frame edge. The first
+   left node is the widest of the arc so its full provider name is legible. */
+.stage > :nth-child(1) .node:first-child {
+  width: 80%;
+  margin-left: 20%;
+}
+
+.stage > :nth-child(3) .node:first-child {
+  width: 66%;
+  margin-right: 34%;
+}
+
+.node {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 16px;
+  border: 1px solid rgba(192, 132, 252, .34);
+  background: linear-gradient(115deg, rgba(48, 26, 82, .88), rgba(18, 10, 34, .88));
+  box-shadow: 0 0 18px rgba(124, 58, 237, .22), inset 0 0 16px rgba(192, 132, 252, .08);
+  color: #e9def7;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background .2s, opacity .2s;
+}
+
+.node:hover {
+  border-color: rgba(233, 213, 255, .7);
+  box-shadow: 0 0 26px rgba(168, 85, 247, .45);
+}
+
+.node[aria-pressed='true'] {
+  border-color: #e9d5ff;
+  background: linear-gradient(115deg, rgba(82, 32, 158, .94), rgba(32, 14, 60, .94));
+  box-shadow: 0 0 30px rgba(168, 85, 247, .6), inset 0 0 20px rgba(216, 180, 254, .18);
+}
+
+.node[data-dimmed='true'] {
+  opacity: .36;
+}
+
+.nodeBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 254, .46);
+  background: radial-gradient(circle at 38% 30%, rgba(72, 40, 120, .95), rgba(14, 8, 28, .95));
+  box-shadow: inset 0 0 12px rgba(192, 132, 252, .3);
+  flex: none;
+}
+
+.nodeLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.nodeLogo[data-mark='openai'],
+.nodeLogo[data-mark='ollama'] {
+  filter: invert(1) brightness(1.12);
+}
+
+.nodeMonogram {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #f0e2ff;
+}
+
+/* The caption, the monogram and the connection state are painted from data
+   attributes instead of DOM text. The accessible name of a node stays exactly
+   "Select <provider>", so the visible label text is still contained in it. */
+.nodeMonogram::before {
+  content: attr(data-initials);
+}
+
+.nodeBody small::before {
+  content: attr(data-caption);
+}
+
+.nodeState::before {
+  content: attr(data-state-label);
+}
+
+.nodeBody {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.nodeBody strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f6ecff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nodeBody small {
+  font-size: 9.5px;
+  line-height: 1.25;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The reference draws the connection state as a green dot followed by the
+   word "Connected" on its own line under the model list. */
+.nodeState {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 10px;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.nodeState i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex: none;
+}
+
+.node[data-state='connected'] .nodeState {
+  color: #6ee7b7;
+}
+
+.node[data-state='connected'] .nodeState i {
+  background: #34d399;
+  box-shadow: 0 0 9px #34d399;
+}
+
+.node[data-state='pending'] .nodeState {
+  color: #fde68a;
+}
+
+.node[data-state='pending'] .nodeState i {
+  background: #fcd34d;
+  box-shadow: 0 0 8px #fcd34d80;
+}
+
+/* The reference marks a verified provider with a small check badge in the
+   upper corner of its node. It is decorative; the state is announced by the
+   node's own description. */
+.nodeCheck {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #7e22ce, #a855f7);
+  box-shadow: 0 0 10px rgba(168, 85, 247, .8);
+}
+
+.nodeCheck::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 4px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.6px 1.6px 0;
+  rotate: 45deg;
+}
+
+/* ── KNOuX core ─────────────────────────────────────────────────────────── */
+
+.coreColumn {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: stretch;
+}
+
+.core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 2px;
+}
+
+.coreHalo {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .82), rgba(216, 180, 254, .5) 36%, rgba(168, 85, 247, .26) 58%, transparent 72%);
+  filter: blur(9px);
+  animation: providerBreath 6s ease-in-out infinite;
+}
+
+.coreOrb {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 36% 26%, #ffffff, #fdf4ff 18%, #e9d5ff 34%, #c084fc 60%, #7e22ce 88%, #4c1d95 100%);
+  box-shadow: 0 0 34px rgba(237, 233, 254, .95), 0 0 70px rgba(192, 132, 252, .7), 0 0 120px rgba(168, 85, 247, .45), inset 0 0 18px rgba(255, 255, 255, .75);
+}
+
+.coreOrb svg {
+  width: 23px;
+  height: 38px;
+}
+
+.coreOrb svg path {
+  fill: #2a0d4d;
+  opacity: .9;
+}
+
+.coreLabel {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  translate: -50% 0;
+  width: 140px;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.25;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #f3e8ff;
+  text-shadow: 0 0 12px rgba(216, 180, 254, .9), 0 0 22px rgba(168, 85, 247, .6);
+}
+
+/* ── centre dossier ─────────────────────────────────────────────────────── */
+
+.dossier {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 7px;
+  padding: 10px 13px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(192, 132, 252, .42);
+  background: linear-gradient(158deg, rgba(45, 22, 78, .86), rgba(13, 8, 25, .93));
+  box-shadow: 0 26px 64px rgba(0, 0, 0, .5), 0 0 44px rgba(147, 51, 234, .26), inset 0 0 44px rgba(192, 132, 252, .07);
+  backdrop-filter: blur(9px);
+}
+
+.dossierHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.dossierBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 254, .4);
+  background: radial-gradient(circle at 38% 30%, rgba(72, 40, 120, .95), rgba(14, 8, 28, .95));
+  box-shadow: inset 0 0 12px rgba(192, 132, 252, .28);
+}
+
+.dossierLogo {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.dossierLogo[data-mark='openai'],
+.dossierLogo[data-mark='ollama'] {
+  filter: invert(1) brightness(1.12);
+}
+
+.dossierIdentity {
+  min-width: 0;
+}
+
+.dossierTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dossierTags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dossierTags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .4);
+  color: #e4d3ff;
+  background: rgba(126, 34, 206, .28);
+}
+
+.dossierTags span[data-tone='verified'] {
+  border-color: rgba(134, 239, 172, .34);
+  color: #c7f9dd;
+  background: rgba(20, 83, 45, .34);
+}
+
+.dossierTags .glyph {
+  width: 10px;
+  height: 10px;
+}
+
+.dossierIdentity h2 {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: #f6ecff;
+}
+
+.dossierIdentity small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.dossierState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, .35);
+  background: rgba(15, 23, 42, .6);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.dossierState i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex: none;
+}
+
+.dossierState[data-state='connected'] {
+  color: #a7f3c6;
+  border-color: rgba(134, 239, 172, .45);
+  background: rgba(20, 83, 45, .45);
+}
+
+.dossierState[data-state='connected'] i {
+  background: #86efac;
+  box-shadow: 0 0 8px #86efac;
+}
+
+.dossierGetApi {
+  min-height: 30px;
+  padding: 5px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(233, 213, 255, .55);
+  background: linear-gradient(140deg, #7e22ce, #a855f7);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(168, 85, 247, .45);
+  white-space: nowrap;
+}
+
+.dossierTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(168, 85, 247, .2);
+}
+
+.dossierTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 25px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c3b0e4;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.dossierTabs button:hover {
+  color: #f1e6ff;
+}
+
+.dossierTabs button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .5);
+}
+
+.dossierBody {
+  min-height: 0;
+}
+
+.dossierGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+/* The reference gives "Provider details" the full height of the left dossier
+   column, beside the stacked Connection & Access and Routing & Fallback
+   cards. */
+.dossierGrid > :first-child {
+  grid-row: span 2;
+  align-self: stretch;
+}
+
+.card {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 8px 10px 9px;
+  border-radius: 11px;
+  border: 1px solid rgba(168, 85, 247, .24);
+  background: linear-gradient(160deg, rgba(38, 18, 66, .62), rgba(13, 8, 25, .62));
+  position: relative;
+  overflow: hidden;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f0e4ff;
+}
+
+.card h3 .glyph {
+  width: 12px;
+  height: 12px;
+}
+
+/* The reference gives "Provider details" a lit wave band beside its title. */
+.cardHero {
+  padding-top: 0;
+}
+
+.cardHero h3 {
+  position: relative;
+  z-index: 1;
+  padding: 9px 10px 0;
+}
+
+.cardArt {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 68%;
+  height: 68px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 72% at 66% 86%, rgba(147, 51, 234, .40), transparent 68%),
+    radial-gradient(ellipse 44% 58% at 88% 38%, rgba(216, 180, 254, .22), transparent 72%);
+}
+
+.cardArt svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cardArt path {
+  fill: none;
+  stroke: url(#provider-card-wave);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cardHero .facts,
+.cardHero .capabilities {
+  position: relative;
+  z-index: 1;
+}
+
+/* The reference sets the fact rows below the lit wave band. */
+.cardHero .facts {
+  margin-top: 46px;
+}
+
+.facts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.facts dt {
+  font-size: 9px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #ece2f8;
+  overflow-wrap: anywhere;
+}
+
+.facts dd[data-state='connected'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6ee7b7;
+}
+
+.facts dd[data-state='connected']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 7px #34d399;
+}
+
+.capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+}
+
+.capabilities span {
+  font-size: 9px;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .35);
+  background: rgba(126, 34, 206, .22);
+  color: #e4d3ff;
+}
+
+.dossierLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d8b4fe;
+  font-size: 10px;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.note {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, .16);
+  background: rgba(15, 8, 28, .58);
+}
+
+.rows strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ece2f8;
+}
+
+.rows small {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+.rowMeta {
+  font-size: 9.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.dossierStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dossierStats > div {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 1px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 85, 247, .26);
+  background: linear-gradient(150deg, rgba(52, 25, 92, .68), rgba(15, 8, 28, .72));
+}
+
+.dossierStats > div::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, rgba(216, 180, 254, .5) 0 2px, transparent 2px 7px);
+  opacity: .18;
+  mask-image: linear-gradient(180deg, transparent, #000);
+}
+
+.dossierStats small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.dossierStats small .glyph {
+  width: 11px;
+  height: 11px;
+}
+
+.dossierStats strong {
+  font-size: 15px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #f6ecff;
+}
+
+.dossierStats span {
+  font-size: 8.5px;
+  color: var(--dim);
+}
+
+/* The reference draws the remaining quota as a filled meter under the number.
+   The fill is the measured percentage, so it is never drawn for an unknown
+   limit. */
+.meter {
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, .22);
+  overflow: hidden;
+}
+
+.meter > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a855f7, #6ee7b7);
+}
+
+.dossierActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dossierActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(192, 132, 252, .38);
+  background: linear-gradient(140deg, rgba(91, 33, 182, .78), rgba(35, 16, 62, .82));
+  color: #efe4fb;
+  font-size: 10px;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.dossierActions button .glyph {
+  width: 12px;
+  height: 12px;
+}
+
+.dossierActions button:hover:not(:disabled) {
+  border-color: #e9d5ff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .4);
+}
+
+.dossierActions button:first-child {
+  background: linear-gradient(140deg, #7e22ce, #a855f7);
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .5);
+}
+
+.dossierActions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.dossierEmpty {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  text-align: center;
+  padding: 34px 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(192, 132, 252, .35);
+  background: rgba(16, 9, 32, .58);
+}
+
+.dossierEmpty h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #f0e4ff;
+}
+
+.dossierEmpty p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.more {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(192, 132, 252, .38);
+  background: rgba(20, 11, 38, .55);
+  color: #d8c6f2;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.more small {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+/* ── engine rail ────────────────────────────────────────────────────────── */
+
+.engineRail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 30px);
+  flex-wrap: wrap;
+  /* The floating Sentinel companion is docked to the lower-right of the
+     viewport. The rail reserves that corner so its last measured stat is
+     never hidden behind it. */
+  padding: 9px clamp(104px, 7vw, 148px) 9px clamp(14px, 2vw, 34px);
+  border-top: 1px solid rgba(168, 85, 247, .22);
+  background: linear-gradient(180deg, rgba(12, 7, 24, .25), rgba(12, 7, 24, .8));
+}
+
+.engineRailTitle {
+  display: grid;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.engineRailTitle strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0e4ff;
+}
+
+.engineRailTitle small {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+.engineStat {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 2px 7px;
+  font-size: 11px;
+  color: #efe4fb;
+}
+
+.engineStat i {
+  grid-row: span 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.engineStat i[data-tone='ok'] {
+  background: #86efac;
+  box-shadow: 0 0 9px #86efac99;
+}
+
+.engineStat i[data-tone='idle'] {
+  background: #94a3b8;
+}
+
+.engineStat i[data-tone='route'] {
+  background: #d8b4fe;
+  box-shadow: 0 0 9px #d8b4fe88;
+}
+
+.engineStat small {
+  grid-column: 2;
+  font-size: 9px;
+  color: var(--dim);
+}
+
+/* ── motion control ─────────────────────────────────────────────────────── */
+
+.motionControl {
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  right: 10px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .3);
+  background: rgba(20, 11, 38, .72);
+  color: var(--muted);
+  font-size: 9.5px;
+  cursor: pointer;
+}
+
+.motionControl:hover {
+  border-color: rgba(216, 180, 254, .6);
+  color: #f1e6ff;
+}
+
+/* ── responsive ─────────────────────────────────────────────────────────── */
+
+/* The workspace stage is narrower than the window because the sidebar keeps a
+   fixed column, so the title band reflows on the container width instead of
+   on the viewport width. Below this width the engine card and the source
+   chips move under the title rather than squeezing it. */
+@container (max-width: 1180px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .headerAside {
+    justify-items: start;
+  }
+
+  .chips {
+    justify-content: flex-start;
+  }
+}
+
+@container (max-width: 900px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .tools {
+    justify-content: space-between;
+  }
+
+  .searchField {
+    flex: 1;
+  }
+
+  .searchField input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1179px) {
+  .stage {
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2.2fr);
+    grid-template-areas:
+      'left core'
+      'right right';
+  }
+
+  .stage > :nth-child(3) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+    gap: 8px;
+    align-content: start;
+  }
+
+  .stage > :nth-child(3) .node:first-child {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .stage > :nth-child(1) .node:first-child {
+    width: 80%;
+    margin-left: 20%;
+  }
+}
+
+@media (max-width: 860px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 26px;
+  }
+
+  .headerAside {
+    justify-items: start;
+  }
+
+  .chips {
+    justify-content: flex-start;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .tools {
+    justify-content: space-between;
+  }
+
+  .searchField {
+    flex: 1;
+  }
+
+  .searchField input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 719px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'core'
+      'left'
+      'right';
+  }
+
+  .stage > :nth-child(1) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+    gap: 8px;
+    align-content: start;
+  }
+
+  .stage > :nth-child(1) .node:first-child {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .core {
+    width: 78px;
+    height: 78px;
+  }
+
+  .coreOrb {
+    width: 54px;
+    height: 54px;
+  }
+
+  .dossierHead {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .dossierState,
+  .dossierGetApi {
+    grid-column: span 1;
+  }
+
+  .dossierStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 620px) {
+  .dossierGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dossierGrid > :first-child {
+    grid-row: auto;
+  }
+}
+
+/* ── motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes providerTwinkle {
+  from { opacity: .34; }
+  to { opacity: .68; }
+}
+
+@keyframes providerBreath {
+  0%, 100% { opacity: .6; transform: scale(.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.hero[data-paused='true'] *,
+.hero[data-motion-active='false'] * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .coreHalo {
+    animation: none !important;
+  }
+
+  .hero * {
+    transition-duration: .01ms !important;
+  }
+}
+
+:global([data-cosmic-reduced]) .stars,
+:global([data-cosmic-reduced]) .coreHalo {
+  animation: none !important;
+}
+
+/* ── provider authentication receipt ────────────────────────────────────── */
 
 .authFeedback {
   position: fixed;
@@ -830,7 +1555,7 @@
   position: absolute;
   left: 50%;
   bottom: 12%;
-  transform: translate(-50%, 0);
+  translate: -50% 0;
   max-width: calc(100% - 32px);
   width: max-content;
   padding: 14px 24px;
@@ -855,28 +1580,6 @@
   color: #d4c3ed;
 }
 
-/* ── motion ─────────────────────────────────────────────────────────────── */
-
-@keyframes providerBreath {
-  0%, 100% { opacity: .58; transform: scale(.97); }
-  50% { opacity: 1; transform: scale(1.04); }
-}
-
-@keyframes providerFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes providerTwinkle {
-  0% { opacity: .5; }
-  100% { opacity: .92; }
-}
-
-@keyframes providerSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
 @keyframes authBolt {
   0% { opacity: 0; }
   12% { opacity: .95; }
@@ -884,251 +1587,14 @@
 }
 
 @keyframes authReceiptIn {
-  from { opacity: 0; transform: translate(-50%, 8px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-
-.hero[data-paused='true'] .cosmicStars,
-.hero[data-paused='true'] .coreGlow,
-.hero[data-paused='true'] .cosmicGlow,
-.hero[data-paused='true'] .orbitStage::before {
-  animation-play-state: paused;
+  from { opacity: 0; translate: -50% 8px; }
+  to { opacity: 1; translate: -50% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cosmicStars,
-  .coreGlow,
-  .cosmicGlow,
-  .mark,
-  .orbitStage::before {
-    animation: none !important;
-  }
-  .hero .orbitNode,
-  .hero .instrumentBtn,
-  .hero .contextBtn,
-  .hero .getApi {
-    transition: none !important;
-  }
+  .authFeedback > svg { display: none; }
+  .authReceipt { animation: none; }
 }
 
-:global([data-cosmic-reduced]) .cosmicStars,
-:global([data-cosmic-reduced]) .coreGlow,
-:global([data-cosmic-reduced]) .cosmicGlow,
-:global([data-cosmic-reduced]) .mark,
-:global([data-cosmic-reduced]) .orbitStage::before {
-  animation: none !important;
-}
-
-:global([data-cosmic-reduced]) .authFeedback > svg {
-  display: none;
-}
-
-:global([data-cosmic-reduced]) .authReceipt {
-  animation: none;
-}
-
-/* ── shell chrome ───────────────────────────────────────────────────────── */
-
-/* Below 1025px the workspace keeps its 58px top bar, so the poster starts
-   underneath it and still ends exactly at the fold. */
-@media (max-width: 1024px) {
-  .hero {
-    height: calc(100svh - 58px);
-  }
-}
-
-/* Portrait and tablet aspects: lift the constellation so the title, the hub
-   orb and the instrument read as one composed poster instead of drifting
-   apart, and give the instrument card more room for its facts. */
-@media (min-width: 651px) and (max-aspect-ratio: 1.35) {
-  .hero {
-    --orbit-shift: -5%;
-  }
-
-  .hero .title {
-    top: 11cqh;
-  }
-
-  .instrument {
-    padding: clamp(14px, 2.4cqw, 20px);
-    gap: 12px;
-  }
-
-  .instrumentMark {
-    width: clamp(40px, 6cqw, 54px);
-    height: clamp(40px, 6cqw, 54px);
-  }
-
-  .instrumentFacts div {
-    padding: 4px 9px;
-    gap: 6px;
-  }
-}
-
-/* ── compact layout ─────────────────────────────────────────────────────── */
-
-@media (max-width: 650px) {
-  .hero {
-    height: auto;
-    min-height: 0;
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 22px 16px 34px;
-    --hub: 92px;
-    --card-w: 100%;
-    --card-h: auto;
-    --pill-w: 100%;
-  }
-
-  .hero .brand,
-  .hero .title,
-  .core,
-  .instrument,
-  .contextPanel,
-  .hero .getApi {
-    position: static;
-    inset: auto;
-    transform: none;
-    width: 100%;
-  }
-
-  .hero .brand {
-    order: 1;
-    justify-content: center;
-    width: max-content;
-  }
-
-  .hero .title {
-    order: 2;
-    padding: 0;
-  }
-
-  .hero .title h1 {
-    font-size: clamp(25px, 7cqw, 34px) !important;
-  }
-
-  .hero .title p {
-    margin-top: 8px !important;
-    font-size: 11px !important;
-    letter-spacing: .1em;
-  }
-
-  .orbitStage {
-    order: 3;
-    position: static;
-    inset: auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-    pointer-events: auto;
-  }
-
-  .orbitRingOuter,
-  .orbitRingMiddle,
-  .orbitRingInner,
-  .orbitStage::before {
-    display: none;
-  }
-
-  .core {
-    order: 0;
-    grid-column: 1 / -1;
-    position: relative;
-    inset: auto;
-    transform: none;
-    width: var(--hub);
-    height: var(--hub);
-    justify-self: center;
-    margin: 4px 0 2px;
-  }
-
-  .coreLabel {
-    bottom: -10%;
-  }
-
-  .nodeWrapper {
-    position: static;
-    transform: none;
-  }
-
-  .hero .orbitNode {
-    width: 100%;
-    min-height: 58px !important;
-    padding: 8px 6px !important;
-  }
-
-  .nodeMark {
-    width: 30px;
-    height: 30px;
-  }
-
-  .instrument {
-    order: 4;
-    height: auto;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: 14px;
-    padding: 18px;
-  }
-
-  .instrumentLabel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .instrumentStatus {
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: start;
-  }
-
-  .instrumentActions {
-    width: 100%;
-  }
-
-  .hero .instrumentBtn {
-    flex: 1 1 auto;
-  }
-
-  .contextPanel {
-    order: 5;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 16px;
-  }
-
-  .contextHead {
-    flex-wrap: wrap;
-    gap: 4px 12px;
-  }
-
-  .contextLine,
-  .contextActions,
-  .contextNote {
-    grid-column: 1;
-    grid-row: auto;
-  }
-
-  .contextActions {
-    flex-wrap: wrap;
-  }
-
-  .hero .getApi {
-    order: 6;
-    justify-content: center;
-    margin-top: 2px;
-  }
-
-  .hero:has(.contextPanel) .getApi {
-    left: auto;
-    right: auto;
-    margin-inline: auto;
-  }
-
-  .hero .motionControl {
-    display: none;
-  }
-}
+:global([data-cosmic-reduced]) .authFeedback > svg { display: none; }
+:global([data-cosmic-reduced]) .authReceipt { animation: none; }
