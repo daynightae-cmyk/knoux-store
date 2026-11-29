@@ -1,456 +1,1600 @@
-.hero{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:3/2;min-height:0;background:#07050e url('/creative/build-v3-providers.webp') center center/100% 100% no-repeat;color:#fff;font-family:Arial,Helvetica,sans-serif;container-type:inline-size}
-.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 57%,#8450d329,transparent 39%),radial-gradient(ellipse at 50% 89%,#ba83ff44,transparent 22%);pointer-events:none}
-.planet{position:absolute;z-index:-1;right:-8%;top:-34%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 72% 20%,#0d091b 45%,#272042 78%,#9668d7 99%);box-shadow:-3px 4px 13px #a976f8,0 0 42px #7d4dc44d;opacity:.7}
-.brand{position:absolute;top:4.1%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.1cqw;color:white!important;text-decoration:none!important;white-space:nowrap;font-size:2.6cqw;letter-spacing:.04em}
-.brand i{width:.9cqw;height:.9cqw;border-radius:50%;background:white;box-shadow:0 0 16px 5px #b57aff}.brand span{font-size:1.5cqw;letter-spacing:.3em}
-.title{position:absolute;top:11%;left:0;right:0;text-align:center;z-index:2}.title h1{font-size:4.35cqw!important;font-weight:400;letter-spacing:-.04em;line-height:1.12;margin:0!important;color:white}.title p{font-size:2.15cqw!important;letter-spacing:.15em;margin:.4cqw 0!important;color:#e3d5f7!important;line-height:1.3!important}
-.orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.15cqw;background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;color:white;font-size:1.28cqw!important;white-space:nowrap;z-index:4;font-weight:400}
-.node .sphere{width:5.65cqw;height:5.65cqw;border:1px solid #d9b8ff;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 28%,#34234b,#120e25 75%);box-shadow:inset 0 0 1.15cqw #bc8cff91,0 0 1.25cqw #a46cfd51;transition:box-shadow .2s,scale .2s}
-.node .sphere img{width:53%;height:53%;object-fit:contain}.node .sphere img[src*="openai"],.node .sphere img[src*="qwen"]{filter:invert(1)}.sphere b{font-size:2.2cqw;line-height:1}.sphere b[data-provider="groq"]{color:#ff6b57;font-size:1.8cqw}.node:is(:hover,:focus-visible) .sphere{scale:1.1;box-shadow:inset 0 0 1.5cqw #c69cff,0 0 2cqw #bd88ff}.node:disabled{opacity:.55!important}
-.core{position:absolute;left:37.4%;top:42%;width:25%;height:31%;border:1.5px solid #d8b6ff;border-radius:2.6cqw;background:radial-gradient(ellipse at 50% 42%,#6c3da52d,transparent 67%),linear-gradient(150deg,#4f2f7874,#110d22d9 65%,#8b50d28c);box-shadow:inset 0 0 2.5cqw #be8cfc6b,0 0 2.2cqw #b78afc55;transform:perspective(900px) rotateX(9deg) rotateY(6deg);z-index:3}
-.mark{position:absolute;height:59%;width:44%;left:29%;top:11%;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 13px #b67cff);transform:rotate(6deg)}.coreLight{position:absolute;left:50%;top:45%;width:3%;aspect-ratio:1;background:#fff;border-radius:50%;box-shadow:0 0 1.5cqw .7cqw #f0baff,0 0 3.5cqw 1.25cqw #9d5fff}
-.coreLinks{position:absolute;bottom:3%;left:13%;width:74%;height:24%;border:1px solid #ab83df55;border-radius:1.5cqw;display:flex;align-items:center;background:#130d28aa}.hero .coreLinks button,.coreLinks a{width:50%;height:80%;display:grid;place-items:center;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important}.coreLinks a{border-left:1px solid #af8fe57d!important}.coreLinks svg{width:3.4cqw;height:3.4cqw;fill:none;stroke:#ecd7ff;stroke-width:2;filter:drop-shadow(0 0 7px #9e60ff)}
-.hero .getApi{position:absolute;top:79.2%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:1cqw;border:2px solid #f1caff!important;border-radius:4cqw!important;background:radial-gradient(ellipse,#523078,#211331)!important;box-shadow:inset 0 0 1cqw #d49bff,0 0 1.6cqw #c27bff!important;padding:.8cqw 3.3cqw!important;color:#fff;font-size:1.85cqw!important;font-weight:600;min-height:0!important;z-index:5}.getApi svg{width:2.2cqw;height:2.2cqw;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round}
-.leftPanel,.rightPanel,.lowerLeft,.lowerRight{position:absolute;border:1px solid #9a7cc76b;border-radius:1cqw;padding:1.1cqw;background:linear-gradient(145deg,#1a1326de,#0d0a17b3);box-shadow:inset 0 0 1.8cqw #bc8bff12;z-index:1;width:22%}.leftPanel{left:4%;top:19%;transform:perspective(650px) rotateY(24deg) rotateZ(8deg)}.rightPanel{right:4%;top:19%;transform:perspective(650px) rotateY(-24deg) rotateZ(-8deg)}.lowerLeft{left:4%;top:70%;transform:perspective(650px) rotateY(24deg) rotateZ(7deg);opacity:.65}.lowerRight{right:4%;top:70%;transform:perspective(650px) rotateY(-24deg) rotateZ(-7deg);opacity:.65}
-.hero .leftPanel button,.hero .rightPanel a{width:100%;display:flex;align-items:center;text-align:left;gap:.8cqw;color:#efebff;background:#2419366b!important;border:1px solid #a18ac833!important;border-radius:.55cqw!important;font-size:1.15cqw!important;padding:.4cqw .8cqw!important;min-height:0!important;text-decoration:none!important;margin:.25cqw 0;box-shadow:none!important}.hero .leftPanel button:first-child,.hero .rightPanel a{border:0!important;background:none!important;font-size:1.45cqw!important;margin-bottom:.8cqw}.leftPanel button span:nth-last-child(2){flex:1}.leftPanel img{width:1.5cqw;height:1.5cqw;object-fit:contain}.leftPanel img[src*="openai"]{filter:invert(1)}.skeleton{display:grid;gap:.9cqw;padding:.6cqw}.skeleton i{height:.4cqw;border-radius:10px;background:linear-gradient(90deg,#a088d063 0 15%,transparent 15% 22%,#a088d043 22% 49%,transparent 49% 60%,#a088d043 60% 81%,transparent 81% 88%,#a088d063 88%);opacity:.65}
-@media(max-width:650px){.hero{aspect-ratio:auto;min-height:540px;display:flex;flex-direction:column;align-items:center;padding:22px 10px 26px;background-size:cover}.brand{position:static;transform:none;font-size:24px;gap:8px}.brand span{font-size:12px}.brand i{width:8px;height:8px}.title{position:static;margin:14px 0 0}.title h1{font-size:clamp(25px,7cqw,44px)!important}.title p{font-size:12px!important;letter-spacing:.1em;margin-top:8px!important}.orbits,.leftPanel,.rightPanel,.lowerLeft,.lowerRight,.planet{display:none}.core{position:relative;order:1;left:auto;top:auto;width:124px;height:145px;margin:14px 0 12px;border-radius:16px;transform:none}.coreLinks svg{width:22px;height:22px}.hero .node{position:relative;left:auto;top:auto;transform:none;display:inline-flex;font-size:10px!important;gap:4px;white-space:normal;width:30%;min-height:56px!important}.node .sphere{width:38px;height:38px}.sphere b,.sphere b[data-provider="groq"]{font-size:14px}.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:center;gap:8px}.brand,.title,.core,.getApi{grid-column:1/-1}.hero .node{width:100%}.core{order:0;grid-row:3}.hero .getApi{position:static;transform:none;font-size:16px!important;padding:9px 30px!important;margin-top:10px;order:5}.getApi svg{width:20px;height:20px}}
-@media(prefers-reduced-motion:reduce){.node .sphere{transition:none}}
+/* ───────────────────────────────────────────────────────────────────────────
+   Provider Constellation
+   Reference: references/owner-curation-20261124/originals/
+              knoux_provider_constellation_dashboard.png  (PRIMARY)
+   Every shape below is drawn in CSS from live registry state. No reference
+   bitmap is pasted into the product, and no provider, model, price or
+   connection state is invented.
 
-/* Stable native hit targets, including the legacy workspace active transform. */
-.hero .node{transform:none!important;translate:-50% -39%;pointer-events:auto!important;touch-action:manipulation}
-.hero .node>*{pointer-events:none}
-.hero .getApi{transform:none!important;translate:-50% 0;pointer-events:auto!important}
-.hero .getApi svg{pointer-events:none}
-.hero .leftPanel button,.hero .coreLinks button{transform:none!important;pointer-events:auto!important}
-.hero .title h1{letter-spacing:-.015em;font-size:4.55cqw!important}
-.hero .title p{font-weight:400!important;letter-spacing:.15em}
-.hero .sphere{box-shadow:inset 0 0 1.2cqw #bc8cffb0,0 0 .9cqw #a46cfd8a;background:radial-gradient(circle at 35% 22%,#3e2b55,#110c22 72%)}
-.hero .node .sphere img{filter:brightness(1.18)}
-.hero .node .sphere img[src*="openai"]{filter:invert(1)}
-.hero .node .sphere img[src*="qwen"]{filter:invert(1) sepia(1) saturate(7) hue-rotate(225deg)}
-.hero .node .sphere img[src*="gemini"]{filter:none;opacity:0}
-.hero .node:has(img[src*="gemini"]) .sphere::after{content:'';position:absolute;width:3.2cqw;height:3.2cqw;background:conic-gradient(from 20deg,#ff946c,#f1d76e,#4aaef7,#657cf8,#ff946c);clip-path:polygon(50% 0,57% 25%,70% 40%,100% 50%,70% 60%,57% 75%,50% 100%,43% 75%,30% 60%,0 50%,30% 40%,43% 25%)}
-.hero .core{transform:perspective(900px) rotateX(-12deg) rotateY(5deg) rotateZ(2deg);box-shadow:inset 0 0 2.2cqw #be8cfca0,0 0 2cqw #b78afc77}
-.hero .mark{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px #b67cff)}
-.hero .planet{top:-42%;right:-7%;opacity:.55}
-.hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/creative/build-v3-providers.webp') center/100% 100% no-repeat;transform:scaleX(-1);mask-image:radial-gradient(ellipse at 15% 7%,#000 0,transparent 36%);opacity:.85}
-.hero .orbits{filter:drop-shadow(0 0 2px #ad81ef)}
-@media(min-width:651px) and (max-aspect-ratio:3/2){.hero{aspect-ratio:3/2}}
-@media(min-width:651px) and (min-aspect-ratio:3/2){.hero{aspect-ratio:auto;height:calc(100svh - 1px);min-height:480px}}
-@media(max-width:650px){.hero .title h1{font-size:clamp(25px,7cqw,44px)!important}.hero .node,.hero .getApi{translate:none}.hero .core{transform:none}.hero .node:has(img[src*="gemini"]) .sphere::after{width:22px;height:22px}}
+   The stylesheet is one coherent system:
+     sky · nebula · stars · orbitField   → the violet atmosphere
+     header · controls                   → the reference title band
+     stage · rail · core · dossier       → the orbital grammar + dossier
+     engineRail                          → the measured engine counts
+   ─────────────────────────────────────────────────────────────────────────── */
 
-.hero::before{mask-image:radial-gradient(ellipse at 85% 9%,#000 0,transparent 35%);opacity:.8}
-.hero .node{min-width:44px!important;min-height:44px!important}
-.hero .getApi{min-height:44px!important}
-.hero .mark{opacity:1;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px #c997ff) drop-shadow(0 0 10px #9b59ff)}
-.hero .coreLight{width:2%;left:49.5%;box-shadow:0 0 .6cqw .4cqw #fff,0 0 1.8cqw .7cqw #f0baff,0 0 3.5cqw 1.25cqw #9d5fff}
-.hero .coreLight::after,.hero .coreLight::before{position:absolute;content:'';left:50%;top:50%;width:9cqw;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%) rotate(-15deg);filter:drop-shadow(0 0 5px #b97bff)}
-.hero .coreLight::after{transform:translate(-50%,-50%) rotate(54deg);width:7cqw}
-.hero .leftPanel,.hero .rightPanel{box-shadow:inset 0 0 1.8cqw #bc8bff22,0 0 1cqw #8058c326}
-@media(max-width:650px){.hero .core{height:166px}.hero .coreLinks{height:44px}.hero .coreLinks button,.hero .coreLinks a{height:44px;min-width:44px!important}.hero .getApi{min-height:44px!important}}
-
-/* Choreography: one shared cycle, stable upright logos and a quiet optical pulse. */
-.hero .title h1{font-size:clamp(28px,3.25cqw,52px)!important;font-weight:450;letter-spacing:-.025em}
-.hero .title p{font-size:clamp(12px,1.35cqw,23px)!important;letter-spacing:.17em}
-.hero .brand{font-size:2cqw}.hero .brand span{font-size:1.12cqw}
-.hero .motionControl{position:absolute;z-index:8;right:2%;top:3%;font-size:11px!important;color:#ddd0f3;border:1px solid #a88bd64d!important;background:#171124bb!important;min-height:44px!important}
-.hero .sphere{display:grid;place-items:center;position:relative;aspect-ratio:1;flex:none;width:5.1cqw;height:5.1cqw}
-.hero .node .sphere img{width:52%;height:52%;object-fit:contain}
-.hero .node span:last-child{line-height:1.15;font-size:1.05cqw!important}
-.hero .core{top:41%;height:30%;transform:perspective(900px) rotateX(-12deg) rotateY(5deg) rotateZ(2deg)}
-.hero .getApi{top:86%}
-.hero .orbits g:first-of-type{opacity:.85}
-@keyframes providerJourney{from{offset-distance:var(--phase)}to{offset-distance:calc(var(--phase) + 100%)}}
-@keyframes providerBreath{0%,100%{opacity:.62}50%{opacity:1}}
-@keyframes providerFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-@keyframes providerStars{0%,100%{opacity:.42}50%{opacity:.86}}
-@media(min-width:651px) and (prefers-reduced-motion:no-preference){
- @supports(offset-path:ellipse(32% 25% at 50% 52%)){
-  .hero .node{left:0;top:0;translate:none;offset-path:ellipse(32% 25% at 50% 52%);offset-rotate:0deg;offset-anchor:50% 39%;offset-distance:var(--phase);animation:providerJourney 94s linear infinite;pointer-events:auto!important}
-  .hero:has(.node:hover,.node:focus-visible,.leftPanel:hover,.rightPanel:hover,.coreLinks:hover) .node{animation-play-state:paused}
- }
- .hero .core{animation:providerFloat 6s ease-in-out infinite}
- .hero .coreLight,.hero .mark,.hero .orbits circle,.hero .brand i{animation:providerBreath 6s ease-in-out infinite}
- .hero::before,.hero::after{animation:providerStars 6s ease-in-out infinite}
- .hero[data-paused=true] *,.hero[data-motion-active=false] *,.hero[data-paused=true]::before,.hero[data-paused=true]::after,.hero[data-motion-active=false]::before,.hero[data-motion-active=false]::after{animation-play-state:paused!important}
- :global([data-cosmic-reduced]) .hero *,:global([data-cosmic-reduced]) .hero::before,:global([data-cosmic-reduced]) .hero::after{animation:none!important}
+.hero {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: max(100%, 640px);
+  overflow: hidden;
+  color: #e9def7;
+  background: #07050e;
+  font-family: var(--sans, Arial, Helvetica, sans-serif);
+  --line: rgba(196, 164, 255, .22);
+  --panel: rgba(23, 13, 42, .78);
+  --violet: #a855f7;
+  --violet-soft: #c084fc;
+  --muted: #b9a7d6;
+  --dim: #a99bc4;
 }
-@media(max-width:650px){
- .hero .title h1{font-size:clamp(25px,7cqw,38px)!important}
- .hero .brand{font-size:21px}.hero .brand span{font-size:11px}
- .hero .core{top:auto;height:166px;transform:none}
- .hero .sphere{width:40px;height:40px}
- .hero .node span:last-child{font-size:11px!important}
- .hero .motionControl{display:none}
-}
-.authFeedback{position:fixed;inset:0;z-index:1000;pointer-events:none;display:grid;place-items:center}
-.authFeedback>svg{position:absolute;inset:0;width:100%;height:100%;animation:authBolt 1.45s ease-out both}
-.boltHalo{stroke:#a16aff;stroke-width:13;filter:blur(7px)}.boltLine{stroke:#f6e9ff;stroke-width:3.5;filter:drop-shadow(0 0 9px #a16aff)}
-.authReceipt{position:absolute;left:50%;bottom:12%;translate:-50% 0;max-width:calc(100% - 32px);width:max-content;padding:14px 24px;border:1px solid #bda0ff;border-radius:16px;background:#100c20f2;box-shadow:0 0 32px #8750ca88;color:#fff;display:grid;gap:6px;text-align:center;animation:authReceiptIn .5s ease-out both}
-.authReceipt strong{font-size:21px;font-weight:550}.authReceipt span{font-size:12px;color:#d4c3ed}
-@keyframes authBolt{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
-@keyframes authReceiptIn{from{opacity:0;translate:-50% 8px}to{opacity:1;translate:-50% 0}}
-@media(prefers-reduced-motion:reduce){.authFeedback>svg{display:none}.authReceipt{animation:none}}
-:global([data-cosmic-reduced]) .authFeedback>svg{display:none}:global([data-cosmic-reduced]) .authReceipt{animation:none}
 
-/* Converged provider hero: UniversalProviderEngine visual design integrated with real provider state */
+/* ── atmosphere ─────────────────────────────────────────────────────────── */
 
-/* Cosmic background */
-.cosmicBg {
+.sky,
+.nebula,
+.stars,
+.orbitField {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(circle at 50% 0%, #1a0b2e 0%, #0a0515 60%, #05030a 100%);
   pointer-events: none;
-}
-.cosmicStars {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.6;
-  background-image: radial-gradient(white, white 1px, transparent 1px);
-  background-size: 40px 40px;
-  background-position: 0 0, 20px 20px;
-  animation: twinkle 6s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-.cosmicPlanet {
-  position: absolute;
-  right: -140px;
-  bottom: -180px;
-  z-index: 1;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #6d28d9 0%, #4c1d95 45%, transparent 70%);
-  box-shadow: 0 0 120px rgba(139, 92, 246, 0.35), inset 0 0 60px rgba(255, 255, 255, 0.08);
-  opacity: 0.55;
-  animation: planetFloat 10s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-.cosmicGlow {
-  position: absolute;
-  top: -200px;
-  left: 50%;
-  z-index: 1;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 60%);
-  filter: blur(60px);
-  animation: glowPulse 8s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-@keyframes twinkle {
-  from { opacity: 0.4; }
-  to { opacity: 0.85; }
-}
-@keyframes planetFloat {
-  from { transform: translate(0, 0) scale(1); opacity: 0.5; }
-  to { transform: translate(30px, -30px) scale(1.05); opacity: 0.7; }
-}
-@keyframes glowPulse {
-  from { opacity: 0.4; transform: translate(-50%, 0) scale(1); }
-  to { opacity: 0.85; transform: translate(-50%, 0) scale(1.12); }
 }
 
-/* Orbit stage with CSS rings and orbiting nodes */
-.orbitStage {
+.sky {
+  background:
+    radial-gradient(ellipse 58% 44% at 50% 106%, rgba(109, 40, 217, .40), transparent 64%),
+    radial-gradient(ellipse 44% 40% at 16% 6%, rgba(126, 34, 206, .26), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 88% 10%, rgba(59, 7, 100, .52), transparent 66%),
+    linear-gradient(180deg, #0a0618 0%, #07050e 44%, #0b0619 100%);
+}
+
+.nebula {
+  inset: -14%;
+  background:
+    radial-gradient(ellipse 32% 24% at 28% 62%, rgba(168, 85, 247, .30), transparent 72%),
+    radial-gradient(ellipse 28% 22% at 76% 40%, rgba(192, 132, 252, .26), transparent 74%),
+    radial-gradient(ellipse 48% 28% at 50% 98%, rgba(147, 51, 234, .34), transparent 72%);
+  filter: blur(18px);
+}
+
+.stars {
+  opacity: .62;
+  background-image:
+    radial-gradient(rgba(238, 225, 255, .65) .7px, transparent .8px),
+    radial-gradient(rgba(196, 164, 255, .48) .6px, transparent .7px);
+  background-size: 54px 54px, 31px 31px;
+  background-position: 0 0, 17px 23px;
+  animation: providerTwinkle 7s ease-in-out infinite alternate;
+}
+
+.orbitField {
+  inset: auto;
+  left: 50%;
+  top: 52%;
+  translate: -50% -50%;
+  width: min(1280px, 97%);
+  aspect-ratio: 2.4 / 1;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 254, .34);
+  box-shadow: 0 0 80px rgba(147, 51, 234, .28), inset 0 0 90px rgba(168, 85, 247, .12);
+}
+
+.orbitField::before,
+.orbitField::after {
+  content: '';
   position: absolute;
-  inset: 0;
+  inset: 9%;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 254, .2);
+}
+
+.orbitField::after {
+  inset: 21%;
+  border-color: rgba(216, 180, 254, .15);
+}
+
+/* ── title band ─────────────────────────────────────────────────────────── */
+
+.header {
+  position: relative;
   z-index: 2;
   display: grid;
-  place-items: center;
-  min-height: 420px;
-}
-.orbitRingOuter, .orbitRingMiddle, .orbitRingInner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border: 1px solid rgba(196, 181, 253, 0.14);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.orbitRingOuter { width: 72%; height: 72%; animation: ringSpin 44s linear infinite; }
-.orbitRingMiddle { width: 52%; height: 52%; animation: ringSpin 30s linear infinite reverse; }
-.orbitRingInner { width: 34%; height: 34%; animation: ringSpin 20s linear infinite; }
-@keyframes ringSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px clamp(14px, 1.6vw, 30px);
+  padding: 20px clamp(14px, 2vw, 34px) 8px;
 }
 
-/* Central core mark */
-.core {
-  position: relative;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, rgba(201, 151, 255, 0.35), transparent 55%);
-  box-shadow: 0 0 45px rgba(139, 92, 246, 0.25), inset 0 0 24px rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(196, 181, 253, 0.25);
-  animation: coreBreathe 5s ease-in-out infinite;
-}
-.coreGlow {
-  position: absolute;
-  inset: -14px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent, #a78bfa, transparent);
-  opacity: 0.5;
-  animation: coreSpin 3s linear infinite;
-  pointer-events: none;
-}
-.coreMark {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #0b0815;
-  border: 1px solid rgba(196, 181, 253, 0.35);
-  display: grid;
-  place-items: center;
-  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.08);
-}
-.coreMark svg { width: 46px; height: 46px; animation: coreIconFloat 5s ease-in-out infinite; }
-.coreLabel {
-  position: absolute;
-  bottom: -22px;
-  font-size: 11px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: #a78bfa;
-  font-weight: 700;
-}
-@keyframes coreSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes coreBreathe {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 45px rgba(139, 92, 246, 0.25); }
-  50% { transform: scale(1.04); box-shadow: 0 0 65px rgba(196, 181, 253, 0.35); }
-}
-@keyframes coreIconFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-4px) rotate(2deg); }
+.headerMain {
+  min-width: 0;
 }
 
-/* Orbiting nodes: .nodeWrapper places each node once around the ellipse from
-   its inline --x/--y. Positional animation is deliberately absent here:
-   a node that travels cannot be clicked reliably by pointer, keyboard or an
-   assistive user, and this file has no separate reduced-motion fallback for
-   it. Emphasis stays on hover/focus instead. */
-.nodeWrapper {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  z-index: 4;
-}
-.orbitNode {
-  position: relative;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: rgba(15, 8, 24, 0.7);
-  border: 1px solid rgba(196, 181, 253, 0.28);
+.titleRow {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The reference draws the KNOuX glyph beside the title as a small violet
+   constellation mark. */
+.titleMark {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 180, 254, .34);
+  background: radial-gradient(circle at 50% 42%, rgba(168, 85, 247, .5), rgba(14, 8, 28, .9) 68%);
+  box-shadow: 0 0 22px rgba(168, 85, 247, .5), inset 0 0 14px rgba(216, 180, 254, .24);
+}
+
+.titleMark svg {
+  width: 20px;
+  height: 32px;
+}
+
+.titleMark svg path {
+  fill: #f3e8ff;
+  opacity: .92;
+}
+
+.crumb {
+  margin: 0 0 6px;
+  font: 10px/1.4 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #9b8bb8;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--serif, Georgia, 'Times New Roman', serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(20px, 1.9vw, 29px);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+  color: #f6ecff;
+  text-shadow: 0 0 28px rgba(168, 85, 247, .45);
+  /* The reference sets the title on one line; the narrow column beside the
+     engine card would otherwise break it in two. */
+  white-space: nowrap;
+}
+
+.lede {
+  margin: 4px 0 0;
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+.headerAside {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 28px);
+}
+
+.engineCard {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(192, 132, 252, .42);
+  background: linear-gradient(135deg, rgba(91, 33, 182, .58), rgba(24, 10, 46, .74));
+  box-shadow: 0 0 22px rgba(147, 51, 234, .28), inset 0 0 18px rgba(192, 132, 252, .12);
+}
+
+.engineGlyph {
+  font-size: 15px;
+  line-height: 1;
+  color: #e9d5ff;
+  text-shadow: 0 0 10px rgba(216, 180, 254, .85);
+}
+
+.engineCard strong {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f3e8ff;
+}
+
+.engineCard small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  display: flex;
   align-items: center;
   gap: 6px;
-  justify-content: center;
-  padding: 6px;
-  color: #f3e8ff;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-decoration: none;
+  line-height: 1.25;
+  color: #cbb9e4;
+  white-space: nowrap;
+}
+
+.chips li .glyph {
+  width: 15px;
+  height: 15px;
+  color: #d8b4fe;
+}
+
+.chips li span {
+  display: grid;
+  gap: 1px;
+}
+
+.chips li small {
+  font-size: 8.5px;
+  color: #9b8bb8;
+}
+
+.chips b {
+  color: #fff;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+/* ── workspace bar ──────────────────────────────────────────────────────── */
+
+.controls {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 0 clamp(14px, 2vw, 34px) 10px;
+}
+
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sections button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(192, 132, 252, .3);
+  background: rgba(38, 18, 66, .5);
+  color: #d6c6ec;
+  font: 10.5px/1.2 var(--sans, Arial, Helvetica, sans-serif);
   cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 24px rgba(0, 0, 0, 0.5);
+  transition: background .2s, color .2s, border-color .2s;
 }
-.orbitNode:hover, .orbitNode.active {
-  transform: scale(1.18);
-  border-color: #c4b5fd;
-  box-shadow: 0 0 40px rgba(196, 181, 253, 0.45), 0 0 14px rgba(255, 255, 255, 0.1);
-  z-index: 15;
-  background: rgba(196, 181, 253, 0.14);
+
+.sections button:hover {
+  border-color: rgba(216, 180, 254, .6);
+  color: #f1e6ff;
 }
-.orbitNode:disabled { opacity: 0.55; cursor: not-allowed; }
-.nodeMark {
+
+.sections button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 16px rgba(168, 85, 247, .55);
+}
+
+/* The reference draws every workspace control with a line glyph. */
+.glyph {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .82;
+}
+
+.sections button[aria-pressed='true'] .glyph,
+.dossierTabs button[aria-pressed='true'] .glyph {
+  opacity: 1;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchField {
+  position: relative;
+  display: block;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: #b9a7d6;
+}
+
+.searchIcon svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.searchField input {
+  width: clamp(132px, 14vw, 226px);
+  min-height: 32px;
+  padding: 6px 12px 6px 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(192, 132, 252, .34);
+  background: rgba(16, 9, 32, .74);
+  color: #ece2f8;
+  font-size: 11px;
+}
+
+.searchField input::placeholder {
+  color: #9b8bb8;
+}
+
+.tool {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 1px solid rgba(192, 132, 252, .34);
+  background: rgba(26, 14, 48, .74);
+  color: #ddc9f6;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, box-shadow .2s;
+}
+
+.tool .glyph {
+  width: 15px;
+  height: 15px;
+}
+
+.tool:hover {
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .45);
+}
+
+.modeSwitch {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 132, 252, .3);
+  background: rgba(16, 9, 32, .6);
+}
+
+.modeSwitch button {
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #c3b0e4;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.modeSwitch button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, .5);
+}
+
+/* ── orbital stage ──────────────────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(168px, 1fr) minmax(0, 2.35fr) minmax(168px, 1fr);
+  grid-template-areas: 'left core right';
+  gap: clamp(10px, 1.4vw, 26px);
+  align-items: start;
+  padding: 0 clamp(14px, 2vw, 34px) 16px;
+  min-height: 0;
+}
+
+.stage > :nth-child(1) { grid-area: left; }
+.stage > :nth-child(2) { grid-area: core; }
+.stage > :nth-child(3) { grid-area: right; }
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+/* The reference orbit leans inward at the top: the first node on each arc
+   tucks toward the dossier, the rest fan out to the frame edge. The first
+   left node is the widest of the arc so its full provider name is legible. */
+.stage > :nth-child(1) .node:first-child {
+  width: 80%;
+  margin-left: 20%;
+}
+
+.stage > :nth-child(3) .node:first-child {
+  width: 66%;
+  margin-right: 34%;
+}
+
+.node {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 58px;
+  padding: 9px 14px 9px 9px;
+  border-radius: 16px;
+  border: 1px solid rgba(192, 132, 252, .34);
+  background: linear-gradient(115deg, rgba(48, 26, 82, .88), rgba(18, 10, 34, .88));
+  box-shadow: 0 0 18px rgba(124, 58, 237, .22), inset 0 0 16px rgba(192, 132, 252, .08);
+  color: #e9def7;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background .2s, opacity .2s;
+}
+
+.node:hover {
+  border-color: rgba(233, 213, 255, .7);
+  box-shadow: 0 0 26px rgba(168, 85, 247, .45);
+}
+
+.node[aria-pressed='true'] {
+  border-color: #e9d5ff;
+  background: linear-gradient(115deg, rgba(82, 32, 158, .94), rgba(32, 14, 60, .94));
+  box-shadow: 0 0 30px rgba(168, 85, 247, .6), inset 0 0 20px rgba(216, 180, 254, .18);
+}
+
+.node[data-dimmed='true'] {
+  opacity: .36;
+}
+
+.nodeBadge {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(196, 181, 253, 0.35);
   display: grid;
   place-items: center;
-  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 254, .46);
+  background: radial-gradient(circle at 38% 30%, rgba(72, 40, 120, .95), rgba(14, 8, 28, .95));
+  box-shadow: inset 0 0 12px rgba(192, 132, 252, .3);
+  flex: none;
 }
-.markImg { width: 24px; height: 24px; }
-.nodeName {
-  white-space: nowrap;
+
+.nodeLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.nodeLogo[data-mark='openai'],
+.nodeLogo[data-mark='ollama'] {
+  filter: invert(1) brightness(1.12);
+}
+
+.nodeMonogram {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #f0e2ff;
+}
+
+/* The caption, the monogram and the connection state are painted from data
+   attributes instead of DOM text. The accessible name of a node stays exactly
+   "Select <provider>", so the visible label text is still contained in it. */
+.nodeMonogram::before {
+  content: attr(data-initials);
+}
+
+.nodeBody small::before {
+  content: attr(data-caption);
+}
+
+.nodeState::before {
+  content: attr(data-state-label);
+}
+
+.nodeBody {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.nodeBody strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f6ecff;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
 }
 
-/* Header overlay */
-.headerOverlay {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: clamp(24px, 4vw, 48px) clamp(20px, 5vw, 60px) 24px;
+.nodeBody small {
+  font-size: 9.5px;
+  line-height: 1.25;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.brandLink {
+
+/* The reference draws the connection state as a green dot followed by the
+   word "Connected" on its own line under the model list. */
+.nodeState {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  letter-spacing: 0.28em;
-  color: #a78bfa;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-  text-decoration: none;
-}
-.headerOverlay .title { margin: 0; }
-.headerOverlay .title h1 {
-  font-size: clamp(42px, 8vw, 72px);
-  line-height: 1.05;
-  font-weight: 600;
-  margin: 0 0 8px;
-  letter-spacing: -0.04em;
-  background: linear-gradient(to bottom, #fff 60%, #c4b5fd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.headerOverlay .title p {
-  font-size: clamp(16px, 2vw, 20px);
-  letter-spacing: 0.35em;
-  color: #a78bfa;
-  margin: 0;
-  text-transform: uppercase;
-  font-weight: 500;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 10px;
+  color: #cbd5e1;
+  white-space: nowrap;
 }
 
-/* Provider panel (left side) */
-.providerPanel {
+.nodeState i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex: none;
+}
+
+.node[data-state='connected'] .nodeState {
+  color: #6ee7b7;
+}
+
+.node[data-state='connected'] .nodeState i {
+  background: #34d399;
+  box-shadow: 0 0 9px #34d399;
+}
+
+.node[data-state='pending'] .nodeState {
+  color: #fde68a;
+}
+
+.node[data-state='pending'] .nodeState i {
+  background: #fcd34d;
+  box-shadow: 0 0 8px #fcd34d80;
+}
+
+/* The reference marks a verified provider with a small check badge in the
+   upper corner of its node. It is decorative; the state is announced by the
+   node's own description. */
+.nodeCheck {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #7e22ce, #a855f7);
+  box-shadow: 0 0 10px rgba(168, 85, 247, .8);
+}
+
+.nodeCheck::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 4px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.6px 1.6px 0;
+  rotate: 45deg;
+}
+
+/* ── KNOuX core ─────────────────────────────────────────────────────────── */
+
+.coreColumn {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: stretch;
+}
+
+.core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 2px;
+}
+
+.coreHalo {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .82), rgba(216, 180, 254, .5) 36%, rgba(168, 85, 247, .26) 58%, transparent 72%);
+  filter: blur(9px);
+  animation: providerBreath 6s ease-in-out infinite;
+}
+
+.coreOrb {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 36% 26%, #ffffff, #fdf4ff 18%, #e9d5ff 34%, #c084fc 60%, #7e22ce 88%, #4c1d95 100%);
+  box-shadow: 0 0 34px rgba(237, 233, 254, .95), 0 0 70px rgba(192, 132, 252, .7), 0 0 120px rgba(168, 85, 247, .45), inset 0 0 18px rgba(255, 255, 255, .75);
+}
+
+.coreOrb svg {
+  width: 23px;
+  height: 38px;
+}
+
+.coreOrb svg path {
+  fill: #2a0d4d;
+  opacity: .9;
+}
+
+.coreLabel {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  translate: -50% 0;
+  width: 140px;
+  text-align: center;
+  font-size: 8px;
+  line-height: 1.25;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #f3e8ff;
+  text-shadow: 0 0 12px rgba(216, 180, 254, .9), 0 0 22px rgba(168, 85, 247, .6);
+}
+
+/* ── centre dossier ─────────────────────────────────────────────────────── */
+
+.dossier {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 7px;
+  padding: 10px 13px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(192, 132, 252, .42);
+  background: linear-gradient(158deg, rgba(45, 22, 78, .86), rgba(13, 8, 25, .93));
+  box-shadow: 0 26px 64px rgba(0, 0, 0, .5), 0 0 44px rgba(147, 51, 234, .26), inset 0 0 44px rgba(192, 132, 252, .07);
+  backdrop-filter: blur(9px);
+}
+
+.dossierHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.dossierBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(216, 180, 254, .4);
+  background: radial-gradient(circle at 38% 30%, rgba(72, 40, 120, .95), rgba(14, 8, 28, .95));
+  box-shadow: inset 0 0 12px rgba(192, 132, 252, .28);
+}
+
+.dossierLogo {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+
+.dossierLogo[data-mark='openai'],
+.dossierLogo[data-mark='ollama'] {
+  filter: invert(1) brightness(1.12);
+}
+
+.dossierIdentity {
+  min-width: 0;
+}
+
+.dossierTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dossierTags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dossierTags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .4);
+  color: #e4d3ff;
+  background: rgba(126, 34, 206, .28);
+}
+
+.dossierTags span[data-tone='verified'] {
+  border-color: rgba(134, 239, 172, .34);
+  color: #c7f9dd;
+  background: rgba(20, 83, 45, .34);
+}
+
+.dossierTags .glyph {
+  width: 10px;
+  height: 10px;
+}
+
+.dossierIdentity h2 {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: #f6ecff;
+}
+
+.dossierIdentity small {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.dossierState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, .35);
+  background: rgba(15, 23, 42, .6);
+  color: #cbd5e1;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.dossierState i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex: none;
+}
+
+.dossierState[data-state='connected'] {
+  color: #a7f3c6;
+  border-color: rgba(134, 239, 172, .45);
+  background: rgba(20, 83, 45, .45);
+}
+
+.dossierState[data-state='connected'] i {
+  background: #86efac;
+  box-shadow: 0 0 8px #86efac;
+}
+
+.dossierGetApi {
+  min-height: 30px;
+  padding: 5px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(233, 213, 255, .55);
+  background: linear-gradient(140deg, #7e22ce, #a855f7);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(168, 85, 247, .45);
+  white-space: nowrap;
+}
+
+.dossierTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(168, 85, 247, .2);
+}
+
+.dossierTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 25px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #c3b0e4;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.dossierTabs button:hover {
+  color: #f1e6ff;
+}
+
+.dossierTabs button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #7e22ce, #a855f7);
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .5);
+}
+
+.dossierBody {
+  min-height: 0;
+}
+
+.dossierGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+/* The reference gives "Provider details" the full height of the left dossier
+   column, beside the stacked Connection & Access and Routing & Fallback
+   cards. */
+.dossierGrid > :first-child {
+  grid-row: span 2;
+  align-self: stretch;
+}
+
+.card {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 8px 10px 9px;
+  border-radius: 11px;
+  border: 1px solid rgba(168, 85, 247, .24);
+  background: linear-gradient(160deg, rgba(38, 18, 66, .62), rgba(13, 8, 25, .62));
+  position: relative;
+  overflow: hidden;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f0e4ff;
+}
+
+.card h3 .glyph {
+  width: 12px;
+  height: 12px;
+}
+
+/* The reference gives "Provider details" a lit wave band beside its title. */
+.cardHero {
+  padding-top: 0;
+}
+
+.cardHero h3 {
+  position: relative;
+  z-index: 1;
+  padding: 9px 10px 0;
+}
+
+.cardArt {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 68%;
+  height: 68px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 72% at 66% 86%, rgba(147, 51, 234, .40), transparent 68%),
+    radial-gradient(ellipse 44% 58% at 88% 38%, rgba(216, 180, 254, .22), transparent 72%);
+}
+
+.cardArt svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cardArt path {
+  fill: none;
+  stroke: url(#provider-card-wave);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cardHero .facts,
+.cardHero .capabilities {
+  position: relative;
+  z-index: 1;
+}
+
+/* The reference sets the fact rows below the lit wave band. */
+.cardHero .facts {
+  margin-top: 46px;
+}
+
+.facts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.facts dt {
+  font-size: 9px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #ece2f8;
+  overflow-wrap: anywhere;
+}
+
+.facts dd[data-state='connected'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6ee7b7;
+}
+
+.facts dd[data-state='connected']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 7px #34d399;
+}
+
+.capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+}
+
+.capabilities span {
+  font-size: 9px;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .35);
+  background: rgba(126, 34, 206, .22);
+  color: #e4d3ff;
+}
+
+.dossierLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d8b4fe;
+  font-size: 10px;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.note {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, .16);
+  background: rgba(15, 8, 28, .58);
+}
+
+.rows strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ece2f8;
+}
+
+.rows small {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+.rowMeta {
+  font-size: 9.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.dossierStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dossierStats > div {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 1px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(168, 85, 247, .26);
+  background: linear-gradient(150deg, rgba(52, 25, 92, .68), rgba(15, 8, 28, .72));
+}
+
+.dossierStats > div::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, rgba(216, 180, 254, .5) 0 2px, transparent 2px 7px);
+  opacity: .18;
+  mask-image: linear-gradient(180deg, transparent, #000);
+}
+
+.dossierStats small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.dossierStats small .glyph {
+  width: 11px;
+  height: 11px;
+}
+
+.dossierStats strong {
+  font-size: 15px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: #f6ecff;
+}
+
+.dossierStats span {
+  font-size: 8.5px;
+  color: var(--dim);
+}
+
+/* The reference draws the remaining quota as a filled meter under the number.
+   The fill is the measured percentage, so it is never drawn for an unknown
+   limit. */
+.meter {
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(168, 85, 247, .22);
+  overflow: hidden;
+}
+
+.meter > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a855f7, #6ee7b7);
+}
+
+.dossierActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dossierActions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(192, 132, 252, .38);
+  background: linear-gradient(140deg, rgba(91, 33, 182, .78), rgba(35, 16, 62, .82));
+  color: #efe4fb;
+  font-size: 10px;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.dossierActions button .glyph {
+  width: 12px;
+  height: 12px;
+}
+
+.dossierActions button:hover:not(:disabled) {
+  border-color: #e9d5ff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .4);
+}
+
+.dossierActions button:first-child {
+  background: linear-gradient(140deg, #7e22ce, #a855f7);
+  border-color: #e9d5ff;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(168, 85, 247, .5);
+}
+
+.dossierActions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.dossierEmpty {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  text-align: center;
+  padding: 34px 18px;
+  border-radius: 18px;
+  border: 1px dashed rgba(192, 132, 252, .35);
+  background: rgba(16, 9, 32, .58);
+}
+
+.dossierEmpty h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #f0e4ff;
+}
+
+.dossierEmpty p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.more {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(192, 132, 252, .38);
+  background: rgba(20, 11, 38, .55);
+  color: #d8c6f2;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.more small {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+/* ── engine rail ────────────────────────────────────────────────────────── */
+
+.engineRail {
   position: relative;
   z-index: 2;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  backdrop-filter: blur(12px);
-  background: rgba(15, 8, 24, 0.55);
-  border: 1px solid rgba(196, 181, 253, 0.18);
-  border-radius: 20px;
-  padding: clamp(16px, 3vw, 24px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(196, 181, 253, 0.06);
-  max-width: 300px;
-}
-.panelHeader {
-  display: flex;
   align-items: center;
-  gap: 10px;
+  gap: clamp(10px, 1.6vw, 30px);
+  flex-wrap: wrap;
+  /* The floating Sentinel companion is docked to the lower-right of the
+     viewport. The rail reserves that corner so its last measured stat is
+     never hidden behind it. */
+  padding: 9px clamp(104px, 7vw, 148px) 9px clamp(14px, 2vw, 34px);
+  border-top: 1px solid rgba(168, 85, 247, .22);
+  background: linear-gradient(180deg, rgba(12, 7, 24, .25), rgba(12, 7, 24, .8));
 }
-.panelTitle {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #e9d5ff;
+
+.engineRailTitle {
+  display: grid;
+  gap: 2px;
+  margin-right: auto;
 }
-.providerList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+
+.engineRailTitle strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f0e4ff;
 }
-.listItem {
-  display: flex;
+
+.engineRailTitle small {
+  font-size: 9.5px;
+  color: var(--dim);
+}
+
+.engineStat {
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  color: #ddd6fe;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.03);
+  gap: 2px 7px;
+  font-size: 11px;
+  color: #efe4fb;
+}
+
+.engineStat i {
+  grid-row: span 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.engineStat i[data-tone='ok'] {
+  background: #86efac;
+  box-shadow: 0 0 9px #86efac99;
+}
+
+.engineStat i[data-tone='idle'] {
+  background: #94a3b8;
+}
+
+.engineStat i[data-tone='route'] {
+  background: #d8b4fe;
+  box-shadow: 0 0 9px #d8b4fe88;
+}
+
+.engineStat small {
+  grid-column: 2;
+  font-size: 9px;
+  color: var(--dim);
+}
+
+/* ── motion control ─────────────────────────────────────────────────────── */
+
+.motionControl {
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  right: 10px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .3);
+  background: rgba(20, 11, 38, .72);
+  color: var(--muted);
+  font-size: 9.5px;
   cursor: pointer;
 }
-.listItem:hover, .listItem[aria-current="true"] {
-  background: rgba(196, 181, 253, 0.12);
-  border-color: rgba(196, 181, 253, 0.45);
-  color: #fff;
-  transform: translateX(6px);
-}
-.listItem:disabled { opacity: 0.55; cursor: not-allowed; }
-.listMark { width: 20px; height: 20px; }
-.arrow {
-  font-size: 11px;
-  color: #94a3b8;
-  margin-left: auto;
-}
-.listItem:hover .arrow, .listItem[aria-current="true"] .arrow {
-  transform: translateX(4px);
-  color: #c4b5fd;
-}
-.statusBadge {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(196, 181, 253, 0.1);
-  color: #a78bfa;
-  margin-left: auto;
-}
-.emptyState {
-  font-size: 12px;
-  color: #94a3b8;
-  text-align: center;
-  margin-top: 10px;
+
+.motionControl:hover {
+  border-color: rgba(216, 180, 254, .6);
+  color: #f1e6ff;
 }
 
-/* Get API button and core links keep existing hero styles; override position for new layout */
-.coreLinks {
-  position: absolute;
-  bottom: 8%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  display: flex;
-  gap: 12px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  background: rgba(15, 8, 24, 0.6);
-  border: 1px solid rgba(196, 181, 253, 0.25);
-  backdrop-filter: blur(8px);
-}
-.coreLinks button, .coreLinks a {
-  width: auto;
-  height: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
+/* ── responsive ─────────────────────────────────────────────────────────── */
+
+/* The workspace stage is narrower than the window because the sidebar keeps a
+   fixed column, so the title band reflows on the container width instead of
+   on the viewport width. Below this width the engine card and the source
+   chips move under the title rather than squeezing it. */
+@container (max-width: 1180px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .headerAside {
+    justify-items: start;
+  }
+
+  .chips {
+    justify-content: flex-start;
+  }
 }
 
-/* Respect reduced motion */
+@container (max-width: 900px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .tools {
+    justify-content: space-between;
+  }
+
+  .searchField {
+    flex: 1;
+  }
+
+  .searchField input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1179px) {
+  .stage {
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2.2fr);
+    grid-template-areas:
+      'left core'
+      'right right';
+  }
+
+  .stage > :nth-child(3) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+    gap: 8px;
+    align-content: start;
+  }
+
+  .stage > :nth-child(3) .node:first-child {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .stage > :nth-child(1) .node:first-child {
+    width: 80%;
+    margin-left: 20%;
+  }
+}
+
+@media (max-width: 860px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 26px;
+  }
+
+  .headerAside {
+    justify-items: start;
+  }
+
+  .chips {
+    justify-content: flex-start;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .tools {
+    justify-content: space-between;
+  }
+
+  .searchField {
+    flex: 1;
+  }
+
+  .searchField input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 719px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'core'
+      'left'
+      'right';
+  }
+
+  .stage > :nth-child(1) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+    gap: 8px;
+    align-content: start;
+  }
+
+  .stage > :nth-child(1) .node:first-child {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .core {
+    width: 78px;
+    height: 78px;
+  }
+
+  .coreOrb {
+    width: 54px;
+    height: 54px;
+  }
+
+  .dossierHead {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .dossierState,
+  .dossierGetApi {
+    grid-column: span 1;
+  }
+
+  .dossierStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 620px) {
+  .dossierGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dossierGrid > :first-child {
+    grid-row: auto;
+  }
+}
+
+/* ── motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes providerTwinkle {
+  from { opacity: .34; }
+  to { opacity: .68; }
+}
+
+@keyframes providerBreath {
+  0%, 100% { opacity: .6; transform: scale(.97); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.hero[data-paused='true'] *,
+.hero[data-motion-active='false'] * {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cosmicStars, .cosmicPlanet, .cosmicGlow,
-  .orbitRingOuter, .orbitRingMiddle, .orbitRingInner,
-  .coreGlow, .coreMark svg, .core {
+  .stars,
+  .coreHalo {
     animation: none !important;
   }
-  .core { transform: none !important; box-shadow: none !important; }
-  .orbitNode { animation: none !important; }
+
+  .hero * {
+    transition-duration: .01ms !important;
+  }
 }
+
+:global([data-cosmic-reduced]) .stars,
+:global([data-cosmic-reduced]) .coreHalo {
+  animation: none !important;
+}
+
+/* ── provider authentication receipt ────────────────────────────────────── */
+
+.authFeedback {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.authFeedback > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: authBolt 1.45s ease-out both;
+}
+
+.boltHalo {
+  stroke: #a16aff;
+  stroke-width: 13;
+  filter: blur(7px);
+}
+
+.boltLine {
+  stroke: #f6e9ff;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 9px #a16aff);
+}
+
+.authReceipt {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  translate: -50% 0;
+  max-width: calc(100% - 32px);
+  width: max-content;
+  padding: 14px 24px;
+  border: 1px solid #bda0ff;
+  border-radius: 16px;
+  background: #100c20f2;
+  box-shadow: 0 0 32px #8750ca88;
+  color: #fff;
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  animation: authReceiptIn .5s ease-out both;
+}
+
+.authReceipt strong {
+  font-size: 21px;
+  font-weight: 550;
+}
+
+.authReceipt span {
+  font-size: 12px;
+  color: #d4c3ed;
+}
+
+@keyframes authBolt {
+  0% { opacity: 0; }
+  12% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+@keyframes authReceiptIn {
+  from { opacity: 0; translate: -50% 8px; }
+  to { opacity: 1; translate: -50% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authFeedback > svg { display: none; }
+  .authReceipt { animation: none; }
+}
+
+:global([data-cosmic-reduced]) .authFeedback > svg { display: none; }
+:global([data-cosmic-reduced]) .authReceipt { animation: none; }
