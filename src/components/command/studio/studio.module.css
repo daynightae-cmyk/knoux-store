@@ -126,11 +126,24 @@
   border-color: #83e1fa; background: #132b4c; color: #d1f7ff; box-shadow: inset 0 0 10px #4ad8ff65, 0 0 10px #35bee958;
 }
 [data-production-theatre] .canvas {
-  position: relative; min-height: clamp(355px, 43dvh, 510px); margin: 0 12px; padding: 12px;
-  border: 1px solid #ac6ae8a1; border-radius: 15px;
+  position: relative; min-height: clamp(355px, 43dvh, 510px); margin: 0 12px; padding: 22px 12px 14px;
+  max-width: 336px; margin-inline: auto;
+  border: 1px solid #ac6ae8a1; border-radius: 30px;
   background: radial-gradient(ellipse at 55% 96%,#be49fa90, transparent 32%), radial-gradient(ellipse at 65% 70%,#182b98ae,transparent 57%),
     url('/creative/build-v3-nebula.webp') center 85% / cover, #0d071e;
-  box-shadow: inset 0 0 35px #5725a275;
+  box-shadow: inset 0 0 35px #5725a275, 0 18px 40px #05010cc9;
+}
+[data-production-theatre] .canvas::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 4px;
+  border-radius: 99px;
+  background: #d3b4ff59;
+  pointer-events: none;
 }
 [data-production-theatre] .single { width: min(100%, 360px); }
 [data-production-theatre] .single .ad, [data-production-theatre] .comparison .ad {
