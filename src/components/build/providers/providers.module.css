@@ -261,6 +261,10 @@
 
 /* Provider reference is an independent first screen; management remains below. */
 .center.standalone{max-width:none;padding:0!important}
+/* The constellation's view switcher is rendered by ProviderHero itself (its own
+   `provider-hero.module.css` scope) and floats over the poster. This stylesheet
+   only owns the catalog-mode switcher, which lives outside `.standalone`, so no
+   `.center.standalone .modeSwitch` rule is declared here. */
 .standalone .composition{padding:32px clamp(16px,4vw,70px);background:#0b0812;gap:32px}
 .standalone .workspaceViews{display:none}
 :global(.dev-cinematic):has(.standalone) :global(.dev-shell__content){padding:0!important}

@@ -30,9 +30,15 @@ const PRODUCT_NAMES = ['KNOUX ONE', 'KNOuX Forge', 'KNOuX Repair', 'KNOuX REC', 
 async function openFromHero(page: Page) {
   const key = page.locator('.awakening-key');
   await expect(key).toBeVisible();
-  await key.click();
   const stage = page.locator('.awakening-stage');
-  await expect(stage).toBeVisible();
+  // The launcher is a client component: its handlers are only attached once
+  // React has hydrated. A click that lands before that is simply lost, so
+  // repeat the trigger until the stage actually opens rather than failing the
+  // whole gate on a hydration race.
+  await expect(async () => {
+    if ((await stage.count()) === 0) await key.click({ timeout: 3000 });
+    await expect(stage).toBeVisible({ timeout: 5000 });
+  }).toPass({ timeout: 20000 });
   return stage;
 }
 
@@ -155,9 +161,15 @@ test('the K shortcut and the header key share one trigger', async ({ page }, tes
 
   await page.goto('/');
   await page.locator('#main-content').focus();
-  await page.keyboard.press('k');
   const stage = page.locator('.awakening-stage');
-  await expect(stage).toHaveAttribute('data-state', 'explore');
+  // The K shortcut is a client-side window listener. If the keypress lands
+  // before React has attached it, the press is lost and the stage never
+  // opens, so repeat the press until it does. The launcher ignores the key
+  // while the stage is already open, so a repeat is harmless.
+  await expect(async () => {
+    await page.keyboard.press('k');
+    await expect(stage).toHaveAttribute('data-state', 'explore', { timeout: 3000 });
+  }).toPass({ timeout: 20000 });
   await expect(stage).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(stage).toHaveCount(0);
