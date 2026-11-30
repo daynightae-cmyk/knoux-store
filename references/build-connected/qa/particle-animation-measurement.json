@@ -1,8 +1,0 @@
-{
-  "measuredAt": "2026-11-28T00:38:32.591Z",
-  "source": "Real browser animation; 60 browser frames, hidden box pause, persistent canvas across route navigation",
-  "particles": 1700,
-  "paints": 73,
-  "meanPaintMs": 2.79,
-  "sampleMs": 185.1
-}
