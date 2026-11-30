@@ -8,11 +8,14 @@ import { previewMedia } from '@/lib/growth/media';
 import { useWorkspace } from '../workspace-context';
 import { CommandIcon } from '../CommandIcon';
 import { trapDialogFocus } from '../dialog-focus';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import styles from './studio.module.css';
 
 export function PlacementPreview({ edit, clientName, placement, safe = false, ratio, mediaUrl, mediaKind, mediaPending = false }: { edit: StudioEdit; clientName: string; placement: PlacementId; safe?: boolean; ratio?: string; mediaUrl?: string | null; mediaKind?: 'IMAGE' | 'VIDEO' | null; mediaPending?: boolean }) {
   const preset = PLACEMENTS.find((item) => item.id === placement)!;
   const creative = edit.creative;
+  const language = useSiteLanguage();
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const { url: resolved, kind } = previewMedia({ selectedAssetId: edit.mediaAssetId, originalAssetId: creative.mediaAssetId, originalUrl: creative.mediaUrl, originalKind: creative.mediaKind, resolvedUrl: mediaUrl, resolvedKind: mediaKind });
   const media = resolved && failedSource === resolved
@@ -31,7 +34,7 @@ export function PlacementPreview({ edit, clientName, placement, safe = false, ra
   const headline = <h3>{creative.headline || creative.concept}</h3>;
   const destination = <span className={styles.destination} dir="ltr">{destinationValid(edit.destination) ? new URL(edit.destination).hostname : 'Destination not configured'}</span>;
   return <article className={`${styles.ad} ${styles[preset.kind]}`} dir={edit.locale === 'ar' ? 'rtl' : 'ltr'} aria-label={`${preset.label} design preview`}>
-    <header><span className={styles.avatar}>{clientName.slice(0, 1)}</span><div><strong>{clientName}</strong><small>DESIGN PREVIEW · NOT PUBLISHED</small></div><span aria-hidden="true">···</span></header>
+    <header><span className={styles.avatar}>{clientName.slice(0, 1)}</span><div><strong>{clientName}</strong><small>{resolveRouteCopy(language, 'DESIGN PREVIEW · NOT PUBLISHED', 'معاينة تصميم · غير منشور')}</small></div><span aria-hidden="true">···</span></header>
     {preset.kind === 'search' ? <div className={styles.searchBody}><small>Sponsored · local text approximation</small>{destination}{headline}{copy}<p>{creative.description}</p></div> : preset.kind === 'message' ? <div className={styles.messageBody}><small>Local business message composition</small>{headline}{copy}<span>{creative.cta}</span>{destination}</div> : <>
       {preset.kind === 'feed' && copy}
       {media}
@@ -52,6 +55,8 @@ function Theatre({ campaignId, presentation, onReview }: TheatreProps) {
   const production = presentation === 'production';
   const editor = useRef<HTMLDialogElement>(null);
   const { activeClient, records, studioEdits, selectedCreativeId, selectCreative, editCreative, placement, setPlacement, isDemoWorkspace, campaignPlans } = useWorkspace();
+  const language = useSiteLanguage();
+  const prod = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const [tab, setTab] = useState<typeof TABS[number]>('Copy');
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('all');
@@ -155,12 +160,12 @@ function Theatre({ campaignId, presentation, onReview }: TheatreProps) {
   );
 
   return <section className={styles.theatre} data-production-theatre={production || undefined} aria-label="Ad Preview Theatre">
-    <div className={styles.toolbar}><div>{!production && <span className={styles.eyebrow}>GROWTH OS / CREATIVE INSTRUMENT</span>}<h2>{production ? 'Campaign creative preview' : label('Ad Preview Theatre', 'معاينة الإعلان')}</h2></div><span className={styles.state}>{isDemoWorkspace ? 'DEMO / FIXTURE' : 'STORED SOURCE'} · NOT PUBLISHED</span></div>
+    <div className={styles.toolbar}><div>{!production && <span className={styles.eyebrow}>GROWTH OS / CREATIVE INSTRUMENT</span>}<h2>{production ? prod('Final preview', 'المعاينة النهائية') : label('Ad Preview Theatre', 'معاينة الإعلان')}</h2></div><span className={styles.state}>{isDemoWorkspace ? 'DEMO / FIXTURE' : 'STORED SOURCE'} · {production ? prod('NOT PUBLISHED', 'غير منشور') : 'NOT PUBLISHED'}</span></div>
     {production ? <div className={styles.productionControls}>
-      <label>Ad placement<select value={placement} onChange={(event) => { setPlacement(event.target.value as PlacementId); setAspect('preset'); }}>
+      <label>{prod('Ad placement', 'موضع الإعلان')}<select value={placement} onChange={(event) => { setPlacement(event.target.value as PlacementId); setAspect('preset'); }}>
         {PLACEMENTS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
       </select></label>
-      <button type="button" onClick={() => fullscreen.current?.showModal()}>Expand preview ↗</button>
+      <button type="button" onClick={() => fullscreen.current?.showModal()}>{prod('Expand preview ↗', 'توسيع المعاينة ↗')}</button>
     </div> : <div className={styles.placementBar} role="tablist" aria-label="Ad placement">{PLACEMENTS.map((item, index) => <button key={item.id} type="button" role="tab" id={`placement-${item.id}`} aria-controls="studio-canvas" aria-selected={placement === item.id} tabIndex={placement === item.id ? 0 : -1} onClick={() => { setPlacement(item.id); setAspect('preset'); }} onKeyDown={(event) => { if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) { event.preventDefault(); const next = event.key === 'Home' ? 0 : event.key === 'End' ? PLACEMENTS.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + PLACEMENTS.length) % PLACEMENTS.length; setPlacement(PLACEMENTS[next].id); setAspect('preset'); document.getElementById(`placement-${PLACEMENTS[next].id}`)?.focus(); } }}>{item.label}</button>)}</div>}
     <div className={styles.body}>
       {!production && navigationPanel}
@@ -173,17 +178,17 @@ function Theatre({ campaignId, presentation, onReview }: TheatreProps) {
     </div>
     {production && <>
       <div className={styles.productionActions}>
-        <button type="button" onClick={() => editor.current?.showModal()}>Edit creative</button>
-        <button type="button" aria-pressed={compare} onClick={() => setCompare(!compare)}>Compare source</button>
-        {onReview && <button type="button" onClick={onReview}>Campaign review</button>}
+        <button type="button" onClick={() => editor.current?.showModal()}>{prod('Edit creative', 'تعديل الإبداع')}</button>
+        <button type="button" aria-pressed={compare} onClick={() => setCompare(!compare)}>{prod('Compare source', 'مقارنة المصدر')}</button>
+        {onReview && <button type="button" onClick={onReview}>{prod('Campaign review', 'مراجعة الحملة')}</button>}
       </div>
       <dialog ref={editor} className={styles.editorDialog} aria-label="Creative editor">
-        <header><h2>Edit campaign creative</h2><button type="button" onClick={() => editor.current?.close()}>Close editor</button></header>
+        <header><h2>{prod('Edit campaign creative', 'تعديل إبداع الحملة')}</h2><button type="button" onClick={() => editor.current?.close()}>{prod('Close editor', 'إغلاق المحرر')}</button></header>
         {deviceControls}
         <div className={styles.editorLayout}>{navigationPanel}{inspectorPanel}</div>
       </dialog>
     </>}
     <footer className={styles.activity} aria-live="polite"><strong>{savedDrafts[current.id]?.revision === edit.revision ? label('SAVED · durable draft', 'تم حفظ المسودة') : edit.revision > 0 ? 'NOT SAVED · local edits' : 'READ-ONLY SOURCE'}</strong><span>{isDemoWorkspace ? 'Demo editing only' : 'Draft persistence via /api/growth/creatives'} · revision {edit.revision} · {current.id}</span><span>Selection shared with Creative, Campaigns & Social. No platform called.</span></footer>
-    <dialog ref={fullscreen} className={styles.fullscreen} aria-label="Expanded design preview" onKeyDown={trapDialogFocus} onClick={(event) => { if (event.target === event.currentTarget) fullscreen.current?.close(); }}><button type="button" onClick={() => fullscreen.current?.close()}>Close preview</button><p>DESIGN PREVIEW · NOT PUBLISHED</p>{preview()}</dialog>
+    <dialog ref={fullscreen} className={styles.fullscreen} aria-label="Expanded design preview" onKeyDown={trapDialogFocus} onClick={(event) => { if (event.target === event.currentTarget) fullscreen.current?.close(); }}><button type="button" onClick={() => fullscreen.current?.close()}>{prod('Close preview', 'إغلاق المعاينة')}</button><p>{resolveRouteCopy(language, 'DESIGN PREVIEW · NOT PUBLISHED', 'معاينة تصميم · غير منشور')}</p>{preview()}</dialog>
   </section>;
 }

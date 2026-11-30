@@ -1,30 +1,30 @@
 'use client';
 
 /**
- * Command Center — Campaign Center.
+ * Command Center — Campaign Production Studio.
  *
- * The approval screen is the point of this route. It is written so that an
- * approver sees exactly what they are approving — a frozen budget, a duration, a
- * target and an objective — and so that the buttons which would spend money are
- * visibly unavailable with the reason attached, rather than silently inert.
+ * The route is now the studio itself: one surface that carries the client, the
+ * channels, the plan, the creative, the preview and the state of the campaign.
+ * `CampaignProductionStudio` owns that composition; this file keeps the two
+ * things the studio deliberately opens rather than embeds — the review builder
+ * and the campaign creation dialog — and the two record surfaces that are
+ * evidence rather than composition: the approval record and the performance
+ * rows.
  *
- * The lifecycle rules come from `lib/growth/campaigns.ts`, not from this file.
- * The UI reflects them; it does not implement them.
+ * The lifecycle rules still come from `lib/growth/campaigns.ts`, not from this
+ * file. The UI reflects them; it does not implement them.
  */
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { AdPreviewTheatre } from '@/components/command/studio/AdPreviewTheatre';
-import { CommandIcon } from '@/components/command/CommandIcon';
 import { CampaignReview } from '@/components/command/studio/CampaignReview';
 import { CampaignApproval } from '@/components/command/studio/CampaignApproval';
+import { CampaignProductionStudio } from '@/components/command/studio/CampaignProductionStudio';
 import { hasUnsavedCampaignReview } from '@/lib/growth/studio';
 import { CreateGrowthDraft } from '@/components/command/studio/CreateGrowthDraft';
 import { CommandShell } from '@/components/command/CommandShell';
 import { areaBySlug } from '@/components/command/navigation';
 import {
-  CodeBadge,
-  ConnectionBadge,
   EmptyState,
   MetricCell,
   OriginLabel,
@@ -54,29 +54,36 @@ export default function CampaignsPage() {
 }
 
 function Campaigns() {
-  const { records, activeClient, clients, setActiveClientId, isDemoWorkspace, selectedCreativeId, selectCreative } = useWorkspace();
+  const { records, activeClient, isDemoWorkspace, selectedCreativeId, selectCreative } = useWorkspace();
   const area = areaBySlug('campaigns')!;
   const campaigns = records.campaigns;
   const rows = records.performanceRows;
   const currency = activeClient.country === 'EG' ? 'EGP' : 'AED';
 
   const [selectedId, setSelectedId] = useState<string>('');
-  const [selectionPulse, setSelectionPulse] = useState(0);
   const review = useRef<HTMLDialogElement>(null);
   const creation = useRef<HTMLDialogElement>(null);
 
-  const selected = campaigns.find((campaign) => campaign.id === selectedId)
-    ?? campaigns.find((campaign) => campaign.creativeSetIds.includes(selectedCreativeId) || records.creatives.some((draft) => draft.id === selectedCreativeId && draft.campaignId === campaign.id))
+  const selected =
+    campaigns.find((campaign) => campaign.id === selectedId)
+    ?? campaigns.find(
+      (campaign) =>
+        campaign.creativeSetIds.includes(selectedCreativeId) ||
+        records.creatives.some((draft) => draft.id === selectedCreativeId && draft.campaignId === campaign.id),
+    )
     ?? campaigns[0];
+
   const awaiting = campaigns.filter((campaign) => campaign.status === 'READY_FOR_REVIEW');
-  function selectCampaign(campaign: Campaign) {
-    setSelectedId(campaign.id);
-    const creative = records.creatives.find((draft) => draft.campaignId === campaign.id || campaign.creativeSetIds.includes(draft.id));
+
+  function selectCampaign(id: string) {
+    setSelectedId(id);
+    const campaign = campaigns.find((item) => item.id === id);
+    if (!campaign) return;
+    const creative = records.creatives.find(
+      (draft) => draft.campaignId === campaign.id || campaign.creativeSetIds.includes(draft.id),
+    );
     if (creative) selectCreative(creative.id);
-    if (campaign.id !== selected?.id) {
-      setSelectionPulse((value) => value + 1);
-      cueAtmosphere('confirm');
-    }
+    if (campaign.id !== selected?.id) cueAtmosphere('confirm');
   }
 
   return (
@@ -84,8 +91,7 @@ function Campaigns() {
       area={area}
       production={{ actions: <>
         {isDemoWorkspace && <span className={studio.demoLabel}>Demo workspace</span>}
-        <Link href="/command/clients" className={studio.secondary}>Clients</Link>
-        {!isDemoWorkspace && <button type="button" className={studio.primary} onClick={() => creation.current?.showModal()}>New campaign</button>}
+        <Link className={studio.secondary} href="/command/clients">Clients</Link>
       </> }}
       dock={{
         surface: 'campaigns',
@@ -105,109 +111,22 @@ function Campaigns() {
         <CreateGrowthDraft key={activeClient.id} kind="campaign" />
       </dialog>}
 
-      <div className={studio.deck}>
-        <section className={studio.rail} aria-labelledby="production-campaigns">
-            <header className={studio.panelTitle}><CommandIcon code="05" /><h2 id="production-campaigns">Clients &amp; campaigns</h2></header>
-            <label className={studio.client}>Client workspace
-              <select value={activeClient.id} onChange={(event) => { setSelectedId(''); setActiveClientId(event.target.value); }}>
-                {clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}
-              </select>
-            </label>
-            {campaigns.length > 0 && <label className={studio.campaignPicker}>Campaign
-              <select value={selected?.id ?? ''} onChange={(event) => {
-                const campaign = campaigns.find((item) => item.id === event.target.value);
-                if (campaign) selectCampaign(campaign);
-              }}>
-                {campaigns.map((campaign) => <option key={campaign.id} value={campaign.id}>{campaign.name}</option>)}
-              </select>
-            </label>}
-            {campaigns.length === 0 ? (
-              <EmptyState title="No campaigns">
-                A campaign starts as a draft and becomes spendable only through a recorded approval.
-              </EmptyState>
-            ) : (
-              <ul className={studio.campaignChoices} aria-label="Campaigns">
-                {campaigns.map((campaign) => (
-                  <li key={campaign.id}>
-                    <button
-                      type="button"
-                      aria-pressed={selected?.id === campaign.id}
-                      aria-labelledby={`campaign-${campaign.id}-name`}
-                      aria-describedby={`campaign-${campaign.id}-details campaign-${campaign.id}-status`}
-                      onClick={() => selectCampaign(campaign)}
-                    >
-                      <strong id={`campaign-${campaign.id}-name`}>{campaign.name}</strong>
-                      <span id={`campaign-${campaign.id}-details`} className={styles.campaignMeta}>{campaign.objective} · {formatBudget(campaign.budgetMinor, campaign.currency)} · {daysInclusive(campaign.startDate, campaign.endDate)} days</span>
-                      <span className={styles.campaignMeta}>
-                        {campaign.platforms.map((platform) => (
-                          <PlatformName key={platform} platform={platform} label={platform.replace('_', ' ')} />
-                        ))}
-                      </span>
-                      <span id={`campaign-${campaign.id}-status`} className={styles.campaignMeta}>
-                        <CodeBadge tone={campaign.status === 'LIVE' ? 'live' : campaign.status === 'APPROVED' ? 'info' : campaign.status === 'READY_FOR_REVIEW' ? 'warn' : campaign.status === 'FAILED' ? 'bad' : 'neutral'}>
-                          {campaign.status.replace(/_/g, ' ')}
-                        </CodeBadge>
-                        <OriginLabel origin={campaign.origin} />
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {selected && <div className={studio.railSchedule}><strong>Campaign schedule</strong><span dir="ltr">{selected.startDate} → {selected.endDate}</span></div>}
-        </section>
-        <div className={studio.stage}>
-          <span className={studio.orbit} aria-hidden="true"><i /></span>
-          {selectionPulse > 0 && <span key={selectionPulse} className={studio.wave} aria-hidden="true" />}
-          {selected ? <AdPreviewTheatre campaignId={selected.id} presentation="production" onReview={() => review.current?.showModal()} /> : <EmptyState title="No campaign selected" />}
-        </div>
-        <section className={studio.settings} aria-labelledby="production-settings">
-          <header className={studio.panelTitle}><CommandIcon code="13" /><h2 id="production-settings">Campaign settings</h2></header>
-          {selected && <>
-            <div className={studio.settingsSection}>
-              <h3>Platform connections</h3>
-              {selected.platforms.map((platform) => {
-                const connection = records.connections.find((record) => record.platform === platform && record.origin !== 'FIXTURE');
-                return <div className={studio.channel} key={platform}>
-                  <PlatformName platform={platform} label={platform.replaceAll('_', ' ')} />
-                  {connection ? <ConnectionBadge state={connection.state} /> : <span>Not connected</span>}
-                </div>;
-              })}
-              <Link href="/command/connections" className={studio.textLink}>Manage connections ↗</Link>
-            </div>
-            <div className={studio.settingsSection}>
-              <h3>Campaign draft</h3>
-              <strong>{selected.name}</strong>
-              <dl className={studio.facts}>
-                <div><dt>Budget</dt><dd>{formatBudget(selected.budgetMinor, selected.currency)}</dd></div>
-                <div><dt>Duration</dt><dd>{daysInclusive(selected.startDate, selected.endDate)} days</dd></div>
-              </dl>
-              <button type="button" className={studio.primary} onClick={() => review.current?.showModal()}>Edit plan &amp; review</button>
-            </div>
-            <p className={studio.safeguard}>Publishing requires an authorized approval and a confirmed connector.</p>
-          </>}
-        </section>
-      </div>
-      {campaigns.length > 0 && <section className={studio.timeline} aria-labelledby="production-timeline">
-        <header className={studio.panelTitle}><CommandIcon code="06" /><h2 id="production-timeline">Campaign timeline</h2></header>
-        <ol>
-          {[...campaigns].sort((first, second) => first.startDate.localeCompare(second.startDate)).map((campaign) => (
-            <li key={campaign.id}>
-              <button type="button" aria-pressed={selected?.id === campaign.id} onClick={() => selectCampaign(campaign)}>
-                <span dir="ltr">{campaign.startDate}</span><strong>{campaign.name}</strong><small>{campaign.status.replaceAll('_', ' ')}</small>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </section>}
+      <CampaignProductionStudio
+        selectedId={selectedId}
+        onSelect={selectCampaign}
+        onReview={() => review.current?.showModal()}
+        onNewCampaign={() => creation.current?.showModal()}
+      />
+
       {selected && <dialog ref={review} className={studio.dialog} aria-label="Campaign review">
         <button type="button" className={studio.secondary} onClick={() => review.current?.close()}>Close review</button>
         <CampaignReview campaign={selected} />
       </dialog>}
-      {selected ? (
-        <Section title="Campaign detail" note={CAMPAIGN_STATUS_MEANING[selected.status]}>
+
+      {selected && (
+        <Section title="Approval record" note={CAMPAIGN_STATUS_MEANING[selected.status]}>
           <div className={styles.commandGrid2 ?? ''}>
-            <Pane title="Plan">
+            <Pane title="Plan as recorded">
               <div className={styles.ccApprovalFacts ?? ''}>
                 <Fact label="Client" value={activeClient.name} />
                 <Fact label="Objective" value={selected.objective} />
@@ -234,6 +153,12 @@ function Campaigns() {
                   <strong>Landing page:</strong> {selected.landingPageUrl}
                 </p>
               ) : null}
+              <p className={styles.ccPaneBody ?? ''}>
+                <strong>Channels:</strong>{' '}
+                {selected.platforms.map((platform) => (
+                  <PlatformName key={platform} platform={platform} label={platform.replaceAll('_', ' ')} />
+                ))}
+              </p>
             </Pane>
 
             <Pane title="Lifecycle" className={styles.ccApproval ?? ''}>
@@ -266,9 +191,9 @@ function Campaigns() {
             </Pane>
           </div>
         </Section>
-      ) : null}
+      )}
 
-      <Section title="New campaign fields" note="The fields a plan must carry before it can be approved.">
+      <Section title="Campaign field vocabulary" note="The fields a plan must carry before it can be approved.">
         <div className={styles.commandGrid3 ?? ''}>
           <MetricCell label="Objectives" value={null} note={CAMPAIGN_OBJECTIVES.join(' · ')} />
           <MetricCell label="Platforms" value={null} note={CAMPAIGN_PLATFORMS.join(' · ')} />
