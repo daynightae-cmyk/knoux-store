@@ -53,14 +53,14 @@ async function operationRoot(root: string, operationId: string): Promise<string>
   await fs.mkdir(root, { recursive: true });
   const canonical = await fs.realpath(root);
   const candidate = path.resolve(canonical, operationId);
-  // Inline containment gate: the resolved operation path must sit below the
-  // real root. This is the exact check the scanner recognises as a barrier;
-  // the shared helper below documents the same rule for compiled targets.
+  // Positive containment branch. The scanner models a normalised absolute
+  // path that passes `startsWith(root + sep)` as safe; a negated guard with a
+  // throw is equivalent at runtime but not recognised as a barrier.
   const prefix = canonical.endsWith(path.sep) ? canonical : `${canonical}${path.sep}`;
-  if (candidate !== canonical && !candidate.startsWith(prefix)) {
-    throw new Error('Generated operation destination escaped its configured root.');
+  if (candidate.startsWith(prefix)) {
+    return candidate;
   }
-  return candidate;
+  throw new Error('Generated operation destination escaped its configured root.');
 }
 
 async function receiptPath(root: string, operationId: string): Promise<string> {
