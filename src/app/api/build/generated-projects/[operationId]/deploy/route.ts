@@ -17,7 +17,9 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ operationId: string }> },
 ) {
-  const owner = await authorizeBuildOwner(request, 'Sign in to deploy generated projects.');
+  const owner = await authorizeBuildOwner(request, 'Sign in to deploy generated projects.', {
+    sameOrigin: true,
+  });
   if (!owner.ok) return owner.response;
 
   const operationId = await resolveOperationId(params);

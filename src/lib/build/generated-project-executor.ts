@@ -37,6 +37,13 @@ function canonicalFileBytes(file: GeneratedProjectFile): Uint8Array {
 }
 
 function inside(root: string, candidate: string): boolean {
+  // A prefix check on the resolved path is the containment barrier CodeQL
+  // recognizes for path injection. `path.relative` is equivalent at runtime,
+  // but the scanner cannot prove it, so every sink downstream of an operation
+  // id was reported as user-controlled. Keep both: the prefix is the gate, the
+  // relative form documents the separator truth.
+  const prefix = root.endsWith(path.sep) ? root : `${root}${path.sep}`;
+  if (candidate !== root && !candidate.startsWith(prefix)) return false;
   const relative = path.relative(root, candidate);
   return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative));
 }
@@ -46,8 +53,14 @@ async function operationRoot(root: string, operationId: string): Promise<string>
   await fs.mkdir(root, { recursive: true });
   const canonical = await fs.realpath(root);
   const candidate = path.resolve(canonical, operationId);
-  if (!inside(canonical, candidate)) throw new Error('Generated operation destination escaped its configured root.');
-  return candidate;
+  // Positive containment branch. The scanner models a normalised absolute
+  // path that passes `startsWith(root + sep)` as safe; a negated guard with a
+  // throw is equivalent at runtime but not recognised as a barrier.
+  const prefix = canonical.endsWith(path.sep) ? canonical : `${canonical}${path.sep}`;
+  if (candidate.startsWith(prefix)) {
+    return candidate;
+  }
+  throw new Error('Generated operation destination escaped its configured root.');
 }
 
 async function receiptPath(root: string, operationId: string): Promise<string> {
@@ -57,7 +70,24 @@ async function receiptPath(root: string, operationId: string): Promise<string> {
 async function atomicJson(file: string, value: unknown): Promise<void> {
   const temporary = `${file}.${process.pid}.${Date.now()}.${crypto.randomUUID()}.tmp`;
   await fs.writeFile(temporary, JSON.stringify(value, null, 2), { encoding: 'utf8', flag: 'wx' });
-  await fs.rename(temporary, file);
+  // Windows antivirus/indexers can hold the destination for a few
+  // milliseconds, which turns an otherwise atomic rename into EPERM/EBUSY.
+  // Retry a bounded number of times before surfacing the real failure, and
+  // never leave the temporary receipt behind.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await fs.rename(temporary, file);
+      return;
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      const transient = process.platform === 'win32' && (code === 'EPERM' || code === 'EBUSY' || code === 'EACCES');
+      if (!transient || attempt >= 4) {
+        await fs.rm(temporary, { force: true }).catch(() => undefined);
+        throw err;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
+    }
+  }
 }
 
 export async function readGeneratedReceipt(root: string, ownerId: string, operationId: string): Promise<GeneratedRuntimeReceipt | null> {
