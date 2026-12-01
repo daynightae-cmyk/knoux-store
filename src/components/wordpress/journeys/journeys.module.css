@@ -546,9 +546,32 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(100%, 1120px);
+  width: min(100%, 1240px);
   margin-inline: auto;
 }
+.identityMode {
+  margin: 0;
+  max-width: 46ch;
+  color: #b7a6cc;
+  font: 11px/1.6 var(--mono, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.identitySave { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+.identitySave .primaryAction, .composerToolbar > .primaryAction { flex: 0 0 auto; }
+.identitySave > :is([role='status'], [role='alert']) { max-width: 330px; font-size: 13px; line-height: 1.5; }
+.identityGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(200px, 240px);
+  gap: 14px;
+  align-items: start;
+}
+.identityRail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.identityRail .panel { gap: 6px; padding: 12px; }
+.identityRail .textField { min-height: 38px; }
+.identityRail .themeSelect { min-height: 38px; }
+.identityRail .fontSpecimen { margin-top: -30px; font-size: 20px; }
+.identityCanvasColumn { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .identityToolbar, .identityToolbar > div, .identityPageNav {
   display: flex;
   align-items: center;
@@ -579,8 +602,7 @@
   border-top: 1px solid #5e3b82;
 }
 .identityModulePreview li { padding: 6px 12px; background: #281741; border: 1px solid #9869cf; border-radius: 8px; }
-.identityControls { display: flex; flex-direction: column; gap: 12px; }
-.identityStage { position: relative; isolation: isolate; min-width: 0; margin-bottom: 30px; }
+.identityStage { position: relative; isolation: isolate; min-width: 0; margin-bottom: 18px; }
 .identityStage::after {
   content: '';
   pointer-events: none;
@@ -594,7 +616,7 @@
 }
 .identityStage .identityPreview { box-shadow: 0 14px 38px #0008, 0 0 24px #a06bea50; }
 .identityBottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.inspector { position: sticky; top: 90px; }
+.inspector { position: sticky; top: 12px; }
 
 .fieldLabel { font: 10.5px var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: #a394b8; margin-top: 2px; }
 .textField {
@@ -903,7 +925,31 @@
 .feedList i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #c9a2ff; box-shadow: 0 0 8px rgba(196, 164, 255, .7); translate: 0 -1px; }
 
 /* ---------------------------------------------------- visual composer ----- */
-.composerJourney { display: grid; gap: 16px; width: min(100%, 1120px); margin-inline: auto; }
+.composerJourney { display: grid; gap: 16px; width: min(100%, 1320px); margin-inline: auto; }
+.composerGrid {
+  display: grid;
+  grid-template-columns: minmax(170px, 210px) minmax(170px, 200px) minmax(0, 1fr) minmax(190px, 220px);
+  gap: 12px;
+  align-items: start;
+}
+.composerRail, .composerPalette, .composerInspector { position: sticky; top: 12px; gap: 9px; padding: 14px; }
+.composerCanvasColumn { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pageRail button {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid rgba(160, 130, 190, .3);
+  border-radius: 9px;
+  background: rgba(16, 9, 30, .5);
+  color: #e6daf5;
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.pageRail button[aria-current='page'] { border-color: #c4a1f0; background: rgba(58, 32, 96, .55); box-shadow: inset 2px 0 0 #d8b4fe; }
+.railNote { margin: 0; color: #a394b8; font-size: 11.5px; line-height: 1.5; }
+.composerRail .layerList li { flex-wrap: wrap; }
+.composerRail .layerTools { flex: 0 0 100%; justify-content: flex-end; }
 .composerToolbar, .composerToolbar > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .composerToolbar { justify-content: space-between; }
 .composerToolbar button:disabled { opacity: .5; cursor: default; }
@@ -1105,22 +1151,27 @@
 
 /* ------------------------------------------------------------ compact ----- */
 @media (max-width: 1280px) {
+  .identityGrid { grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); }
   .inspector { grid-column: 1 / -1; position: static; }
+  .composerGrid { grid-template-columns: minmax(170px, 210px) minmax(170px, 200px) minmax(0, 1fr); }
   .composerInspector { grid-column: 1 / -1; position: static; }
 }
 @media (max-width: 1024px) {
+  .identityGrid { grid-template-columns: 1fr; }
+  .identityRail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .composerGrid { grid-template-columns: 1fr; }
+  .composerRail, .composerPalette { position: static; }
   .explorer { grid-template-columns: 1fr; }
   .canvasJourney { grid-template-columns: 1fr; }
   .canvasSide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .domainColumns { grid-template-columns: 1fr; }
-  .identityControls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .infraMap { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .infraOrbitCards { display: contents; }
   .orbitCard:nth-child(n) { grid-column: auto; grid-row: auto; }
   .infraCore { grid-column: 1 / -1; grid-row: auto; min-height: 240px; order: -1; }
   .opsGrid { grid-template-columns: 1fr; }
   .opsCore { position: static; order: -1; }
-  .composerPalette { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .composerPalette { display: flex; }
   .pipelineTop { grid-template-columns: 1fr; }
   .pipelineTop .opsCore { order: -1; }
   .chevronFlow { flex-wrap: wrap; }

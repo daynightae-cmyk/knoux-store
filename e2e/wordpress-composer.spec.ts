@@ -14,25 +14,25 @@ test('Composer applies, reorders, saves and includes real sections in a project 
 
   await expect(composer.getByRole('dialog')).toHaveCount(0);
   await expect(undo).toBeDisabled();
-  const components = composer.getByRole('button', { name: 'Components', exact: true });
-  await components.click();
-  await composer.getByRole('dialog', { name: 'Components' }).getByRole('button', { name: /Gallery/ }).click();
-  await page.keyboard.press('Escape');
-  await expect(components).toBeFocused();
+  const palette = composer.getByRole('complementary', { name: 'Components', exact: true });
+  const layers = composer.getByRole('complementary', { name: 'Pages and layers', exact: true });
+  const inspector = composer.getByRole('complementary', { name: 'Composer inspector', exact: true });
+  await expect(palette).toBeVisible();
+  await expect(layers).toBeVisible();
+  await expect(inspector).toBeVisible();
+
+  await composer.getByRole('searchbox', { name: 'Search components' }).fill('gallery');
+  await palette.getByRole('button', { name: /Gallery/ }).click();
   await expect(gallery).toBeVisible();
 
   await undo.click();
   await expect(gallery).toHaveCount(0);
   await composer.getByRole('button', { name: 'Redo', exact: true }).click();
   await gallery.click();
-  await composer.getByRole('button', { name: 'Inspector', exact: true }).click();
-  await composer.getByRole('dialog', { name: 'Inspector' }).getByRole('button', { name: 'End', exact: true }).click();
-  await page.keyboard.press('Escape');
+  await inspector.getByRole('button', { name: 'End', exact: true }).click();
   await expect(gallery).toHaveCSS('align-items', END_ALIGNED);
 
-  await composer.getByRole('button', { name: 'Layers', exact: true }).click();
-  await composer.getByRole('dialog', { name: 'Layers' }).getByRole('listitem').filter({ hasText: 'Gallery' }).getByRole('button', { name: 'Move up' }).click();
-  await page.keyboard.press('Escape');
+  await layers.getByRole('listitem').filter({ hasText: 'Gallery' }).getByRole('button', { name: 'Move up' }).click();
   await expect(canvas.locator('[data-type]').last()).not.toHaveAttribute('data-type', 'gallery');
 
   await composer.getByRole('button', { name: 'Request this layout' }).click();
