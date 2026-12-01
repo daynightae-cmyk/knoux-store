@@ -45,6 +45,10 @@ qa-*.png
 /qa/sentinel/guide-local/
 /qa/solutions/after-local/
 /qa/solutions/after-cosmic-expansion-20261125/
+# Route 03 dossier captures: full-page PNGs and per-viewport reports written by
+# `e2e/engineering-capture.mjs`, `qa/detail-capture.mjs` and `qa/measure-dossier.mjs`.
+# ~45 MB per run, overwritten by the next one, reproducible from the build.
+/qa/engineering/
 /references/build-connected/qa/
 
 # Ad-hoc verification scratch from closure work: throwaway screenshots and

@@ -45,7 +45,8 @@
     "test-exclude": {
       "glob": "14.0.6",
       "minimatch": "11.0.9"
-    }
+    },
+    "cross-spawn": "7.1.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -59,6 +60,7 @@
     "eslint": "^10.15.0",
     "eslint-config-next": "^16.4.6",
     "knip": "^6.48.0",
+    "postcss": "^8.5.23",
     "typescript": "~5.9"
   }
 }

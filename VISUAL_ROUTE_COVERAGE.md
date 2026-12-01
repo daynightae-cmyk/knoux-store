@@ -7,7 +7,7 @@ Enumerated from current source (`src/app/**/page.tsx`, 72 page files). Grouped b
 | `/` | src/app/page.tsx | 01 Home | HomeExperience | — | DONE | routes, a11y, visual | visual-audit/home/ |
 | `/products` | src/app/products/page.tsx | 02 Software | ProductUniverse | — | DONE | routes, a11y, visual | visual-audit/products/ |
 | `/products/[slug]` | src/app/products/[slug]/page.tsx | 02 Software | ProductDossier | slug | DONE | routes, a11y, visual | visual-audit/products/ (knoux-one desktop/mobile) |
-| `/engineering` | src/app/engineering/page.tsx | 03 Engineering | EngineeringCaseFiles | n/a | DONE | routes, keyboard, visual | visual-audit/engineering/ (1440/820/390, delivery, dossiers, sources) |
+| `/engineering` | src/app/engineering/page.tsx | 03 Engineering | EngineeringCaseFiles | n/a | DONE | routes, keyboard, typography, visual | visual-audit/engineering/ (1440/820/390, delivery, dossiers, sources) |
 | `/wordpress` | src/app/wordpress/page.tsx | 04 WordPress | — | — | DONE | routes, a11y, visual | visual-audit/wordpress/ (shared catalog; overview/themes/solutions responsive, reset/intake flow) |
 | `/wordpress/solutions` | src/app/wordpress/solutions/page.tsx | 04 WordPress | — | — | DONE | routes, visual | visual-audit/wordpress/ (shared catalog; overview/themes/solutions responsive, reset/intake flow) |
 | `/wordpress/themes` | src/app/wordpress/themes/page.tsx | 04 WordPress | catalog | — | DONE | routes, visual | visual-audit/wordpress/ (shared catalog; overview/themes/solutions responsive, reset/intake flow) |

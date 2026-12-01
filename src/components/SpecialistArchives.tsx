@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
+import { Fragment, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { DeterministicSignature } from '@/components/DeterministicSignature';
 import { softwareProducts, type SoftwareProduct } from '@/data/software';
 import { solutions } from '@/data/solutions';
@@ -116,6 +116,35 @@ export function CaseFileArchive() {
 function relatedProducts(product: SoftwareProduct) {
   return softwareProducts.filter((entry) => product.relatedIds.includes(entry.id));
 }
+
+/**
+ * A repository path broken at its own separators.
+ *
+ * `REAL_IMPLEMENTATION_MATRIX.md` and
+ * `.github/workflows/m03-native-validation.yml` are single unbreakable
+ * tokens, so a narrow column either clips them or breaks them mid-word. A
+ * word-break opportunity after each separator lets the path wrap the way a
+ * path is read — one segment per line — without changing the characters.
+ *
+ * The break is a `<wbr>` and nothing else: a break opportunity without a box.
+ * The path therefore stays one run of text in the accessibility tree and one
+ * string in the DOM, and the browser wraps it only when the column is too
+ * narrow to hold it. The fragments carry keys only because React needs one
+ * per child; they render nothing.
+ */
+function PathSegments({ source }: { source: string }) {
+  const segments = source.split(/(?<=[/._-])/);
+  return (
+    <>
+      {segments.map((segment, index) => (
+        <Fragment key={`${segment}-${index}`}>
+          {segment}
+          {index < segments.length - 1 ? <wbr /> : null}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 export function EngineeringCaseFiles() {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -145,7 +174,10 @@ export function EngineeringCaseFiles() {
         </nav>
       </aside>
 
-      <div className="engineering-dossiers" id="engineering-dossiers">
+      {/* The page owns the `engineering-dossiers` anchor, so this stack does
+          not repeat the id: two elements with one id make the fragment
+          ambiguous and break every in-page link to the dossiers. */}
+      <div className="engineering-dossiers">
         {softwareProducts.map((product, index) => (
           <article
             id={`engineering-${product.slug}`}
@@ -159,9 +191,23 @@ export function EngineeringCaseFiles() {
           >
             <header className="engineering-dossier__head">
               <div>
-                <span className="label label--signal">{product.code} / {product.family.toUpperCase()}</span>
+                {/* The code is an identifier and keeps the monospace voice; the
+                    family beside it is a name and is read as language. */}
+                <span className="label label--signal">
+                  <span className="engineering-dossier__code">{product.code}</span>
+                  {product.family.toUpperCase()}
+                </span>
                 <h2>{product.name}</h2>
                 <p>{product.statement}</p>
+                {/* The record's own size, counted from the record: declared
+                    capabilities, declared limits and checkable sources. These
+                    are the same arrays the sections below render, so the
+                    readout can never disagree with the record it summarises. */}
+                <p className="engineering-dossier__readout">
+                  <span>{product.capabilities.length} declared capabilities</span>
+                  <span>{product.limitations.length} declared limits</span>
+                  <span>{product.evidence.length} checkable sources</span>
+                </p>
               </div>
               <DeterministicSignature seed={index + 31} label={product.code} compact />
             </header>
@@ -191,7 +237,7 @@ export function EngineeringCaseFiles() {
                 <span className="label">CHECKABLE SOURCES</span>
                 <ul>
                   {product.evidence.map((entry) => (
-                    <li key={`${entry.source}-${entry.note}`}><code>{entry.source}</code><span>{entry.note}</span></li>
+                    <li key={`${entry.source}-${entry.note}`}><code><PathSegments source={entry.source} /></code><span>{entry.note}</span></li>
                   ))}
                 </ul>
               </div>
