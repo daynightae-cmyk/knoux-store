@@ -55,19 +55,10 @@ export async function GET() {
 
 /** POST /api/build/generated-projects — apply a reviewed static project. */
 export async function POST(request: NextRequest) {
-  const owner = await authorizeBuildOwner(request, 'Sign in to apply generated projects.');
+  const owner = await authorizeBuildOwner(request, 'Sign in to apply generated projects.', {
+    sameOrigin: true,
+  });
   if (!owner.ok) return owner.response;
-
-  // A same-origin write boundary: a browser session cookie must not be usable
-  // from another origin. The UI sends Origin on every POST; a bare cross-site
-  // submission does not carry this deployment's exact origin.
-  const origin = request.headers.get('origin');
-  if (!origin || origin !== request.nextUrl.origin) {
-    return NextResponse.json(
-      { error: 'cross-origin-denied', message: 'Generated project execution must be same-origin.' },
-      { status: 403 },
-    );
-  }
 
   if (!isBuildOperator(owner.ownerId)) {
     return NextResponse.json(

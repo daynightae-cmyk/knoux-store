@@ -11,6 +11,22 @@ import { executeGeneratedProject, readGeneratedReceipt, cancelGeneratedProject, 
 import { generatedExecutionReadiness } from '../src/lib/build/generated-execution-policy.ts';
 import { parseEngineeringPlan, PLAN_SECTIONS } from '../src/lib/build/engineering-plan.ts';
 
+/** Windows holds preview files briefly after a child exits; retry the tree. */
+async function removeTree(target) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await fs.rm(target, { recursive: true, force: true });
+      return;
+    } catch (err) {
+      const code = err instanceof Error ? err.code : undefined;
+      const transient = process.platform === 'win32'
+        && (code === 'EBUSY' || code === 'EPERM' || code === 'EACCES' || code === 'ENOTEMPTY');
+      if (!transient || attempt >= 6) throw err;
+      await pause(50 * 2 ** attempt);
+    }
+  }
+}
+
 const artifact = () => ({ kind: 'static-web', files: [
   { path: 'index.html', content: '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Real generated app</title><link rel="stylesheet" href="assets/site.css"></head><body><main><h1>Actual static project</h1><button id="increment" type="button">Increment: <span id="count">0</span></button></main><script src="assets/app.js"></script></body></html>' },
   { path: 'assets/site.css', content: 'body{margin:0;background:#090611;color:white;font-family:system-ui}main{min-height:100vh;display:grid;place-content:center;gap:2rem}button{min-height:48px;background:#7951a7;color:white}' },
@@ -138,7 +154,7 @@ test('a reviewed static project writes, validates, bundles, previews on a differ
     assert.equal(unavailable, true, 'operator cancellation stops the owned preview process');
   } finally {
     await cancelGeneratedProject(root, ownerId, id).catch(() => null);
-    await fs.rm(root, { recursive: true, force: true });
+    await removeTree(root);
   }
 });
 
@@ -160,7 +176,7 @@ test('concurrent retries share one receipt and reject a different artifact for t
     assert.equal(await readGeneratedReceipt(root, crypto.randomUUID(), id), null);
   } finally {
     await cancelGeneratedProject(root, ownerId, id).catch(() => undefined);
-    await fs.rm(root, { recursive: true, force: true });
+    await removeTree(root);
   }
 });
 
@@ -173,7 +189,7 @@ test('operation execution cannot adopt an existing destination', async () => {
     await fs.writeFile(path.join(root, id, '.keep'), 'unique-work');
     await assert.rejects(executeGeneratedProject({ root, ownerId, operationId: id, artifact: artifact(), parentOrigin: 'http://127.0.0.1:3311' }), /EEXIST/);
     assert.equal(await fs.readFile(path.join(root, id, '.keep'), 'utf8'), 'unique-work');
-  } finally { await fs.rm(root, { recursive: true, force: true }); }
+  } finally { await removeTree(root); }
 });
 
 test('the workbench wires reviewed static execution into its shipped surfaces', async () => {
@@ -202,7 +218,7 @@ test('the generated-project API routes delegate to the bounded executor, never a
   // could never find an operation, and the POST route invented preview
   // readiness (httpStatus 200, readinessMs 0) instead of probing a process.
   const read = (relative) => fs.readFile(new URL(relative, import.meta.url), 'utf8');
-  const [routes, policy] = await Promise.all([
+  const [routes, policy, plumbing] = await Promise.all([
     Promise.all([
       read('../src/app/api/build/generated-projects/route.ts'),
       read('../src/app/api/build/generated-projects/[operationId]/route.ts'),
@@ -210,6 +226,7 @@ test('the generated-project API routes delegate to the bounded executor, never a
       read('../src/app/api/build/generated-projects/[operationId]/deploy/route.ts'),
     ]),
     read('../src/lib/build/generated-execution-policy.ts'),
+    read('../src/lib/build/generated-project-route.ts'),
   ]);
   for (const route of routes) {
     assert.match(route, /generated-project-executor/);
@@ -222,7 +239,9 @@ test('the generated-project API routes delegate to the bounded executor, never a
   assert.match(routes[0], /executeGeneratedProject/);
   assert.match(routes[0], /generatedExecutionReadiness/);
   assert.match(routes[0], /isBuildOperator/);
-  assert.match(routes[0], /headers\.get\('origin'\)/);
+  assert.match(routes[0], /sameOrigin: true/);
+  assert.match(plumbing, /isSameOrigin/);
+  assert.match(plumbing, /headers\.get\('origin'\)/);
   assert.match(routes[1], /readGeneratedReceipt/);
   assert.match(routes[1], /cancelGeneratedProject/);
   assert.match(routes[1], /cancelDeployGeneratedProject/);
@@ -230,6 +249,12 @@ test('the generated-project API routes delegate to the bounded executor, never a
   assert.match(routes[3], /deployGeneratedProject/);
   assert.match(routes[1], /export async function PATCH/);
   assert.doesNotMatch(routes[3], /export async function PATCH/);
+  // Every mutation passes the same-origin boundary; reads do not require an
+  // Origin header, so a plain GET stays usable from the address bar.
+  assert.equal((routes[0].match(/sameOrigin: true/g) ?? []).length, 1);
+  assert.equal((routes[1].match(/sameOrigin: true/g) ?? []).length, 2);
+  assert.equal((routes[3].match(/sameOrigin: true/g) ?? []).length, 1);
+  assert.equal((routes[2].match(/sameOrigin: true/g) ?? []).length, 0);
 });
 
 test('build produces separate source and compiled output with real measured hashes', async () => {
@@ -264,7 +289,7 @@ test('build produces separate source and compiled output with real measured hash
     assert.equal(receipt.sourceSha256, receipt.source.sha256);
   } finally {
     await cancelGeneratedProject(root, ownerId, id).catch(() => null);
-    await fs.rm(root, { recursive: true, force: true });
+    await removeTree(root);
   }
 });
 
@@ -297,7 +322,7 @@ test('export emits a deterministic ZIP whose hash matches the bundle', async () 
   } finally {
     await cancelGeneratedProject(root, ownerId, id2).catch(() => null);
     await cancelGeneratedProject(root, ownerId, id).catch(() => null);
-    await fs.rm(root, { recursive: true, force: true });
+    await removeTree(root);
   }
 });
 
@@ -356,8 +381,8 @@ test('deployment is refused without exact confirmation, operator credentials, or
     }
   } finally {
     await cancelGeneratedProject(root, ownerId, id).catch(() => null);
-    await fs.rm(root, { recursive: true, force: true });
-    await fs.rm(deployRoot, { recursive: true, force: true });
+    await removeTree(root);
+    await removeTree(deployRoot);
   }
 });
 
@@ -380,8 +405,8 @@ async function withPublishFixture(action) {
       if (previous[index] === undefined) delete process.env[keys[index]];
       else process.env[keys[index]] = previous[index];
     }
-    await fs.rm(root, { recursive: true, force: true });
-    await fs.rm(publishRoot, { recursive: true, force: true });
+    await removeTree(root);
+    await removeTree(publishRoot);
   }
 }
 
