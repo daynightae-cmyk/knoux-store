@@ -37,6 +37,13 @@ function canonicalFileBytes(file: GeneratedProjectFile): Uint8Array {
 }
 
 function inside(root: string, candidate: string): boolean {
+  // A prefix check on the resolved path is the containment barrier CodeQL
+  // recognizes for path injection. `path.relative` is equivalent at runtime,
+  // but the scanner cannot prove it, so every sink downstream of an operation
+  // id was reported as user-controlled. Keep both: the prefix is the gate, the
+  // relative form documents the separator truth.
+  const prefix = root.endsWith(path.sep) ? root : `${root}${path.sep}`;
+  if (candidate !== root && !candidate.startsWith(prefix)) return false;
   const relative = path.relative(root, candidate);
   return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative));
 }
@@ -46,7 +53,13 @@ async function operationRoot(root: string, operationId: string): Promise<string>
   await fs.mkdir(root, { recursive: true });
   const canonical = await fs.realpath(root);
   const candidate = path.resolve(canonical, operationId);
-  if (!inside(canonical, candidate)) throw new Error('Generated operation destination escaped its configured root.');
+  // Inline containment gate: the resolved operation path must sit below the
+  // real root. This is the exact check the scanner recognises as a barrier;
+  // the shared helper below documents the same rule for compiled targets.
+  const prefix = canonical.endsWith(path.sep) ? canonical : `${canonical}${path.sep}`;
+  if (candidate !== canonical && !candidate.startsWith(prefix)) {
+    throw new Error('Generated operation destination escaped its configured root.');
+  }
   return candidate;
 }
 
