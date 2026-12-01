@@ -134,9 +134,7 @@ test('Responsive canvas renders the same editable draft at three actual layout w
   await canvas.getByRole('button', { name: 'Edit draft', exact: true }).click();
   await expect(page).toHaveURL(/#launch$/);
   const composer = page.getByRole('region', { name: 'Visual Website Composer' });
-  await composer.getByRole('button', { name: 'Components', exact: true }).click();
-  await composer.getByRole('dialog', { name: 'Components' }).getByRole('button', { name: /Gallery/ }).click();
-  await page.keyboard.press('Escape');
+  await composer.getByRole('complementary', { name: 'Components', exact: true }).getByRole('button', { name: /Gallery/ }).click();
   await composer.getByRole('button', { name: 'Preview on devices' }).click();
   await expect(page).toHaveURL(/#canvas$/);
   await expect(canvas.locator('[data-type="gallery"]')).toHaveCount(3);
