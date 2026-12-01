@@ -47,6 +47,7 @@ export const divisionSubnavs: readonly DivisionSubnav[] = [
     label: 'Software',
     items: [
       { label: 'Universe', href: '/products', code: 'SW' },
+      { label: 'Store', href: '/store', code: 'STORE' },
       { label: 'Ledger', href: '/products#ledger', code: 'LDG' },
       { label: 'Labs', href: '/labs', code: 'LAB' },
       { label: 'Composer', href: '/build', code: 'CMP' },
@@ -123,6 +124,7 @@ export function breadcrumbFor(path: string): Breadcrumb[] {
   const [first, second] = segments;
   const divisionEntry: Record<string, Breadcrumb> = {
     products: { label: 'Software', href: '/products' },
+    store: { label: 'Store', href: '/store' },
     wordpress: { label: 'WordPress', href: '/wordpress' },
     web: { label: 'Web', href: '/web' },
     growth: { label: 'Growth', href: '/growth' },
