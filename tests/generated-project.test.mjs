@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { setTimeout as pause } from 'node:timers/promises';
 import { parseGeneratedProject, generatedOperationId, GENERATED_PROJECT_CONFIRMATION, GENERATED_PROJECT_DEPLOY_CONFIRMATION } from '../src/lib/build/generated-project-contract.ts';
 import { executeGeneratedProject, readGeneratedReceipt, cancelGeneratedProject, generatedBundlePath, bundleBuffers, deployGeneratedProject, cancelDeployGeneratedProject } from '../src/lib/build/generated-project-executor.ts';
+import { generatedExecutionReadiness } from '../src/lib/build/generated-execution-policy.ts';
 import { parseEngineeringPlan, PLAN_SECTIONS } from '../src/lib/build/engineering-plan.ts';
 
 const artifact = () => ({ kind: 'static-web', files: [
@@ -16,6 +17,25 @@ const artifact = () => ({ kind: 'static-web', files: [
   { path: 'assets/app.js', content: "document.querySelector('#increment').addEventListener('click',()=>{const node=document.querySelector('#count');node.textContent=String(Number(node.textContent)+1)});" },
 ] });
 const operationId = () => crypto.randomUUID();
+
+test('generated execution readiness requires the flag and a dedicated absolute root', () => {
+  const root = path.join(tmpdir(), 'knoux-policy-root');
+  assert.equal(generatedExecutionReadiness({}).enabled, false);
+  assert.equal(generatedExecutionReadiness({ KNOUX_WRITE_EXECUTOR_ENABLED: '1' }).enabled, false);
+  assert.equal(generatedExecutionReadiness({
+    KNOUX_WRITE_EXECUTOR_ENABLED: '1',
+    KNOUX_GENERATED_PROJECTS_ROOT: 'relative/root',
+  }).enabled, false);
+  assert.equal(generatedExecutionReadiness({
+    KNOUX_WRITE_EXECUTOR_ENABLED: '1',
+    KNOUX_GENERATED_PROJECTS_ROOT: path.parse(root).root,
+  }).enabled, false);
+  const ready = generatedExecutionReadiness({
+    KNOUX_WRITE_EXECUTOR_ENABLED: '1',
+    KNOUX_GENERATED_PROJECTS_ROOT: root,
+  });
+  assert.deepEqual(ready, { enabled: true, root });
+});
 
 test('static generated artifacts are bounded and normalized', () => {
   assert.equal(parseGeneratedProject(artifact()).files.length, 3);
@@ -182,11 +202,14 @@ test('the generated-project API routes delegate to the bounded executor, never a
   // could never find an operation, and the POST route invented preview
   // readiness (httpStatus 200, readinessMs 0) instead of probing a process.
   const read = (relative) => fs.readFile(new URL(relative, import.meta.url), 'utf8');
-  const routes = await Promise.all([
-    read('../src/app/api/build/generated-projects/route.ts'),
-    read('../src/app/api/build/generated-projects/[operationId]/route.ts'),
-    read('../src/app/api/build/generated-projects/[operationId]/bundle/route.ts'),
-    read('../src/app/api/build/generated-projects/[operationId]/deploy/route.ts'),
+  const [routes, policy] = await Promise.all([
+    Promise.all([
+      read('../src/app/api/build/generated-projects/route.ts'),
+      read('../src/app/api/build/generated-projects/[operationId]/route.ts'),
+      read('../src/app/api/build/generated-projects/[operationId]/bundle/route.ts'),
+      read('../src/app/api/build/generated-projects/[operationId]/deploy/route.ts'),
+    ]),
+    read('../src/lib/build/generated-execution-policy.ts'),
   ]);
   for (const route of routes) {
     assert.match(route, /generated-project-executor/);
@@ -194,8 +217,12 @@ test('the generated-project API routes delegate to the bounded executor, never a
     assert.doesNotMatch(route, /httpStatus: 200/);
     assert.doesNotMatch(route, /readinessMs: 0/);
   }
+  assert.match(policy, /KNOUX_WRITE_EXECUTOR_ENABLED/);
+  assert.match(policy, /KNOUX_GENERATED_PROJECTS_ROOT/);
   assert.match(routes[0], /executeGeneratedProject/);
-  assert.match(routes[0], /KNOUX_WRITE_EXECUTOR_ENABLED/);
+  assert.match(routes[0], /generatedExecutionReadiness/);
+  assert.match(routes[0], /isBuildOperator/);
+  assert.match(routes[0], /headers\.get\('origin'\)/);
   assert.match(routes[1], /readGeneratedReceipt/);
   assert.match(routes[1], /cancelGeneratedProject/);
   assert.match(routes[1], /cancelDeployGeneratedProject/);

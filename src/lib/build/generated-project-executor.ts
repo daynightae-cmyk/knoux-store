@@ -57,7 +57,24 @@ async function receiptPath(root: string, operationId: string): Promise<string> {
 async function atomicJson(file: string, value: unknown): Promise<void> {
   const temporary = `${file}.${process.pid}.${Date.now()}.${crypto.randomUUID()}.tmp`;
   await fs.writeFile(temporary, JSON.stringify(value, null, 2), { encoding: 'utf8', flag: 'wx' });
-  await fs.rename(temporary, file);
+  // Windows antivirus/indexers can hold the destination for a few
+  // milliseconds, which turns an otherwise atomic rename into EPERM/EBUSY.
+  // Retry a bounded number of times before surfacing the real failure, and
+  // never leave the temporary receipt behind.
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await fs.rename(temporary, file);
+      return;
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      const transient = process.platform === 'win32' && (code === 'EPERM' || code === 'EBUSY' || code === 'EACCES');
+      if (!transient || attempt >= 4) {
+        await fs.rm(temporary, { force: true }).catch(() => undefined);
+        throw err;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
+    }
+  }
 }
 
 export async function readGeneratedReceipt(root: string, ownerId: string, operationId: string): Promise<GeneratedRuntimeReceipt | null> {

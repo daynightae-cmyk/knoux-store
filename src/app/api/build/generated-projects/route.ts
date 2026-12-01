@@ -6,10 +6,15 @@ import {
   type GeneratedProjectPlan,
 } from '@/lib/build/generated-project-contract';
 import { executeGeneratedProject } from '@/lib/build/generated-project-executor';
+import { generatedExecutionReadiness } from '@/lib/build/generated-execution-policy';
+import { isBuildOperator } from '@/lib/build/operator';
 import { authorizeBuildOwner } from '@/lib/build/generated-project-route';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
+
+const OPERATOR_REQUIRED =
+  'Generated project execution requires an allowlisted operator in KNOUX_BUILD_OPERATOR_IDS.';
 
 /** GET /api/build/generated-projects — check if execution is enabled. */
 export async function GET() {
@@ -24,14 +29,21 @@ export async function GET() {
     );
   }
 
-  const enabled = process.env.KNOUX_WRITE_EXECUTOR_ENABLED === '1';
-  if (!enabled) {
+  if (!isBuildOperator(ownerId)) {
     return NextResponse.json(
       {
         enabled: false,
-        message: 'Static execution is disabled on this host. Set KNOUX_WRITE_EXECUTOR_ENABLED=1 to enable.',
+        message: OPERATOR_REQUIRED,
       },
-      { status: 503 },
+      { status: 403 },
+    );
+  }
+
+  const readiness = generatedExecutionReadiness();
+  if (!readiness.enabled) {
+    return NextResponse.json(
+      { enabled: false, message: readiness.message },
+      { status: readiness.status },
     );
   }
 
@@ -45,6 +57,35 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const owner = await authorizeBuildOwner(request, 'Sign in to apply generated projects.');
   if (!owner.ok) return owner.response;
+
+  // A same-origin write boundary: a browser session cookie must not be usable
+  // from another origin. The UI sends Origin on every POST; a bare cross-site
+  // submission does not carry this deployment's exact origin.
+  const origin = request.headers.get('origin');
+  if (!origin || origin !== request.nextUrl.origin) {
+    return NextResponse.json(
+      { error: 'cross-origin-denied', message: 'Generated project execution must be same-origin.' },
+      { status: 403 },
+    );
+  }
+
+  if (!isBuildOperator(owner.ownerId)) {
+    return NextResponse.json(
+      {
+        error: 'operator-required',
+        message: OPERATOR_REQUIRED,
+      },
+      { status: 403 },
+    );
+  }
+
+  const readiness = generatedExecutionReadiness();
+  if (!readiness.enabled) {
+    return NextResponse.json(
+      { error: 'execution-disabled', message: readiness.message },
+      { status: readiness.status },
+    );
+  }
 
   let body: { operationId: string; artifact: GeneratedProjectPlan; confirmation: string };
   try {
@@ -84,7 +125,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const receipt = await executeGeneratedProject({
-      root: process.env.KNOUX_GENERATED_PROJECTS_ROOT ?? '',
+      root: readiness.root,
       ownerId: owner.ownerId,
       operationId: body.operationId,
       artifact,
