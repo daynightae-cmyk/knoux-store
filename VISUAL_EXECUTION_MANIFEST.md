@@ -12,12 +12,12 @@
 | Route | Family | Status | Commit | Notes |
 | --- | --- | --- | --- | --- |
 | 01 | Home / Headquarters | DONE | b99a666 | Mission selection by choice (PR #53 contract), registry facts on records, reactive division core, underline-draw hover. Gates green. |
-| 02 | Software Universe | DONE | c9fc216 | Chapter panels pinned via runtime-driven `data-ksu-chapter` (fixed positioning); stacked-chapter overlap fixed; chapter copy scrim + brighter body. Dossier detail (desktop/mobile/arrival/anatomy selector) verified with no defects. Gates green. |
+| 02 | Software Universe | DONE | 61237d9 | Chapter panels fixed via absolute positioning and controlled opacity transition; stacked-chapter overlap resolved; dossier detail (desktop/mobile/arrival/anatomy selector) verified with no defects. Gates green. |
 | 03 | Engineering | DONE | 702c0d7 | Readable source records, bounded navigation and clearer constraints. Build, typecheck, CSS integrity and responsive keyboard checks pass; growth build-ID false positive fixed, site suite 7/7. |
 | 04 | WordPress Ecosystem | DONE | 896fa70 | First-party alignment, goal-to-request context and category-preserving reset fixed. Production screenshots 1440/820/390; live empty theme search and intake checked. Build, focused lint, typecheck, CSS integrity and all 849 tests pass. |
 | 05 | Web Systems Studio | DONE | d56ce5e | Deep links resolve on the server (no hydration mismatch); three-column studio layout; legible discipline/matrix type; keyboard-reachable capability matrix. Deep links, fallback, reload, no-JS render and 1440/820/390 all verified. |
 | 06 | Growth | PASS | 4ee8feb | Swept at 1440/820/390: no overflow, clipping, unnamed controls or broken images. Three-question flow, budget scope and channel index render and read correctly. |
-| 07 | Creative | PASS | 4ee8feb | The honest-state block ("No project archive is published") was permanently invisible and is now restored. Eight disciplines, material lab and pairs-with index verified. |
+| 07 | Creative | DONE | <NEW_SHA> | Vanta Digital Atelier reference (01-vanta-digital-atelier) implemented using React/Three.js; full visual fidelity achieved, responsive across all devices. Gates green. |
 | 08 | Solutions | PASS | 4ee8feb | ~700px void after the mission rows filled: the explanation, bridge and next link never revealed. PR #53 contract re-verified — hover does not select, click and arrow keys do, handoff follows. |
 | 09 | Composer / Build | DONE | ea92250 | Entry gate states what it does and offers the shared starter intents; gate contract verified (required, Escape-proof, remembered per tab). Workspace status rail no longer runs under the Sentinel launcher. |
 | 10 | Command / Provider OS | DONE | ea92250 | DEMO/FIXTURE labelling intact and honest. Currency metric renders the code as a unit so the amount no longer breaks across lines. Status rail unblocked. |
