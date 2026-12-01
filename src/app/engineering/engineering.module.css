@@ -1,29 +1,442 @@
-.dossiers{padding-top:12px;padding-bottom:48px}
-.dossiers :global(.specialist-intro__head){margin-bottom:28px}
-.dossiers :global(.archive-shell--engineering){grid-template-columns:minmax(220px,.7fr) minmax(0,2fr);gap:40px}
-.dossiers :global(.archive-context--engineering){min-height:0;max-height:calc(100dvh - 120px);display:flex;flex-direction:column;overflow:hidden}
-.dossiers :global(.archive-context--engineering h2){font-size:clamp(32px,3.2vw,46px);flex-shrink:0}
-.dossiers :global(.archive-context--engineering>.signature-field){display:none}
-.dossiers :global(.engineering-context-nav){min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#756284 transparent;margin:20px 0 0;padding:4px 8px 4px 4px}
-.dossiers :global(.engineering-context-nav a span){font-size:11px;letter-spacing:.04em}
-.dossiers :global(.engineering-context-nav a[aria-current="true"]){background:#201827;color:#f0e6fa;border-left:2px solid #c6a4e5;padding-left:10px}
-.dossiers :global(.engineering-dossier){padding:36px 0}
-.dossiers :global(.engineering-dossier__head){grid-template-columns:minmax(0,1fr) 150px;gap:24px}
-.dossiers :global(.engineering-dossier__head h2){font-size:clamp(34px,3.5vw,54px)}
-.dossiers :global(.engineering-dossier__grid){margin-top:24px;padding-top:24px;gap:28px}
-.dossiers :global(.engineering-dossier__grid li){font-size:15px;line-height:1.8;color:#c7bdcf}
-.dossiers :global(.engineering-dossier__evidence){margin-top:28px;padding:24px 0;gap:24px}
-.dossiers :global(.engineering-dossier__evidence>div){grid-template-columns:1fr;gap:12px}
-.dossiers :global(.engineering-dossier__evidence ul){gap:16px}
-.dossiers :global(.engineering-dossier__evidence li){grid-template-columns:1fr;gap:6px;padding-left:16px;border-left:1px solid #493950}
-.dossiers :global(.engineering-dossier__head p){font-size:16px;color:#c4b9cd}
-.dossiers :global(.engineering-dossier__grid section){min-width:0}
-.dossiers :global(.engineering-dossier__grid section:last-child){border-left:1px solid #493950;padding-left:24px}
-.dossiers :global(.engineering-dossier__evidence p),.dossiers :global(.engineering-dossier__evidence li){font-size:15px;line-height:1.75;color:#c1b6cc}
-.dossiers :global(.engineering-dossier__evidence code){font-size:13px;line-height:1.7;color:#d3b5ee}
-.dossiers :global(.engineering-dossier__relations a){font-size:12px;min-height:44px;display:flex;align-items:center;padding:10px}
-.dossiers :global(.engineering-context-nav a){font-size:14px;min-height:44px;align-items:center;flex-shrink:0}
-.dossiers :global(.engineering-dossier__footer a){font-size:12px;min-height:44px;display:flex;align-items:center}
-.closing{padding-bottom:64px}.next{margin-top:32px}
-@media(max-width:1050px){.dossiers :global(.archive-shell--engineering){grid-template-columns:220px minmax(0,1fr);gap:24px}.dossiers :global(.engineering-dossier__head){grid-template-columns:1fr}.dossiers :global(.engineering-dossier__head .signature-field){display:none}.dossiers :global(.engineering-dossier__grid){grid-template-columns:1fr}.dossiers :global(.engineering-dossier__grid section:last-child){border-left:0;border-top:1px solid #493950;padding-left:0;padding-top:24px}.dossiers :global(.engineering-dossier__evidence>div){grid-template-columns:1fr;gap:10px}.dossiers :global(.engineering-dossier__evidence li){grid-template-columns:1fr;gap:6px}}
-@media(max-width:700px){.dossiers :global(.archive-shell--engineering){grid-template-columns:1fr}.dossiers :global(.archive-context--engineering){position:static;max-height:none}.dossiers :global(.engineering-context-nav){max-height:276px}.dossiers :global(.archive-context--engineering>.signature-field){display:none}.dossiers :global(.engineering-context-nav){display:grid;grid-template-columns:1fr 1fr;gap:4px}.dossiers :global(.engineering-dossier__head h2){font-size:36px}.dossiers :global(.engineering-dossier){scroll-margin-top:84px}.dossiers :global(.specialist-intro__head p){font-size:14px}}
+/* Route 03 — Engineering archive.
+ *
+ * Typography note. The dossier stack used to speak in monospace on almost
+ * every line: seven dossiers each repeated the same five mono section labels,
+ * the same mono repository paths as loose characters, the same mono
+ * relationship chips and the same mono footer actions, so the route read as
+ * one repeated block rather than as a record — and the repeated size was the
+ * unreadable one (a 9px label, a 12px chip, a 12px footer link, a 9px path).
+ * Monospace is now reserved for what is literally machine-readable — a
+ * repository path, a system code — and everything a visitor reads as language
+ * (labels, relationships, actions, counters) uses the sans stack at a size a
+ * person can actually read. Sizes stay fixed in pixels rather than flowing
+ * with clamp(): this is the one surface on the route that has to clear a
+ * legibility floor at every width, and a fluid size makes that floor a
+ * function of the viewport.
+ *
+ * Material note. The dossier article itself stays open — visual-system-v3
+ * gives the relationship the decoration and lets the type carry hierarchy —
+ * but the surfaces that hold dense records (the sticky context rail, the
+ * evidence ledger, the blueprint sheet, the inspector) are raised glass:
+ * translucent layers, a hairline luminous edge, a specular top highlight and
+ * a deep shadow. Nothing here paints over the single global StoreStarfield.
+ */
+
+.dossiers {
+  padding-top: 12px;
+  padding-bottom: 48px;
+}
+.dossiers :global(.specialist-intro__head) {
+  margin-bottom: 28px;
+}
+
+/* Section labels are language, not code. The mono voice belongs to the paths
+   and codes inside the record, so the labels move to the sans stack and keep
+   their uppercase, letterspaced authority. */
+.dossiers :global(.label) {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+/* A system code is an identifier, so it keeps the monospace voice — but at a
+   size that reads as a label rather than as a smudge. */
+.dossiers :global(.engineering-dossier__code) {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  margin-right: 8px;
+}
+
+/* --- Archive shell ---------------------------------------------------- */
+
+.dossiers :global(.archive-shell--engineering) {
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2fr);
+  gap: 40px;
+}
+
+/* The rail is the one surface that stays with the visitor while the records
+   scroll, so it is the one surface that earns a full glass treatment. */
+.dossiers :global(.archive-context--engineering) {
+  min-height: 0;
+  max-height: calc(100dvh - 120px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px 18px 18px;
+  border: 1px solid rgba(216, 180, 254, 0.2);
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse 120% 60% at 0% 0%, rgba(124, 58, 237, 0.22), transparent 62%),
+    linear-gradient(180deg, rgba(43, 22, 68, 0.62), rgba(14, 9, 26, 0.72));
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(243, 232, 255, 0.16);
+}
+.dossiers :global(.archive-context--engineering h2) {
+  font-size: clamp(32px, 3.2vw, 46px);
+  flex-shrink: 0;
+}
+.dossiers :global(.archive-context--engineering > .signature-field) {
+  display: none;
+}
+/* The counter names the system and its state. It is language with a code in
+   it, so it reads as a small sans caption rather than an 9px mono fragment. */
+.dossiers :global(.archive-context__counter) {
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  color: #c3b0d8;
+}
+.dossiers :global(.archive-context__statement) {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* --- Case navigation -------------------------------------------------- */
+
+.dossiers :global(.engineering-context-nav) {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #756284 transparent;
+  margin: 20px 0 0;
+  padding: 4px 8px 4px 16px;
+}
+/* The audit spine: a hairline that the case markers hang from, so the rail
+   reads as an index into one archive rather than a list of links. */
+.dossiers :global(.engineering-context-nav)::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(216, 180, 254, 0.34), rgba(216, 180, 254, 0.05));
+}
+.dossiers :global(.engineering-context-nav a) {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 14px;
+  min-height: 44px;
+  align-items: center;
+  flex-shrink: 0;
+  border-bottom-color: rgba(216, 180, 254, 0.12);
+}
+/* The system code stays monospace — it is an identifier, not a caption. */
+.dossiers :global(.engineering-context-nav a span) {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #b9a7cd;
+}
+.dossiers :global(.engineering-context-nav a:hover),
+.dossiers :global(.engineering-context-nav a:focus-visible) {
+  background: linear-gradient(90deg, rgba(192, 132, 252, 0.14), transparent 78%);
+}
+.dossiers :global(.engineering-context-nav a[aria-current='true']) {
+  background: linear-gradient(90deg, rgba(192, 132, 252, 0.22), transparent 82%);
+  color: #f6efff;
+  border-left: 2px solid #c084fc;
+  padding-left: 10px;
+}
+.dossiers :global(.engineering-context-nav a[aria-current='true'] span) {
+  color: #e9d5ff;
+}
+
+/* --- Dossier article -------------------------------------------------- */
+
+.dossiers :global(.engineering-dossier) {
+  position: relative;
+  padding: 36px 0;
+}
+.dossiers :global(.engineering-dossier__head) {
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 24px;
+}
+.dossiers :global(.engineering-dossier__head h2) {
+  font-size: clamp(34px, 3.5vw, 54px);
+}
+/* The underline draws under the name of the system the visitor is actually
+   reading, in the same gesture the closing columns use elsewhere. */
+.dossiers :global(.engineering-dossier__head h2::after) {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin-top: 18px;
+  background: linear-gradient(90deg, #c084fc, rgba(192, 132, 252, 0));
+  transition: width var(--motion-response) var(--ease-standard);
+}
+.dossiers :global(.engineering-dossier[data-active='true'] .engineering-dossier__head h2::after) {
+  width: 120px;
+}
+.dossiers :global(.engineering-dossier__grid) {
+  margin-top: 24px;
+  padding-top: 24px;
+  gap: 28px;
+}
+.dossiers :global(.engineering-dossier__grid section) {
+  min-width: 0;
+}
+.dossiers :global(.engineering-dossier__grid h3) {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.dossiers :global(.engineering-dossier__grid li) {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #c7bdcf;
+}
+.dossiers :global(.engineering-dossier__head p) {
+  font-size: 16px;
+  color: #c4b9cd;
+}
+/* The readout: three counts of the record itself, separated by a hairline
+   instead of by another line of monospace.
+   The selector is qualified with the head because `.engineering-dossier__head p`
+   also reaches this element, and it is the more specific of the two — an
+   unqualified rule here would be silently overridden and the caption would
+   render at body size, competing with the statement above it. */
+.dossiers :global(.engineering-dossier__head .engineering-dossier__readout) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 18px 0 0;
+  max-width: none;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a99bb8;
+}
+.dossiers :global(.engineering-dossier__readout span) {
+  position: relative;
+  padding-left: 14px;
+}
+.dossiers :global(.engineering-dossier__readout span::before) {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  border-top: 1px solid #9d88b0;
+}
+.dossiers :global(.engineering-dossier__grid section:last-child) {
+  border-left: 1px solid #493950;
+  padding-left: 24px;
+}
+
+/* --- Evidence ledger -------------------------------------------------- */
+
+/* A record sheet: raised, glassed, and ruled, so five repository sources read
+   as a ledger instead of a stack of tiny monospace fragments. */
+.dossiers :global(.engineering-dossier__evidence) {
+  margin-top: 28px;
+  padding: 24px;
+  gap: 22px;
+  border: 1px solid rgba(216, 180, 254, 0.16);
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse 90% 70% at 100% 0%, rgba(124, 58, 237, 0.16), transparent 64%),
+    linear-gradient(165deg, rgba(46, 24, 72, 0.5), rgba(14, 9, 26, 0.6));
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  box-shadow:
+    0 26px 62px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(243, 232, 255, 0.13);
+}
+.dossiers :global(.engineering-dossier__evidence > div) {
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+}
+.dossiers :global(.engineering-dossier__evidence p) {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #c8bed4;
+}
+.dossiers :global(.engineering-dossier__evidence ul) {
+  gap: 14px;
+  counter-reset: source;
+}
+.dossiers :global(.engineering-dossier__evidence li) {
+  position: relative;
+  grid-template-columns: minmax(160px, 0.52fr) minmax(0, 1.48fr);
+  gap: 18px;
+  padding-left: 30px;
+  border-left: 1px solid rgba(216, 180, 254, 0.14);
+  font-size: 15px;
+  line-height: 1.75;
+  color: #c8bed4;
+}
+.dossiers :global(.engineering-dossier__evidence li::before) {
+  counter-increment: source;
+  content: counter(source, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #b79ad4;
+}
+/* The path is the one genuinely machine-readable string in the ledger, so it
+   keeps the mono voice — at a size that can be read, and as a chip rather
+   than as loose characters in a sentence. */
+.dossiers :global(.engineering-dossier__evidence code) {
+  position: relative;
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #e0c8f7;
+  background: rgba(124, 58, 237, 0.16);
+  border: 1px solid rgba(216, 180, 254, 0.2);
+  border-radius: 2px;
+  padding: 4px 8px;
+  overflow-wrap: break-word;
+  transition: border-color var(--motion-response), background var(--motion-response), color var(--motion-response);
+}
+.dossiers :global(.engineering-dossier__evidence li:hover code) {
+  border-color: rgba(216, 180, 254, 0.55);
+  background: rgba(124, 58, 237, 0.26);
+  color: #f2e4ff;
+}
+
+/* --- Relationships and actions ----------------------------------------- */
+
+.dossiers :global(.engineering-dossier__relations) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dossiers :global(.engineering-dossier__relations a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 13px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #cfc2de;
+  border: 1px solid rgba(216, 180, 254, 0.2);
+  border-radius: 2px;
+  background: rgba(124, 58, 237, 0.1);
+  transition: border-color var(--motion-response), color var(--motion-response), background var(--motion-response);
+}
+.dossiers :global(.engineering-dossier__relations a:hover),
+.dossiers :global(.engineering-dossier__relations a:focus-visible) {
+  border-color: rgba(216, 180, 254, 0.62);
+  background: rgba(124, 58, 237, 0.2);
+  color: #f4ecff;
+}
+.dossiers :global(.engineering-dossier__footer) {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+}
+.dossiers :global(.engineering-dossier__footer a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: #c3aede;
+  border-bottom: 1px solid rgba(216, 180, 254, 0.28);
+  transition: color var(--motion-response), border-color var(--motion-response);
+}
+.dossiers :global(.engineering-dossier__footer a:hover),
+.dossiers :global(.engineering-dossier__footer a:focus-visible) {
+  color: #f2e8ff;
+  border-bottom-color: rgba(216, 180, 254, 0.8);
+}
+
+.closing {
+  padding-bottom: 64px;
+}
+.next {
+  margin-top: 32px;
+}
+
+/* --- Responsive -------------------------------------------------------- */
+
+@media (max-width: 1050px) {
+  .dossiers :global(.archive-shell--engineering) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .dossiers :global(.engineering-dossier__head) {
+    grid-template-columns: 1fr;
+  }
+  .dossiers :global(.engineering-dossier__head .signature-field) {
+    display: none;
+  }
+  .dossiers :global(.engineering-dossier__grid) {
+    grid-template-columns: 1fr;
+  }
+  .dossiers :global(.engineering-dossier__grid section:last-child) {
+    border-left: 0;
+    border-top: 1px solid #493950;
+    padding-left: 0;
+    padding-top: 24px;
+  }
+  .dossiers :global(.engineering-dossier__evidence > div) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .dossiers :global(.engineering-dossier__evidence li) {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 700px) {
+  .dossiers :global(.archive-shell--engineering) {
+    grid-template-columns: 1fr;
+  }
+  .dossiers :global(.archive-context--engineering) {
+    position: static;
+    max-height: none;
+  }
+  /* The case index becomes a two-column grid on a narrow screen, so all
+     seven systems stay visible without a long scroll. The height cap keeps
+     the rail from pushing the first dossier off the screen. */
+  .dossiers :global(.engineering-context-nav) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    max-height: 276px;
+  }
+  .dossiers :global(.engineering-dossier__head h2) {
+    font-size: 36px;
+  }
+  .dossiers :global(.engineering-dossier) {
+    scroll-margin-top: 84px;
+  }
+  .dossiers :global(.specialist-intro__head p) {
+    font-size: 14px;
+  }
+  .dossiers :global(.engineering-dossier__evidence) {
+    padding: 18px 16px;
+  }
+  .dossiers :global(.engineering-dossier__evidence li) {
+    padding-left: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dossiers :global(.engineering-dossier__head h2::after),
+  .dossiers :global(.engineering-dossier__relations a),
+  .dossiers :global(.engineering-dossier__footer a) {
+    transition: none;
+  }
+}
