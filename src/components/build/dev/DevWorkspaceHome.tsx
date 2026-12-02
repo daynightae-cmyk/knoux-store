@@ -370,9 +370,8 @@ export function DevWorkspaceHome() {
       {view === 'build' ? <div className="dev-universe">
         <div className="dev-universe__orbit" aria-hidden="true" />
         <div className="dev-build-center">
-          <p className="dev-build-center__eyebrow">KNOuX STORE</p>
-          <h1>Welcome to KNOUX STORE</h1>
-          <p className="dev-welcome-lede">A cinematic engineering platform.</p>
+          <p className="dev-build-center__eyebrow">KNOuX BUILD</p>
+          <h1>What are we building<br />today?</h1>
           <div className="dev-welcome-orbit">
             <svg className="dev-welcome-orbit__rings" viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true">
               <g fill="none" stroke="#c9a2ff" strokeWidth="1.1">
