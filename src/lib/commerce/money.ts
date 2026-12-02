@@ -42,7 +42,7 @@ export function normalizeCurrency(currency: string): string {
 }
 
 export function isSupportedCurrency(currency: string): boolean {
-  return Object.prototype.hasOwnProperty.call(CURRENCY_EXPONENTS, normalizeCurrency(currency));
+  return Object.hasOwn(CURRENCY_EXPONENTS, normalizeCurrency(currency));
 }
 
 /** The number of decimal places in a supported currency. Throws when unknown. */
@@ -57,7 +57,7 @@ export function currencyExponent(currency: string): number {
 
 function assertMinorAmount(amountMinor: number): void {
   if (!Number.isSafeInteger(amountMinor)) {
-    throw new Error(`Money must be a safe integer of minor units, received ${amountMinor}`);
+    throw new TypeError(`Money must be a safe integer of minor units, received ${amountMinor}`);
   }
 }
 
@@ -107,7 +107,7 @@ export function toMinor(major: number | string, currency: string): number {
   }
   const value = Number(raw);
   if (!Number.isFinite(value)) {
-    throw new Error(`Invalid major amount for ${normalizeCurrency(currency)}: ${String(major)}`);
+    throw new TypeError(`Invalid major amount for ${normalizeCurrency(currency)}: ${String(major)}`);
   }
   const factor = 10 ** exponent;
   const minor = Math.sign(value) * Math.round(Math.abs(value) * factor);
@@ -171,10 +171,6 @@ export function sumMoney(values: readonly Money[], currency: string): Money {
 export function compareMoney(a: Money, b: Money): number {
   assertSameCurrency(a, b);
   return a.amountMinor === b.amountMinor ? 0 : a.amountMinor < b.amountMinor ? -1 : 1;
-}
-
-export function isZeroMoney(value: Money): boolean {
-  return value.amountMinor === 0;
 }
 
 /**

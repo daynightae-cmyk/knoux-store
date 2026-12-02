@@ -1,3 +1,4 @@
+import { isSupportedCurrency } from './money';
 import { MAX_LINE_QUANTITY, MIN_LINE_QUANTITY } from './pricing';
 import type { CheckoutRequest, RequestedLine, ShippingAddress } from './types';
 
@@ -178,7 +179,7 @@ export function parseVariantWrite(value: unknown, productId: string): VariantWri
     if (!Number.isInteger(record.priceMinor) || (record.priceMinor as number) < 0) return null;
     priceMinor = record.priceMinor as number;
     currency = requiredText(record.currency, 3)?.toUpperCase() ?? null;
-    if (!currency) return null;
+    if (!currency || !isSupportedCurrency(currency)) return null;
   }
 
   const stockQty = Number.isInteger(record.stockQty) ? (record.stockQty as number) : 0;

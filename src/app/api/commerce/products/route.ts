@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
   try {
     await upsertProduct(product);
-    for (const variant of variants) await upsertVariant(variant);
+    await Promise.all(variants.map((variant) => upsertVariant(variant)));
     return noStore({ ok: true, id: product.id, variants: variants.length }, 201);
   } catch {
     return noStore({ error: 'write-failed' }, 500);

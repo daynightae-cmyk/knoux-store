@@ -35,6 +35,19 @@ type View = 'catalog' | 'product' | 'cart' | 'checkout' | 'order';
 
 const EMPTY_CART: CartLine[] = [];
 
+/**
+ * A monotonic suffix for the fallback idempotency key.
+ *
+ * The key only needs to be unique per checkout attempt, not unpredictable.
+ * A process counter is enough and, unlike `Math.random()`, is not a weak
+ * generator standing in for an identifier the server trusts.
+ */
+let keySuffix = 0;
+function nextKeySuffix(): string {
+  keySuffix = (keySuffix + 1) % 0xff_ffff;
+  return keySuffix.toString(36);
+}
+
 function moneyText(value: { amountMinor: number; currency: string }): string {
   return formatMoney({ amountMinor: value.amountMinor, currency: value.currency });
 }
@@ -161,7 +174,7 @@ export function StoreFront() {
   const placeOrder = useCallback(async () => {
     setPlacing(true);
     setCheckoutError(null);
-    const idempotencyKey = (globalThis.crypto?.randomUUID?.() ?? `key-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+    const idempotencyKey = globalThis.crypto?.randomUUID?.() ?? `key-${Date.now().toString(36)}-${nextKeySuffix()}`;
     try {
       const response = await fetch('/api/store/checkout', {
         method: 'POST',
@@ -283,7 +296,7 @@ function CatalogView({ catalog, state, onOpen, onAdd }: {
         {catalog.map((product) => {
           const active = product.variants.filter((variant) => variant.active);
           const priced = active.filter((variant) => variant.price);
-          const from = priced.length ? priced.reduce((min, variant) => (variant.price!.amountMinor < min.price!.amountMinor ? variant : min)).price : null;
+          const from = priced.length ? priced.reduce((min, variant) => (variant.price!.amountMinor < min.price!.amountMinor ? variant : min), priced[0]).price : null;
           const buyable = active.find((variant) => variant.price && (variant.stockPolicy === 'unlimited' || variant.stockQty > 0));
           return (
             <article key={product.id} className={styles.card}>

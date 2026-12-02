@@ -20,13 +20,6 @@ export function visibleProducts(products: readonly CatalogProduct[]): CatalogPro
     .sort((a, b) => a.sortOrder - b.sortOrder || a.name.localeCompare(b.name));
 }
 
-export function findProductBySlug(
-  products: readonly CatalogProduct[],
-  slug: string,
-): CatalogProduct | undefined {
-  return products.find((product) => product.slug === slug);
-}
-
 export type CatalogFilter = {
   query?: string;
   kind?: ProductKind;
@@ -92,8 +85,9 @@ export function productPricing(product: CatalogProduct): ProductPricing {
     .filter((price): price is Money => price !== null);
   const priced = active.length > 0 && prices.length === active.length;
   if (!prices.length) return { priced: false, from: null };
-  const lowest = prices.reduce((min, price) =>
-    price.amountMinor < min.amountMinor ? price : min,
+  const lowest = prices.reduce(
+    (min, price) => (price.amountMinor < min.amountMinor ? price : min),
+    prices[0],
   );
   return { priced, from: money(lowest.amountMinor, lowest.currency) };
 }

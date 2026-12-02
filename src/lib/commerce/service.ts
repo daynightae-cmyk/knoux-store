@@ -39,7 +39,25 @@ import type {
  * reservation is atomic with the insert.
  */
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_MAX = 254;
+
+/**
+ * A deliberately simple email check.
+ *
+ * A single regular expression with adjacent `+` quantifiers over overlapping
+ * character classes can backtrack super-linearly; this checks the shape — one
+ * `@`, a non-empty local part, a dotted domain, no whitespace — instead. Real
+ * deliverability is proven by delivering mail, not by a pattern.
+ */
+function looksLikeEmail(value: string): boolean {
+  if (value.length < 5 || value.length > EMAIL_MAX) return false;
+  if (/\s/.test(value)) return false;
+  const at = value.indexOf('@');
+  if (at <= 0 || at !== value.lastIndexOf('@') || at === value.length - 1) return false;
+  const domain = value.slice(at + 1);
+  const dot = domain.indexOf('.');
+  return dot > 0 && dot < domain.length - 1 && !domain.startsWith('.') && !domain.endsWith('.');
+}
 
 export type QuoteInput = {
   lines: readonly RequestedLine[];
@@ -78,7 +96,7 @@ export async function placeOrder(
 ): Promise<CheckoutResult> {
   const env = options.env ?? process.env;
   const email = request.email?.trim().toLowerCase() ?? '';
-  if (!EMAIL_PATTERN.test(email)) {
+  if (!looksLikeEmail(email)) {
     return { ok: false, code: 'invalid-email', message: 'A valid email address is required to place an order.' };
   }
 

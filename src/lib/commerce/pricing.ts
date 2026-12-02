@@ -1,4 +1,4 @@
-import { money, sumMoney } from './money';
+import { addMoney, compareMoney, money, subtractMoney, sumMoney, zeroMoney } from './money';
 import { resolveVariant } from './catalog';
 import type {
   CatalogProduct,
@@ -172,9 +172,9 @@ export function priceCart(input: PriceCartInput): PricedCart {
         pricedLines.map((line) => line.lineTotal),
         currency,
       )
-    : money(0, currency);
+    : zeroMoney(currency);
 
-  let discount = money(0, currency);
+  let discount = zeroMoney(currency);
   let couponCode: string | null = null;
   if (input.coupon) {
     const result = couponDiscount(subtotal.amountMinor, input.coupon, currency, input.now);
@@ -186,7 +186,7 @@ export function priceCart(input: PriceCartInput): PricedCart {
     }
   }
 
-  let shipping = money(0, currency);
+  let shipping = zeroMoney(currency);
   let shippingMethodId: string | null = null;
   if (input.shippingMethodId) {
     const method = input.shippingMethods?.find((candidate) => candidate.id === input.shippingMethodId);
@@ -208,8 +208,9 @@ export function priceCart(input: PriceCartInput): PricedCart {
     }
   }
 
-  const subtotalAfterDiscount = subtotal.amountMinor - discount.amountMinor;
-  const totalMinor = Math.max(0, subtotalAfterDiscount + shipping.amountMinor);
+  const afterDiscount = subtractMoney(subtotal, discount);
+  const floored = compareMoney(afterDiscount, zeroMoney(currency)) < 0 ? zeroMoney(currency) : afterDiscount;
+  const total = addMoney(floored, shipping);
 
   return {
     currency,
@@ -217,7 +218,7 @@ export function priceCart(input: PriceCartInput): PricedCart {
     subtotal,
     discount,
     shipping,
-    total: money(totalMinor, currency),
+    total,
     couponCode,
     shippingMethodId,
     issues,

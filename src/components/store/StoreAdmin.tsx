@@ -62,8 +62,12 @@ const BLANK_PRODUCT: ProductDraft = {
 
 const ORDER_STATUSES: OrderStatus[] = ['pending', 'awaiting_payment', 'paid', 'processing', 'fulfilled', 'cancelled', 'refunded'];
 
+let uuidSuffix = 0;
 function uuid(): string {
-  return globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  const native = globalThis.crypto?.randomUUID?.();
+  if (native) return native;
+  uuidSuffix = (uuidSuffix + 1) % 0xff_ffff;
+  return `id-${Date.now().toString(36)}-${uuidSuffix.toString(36)}`;
 }
 
 export function StoreAdmin() {
