@@ -4,10 +4,11 @@ test('Plugin Intelligence selects a directory result and scopes an installation 
   await page.goto('/wordpress/plugins');
   await expect(page.getByRole('heading', { name: 'Plugin Intelligence', exact: true })).toBeVisible();
   const market = page.getByRole('region', { name: 'Plugins from the WordPress.org directory' });
-  await expect(market.getByRole('status')).toContainText('Source: WordPress.org');
+  const status = market.locator('.mp__status');
+  await expect(status).toContainText('Source: WordPress.org');
   const list = market.getByRole('list', { name: 'Plugins', exact: true });
   if (!await list.isVisible()) {
-    await expect(market.getByRole('status')).toContainText(/unavailable|Showing 0/i);
+    await expect(status).toContainText(/unavailable|Showing 0/i);
     return;
   }
   const results = list.getByRole('listitem');

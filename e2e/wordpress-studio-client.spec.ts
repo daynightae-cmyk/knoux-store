@@ -55,11 +55,9 @@ for (const storageUnavailable of [false, true]) {
       await studio.getByRole('dialog', { name: 'Studio journeys', exact: true }).getByRole('button', { name, exact: true }).click();
     }
     async function brandName(value?: string) {
-      await studio.getByRole('button', { name: 'Brand Controls', exact: true }).click();
-      const panel = studio.getByRole('dialog', { name: 'Brand Controls', exact: true });
+      const panel = studio.getByRole('group', { name: 'Identity controls', exact: true });
       if (value !== undefined) await panel.getByLabel('Brand name', { exact: true }).fill(value);
       else await expect(panel.getByLabel('Brand name', { exact: true })).toHaveValue('Restorable Studio');
-      await panel.getByRole('button', { name: 'Close', exact: true }).click();
     }
     await studio.getByRole('searchbox', { name: 'Search themes', exact: true }).fill('phase');
     await expect.poll(() => catalogQueries.some(query => query.includes('kind=theme') && query.includes('search=phase'))).toBe(true);
@@ -75,10 +73,7 @@ for (const storageUnavailable of [false, true]) {
     await journey('Site Identity');
     await brandName('Restorable Studio');
     await journey('Visual Composer');
-    await studio.getByRole('button', { name: 'Components', exact: true }).click();
-    const components = studio.getByRole('dialog', { name: 'Components', exact: true });
-    await components.getByRole('button', { name: /Gallery/ }).click();
-    await components.getByRole('button', { name: 'Close', exact: true }).click();
+    await studio.getByRole('complementary', { name: 'Components', exact: true }).getByRole('button', { name: /Gallery/ }).click();
     await studio.getByRole('button', { name: 'Account drafts', exact: true }).click();
     const account = studio.getByRole('dialog', { name: 'Account drafts', exact: true });
     const drafts = account.getByRole('region', { name: 'WordPress draft storage' });
