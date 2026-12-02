@@ -68,7 +68,7 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
         version: number;
     } | null>(null);
     const [streamBilling, setStreamBilling] = useState(false);
-    const [credentialName, setCredentialName] = useState(''), [secret, setSecret] = useState(''), [editCredential, setEditCredential] = useState(''), [rotate, setRotate] = useState(false);
+    const [credentialName, setCredentialName] = useState(''), [secret, setSecret] = useState(''), [showSecret, setShowSecret] = useState(false), [editCredential, setEditCredential] = useState(''), [rotate, setRotate] = useState(false);
     const [showAll, setShowAll] = useState(false), [modelSearch, setModelSearch] = useState(''), [freeOnly, setFreeOnly] = useState(false), [modelPage, setModelPage] = useState(0), [billing, setBilling] = useState(false);
     const dialog = useRef<HTMLDialogElement>(null), opener = useRef<HTMLButtonElement | null>(null);
     const providerBrowse = useRef<HTMLDetailsElement>(null), detail = useRef<HTMLElement>(null);
@@ -248,6 +248,13 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
         event.preventDefault();
         if (!definition)
             return;
+        // The input stays editable even when the server-side secret store is not
+        // writable, so the customer can paste immediately; the refusal is stated
+        // here instead of silently disabling the field.
+        if (!vaultWritable) {
+            setMessage('Credential storage is not writable on this deployment, so the key was not saved. The field stays editable so nothing pasted is lost.');
+            return;
+        }
         const existing = credentials.find(item => item.id === editCredential);
         const saved = await command(existing ? { action: rotate ? 'CREDENTIAL_ROTATE' : 'CREDENTIAL_REPLACE', id: existing.id, version: existing.revision, secret } : { action: 'CREDENTIAL_CREATE', providerId: definition.id, name: credentialName, secret });
         if (saved) setSecret('');
@@ -386,13 +393,15 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
             <h4>{editCredential ? rotate ? 'Rotate credential' : 'Replace credential' : 'Add credential'}</h4>
             {!editCredential ? <label>Credential name<input required maxLength={80} value={credentialName} onChange={event => setCredentialName(event.target.value)}/></label> : <button type="button" onClick={clearCredentialDraft}>Add a different credential</button>}
             <label htmlFor="provider-secret-key">Secret key
-              <input id="provider-secret-key" type="password" autoComplete="new-password" spellCheck={false} autoCapitalize="none" required maxLength={8192} disabled={!vaultWritable} value={secret} onChange={event => setSecret(event.target.value)}/>
+              <input id="provider-secret-key" type={showSecret ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} autoCapitalize="none" dir="ltr" required maxLength={8192} disabled={busy} value={secret} onChange={event => setSecret(event.target.value)} aria-describedby="provider-secret-state"/>
             </label>
             <div className={styles.actions}>
-              <button type="button" disabled={!vaultWritable || busy} onClick={event => void pasteSecret(event.currentTarget)}>Paste from clipboard</button>
+              <button type="button" disabled={busy} aria-pressed={showSecret} onClick={() => setShowSecret(value => !value)}>{showSecret ? 'Hide' : 'Show'}</button>
+              <button type="button" disabled={busy} onClick={event => void pasteSecret(event.currentTarget)}>Paste from clipboard</button>
+              <button type="button" disabled={busy || !secret} onClick={() => setSecret('')}>Clear</button>
             </div>
-            <p>The field clears after a successful save. Replacement and rotation reset dependent connection checks.</p>
-            <button type="submit" disabled={!vaultWritable || busy}>{editCredential ? 'Save replacement' : 'SAVE API KEY'}</button>
+            <p id="provider-secret-state" role="status" data-secret-writable={vaultWritable ? 'true' : 'false'}>{vaultWritable ? 'The key is stored server-side and never returned to this page. The field clears after a successful save.' : 'Credential storage is not writable on this deployment; entry is allowed, but saving will be refused until it is configured.'}</p>
+            <button type="submit" disabled={busy}>{editCredential ? 'Save replacement' : 'SAVE API KEY'}</button>
           </form>
         </> : null}
         {tab === 'Endpoint' ? <><h3>Endpoint binding</h3><p>{profile && 'endpoint' in profile.auth ? profile.auth.endpoint : 'No endpoint bound.'}</p><p>{definition.class === 'LOCAL' ? 'Loopback only, through an authorized local server. A hosted deployment cannot execute a runtime on your computer.' : 'Public HTTPS only. The server operator must allow the hostname; DNS is checked and the socket is pinned. Redirects are refused.'}</p>{profile ? <form className={styles.form} onSubmit={event => {
