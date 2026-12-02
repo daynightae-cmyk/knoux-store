@@ -5,6 +5,7 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { Blocked, Chips, Pane, Section } from '../workspace/Primitives';
 import { domName, domRole, observePreview, type PreviewObservation } from '@/lib/build/preview-instrumentation';
 import type { PreviewViewport } from '@/lib/build/types';
+import { artifactFromPlan } from '@/lib/build/generated-artifact';
 import { currentWorkspaceVerificationChecks } from '../dev/verification-results';
 import styles from '../generator/preview-workspace.module.css';
 const VIEWPORTS: PreviewViewport[] = [
@@ -80,6 +81,25 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   function captureFacts() {
     const evidence = { route, viewport, at: new Date().toISOString(), branch: state.git?.branch ?? null, sha: state.git?.headSha ?? null, document: ready ? 'same-origin loaded' : 'unavailable', observations, inspected, accessibility: a11y, screenshot: 'unavailable' };
     const url = URL.createObjectURL(new Blob([JSON.stringify(evidence, null, 2)], { type: 'application/json' })); const anchor = document.createElement('a'); anchor.href = url; anchor.download = `knoux-preview-${Date.now()}.json`; anchor.click(); URL.revokeObjectURL(url); dispatch({ type: 'activity/record', message: 'Preview evidence metadata exported' });
+  }
+  // A generated artifact is previewable even when no project runtime is
+  // connected. It renders in a sandbox without same-origin access, so model
+  // output cannot reach the application's storage or DOM.
+  const generatedArtifact = artifactFromPlan(state.engineering.plan?.generatedProject);
+  if (generatedArtifact) {
+    return <Pane
+      title="Preview Studio"
+      meta={<span>{viewport.width}×{viewport.height} · GENERATED ARTIFACT · rev {generatedArtifact.revision}</span>}
+      actions={<Chips ariaLabel="Artifact device" options={[{ id: 'desktop', label: 'Desktop' }, { id: 'tablet', label: 'Tablet' }, { id: 'phone', label: 'Mobile' }]} value={viewport.id} onChange={(id) => {
+        const selected = VIEWPORTS.find((item) => item.id === id);
+        if (selected) dispatch({ type: 'preview/viewport', viewport: selected });
+      }} />}
+    >
+      <div className="bo-preview"><div ref={stage} className="bo-preview__stage"><div className="bo-preview__scaled" data-portrait={viewport.height > viewport.width} style={{ width: viewport.width, height: viewport.height, transform: `scale(${scale})` }}>
+        <iframe title="Generated artifact preview" srcDoc={generatedArtifact.html} sandbox="allow-scripts" referrerPolicy="no-referrer" style={{ width: viewport.width, height: viewport.height, border: 0, background: '#fff' }} />
+      </div></div></div>
+      <p className={styles.publicNote} role="status">Generated artifact · {generatedArtifact.files} file(s) · revision {generatedArtifact.revision} · sandboxed without same-origin access.</p>
+    </Pane>;
   }
   if (state.adapter.capabilities['preview.live'] !== 'available' || !target) {
     const blocker = state.adapter.blockers['preview.live'] ?? 'No project runtime is available in this session.';

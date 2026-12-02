@@ -52,6 +52,7 @@ import type {
   RoutingDecision,
 } from './types';
 import type { Diagnostic } from './types';
+import type { ExecutionMode } from './execution-mode';
 
 export type OpenFile = SourceFileEntry & {
   content: string;
@@ -109,6 +110,10 @@ export type BuildWorkspaceState = {
     buildMode: import('./knoux-modes').KnouxBuildMode;
     mode: SenshialMode;
     routingMode: RoutingMode;
+    /** Default/Max model resolution, separate from the output profile. */
+    executionMode: ExecutionMode;
+    /** Saved default provider/agent. */
+    defaultAgentId: string | null;
     task: TaskClass;
     providerId: string | null;
     modelId: string | null;
@@ -218,6 +223,8 @@ export const initialBuildState: BuildWorkspaceState = {
     buildMode: 'PRO',
     mode: 'ask',
     routingMode: 'auto',
+    executionMode: 'default',
+    defaultAgentId: null,
     task: 'general',
     providerId: null,
     modelId: null,
@@ -276,6 +283,8 @@ export type BuildAction =
   | { type: 'engineering/update'; patch: Partial<EngineeringSession>; requestId?: string | null }
   | { type: 'ai/mode'; mode: SenshialMode }
   | { type: 'ai/routing-mode'; mode: RoutingMode }
+  | { type: 'ai/execution-mode'; mode: ExecutionMode }
+  | { type: 'ai/default-agent'; agentId: string | null }
   | { type: 'ai/task'; task: TaskClass }
   | { type: 'ai/selection'; providerId: string | null; modelId: string | null }
   | { type: 'execution/add'; execution: SenshialExecution }
@@ -492,6 +501,10 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
       return { ...state, ai: { ...state.ai, mode: action.mode } };
     case 'ai/routing-mode':
       return { ...state, ai: { ...state.ai, routingMode: action.mode } };
+    case 'ai/execution-mode':
+      return { ...state, ai: { ...state.ai, executionMode: action.mode } };
+    case 'ai/default-agent':
+      return { ...state, ai: { ...state.ai, defaultAgentId: action.agentId } };
     case 'ai/task':
       return { ...state, ai: { ...state.ai, task: action.task } };
     case 'ai/selection':
