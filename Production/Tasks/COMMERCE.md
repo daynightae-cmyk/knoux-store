@@ -18,6 +18,9 @@ or a checkout that refuses.
   `service.ts`, `admin-guard.ts`.
 - Database: `supabase/migrations/20261202090000_knoux_store_commerce.sql`.
 - Public API: `src/app/api/store/{catalog,quote,checkout,orders}`.
+- Payment webhook: `src/app/api/store/webhooks/stripe` +
+  `src/lib/commerce/stripe-webhook.ts` (HMAC verification, event parsing,
+  settlement mapping).
 - Operator API: `src/app/api/commerce/{products,orders}`.
 - UI: `/store` (`src/components/store/StoreFront.tsx`), `/store/admin`
   (`StoreAdmin.tsx`).
@@ -47,6 +50,14 @@ or a checkout that refuses.
 - **One order per key.** `knoux_store_create_order` is idempotent on the
   client's idempotency key and reserves finite stock atomically; cancellation
   releases it exactly once.
+- **The order exists before payment starts.** Checkout writes the order (and
+  reserves stock) first, then starts the provider; a provider failure cancels
+  the order and releases stock. A verified webhook therefore always finds its
+  order.
+- **Webhooks are signed and deduplicated.** `Stripe-Signature` is verified with
+  a constant-time HMAC and a replay window; only a paid checkout settles an
+  order; a redelivered event id is a 200 no-op, and a failed processing attempt
+  is un-recorded so Stripe's retry is honoured.
 
 ## Blockers (not fixed here)
 
@@ -73,6 +84,7 @@ npx supabase db push
 KNOUX_STORE_OFFLINE_PAYMENTS=1            # invoice / bank transfer
 # or
 STRIPE_SECRET_KEY=sk_live_...             # card via Stripe Checkout
+STRIPE_WEBHOOK_SECRET=whsec_...           # signs /api/store/webhooks/stripe
 KNOUX_STORE_PUBLIC_URL=https://knoux.store
 
 # 4. Set the store currency (optional; defaults to USD).

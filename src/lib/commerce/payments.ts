@@ -133,6 +133,10 @@ async function beginStripePayment(
   body.set('cancel_url', `${publicUrl.replace(/\/$/, '')}/store/order/${order.reference}?paid=0`);
   body.set('client_reference_id', order.reference);
   body.set('customer_email', order.email);
+  // The reference is echoed on the payment intent as well, so a
+  // payment_intent.* event can still be matched to its order.
+  body.set('metadata[knoux_reference]', order.reference);
+  body.set('payment_intent_data[metadata][knoux_reference]', order.reference);
   order.items.forEach((item, index) => {
     body.set(`line_items[${index}][quantity]`, String(item.quantity));
     body.set(`line_items[${index}][price_data][currency]`, order.currency.toLowerCase());
