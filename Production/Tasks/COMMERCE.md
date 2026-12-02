@@ -61,33 +61,33 @@ or a checkout that refuses.
 
 ## Blockers (not fixed here)
 
-1. **Database inactive.** The destination project `matkdirwevzkwthybwde`
-   ("knouxstore's Project") is `INACTIVE`, so its REST/DB host does not resolve.
-   The Supabase CLI *is* authenticated in this environment, but the migration
-   cannot be applied and the store cannot be read or written until the project
-   is restored/unpaused — an owner action with a potential cost implication, so
-   it was not taken here.
-2. **No payment provider configured.** Neither `KNOUX_STORE_OFFLINE_PAYMENTS=1`
-   nor `STRIPE_SECRET_KEY` is set, so the honest state is a closed checkout.
+1. **Database target is the new project.** The store runs against
+   `lfelmkweywsfpatythyg` (org `admin@.store's`, region `ap-south-1`). All 37
+   migrations and the repository content seed are applied there. The retired
+   projects `matkdirwevzkwthybwde` and `cnkddxxhcfceokxzaaot` are not resumed,
+   restored or billed.
+2. **Payment provider still absent.** `KNOUX_STORE_OFFLINE_PAYMENTS`,
+   `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are unset, so the honest
+   state is a closed checkout.
 3. **No real product data entered.** Products, prices and stock are entered by
    an operator; none is fabricated.
 
 ## Operator runbook
 
 ```bash
-# 1. Restore the paused project in the Supabase dashboard (owner action).
-# 2. Apply the commerce migration.
-npx supabase link --project-ref matkdirwevzkwthybwde
+# 1. The project is migrated; apply any new migration instead of linking the
+#    retired ones.
+npx supabase link --project-ref lfelmkweywsfpatythyg
 npx supabase db push
 
-# 3. Enable a payment method (choose one).
+# 2. Enable a payment method (choose one).
 KNOUX_STORE_OFFLINE_PAYMENTS=1            # invoice / bank transfer
 # or
 STRIPE_SECRET_KEY=sk_live_...             # card via Stripe Checkout
 STRIPE_WEBHOOK_SECRET=whsec_...           # signs /api/store/webhooks/stripe
 KNOUX_STORE_PUBLIC_URL=https://knoux.store
 
-# 4. Set the store currency (optional; defaults to USD).
+# 3. Set the store currency (optional; defaults to USD).
 KNOUX_STORE_CURRENCY=USD
 ```
 
@@ -96,7 +96,8 @@ Then sign in as an operator listed in `KNOUX_BUILD_OPERATOR_IDS`, open
 
 ## Explicit non-claims
 
-- The migration is **not applied**; the store database is empty and paused.
+- The migrations and content seed are applied to `lfelmkweywsfpatythyg`; the
+  store catalog is empty until an operator adds real products.
 - No order has been placed against a real database.
 - Stripe is IMPLEMENTED-NOT-VERIFIED (no key to run it).
 - No shipping carrier, notification or customer-account order history is wired.
