@@ -353,6 +353,36 @@ export async function setOrderPaymentProvider(
   if (error) throw new Error(error.message);
 }
 
+/** Record a webhook event id. Returns true when this delivery is new. */
+export async function recordWebhookEvent(id: string, provider: string, type: string): Promise<boolean> {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase.rpc('knoux_store_record_webhook_event', {
+    p_id: id,
+    p_provider: provider,
+    p_type: type,
+  });
+  if (error) throw new Error(error.message);
+  return Boolean(data);
+}
+
+/** Remove a recorded event so a failed processing attempt can be retried. */
+export async function deleteWebhookEvent(id: string): Promise<void> {
+  const supabase = createAdminClient();
+  const { error } = await supabase.rpc('knoux_store_delete_webhook_event', { p_id: id });
+  if (error) throw new Error(error.message);
+}
+
+/** Mark a payment attempt failed without cancelling the order. */
+export async function markPaymentFailed(orderId: string, provider: string, ref: string | null): Promise<void> {
+  const supabase = createAdminClient();
+  const { error } = await supabase.rpc('knoux_store_mark_payment_failed', {
+    p_order_id: orderId,
+    p_provider: provider,
+    p_ref: ref,
+  });
+  if (error) throw new Error(error.message);
+}
+
 export async function adjustStock(variantId: string, delta: number, note: string): Promise<number> {
   const supabase = createAdminClient();
   const { data, error } = await supabase.rpc('knoux_store_adjust_stock', {

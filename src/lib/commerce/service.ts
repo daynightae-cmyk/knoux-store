@@ -11,6 +11,7 @@ import {
   loadCoupon,
   loadShippingMethods,
   setOrderPaymentProvider,
+  setOrderStatus,
 } from './repository';
 import type {
   CheckoutRequest,
@@ -143,39 +144,6 @@ export async function placeOrder(
   }
 
   const reference = createOrderReference();
-  const now = new Date().toISOString();
-  const draft: OrderRecord = {
-    id: 'draft',
-    reference,
-    status: 'pending',
-    paymentStatus: 'unpaid',
-    paymentProvider: null,
-    currency,
-    email,
-    customerId: null,
-    subtotal: cart.subtotal,
-    discount: cart.discount,
-    shipping: cart.shipping,
-    total: cart.total,
-    couponCode: cart.couponCode,
-    shippingMethodId: cart.shippingMethodId,
-    shippingAddress: address,
-    items: cart.lines,
-    createdAt: now,
-    updatedAt: now,
-  };
-
-  const payment = await beginPayment({
-    provider,
-    order: draft,
-    env,
-    fetchImpl: options.fetchImpl,
-    idempotencyKey,
-  });
-  if (payment.kind === 'error') {
-    return { ok: false, code: payment.code, message: payment.message, issues: cart.issues };
-  }
-
   const orderId = await createOrder({
     idempotencyKey,
     reference,
@@ -200,6 +168,27 @@ export async function placeOrder(
     shippingAddress: address,
     note: typeof request.note === 'string' ? request.note.slice(0, 1000) : null,
   });
+
+  // The order — and its stock reservation — exists before any payment is
+  // started. A verified webhook can therefore always find the order it settles,
+  // and a provider that fails to start cancels the order, which releases stock
+  // exactly once.
+  const draft = await getOrderById(orderId);
+  if (!draft) {
+    return { ok: false, code: 'order-persistence-failed', message: 'The order was created but could not be read back.' };
+  }
+
+  const payment = await beginPayment({
+    provider,
+    order: draft,
+    env,
+    fetchImpl: options.fetchImpl,
+    idempotencyKey,
+  });
+  if (payment.kind === 'error') {
+    await setOrderStatus(orderId, 'cancelled');
+    return { ok: false, code: payment.code, message: payment.message, issues: cart.issues };
+  }
 
   await setOrderPaymentProvider(
     orderId,
