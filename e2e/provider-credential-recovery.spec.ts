@@ -26,7 +26,7 @@ test('a failed credential save keeps the unsaved value and synchronous duplicate
     form.requestSubmit();
     form.requestSubmit();
   });
-  await expect(page.getByRole('status')).toContainText('CONTRACT FIXTURE refusal');
+  await expect(page.getByRole('status').filter({ hasText: 'CONTRACT FIXTURE refusal' })).toContainText('CONTRACT FIXTURE refusal');
   expect(writes).toBe(1);
   await expect(secret).toHaveValue('TEST_ONLY_UNSAVED_CREDENTIAL');
   expect(await page.locator('body').innerText()).not.toContain('TEST_ONLY_UNSAVED_CREDENTIAL');
