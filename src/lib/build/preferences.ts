@@ -1,4 +1,4 @@
-import type { ExecutionMode } from './execution-mode';
+import { isExecutionMode, type ExecutionMode } from './execution-mode';
 
 export type WorkspacePreferences = {
   compact: boolean;
@@ -38,7 +38,7 @@ export function parsePreferences(raw: unknown): WorkspacePreferences {
     viewport: p.viewport === 'tablet' || p.viewport === 'phone' ? p.viewport : 'laptop',
     editorWrap: p.editorWrap !== false,
     evidence: p.evidence !== false,
-    executionMode: p.executionMode === 'max' ? 'max' : 'default',
+    executionMode: isExecutionMode(p.executionMode) ? p.executionMode : 'default',
     defaultAgentId: typeof p.defaultAgentId === 'string' && p.defaultAgentId ? p.defaultAgentId : null,
   };
 }

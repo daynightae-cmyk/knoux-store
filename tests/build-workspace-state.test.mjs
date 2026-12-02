@@ -47,18 +47,37 @@ test('the saved default agent is separate from the per-build provider selection'
   assert.equal(state.ai.providerId, 'openai', 'the build override is the provider actually used');
 });
 
-test('preferences round-trip the execution mode and default agent', async () => {
+test('preferences accept only known execution modes and stay backward-compatible', async () => {
   const preferences = await import('../src/lib/build/preferences.ts');
-  const parsed = preferences.parsePreferences({
-    executionMode: 'max',
-    defaultAgentId: 'anthropic',
-    viewport: 'phone',
-  });
-  assert.equal(parsed.executionMode, 'max');
-  assert.equal(parsed.defaultAgentId, 'anthropic');
-  assert.equal(parsed.viewport, 'phone');
+  const execution = await import('../src/lib/build/execution-mode.ts');
 
-  const malformed = preferences.parsePreferences({ executionMode: 'turbo', defaultAgentId: 42 });
-  assert.equal(malformed.executionMode, 'default');
-  assert.equal(malformed.defaultAgentId, null);
+  for (const mode of ['default', 'max']) {
+    assert.equal(preferences.parsePreferences({ executionMode: mode }).executionMode, mode);
+    assert.equal(execution.isExecutionMode(mode), true);
+  }
+
+  for (const bad of ['turbo', '', 'DEFAULT', 1, 0, true, null, undefined, {}, [], Number.NaN]) {
+    assert.equal(preferences.parsePreferences({ executionMode: bad }).executionMode, 'default', `rejects ${String(bad)}`);
+    assert.equal(execution.isExecutionMode(bad), false, `guard rejects ${String(bad)}`);
+  }
+
+  assert.equal(preferences.parsePreferences({}).executionMode, 'default');
+  assert.equal(preferences.parsePreferences(null).executionMode, 'default');
+  assert.equal(preferences.parsePreferences(42).executionMode, 'default');
+  assert.equal(preferences.parsePreferences('max').executionMode, 'default');
+
+  // A preferences object saved before execution modes existed stays usable.
+  const legacy = preferences.parsePreferences({ compact: true, viewport: 'tablet', density: 'low' });
+  assert.equal(legacy.compact, true);
+  assert.equal(legacy.viewport, 'tablet');
+  assert.equal(legacy.density, 'low');
+  assert.equal(legacy.executionMode, 'default');
+  assert.equal(legacy.defaultAgentId, null);
+
+  // A saved value survives; a non-string agent id is refused.
+  const saved = preferences.parsePreferences({ executionMode: 'max', defaultAgentId: 'anthropic', viewport: 'phone' });
+  assert.equal(saved.executionMode, 'max');
+  assert.equal(saved.defaultAgentId, 'anthropic');
+  assert.equal(saved.viewport, 'phone');
+  assert.equal(preferences.parsePreferences({ defaultAgentId: 42 }).defaultAgentId, null);
 });
