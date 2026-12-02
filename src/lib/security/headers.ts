@@ -45,7 +45,19 @@ export type HeaderPolicyOptions = {
 export type Header = { key: string; value: string };
 
 /** The Supabase project the browser client talks to. */
-const SUPABASE_ORIGIN = 'https://cnkddxxhcfceokxzaaot.supabase.co';
+const DEFAULT_SUPABASE_URL = 'https://lfelmkweywsfpatythyg.supabase.co';
+
+function resolveSupabaseOrigin(): string {
+  const raw = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL;
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return DEFAULT_SUPABASE_URL;
+  }
+}
+
+const SUPABASE_ORIGIN = resolveSupabaseOrigin();
+const SUPABASE_WS = SUPABASE_ORIGIN.replace(/^http/, 'ws');
 
 export function buildContentSecurityPolicy(options: HeaderPolicyOptions): string {
   const dev = options.isDevelopment;
@@ -67,7 +79,7 @@ export function buildContentSecurityPolicy(options: HeaderPolicyOptions): string
     ['img-src', ["'self'", 'blob:', 'data:']],
     ['font-src', ["'self'", 'data:']],
     // Supabase auth: HTTPS for REST and a WebSocket for realtime.
-    ['connect-src', ["'self'", SUPABASE_ORIGIN, 'wss://cnkddxxhcfceokxzaaot.supabase.co', ...bridge]],
+    ['connect-src', ["'self'", SUPABASE_ORIGIN, SUPABASE_WS, ...bridge]],
     // Workspace previews frame this origin. The official film is the only
     // foreign frame, and the path pins that allowance to its exact embed.
     ['frame-src', ["'self'", 'https://www.youtube-nocookie.com/embed/NOhO02YeGg4']],
