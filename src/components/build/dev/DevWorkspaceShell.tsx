@@ -18,20 +18,19 @@ const Palette = dynamic(() => import('./WorkspaceUtilities').then((mod) => mod.W
 const Activity = dynamic(() => import('./WorkspaceUtilities').then((mod) => mod.WorkspaceActivity));
 
 export const DEV_DESTINATIONS = [
-  { label: 'Welcome', href: '/build', code: '00', icon: '◍' },
-  { label: 'One Platform', href: '/build/platform', code: '01', icon: '◍' },
-  { label: 'Engineering', href: '/build/engineering', code: 'OS', icon: '◈' },
-  { label: 'Build', href: '/build/pipeline', code: '02', icon: '⌁' },
-  { label: 'Apps', href: '/build/apps', code: '03', icon: '⬡' },
-  { label: 'Services', href: '/build/services', code: '04', icon: '⌘' },
-  { label: 'Deployments', href: '/build/deployments', code: '05', icon: '◉' },
-  { label: 'Docs & Knowledge', href: '/build/docs', code: '06', icon: '▤' },
-  { label: 'Terminal', href: '/build/terminal', code: '07', icon: '▸' },
-  { label: 'PowerShell', href: '/build/powershell', code: '08', icon: '▷' },
-  { label: 'Providers', href: '/build/providers', code: '09', icon: '✣' },
-  { label: 'Models', href: '/build/ai/models', code: 'AI', icon: '◈' },
-  { label: 'Model Routing', href: '/build/ai/router', code: 'RT', icon: '◈' },
-  { label: 'Settings', href: '/build/settings', code: '10', icon: '⚙' },
+  { label: 'Getting Started', href: '/build', code: '01', icon: '▣' },
+  { label: 'Engineering', href: '/build/engineering', code: '02', icon: '◈' },
+  { label: 'Build', href: '/build/pipeline', code: '03', icon: '⌁' },
+  { label: 'Apps', href: '/build/apps', code: '04', icon: '⬡' },
+  { label: 'Services', href: '/build/services', code: '05', icon: '⌘' },
+  { label: 'Deployments', href: '/build/deployments', code: '06', icon: '◉' },
+  { label: 'Docs & Knowledge', href: '/build/docs', code: '07', icon: '▤' },
+  { label: 'Terminal', href: '/build/terminal', code: '08', icon: '▸' },
+  { label: 'PowerShell', href: '/build/powershell', code: '09', icon: '▷' },
+  { label: 'Providers', href: '/build/providers', code: '10', icon: '✣' },
+  { label: 'Models', href: '/build/ai/models', code: '11', icon: '◈' },
+  { label: 'Model Routing', href: '/build/ai/router', code: '12', icon: '⧉' },
+  { label: 'Settings', href: '/build/settings', code: '13', icon: '⚙' },
 ] as const;
 
 export function DevWorkspaceShell({ children }: { children: ReactNode }) {
