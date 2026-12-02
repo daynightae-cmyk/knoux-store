@@ -29,6 +29,7 @@ import {
   type BuildWorkspaceState,
 } from '@/lib/build/workspace-state';
 import { compileBuildIntent } from '@/lib/build/intent';
+import { resolveExecutionMode, resolveAgentSelection } from '@/lib/build/execution-mode';
 import { useSetStarfieldVisual } from '@/components/identity/StoreStarfieldProvider';
 import { stageToSkyPhase } from '@/lib/build/generator-state';
 import { deriveTopology } from '@/lib/build/topology/derive';
@@ -213,6 +214,20 @@ export async function readWorkspaceFacts(
   }
 }
 
+/** Select a sensible agent once providers are known; never overwrite a choice. */
+function useDefaultAgentSelection(state: BuildWorkspaceState, dispatch: (action: BuildAction) => void) {
+  useEffect(() => {
+    if (state.ai.providers.length === 0) return;
+    const availableProviderIds = state.ai.providers.map((provider) => provider.id);
+    if (state.ai.providerId && availableProviderIds.includes(state.ai.providerId)) return;
+    const chosen = resolveAgentSelection({
+      availableProviderIds,
+      preferredAgentId: state.ai.defaultAgentId,
+    });
+    if (chosen) dispatch({ type: 'ai/selection', providerId: chosen, modelId: null });
+  }, [state.ai.providers, state.ai.defaultAgentId, state.ai.providerId, dispatch]);
+}
+
 export function KnouxBuildWorkspace() {
   const [state, dispatch] = useReducer(buildReducer, initialBuildState);
   const mounted = useRef(false);
@@ -234,6 +249,7 @@ export function KnouxBuildWorkspace() {
   }, []);
 
   useRuntimeRouting(state, dispatch);
+  useDefaultAgentSelection(state, dispatch);
 
   const compile = useCallback((raw: string) => {
     dispatch({ type: 'intent/compiled', intent: compileBuildIntent(raw) });
@@ -303,7 +319,7 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
   }, [state.projectRef, state.recentProjects]);
   useEffect(() => { void refresh(); const counter = generation; return () => { counter.current++; }; }, [refresh]);
   useEffect(() => {
-    try { const saved = localStorage.getItem(PREFERENCES_KEY); if (saved) { const preferences = parsePreferences(JSON.parse(saved)); dispatch({ type: 'preferences/set', preferences }); const viewport = preferences.viewport === 'phone' ? { id: 'phone', label: 'MOBILE', width: 390, height: 844 } : preferences.viewport === 'tablet' ? { id: 'tablet', label: 'TABLET', width: 768, height: 1024 } : { id: 'laptop', label: 'LAPTOP', width: 1440, height: 900 }; dispatch({ type: 'preview/viewport', viewport }); } } catch { /* Browser storage is optional. */ }
+    try { const saved = localStorage.getItem(PREFERENCES_KEY); if (saved) { const preferences = parsePreferences(JSON.parse(saved)); dispatch({ type: 'preferences/set', preferences }); dispatch({ type: 'ai/execution-mode', mode: preferences.executionMode }); dispatch({ type: 'ai/default-agent', agentId: preferences.defaultAgentId }); const viewport = preferences.viewport === 'phone' ? { id: 'phone', label: 'MOBILE', width: 390, height: 844 } : preferences.viewport === 'tablet' ? { id: 'tablet', label: 'TABLET', width: 768, height: 1024 } : { id: 'laptop', label: 'LAPTOP', width: 1440, height: 900 }; dispatch({ type: 'preview/viewport', viewport }); } } catch { /* Browser storage is optional. */ }
   }, []);
   useEffect(() => {
     document.documentElement.classList.toggle('dev-shell--compact', state.preferences.compact);
@@ -312,6 +328,7 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
   }, [state.preferences.compact, state.preferences.showEvidence]);
 
   useRuntimeRouting(state, dispatch);
+  useDefaultAgentSelection(state, dispatch);
 
   const value = useMemo(() => ({ state, dispatch, refresh }), [state, refresh]);
   return <BuildStateContext.Provider value={value}>{children}</BuildStateContext.Provider>;
@@ -319,14 +336,28 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
 
 /** Fetch the canonical server router; cancelled requests cannot overwrite newer intent. */
 function useRuntimeRouting(state: BuildWorkspaceState, dispatch: (action: BuildAction) => void) {
-  const { task, routingMode, providerId, modelId } = state.ai;
-  const hasProviders = state.ai.providers.length > 0;
+  const { task, routingMode, providerId, modelId, executionMode, providers } = state.ai;
+  const hasProviders = providers.length > 0;
   useEffect(() => {
     if (!hasProviders) return;
     const controller = new AbortController();
-    const params = new URLSearchParams({ task, mode: routingMode });
-    if (providerId) params.set('provider', providerId);
-    if (modelId) params.set('model', modelId);
+    // Default/Max is real model selection on the chosen provider. When it
+    // resolves, the request is manual with that exact model; when it cannot
+    // resolve, the existing router mode is used rather than inventing a model.
+    const selected = providers.find((provider) => provider.id === providerId);
+    const resolved = selected
+      ? resolveExecutionMode({ mode: executionMode, providerId: selected.id, models: selected.models })
+      : null;
+    const params = new URLSearchParams({ task });
+    if (resolved?.available) {
+      params.set('mode', 'manual');
+      params.set('provider', resolved.providerId);
+      params.set('model', resolved.modelId);
+    } else {
+      params.set('mode', routingMode);
+      if (providerId) params.set('provider', providerId);
+      if (modelId) params.set('model', modelId);
+    }
     async function load() {
       try {
         const response = await fetch(`/api/build/providers?${params}`, { cache: 'no-store', signal: controller.signal });
@@ -342,5 +373,5 @@ function useRuntimeRouting(state: BuildWorkspaceState, dispatch: (action: BuildA
     }
     void load();
     return () => controller.abort();
-  }, [task, routingMode, providerId, modelId, hasProviders, dispatch]);
+  }, [task, routingMode, providerId, modelId, executionMode, providers, hasProviders, dispatch]);
 }

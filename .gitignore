@@ -180,3 +180,4 @@ gateway/.venv*/
 
 # Visual acceptance evidence (generated, large)
 visual-audit/
+.vercel

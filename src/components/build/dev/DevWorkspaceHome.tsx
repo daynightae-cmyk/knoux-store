@@ -24,6 +24,8 @@ import styles from '../generator/generator.module.css';
 import { consumePlanStream, parseEngineeringPlan, canFallbackPlanError, PlanStreamError, ENGINEERING_PLAN_SYSTEM, PLAN_SECTIONS, planPrompt, type EngineeringPlan, type EngineeringStage } from '@/lib/build/engineering-plan';
 import { KNOUX_BUILD_MODES, KNOUX_MODE_LABELS, KNOUX_MODE_DESCRIPTIONS, PRO_ROLES, proRoleSystem, proRolePrompt, initialProRoleRuns, aggregateProRuns, assertFinalProPlan, type ProRoleRun } from '@/lib/build/knoux-modes';
 import { QUICK_INTENTS } from './quick-intents';
+import { ExecutionModeControl } from '../workspace/ExecutionModeControl';
+import { PREFERENCES_KEY } from '@/lib/build/preferences';
 
 const Preview = dynamic(() => import('../surfaces/PreviewSurface').then((mod) => mod.PreviewSurface));
 const Code = dynamic(() => import('../surfaces/CodeSurface').then((mod) => mod.CodeSurface));
@@ -394,6 +396,26 @@ export function DevWorkspaceHome() {
           <div className="dev-knoux-modes" role="group" aria-label="KNOUX build mode">
             {KNOUX_BUILD_MODES.map((mode) => <button key={mode} type="button" className="dev-knoux-mode" data-mode={mode} aria-pressed={state.ai.buildMode === mode} disabled={planning} onClick={() => dispatch({ type: 'ai/build-mode', buildMode: mode })}><span className="dev-knoux-mode__name">{KNOUX_MODE_LABELS[mode]}</span><span className="dev-knoux-mode__desc">{KNOUX_MODE_DESCRIPTIONS[mode]}</span>{mode === 'PRO' ? <span className="dev-knoux-mode__roles" aria-hidden="true">{PRO_ROLES.join(' · ')}</span> : null}</button>)}
           </div>
+          <ExecutionModeControl
+            mode={state.ai.executionMode}
+            providers={state.ai.providers}
+            providerId={state.ai.providerId}
+            defaultAgentId={state.ai.defaultAgentId}
+            disabled={planning}
+            onMode={(mode) => {
+              const next = { ...state.preferences, executionMode: mode };
+              dispatch({ type: 'ai/execution-mode', mode });
+              dispatch({ type: 'preferences/set', preferences: next });
+              try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next)); } catch { /* storage optional */ }
+            }}
+            onDefaultAgent={(agentId) => {
+              const next = { ...state.preferences, defaultAgentId: agentId };
+              dispatch({ type: 'ai/default-agent', agentId });
+              if (agentId) dispatch({ type: 'ai/selection', providerId: agentId, modelId: null });
+              dispatch({ type: 'preferences/set', preferences: next });
+              try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next)); } catch { /* storage optional */ }
+            }}
+          />
           <div className="dev-composer-routing">
             {modelPicker}
           </div>
