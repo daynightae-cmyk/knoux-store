@@ -59,7 +59,7 @@ class GatewayTests(unittest.IsolatedAsyncioTestCase):
 
         settings = GatewaySettings(
             control_plane_url=(
-                "https://cnkddxxhcfceokxzaaot.supabase.co/functions/v1/"
+                "https://lfelmkweywsfpatythyg.supabase.co/functions/v1/"
                 "knoux-bridge-control"
             ),
             bridge_id="f33c8b25e563f1fe",
