@@ -774,7 +774,12 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **200 claims, 200 passed, 0 failed**.
+currently reports **202 claims, 202 passed, 0 failed**.
+
+It also checks that every evidence path this report names is both present
+on disk and **committed in the same commit as the report**. A report that
+points at evidence a checkout cannot find is a report that rots, and the
+rot is invisible until someone needs it.
 
 | Item | Classification | Why |
 | --- | --- | --- |

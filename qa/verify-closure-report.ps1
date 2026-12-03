@@ -646,6 +646,22 @@ Check 'the report names the merge commit' 1 $(if ($reportText -match [regex]::Es
 Check 'the report names the deployment' 1 $(if ($reportText -match [regex]::Escape($DEPLOY)) { 1 } else { 0 })
 Check 'the historical closure report was not overwritten' 1 $(if (Test-Path 'audit/closure/FINAL_CLOSURE_REPORT.md') { 1 } else { 0 })
 
+# Every evidence path the report cites must be committed in the same commit
+# as the report. A report that points at evidence a checkout cannot find is
+# a report that rots, and the rot is invisible until someone needs it.
+$cited = @([regex]::Matches($reportText, '(?:qa|references|scripts|audit)/[A-Za-z0-9_./\-]+') |
+  ForEach-Object { $_.Value.TrimEnd('.', ',', ';', ')', ']', '`') } |
+  Sort-Object -Unique)
+$notCommitted = @()
+$notOnDisk = @()
+foreach ($p in $cited) {
+  if (-not (Test-Path $p)) { $notOnDisk += $p; continue }
+  git cat-file -e "HEAD:$p" 2>$null
+  if ($LASTEXITCODE -ne 0) { $notCommitted += $p }
+}
+Check 'every evidence path the report cites is present on disk' 0 $notOnDisk.Count
+Check 'every evidence path the report cites is committed with the report' 0 $notCommitted.Count
+
 Write-Output ''
 $results | ForEach-Object {
   "{0}  {1,-62} expected={2}  actual={3}" -f $(if ($_.Ok) { 'PASS' } else { 'FAIL' }), $_.Claim, $_.Expected, $_.Actual
