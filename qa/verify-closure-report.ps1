@@ -434,6 +434,42 @@ try {
   Check 'no required check on pull request #162 failed' 0 'could not read'
 }
 
+# --- what the merge commit's own gate measured -----------------------------
+# The verify job's log is the evidence for the numbers in the dependency
+# section: it is the run that executed on 917bf51 itself, so it says what
+# the shipped commit does rather than what a branch did on one machine.
+$verifyJobId = gh run view 47046026474 --json jobs --jq '.jobs[] | select(.name | startswith("Lint")) | .databaseId' 2>$null
+$verifyLog = ''
+if ($verifyJobId) {
+  $verifyLog = gh run view 47046026474 --job $verifyJobId.Trim() --log 2>$null | Out-String
+}
+if ($verifyLog) {
+  Check 'the merge commit gate emitted the stylesheet integrity verdict' 1 ([regex]::Matches($verifyLog, 'CSS integrity PASS: 68 emitted documents, 23 byte-matched HTTP 200 stylesheets, 15 route families')).Count
+  Check 'the stylesheet integrity verdict names the merge commit' 1 ([regex]::Matches($verifyLog, 'head 917bf510b5519f9fba6081af247cef038a7cea7a')).Count
+  # The suite is run twice: once for the test step and once for coverage.
+  Check 'the merge commit gate ran the 1260-test suite twice' 2 ([regex]::Matches($verifyLog, 'tests 1260')).Count
+  Check 'the merge commit gate passed 1260 tests twice' 2 ([regex]::Matches($verifyLog, 'pass 1260')).Count
+  Check 'the merge commit gate failed 0 tests' 2 ([regex]::Matches($verifyLog, 'fail 0')).Count
+  # Once for npm ci, once for the production audit, once for the tooling audit.
+  Check 'the merge commit gate found no vulnerabilities' 3 ([regex]::Matches($verifyLog, 'found 0 vulnerabilities')).Count
+  Check 'the Signal probe reported no failed check' 0 ([regex]::Matches($verifyLog, '"ok": false')).Count
+  foreach ($probeCheck in @('normalize_csv_batches','corpus_group_by_aggregation','polars_surface','httpx_surface','pymupdf_surface')) {
+    Check "the Signal probe ran the check '$probeCheck'" 1 ([regex]::Matches($verifyLog, '"check": "' + $probeCheck + '"')).Count
+  }
+  Check 'the Signal probe ran against polars 2.2.0' 1 ([regex]::Matches($verifyLog, '"polars_version": "2\.2\.0"')).Count
+  Check 'the Signal probe ran against httpx 0.29.0' 1 ([regex]::Matches($verifyLog, '"version": "0\.29\.0"')).Count
+  Check 'the Signal probe ran against PyMuPDF 2.2' 1 ([regex]::Matches($verifyLog, 'PyMuPDF 2\.2: Python bindings')).Count
+  Check 'the Signal probe respected the bounded batch sizes' 1 ([regex]::Matches($verifyLog, '"batch_sizes_respected": true')).Count
+  # The requirement set the report names, installed by the gate itself.
+  $pinned = @('polars-2.2.0','httpx-0.29.0','PyMuPDF-2.2','pydantic-2.14.4','PyYAML-6.0.4','phonenumbers-9.0.44','pyarrow-26.0.1')
+  $installed = @($pinned | Where-Object { $verifyLog -match [regex]::Escape($_) }).Count
+  Check 'the gate installed the pinned Signal requirement set' 7 $installed
+} else {
+  Check 'the merge commit gate emitted the stylesheet integrity verdict' 1 'could not read the log'
+  Check 'the merge commit gate ran the 1260-test suite twice' 2 'could not read the log'
+  Check 'the merge commit gate passed 1260 tests twice' 2 'could not read the log'
+}
+
 # --- the report itself ----------------------------------------------------
 $report = 'audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md'
 Check 'the closure report exists' 1 $(if (Test-Path $report) { 1 } else { 0 })

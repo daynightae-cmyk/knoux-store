@@ -222,16 +222,42 @@ against a local server, and the pymupdf API `parse_itu_numbering.py` calls.
 
 ### 2.5 Measured
 
-| Check | Baseline requirement set | Final requirement set |
-| --- | --- | --- |
-| `scripts/signal/dependency_probe.py` | all 5 checks pass (polars 1.9.0, httpx 0.28.1, PyMuPDF 1.28.2) | all 5 checks pass (polars 2.2.0, httpx 0.29.0, PyMuPDF 2.2, pydantic 2.14.4, PyYAML 6.0.4, phonenumbers 9.0.44, pyarrow 26.0.1) |
-| `bridge` suite (ws 8.23.0) | — | 21 passed, 0 failed |
-| `gateway` `test_control` (fastmcp 4.2.6, httpx 0.29.0) | — | 2 passed, 0 failed, from a Docker-equivalent `--require-hashes` install |
-| `gateway/server.py` import | — | clean |
-| Root unit and integration suite | — | **1260 passed, 0 failed** |
-| Typecheck, lint, dead-code audit (`knip`), dependency audit, coverage, production build | — | pass |
-| `npm run audit:css-integrity` | — | PASS — 68 emitted documents, 23 byte-matched HTTP 200 stylesheets, 15 route families |
-| `qa/verify-dependency-closure.mjs --ref <this head>` | — | **27 / 27** |
+The first two columns are the two requirement sets, probed against the
+repository's own code. The third column is not a local run: it is what
+the gate produced **on the merge commit itself**, in run `47046026474`.
+
+| Check | Baseline requirement set | Final requirement set | On `917bf51` |
+| --- | --- | --- | --- |
+| `scripts/signal/dependency_probe.py` | all 5 checks pass (polars 1.9.0, httpx 0.28.1, PyMuPDF 1.28.2) | all 5 checks pass (polars 2.2.0, httpx 0.29.0, PyMuPDF 2.2, pydantic 2.14.4, PyYAML 6.0.4, phonenumbers 9.0.44, pyarrow 26.0.1) | **all 5 checks `ok`** — `normalize_csv_batches`, `corpus_group_by_aggregation`, `polars_surface`, `httpx_surface`, `pymupdf_surface` |
+| `bridge` suite (ws 8.23.0) | — | 21 passed, 0 failed | — |
+| `gateway` `test_control` (fastmcp 4.2.6, httpx 0.29.0) | — | 2 passed, 0 failed, from a Docker-equivalent `--require-hashes` install | — |
+| `gateway/server.py` import | — | clean | — |
+| Root unit and integration suite | — | **1260 passed, 0 failed** | **1260 passed, 0 failed**, twice — once for the test step, once for coverage |
+| Typecheck, lint, dead-code audit (`knip`), dependency audit, coverage, production build | — | pass | pass; **0 vulnerabilities** in all three audits |
+| `npm run audit:css-integrity` | — | PASS — 68 emitted documents, 23 byte-matched HTTP 200 stylesheets, 15 route families | **PASS** — the same 68 / 23 / 15, and the verdict names `head 917bf510b5519f9fba6081af247cef038a7cea7a` |
+| `qa/verify-dependency-closure.mjs --ref <this head>` | — | **27 / 27** | — |
+
+The gate's own log lines, for the record:
+
+```
+CSS integrity PASS: 68 emitted documents, 23 byte-matched HTTP 200 stylesheets,
+15 route families; owned PID 2422, port 4469, head 917bf510b5519f9fba6081af247cef038a7cea7a
+
+ℹ tests 1260
+ℹ pass 1260
+ℹ fail 0
+```
+
+and, from the Signal dependency step:
+
+```
+Successfully installed PyMuPDF-2.2 PyYAML-6.0.4 ... httpx-0.29.0 ...
+phonenumbers-9.0.44 polars-2.2.0 ... pyarrow-26.0.1 pydantic-2.14.4 ...
+```
+
+with the probe's own JSON reporting `"ok": true` for each of its five
+checks and `"batch_sizes_respected": true` for the CSV batching it was
+written to protect.
 
 ---
 
@@ -656,7 +682,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **135 claims, 135 passed, 0 failed**.
+currently reports **152 claims, 152 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
