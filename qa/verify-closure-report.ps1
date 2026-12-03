@@ -369,6 +369,60 @@ Check 'no commit in any history adds amber-dolphin.bundle' 0 $bundleCommit
 $constellation = (git show 'main:e2e/software-universe.spec.ts' 2>$null | Select-String -Pattern 'toHaveCount\(10\)').Count
 Check 'main carries the constellation contract PR #137 landed' 2 $constellation
 
+# --- the CI runs the report cites -----------------------------------------
+# The pull request gate ran on the branch head, before the squash created
+# the merge commit; main's own run ran on the merge commit. Both are named
+# here, because they are two different runs proving two different things.
+$prHead = '2178cbed90c4b4242f9456b8c1fe46795ad5d896'
+$r = gh run view 47039588382 --json status,conclusion,headSha 2>$null | Out-String
+try {
+  $parsed = $r | ConvertFrom-Json
+  Check 'the CI run for the pull request #162 head succeeded' 'completed success' "$($parsed.status) $($parsed.conclusion)"
+  Check 'the CI run for the pull request #162 head ran on the reviewed branch head' $prHead $parsed.headSha
+} catch {
+  Check 'the CI run for the pull request #162 head succeeded' 'completed success' 'could not read'
+  Check 'the CI run for the pull request #162 head ran on the reviewed branch head' $prHead 'could not read'
+}
+$r = gh run view 47046026474 --json status,conclusion,headSha 2>$null | Out-String
+try {
+  $parsed = $r | ConvertFrom-Json
+  Check "the CI run for main's own push run succeeded" 'completed success' "$($parsed.status) $($parsed.conclusion)"
+  Check "the CI run for main's own push run ran on the merge commit" $FINAL $parsed.headSha
+} catch {
+  Check "the CI run for main's own push run succeeded" 'completed success' 'could not read'
+  Check "the CI run for main's own push run ran on the merge commit" $FINAL 'could not read'
+}
+# Six jobs in the Actions run, plus SonarCloud, which is an external check
+# rather than a job -- seven required checks in all.
+$jobs = gh run view 47039588382 --json jobs 2>$null | Out-String
+try {
+  $jobList = @((($jobs | ConvertFrom-Json).jobs) | Where-Object { $_.name })
+  Check 'the pull request #162 gate ran every job' 6 $jobList.Count
+  $notGreen = @($jobList | Where-Object { $_.conclusion -ne 'success' })
+  Check 'every job of the pull request #162 gate is green' 0 $notGreen.Count
+  foreach ($required in @('Lint, types, build, tests, coverage, audit','CodeQL static analysis','Browser (desktop)','Browser (tablet)','Browser (mobile)','V4 exact-build visual matrix and server provenance')) {
+    Check "the pull request #162 gate ran '$required'" 1 (@($jobList | Where-Object { $_.name -eq $required }).Count)
+  }
+} catch {
+  Check 'the pull request #162 gate ran every job' 6 'could not read'
+  Check 'every job of the pull request #162 gate is green' 0 'could not read'
+}
+$rollup = gh pr view 162 --json state,mergedAt,mergeCommit,statusCheckRollup 2>$null | Out-String
+try {
+  $pr = $rollup | ConvertFrom-Json
+  Check 'pull request #162 is merged' 'MERGED' $pr.state
+  Check 'pull request #162 merged into the merge commit' $FINAL $pr.mergeCommit.oid
+  $checks = @($pr.statusCheckRollup | Where-Object { $_.name })
+  Check 'pull request #162 carried seven required checks' 7 (@($checks | Where-Object { $_.name -ne 'CodeRabbit' -and $_.name -ne 'CodeQL' -and $_.name -ne 'Vercel Preview Comments' }).Count)
+  Check 'pull request #162 passed the SonarCloud check' 'SUCCESS' (@($checks | Where-Object { $_.name -eq 'SonarCloud Code Analysis' })[0].conclusion)
+  Check 'no required check on pull request #162 failed' 0 (@($checks | Where-Object { $_.conclusion -eq 'FAILURE' -or $_.conclusion -eq 'CANCELLED' }).Count)
+} catch {
+  Check 'pull request #162 is merged' 'MERGED' 'could not read'
+  Check 'pull request #162 merged into the merge commit' $FINAL 'could not read'
+  Check 'pull request #162 passed the SonarCloud check' 'SUCCESS' 'could not read'
+  Check 'no required check on pull request #162 failed' 0 'could not read'
+}
+
 # --- the report itself ----------------------------------------------------
 $report = 'audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md'
 Check 'the closure report exists' 1 $(if (Test-Path $report) { 1 } else { 0 })

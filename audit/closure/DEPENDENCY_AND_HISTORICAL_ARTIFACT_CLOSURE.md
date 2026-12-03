@@ -498,7 +498,9 @@ and its production build. `qa/overflow/README.md` records that lineage.
 ### 5.2 The required checks on the merged pull request
 
 `protect-main` requires seven checks, and the rule set is strict. All seven
-passed on pull request #162's head `2178cbed`, run `47039588382`:
+passed on pull request #162's head `2178cbed`, run `47039588382` — six
+jobs in the Actions run, plus SonarCloud, which is an external check
+rather than a job:
 
 | Required check | Conclusion | Duration |
 | --- | --- | --- |
@@ -641,7 +643,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **110 claims, 110 passed, 0 failed**.
+currently reports **127 claims, 127 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -655,10 +657,10 @@ currently reports **110 claims, 110 passed, 0 failed**.
 | Six Dependabot pull requests | **MERGED_AND_VERIFIED** | Every diff landed verbatim, the closure harness reads 27/27 out of the merged `main`, all six are closed with a comment naming the merge SHA, and their branches are preserved on the remote. |
 | `traycer/*` archive tags | **IMPLEMENTED_AND_VERIFIED** | The work is in `main`; the two commits `amber-dolphin` held beyond `main` were re-landed by PR #137 one hour later. |
 | `amber-dolphin.bundle` | **NOT_IMPLEMENTED** | No such file, ref or commit exists in this repository. |
-| Preserved recovery and orphan refs | **IMPLEMENTED_AND_VERIFIED** | 2374 of 2407 commits are patch-equivalent to `main`; all 33 remaining were examined and are either integrated under a later name or are stash/index snapshots. |
+| Preserved recovery and orphan refs | **IMPLEMENTED_AND_VERIFIED** | The 37 refs hold 205 distinct commits that `main` does not. 20 of those are not patch-equivalent to anything in `main`: 10 are real commits, each examined and found integrated, and 10 are stash snapshots carrying no source. The other 185 are patch-equivalent to `main`. |
 | Stray parent `package-lock.json` | **IMPLEMENTED_AND_VERIFIED** | The warning it caused is gone, fixed at the config layer with a value Next.js already inferred. The file is left in place. |
 | `qa-reconciliation-8f1dca6` | **NOT_IMPLEMENTED** | An empty directory. Nothing to recover. |
-| `buildv3-parity` | **NOT_IMPLEMENTED** | Zero unique product code; reference images and parity evidence only. |
+| `buildv3-parity` | **NOT_IMPLEMENTED** | Zero unique product code — every path under `src/`, `scripts/`, `tests/`, `supabase/`, `public/`, `security/`, `windows/` and `openapi/` also exists in `main`. Its 532 unique files under `references/` and 53 under `qa/` are visual source material and parity evidence, not product work. |
 | Stale `capture-matrix.json` | **PUBLISHED_AND_RUNTIME_VERIFIED** | Regenerated in full against the final head: 408 records, 0 non-200, 0 overflow, 0 page errors, 408/408 stylesheets byte-matched. The same tree is the one that was deployed. |
 | Check-then-use race in the publish path | **IMPLEMENTED_AND_VERIFIED** | The read now goes through a descriptor; typecheck, lint and the 25 generated-project tests pass, and CodeQL records the finding as `fixed`. |
 | `js/http-to-file-access` in the executor | **NOT_IMPLEMENTED** | A false positive: the receipt records the executor's response by definition, and the path is independently validated by `operationRoot`. |
@@ -689,7 +691,7 @@ currently reports **110 claims, 110 passed, 0 failed**.
   code change and was not authorised.
 - **No history was rewritten and nothing was deleted.** The preserved refs,
   the stashes, the archive tags, the sibling worktrees, the empty
-  directory, the 837 MB scratch copy and the stray parent lockfile are all
+  directory, the 798 MB scratch copy and the stray parent lockfile are all
   exactly as they were found. The branch's own pre-rebase head was kept
   reachable rather than force-pushed, and the six Dependabot branches that
   GitHub removed on close were pushed back at their original commits.
