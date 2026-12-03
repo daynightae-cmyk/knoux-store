@@ -654,7 +654,23 @@ export async function deployGeneratedProject(root: string, ownerId: string, oper
                 if (!stat || stat.isSymbolicLink() || !stat.isFile()) throw new Error('Compiled output target is not a regular directory.');
                 const real = await fs.realpath(actualPath);
                 if (!inside(compiledDir, real)) throw new Error('Compiled output target is not a regular directory.');
-                const actual = await fs.readFile(actualPath);
+                // A file descriptor binds the containment check and the read to
+                // the same inode. A path that is resolved, checked and then
+                // read is a check-then-use race: the name can be replaced
+                // between the check and the read, and the bytes then compared
+                // against the measured hash would be the bytes of a different
+                // file. O_NOFOLLOW also refuses a final-component symlink
+                // swapped in after realpath; on platforms without that flag the
+                // descriptor still removes the stat-then-read race.
+                const handle = await fs.open(real, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
+                let actual: Buffer;
+                try {
+                  const opened = await handle.stat();
+                  if (!opened.isFile()) throw new Error('Compiled output target is not a regular directory.');
+                  actual = await handle.readFile();
+                } finally {
+                  await handle.close();
+                }
                 if (sha256(actual) !== expected.sha256) {
                     throw new Error('Compiled output no longer matches its measured receipt.');
                 }
