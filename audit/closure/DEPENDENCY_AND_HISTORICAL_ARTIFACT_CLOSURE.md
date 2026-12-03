@@ -12,9 +12,10 @@ classified as blocked. No check was skipped and then reported as passed.
 | | |
 | --- | --- |
 | Baseline `main` | `7777c376dc36665ebdd1bcb12abcb5240e1e23b6` |
-| Final `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` |
+| Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built and deployed |
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
+| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — lands **on top of** `917bf51` and changes no product source, so the deployed tree is still the tree that was measured |
 | Production deployment | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
@@ -501,6 +502,25 @@ itself — not only on the pull request's head.
 | The six Dependabot branches | still on the remote at their original commits |
 | The branch's own pre-rebase head | preserved locally as `archive/branch/integration/dependency-closure-pre-rebase` |
 
+### 5.5 This report lands on top, and changes no product source
+
+This report is merged into `main` **after** `917bf51`, so `main` moves past
+the commit that was built and deployed. That is deliberate and it is not a
+gap in the evidence: what has to stay identical is the product source, and
+it does.
+
+| Claim | How it is decided |
+| --- | --- |
+| `main` contains the verified merge commit | `git merge-base --is-ancestor` |
+| The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` |
+| Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` is empty |
+
+So the deployment in §6 still serves exactly the tree that the visual
+matrix, the browser suites and the production smoke measured. A later
+commit that moved `main` past `917bf51` without touching those paths would
+leave the evidence intact; a commit that touched them would not, and the
+verifier would say so.
+
 ---
 
 ## 6. What is deployed, and what it was measured against
@@ -548,7 +568,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **46 claims, 46 passed, 0 failed**.
+currently reports **49 claims, 49 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |

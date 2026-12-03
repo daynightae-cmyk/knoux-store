@@ -56,12 +56,30 @@ function ConvertFrom-JsonText($text) {
 }
 
 # --- the repository state -------------------------------------------------
+# The merge commit is the product state that was verified and deployed. The
+# closure report itself lands on top of it, so origin/main moves past it --
+# the claim that has to hold is ancestry, not equality.
 $originMain = (git rev-parse origin/main).Trim()
-Check 'origin/main is the merge commit' $FINAL $originMain
+git merge-base --is-ancestor $FINAL $originMain 2>$null
+Check 'origin/main contains the verified merge commit' 0 $LASTEXITCODE
 
+# The report lands on top of the verified commit, so the commit that was
+# built and deployed is an ancestor of main rather than main itself. What
+# has to stay identical is the product source: the deployed tree and the
+# tree on main must be the same source, or the measurements describe a
+# site that main no longer contains.
+$productTree = (git rev-parse 'origin/main:src' 2>$null).Trim()
+$verifiedTree = (git rev-parse "$FINAL`:src" 2>$null).Trim()
+Check 'the product source on main is the source that was measured' $verifiedTree $productTree
+$productDiff = (git diff --name-only $FINAL $originMain -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json 2>$null | Out-String).Trim()
+Check 'landing the report changed no product source' '' $productDiff
+
+# The proof that the squash carried the reviewed branch and nothing else:
+# the two trees are the same object.
 $tree = (git rev-parse "$FINAL^{tree}").Trim()
-$branchTree = (git rev-parse '2178cbed^{tree}').Trim()
+$branchTree = (git rev-parse 'origin/integration/dependency-closure^{tree}').Trim()
 Check 'the merged tree equals the reviewed branch head tree' $branchTree $tree
+Check 'the merged tree is the recorded tree' 'bf9de6d95510f8dcd8ec399cf6ebb208cf2acc7e' $tree
 
 # --- the dependency closure ----------------------------------------------
 $closure = node qa/verify-dependency-closure.mjs --ref main 2>&1 | Out-String
