@@ -40,6 +40,8 @@ $REPORT3_SHA = 'a604abb57deec1c91cfe057aed06e390e449f9d5'
 $REPORT3_DEPLOY = 'dpl_3XM9phLLJW7FaM813C6kANvMHv7K'
 $REPORT4_SHA = '8734c88f19e2a764d1cede18804a409331ce285b'
 $REPORT4_DEPLOY = 'dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn'
+$REPORT5_SHA = '851b3530b0a61b228c874ea2af36626bd69d2e58'
+$REPORT5_DEPLOY = 'dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt'
 $results = @()
 
 function Check($label, $expected, $actual) {
@@ -317,6 +319,21 @@ if ($reportDeployment4) {
   Check 'the fourth report deployment was built from its commit' $REPORT4_SHA 'unknown'
 }
 
+# The deployment of the fifth report commit -- the one the sixth smoke
+# measured, and the one that proves the property survives a deployment the
+# report did not have to mention.
+$reportDeployment5 = @($inventory | Where-Object { $_.uid -eq $REPORT5_DEPLOY })[0]
+Check 'the deployment of the fifth report commit exists' '1' $(if ($reportDeployment5) { 1 } else { 0 })
+if ($reportDeployment5) {
+  Check 'the fifth report deployment was built from its commit' $REPORT5_SHA $reportDeployment5.gitSource.sha
+  Check 'the fifth report deployment came from main' 'main' $reportDeployment5.gitSource.ref
+  Check 'the fifth report deployment targets production' 'production' $reportDeployment5.target
+  Check 'the fifth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment5.readyState) $($reportDeployment5.readySubstate)"
+  Check 'the fifth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT5_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the fifth report deployment was built from its commit' $REPORT5_SHA 'unknown'
+}
+
 # The invariant itself.
 #
 # Every production deployment built from `main` since the verified merge
@@ -403,12 +420,20 @@ Check 'every anonymous read endpoint still refused after it too' 10 (@($smoke5.r
 Check 'the fifth smoke measured the same route set' '12 2' "$(@($smoke5.routes).Count) $(@($smoke5.routes[0].viewports).Count)"
 Check 'the fifth smoke named the fourth report commit' $REPORT4_SHA $smoke5.expectedSha
 Check 'the fifth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke5.expectedSha)`:src" 2>$null).Trim()
+$smoke6 = Get-Content 'qa/production/20261203-1753/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the fifth report deployment passed' 'PASS' $smoke6.verdict
+$bad6 = @($smoke6.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the fifth report deployment is clean' 0 $bad6.Count
+Check 'every anonymous read endpoint still refused after it as well' 10 (@($smoke6.refusals | Where-Object { $_.refused }).Count)
+Check 'the sixth smoke measured the same route set' '12 2' "$(@($smoke6.routes).Count) $(@($smoke6.routes[0].viewports).Count)"
+Check 'the sixth smoke named the fifth report commit' $REPORT5_SHA $smoke6.expectedSha
+Check 'the sixth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke6.expectedSha)`:src" 2>$null).Trim()
 
 # The committed smokes name different commits, each of which carries that
 # same source. The comparison is between two live counts, not against a
 # constant: adding another committed smoke must not require anything here
 # to change.
-$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5)
+$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5, $smoke6)
 $smokeShas = @($committedSmokes | ForEach-Object { $_.expectedSha })
 $distinctSmokeShas = @($smokeShas | Sort-Object -Unique)
 Check 'every committed smoke measured a different commit' $smokeShas.Count $distinctSmokeShas.Count
