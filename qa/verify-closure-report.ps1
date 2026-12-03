@@ -438,6 +438,58 @@ foreach ($f in $amberFiles) {
 Check 'every file the amber-dolphin commits changed is in main' 0 $missing
 Check 'the amber-dolphin files main carries byte-identical' 4 $identical
 
+# --- the branch that carried the fixes, and why git cherry misleads -------
+# The work landed through #162 as a squash, so `git cherry main <branch>`
+# reports every one of the branch's commits as "+" -- not patch-equivalent.
+# That is an artifact of squashing, not evidence of lost work: a squash
+# rewrites the patch context the patch-id is computed against. The
+# integration test that actually holds is the tree comparison below.
+$fixBranch = 'origin/fix/e2e-transport-binding-and-closure'
+$fixCommits = @(git rev-list $fixBranch --not main 2>$null)
+Check 'the fix branch holds seven commits that main does not' 7 $fixCommits.Count
+$cherryPlus = @(git cherry main $fixBranch 2>$null | Where-Object { $_ -like '+ *' }).Count
+Check 'git cherry reports every one of them as not patch-equivalent' 7 $cherryPlus
+$fixFiles = @()
+foreach ($c in $fixCommits) {
+  $fixFiles += @(git show --name-only --format='' $c 2>$null | Where-Object { $_ -ne '' })
+}
+$fixFiles = @($fixFiles | Sort-Object -Unique)
+Check 'the fix branch touched twenty-five files' 25 $fixFiles.Count
+$fixIdentical = 0
+$fixMoved = @()
+foreach ($f in $fixFiles) {
+  $inBranch = (git rev-parse "$fixBranch`:$f" 2>$null)
+  $inMain = (git rev-parse "main:$f" 2>$null)
+  if ($inBranch -and $inMain -and $inBranch.Trim() -eq $inMain.Trim()) { $fixIdentical++ }
+  else { $fixMoved += $f }
+}
+Check 'the files the fix branch touched that main carries byte-identical' 22 $fixIdentical
+Check 'the files the fix branch touched that main has moved past' 3 $fixMoved.Count
+Check 'the files main has moved past are the ones it moved past' '.gitignore|package.json|qa/overflow/README.md' (($fixMoved | Sort-Object) -join '|')
+# And each of those three is newer on main, not older.
+# Git's output on Windows is CRLF, and a multiline `$` anchor does not match
+# before a carriage return. Normalise the line endings before matching.
+function Get-GitText($rev, $path) {
+  return ((git show "${rev}:$path" 2>$null | Out-String) -replace "`r`n", "`n")
+}
+$gitignoreMain = Get-GitText 'main' '.gitignore'
+Check 'main re-includes the closure directory' 1 ([regex]::Matches($gitignoreMain, '(?m)^!/audit/closure/$')).Count
+Check 'main re-includes the closure reports themselves' 1 ([regex]::Matches($gitignoreMain, '(?m)^!/audit/closure/\*\*$')).Count
+$packageMain = Get-GitText 'main' 'package.json'
+Check 'main carries the bumped @vercel/connect' 1 ([regex]::Matches($packageMain, '"@vercel/connect": "\^2\.9\.6"')).Count
+Check 'main carries the bumped @electric-sql/pglite' 1 ([regex]::Matches($packageMain, '"@electric-sql/pglite": "0\.6\.1"')).Count
+$overflowReadme = Get-GitText 'main' 'qa/overflow/README.md'
+Check 'main carries the fuller closure-measurement index' 1 ([regex]::Matches($overflowReadme, 'routes-full-run\.log')).Count
+# The three fixes themselves, read out of main.
+$playwrightMain = Get-GitText 'main' 'playwright.config.ts'
+Check 'main binds the browser suite to one literal address' 1 ([regex]::Matches($playwrightMain, "const HOST = '127\.0\.0\.1';")).Count
+Check 'main gives each Playwright process its own artifact directory' 1 ([regex]::Matches($playwrightMain, '\$\{ARTIFACT_ROOT\}-\$\{process\.pid\}')).Count
+$a11yMain = Get-GitText 'main' 'e2e/accessibility.spec.ts'
+Check 'main reads the active element at each focus stop' 2 ([regex]::Matches($a11yMain, 'document\.activeElement as HTMLElement \| null')).Count
+Check 'main collects the focus stops that have no visible indicator' 1 ([regex]::Matches($a11yMain, 'const withoutIndicator: string\[\]')).Count
+Check 'main asserts that no focus stop lacks an indicator' 1 ([regex]::Matches($a11yMain, 'expect\(withoutIndicator,')).Count
+Check 'main does not assert a focus ring on a fixed number of Tab presses' 0 ([regex]::Matches($a11yMain, 'press\(.Tab., 15\)')).Count
+
 # --- the artifacts that are claimed not to exist ---------------------------
 $bundle = Get-ChildItem $workspace -Recurse -Force -Filter 'amber-dolphin.bundle' -ErrorAction SilentlyContinue | Select-Object -First 1
 Check 'amber-dolphin.bundle is not on disk' 0 $(if ($bundle) { 1 } else { 0 })

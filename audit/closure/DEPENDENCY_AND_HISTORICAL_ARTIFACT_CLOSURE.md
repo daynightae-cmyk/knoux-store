@@ -409,9 +409,53 @@ The failed partial was archived with checksums under
 tracked file was regenerated in full — twice, the second time against the
 final head, so the file names the commit it actually measured.
 
----
+### 3.7 The branch that carried the fixes, and why `git cherry` misleads about it
 
-## 4. The one real security defect found, and the ones that were not
+The branch `fix/e2e-transport-binding-and-closure` is still on the remote
+at `673a1a4c`. It holds **seven commits that `main` does not** — and
+`git cherry main <that branch>` reports all seven with a `+`, meaning *not
+patch-equivalent to `main`*.
+
+That is an artifact of how the work landed, not evidence of lost work. The
+work reached `main` through **#162, which was a squash**. A squash rewrites
+the commit and the patch context the patch-id is computed against, so a
+squash-merged branch never matches `git cherry` even when every line of it
+is already on `main`. The integration test that actually holds is the tree
+comparison:
+
+| The branch's seven commits touched | Files |
+| --- | --- |
+| Files `main` carries **byte-identical** | **22 of 25** |
+| Files `main` has since moved past | 3 |
+
+The three that differ differ in one direction only — `main` is ahead:
+
+| File | What `main` has that the branch does not |
+| --- | --- |
+| `.gitignore` | the rules that keep the closure reports tracked |
+| `package.json` | the bumped `@vercel/connect` 2.9.6 and `@electric-sql/pglite` 0.6.1 |
+| `qa/overflow/README.md` | the fuller closure-measurement index |
+
+Nothing the branch did is missing from `main`. The three fixes it carried
+are there in full, read back out of `main`:
+
+- `playwright.config.ts` binds the suite to `127.0.0.1` literally, and
+  gives each Playwright process its own artifact directory
+- `e2e/accessibility.spec.ts` reads the active element at each focus stop,
+  collects the stops with no visible indicator and asserts that collection
+  is empty — and no longer presses `Tab` a fixed fifteen times
+- `scripts/signal/normalize_datasets.py` keeps both Polars spellings, and
+  `scripts/signal/measure_corpus_metrics.py` uses `pl.len()`
+
+So the branch is **fully integrated and superseded**, not outstanding. It
+is left on the remote, as every other branch is.
+
+This matters for anyone reading the repository later: running `git cherry`
+against a squash-merged branch on this repository will produce a row of
+`+` lines that look like missing work. They are not. Compare the trees,
+or ask the verifier, which does both.
+
+---
 
 The repository carried **27 open CodeQL alerts on `main` at `917bf51`**: 12
 notes and 15 warnings, and **no errors**. The required check ("CodeQL static
@@ -730,7 +774,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **183 claims, 183 passed, 0 failed**.
+currently reports **200 claims, 200 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -748,6 +792,7 @@ currently reports **183 claims, 183 passed, 0 failed**.
 | Stray parent `package-lock.json` | **IMPLEMENTED_AND_VERIFIED** | The warning it caused is gone, fixed at the config layer with a value Next.js already inferred. The file is left in place. |
 | `qa-reconciliation-8f1dca6` | **NOT_IMPLEMENTED** | An empty directory. Nothing to recover. |
 | `buildv3-parity` | **NOT_IMPLEMENTED** | Zero unique product code — every path under `src/`, `scripts/`, `tests/`, `supabase/`, `public/`, `security/`, `windows/` and `openapi/` also exists in `main`. Its 532 unique files under `references/` and 53 under `qa/` are visual source material and parity evidence, not product work. |
+| `fix/e2e-transport-binding-and-closure` | **IMPLEMENTED_AND_VERIFIED** | The branch that carried the three fixes. All seven of its commits reached `main` through the squash in #162: 22 of the 25 files it touched are byte-identical on `main`, and the other three are files `main` has since moved past. `git cherry` reports the seven as not patch-equivalent, which is what a squash does — the tree comparison in §3.7 is the test that holds. |
 | Stale `capture-matrix.json` | **PUBLISHED_AND_RUNTIME_VERIFIED** | Regenerated in full against the final head: 408 records, 0 non-200, 0 overflow, 0 page errors, 408/408 stylesheets byte-matched. The same tree is the one that was deployed. |
 | Check-then-use race in the publish path | **IMPLEMENTED_AND_VERIFIED** | The read now goes through a descriptor; typecheck, lint and the 25 generated-project tests pass, and CodeQL records the finding as `fixed`. |
 | `js/http-to-file-access` in the executor | **NOT_IMPLEMENTED** | A false positive: the receipt records the executor's response by definition, and the path is independently validated by `operationRoot`. |
