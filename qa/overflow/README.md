@@ -20,13 +20,15 @@ which tool, and what it found.
 
 ### The head each measurement was taken on
 
-The two local suites above were run at `94e3dda`. Two commits landed after
-them, and neither can change what those suites measured:
+The two local suites above were run at `94e3dda`. Six commits landed after
+them, and none of them can change what those suites measured:
 
 | Commit | Change | Why it cannot change the measurement |
 |---|---|---|
-| `2a9e708` | `src/lib/build/generated-project-executor.ts` reads the compiled output through an open descriptor instead of by name. | The file imports `node:fs` and `node:child_process`, so it is a server module. It is reached through the `/api/build/*` routes and never enters the browser bundle. |
+| `2a9e708`, and the Sonar fix that follows it | `src/lib/build/generated-project-executor.ts` — the publish path reads the compiled output through an open descriptor instead of by name, and the per-file verification moved into a helper. | The file imports `node:fs` and `node:child_process`, so it is a server module. It is reached through the `/api/build/*` routes and never enters the browser bundle. |
 | `998fb8d` | `package-lock.json`: `source-map-js` 1.2.4 → 1.3.0. | A transitive build-tool dependency. The lock file is not read by the running application. |
+| `75ef7ef` | The closure evidence: this README, the two suite logs, and the regenerated visual matrix. | Evidence files and one new script under `qa/`, which the browser suite does not load. |
+| `692b7cf` | A merge that keeps the pre-rebase head of this branch reachable. | The tree is byte-for-byte the tree below it. |
 
 The final head is proved by the CI browser jobs instead: `ci.yml` runs
 `npx playwright test --project=<project> --workers=1` — the **whole**
