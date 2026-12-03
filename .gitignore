@@ -89,7 +89,12 @@ public/knoux-particles.bin
 
 # Screenshots and QA result JSON from manual visual passes. Reproducible from the
 # running server; the PNG pattern above already covers the images.
-/audit/
+/audit/*
+# The closure reports are documents, not run artefacts: they record what was
+# measured and stay tracked, the way references/visual-v4-verified/after and
+# qa/overflow/ do.
+!/audit/closure/
+!/audit/closure/**
 
 # Supabase CLI scratch (link state, cached project ids).
 /supabase/.temp/
