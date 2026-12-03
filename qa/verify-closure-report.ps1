@@ -15,6 +15,8 @@ Set-Location $repo
 
 $FINAL = '917bf510b5519f9fba6081af247cef038a7cea7a'
 $DEPLOY = 'dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H'
+$REPORT_SHA = '820170cb27d55c69abd530313f96891148406f18'
+$REPORT_DEPLOY = 'dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr'
 $results = @()
 
 function Check($label, $expected, $actual) {
@@ -165,7 +167,32 @@ if ($newest) {
   Check 'the promoted deployment carries the product source that was measured' 'unknown' 'unknown'
 }
 
+# The deployment this report itself produced.
+$reportDeployment = $null
+for ($attempt = 1; $attempt -le 4 -and -not $reportDeployment; $attempt++) {
+  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
+  try {
+    $reportDeployment = ($list | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $REPORT_DEPLOY }
+  } catch { $reportDeployment = $null }
+  if (-not $reportDeployment) { Start-Sleep -Seconds 10 }
+}
+Check 'the deployment of the report commit exists' '1' $(if ($reportDeployment) { 1 } else { 0 })
+if ($reportDeployment) {
+  Check 'the report deployment was built from the report commit' $REPORT_SHA $reportDeployment.gitSource.sha
+  Check 'the report deployment came from main' 'main' $reportDeployment.gitSource.ref
+  Check 'the report deployment targets production' 'production' $reportDeployment.target
+  Check 'the report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment.readyState) $($reportDeployment.readySubstate)"
+  $reportSrc = (git rev-parse "$REPORT_SHA`:src" 2>$null).Trim()
+  Check 'the report deployment carries the product source that was measured' $verifiedSrc $reportSrc
+} else {
+  Check 'the report deployment was built from the report commit' $REPORT_SHA 'unknown'
+  Check 'the report deployment is ready and promoted' 'READY PROMOTED' 'unknown'
+}
+
 # --- the production smoke -------------------------------------------------
+# Two smoke runs: the one that measured the deployment of the verified
+# merge commit, and the one that measured the deployment this report
+# itself produced.
 $smoke = Get-Content 'qa/production/20261203-0554/production-smoke.json' -Raw | ConvertFrom-Json
 Check 'the production smoke verdict' 'PASS' $smoke.verdict
 Check 'the smoke measured 12 routes at 2 viewports' '12 2' "$(@($smoke.routes).Count) $(@($smoke.routes[0].viewports).Count)"
@@ -173,6 +200,13 @@ $bad = @($smoke.routes | ForEach-Object { $_.viewports } | Where-Object { $_.sta
 Check 'every smoke measurement is a 200 with no overflow and no page error' 0 $bad.Count
 Check 'every anonymous read endpoint refused' 10 (@($smoke.refusals | Where-Object { $_.refused }).Count)
 Check 'the smoke named the deployment commit' $FINAL $smoke.expectedSha
+$smoke2 = Get-Content 'qa/production/20261203-0940/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the report deployment passed' 'PASS' $smoke2.verdict
+$bad2 = @($smoke2.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the report deployment is clean' 0 $bad2.Count
+Check 'every anonymous read endpoint still refused' 10 (@($smoke2.refusals | Where-Object { $_.refused }).Count)
+Check 'the second smoke named the report commit' $REPORT_SHA $smoke2.expectedSha
+Check 'the second smoke measured the same route set' '12 2' "$(@($smoke2.routes).Count) $(@($smoke2.routes[0].viewports).Count)"
 
 # --- the focus-order probe ------------------------------------------------
 $focus = Get-Content 'qa/production/20261203-0554/focus-probe.json' -Raw | ConvertFrom-Json
@@ -234,14 +268,21 @@ else { Check 'the accessibility suite log records its pass count' '135' 'could n
 
 # --- CodeQL ---------------------------------------------------------------
 $qa = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&state=open&per_page=100' 2>$null }))
-Check 'the open CodeQL alert count' 27 $qa.Count
+# The report landed on main, and it removed the two unused imports CodeQL
+# had flagged in the harness it added. The count fell from 27 to 25.
+Check 'the open CodeQL alert count on main' 25 $qa.Count
 Check 'no CodeQL alert is an error' 0 (@($qa | Where-Object { $_.rule.severity -eq 'error' }).Count)
+Check 'the CodeQL notes on main' 10 (@($qa | Where-Object { $_.rule.severity -eq 'note' }).Count)
+Check 'the CodeQL warnings on main' 15 (@($qa | Where-Object { $_.rule.severity -eq 'warning' }).Count)
 $srcAlerts = @($qa | Where-Object { $_.most_recent_instance.location.path -like 'src/*' })
 Check 'the alerts in shipped source' 3 $srcAlerts.Count
 $allScanning = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&per_page=100' 2>$null }))
 $race = @($allScanning | Where-Object { $_.rule.id -eq 'js/file-system-race' -and $_.most_recent_instance.location.path -like 'src/*' })
 Check 'the file-system race finding is fixed' 'fixed' $race.state
 Check 'the file-system race finding was not dismissed' '' $race.dismissed_at
+$harness = @($allScanning | Where-Object { $_.most_recent_instance.location.path -eq 'qa/verify-dependency-closure.mjs' })
+Check 'the two findings in the closure harness are fixed' 2 (@($harness | Where-Object { $_.state -eq 'fixed' }).Count)
+Check 'the two findings in the closure harness were not dismissed' 0 (@($harness | Where-Object { $_.dismissed_at }).Count)
 
 # --- the pull requests and their branches ---------------------------------
 $closed = 0

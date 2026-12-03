@@ -15,14 +15,14 @@ classified as blocked. No check was skipped and then reported as passed.
 | Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built and deployed |
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
-| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — lands **on top of** `917bf51` and changes no product source, so the deployed tree is still the tree that was measured |
+| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured |
 | Production deployment | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
 | Advisory | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) — **fixed** 2026-12-03T06:05:20Z |
 | Dependabot alerts | 34 total, **34 fixed, 0 open** |
-| CodeQL alerts on `main` at `917bf51` | **27 open** — 12 notes, 15 warnings, **0 errors**. 24 of them are in `qa/` scripts and test files; 3 are in shipped source and are examined in §4. The one that was a real vulnerability — the check-then-use race in the publish path — is among the findings now recorded as **fixed**. |
+| CodeQL alerts | **27 open at `917bf51`** (12 notes, 15 warnings, **0 errors**) → **25 now** on `main`, after this report's own merge removed the two notes CodeQL had in the harness it added. 3 are in shipped source and are examined in §4. The one that was a real vulnerability — the check-then-use race in the publish path — is among the findings now recorded as **fixed**. |
 
 ---
 
@@ -411,20 +411,30 @@ final head, so the file names the commit it actually measured.
 
 ## 4. The one real security defect found, and the ones that were not
 
-The repository carries **27 open CodeQL alerts on `main` at `917bf51`**: 12
+The repository carried **27 open CodeQL alerts on `main` at `917bf51`**: 12
 notes and 15 warnings, and **no errors**. The required check ("CodeQL static
 analysis") is green; the workflow's own comment states the intent — findings
 arrive as alerts, and a red alert must not be mistaken for a red build. The
 alerts are long-standing: the oldest was opened on 2026-09-29, more than two
 months before this phase.
 
-Twenty-four of the twenty-seven are in `qa/` scripts and test files, which
-are not shipped and are not reachable by a visitor. Three are in shipped
+Twenty-four of the twenty-seven were in `qa/` scripts and test files, which
+are not shipped and are not reachable by a visitor. Three were in shipped
 source, and all three were examined.
 
 Two of the twenty-seven were in the closure harness this phase added —
-unused imports in `qa/verify-dependency-closure.mjs`. They are removed in
-the same change, which takes the count to 25 once this report lands.
+unused imports in `qa/verify-dependency-closure.mjs`. They were removed by
+this report's own merge, and CodeQL recorded both as **fixed** at
+2026-12-03T09:42:44Z. The count on `main` is therefore **25 now** — 10
+notes and 15 warnings, no errors, still 3 in shipped source:
+
+| | At `917bf51` | On `main` now |
+| --- | --- | --- |
+| Open alerts | 27 | **25** |
+| Notes / warnings | 12 / 15 | 10 / 15 |
+| Errors | **0** | **0** |
+| In shipped source | 3 | 3 |
+| In `qa/` and test files | 24 | 22 |
 
 ### 4.1 A genuine check-then-use race — fixed
 
@@ -479,7 +489,7 @@ check. There is no path traversal to fix, and no code change was made.
 both predate this phase, and neither is a defect in the sense of a
 reachable vulnerability. They are reported here rather than left implicit.
 
-### 4.4 The remaining twenty-four
+### 4.4 The remaining twenty-two
 
 These sit in `qa/` diagnostic scripts and in test files. They are not
 reachable from the published site, and the required gate is green. They
@@ -615,39 +625,54 @@ itself — not only on the pull request's head.
 | The six Dependabot branches | still on the remote at their original commits |
 | The branch's own pre-rebase head | preserved locally as `archive/branch/integration/dependency-closure-pre-rebase` |
 
-### 5.5 This report lands on top, and changes no product source
+### 5.5 This report landed on top, and changed no product source
 
-This report is merged into `main` **after** `917bf51`, so `main` moves past
-the commit that was built and deployed. That is deliberate and it is not a
-gap in the evidence: what has to stay identical is the product source, and
-it does.
+This report was merged into `main` **after** `917bf51`, so `main` moved
+past the commit that was built and deployed. That was deliberate, and it
+is not a gap in the evidence: what had to stay identical was the product
+source, and it did.
 
-| Claim | How it is decided |
-| --- | --- |
-| `main` contains the verified merge commit | `git merge-base --is-ancestor` |
-| The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` |
-| Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` is empty |
+| Claim | How it is decided | Result |
+| --- | --- | --- |
+| `main` contains the verified merge commit | `git merge-base --is-ancestor` | `820170cb` contains `917bf51` |
+| The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` on both |
+| Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` | **empty** |
+
+The merge added 2 755 lines across seven files — the report, three
+evidence files, the verifier and a `.gitignore` rule — and removed two
+unused imports. No product source, visual or behaviour changed.
 
 So the deployment in §6 still serves exactly the tree that the visual
 matrix, the browser suites and the production smoke measured. A later
-commit that moved `main` past `917bf51` without touching those paths would
-leave the evidence intact; a commit that touched them would not, and the
-verifier would say so.
+commit that moved `main` past `917bf51` without touching those paths
+would leave the evidence intact; a commit that touched them would not, and
+the verifier would say so.
 
 ---
 
 ## 6. What is deployed, and what it was measured against
 
-| | |
-| --- | --- |
-| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` |
-| Deployment url | `https://knoux-store-5cc5kvaq3-vv-f7a2799f.vercel.app` |
-| `gitSource.sha` | `917bf510b5519f9fba6081af247cef038a7cea7a` |
-| `gitSource.ref` / `type` | `main` / `github` |
-| Target | `production` |
-| State | `READY` / `PROMOTED` |
-| Created | 2026-12-03T05:54:36Z |
-| Aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store`, `https://knoux-store-vv-f7a2799f.vercel.app`, `https://knoux-store-git-main-vv-f7a2799f.vercel.app` |
+Two deployments, and they are the same product.
+
+| | Measured deployment | Current deployment |
+| --- | --- | --- |
+| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` |
+| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` (the report merge) |
+| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` |
+| Target | `production` | `production` |
+| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
+| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z |
+| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` — **the same object** |
+
+Both carry the same five aliases: `https://knoux.store`,
+`https://knoux-store.vercel.app`, `https://www.knoux.store`,
+`https://knoux-store-vv-f7a2799f.vercel.app` and
+`https://knoux-store-git-main-vv-f7a2799f.vercel.app`.
+
+The second deployment exists because this report landed on `main`. It was
+expected, and §5.5 is the proof that it changed nothing: its `src/` tree
+is the same git object as the one that was measured. The verifier decides
+that rather than assuming it.
 
 ### 6.1 The production smoke test
 
@@ -657,36 +682,34 @@ and failed responses, for twelve routes at a desktop and a mobile width,
 plus the anonymous-read refusals, with a screenshot and a JSON report for
 every measurement.
 
-| | |
-| --- | --- |
-| Base | `https://knoux-store.vercel.app` |
-| Routes measured | 12 × 2 viewports = 24 |
-| Status | **24 / 24 HTTP 200** |
-| Horizontal overflow | **0 px on every measurement** |
-| Page errors | **0** |
-| Uncaught console errors | **0** |
-| Anonymous read endpoints refusing | **10 / 10 HTTP 401** |
-| Verdict | **PASS** |
-| Report | `qa/production/20261203-0554/production-smoke.json` |
+It was run twice — once against the measured deployment and once against
+the deployment this report produced:
+
+| | Run 1 | Run 2 |
+| --- | --- | --- |
+| Expected commit | `917bf510` | `820170cb` |
+| Base | `https://knoux-store.vercel.app` | `https://knoux-store.vercel.app` |
+| Routes measured | 12 × 2 viewports = 24 | 12 × 2 viewports = 24 |
+| Status | **24 / 24 HTTP 200** | **24 / 24 HTTP 200** |
+| Horizontal overflow | **0 px on every measurement** | **0 px on every measurement** |
+| Page errors | **0** | **0** |
+| Uncaught console errors | **0** | **0** |
+| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10 HTTP 401** |
+| Verdict | **PASS** | **PASS** |
+| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` |
 
 The ten refusals are the point, not a limitation. They are why the signed
 model catalogue is empty for a signed-out visitor: the read endpoints refuse
 an anonymous caller, and a change that made them answer would be a security
 regression that would look like a feature.
 
-### 6.2 What happens to the deployment when this report lands
-
-Landing this report advances `main`, and `main` builds a new production
-deployment, which is promoted to the same aliases. The deployment named
-above stops being the newest one.
-
-That is not a gap in the evidence, and the verifier decides it rather than
-assuming it:
+### 6.2 What the verifier decides about the deployment
 
 | Claim | How it is decided |
 | --- | --- |
 | The promoted deployment was built from a commit that contains `917bf51` | `git merge-base --is-ancestor` against the deployment's `gitSource.sha` |
 | The promoted deployment carries the product source that was measured | the `src/` tree object of the deployment's commit is the same object as on `917bf51` |
+| The deployment of this report exists, is production, and is promoted | the Vercel API for `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` |
 | The published site answers | an HTTP `HEAD` against `https://knoux-store.vercel.app` |
 
 A deployment that changed the product would fail the second claim, and the
@@ -700,7 +723,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **161 claims, 161 passed, 0 failed**.
+currently reports **176 claims, 176 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -721,12 +744,12 @@ currently reports **161 claims, 161 passed, 0 failed**.
 | Stale `capture-matrix.json` | **PUBLISHED_AND_RUNTIME_VERIFIED** | Regenerated in full against the final head: 408 records, 0 non-200, 0 overflow, 0 page errors, 408/408 stylesheets byte-matched. The same tree is the one that was deployed. |
 | Check-then-use race in the publish path | **IMPLEMENTED_AND_VERIFIED** | The read now goes through a descriptor; typecheck, lint and the 25 generated-project tests pass, and CodeQL records the finding as `fixed`. |
 | `js/http-to-file-access` in the executor | **NOT_IMPLEMENTED** | A false positive: the receipt records the executor's response by definition, and the path is independently validated by `operationRoot`. |
-| The other 26 open CodeQL alerts | **NOT_IMPLEMENTED** | Pre-existing (oldest 2026-09-29), 24 of 27 in `qa/` and test files that are not shipped, no errors, and the required analysis check is green. Reported, not silently left. The two notes in the closure harness itself were removed in this change. |
+| The other 24 open CodeQL alerts | **NOT_IMPLEMENTED** | Pre-existing (oldest 2026-09-29), 22 of 25 in `qa/` and test files that are not shipped, no errors, and the required analysis check is green. Reported, not silently left. The two notes in the closure harness itself were removed by this report's merge and CodeQL recorded both as fixed. |
 | Real provider E2E | **BLOCKED** | No authorised provider credentials are available in this environment. |
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured. |
+| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run twice, once against the deployment of `917bf51` and once against the deployment of this report's own merge, both PASS. |
 
 ---
 
