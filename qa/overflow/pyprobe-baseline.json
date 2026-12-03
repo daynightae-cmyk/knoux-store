@@ -1,0 +1,99 @@
+Executing query on remote Placekey parquet...
+Counts with phones:
+('AE', 1026, 1025, 888)
+('SA', 577, 421, 280)
+('EG', 60, 59, 56)
+('KW', 59, 54, 48)
+('QA', 38, 31, 14)
+('OM', 35, 28, 27)
+('BH', 21, 20, 21)
+=== EG: Points of Interest of Egypt ===
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/EGY/points_of_interest/hotosm_egy_points_of_interest_osm_shp.zip
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/EGY/points_of_interest/hotosm_egy_points_of_interest_osm_geojson.zip
+=== SA: Points of Interest of Saudi Arabia ===
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/SAU/points_of_interest/hotosm_sau_points_of_interest_osm_geojson.zip
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/SAU/points_of_interest/hotosm_sau_points_of_interest_osm_shp.zip
+=== AE: Points of Interest of United Arab Emirates ===
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/ARE/points_of_interest/hotosm_are_points_of_interest_osm_geojson.zip
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/ARE/points_of_interest/hotosm_are_points_of_interest_osm_shp.zip
+=== KW: Points of Interest of Kuwait ===
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/KWT/points_of_interest/hotosm_kwt_points_of_interest_osm_geojson.zip
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/KWT/points_of_interest/hotosm_kwt_points_of_interest_osm_shp.zip
+=== QA: Points of Interest of Qatar ===
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/QAT/points_of_interest/hotosm_qat_points_of_interest_osm_geojson.zip
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/QAT/points_of_interest/hotosm_qat_points_of_interest_osm_shp.zip
+=== BH: Points of Interest of Bahrain ===
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/BHR/points_of_interest/hotosm_bhr_points_of_interest_osm_shp.zip
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/BHR/points_of_interest/hotosm_bhr_points_of_interest_osm_geojson.zip
+=== OM: Points of Interest of Oman ===
+   [GEOJSON] Points of Interest (OSM), GeoJSON -> https://production-raw-data-api.s3.amazonaws.com/ISO3/OMN/points_of_interest/hotosm_omn_points_of_interest_osm_geojson.zip
+   [SHP] Points of Interest (OSM), Shapefile -> https://production-raw-data-api.s3.amazonaws.com/ISO3/OMN/points_of_interest/hotosm_omn_points_of_interest_osm_shp.zip
+[
+  {
+    "check": "signal_module_imports",
+    "ok": true,
+    "detail": {
+      "imported": 30,
+      "failed": {
+        "scripts.signal.measure_corpus_metrics": "ValueError: cannot concat empty list"
+      }
+    }
+  },
+  {
+    "check": "polars_surface",
+    "ok": true,
+    "detail": {
+      "version": "1.9.0",
+      "group_by": [
+        {
+          "kind": "city",
+          "total": 19200000,
+          "rows": 3
+        }
+      ],
+      "pl_count": [
+        {
+          "count": 3
+        }
+      ],
+      "concat": 6,
+      "series": {
+        "len": 2,
+        "dtype": "String"
+      },
+      "read_csv": 3,
+      "scan_csv": 3,
+      "read_parquet": 3,
+      "scan_parquet": 3,
+      "read_csv_batched": "UNAVAILABLE: TypeError: 'BatchedCsvReader' object is not iterable",
+      "read_json": 3,
+      "scan_ndjson": 3,
+      "from_arrow": 3,
+      "lazyframe": "LazyFrame"
+    }
+  },
+  {
+    "check": "httpx_surface",
+    "ok": true,
+    "detail": {
+      "version": "0.28.1",
+      "client_get_status": 200,
+      "client_get_json": {
+        "ok": true
+      },
+      "module_get_status": 200,
+      "module_get_json": {
+        "ok": true
+      },
+      "connect_error": "ConnectTimeout"
+    }
+  },
+  {
+    "check": "pymupdf_surface",
+    "ok": true,
+    "detail": {
+      "version": "PyMuPDF 1.28.2: Python bindings for the MuPDF 1.28.2 library.\nPython 3.12 running on win32 (64-bit).",
+      "text": "KNOUX 20 100"
+    }
+  }
+]

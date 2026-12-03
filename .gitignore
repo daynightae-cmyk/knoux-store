@@ -31,6 +31,9 @@ qa-*.png
 # Reproducible from `npm run test:e2e`; a trace.zip is megabytes of binary that
 # would otherwise be committed on every failing run.
 /e2e/.artifacts/
+# Per-process Playwright artifact directories, so two local suites can run
+# against the same checkout without deleting each other's traces.
+/e2e/.artifacts-*/
 # Playwright's per-project last-run marker. It is machine state, not evidence.
 /e2e/.artifacts-owner/
 

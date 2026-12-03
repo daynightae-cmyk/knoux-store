@@ -28,11 +28,71 @@ import { defineConfig, devices } from '@playwright/test';
  */
 
 const PORT = Number(process.env.KNOUX_E2E_PORT ?? 3311);
-const BASE_URL = `http://localhost:${PORT}`;
+
+/**
+ * The suite talks to the server by its literal IPv4 address, and the server
+ * binds that same literal address.
+ *
+ * This used to be `http://localhost:${PORT}` with `next start -H localhost`.
+ * That looks equivalent and is not. On this host `localhost` resolves to
+ * `::1` first and `127.0.0.1` second, and `next start -H localhost` binds the
+ * *first* answer only — so the server listened on `[::1]:3311` and nothing
+ * listened on `127.0.0.1:3311` at all:
+ *
+ *   $ netstat -ano | findstr :3311
+ *   TCP    [::1]:3311    [::]:0    LISTENING    15352
+ *   $ curl http://127.0.0.1:3311/            -> connection refused
+ *   $ curl http://[::1]:3311/               -> 200
+ *
+ * The browser resolves `localhost` itself, and it does not always pick the
+ * same address. When it picked the IPv4 one the navigation was refused at the
+ * TCP layer, and the responsive-geometry suite reported it as a failed route:
+ *
+ *   Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3311/products
+ *
+ * Three routes failed that way in a 1386-test run — `/products` at 1280x800,
+ * `/creative` at 1024x768 and `/build/pipeline` at 820x1180 — while the same
+ * routes passed minutes later at the same width. None of them overflowed; the
+ * transport underneath them was flaky, and the flakiness was reported as a
+ * product defect.
+ *
+ * Using one literal address on both ends removes the resolution step
+ * entirely: the browser cannot pick an address the server is not listening on.
+ * `scripts/css-integrity.mjs` and `e2e/build-connected.spec.ts` already use
+ * this convention; the Playwright config was the only place that resolved a
+ * name.
+ */
+const HOST = '127.0.0.1';
+const BASE_URL = `http://${HOST}:${PORT}`;
+
+/**
+ * Where Playwright writes traces, screenshots and the per-test error context.
+ *
+ * One directory, shared by everything, is the default. It is also the reason
+ * two suites cannot run side by side against the same checkout: Playwright
+ * creates a numbered `.playwright-artifacts-N` folder per run inside it, and
+ * the run that finishes first deletes the folder the other one is still
+ * writing to. The failure that comes out has nothing to do with the page:
+ *
+ *   Error: browserContext.close: ENOENT: no such file or directory,
+ *   open '.../e2e/.artifacts/.playwright-artifacts-3/traces/...recording488.network'
+ *
+ * The assertion before it had passed. A responsive run held open alongside
+ * the accessibility run produced four such failures across 1682 tests, and
+ * every one of them was a missing trace file rather than a layout defect —
+ * a phantom failure that points the next person at a page that is fine.
+ *
+ * CI runs one project per job on its own machine and uploads a fixed path,
+ * so the shared directory is kept there. A local run gets a directory of its
+ * own, so two suites can run at the same time without stepping on each
+ * other.
+ */
+const ARTIFACT_ROOT = './e2e/.artifacts';
+const outputDir = process.env.CI ? ARTIFACT_ROOT : `${ARTIFACT_ROOT}-${process.pid}`;
 
 export default defineConfig({
   testDir: './e2e',
-  outputDir: './e2e/.artifacts',
+  outputDir,
   fullyParallel: false,
   workers: 1,
   retries: 0,
@@ -68,7 +128,8 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: `npx next start -p ${PORT} -H localhost`,
+    // The host is the literal address, not a name: see the note on HOST above.
+    command: `npx next start -p ${PORT} -H ${HOST}`,
     url: BASE_URL,
     // A server from another checkout can serve stale HTML against new assets.
     // Occupied ports fail unless the operator explicitly identifies the current

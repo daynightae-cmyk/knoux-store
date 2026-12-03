@@ -49,6 +49,27 @@ def normalize_phone(value: object, default_region: str | None) -> tuple[str, boo
 
 
 def _csv_batches(path: Path, batch_size: int) -> Iterator[pl.DataFrame]:
+    """Yield CSV rows in bounded batches.
+
+    Polars 2.0 removed ``read_csv_batched`` and its ``BatchedCsvReader``; the
+    supported replacement is ``scan_csv`` with ``LazyFrame.collect_batches``,
+    which streams the same bounded batches. Polars 1.x has no
+    ``collect_batches``, so both spellings are kept and the installed version
+    decides. The behaviour is the same either way: the caller never holds more
+    than one batch of rows in memory.
+
+    This is not a cosmetic change. With ``read_csv_batched`` gone, the CSV
+    branch of the normaliser raised ``AttributeRemovedError`` on the first
+    batch, which is the whole of the phone-normalisation pipeline for a CSV
+    input.
+    """
+    if hasattr(pl.LazyFrame, "collect_batches"):
+        yield from pl.scan_csv(
+            path,
+            infer_schema_length=10_000,
+            truncate_ragged_lines=True,
+        ).collect_batches(chunk_size=batch_size)
+        return
     reader = pl.read_csv_batched(
         path,
         batch_size=batch_size,

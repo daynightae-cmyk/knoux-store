@@ -1,0 +1,63 @@
+{
+  "measuredAt": "2026-12-03T00:17:51.948Z",
+  "base": "http://localhost:3311",
+  "profile": "tablet",
+  "results": [
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://localhost:3311/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 11232,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://localhost:3311/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 9022,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    }
+  ]
+}

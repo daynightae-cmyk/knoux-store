@@ -26,15 +26,70 @@ const checkedAssets = new Map();
 const anonymousEndpoints = new Set(['/api/build/ai/models','/api/build/ai/providers','/api/build/bridge/status',
   '/api/build/context','/api/build/environment','/api/build/git','/api/build/integrations',
   '/api/build/project','/api/build/provider-os','/api/wordpress/operations']);
+/**
+ * The Windows ownership probe.
+ *
+ * This used to ask `Get-NetTCPConnection` for the listener on the capture
+ * port. That cmdlet enumerates every TCP connection on the machine through
+ * CIM, which costs seconds on a quiet host and tens of seconds on a busy one
+ * — it blew the 30 second budget on a loaded machine and killed the capture
+ * with "Provenance inspector timeout" before a third of the matrix was
+ * written, while the machine was also running the browser suite.
+ *
+ * The same fact is available in tens of milliseconds. `netstat.exe -ano -p
+ * TCP` prints the listening socket and the PID that owns it, and
+ * `scripts/css-integrity.mjs` already uses exactly that call for the
+ * identical ownership assertion. Only the process metadata still needs CIM,
+ * and a single-PID `Win32_Process` query is fast.
+ *
+ * The worker is kept alive for the whole capture because starting Windows
+ * PowerShell costs seconds on its own, and the capture observes ownership
+ * once per route per viewport.
+ *
+ * Requests are serialised through a promise chain. Without that, a request
+ * that arrived while a slower one was still in flight would overwrite the
+ * pending slot, and the worker's next line of output would be handed to the
+ * wrong caller.
+ */
 function ownerInspector() {
   if(process.platform!=='win32')return {observe:async()=>server.provenance,close:async()=>{}};
-  const code=`$ErrorActionPreference='Stop'; while($captureCommand=[Console]::ReadLine()){if($captureCommand -eq 'QUIT'){break}; $verifiedProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=${server.child.pid}'; $verifiedListener=Get-NetTCPConnection -LocalPort ${server.provenance.port} -State Listen -ErrorAction Stop; [pscustomobject]@{pid=$verifiedProcess.ProcessId; startedAt=$verifiedProcess.CreationDate.ToUniversalTime().ToString('o'); commandLine=$verifiedProcess.CommandLine; owner=$verifiedListener.OwningProcess} | ConvertTo-Json -Compress | ForEach-Object {[Console]::WriteLine($_)}}`;
+  const code=`$ErrorActionPreference='Stop'; while($captureCommand=[Console]::ReadLine()){if($captureCommand -eq 'QUIT'){break}; $verifiedProcess=Get-CimInstance Win32_Process -Filter 'ProcessId=${server.child.pid}'; $verifiedOwner=0; foreach($verifiedLine in (& netstat.exe -ano -p TCP)){ if($verifiedLine -match '^\\s*TCP\\s+\\S+:${server.provenance.port}\\s+\\S+\\s+LISTENING\\s+(\\d+)\\s*$'){ $verifiedOwner=[int]$Matches[1]; break } }; [pscustomobject]@{pid=$verifiedProcess.ProcessId; startedAt=$verifiedProcess.CreationDate.ToUniversalTime().ToString('o'); commandLine=$verifiedProcess.CommandLine; owner=$verifiedOwner} | ConvertTo-Json -Compress | ForEach-Object {[Console]::WriteLine($_)}}`;
   const worker=spawn('C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',['-NoProfile','-Command',code],{stdio:['pipe','pipe','pipe'],windowsHide:true});
   const lines=createInterface({input:worker.stdout});
-  let pending;
-  lines.on('line',line=>{if(pending){const {accept,reject,timer}=pending;pending=null;clearTimeout(timer);try{accept(JSON.parse(line))}catch(error){reject(error)}}});
-  worker.once('exit',()=>{if(pending){clearTimeout(pending.timer);pending.reject(new Error('Provenance inspector exited'));pending=null}});
-  return {observe:()=>new Promise((accept,reject)=>{const timer=setTimeout(()=>reject(new Error('Provenance inspector timeout')),30000);pending={accept,reject,timer};worker.stdin.write('OBSERVE\n')}),close:async()=>{lines.close();worker.kill()}};
+  let pending=null;
+  let fatal=null;
+  let chain=Promise.resolve();
+  lines.on('line',line=>{
+    if(!pending)return;
+    const request=pending;
+    pending=null;
+    clearTimeout(request.timer);
+    try{request.accept(JSON.parse(line));}catch(error){request.reject(error);}
+  });
+  const fail=(error)=>{
+    fatal=error;
+    if(pending){const request=pending;pending=null;clearTimeout(request.timer);request.reject(error);}
+  };
+  worker.once('exit',()=>fail(new Error('Provenance inspector exited')));
+  worker.stderr.on('data',chunk=>fail(new Error(`Provenance inspector failed: ${String(chunk).trim()}`)));
+  worker.stdin.on('error',()=>{});
+  const request=()=>new Promise((accept,reject)=>{
+    const entry={accept,reject,timer:null};
+    entry.timer=setTimeout(()=>{
+      if(pending===entry)pending=null;
+      reject(new Error('Provenance inspector timeout'));
+    },30000);
+    pending=entry;
+    worker.stdin.write('OBSERVE\n');
+  });
+  return {
+    observe:()=>{
+      const next=chain.then(()=>{if(fatal)throw fatal;return request();},()=>{if(fatal)throw fatal;return request();});
+      chain=next.then(()=>undefined,()=>undefined);
+      return next;
+    },
+    close:async()=>{lines.close();worker.kill();},
+  };
 }
 const inspector=ownerInspector();
 let linuxStartTicks;

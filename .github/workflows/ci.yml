@@ -97,6 +97,31 @@ jobs:
           .venv-signal-boundary/bin/python -m pip install PyYAML==6.0.3
           .venv-signal-boundary/bin/python -m unittest scripts.signal.test_path_guard
 
+      # The Signal data pipeline runs on polars, httpx and pymupdf. The gate
+      # above imports none of them, so a dependency bump in
+      # `requirements-signal.txt` could land and break the pipeline with every
+      # check still green — which is exactly what a Polars 2.0 bump does,
+      # because it removes `read_csv_batched` and `pl.count()`.
+      #
+      # This step installs the *pinned* requirements the repository actually
+      # ships and exercises the repository's own functions against them, so the
+      # pins are known to work with the code that uses them.
+      #
+      # Python 3.11 is used because every package in the requirements file
+      # publishes a manylinux wheel for it, including `osmium`, which has no
+      # 3.12 wheel.
+      - name: Set up Python for the Signal dependency gate
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Signal dependency compatibility
+        run: |
+          python -m venv .venv-signal-deps
+          .venv-signal-deps/bin/python -m pip install --upgrade pip
+          .venv-signal-deps/bin/python -m pip install -r requirements-signal.txt
+          .venv-signal-deps/bin/python scripts/signal/dependency_probe.py
+
+
       - name: Coverage
         run: npm run test:coverage
 

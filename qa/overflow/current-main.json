@@ -1,0 +1,3534 @@
+{
+  "measuredAt": "2026-12-03T00:51:35.204Z",
+  "base": "http://127.0.0.1:3316",
+  "results": [
+    {
+      "route": "/wordpress",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1195,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 1005,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/blocks",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/blocks",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 4147,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/blocks",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/blocks",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 4236,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/blocks",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress/blocks",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 5101,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/blocks",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/blocks",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 4223,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/blocks",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/blocks",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 4036,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/blocks",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/blocks",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 3822,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/patterns",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/patterns",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 4699,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/patterns",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/patterns",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 6934,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/patterns",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress/patterns",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 7831,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/patterns",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/patterns",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 4549,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/patterns",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/patterns",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 4803,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/patterns",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/patterns",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 4918,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/plugins",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/plugins",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 3997,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/plugins",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/plugins",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 4440,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/plugins",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress/plugins",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 5399,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/plugins",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/plugins",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 4077,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/plugins",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/plugins",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 3889,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/plugins",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/plugins",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 4107,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/solutions",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/solutions",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 5948,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/solutions",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/solutions",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 6415,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/solutions",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress/solutions",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 6632,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/solutions",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/solutions",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 6103,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/solutions",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/solutions",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 5753,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/solutions",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/solutions",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 6010,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/starter-sites",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 3747,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/starter-sites",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 3725,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress/starter-sites",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 4038,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/starter-sites",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 3823,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/starter-sites",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 3614,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/starter-sites",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 3335,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/themes",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/themes",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 4191,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/themes",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/themes",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 4858,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/themes",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/wordpress/themes",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 5985,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/themes",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/wordpress/themes",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 4169,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/themes",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/themes",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 4004,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/wordpress/themes",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/wordpress/themes",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 4739,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/work",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/work",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 5639,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/work",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/work",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 6417,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/work",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/work",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 7586,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/work",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/work",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 5734,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/work",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/work",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 5511,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/work",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/work",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 5261,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/apps",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/apps",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/apps",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/apps",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/apps",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/apps",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/apps",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/apps",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/apps",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/apps",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/apps",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/apps",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/arena",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/arena",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/arena",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/arena",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/arena",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/arena",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/arena",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/arena",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/arena",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/arena",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/arena",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/arena",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/control",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/control",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/control",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/control",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/control",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/control",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/control",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/control",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/control",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/control",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/control",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/control",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/models",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/models",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/models",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/models",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/models",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/models",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/models",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/models",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/models",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/models",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/models",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/models",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/providers",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/providers",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/providers",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/providers",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/providers",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/providers",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/providers",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/providers",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/providers",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/providers",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/providers",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/providers",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/router",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/router",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/router",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/router",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/router",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/router",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/router",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/router",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/router",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/router",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/router",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/router",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/senshial",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/senshial",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/senshial",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/senshial",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/senshial",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/senshial",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/senshial",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/senshial",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/senshial",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/senshial",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/senshial",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/senshial",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/usage",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/usage",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/usage",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/usage",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/usage",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/ai/usage",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/usage",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/ai/usage",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/usage",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/usage",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/ai/usage",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/ai/usage",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 839,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 1000,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 11085,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 11792,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 13495,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 11012,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 10910,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/products",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/products",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 10646,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "measurement": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 9829,
+        "overflow": 0,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "innerWidth": 1440,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 9270,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "profile": "mobile",
+      "url": "http://127.0.0.1:3316/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 412,
+        "height": 839
+      },
+      "measurement": {
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "scrollHeight": 12336,
+        "overflow": 0,
+        "bodyScrollWidth": 412,
+        "bodyClientWidth": 412,
+        "innerWidth": 412,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "profile": "desktop",
+      "url": "http://127.0.0.1:3316/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "measurement": {
+        "scrollWidth": 1600,
+        "clientWidth": 1600,
+        "scrollHeight": 9962,
+        "overflow": 0,
+        "bodyScrollWidth": 1600,
+        "bodyClientWidth": 1600,
+        "innerWidth": 1600,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "measurement": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 9495,
+        "overflow": 0,
+        "bodyScrollWidth": 1280,
+        "bodyClientWidth": 1280,
+        "innerWidth": 1280,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    },
+    {
+      "route": "/creative",
+      "requestedViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "profile": "tablet",
+      "url": "http://127.0.0.1:3316/creative",
+      "status": 200,
+      "actualViewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "measurement": {
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 9022,
+        "overflow": 0,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "innerWidth": 1024,
+        "devicePixelRatio": 1,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    }
+  ]
+}
