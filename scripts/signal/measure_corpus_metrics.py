@@ -56,7 +56,7 @@ print("Records with Person Names:", with_person_name)
 print("Records with Aliases:", with_aliases)
 print("Country Breakdown:")
 for r in combined.group_by("country_code").agg([
-    pl.count().alias("rows"),
+    pl.len().alias("rows"),
     pl.col("phone_e164").n_unique().alias("unique_phones")
 ]).sort("rows", descending=True).to_dicts():
     print(f"  {r['country_code']}: {r['rows']} rows, {r['unique_phones']} unique E.164")
