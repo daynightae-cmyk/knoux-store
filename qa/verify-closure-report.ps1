@@ -57,6 +57,13 @@ function ConvertFrom-JsonText($text) {
   return @($parsed)
 }
 
+# Reads a file out of a git object. Git's output on Windows is CRLF, and a
+# multiline `$` anchor does not match before a carriage return, so the line
+# endings are normalised before the text is matched against.
+function Get-GitText($rev, $path) {
+  return ((git show "${rev}:$path" 2>$null | Out-String) -replace "`r`n", "`n")
+}
+
 # --- the repository state -------------------------------------------------
 # The merge commit is the product state that was verified and deployed. The
 # closure report itself lands on top of it, so origin/main moves past it --
@@ -265,6 +272,48 @@ Check 'the routes suite log records no failure' 0 $routeFail
 $a11y = Get-Content 'qa/overflow/a11y-isolated.log' | Select-Object -Last 3 | Out-String
 if ($a11y -match '(\d+) passed') { Check 'the accessibility suite log records its pass count' '135' $Matches[1] }
 else { Check 'the accessibility suite log records its pass count' '135' 'could not parse' }
+
+# --- the lineage of the two local suites -----------------------------------
+# The suites ran at 94e3dda. Six commits landed after it on the branch's
+# first-parent path, and the report claims none of them can change what the
+# suites measured. That is checkable: two of the six touch src/, and both
+# touch the same server-only module.
+$suiteHead = '94e3dda9aa277add963d55919f4a157ac6e51fd4'
+$branchHead = '2178cbed90c4b4242f9456b8c1fe46795ad5d896'
+git merge-base --is-ancestor $suiteHead origin/integration/dependency-closure 2>$null
+Check 'the head the local suites ran on is preserved on the remote branch' 0 $LASTEXITCODE
+$after = @(git rev-list --first-parent --reverse "$suiteHead..$branchHead" 2>$null)
+Check 'the commits that landed after it, on the first-parent path' 6 $after.Count
+$productTouched = @()
+foreach ($c in $after) {
+  foreach ($f in @(git show --name-only --format='' $c 2>$null | Where-Object { $_ -ne '' })) {
+    if ($f -like 'src/*' -or $f -like 'public/*') { $productTouched += $f }
+  }
+}
+$productTouched = @($productTouched | Sort-Object -Unique)
+Check 'the product source those commits touched' 1 $productTouched.Count
+Check 'the product source they touched is the executor' 'src/lib/build/generated-project-executor.ts' ($productTouched -join '|')
+$executor = Get-GitText 'origin/main' 'src/lib/build/generated-project-executor.ts'
+Check 'the executor is a server module' 1 ([regex]::Matches($executor, "from 'node:fs'")).Count
+Check 'the executor spawns processes server-side' 1 ([regex]::Matches($executor, "from 'node:child_process'")).Count
+# The only files that reach the executor are API route handlers, which run on
+# the server by definition, and none of the browser's client components does.
+$executors = @(git grep -l 'generated-project-executor' origin/main -- 'src/app' 'src/components' 2>$null)
+Check 'the files that reach the executor' 4 $executors.Count
+$notServer = 0
+foreach ($f in $executors) {
+  $path = $f -replace '^origin/main:', ''
+  if ($path -notmatch '/api/.*/route\.ts$') { $notServer++ }
+}
+Check 'every one of them is an API route handler' 0 $notServer
+$clientFiles = @(git grep -l "'use client'" origin/main -- 'src/app' 'src/components' 2>$null)
+Check 'the browser tree has client components' 210 $clientFiles.Count
+$clientReaches = 0
+foreach ($f in $clientFiles) {
+  $path = $f -replace '^origin/main:', ''
+  if ((Get-GitText 'origin/main' $path) -match 'generated-project-executor') { $clientReaches++ }
+}
+Check 'no client component reaches the executor' 0 $clientReaches
 
 # --- CodeQL ---------------------------------------------------------------
 $qa = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&state=open&per_page=100' 2>$null }))

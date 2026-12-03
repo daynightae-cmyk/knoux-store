@@ -584,11 +584,33 @@ executor's peak memory. The security property is unchanged.
 | `scripts/signal/dependency_probe.py`, both requirement sets | all checks pass |
 | `qa/verify-dependency-closure.mjs --ref main` | **27 / 27** — against `origin/main` before the merge it was 0 / 27 |
 
-The two local suites were run at `94e3dda`. The commits that landed after
-them touch server-only source, a lock file, evidence files and the branch's
-own merge commit — none of them reach the browser bundle — and the CI
-browser jobs re-run the **whole** end-to-end suite against the final SHA
-and its production build. `qa/overflow/README.md` records that lineage.
+The two local suites were run at `94e3dda`. **Six** commits landed after it
+on the branch's first-parent path, and none of them can change what those
+suites measured:
+
+| Commit | What it changed | Why it cannot change the measurement |
+| --- | --- | --- |
+| `2a9e708` | `src/lib/build/generated-project-executor.ts` — the publish path reads through an open descriptor | A server module |
+| `998fb8d` | `package-lock.json` — `source-map-js` 1.2.4 → 1.3.0 | A lock file, not read by the running application |
+| `75ef7ef` | the closure evidence: this README, the two suite logs, the visual matrix, the dependency harness | Evidence files and one `qa/` script |
+| `692b7cf` | a merge that keeps the pre-rebase head reachable | The tree is byte-for-byte the tree below it |
+| `6a4e3c0` | `src/lib/build/generated-project-executor.ts` again — the publish verification moved out of a loop | The same server module |
+| `2178cbed` | the visual matrix, regenerated on the final head | Evidence |
+
+Only **two** of the six touch `src/` at all, and both touch the same file.
+That file imports `node:fs` and `node:child_process`; the only four files
+that reach it are API route handlers under `src/app/api/build/`, and **none
+of the browser's 210 client components** references it. So it cannot enter
+the browser bundle.
+
+Two further facts, both checked: the head the suites ran on is **not** an
+ancestor of `main`, because the branch was squash-merged — only its
+contents are there. And it is still reachable from
+`origin/integration/dependency-closure`, which is on the remote, so the
+measurement and the commit it was taken on are both preserved.
+
+The CI browser jobs re-run the **whole** end-to-end suite against the final
+SHA and its production build. `qa/overflow/README.md` records that lineage.
 
 ### 5.1a The same measurements, on the merge commit itself
 
@@ -774,7 +796,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **202 claims, 202 passed, 0 failed**.
+currently reports **212 claims, 212 passed, 0 failed**.
 
 It also checks that every evidence path this report names is both present
 on disk and **committed in the same commit as the report**. A report that
