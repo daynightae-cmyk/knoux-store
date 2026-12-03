@@ -7,6 +7,23 @@
 # names a claim the report makes and the live source that decides it: the
 # git tree, the GitHub API, the Vercel API, the published site, and the
 # evidence files the report cites. It exits non-zero if any claim fails.
+#
+# Two parameters exist for testing the verifier itself:
+#
+#   -Deployments <file>   decides the deployment claims from this inventory
+#                          instead of the live one. The negative tests need
+#                          to run the whole verifier against an inventory
+#                          that has been deliberately broken -- one
+#                          deployment with the wrong source, one with a
+#                          commit nobody can inspect -- and there is no way
+#                          to ask the Vercel API for a broken deployment.
+#   -InventoryOut <file>   writes the inventory it used to this file, so
+#                          that a test can take the real one and break it.
+param(
+  [string]$Deployments = '',
+  [string]$InventoryOut = ''
+)
+
 $ErrorActionPreference = 'Continue'
 
 $repo = Split-Path -Parent $PSScriptRoot
@@ -19,6 +36,10 @@ $REPORT_SHA = '820170cb27d55c69abd530313f96891148406f18'
 $REPORT_DEPLOY = 'dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr'
 $REPORT2_SHA = '06376bb5c40fd671b4e428eda58e31c48ebd7018'
 $REPORT2_DEPLOY = 'dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV'
+$REPORT3_SHA = 'a604abb57deec1c91cfe057aed06e390e449f9d5'
+$REPORT3_DEPLOY = 'dpl_3XM9phLLJW7FaM813C6kANvMHv7K'
+$REPORT4_SHA = '8734c88f19e2a764d1cede18804a409331ce285b'
+$REPORT4_DEPLOY = 'dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn'
 $results = @()
 
 function Check($label, $expected, $actual) {
@@ -115,14 +136,82 @@ if ($bridgePkg -match '"ws":\s*"([^"]+)"') { Check 'main declares the patched ws
 else { Check 'main declares the patched ws range' '^8.23.0' 'could not parse' }
 
 # --- the deployment -------------------------------------------------------
-$deployment = $null
-for ($attempt = 1; $attempt -le 4 -and -not $deployment; $attempt++) {
-  $api = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
-  try {
-    $deployment = ($api | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $DEPLOY }
-  } catch { $deployment = $null }
-  if (-not $deployment) { Start-Sleep -Seconds 10 }
-}Check 'the deployment exists' '1' $(if ($deployment) { 1 } else { 0 })
+# The deployment inventory is discovered in full, not sampled.
+#
+# An earlier version of this verifier asked the API for the fifty most
+# recent deployments and treated that window as the project's history. It
+# was not: the project has hundreds of deployments, and the window happened
+# to contain the recent ones because the API answers newest first. The
+# inventory is now paged to the end of the history -- the API stops offering
+# a next cursor when there is nothing left -- and the verifier fails if it
+# never gets there, or if a deployment is listed twice.
+$tempRoot = [System.IO.Path]::GetTempPath()
+$inventoryPath = Join-Path $tempRoot "knoux-deployments-$([guid]::NewGuid().ToString('N')).json"
+$invariantPath = Join-Path $tempRoot "knoux-invariant-$([guid]::NewGuid().ToString('N')).json"
+$inventory = @()
+$reachedTheEnd = $false
+$duplicateIds = 0
+$pages = 0
+try {
+  $cursor = $null
+  $seen = @{}
+  $collected = @()
+  if ($Deployments -and (Test-Path $Deployments)) {
+    # A supplied inventory is the whole history by construction: the caller
+    # is stating what the project's deployments are. The duplicate check
+    # still applies, because an inventory that lists a deployment twice is
+    # an inventory that cannot be trusted.
+    $supplied = Get-Content $Deployments -Raw | ConvertFrom-Json
+    $suppliedList = if ($supplied.deployments) { @($supplied.deployments) } else { @($supplied) }
+    foreach ($item in $suppliedList) {
+      if ($seen.ContainsKey($item.uid)) { $duplicateIds++; continue }
+      $seen[$item.uid] = $true
+      $collected += $item
+    }
+    $reachedTheEnd = $true
+    $pages = 1
+  } else {
+    for ($page = 1; $page -le 60; $page++) {
+      $url = "/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=100"
+      if ($cursor) { $url += "&until=$cursor" }
+      $api = npx vercel api $url 2>&1 | Out-String
+      $parsed = $null
+      try { $parsed = $api | ConvertFrom-Json } catch { $parsed = $null }
+      if (-not $parsed -or -not $parsed.deployments) { break }
+      $items = @($parsed.deployments)
+      $pages++
+      foreach ($item in $items) {
+        if ($seen.ContainsKey($item.uid)) { $duplicateIds++; continue }
+        $seen[$item.uid] = $true
+        # Only the fields the checks read are kept. The full records carry
+        # the project's settings for every deployment, and writing those
+        # out for hundreds of deployments buys nothing.
+        $collected += [pscustomobject]@{
+          uid = $item.uid
+          target = $item.target
+          readyState = $item.readyState
+          readySubstate = $item.readySubstate
+          createdAt = $item.createdAt
+          gitSource = $item.gitSource
+        }
+      }
+      $next = $parsed.pagination.next
+      if (-not $next -or $next -eq $cursor) { $reachedTheEnd = $true; break }
+      $cursor = $next
+    }
+  }
+  $inventory = $collected
+  $json = [pscustomobject]@{ deployments = $collected } | ConvertTo-Json -Depth 8
+  [System.IO.File]::WriteAllText($inventoryPath, $json, (New-Object System.Text.UTF8Encoding $false))
+  if ($InventoryOut) { [System.IO.File]::WriteAllText($InventoryOut, $json, (New-Object System.Text.UTF8Encoding $false)) }
+} catch {
+  $inventory = @()
+}
+Check 'the deployment inventory reached the end of the project history' 'true' $(if ($reachedTheEnd) { 'true' } else { 'false' })
+Check 'the deployment inventory listed every deployment once' 0 $duplicateIds
+
+$deployment = @($inventory | Where-Object { $_.uid -eq $DEPLOY })[0]
+Check 'the deployment exists' '1' $(if ($deployment) { 1 } else { 0 })
 if ($deployment) {
   Check 'the deployment was built from the merge commit' $FINAL $deployment.gitSource.sha
   Check 'the deployment targets production' 'production' $deployment.target
@@ -156,35 +245,26 @@ try {
 # Whatever deployment is promoted now must carry the same product source as
 # the commit that was measured -- landing this report on main builds a new
 # deployment, and it has to serve the same product.
-$newest = $null
-for ($attempt = 1; $attempt -le 4 -and -not $newest; $attempt++) {
-  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
-  try {
-    $newest = ($list | ConvertFrom-Json).deployments | Where-Object { $_.target -eq 'production' -and $_.gitSource } | Select-Object -First 1
-  } catch { $newest = $null }
-  if (-not $newest) { Start-Sleep -Seconds 10 }
-}
-if ($newest) {
-  $newestSha = $newest.gitSource.sha
-  git merge-base --is-ancestor $FINAL $newestSha 2>$null
+$verifiedSrc = (git rev-parse "$FINAL`:src" 2>$null).Trim()
+$promoted = @($inventory | Where-Object {
+  $_.target -eq 'production' -and $_.gitSource -and $_.gitSource.ref -eq 'main' -and
+  $_.readyState -eq 'READY' -and $_.readySubstate -eq 'PROMOTED'
+} | Sort-Object -Property createdAt -Descending)[0]
+if ($promoted) {
+  $promotedSha = $promoted.gitSource.sha
+  git merge-base --is-ancestor $FINAL $promotedSha 2>$null
   Check 'the promoted deployment was built from a commit that contains the verified merge commit' 0 $LASTEXITCODE
-  $newestSrc = (git rev-parse "$newestSha`:src" 2>$null).Trim()
-  $verifiedSrc = (git rev-parse "$FINAL`:src" 2>$null).Trim()
-  Check 'the promoted deployment carries the product source that was measured' $verifiedSrc $newestSrc
+  $promotedSrc = (git rev-parse "$promotedSha`:src" 2>$null).Trim()
+  Check 'the promoted deployment carries the product source that was measured' $verifiedSrc $promotedSrc
+  Check 'the promoted deployment is ready and promoted' 'READY PROMOTED' "$($promoted.readyState) $($promoted.readySubstate)"
 } else {
   Check 'the promoted deployment was built from a commit that contains the verified merge commit' 0 'unknown'
   Check 'the promoted deployment carries the product source that was measured' 'unknown' 'unknown'
+  Check 'the promoted deployment is ready and promoted' 'READY PROMOTED' 'unknown'
 }
 
 # The deployment of the first report commit.
-$reportDeployment = $null
-for ($attempt = 1; $attempt -le 4 -and -not $reportDeployment; $attempt++) {
-  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
-  try {
-    $reportDeployment = ($list | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $REPORT_DEPLOY }
-  } catch { $reportDeployment = $null }
-  if (-not $reportDeployment) { Start-Sleep -Seconds 10 }
-}
+$reportDeployment = @($inventory | Where-Object { $_.uid -eq $REPORT_DEPLOY })[0]
 Check 'the deployment of the report commit exists' '1' $(if ($reportDeployment) { 1 } else { 0 })
 if ($reportDeployment) {
   Check 'the report deployment was built from the report commit' $REPORT_SHA $reportDeployment.gitSource.sha
@@ -198,14 +278,7 @@ if ($reportDeployment) {
 }
 
 # The deployment of the second report commit.
-$reportDeployment2 = $null
-for ($attempt = 1; $attempt -le 4 -and -not $reportDeployment2; $attempt++) {
-  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
-  try {
-    $reportDeployment2 = ($list | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $REPORT2_DEPLOY }
-  } catch { $reportDeployment2 = $null }
-  if (-not $reportDeployment2) { Start-Sleep -Seconds 10 }
-}
+$reportDeployment2 = @($inventory | Where-Object { $_.uid -eq $REPORT2_DEPLOY })[0]
 Check 'the deployment of the second report commit exists' '1' $(if ($reportDeployment2) { 1 } else { 0 })
 if ($reportDeployment2) {
   Check 'the second report deployment was built from its commit' $REPORT2_SHA $reportDeployment2.gitSource.sha
@@ -217,47 +290,76 @@ if ($reportDeployment2) {
   Check 'the second report deployment was built from its commit' $REPORT2_SHA 'unknown'
 }
 
-# The durable form of the invariant. Every production deployment this
-# repository has built from main since the verified merge commit must carry
-# the product source that was measured -- not the same contents, the same
-# git object. Landing a report advances main and builds a new deployment,
-# so the count of deployments grows; the property must not.
+# The deployment of the third report commit.
+$reportDeployment3 = @($inventory | Where-Object { $_.uid -eq $REPORT3_DEPLOY })[0]
+Check 'the deployment of the third report commit exists' '1' $(if ($reportDeployment3) { 1 } else { 0 })
+if ($reportDeployment3) {
+  Check 'the third report deployment was built from its commit' $REPORT3_SHA $reportDeployment3.gitSource.sha
+  Check 'the third report deployment came from main' 'main' $reportDeployment3.gitSource.ref
+  Check 'the third report deployment targets production' 'production' $reportDeployment3.target
+  Check 'the third report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment3.readyState) $($reportDeployment3.readySubstate)"
+  Check 'the third report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT3_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the third report deployment was built from its commit' $REPORT3_SHA 'unknown'
+}
+
+# The deployment of the fourth report commit -- the one the fifth smoke
+# measured.
+$reportDeployment4 = @($inventory | Where-Object { $_.uid -eq $REPORT4_DEPLOY })[0]
+Check 'the deployment of the fourth report commit exists' '1' $(if ($reportDeployment4) { 1 } else { 0 })
+if ($reportDeployment4) {
+  Check 'the fourth report deployment was built from its commit' $REPORT4_SHA $reportDeployment4.gitSource.sha
+  Check 'the fourth report deployment came from main' 'main' $reportDeployment4.gitSource.ref
+  Check 'the fourth report deployment targets production' 'production' $reportDeployment4.target
+  Check 'the fourth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment4.readyState) $($reportDeployment4.readySubstate)"
+  Check 'the fourth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT4_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the fourth report deployment was built from its commit' $REPORT4_SHA 'unknown'
+}
+
+# The invariant itself.
+#
+# Every production deployment built from `main` since the verified merge
+# commit must carry the product source that was measured -- not the same
+# contents, the same git object. Landing a report advances main and builds
+# a new deployment, so the count of deployments grows; the property must
+# not.
 #
 # Nothing here compares against a fixed number of deployments. The first
 # version said "at least three", and went stale the moment a fourth was
 # built -- the same counting mistake the report was corrected for. The
 # claims are stated as properties and the counts are read off the live
 # state.
-$allDeployments = @()
-for ($attempt = 1; $attempt -le 4 -and $allDeployments.Count -eq 0; $attempt++) {
-  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=50' 2>&1 | Out-String
-  try { $allDeployments = @(($list | ConvertFrom-Json).deployments) } catch { $allDeployments = @() }
-  if ($allDeployments.Count -eq 0) { Start-Sleep -Seconds 10 }
+#
+# The decision is made by qa/verify-deployment-invariant.mjs rather than
+# here, because a decision that takes a list as input can be tested against
+# a list that has been deliberately broken -- one deployment with the wrong
+# source, one with a commit nobody can inspect. The program refuses to
+# clear a deployment it cannot inspect: the earlier version of this logic
+# dropped any deployment whose commit was missing from the local clone,
+# because `git merge-base --is-ancestor` fails for an unknown commit and
+# for a known non-descendant alike, and the two failures were treated as
+# the same answer. They are not: one means "not covered", the other means
+# "cannot tell".
+$invariant = $null
+try {
+  node qa/verify-deployment-invariant.mjs --deployments $inventoryPath --baseline $FINAL --tree $verifiedSrc --resolve-unknown --out $invariantPath 2>&1 | Out-Null
+  $invariant = Get-Content $invariantPath -Raw | ConvertFrom-Json
+} catch { $invariant = $null }
+if ($invariant) {
+  foreach ($claim in $invariant.claims) { Check $claim.label $claim.expected $claim.actual }
+  # The counts are printed as evidence, never as a threshold. A deployment
+  # built after this report was written changes these numbers and must not
+  # change a single claim -- that is the whole point of stating the
+  # property instead of the tally.
+  Write-Output ("  info  this run read {0} deployments, {1} of them production, {2} covered by the invariant, {3} history, {4} uncovered, {5} uninspectable, {6} carrying the wrong source" -f
+    $invariant.counts.deployments, $invariant.counts.production, $invariant.counts.covered,
+    $invariant.counts.history, $invariant.counts.uncovered, $invariant.counts.uninspectable,
+    $invariant.counts.wrongSource)
+} else {
+  Check 'the deployment invariant program produced a result' 'true' 'false'
 }
-$productionFromMain = @($allDeployments | Where-Object {
-  $_.target -eq 'production' -and $_.gitSource -and $_.gitSource.ref -eq 'main' -and $_.gitSource.sha
-})
-# Only the deployments built from a commit that contains the verified merge
-# commit are covered by the invariant. The project has older production
-# deployments from before that commit, and they carry older product source
-# on purpose -- they are the history, not a regression.
-$descendants = @()
-foreach ($d in $productionFromMain) {
-  git merge-base --is-ancestor $FINAL $d.gitSource.sha 2>$null
-  if ($LASTEXITCODE -eq 0) { $descendants += $d }
-}
-$carryingTheMeasuredTree = 0
-$wrongTree = @()
-foreach ($d in $descendants) {
-  $tree = (git rev-parse "$($d.gitSource.sha)`:src" 2>$null)
-  if ($null -eq $tree) { $tree = '' }
-  $tree = "$tree".Trim()
-  if ($tree -eq $verifiedSrc) { $carryingTheMeasuredTree++ }
-  else { $wrongTree += $d.uid }
-}
-Check 'production deployments have been built from main since the verified merge' 'true' $(if ($descendants.Count -ge 1) { 'true' } else { 'false' })
-Check 'every one of them carries the product source that was measured' 0 $wrongTree.Count
-Check 'the production deployments carrying the measured source' $descendants.Count $carryingTheMeasuredTree
+Remove-Item -Path $inventoryPath, $invariantPath -Force -ErrorAction SilentlyContinue
 
 # --- the production smoke -------------------------------------------------
 # Two smoke runs: the one that measured the deployment of the verified
@@ -293,15 +395,46 @@ Check 'the fourth smoke measured the same route set' '12 2' "$(@($smoke4.routes)
 # The fourth smoke names the commit it measured, and that commit carries the
 # product source that was measured.
 Check 'the fourth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke4.expectedSha)`:src" 2>$null).Trim()
-# And the four committed smokes name four different commits, each of which
-# carries that same source.
-$smokeShas = @(@($smoke.expectedSha), @($smoke2.expectedSha), @($smoke3.expectedSha), @($smoke4.expectedSha) | Sort-Object -Unique)
-Check 'the committed smokes measured four different commits' 4 $smokeShas.Count
+$smoke5 = Get-Content 'qa/production/20261203-1441/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the fourth report deployment passed' 'PASS' $smoke5.verdict
+$bad5 = @($smoke5.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the fourth report deployment is clean' 0 $bad5.Count
+Check 'every anonymous read endpoint still refused after it too' 10 (@($smoke5.refusals | Where-Object { $_.refused }).Count)
+Check 'the fifth smoke measured the same route set' '12 2' "$(@($smoke5.routes).Count) $(@($smoke5.routes[0].viewports).Count)"
+Check 'the fifth smoke named the fourth report commit' $REPORT4_SHA $smoke5.expectedSha
+Check 'the fifth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke5.expectedSha)`:src" 2>$null).Trim()
+
+# The committed smokes name different commits, each of which carries that
+# same source. The comparison is between two live counts, not against a
+# constant: adding another committed smoke must not require anything here
+# to change.
+$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5)
+$smokeShas = @($committedSmokes | ForEach-Object { $_.expectedSha })
+$distinctSmokeShas = @($smokeShas | Sort-Object -Unique)
+Check 'every committed smoke measured a different commit' $smokeShas.Count $distinctSmokeShas.Count
 $smokeWrongTree = 0
-foreach ($sha in $smokeShas) {
+foreach ($sha in $distinctSmokeShas) {
   if ((git rev-parse "$sha`:src" 2>$null | Out-String).Trim() -ne $verifiedSrc) { $smokeWrongTree++ }
 }
 Check 'every commit the smokes measured carries the measured source' 0 $smokeWrongTree
+
+# The console errors the browser reports are the anonymous read endpoints
+# refusing, which is the behaviour the report calls a feature rather than a
+# fault. An earlier version of this report said there were none, and the
+# evidence said otherwise: every smoke records the browser logging the
+# expected 401s on the two routes that read from the server. The claim
+# that is actually worth making -- and the one the verifier checks -- is
+# that every console error is one of those refusals, and that nothing
+# threw.
+$consoleMessages = @($committedSmokes | ForEach-Object { $_.routes } | ForEach-Object { $_.viewports } | ForEach-Object { $_.consoleErrors })
+$unexpectedConsole = @($consoleMessages | Where-Object { $_ -notmatch 'status of 401' })
+Check 'every console error is the browser logging the expected refusal' 0 $unexpectedConsole.Count
+$pageErrorCount = @($committedSmokes | ForEach-Object { $_.routes } | ForEach-Object { $_.viewports } | ForEach-Object { $_.pageErrors }).Count
+Check 'no smoke recorded an uncaught page error' 0 $pageErrorCount
+$perSmokeConsole = @($committedSmokes | ForEach-Object {
+  @($_.routes | ForEach-Object { $_.viewports } | ForEach-Object { $_.consoleErrors }).Count
+})
+Check 'every committed smoke recorded the same console-error count' 1 (@($perSmokeConsole | Sort-Object -Unique)).Count
 
 # --- the focus-order probe ------------------------------------------------
 $focus = Get-Content 'qa/production/20261203-0554/focus-probe.json' -Raw | ConvertFrom-Json
