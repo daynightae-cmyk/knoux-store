@@ -21,6 +21,7 @@
     "audit:css-integrity": "node scripts/css-integrity.mjs",
     "audit:assets": "node scripts/public-assets.mjs",
     "audit:visual-v4": "node scripts/visual-v4-capture.mjs after",
+    "audit:python-deps": "python scripts/signal/dependency_probe.py",
     "verify": "npm run lint && npm run typecheck && npm run build && npm run audit:css-integrity && npm test"
   },
   "dependencies": {
