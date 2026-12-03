@@ -444,6 +444,27 @@ try {
   Check "the CI run for main's own push run succeeded" 'completed success' 'could not read'
   Check "the CI run for main's own push run ran on the merge commit" $FINAL 'could not read'
 }
+# main's own run on the commit that carried this report. The report merge
+# must pass the same gate the product merge did -- a documentation commit
+# that broke the build would still be a broken main.
+$r = gh run view 47078357656 --json status,conclusion,headSha 2>$null | Out-String
+try {
+  $parsed = $r | ConvertFrom-Json
+  Check "the CI run for main's push of the report merge succeeded" 'completed success' "$($parsed.status) $($parsed.conclusion)"
+  Check "the CI run for main's push of the report merge ran on the report commit" $REPORT_SHA $parsed.headSha
+} catch {
+  Check "the CI run for main's push of the report merge succeeded" 'completed success' 'could not read'
+  Check "the CI run for main's push of the report merge ran on the report commit" $REPORT_SHA 'could not read'
+}
+$reportJobs = gh run view 47078357656 --json jobs 2>$null | Out-String
+try {
+  $reportJobList = @((($reportJobs | ConvertFrom-Json).jobs) | Where-Object { $_.name })
+  Check "main's push of the report merge ran every job" 6 $reportJobList.Count
+  Check "every job of main's push of the report merge is green" 0 (@($reportJobList | Where-Object { $_.conclusion -ne 'success' }).Count)
+} catch {
+  Check "main's push of the report merge ran every job" 6 'could not read'
+  Check "every job of main's push of the report merge is green" 0 'could not read'
+}
 # Six jobs in the Actions run, plus SonarCloud, which is an external check
 # rather than a job -- seven required checks in all.
 $jobs = gh run view 47039588382 --json jobs 2>$null | Out-String

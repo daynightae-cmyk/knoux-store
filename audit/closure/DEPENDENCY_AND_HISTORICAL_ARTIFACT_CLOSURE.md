@@ -12,11 +12,11 @@ classified as blocked. No check was skipped and then reported as passed.
 | | |
 | --- | --- |
 | Baseline `main` | `7777c376dc36665ebdd1bcb12abcb5240e1e23b6` |
-| Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built and deployed |
+| Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built, deployed and measured |
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
 | This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured |
-| Production deployment | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` |
+| Production deployments | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one, from `917bf51`) and `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` (from the report's own merge, `820170cb`) — both `READY` / `PROMOTED`, both carrying the **same** `src/` tree object `339b5948…`. §6 has the detail. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
@@ -625,6 +625,11 @@ itself — not only on the pull request's head.
 | The six Dependabot branches | still on the remote at their original commits |
 | The branch's own pre-rebase head | preserved locally as `archive/branch/integration/dependency-closure-pre-rebase` |
 
+The report's own merge was pushed to `main` too, and it passed the same
+gate on its own commit `820170cb` — run `47078357656`, all six jobs
+**success**. A documentation commit that broke the build would still be a
+broken `main`, so the run is part of the evidence rather than a formality.
+
 ### 5.5 This report landed on top, and changed no product source
 
 This report was merged into `main` **after** `917bf51`, so `main` moved
@@ -723,7 +728,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **176 claims, 176 passed, 0 failed**.
+currently reports **180 claims, 180 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -744,7 +749,7 @@ currently reports **176 claims, 176 passed, 0 failed**.
 | Stale `capture-matrix.json` | **PUBLISHED_AND_RUNTIME_VERIFIED** | Regenerated in full against the final head: 408 records, 0 non-200, 0 overflow, 0 page errors, 408/408 stylesheets byte-matched. The same tree is the one that was deployed. |
 | Check-then-use race in the publish path | **IMPLEMENTED_AND_VERIFIED** | The read now goes through a descriptor; typecheck, lint and the 25 generated-project tests pass, and CodeQL records the finding as `fixed`. |
 | `js/http-to-file-access` in the executor | **NOT_IMPLEMENTED** | A false positive: the receipt records the executor's response by definition, and the path is independently validated by `operationRoot`. |
-| The other 24 open CodeQL alerts | **NOT_IMPLEMENTED** | Pre-existing (oldest 2026-09-29), 22 of 25 in `qa/` and test files that are not shipped, no errors, and the required analysis check is green. Reported, not silently left. The two notes in the closure harness itself were removed by this report's merge and CodeQL recorded both as fixed. |
+| The other 25 open CodeQL alerts | **NOT_IMPLEMENTED** | Pre-existing (oldest 2026-09-29), 22 of the 25 in `qa/` and test files that are not shipped, no errors, and the required analysis check is green. Reported, not silently left. The two notes in the closure harness itself were removed by this report's merge and CodeQL recorded both as fixed, taking the count from 27 to 25. |
 | Real provider E2E | **BLOCKED** | No authorised provider credentials are available in this environment. |
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
