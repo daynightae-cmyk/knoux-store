@@ -78,10 +78,15 @@ suite is run alone.
 | Measurement | Baseline `19d1516` | This head |
 | --- | --- | --- |
 | Route matrix records | 126 / 126, every route HTTP 200 | 126 / 126, every route HTTP 200 |
+| Distinct routes / profiles / widths | 21 routes, 3 profiles, 6 widths | 21 routes, 3 profiles, 6 widths |
 | Maximum horizontal overflow | 0 px | 0 px |
 | Overflow offenders | 0 | 0 |
 | Page errors / request failures | 0 | 0 |
-| The three reported routes, at every profile and width | — | HTTP 200, 0 px |
+| The three reported routes, at every profile and width | — | 18 measurements, all HTTP 200, all 0 px |
+
+The baseline matrix records its own server as `http://[::1]:3315` and the
+current one as `http://127.0.0.1:3316`. The difference between the two
+base URLs is the fix from §1.1, visible in the evidence itself.
 
 A page can be clean at rest and still be dirty mid-transition, so the
 responsive suite's single measurement is not the whole story. The
@@ -617,7 +622,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **81 claims, 81 passed, 0 failed**.
+currently reports **104 claims, 104 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |

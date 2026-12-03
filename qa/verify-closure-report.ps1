@@ -141,6 +141,31 @@ Check 'the transient probe took its samples' 358 $probe.totalSamples
 Check 'the transient probe found no sideways scroll' 0 $probe.totalDirtySamples
 Check 'the transient probe found no offending element' 0 (@($probe.runResults | ForEach-Object { $_.offendersSeen } | Where-Object { $_ }).Count)
 
+# --- the route matrix ------------------------------------------------------
+foreach ($f in @('baseline-19d1516.json','current-main.json')) {
+  $m = Get-Content "qa/overflow/$f" -Raw | ConvertFrom-Json
+  $records = @($m.results)
+  Check "the $f route matrix holds every record" 126 $records.Count
+  Check "the $f route matrix has no non-200" 0 (@($records | Where-Object { $_.status -ne 200 }).Count)
+  $max = 0.0
+  foreach ($r in $records) { if ($null -ne $r.measurement.overflow -and [double]$r.measurement.overflow -gt $max) { $max = [double]$r.measurement.overflow } }
+  Check "the $f route matrix measures no horizontal overflow" 0 $max
+  Check "the $f route matrix finds no offending element" 0 (@($records | Where-Object { $_.measurement.offenderCount -gt 0 }).Count)
+  Check "the $f route matrix records no page error" 0 (@($records | Where-Object { @($_.pageErrors).Count -gt 0 }).Count)
+}
+$mainMatrix = Get-Content 'qa/overflow/current-main.json' -Raw | ConvertFrom-Json
+foreach ($route in @('/build/pipeline','/products','/creative')) {
+  $hits = @($mainMatrix.results | Where-Object { $_.route -eq $route })
+  Check "the route $route is measured at every profile" 3 (@($hits | ForEach-Object { $_.profile } | Sort-Object -Unique).Count)
+  Check "the route $route is measured at every width" 6 (@($hits | ForEach-Object { $_.actualViewport.width } | Sort-Object -Unique).Count)
+  Check "the route $route is clean at every measurement" 0 (@($hits | Where-Object { $_.status -ne 200 -or $_.measurement.overflow -gt 0 -or @($_.pageErrors).Count -gt 0 }).Count)
+}
+foreach ($f in @('current-mobile.json','current-tablet.json')) {
+  $m = Get-Content "qa/overflow/$f" -Raw | ConvertFrom-Json
+  Check "the $f spot check has no non-200" 0 (@($m.results | Where-Object { $_.status -ne 200 }).Count)
+  Check "the $f spot check measures no horizontal overflow" 0 (@($m.results | Where-Object { $_.measurement.overflow -gt 0 }).Count)
+}
+
 # --- the visual matrix ----------------------------------------------------
 $matrix = Get-Content 'references/visual-v4-verified/after/capture-matrix.json' -Raw | ConvertFrom-Json
 Check 'the visual matrix has every record' 408 (@($matrix.records).Count)
