@@ -186,13 +186,122 @@ foreach ($t in @('archive/branch/traycer/amber-dolphin','archive/branch/traycer/
   $sha = git rev-parse $t 2>&1
   Check "the tag $t exists" '1' $(if ($sha -match '^[0-9a-f]{40}$') { 1 } else { 0 })
 }
+foreach ($t in @('archive/branch/traycer/amber-dolphin','archive/branch/traycer/knoux-store-plucky-puma','archive/branch/traycer/knoux-store-smart-elk','archive/branch/traycer/knoux-store-smart-owl')) {
+  $unmerged = (git rev-list --count "$t" --not main 2>$null).Trim()
+  $expected = if ($t -like '*amber-dolphin') { '2' } else { '0' }
+  Check "the commits $t holds that main does not" $expected $unmerged
+}
 $preserved = @(git for-each-ref --format='%(refname)' refs/recovery refs/knoux-preserve).Count
 Check 'the preserved recovery refs are intact' 37 $preserved
 Check 'the worktrees are intact' 4 @(git worktree list).Count
+
+# Every preserved commit is either patch-equivalent to something in main or
+# is one of the 20 distinct commits that were examined by hand. The tally
+# is `git cherry` summed over the 37 refs, which is how the report's
+# numbers were produced; the distinct count is smaller because several
+# refs share the same commits.
+$equiv = 0
+$notEquiv = 0
+$distinctNotEquiv = @()
+$preservedRefs = @(git for-each-ref --format='%(refname)' refs/recovery refs/knoux-preserve 2>$null)
+foreach ($ref in $preservedRefs) {
+  foreach ($line in @(git cherry main $ref 2>$null)) {
+    if ($line -like '- *') {
+      $equiv++
+    } elseif ($line -like '+ *') {
+      $notEquiv++
+      $sha = $line.Substring(2).Split(' ')[0]
+      if ($distinctNotEquiv -notcontains $sha) { $distinctNotEquiv += $sha }
+    }
+  }
+}
+Check 'the cherry lines that are patch-equivalent to main, summed over the refs' 2374 $equiv
+Check 'the cherry lines that are not patch-equivalent, summed over the refs' 33 $notEquiv
+Check 'the distinct commits that are not patch-equivalent to main' 20 $distinctNotEquiv.Count
+$stashShaped = @($distinctNotEquiv | Where-Object {
+  $subject = (git log -1 --format='%s' $_ 2>$null)
+  $subject -like 'index on*' -or $subject -like 'On *' -or $subject -like 'untracked files on*' -or $subject -like 'WIP on*'
+}).Count
+Check 'the distinct non-equivalent commits that are stash snapshots' 10 $stashShaped
+Check 'the distinct non-equivalent commits that are real commits' 10 ($distinctNotEquiv.Count - $stashShaped)
+$union = @(git rev-list @preservedRefs --not main 2>$null).Count
+Check 'the distinct commits the preserved refs hold that main does not' 205 $union
 $empty = (Get-ChildItem (Join-Path $workspace 'qa-reconciliation-8f1dca6') -Force -ErrorAction SilentlyContinue | Measure-Object).Count
 Check 'the empty reconciliation directory is still there' 0 $empty
 Check 'the scratch copy is still there' 1 $(if (Test-Path (Join-Path $workspace 'buildv3-parity')) { 1 } else { 0 })
 Check 'the stray parent lockfile is still there' 1 $(if (Test-Path (Join-Path $workspace 'package-lock.json')) { 1 } else { 0 })
+
+# --- the scratch copy ------------------------------------------------------
+# The claim is that buildv3-parity holds no unique product code. For the
+# product directories, which are all ASCII paths, a path-set comparison
+# decides it cheaply.
+#
+# For references/ and qa/ the comparison has to be per file: this host's
+# console encoding replaces the Arabic characters in 14 reference file
+# names with '?', so a captured path set would call files that git can
+# resolve "only in the copy". `git cat-file -e` asks git directly.
+$parity = Join-Path $workspace 'buildv3-parity'
+if (Test-Path $parity) {
+  $mainPaths = @{}
+  foreach ($p in @(git ls-tree -r --name-only main 2>$null)) { $mainPaths[$p] = $true }
+  foreach ($d in @('src','scripts','tests','supabase','public','security','windows','openapi')) {
+    $dir = Join-Path $parity $d
+    $only = 0
+    if (Test-Path $dir) {
+      Get-ChildItem $dir -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($parity.Length + 1).Replace('\','/')
+        if (-not $mainPaths.ContainsKey($rel)) { $only++ }
+      }
+    }
+    Check "the copy holds no product file under $d that main does not" 0 $only
+  }
+  foreach ($d in @('references','qa')) {
+    $dir = Join-Path $parity $d
+    $only = 0
+    if (Test-Path $dir) {
+      Get-ChildItem $dir -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($parity.Length + 1).Replace('\','/')
+        git cat-file -e "main:$rel" 2>$null
+        if ($LASTEXITCODE -ne 0) { $only++ }
+      }
+    }
+    $expected = if ($d -eq 'references') { 532 } else { 53 }
+    Check "the files under $d that only the copy holds" $expected $only
+  }
+} else {
+  Check 'the scratch copy is still there' 0 1
+}
+
+# --- the two commits amber-dolphin held beyond main ------------------------
+$amber = 'archive/branch/traycer/amber-dolphin'
+$amberFiles = @()
+foreach ($c in @(git rev-list $amber --not main 2>$null)) {
+  $amberFiles += @(git show --name-only --format='' $c 2>$null | Where-Object { $_ -ne '' })
+}
+$amberFiles = @($amberFiles | Sort-Object -Unique)
+Check 'the files the amber-dolphin commits changed' 6 $amberFiles.Count
+$missing = 0
+$identical = 0
+foreach ($f in $amberFiles) {
+  $inTag = (git rev-parse "$amber`:$f" 2>$null)
+  $inMain = (git rev-parse "main:$f" 2>$null)
+  if (-not $inMain) { $missing++ }
+  elseif ($inTag.Trim() -eq $inMain.Trim()) { $identical++ }
+}
+Check 'every file the amber-dolphin commits changed is in main' 0 $missing
+Check 'the amber-dolphin files main carries byte-identical' 4 $identical
+
+# --- the artifacts that are claimed not to exist ---------------------------
+$bundle = Get-ChildItem $workspace -Recurse -Force -Filter 'amber-dolphin.bundle' -ErrorAction SilentlyContinue | Select-Object -First 1
+Check 'amber-dolphin.bundle is not on disk' 0 $(if ($bundle) { 1 } else { 0 })
+$bundleRef = @(git for-each-ref --format='%(refname)' 2>$null | Select-String -Pattern 'amber-dolphin\.bundle').Count
+Check 'no ref names amber-dolphin.bundle' 0 $bundleRef
+$bundleCommit = @(git log --all --oneline --name-only --diff-filter=A 2>$null | Select-String -Pattern 'amber-dolphin\.bundle').Count
+Check 'no commit in any history adds amber-dolphin.bundle' 0 $bundleCommit
+
+# --- the contract the traycer branches carried ----------------------------
+$constellation = (git show 'main:e2e/software-universe.spec.ts' 2>$null | Select-String -Pattern 'toHaveCount\(10\)').Count
+Check 'main carries the constellation contract PR #137 landed' 2 $constellation
 
 # --- the report itself ----------------------------------------------------
 $report = 'audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md'

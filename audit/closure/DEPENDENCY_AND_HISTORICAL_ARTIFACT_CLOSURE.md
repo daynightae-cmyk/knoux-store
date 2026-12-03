@@ -224,12 +224,30 @@ against a local server, and the pymupdf API `parse_itu_numbering.py` calls.
 Four branches survive as local archive tags under
 `refs/tags/archive/branch/traycer/`.
 
-| Tag | Head | Commits not in `main` | Files differing from `main` | Verdict |
+| Tag | Head | Commits not in `main` | Files those commits changed | Verdict |
 | --- | --- | --- | --- | --- |
 | `amber-dolphin` | `d2b5874` | 2 | 6 | **Superseded.** PR #137 (`83e12d3`), an hour later, re-landed the same work — including the `toHaveCount(10)` constellation contract — into `main`. `main` today contains that exact contract. |
 | `knoux-store-plucky-puma` | `83e12d3` | 0 | 0 | Fully contained in `main` |
 | `knoux-store-smart-elk` | `c587ad0` | 0 | 0 | Fully contained in `main` |
 | `knoux-store-smart-owl` | `83e12d3` | 0 | 0 | Fully contained in `main` |
+
+The two commits `amber-dolphin` held beyond `main` are
+`d2b58748 fix(providers): satisfy the constellation hero contract in CI`
+and `b22c8e73 Redesign /build/providers to Provider Constellation
+reference`. Between them they changed 6 files:
+
+| File | In `main` | Content |
+| --- | --- | --- |
+| `e2e/build-atmosphere.spec.ts` | yes | **byte-identical** to the tag's version |
+| `e2e/fixtures/provider-os.ts` | yes | **byte-identical** |
+| `src/components/build/providers/provider-hero.module.css` | yes | **byte-identical** |
+| `src/components/build/providers/ProviderHero.tsx` | yes | **byte-identical** |
+| `src/components/build/providers/ProviderCenter.tsx` | yes | differs — `main` has moved on since |
+| `src/components/build/providers/providers.module.css` | yes | differs — `main` has moved on since |
+
+So the work is present and four of the six files are exactly as the branch
+left them; the other two are files `main` has since evolved. Nothing in
+the branch is missing from `main`.
 
 `amber-dolphin.bundle` **does not exist** in this repository: no ref, no
 file, and no commit in any reachable history adds a path matching it. The
@@ -237,28 +255,43 @@ work it is named for is present in `main`.
 
 ### 3.2 The preserved recovery and orphan refs
 
-Across `refs/recovery/*` and `refs/knoux-preserve/*`:
+There are 37 preserved refs under `refs/recovery/*` and
+`refs/knoux-preserve/*`. Three different numbers describe them, and they
+are not the same number, so all three are given:
 
 | | Count |
 | --- | --- |
-| Commits already patch-equivalent to something in `main` (`git cherry` `-`) | 2374 |
-| Commits **not** patch-equivalent to anything in `main` | 33 |
+| Distinct commits the 37 refs hold that `main` does not | **205** |
+| `git cherry main <ref>` lines summed over the 37 refs | 2407 — **2374** `-` and **33** `+` |
+| Distinct commits among the `+` lines — the ones not patch-equivalent to anything in `main` | **20** |
 
-The 33 were examined by hand rather than counted and dismissed.
+The sum is larger than the distinct count because several refs share the
+same commits; `git cherry` reports per ref, so a commit reachable from
+five refs is counted five times.
 
-| Commit | Subject | Disposition |
-| --- | --- | --- |
-| `18e258bb` | consolidate canonical particle-only KNOuX living mark | 7 of 8 files present in `main`; only `public/knoux-mark-mask.png` is absent, and `main` renders the mark from its own source. **Integrated.** |
-| `27f3f47b` | Meta/Google OAuth foundation and Growth MCP read namespace | 2 of 2 files present in `main`. **Integrated.** |
-| `7443c35e` | growth auth, tenancy, Supabase persistence | 9 of 10 files present; `src/middleware.ts` was integrated under the name Next.js 16 requires, `proxy.ts`. **Integrated.** |
-| `4d556692` | WordPress ecosystem v2 | 23 of 23 files present. **Integrated.** |
-| `5c1d6a3e` | restore software universe identities | 19 of 19 files present. **Integrated.** |
-| `f663d626` | build-os architecture and capability matrix | 6 of 6 files present. **Integrated.** |
-| `a723f88d` | remove dead signal exports blocking CI | 2 of 2 files present. **Integrated.** |
-| `aeaf6109` | stabilise Base44 runtime types | 97 of 224 files present; the 127 absent files are agent tooling and scratch artefacts under `.claude/`, `.cline/`, `.opencode/` and similar, which `main` correctly excludes. **Integrated.** |
-| `57b07d9e` | growth review, audit, connector references | 11 of 11 files present. **Integrated.** |
-| `0cd18513`, `21aed41b` | `index on …` — stash commits | Index snapshots of a working tree, not source. Nothing to integrate. |
-| the remaining orphan commits | — | Stash/index snapshots and checkpoint commits, carrying no source that `main` does not already carry. |
+Of those 20 distinct commits, **10 are real commits** and **10 are stash
+snapshots** — commits whose subject is `index on …`, `On …` or
+`untracked files on …`. The 10 were examined by hand rather than counted
+and dismissed:
+
+| Commit | Subject | Files | Disposition |
+| --- | --- | --- | --- |
+| `18e258bb` | consolidate canonical particle-only KNOuX living mark | 8 | 7 of 8 files present in `main`; only `public/knoux-mark-mask.png` is absent, and `main` renders the mark from its own source. **Integrated.** |
+| `27f3f47b` | Meta/Google OAuth foundation and Growth MCP read namespace | 2 | 2 of 2 files present in `main`. **Integrated.** |
+| `7443c35e` | growth auth, tenancy, Supabase persistence | 10 | 9 of 10 files present; `src/middleware.ts` was integrated under the name Next.js 16 requires, `proxy.ts`. **Integrated.** |
+| `4d556692` | WordPress ecosystem v2 | 23 | 23 of 23 files present. **Integrated.** |
+| `5c1d6a3e` | restore software universe identities | 19 | 19 of 19 files present. **Integrated.** |
+| `ea9df083` | restore software universe identities | 19 | The same 19-file work as `5c1d6a3e`, an earlier attempt; all 19 paths are present in `main`. **Integrated — superseded by `5c1d6a3e`.** |
+| `f663d626` | build-os architecture and capability matrix | 6 | 6 of 6 files present. **Integrated.** |
+| `a723f88d` | remove dead signal exports blocking CI | 2 | 2 of 2 files present. **Integrated.** |
+| `aeaf6109` | stabilise Base44 runtime types | 224 | 97 of 224 files present; the 127 absent files are agent tooling and scratch artefacts under `.claude/`, `.cline/`, `.opencode/` and similar, which `main` correctly excludes. **Integrated.** |
+| `57b07d9e` | growth review, audit, connector references | 11 | 11 of 11 files present. **Integrated.** |
+
+The other 10 are stash snapshots — `a46a8f08`, `8c618626`, `4e7cb78f`,
+`3309e790`, `5b864334`, `0cd18513`, `21aed41b`, `9fa0e6bf`, `fb37a096`
+and `2ffad76f`. Their subjects are `index on …`, `untracked files on …`
+and `On …`: they are snapshots of a working tree and of its untracked
+files, not source. Nothing to integrate.
 
 **No unmerged product work was found in any preserved ref.** The refs are
 left exactly as they were found; nothing was deleted, pruned or rewritten.
@@ -293,28 +326,30 @@ nothing in it to recover. It is left in place.
 
 ### 3.5 `buildv3-parity`
 
-A 453 MB scratch copy of the project (837 MB with `node_modules`), created
-2026-12-02, **not a Git repository**.
+A scratch copy of the project — 21 246 files, **798 MB** with
+`node_modules` and **454 MB** without it — created 2026-12-02, **not a Git
+repository**.
 
-Compared file by file against `main`, it holds **no unique product code**:
+Compared path by path against `main`, it holds **no unique product code**:
 
-| Area | Files only in `buildv3-parity` |
-| --- | --- |
-| `src/` | 0 |
-| `scripts/` | 0 |
-| `tests/` | 0 |
-| `supabase/` | 0 |
-| `public/` | 0 |
-| `security/` | 0 |
-| `windows/` | 0 |
-| `openapi/` | 0 |
-| `references/` | 593 reference images |
-| `qa/` | 50 parity scripts, screenshots and reports |
-| root | 1 `tsconfig.tsbuildinfo` (a build cache) |
+| Area | Files in the copy | Files only in the copy |
+| --- | --- | --- |
+| `src/` | 714 | **0** |
+| `scripts/` | 51 | **0** |
+| `tests/` | 108 | **0** |
+| `supabase/` | 42 | **0** |
+| `public/` | 40 | **0** |
+| `security/` | 2 | **0** |
+| `windows/` | 8 | **0** |
+| `openapi/` | 1 | **0** |
+| `references/` | 1061 | 532 — 522 of them reference images |
+| `qa/` | 91 | 53 parity scripts, screenshots and reports |
+| root | 14 files | 1 `tsconfig.tsbuildinfo` (a build cache) |
 
-Its 593 unique reference images are the BuildV3 visual source material and
-its 50 QA files are the parity evidence. Both are inputs, not unmerged
-product work. The directory is **left in place**.
+Every product path in the copy also exists in `main`. Its 532 unique
+reference files are the BuildV3 visual source material and its 53 unique
+QA files are the parity evidence. Both are inputs, not unmerged product
+work. The directory is **left in place**.
 
 ### 3.6 `capture-matrix.json`
 
@@ -582,7 +617,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **54 claims, 54 passed, 0 failed**.
+currently reports **81 claims, 81 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
