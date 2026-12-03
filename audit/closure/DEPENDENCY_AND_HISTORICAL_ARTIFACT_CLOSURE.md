@@ -457,6 +457,8 @@ or ask the verifier, which does both.
 
 ---
 
+## 4. The one real security defect found, and the ones that were not
+
 The repository carried **27 open CodeQL alerts on `main` at `917bf51`**: 12
 notes and 15 warnings, and **no errors**. The required check ("CodeQL static
 analysis") is green; the workflow's own comment states the intent — findings
@@ -796,12 +798,20 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **212 claims, 212 passed, 0 failed**.
+currently reports **216 claims, 216 passed, 0 failed**.
 
 It also checks that every evidence path this report names is both present
 on disk and **committed in the same commit as the report**. A report that
 points at evidence a checkout cannot find is a report that rots, and the
 rot is invisible until someone needs it.
+
+And it checks this report's own structure: that the eight sections are
+numbered one through eight with no gaps, that every sub-section belongs to
+a section that exists, and that every table's rows carry the same number of
+columns. A heading lost in an edit leaves the numbers jumping — 3 then 5 —
+and nothing else catches it, because the prose still reads perfectly well.
+That is not hypothetical: it happened while this report was being written,
+which is why the check exists.
 
 | Item | Classification | Why |
 | --- | --- | --- |

@@ -711,6 +711,41 @@ foreach ($p in $cited) {
 Check 'every evidence path the report cites is present on disk' 0 $notOnDisk.Count
 Check 'every evidence path the report cites is committed with the report' 0 $notCommitted.Count
 
+# The report's own structure. A section heading lost in an edit leaves the
+# numbers jumping -- 3 then 5 -- and nothing else catches it, because the
+# prose still reads perfectly well.
+$reportLines = Get-Content $report
+$topSections = @($reportLines | Where-Object { $_ -match '^## (\d+)\.' } | ForEach-Object {
+  if ($_ -match '^## (\d+)\.') { [int]$Matches[1] }
+})
+Check 'the report has eight top-level sections' 8 $topSections.Count
+Check 'the report sections are numbered one through eight' '1 2 3 4 5 6 7 8' ($topSections -join ' ')
+$subSections = @($reportLines | Where-Object { $_ -match '^### (\d+)\.(\d+[a-z]?)' } | ForEach-Object {
+  if ($_ -match '^### (\d+)\.') { [int]$Matches[1] }
+})
+$orphans = @($subSections | Where-Object { $topSections -notcontains $_ })
+Check 'every sub-section belongs to a section that exists' 0 $orphans.Count
+# And every table in the report is well formed: the rows of a table all
+# carry the same number of columns.
+$tableRows = @()
+$tableStart = 0
+$badTables = 0
+for ($i = 0; $i -lt $reportLines.Count; $i++) {
+  if ($reportLines[$i] -match '^\|') {
+    if ($tableRows.Count -eq 0) { $tableStart = $i + 1 }
+    $tableRows += $reportLines[$i]
+  } elseif ($tableRows.Count -gt 0) {
+    $widths = @($tableRows | ForEach-Object { ($_ -split '\|').Count } | Sort-Object -Unique)
+    if ($widths.Count -ne 1) { $badTables++ }
+    $tableRows = @()
+  }
+}
+if ($tableRows.Count -gt 0) {
+  $widths = @($tableRows | ForEach-Object { ($_ -split '\|').Count } | Sort-Object -Unique)
+  if ($widths.Count -ne 1) { $badTables++ }
+}
+Check 'every table in the report is well formed' 0 $badTables
+
 Write-Output ''
 $results | ForEach-Object {
   "{0}  {1,-62} expected={2}  actual={3}" -f $(if ($_.Ok) { 'PASS' } else { 'FAIL' }), $_.Claim, $_.Expected, $_.Actual
