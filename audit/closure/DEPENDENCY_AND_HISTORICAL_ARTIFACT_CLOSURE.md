@@ -55,14 +55,27 @@ browser cannot disagree about which one they mean.
 
 ### 1.2 The `/build` focus failure was a test defect
 
-`/build` contains 13 focusable elements. The assertion pressed `Tab` 15
-times, so the 15th press left the document, `activeElement` became `<body>`,
-and the assertion looked for a focus ring on an element that has none by
-design.
+`/build` contains **13** focusable elements. The assertion pressed `Tab` 15
+times, so the 15th press left the document, `activeElement` became
+`<body>`, and the assertion looked for a focus ring on an element that has
+none by design.
 
-The assertion now checks each stop the keyboard actually reaches. A probe
-(`qa/probe-focus.mjs`) confirms that every real stop on all eight
-representative routes shows a visible ring.
+The assertion now checks each stop the keyboard actually reaches.
+
+The probe (`qa/probe-focus.mjs`) records every stop and its computed focus
+styles. Run against the **published** site on the final deployment, three
+runs on each of eight representative routes:
+
+| | |
+| --- | --- |
+| Routes | 8 — `/`, `/build`, `/login`, `/contact`, `/products`, `/wordpress/plugins`, `/growth`, `/creative` |
+| Runs | 24 (8 routes × 3) |
+| Focus stops reached | **333** |
+| Stops with no visible focus ring | **0** |
+| Runs where every stop had a visible ring | **24 / 24** |
+| Focus stops on `/build` | **13** |
+
+The evidence is `qa/production/20261203-0554/focus-probe.json`.
 
 ### 1.3 The four failures in the full routes run were trace-writer collisions
 
@@ -643,7 +656,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **127 claims, 127 passed, 0 failed**.
+currently reports **135 claims, 135 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |

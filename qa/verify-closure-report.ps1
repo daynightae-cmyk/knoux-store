@@ -174,6 +174,17 @@ Check 'every smoke measurement is a 200 with no overflow and no page error' 0 $b
 Check 'every anonymous read endpoint refused' 10 (@($smoke.refusals | Where-Object { $_.refused }).Count)
 Check 'the smoke named the deployment commit' $FINAL $smoke.expectedSha
 
+# --- the focus-order probe ------------------------------------------------
+$focus = Get-Content 'qa/production/20261203-0554/focus-probe.json' -Raw | ConvertFrom-Json
+Check 'the focus probe ran against the published site' 'https://knoux-store.vercel.app' $focus.base
+Check 'the focus probe measured the deployment' $DEPLOY $focus.deployment
+Check 'the focus probe covered eight representative routes' 8 @($focus.routes).Count
+Check 'the focus probe walked every route three times' 24 $focus.totalRuns
+Check 'the focus probe reached every focus stop' 333 $focus.totalStops
+Check 'every focus stop showed a visible ring' 0 $focus.stopsWithoutIndicator
+Check 'every focus run had an indicator on every stop' 24 $focus.runsWhereEveryStopHadAnIndicator
+Check 'the /build route has thirteen focus stops' 13 $focus.buildStopCount
+
 # --- the transient overflow probe -----------------------------------------
 $probe = Get-Content 'qa/production/20261203-0554/transient-overflow-probe.json' -Raw | ConvertFrom-Json
 Check 'the transient probe ran against the published site' 'https://knoux-store.vercel.app' $probe.base

@@ -1,0 +1,481 @@
+{
+  "tool": "qa/probe-focus.mjs",
+  "base": "https://knoux-store.vercel.app",
+  "deployment": "dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H",
+  "profile": "mobile",
+  "runsPerRoute": 3,
+  "routes": [
+    "/",
+    "/build",
+    "/contact",
+    "/creative",
+    "/growth",
+    "/login",
+    "/products",
+    "/wordpress/plugins"
+  ],
+  "measuredAt": "2026-12-03T08:19:38Z",
+  "totalRuns": 24,
+  "totalStops": 333,
+  "stopsWithoutIndicator": 0,
+  "runsWhereEveryStopHadAnIndicator": 24,
+  "buildStopCount": 13,
+  "runResults": [
+    {
+      "run": 1,
+      "route": "/",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "04 / WINGGrowthCampaign architecture, tracking a",
+        "classes": "architecture-map__zone.is-active",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/growth",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "04 / WINGGrowthCampaign architecture, tracking a",
+        "classes": "architecture-map__zone.is-active",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/growth",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "04 / WINGGrowthCampaign architecture, tracking a",
+        "classes": "architecture-map__zone.is-active",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/growth",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/build",
+      "profile": "mobile",
+      "stopCount": 13,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Skip to content",
+        "classes": "skip-link",
+        "outline": "solid 3px rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "#main-content",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/build",
+      "profile": "mobile",
+      "stopCount": 13,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Skip to content",
+        "classes": "skip-link",
+        "outline": "solid 3px rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "#main-content",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/build",
+      "profile": "mobile",
+      "stopCount": 13,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Skip to content",
+        "classes": "skip-link",
+        "outline": "solid 3px rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "#main-content",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/login",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "03 Web",
+        "classes": "",
+        "outline": "solid 3px rgb(184, 181, 180)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/web",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/login",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "03 Web",
+        "classes": "",
+        "outline": "solid 3px rgb(184, 181, 180)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/web",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/login",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "03 Web",
+        "classes": "",
+        "outline": "solid 3px rgb(184, 181, 180)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/web",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/contact",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "select",
+        "label": "Not decided yetUrgent ΓÇö something is brokenThis ",
+        "classes": "",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": null,
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/contact",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "select",
+        "label": "Not decided yetUrgent ΓÇö something is brokenThis ",
+        "classes": "",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": null,
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/contact",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "08 Institution",
+        "classes": "",
+        "outline": "solid 3px rgb(184, 181, 180)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/about",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/products",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "button",
+        "label": "Show KNOuX Forge",
+        "classes": "",
+        "outline": "solid 1px rgb(201, 189, 242)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": null,
+        "type": "button",
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/products",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "KNOUX-ONE",
+        "classes": "",
+        "outline": "solid 3px rgb(241, 238, 232)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "https://github.com/daynightae-cmyk/KNOUX-ONE",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/products",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "KNOUX-ONE",
+        "classes": "",
+        "outline": "solid 3px rgb(241, 238, 232)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "https://github.com/daynightae-cmyk/KNOUX-ONE",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/wordpress/plugins",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Highest rated on this page",
+        "classes": "tag.tag--button",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/wordpress/plugins?sort=rating",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/wordpress/plugins",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Highest rated on this page",
+        "classes": "tag.tag--button",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/wordpress/plugins?sort=rating",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/wordpress/plugins",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Highest rated on this page",
+        "classes": "tag.tag--button",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/wordpress/plugins?sort=rating",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/growth",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Clients & brandsClient profiles and brand rules",
+        "classes": "",
+        "outline": "solid 2px rgb(218, 192, 238)",
+        "boxShadow": "rgba(161, 70, 229, 0.408) 0px 0px 20px 0px",
+        "visibleIndicator": true,
+        "href": "/command/clients",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/growth",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Clients & brandsClient profiles and brand rules",
+        "classes": "",
+        "outline": "solid 3px rgb(247, 239, 255)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visibleIndicator": true,
+        "href": "/command/clients",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/growth",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "Clients & brandsClient profiles and brand rules",
+        "classes": "",
+        "outline": "solid 3px rgb(247, 239, 255)",
+        "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+        "visibleIndicator": true,
+        "href": "/command/clients",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 1,
+      "route": "/creative",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "WKWork",
+        "classes": "",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/work",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 2,
+      "route": "/creative",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "WKWork",
+        "classes": "",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/work",
+        "type": null,
+        "tabIndex": null
+      }
+    },
+    {
+      "run": 3,
+      "route": "/creative",
+      "profile": "mobile",
+      "stopCount": 14,
+      "everyStopHasIndicator": true,
+      "stopsWithoutIndicator": [],
+      "activeAfterWalk": {
+        "where": "a",
+        "label": "WKWork",
+        "classes": "",
+        "outline": "solid 2px rgb(199, 180, 223)",
+        "boxShadow": "none",
+        "visibleIndicator": true,
+        "href": "/work",
+        "type": null,
+        "tabIndex": null
+      }
+    }
+  ]
+}
