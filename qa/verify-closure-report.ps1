@@ -17,6 +17,8 @@ $FINAL = '917bf510b5519f9fba6081af247cef038a7cea7a'
 $DEPLOY = 'dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H'
 $REPORT_SHA = '820170cb27d55c69abd530313f96891148406f18'
 $REPORT_DEPLOY = 'dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr'
+$REPORT2_SHA = '06376bb5c40fd671b4e428eda58e31c48ebd7018'
+$REPORT2_DEPLOY = 'dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV'
 $results = @()
 
 function Check($label, $expected, $actual) {
@@ -174,7 +176,7 @@ if ($newest) {
   Check 'the promoted deployment carries the product source that was measured' 'unknown' 'unknown'
 }
 
-# The deployment this report itself produced.
+# The deployment of the first report commit.
 $reportDeployment = $null
 for ($attempt = 1; $attempt -le 4 -and -not $reportDeployment; $attempt++) {
   $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
@@ -189,12 +191,67 @@ if ($reportDeployment) {
   Check 'the report deployment came from main' 'main' $reportDeployment.gitSource.ref
   Check 'the report deployment targets production' 'production' $reportDeployment.target
   Check 'the report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment.readyState) $($reportDeployment.readySubstate)"
-  $reportSrc = (git rev-parse "$REPORT_SHA`:src" 2>$null).Trim()
-  Check 'the report deployment carries the product source that was measured' $verifiedSrc $reportSrc
+  Check 'the report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the report deployment was built from the report commit' $REPORT_SHA 'unknown'
   Check 'the report deployment is ready and promoted' 'READY PROMOTED' 'unknown'
 }
+
+# The deployment of the second report commit.
+$reportDeployment2 = $null
+for ($attempt = 1; $attempt -le 4 -and -not $reportDeployment2; $attempt++) {
+  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
+  try {
+    $reportDeployment2 = ($list | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $REPORT2_DEPLOY }
+  } catch { $reportDeployment2 = $null }
+  if (-not $reportDeployment2) { Start-Sleep -Seconds 10 }
+}
+Check 'the deployment of the second report commit exists' '1' $(if ($reportDeployment2) { 1 } else { 0 })
+if ($reportDeployment2) {
+  Check 'the second report deployment was built from its commit' $REPORT2_SHA $reportDeployment2.gitSource.sha
+  Check 'the second report deployment came from main' 'main' $reportDeployment2.gitSource.ref
+  Check 'the second report deployment targets production' 'production' $reportDeployment2.target
+  Check 'the second report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment2.readyState) $($reportDeployment2.readySubstate)"
+  Check 'the second report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT2_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the second report deployment was built from its commit' $REPORT2_SHA 'unknown'
+}
+
+# The durable form of the invariant. Every production deployment this
+# repository has built from main since the verified merge commit must carry
+# the product source that was measured -- not the same contents, the same
+# git object. Landing a report advances main and builds a new deployment,
+# so the count of deployments grows; the property must not.
+$allDeployments = @()
+for ($attempt = 1; $attempt -le 4 -and $allDeployments.Count -eq 0; $attempt++) {
+  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=50' 2>&1 | Out-String
+  try { $allDeployments = @(($list | ConvertFrom-Json).deployments) } catch { $allDeployments = @() }
+  if ($allDeployments.Count -eq 0) { Start-Sleep -Seconds 10 }
+}
+$productionFromMain = @($allDeployments | Where-Object {
+  $_.target -eq 'production' -and $_.gitSource -and $_.gitSource.ref -eq 'main' -and $_.gitSource.sha
+})
+# Only the deployments built from a commit that contains the verified merge
+# commit are covered by the invariant. The project has older production
+# deployments from before that commit, and they carry older product source
+# on purpose -- they are the history, not a regression.
+$descendants = @()
+foreach ($d in $productionFromMain) {
+  git merge-base --is-ancestor $FINAL $d.gitSource.sha 2>$null
+  if ($LASTEXITCODE -eq 0) { $descendants += $d }
+}
+$carryingTheMeasuredTree = 0
+$wrongTree = @()
+foreach ($d in $descendants) {
+  $tree = (git rev-parse "$($d.gitSource.sha)`:src" 2>$null)
+  if ($null -eq $tree) { $tree = '' }
+  $tree = "$tree".Trim()
+  if ($tree -eq $verifiedSrc) { $carryingTheMeasuredTree++ }
+  else { $wrongTree += $d.uid }
+}
+Check 'at least three production deployments have been built from main since the verified merge' 3 $descendants.Count
+Check 'every one of them carries the product source that was measured' 0 $wrongTree.Count
+Check 'the production deployments carrying the measured source' $descendants.Count $carryingTheMeasuredTree
 
 # --- the production smoke -------------------------------------------------
 # Two smoke runs: the one that measured the deployment of the verified
@@ -214,6 +271,13 @@ Check 'every smoke measurement against the report deployment is clean' 0 $bad2.C
 Check 'every anonymous read endpoint still refused' 10 (@($smoke2.refusals | Where-Object { $_.refused }).Count)
 Check 'the second smoke named the report commit' $REPORT_SHA $smoke2.expectedSha
 Check 'the second smoke measured the same route set' '12 2' "$(@($smoke2.routes).Count) $(@($smoke2.routes[0].viewports).Count)"
+$smoke3 = Get-Content 'qa/production/20261203-1237/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the second report deployment passed' 'PASS' $smoke3.verdict
+$bad3 = @($smoke3.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the second report deployment is clean' 0 $bad3.Count
+Check 'every anonymous read endpoint still refused after it' 10 (@($smoke3.refusals | Where-Object { $_.refused }).Count)
+Check 'the third smoke named the second report commit' $REPORT2_SHA $smoke3.expectedSha
+Check 'the third smoke measured the same route set' '12 2' "$(@($smoke3.routes).Count) $(@($smoke3.routes[0].viewports).Count)"
 
 # --- the focus-order probe ------------------------------------------------
 $focus = Get-Content 'qa/production/20261203-0554/focus-probe.json' -Raw | ConvertFrom-Json
