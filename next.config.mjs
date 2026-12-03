@@ -2,9 +2,31 @@ import { buildSecurityHeaders } from './src/lib/security/headers.ts';
 
 const isDevelopment = process.env.NODE_ENV !== 'production';
 
+/**
+ * The repository root.
+ *
+ * This directory is the Git repository root, and it is also the root Next.js
+ * already infers on its own: `findRootDirAndLockFiles` walks up for a lockfile
+ * and stops at the Git boundary, so it selects this directory and no other.
+ *
+ * It is stated explicitly for one reason. A stray `package-lock.json` in the
+ * parent directory sits above that Git boundary, so Next.js rejects it and
+ * prints a warning on every single build and every `next start`:
+ *
+ *   Next.js ignored package-lock.json in <parent> because it is outside the
+ *   current Git repository. To use this directory, set `outputFileTracingRoot`
+ *   in your Next.js config.
+ *
+ * Setting the option to the value Next.js would have chosen anyway silences
+ * the warning without changing what it does: `next/dist/server/config.js` uses
+ * this value as the tracing root and skips the boundary warning entirely.
+ */
+const repoRoot = import.meta.dirname;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  outputFileTracingRoot: repoRoot,
   // Advertising the framework is free reconnaissance. The header is a
   // compatibility signal for nobody on a site with no framework-specific
   // consumer.
