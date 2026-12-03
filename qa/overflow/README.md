@@ -9,7 +9,7 @@ which tool, and what it found.
 | File | What it is |
 |---|---|
 | `baseline-19d1516.json` | The route/width matrix measured at `19d1516` — the commit that merged PR #159 — with that commit's own unmodified configuration. |
-| `current-main.json` | The same matrix measured at `7777c37` — the commit that merged PR #160 and the current `main`. |
+| `current-main.json` | The same matrix measured at `7777c37` — the commit that merged PR #160. |
 | `current-mobile.json` | The three routes that were reported as broken, re-measured on the mobile profile at the exact width where each was reported broken. |
 | `current-tablet.json` | The same three routes, re-measured on the tablet profile at the exact width where each was reported broken. |
 | `pyprobe-baseline.json` | `scripts/signal/dependency_probe.py` against the pinned requirement set: polars 1.9.0, httpx 0.28.1, PyMuPDF 1.28.2. |
@@ -20,15 +20,26 @@ which tool, and what it found.
 
 ### The head each measurement was taken on
 
-The two local suites above were run at `94e3dda`. Six commits landed after
-them, and none of them can change what those suites measured:
+The two local suites above were run at `94e3dda`. **Six** commits landed
+after it on the branch's first-parent path, and none of them can change
+what those suites measured:
 
 | Commit | Change | Why it cannot change the measurement |
 |---|---|---|
-| `2a9e708`, and the Sonar fix that follows it | `src/lib/build/generated-project-executor.ts` — the publish path reads the compiled output through an open descriptor instead of by name, and the per-file verification moved into a helper. | The file imports `node:fs` and `node:child_process`, so it is a server module. It is reached through the `/api/build/*` routes and never enters the browser bundle. |
+| `2a9e708` | `src/lib/build/generated-project-executor.ts` — the publish path reads the compiled output through an open descriptor instead of by name. | The file imports `node:fs` and `node:child_process`, so it is a server module. It is reached through the `/api/build/*` routes and never enters the browser bundle. |
 | `998fb8d` | `package-lock.json`: `source-map-js` 1.2.4 → 1.3.0. | A transitive build-tool dependency. The lock file is not read by the running application. |
 | `75ef7ef` | The closure evidence: this README, the two suite logs, and the regenerated visual matrix. | Evidence files and one new script under `qa/`, which the browser suite does not load. |
 | `692b7cf` | A merge that keeps the pre-rebase head of this branch reachable. | The tree is byte-for-byte the tree below it. |
+| `6a4e3c0` | `src/lib/build/generated-project-executor.ts` again — the publish verification moved out of a loop. | The same server module. |
+| `2178cbed` | The visual matrix, regenerated on the final head. | Evidence. |
+
+Only two of the six touch `src/` at all, and both touch the same file.
+Nothing else in the tree changed.
+
+`94e3dda` is **not** an ancestor of `main` — the branch was squash-merged,
+so only its contents are on `main`. It is still reachable from
+`origin/integration/dependency-closure`, which is on the remote, so both
+the measurement and the commit it was taken on are preserved.
 
 The final head is proved by the CI browser jobs instead: `ci.yml` runs
 `npx playwright test --project=<project> --workers=1` — the **whole**

@@ -12,17 +12,17 @@ classified as blocked. No check was skipped and then reported as passed.
 | | |
 | --- | --- |
 | Baseline `main` | `7777c376dc36665ebdd1bcb12abcb5240e1e23b6` |
-| Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built and deployed |
+| Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built, deployed and measured |
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
-| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — lands **on top of** `917bf51` and changes no product source, so the deployed tree is still the tree that was measured |
-| Production deployment | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` |
+| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured |
+| Production deployments | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one, from `917bf51`) and `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` (from the report's own merge, `820170cb`) — both `READY` / `PROMOTED`, both carrying the **same** `src/` tree object `339b5948…`. §6 has the detail. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
 | Advisory | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) — **fixed** 2026-12-03T06:05:20Z |
 | Dependabot alerts | 34 total, **34 fixed, 0 open** |
-| CodeQL alerts on `main` at `917bf51` | **27 open** — 12 notes, 15 warnings, **0 errors**. 24 of them are in `qa/` scripts and test files; 3 are in shipped source and are examined in §4. The one that was a real vulnerability — the check-then-use race in the publish path — is among the findings now recorded as **fixed**. |
+| CodeQL alerts | **27 open at `917bf51`** (12 notes, 15 warnings, **0 errors**) → **25 now** on `main`, after this report's own merge removed the two notes CodeQL had in the harness it added. 3 are in shipped source and are examined in §4. The one that was a real vulnerability — the check-then-use race in the publish path — is among the findings now recorded as **fixed**. |
 
 ---
 
@@ -160,7 +160,9 @@ integrity hash and the `source-map-js` resolution.
 All six are now **closed**, each with a comment naming #162, the merge SHA,
 and the verification that was run. Their branches are still on the remote at
 the exact commits they had before the closure — GitHub removed them when the
-pull requests closed, and they were pushed back byte-for-byte.
+pull requests closed, and they were pushed back byte-for-byte. The verifier
+checks the six remote SHAs against the six recorded originals, so a branch
+that merely shared a name would not pass.
 
 ### 2.1 Polars 2.0 removed two APIs the pipeline calls
 
@@ -407,24 +409,80 @@ The failed partial was archived with checksums under
 tracked file was regenerated in full — twice, the second time against the
 final head, so the file names the commit it actually measured.
 
+### 3.7 The branch that carried the fixes, and why `git cherry` misleads about it
+
+The branch `fix/e2e-transport-binding-and-closure` is still on the remote
+at `673a1a4c`. It holds **seven commits that `main` does not** — and
+`git cherry main <that branch>` reports all seven with a `+`, meaning *not
+patch-equivalent to `main`*.
+
+That is an artifact of how the work landed, not evidence of lost work. The
+work reached `main` through **#162, which was a squash**. A squash rewrites
+the commit and the patch context the patch-id is computed against, so a
+squash-merged branch never matches `git cherry` even when every line of it
+is already on `main`. The integration test that actually holds is the tree
+comparison:
+
+| The branch's seven commits touched | Files |
+| --- | --- |
+| Files `main` carries **byte-identical** | **22 of 25** |
+| Files `main` has since moved past | 3 |
+
+The three that differ differ in one direction only — `main` is ahead:
+
+| File | What `main` has that the branch does not |
+| --- | --- |
+| `.gitignore` | the rules that keep the closure reports tracked |
+| `package.json` | the bumped `@vercel/connect` 2.9.6 and `@electric-sql/pglite` 0.6.1 |
+| `qa/overflow/README.md` | the fuller closure-measurement index |
+
+Nothing the branch did is missing from `main`. The three fixes it carried
+are there in full, read back out of `main`:
+
+- `playwright.config.ts` binds the suite to `127.0.0.1` literally, and
+  gives each Playwright process its own artifact directory
+- `e2e/accessibility.spec.ts` reads the active element at each focus stop,
+  collects the stops with no visible indicator and asserts that collection
+  is empty — and no longer presses `Tab` a fixed fifteen times
+- `scripts/signal/normalize_datasets.py` keeps both Polars spellings, and
+  `scripts/signal/measure_corpus_metrics.py` uses `pl.len()`
+
+So the branch is **fully integrated and superseded**, not outstanding. It
+is left on the remote, as every other branch is.
+
+This matters for anyone reading the repository later: running `git cherry`
+against a squash-merged branch on this repository will produce a row of
+`+` lines that look like missing work. They are not. Compare the trees,
+or ask the verifier, which does both.
+
 ---
 
 ## 4. The one real security defect found, and the ones that were not
 
-The repository carries **27 open CodeQL alerts on `main` at `917bf51`**: 12
+The repository carried **27 open CodeQL alerts on `main` at `917bf51`**: 12
 notes and 15 warnings, and **no errors**. The required check ("CodeQL static
 analysis") is green; the workflow's own comment states the intent — findings
 arrive as alerts, and a red alert must not be mistaken for a red build. The
 alerts are long-standing: the oldest was opened on 2026-09-29, more than two
 months before this phase.
 
-Twenty-four of the twenty-seven are in `qa/` scripts and test files, which
-are not shipped and are not reachable by a visitor. Three are in shipped
+Twenty-four of the twenty-seven were in `qa/` scripts and test files, which
+are not shipped and are not reachable by a visitor. Three were in shipped
 source, and all three were examined.
 
 Two of the twenty-seven were in the closure harness this phase added —
-unused imports in `qa/verify-dependency-closure.mjs`. They are removed in
-the same change, which takes the count to 25 once this report lands.
+unused imports in `qa/verify-dependency-closure.mjs`. They were removed by
+this report's own merge, and CodeQL recorded both as **fixed** at
+2026-12-03T09:42:44Z. The count on `main` is therefore **25 now** — 10
+notes and 15 warnings, no errors, still 3 in shipped source:
+
+| | At `917bf51` | On `main` now |
+| --- | --- | --- |
+| Open alerts | 27 | **25** |
+| Notes / warnings | 12 / 15 | 10 / 15 |
+| Errors | **0** | **0** |
+| In shipped source | 3 | 3 |
+| In `qa/` and test files | 24 | 22 |
 
 ### 4.1 A genuine check-then-use race — fixed
 
@@ -479,7 +537,7 @@ check. There is no path traversal to fix, and no code change was made.
 both predate this phase, and neither is a defect in the sense of a
 reachable vulnerability. They are reported here rather than left implicit.
 
-### 4.4 The remaining twenty-four
+### 4.4 The remaining twenty-two
 
 These sit in `qa/` diagnostic scripts and in test files. They are not
 reachable from the published site, and the required gate is green. They
@@ -528,11 +586,33 @@ executor's peak memory. The security property is unchanged.
 | `scripts/signal/dependency_probe.py`, both requirement sets | all checks pass |
 | `qa/verify-dependency-closure.mjs --ref main` | **27 / 27** — against `origin/main` before the merge it was 0 / 27 |
 
-The two local suites were run at `94e3dda`. The commits that landed after
-them touch server-only source, a lock file, evidence files and the branch's
-own merge commit — none of them reach the browser bundle — and the CI
-browser jobs re-run the **whole** end-to-end suite against the final SHA
-and its production build. `qa/overflow/README.md` records that lineage.
+The two local suites were run at `94e3dda`. **Six** commits landed after it
+on the branch's first-parent path, and none of them can change what those
+suites measured:
+
+| Commit | What it changed | Why it cannot change the measurement |
+| --- | --- | --- |
+| `2a9e708` | `src/lib/build/generated-project-executor.ts` — the publish path reads through an open descriptor | A server module |
+| `998fb8d` | `package-lock.json` — `source-map-js` 1.2.4 → 1.3.0 | A lock file, not read by the running application |
+| `75ef7ef` | the closure evidence: this README, the two suite logs, the visual matrix, the dependency harness | Evidence files and one `qa/` script |
+| `692b7cf` | a merge that keeps the pre-rebase head reachable | The tree is byte-for-byte the tree below it |
+| `6a4e3c0` | `src/lib/build/generated-project-executor.ts` again — the publish verification moved out of a loop | The same server module |
+| `2178cbed` | the visual matrix, regenerated on the final head | Evidence |
+
+Only **two** of the six touch `src/` at all, and both touch the same file.
+That file imports `node:fs` and `node:child_process`; the only four files
+that reach it are API route handlers under `src/app/api/build/`, and **none
+of the browser's 210 client components** references it. So it cannot enter
+the browser bundle.
+
+Two further facts, both checked: the head the suites ran on is **not** an
+ancestor of `main`, because the branch was squash-merged — only its
+contents are there. And it is still reachable from
+`origin/integration/dependency-closure`, which is on the remote, so the
+measurement and the commit it was taken on are both preserved.
+
+The CI browser jobs re-run the **whole** end-to-end suite against the final
+SHA and its production build. `qa/overflow/README.md` records that lineage.
 
 ### 5.1a The same measurements, on the merge commit itself
 
@@ -615,39 +695,59 @@ itself — not only on the pull request's head.
 | The six Dependabot branches | still on the remote at their original commits |
 | The branch's own pre-rebase head | preserved locally as `archive/branch/integration/dependency-closure-pre-rebase` |
 
-### 5.5 This report lands on top, and changes no product source
+The report's own merge was pushed to `main` too, and it passed the same
+gate on its own commit `820170cb` — run `47078357656`, all six jobs
+**success**. A documentation commit that broke the build would still be a
+broken `main`, so the run is part of the evidence rather than a formality.
 
-This report is merged into `main` **after** `917bf51`, so `main` moves past
-the commit that was built and deployed. That is deliberate and it is not a
-gap in the evidence: what has to stay identical is the product source, and
-it does.
+### 5.5 This report landed on top, and changed no product source
 
-| Claim | How it is decided |
-| --- | --- |
-| `main` contains the verified merge commit | `git merge-base --is-ancestor` |
-| The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` |
-| Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` is empty |
+This report was merged into `main` **after** `917bf51`, so `main` moved
+past the commit that was built and deployed. That was deliberate, and it
+is not a gap in the evidence: what had to stay identical was the product
+source, and it did.
+
+| Claim | How it is decided | Result |
+| --- | --- | --- |
+| `main` contains the verified merge commit | `git merge-base --is-ancestor` | `820170cb` contains `917bf51` |
+| The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` on both |
+| Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` | **empty** |
+
+The merge added 2 755 lines across seven files — the report, three
+evidence files, the verifier and a `.gitignore` rule — and removed two
+unused imports. No product source, visual or behaviour changed.
 
 So the deployment in §6 still serves exactly the tree that the visual
 matrix, the browser suites and the production smoke measured. A later
-commit that moved `main` past `917bf51` without touching those paths would
-leave the evidence intact; a commit that touched them would not, and the
-verifier would say so.
+commit that moved `main` past `917bf51` without touching those paths
+would leave the evidence intact; a commit that touched them would not, and
+the verifier would say so.
 
 ---
 
 ## 6. What is deployed, and what it was measured against
 
-| | |
-| --- | --- |
-| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` |
-| Deployment url | `https://knoux-store-5cc5kvaq3-vv-f7a2799f.vercel.app` |
-| `gitSource.sha` | `917bf510b5519f9fba6081af247cef038a7cea7a` |
-| `gitSource.ref` / `type` | `main` / `github` |
-| Target | `production` |
-| State | `READY` / `PROMOTED` |
-| Created | 2026-12-03T05:54:36Z |
-| Aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store`, `https://knoux-store-vv-f7a2799f.vercel.app`, `https://knoux-store-git-main-vv-f7a2799f.vercel.app` |
+Two deployments, and they are the same product.
+
+| | Measured deployment | Current deployment |
+| --- | --- | --- |
+| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` |
+| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` (the report merge) |
+| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` |
+| Target | `production` | `production` |
+| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
+| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z |
+| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` — **the same object** |
+
+Both carry the same five aliases: `https://knoux.store`,
+`https://knoux-store.vercel.app`, `https://www.knoux.store`,
+`https://knoux-store-vv-f7a2799f.vercel.app` and
+`https://knoux-store-git-main-vv-f7a2799f.vercel.app`.
+
+The second deployment exists because this report landed on `main`. It was
+expected, and §5.5 is the proof that it changed nothing: its `src/` tree
+is the same git object as the one that was measured. The verifier decides
+that rather than assuming it.
 
 ### 6.1 The production smoke test
 
@@ -657,36 +757,34 @@ and failed responses, for twelve routes at a desktop and a mobile width,
 plus the anonymous-read refusals, with a screenshot and a JSON report for
 every measurement.
 
-| | |
-| --- | --- |
-| Base | `https://knoux-store.vercel.app` |
-| Routes measured | 12 × 2 viewports = 24 |
-| Status | **24 / 24 HTTP 200** |
-| Horizontal overflow | **0 px on every measurement** |
-| Page errors | **0** |
-| Uncaught console errors | **0** |
-| Anonymous read endpoints refusing | **10 / 10 HTTP 401** |
-| Verdict | **PASS** |
-| Report | `qa/production/20261203-0554/production-smoke.json` |
+It was run twice — once against the measured deployment and once against
+the deployment this report produced:
+
+| | Run 1 | Run 2 |
+| --- | --- | --- |
+| Expected commit | `917bf510` | `820170cb` |
+| Base | `https://knoux-store.vercel.app` | `https://knoux-store.vercel.app` |
+| Routes measured | 12 × 2 viewports = 24 | 12 × 2 viewports = 24 |
+| Status | **24 / 24 HTTP 200** | **24 / 24 HTTP 200** |
+| Horizontal overflow | **0 px on every measurement** | **0 px on every measurement** |
+| Page errors | **0** | **0** |
+| Uncaught console errors | **0** | **0** |
+| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10 HTTP 401** |
+| Verdict | **PASS** | **PASS** |
+| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` |
 
 The ten refusals are the point, not a limitation. They are why the signed
 model catalogue is empty for a signed-out visitor: the read endpoints refuse
 an anonymous caller, and a change that made them answer would be a security
 regression that would look like a feature.
 
-### 6.2 What happens to the deployment when this report lands
-
-Landing this report advances `main`, and `main` builds a new production
-deployment, which is promoted to the same aliases. The deployment named
-above stops being the newest one.
-
-That is not a gap in the evidence, and the verifier decides it rather than
-assuming it:
+### 6.2 What the verifier decides about the deployment
 
 | Claim | How it is decided |
 | --- | --- |
 | The promoted deployment was built from a commit that contains `917bf51` | `git merge-base --is-ancestor` against the deployment's `gitSource.sha` |
 | The promoted deployment carries the product source that was measured | the `src/` tree object of the deployment's commit is the same object as on `917bf51` |
+| The deployment of this report exists, is production, and is promoted | the Vercel API for `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` |
 | The published site answers | an HTTP `HEAD` against `https://knoux-store.vercel.app` |
 
 A deployment that changed the product would fail the second claim, and the
@@ -700,7 +798,20 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **161 claims, 161 passed, 0 failed**.
+currently reports **216 claims, 216 passed, 0 failed**.
+
+It also checks that every evidence path this report names is both present
+on disk and **committed in the same commit as the report**. A report that
+points at evidence a checkout cannot find is a report that rots, and the
+rot is invisible until someone needs it.
+
+And it checks this report's own structure: that the eight sections are
+numbered one through eight with no gaps, that every sub-section belongs to
+a section that exists, and that every table's rows carry the same number of
+columns. A heading lost in an edit leaves the numbers jumping — 3 then 5 —
+and nothing else catches it, because the prose still reads perfectly well.
+That is not hypothetical: it happened while this report was being written,
+which is why the check exists.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -718,15 +829,16 @@ currently reports **161 claims, 161 passed, 0 failed**.
 | Stray parent `package-lock.json` | **IMPLEMENTED_AND_VERIFIED** | The warning it caused is gone, fixed at the config layer with a value Next.js already inferred. The file is left in place. |
 | `qa-reconciliation-8f1dca6` | **NOT_IMPLEMENTED** | An empty directory. Nothing to recover. |
 | `buildv3-parity` | **NOT_IMPLEMENTED** | Zero unique product code — every path under `src/`, `scripts/`, `tests/`, `supabase/`, `public/`, `security/`, `windows/` and `openapi/` also exists in `main`. Its 532 unique files under `references/` and 53 under `qa/` are visual source material and parity evidence, not product work. |
+| `fix/e2e-transport-binding-and-closure` | **IMPLEMENTED_AND_VERIFIED** | The branch that carried the three fixes. All seven of its commits reached `main` through the squash in #162: 22 of the 25 files it touched are byte-identical on `main`, and the other three are files `main` has since moved past. `git cherry` reports the seven as not patch-equivalent, which is what a squash does — the tree comparison in §3.7 is the test that holds. |
 | Stale `capture-matrix.json` | **PUBLISHED_AND_RUNTIME_VERIFIED** | Regenerated in full against the final head: 408 records, 0 non-200, 0 overflow, 0 page errors, 408/408 stylesheets byte-matched. The same tree is the one that was deployed. |
 | Check-then-use race in the publish path | **IMPLEMENTED_AND_VERIFIED** | The read now goes through a descriptor; typecheck, lint and the 25 generated-project tests pass, and CodeQL records the finding as `fixed`. |
 | `js/http-to-file-access` in the executor | **NOT_IMPLEMENTED** | A false positive: the receipt records the executor's response by definition, and the path is independently validated by `operationRoot`. |
-| The other 26 open CodeQL alerts | **NOT_IMPLEMENTED** | Pre-existing (oldest 2026-09-29), 24 of 27 in `qa/` and test files that are not shipped, no errors, and the required analysis check is green. Reported, not silently left. The two notes in the closure harness itself were removed in this change. |
+| The other 25 open CodeQL alerts | **NOT_IMPLEMENTED** | Pre-existing (oldest 2026-09-29), 22 of the 25 in `qa/` and test files that are not shipped, no errors, and the required analysis check is green. Reported, not silently left. The two notes in the closure harness itself were removed by this report's merge and CodeQL recorded both as fixed, taking the count from 27 to 25. |
 | Real provider E2E | **BLOCKED** | No authorised provider credentials are available in this environment. |
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured. |
+| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run twice, once against the deployment of `917bf51` and once against the deployment of this report's own merge, both PASS. |
 
 ---
 
@@ -747,10 +859,13 @@ currently reports **161 claims, 161 passed, 0 failed**.
   is explained above and left visible, because dismissing an alert is not a
   code change and was not authorised.
 - **No history was rewritten and nothing was deleted.** The preserved refs,
-  the stashes, the archive tags, the sibling worktrees, the empty
-  directory, the 798 MB scratch copy and the stray parent lockfile are all
-  exactly as they were found. The branch's own pre-rebase head was kept
-  reachable rather than force-pushed, and the six Dependabot branches that
-  GitHub removed on close were pushed back at their original commits.
+  the stash-shaped snapshots they hold, the archive tags, the sibling
+  worktrees, the empty directory, the 798 MB scratch copy and the stray
+  parent lockfile are all exactly as they were found. This repository has no
+  `refs/stash` of its own — the ten stash snapshots are commits inside the
+  preserved refs, and they are there. The branch's own pre-rebase head was
+  kept reachable rather than force-pushed, and the six Dependabot branches
+  that GitHub removed on close were pushed back at their **original
+  commits**, not merely at a branch of the same name.
 - **No credential was invented.** Provider, Stripe and executor paths are
   reported as blocked, with the missing credential named.
