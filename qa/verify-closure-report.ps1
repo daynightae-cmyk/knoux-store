@@ -292,10 +292,34 @@ foreach ($n in @(144, 145, 146, 147, 150, 151)) {
 Check 'all six Dependabot pull requests are closed' 6 $closed
 $remote = (Invoke-WithRetry { git ls-remote --heads origin 2>$null })
 $missing = 0
-foreach ($b in @('dependabot/npm_and_yarn/bridge/ws-8.23.0','dependabot/npm_and_yarn/dependencies-edd453eff8','dependabot/pip/dependencies-e5d55da60f','dependabot/pip/polars-2.2.0','dependabot/pip/pymupdf-2.2','dependabot/uv/gateway/dependencies-1eeb8e6a3d')) {
-  if ($remote -notmatch [regex]::Escape($b)) { $missing++ }
+$wrongSha = 0
+# The exact commits each Dependabot branch held before the closure. GitHub
+# deleted the branches when it closed the pull requests; they were pushed
+# back at these commits, so the remote must still serve these objects and
+# not merely a branch of the same name.
+$dependabotBranches = @{
+  'dependabot/npm_and_yarn/bridge/ws-8.23.0'          = '133373aea91fecebacaaa78dc64676289189bf65'
+  'dependabot/npm_and_yarn/dependencies-edd453eff8'   = '306639eeaecf392b86e9c7fc00a712f55076c1ee'
+  'dependabot/pip/dependencies-e5d55da60f'             = 'af3f43cbf78d88e249547481fa9092a755503cdc'
+  'dependabot/pip/polars-2.2.0'                        = '157f6a59c49e4ca2ef53ab7cac4eff39e651f1d2'
+  'dependabot/pip/pymupdf-2.2'                         = 'a8c7482a2295a61d62eda68d6765cacb1ec78404'
+  'dependabot/uv/gateway/dependencies-1eeb8e6a3d'      = '1932c1ea5c8e81f0e34960a89dbc3d9ff5e49697'
+}
+# Parse the listing into a map rather than matching it with one regex:
+# git's output is CRLF on Windows, and a `$` anchor does not match before a
+# carriage return.
+$remoteShas = @{}
+foreach ($line in ($remote -split "`r?`n")) {
+  $trimmed = $line.Trim()
+  if ($trimmed -notmatch '^(?<sha>[0-9a-f]{40})\s+refs/heads/(?<ref>.+)$') { continue }
+  $remoteShas[$Matches['ref']] = $Matches['sha']
+}
+foreach ($b in $dependabotBranches.Keys) {
+  if (-not $remoteShas.ContainsKey($b)) { $missing++ }
+  elseif ($remoteShas[$b] -ne $dependabotBranches[$b]) { $wrongSha++ }
 }
 Check 'all six Dependabot branches are still on the remote' 0 $missing
+Check 'all six Dependabot branches are at their original commits' 0 $wrongSha
 
 # --- the preserved history ------------------------------------------------
 $tags = @(git tag -l 'archive/branch/*')
@@ -312,6 +336,11 @@ foreach ($t in @('archive/branch/traycer/amber-dolphin','archive/branch/traycer/
 $preserved = @(git for-each-ref --format='%(refname)' refs/recovery refs/knoux-preserve).Count
 Check 'the preserved recovery refs are intact' 37 $preserved
 Check 'the worktrees are intact' 4 @(git worktree list).Count
+# This repository has no stash ref of its own -- the stash-shaped snapshots
+# live inside the preserved refs, which is where the report looks for them.
+$stashRef = (git rev-parse --verify refs/stash 2>$null)
+Check 'this repository has no stash ref of its own' 0 $(if ($stashRef -match '^[0-9a-f]{40}$') { 1 } else { 0 })
+Check 'the stash ref holds no entries' 0 @(git stash list 2>$null).Count
 
 # Every preserved commit is either patch-equivalent to something in main or
 # is one of the 20 distinct commits that were examined by hand. The tally

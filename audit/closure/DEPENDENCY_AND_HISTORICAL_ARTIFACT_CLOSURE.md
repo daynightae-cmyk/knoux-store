@@ -160,7 +160,9 @@ integrity hash and the `source-map-js` resolution.
 All six are now **closed**, each with a comment naming #162, the merge SHA,
 and the verification that was run. Their branches are still on the remote at
 the exact commits they had before the closure — GitHub removed them when the
-pull requests closed, and they were pushed back byte-for-byte.
+pull requests closed, and they were pushed back byte-for-byte. The verifier
+checks the six remote SHAs against the six recorded originals, so a branch
+that merely shared a name would not pass.
 
 ### 2.1 Polars 2.0 removed two APIs the pipeline calls
 
@@ -728,7 +730,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **180 claims, 180 passed, 0 failed**.
+currently reports **183 claims, 183 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -775,10 +777,13 @@ currently reports **180 claims, 180 passed, 0 failed**.
   is explained above and left visible, because dismissing an alert is not a
   code change and was not authorised.
 - **No history was rewritten and nothing was deleted.** The preserved refs,
-  the stashes, the archive tags, the sibling worktrees, the empty
-  directory, the 798 MB scratch copy and the stray parent lockfile are all
-  exactly as they were found. The branch's own pre-rebase head was kept
-  reachable rather than force-pushed, and the six Dependabot branches that
-  GitHub removed on close were pushed back at their original commits.
+  the stash-shaped snapshots they hold, the archive tags, the sibling
+  worktrees, the empty directory, the 798 MB scratch copy and the stray
+  parent lockfile are all exactly as they were found. This repository has no
+  `refs/stash` of its own — the ten stash snapshots are commits inside the
+  preserved refs, and they are there. The branch's own pre-rebase head was
+  kept reachable rather than force-pushed, and the six Dependabot branches
+  that GitHub removed on close were pushed back at their **original
+  commits**, not merely at a branch of the same name.
 - **No credential was invented.** Provider, Stripe and executor paths are
   reported as blocked, with the missing credential named.
