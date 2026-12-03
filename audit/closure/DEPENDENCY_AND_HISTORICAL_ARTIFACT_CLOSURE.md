@@ -16,7 +16,7 @@ classified as blocked. No check was skipped and then reported as passed.
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
 | This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured |
-| Production deployments | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one, from `917bf51`), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` (from the first report merge) and `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` (from the second) — all `READY` / `PROMOTED`, all carrying the **same** `src/` tree object `339b5948…`. §6 has the detail, and §6.0 states the property that keeps holding as the count grows. |
+| Production deployments | Every production deployment built from `main` since the verified merge commit carries the **same** `src/` tree object `339b5948…` — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` and `dpl_3XM9phLLJW7FaM813C6kANvMHv7K`, all `READY` / `PROMOTED`. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
@@ -727,27 +727,28 @@ the verifier would say so.
 
 ## 6. What is deployed, and what it was measured against
 
-Three deployments, and they are the same product.
+Every deployment this project has built from `main` since the verified merge
+commit is the same product.
 
-| | Measured | First report merge | Second report merge |
-| --- | --- | --- | --- |
-| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` | `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` |
-| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` | `06376bb5c40fd671b4e428eda58e31c48ebd7018` |
-| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` | `main` / `github` |
-| Target | `production` | `production` | `production` |
-| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
-| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z | 2026-12-03T12:37:07Z |
-| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | **the same object** | **the same object** |
+| | Measured | First report merge | Second report merge | Third report merge |
+| --- | --- | --- | --- | --- |
+| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` | `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` | `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` |
+| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` | `06376bb5c40fd671b4e428eda58e31c48ebd7018` | `a604abb57deec1c91cfe057aed06e390e449f9d5` |
+| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` |
+| Target | `production` | `production` | `production` | `production` |
+| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
+| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z | 2026-12-03T12:37:07Z | 2026-12-03T13:37:29Z |
+| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | **the same object** | **the same object** | **the same object** |
 
-All three carry the same five aliases: `https://knoux.store`,
+All of them carry the same five aliases: `https://knoux.store`,
 `https://knoux-store.vercel.app`, `https://www.knoux.store`,
 `https://knoux-store-vv-f7a2799f.vercel.app` and
 `https://knoux-store-git-main-vv-f7a2799f.vercel.app`.
 
-The second and third exist because this report landed on `main` — twice.
-That is expected, and §5.5 is the proof that it changed nothing: their
-`src/` tree is the **same git object** as the one that was measured, not
-merely the same contents.
+The later ones exist because this report landed on `main` — and landed
+again, each time to correct something. That is expected, and §5.5 is the
+proof that it changed nothing: their `src/` tree is the **same git object**
+as the one that was measured, not merely the same contents.
 
 ### 6.0 The invariant, in a form that does not go stale
 
@@ -766,6 +767,12 @@ every one of them to have the `src/` tree object
 product fails it, and the measurements in §5 and §6.1 would then describe a
 site `main` no longer contains.
 
+The verifier makes **no fixed count** of deployments either. An earlier
+version of it asserted "at least three", and went stale the moment a
+fourth was built — the same counting mistake, one level down, in the thing
+that was supposed to prevent it. The claims are stated as properties and
+the counts are read off the live state.
+
 The project also has **six older production deployments**, from before
 `917bf51`. They carry older product source on purpose — they are the
 history, and the verifier excludes them by ancestry rather than by counting.
@@ -778,20 +785,23 @@ and failed responses, for twelve routes at a desktop and a mobile width,
 plus the anonymous-read refusals, with a screenshot and a JSON report for
 every measurement.
 
-It has been run against each of the three deployments:
+It has been run against every deployment in the table above:
 
-| | Run 1 | Run 2 | Run 3 |
-| --- | --- | --- | --- |
-| Expected commit | `917bf510` | `820170cb` | `06376bb5` |
-| Base | `https://knoux-store.vercel.app` | the same | the same |
-| Routes measured | 12 × 2 viewports = 24 | 24 | 24 |
-| Status | **24 / 24 HTTP 200** | **24 / 24 HTTP 200** | **24 / 24 HTTP 200** |
-| Horizontal overflow | **0 px on every measurement** | **0 px** | **0 px** |
-| Page errors | **0** | **0** | **0** |
-| Uncaught console errors | **0** | **0** | **0** |
-| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10** | **10 / 10** |
-| Verdict | **PASS** | **PASS** | **PASS** |
-| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` | `qa/production/20261203-1237/production-smoke.json` |
+| | Run 1 | Run 2 | Run 3 | Run 4 |
+| --- | --- | --- | --- | --- |
+| Expected commit | `917bf510` | `820170cb` | `06376bb5` | `a604abb` |
+| Base | `https://knoux-store.vercel.app` | the same | the same | the same |
+| Routes measured | 12 × 2 viewports = 24 | 24 | 24 | 24 |
+| Status | **24 / 24 HTTP 200** | **24 / 24** | **24 / 24** | **24 / 24** |
+| Horizontal overflow | **0 px on every measurement** | **0 px** | **0 px** | **0 px** |
+| Page errors | **0** | **0** | **0** | **0** |
+| Uncaught console errors | **0** | **0** | **0** | **0** |
+| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10** | **10 / 10** | **10 / 10** |
+| Verdict | **PASS** | **PASS** | **PASS** | **PASS** |
+| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` | `qa/production/20261203-1237/production-smoke.json` | `qa/production/20261203-1337/production-smoke.json` |
+
+A deployment produced after this table was written is covered by the
+property in §6.0, which the verifier enforces on every run.
 
 The ten refusals are the point, not a limitation. They are why the signed
 model catalogue is empty for a signed-out visitor: the read endpoints refuse
@@ -804,7 +814,7 @@ regression that would look like a feature.
 | --- | --- |
 | The promoted deployment was built from a commit that contains `917bf51` | `git merge-base --is-ancestor` against the deployment's `gitSource.sha` |
 | The promoted deployment carries the product source that was measured | the `src/` tree object of the deployment's commit is the same object as on `917bf51` |
-| Every production deployment since the verified merge carries it | the same test, over all of them, by ancestry |
+| Every production deployment since the verified merge carries it | the same test, over all of them, by ancestry — with no fixed count |
 | The deployment of this report exists, is production, and is promoted | the Vercel API for each deployment id above |
 | The published site answers | an HTTP `HEAD` against `https://knoux-store.vercel.app` |
 
@@ -815,7 +825,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **230 claims, 230 passed, 0 failed**.
+currently reports **237 claims, 237 passed, 0 failed**.
 
 It also checks that every evidence path this report names is both present
 on disk and **committed in the same commit as the report**. A report that
@@ -855,7 +865,7 @@ which is why the check exists.
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against each of the three production deployments, all three PASS. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
+| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced, all PASS. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
 
 ---
 

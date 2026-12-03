@@ -1,0 +1,929 @@
+{
+  "base": "https://knoux-store.vercel.app",
+  "measuredAt": "2026-12-03T13:38:37.066Z",
+  "expectedSha": "a604abb57deec1c91cfe057aed06e390e449f9d5",
+  "routes": [
+    {
+      "route": "/wordpress",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "01ARRIVAL EXPERIENCE",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "01ARRIVAL EXPERIENCE",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/wordpress/blocks",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Blocks",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_blocks-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Blocks",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_blocks-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/wordpress/patterns",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Patternsdirectory.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_patterns-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Patternsdirectory.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_patterns-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/wordpress/plugins",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Plugin Intelligence",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_plugins-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Plugin Intelligence",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_plugins-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/wordpress/solutions",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Bundlescatalogue.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_solutions-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Bundlescatalogue.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_solutions-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/wordpress/starter-sites",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Starter Sites",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_starter-sites-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Starter Sites",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_starter-sites-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/wordpress/themes",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Theme Explorer",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_themes-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Theme Explorer",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_wordpress_themes-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/work",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "The workstays checkable.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_work-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "The workstays checkable.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_work-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/products",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "The productuniverse.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_products-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "The productuniverse.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_products-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/creative",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Systems thathold together.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_creative-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Systems thathold together.",
+          "overflow": 0,
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_creative-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/build/pipeline",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Live Build Orchestration",
+          "overflow": 0,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "pageErrors": [],
+          "failedResponses": [
+            {
+              "url": "/api/build/git",
+              "status": 401
+            },
+            {
+              "url": "/api/build/integrations",
+              "status": 401
+            },
+            {
+              "url": "/api/build/project",
+              "status": 401
+            },
+            {
+              "url": "/api/build/environment",
+              "status": 401
+            },
+            {
+              "url": "/api/build/verify",
+              "status": 401
+            }
+          ],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_build_pipeline-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Live Build Orchestration",
+          "overflow": 0,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "pageErrors": [],
+          "failedResponses": [
+            {
+              "url": "/api/build/verify",
+              "status": 401
+            },
+            {
+              "url": "/api/build/project",
+              "status": 401
+            },
+            {
+              "url": "/api/build/git",
+              "status": 401
+            },
+            {
+              "url": "/api/build/integrations",
+              "status": 401
+            },
+            {
+              "url": "/api/build/environment",
+              "status": 401
+            }
+          ],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_build_pipeline-mobile.png"
+        }
+      ]
+    },
+    {
+      "route": "/build",
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "status": 200,
+          "heading": "Welcome to KNOUX STORE",
+          "overflow": 0,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "pageErrors": [],
+          "failedResponses": [
+            {
+              "url": "/api/build/integrations",
+              "status": 401
+            },
+            {
+              "url": "/api/build/git",
+              "status": 401
+            },
+            {
+              "url": "/api/build/environment",
+              "status": 401
+            },
+            {
+              "url": "/api/build/project",
+              "status": 401
+            }
+          ],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_build-desktop.png"
+        },
+        {
+          "viewport": "mobile",
+          "status": 200,
+          "heading": "Welcome to KNOUX STORE",
+          "overflow": 0,
+          "consoleErrors": [
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()",
+            "Failed to load resource: the server responded with a status of 401 ()"
+          ],
+          "pageErrors": [],
+          "failedResponses": [
+            {
+              "url": "/api/build/integrations",
+              "status": 401
+            },
+            {
+              "url": "/api/build/project",
+              "status": 401
+            },
+            {
+              "url": "/api/build/environment",
+              "status": 401
+            },
+            {
+              "url": "/api/build/git",
+              "status": 401
+            }
+          ],
+          "screenshot": "D:\\Temp\\opencode\\qa-final-smoke\\_build-mobile.png"
+        }
+      ]
+    }
+  ],
+  "refusals": [
+    {
+      "endpoint": "/api/build/ai/models",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "ai-models",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/ai/providers",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "ai-providers",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/bridge/status",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "bridge",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/context",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "engineering-context",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/environment",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "environment",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/git",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "git",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/integrations",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "integrations",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/project",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "project",
+        "authenticated": false
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/build/provider-os",
+      "status": 401,
+      "body": {
+        "definitions": [
+          {
+            "id": "openai",
+            "name": "OpenAI",
+            "class": "INTELLIGENCE",
+            "transport": "OpenAI",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "OPENAI_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://platform.openai.com/api-keys"
+          },
+          {
+            "id": "anthropic",
+            "name": "Anthropic",
+            "class": "INTELLIGENCE",
+            "transport": "Anthropic",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "ANTHROPIC_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://console.anthropic.com/settings/keys"
+          },
+          {
+            "id": "gemini",
+            "name": "Google Gemini",
+            "class": "INTELLIGENCE",
+            "transport": "Google Gemini",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "GEMINI_API_KEY",
+              "GOOGLE_GENERATIVE_AI_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://makersuite.google.com/app/apikey"
+          },
+          {
+            "id": "openrouter",
+            "name": "OpenRouter",
+            "class": "INTELLIGENCE",
+            "transport": "OpenRouter",
+            "gateway": true,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "OPENROUTER_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://openrouter.ai/keys"
+          },
+          {
+            "id": "groq",
+            "name": "Groq",
+            "class": "INTELLIGENCE",
+            "transport": "Groq",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "GROQ_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://console.groq.com/keys"
+          },
+          {
+            "id": "mistral",
+            "name": "Mistral",
+            "class": "INTELLIGENCE",
+            "transport": "Mistral",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "MISTRAL_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://console.mistral.ai/api-keys"
+          },
+          {
+            "id": "deepseek",
+            "name": "DeepSeek",
+            "class": "INTELLIGENCE",
+            "transport": "DeepSeek",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "DEEPSEEK_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://platform.deepseek.com/api_keys"
+          },
+          {
+            "id": "qwen",
+            "name": "QwenCloud",
+            "class": "INTELLIGENCE",
+            "transport": "Alibaba Model Studio",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "DASHSCOPE_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://dashscope.aliyun.com/"
+          },
+          {
+            "id": "grok",
+            "name": "Grok",
+            "class": "INTELLIGENCE",
+            "transport": "OpenRouter",
+            "gateway": true,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "GROK_OPENROUTER_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://console.x.ai/"
+          },
+          {
+            "id": "opencode-go",
+            "name": "OpenCode Go",
+            "class": "INTELLIGENCE",
+            "transport": "OpenCode Go",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "OPENCODE_GO_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://opencode.ai/"
+          },
+          {
+            "id": "opencode-console-v2",
+            "name": "OpenCode Console V2",
+            "class": "INTELLIGENCE",
+            "transport": "OpenCode Console V2",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "OPENCODE_CONSOLE_TOKEN"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://opencode.ai/console"
+          },
+          {
+            "id": "ollama",
+            "name": "Ollama",
+            "class": "LOCAL",
+            "transport": "Ollama",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "LOCAL_ENDPOINT"
+            ],
+            "environmentNames": [],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Endpoint",
+              "Models",
+              "Capabilities",
+              "Health",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://ollama.com/"
+          },
+          {
+            "id": "lm-studio",
+            "name": "LM Studio",
+            "class": "LOCAL",
+            "transport": "LM Studio",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "LOCAL_ENDPOINT"
+            ],
+            "environmentNames": [],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Endpoint",
+              "Models",
+              "Capabilities",
+              "Health",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://lmstudio.ai/"
+          },
+          {
+            "id": "custom-openai",
+            "name": "Custom Endpoint",
+            "class": "CUSTOM",
+            "transport": "OpenAI-compatible",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "CUSTOM_ENDPOINT"
+            ],
+            "environmentNames": [
+              "KNOUX_BUILD_LLM_ENDPOINT",
+              "KNOUX_BUILD_LLM_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Endpoint",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ]
+          },
+          {
+            "id": "nvidia",
+            "name": "NVIDIA NIM",
+            "class": "INTELLIGENCE",
+            "transport": "NVIDIA NIM",
+            "gateway": false,
+            "detectionOnly": false,
+            "authModes": [
+              "API_KEY",
+              "VAULT_SECRET",
+              "ENV_REFERENCE"
+            ],
+            "environmentNames": [
+              "NVIDIA_API_KEY",
+              "NVIDIA_NIM_API_KEY"
+            ],
+            "tabs": [
+              "Overview",
+              "Profiles & Limits",
+              "Credentials",
+              "Models",
+              "Capabilities",
+              "Routing",
+              "Usage",
+              "Diagnostics"
+            ],
+            "docsUrl": "https://integrate.api.nvidia.com/"
+          }
+        ],
+        "profiles": [],
+        "credentials": [],
+        "agents": [],
+        "inventory": [],
+        "audit": [],
+        "workspaceId": null,
+        "persistence": "AUTH_REQUIRED",
+        "secretStore": {
+          "writable": false,
+          "state": "AUTH_REQUIRED"
+        },
+        "operator": false,
+        "blocker": "Sign in to manage your provider profiles. Operator environment providers remain available through the canonical runtime.",
+        "measuredAt": "2026-12-03T13:39:43.940Z"
+      },
+      "refused": true
+    },
+    {
+      "endpoint": "/api/wordpress/operations",
+      "status": 401,
+      "body": {
+        "error": "build-workspace-authentication-required",
+        "message": "The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.",
+        "scope": "wordpress-operations",
+        "authenticated": false
+      },
+      "refused": true
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS"
+}
