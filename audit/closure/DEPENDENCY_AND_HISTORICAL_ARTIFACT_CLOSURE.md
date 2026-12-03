@@ -22,7 +22,7 @@ classified as blocked. No check was skipped and then reported as passed.
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
 | Advisory | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) — **fixed** 2026-12-03T06:05:20Z |
 | Dependabot alerts | 34 total, **34 fixed, 0 open** |
-| CodeQL alerts on `main` | 27 open (12 notes, 15 warnings, **0 errors**) — down from 26, because the one that mattered was fixed |
+| CodeQL alerts on `main` at `917bf51` | **27 open** — 12 notes, 15 warnings, **0 errors**. 24 of them are in `qa/` scripts and test files; 3 are in shipped source and are examined in §4. The one that was a real vulnerability — the check-then-use race in the publish path — is among the findings now recorded as **fixed**. |
 
 ---
 
@@ -83,8 +83,22 @@ suite is run alone.
 | Page errors / request failures | 0 | 0 |
 | The three reported routes, at every profile and width | — | HTTP 200, 0 px |
 
-A transient probe (`qa/probe-overflow-transient.mjs`) sampled `/wordpress`
-117 times at 1280×800 on mobile: **0 dirty samples**.
+A page can be clean at rest and still be dirty mid-transition, so the
+responsive suite's single measurement is not the whole story. The
+transient probe (`qa/probe-overflow-transient.mjs`) installs its sampler
+before the first paint and records the document's geometry continuously.
+Run against the **published** site on the final deployment, three runs of
+six seconds at a 50 ms interval, 1280×800 on the mobile profile:
+
+| | |
+| --- | --- |
+| Samples taken | **358** (120, 119, 119) |
+| Samples where the document scrolled sideways | **0** |
+| Distinct elements responsible for sideways scroll | **0** |
+
+Every sample, from the first at `t≈80 ms` to the last at `t≈6006 ms`,
+reported `overflow = 0`. The evidence is
+`qa/production/20261203-0554/transient-overflow-probe.json`.
 
 ### 1.5 One failure in this session's local gate was environmental, and is reported as such
 
@@ -568,7 +582,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **49 claims, 49 passed, 0 failed**.
+currently reports **54 claims, 54 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |

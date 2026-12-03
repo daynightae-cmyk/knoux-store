@@ -1,0 +1,70 @@
+{
+  "tool": "qa/probe-overflow-transient.mjs",
+  "base": "https://knoux-store.vercel.app",
+  "deployment": "dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H",
+  "route": "/wordpress",
+  "profile": "mobile",
+  "viewport": "1280x800",
+  "durationMs": 6000,
+  "intervalMs": 50,
+  "runs": 3,
+  "measuredAt": "2026-12-03T07:19:35Z",
+  "totalSamples": 358,
+  "totalDirtySamples": 0,
+  "runResults": [
+    {
+      "run": 1,
+      "sampleCount": 120,
+      "dirtySamples": 0,
+      "offendersSeen": [],
+      "first": {
+        "t": 86,
+        "overflow": 0,
+        "clientWidth": 1280,
+        "wide": true
+      },
+      "last": {
+        "t": 6007,
+        "overflow": 0,
+        "clientWidth": 1280,
+        "wide": true
+      }
+    },
+    {
+      "run": 2,
+      "sampleCount": 119,
+      "dirtySamples": 0,
+      "offendersSeen": [],
+      "first": {
+        "t": 79,
+        "overflow": 0,
+        "clientWidth": 1280,
+        "wide": true
+      },
+      "last": {
+        "t": 6002,
+        "overflow": 0,
+        "clientWidth": 1280,
+        "wide": true
+      }
+    },
+    {
+      "run": 3,
+      "sampleCount": 119,
+      "dirtySamples": 0,
+      "offendersSeen": [],
+      "first": {
+        "t": 79,
+        "overflow": 0,
+        "clientWidth": 1280,
+        "wide": true
+      },
+      "last": {
+        "t": 6006,
+        "overflow": 0,
+        "clientWidth": 1280,
+        "wide": true
+      }
+    }
+  ]
+}

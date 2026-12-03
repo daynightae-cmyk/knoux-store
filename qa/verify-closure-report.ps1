@@ -133,6 +133,14 @@ Check 'every smoke measurement is a 200 with no overflow and no page error' 0 $b
 Check 'every anonymous read endpoint refused' 10 (@($smoke.refusals | Where-Object { $_.refused }).Count)
 Check 'the smoke named the deployment commit' $FINAL $smoke.expectedSha
 
+# --- the transient overflow probe -----------------------------------------
+$probe = Get-Content 'qa/production/20261203-0554/transient-overflow-probe.json' -Raw | ConvertFrom-Json
+Check 'the transient probe ran against the published site' 'https://knoux-store.vercel.app' $probe.base
+Check 'the transient probe measured the deployment' $DEPLOY $probe.deployment
+Check 'the transient probe took its samples' 358 $probe.totalSamples
+Check 'the transient probe found no sideways scroll' 0 $probe.totalDirtySamples
+Check 'the transient probe found no offending element' 0 (@($probe.runResults | ForEach-Object { $_.offendersSeen } | Where-Object { $_ }).Count)
+
 # --- the visual matrix ----------------------------------------------------
 $matrix = Get-Content 'references/visual-v4-verified/after/capture-matrix.json' -Raw | ConvertFrom-Json
 Check 'the visual matrix has every record' 408 (@($matrix.records).Count)
