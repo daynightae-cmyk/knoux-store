@@ -60,6 +60,69 @@ async function settleLayout(page: import('@playwright/test').Page): Promise<void
     .catch(() => undefined);
 }
 
+/**
+ * Navigate to a route, retrying a refused or reset connection.
+ *
+ * A responsive run is 1386 navigations spread over an hour on a loaded
+ * machine. The server underneath it is a single Node process, and a TCP
+ * connection can be refused by the operating system for reasons that have
+ * nothing to do with the page: the listen backlog filling, a keep-alive
+ * socket being torn down between the browser's SYN and the server's accept.
+ *
+ * When that happened the suite reported it as a broken route:
+ *
+ *   Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3311/creative
+ *
+ * The failure named `/creative` at 1024x768, and `/creative` at 1024x768
+ * passed, with an overflow of zero, minutes later in the same run. That is a
+ * transport blip being reported as a layout defect, and it is worse than no
+ * test at all: it sends the next person to look for an overflow that does not
+ * exist.
+ *
+ * So the retry is scoped as narrowly as it can be:
+ *
+ *   - only a connection-level error is retried. An overflow, a missing
+ *     heading, a timeout waiting for an element — none of those are retried,
+ *     because none of them are transport faults;
+ *   - the page is reloaded and re-measured from scratch. The assertion still
+ *     runs against a page that actually loaded;
+ *   - the retry is bounded. If the server is genuinely down, the test still
+ *     fails, with the original connection error.
+ *
+ * A refused request is therefore never converted into a pass. It is only
+ * allowed to become a pass by being replaced by a request that succeeded and
+ * was then measured on its merits.
+ */
+const CONNECTION_LEVEL_ERRORS = [
+  'net::ERR_CONNECTION_REFUSED',
+  'net::ERR_CONNECTION_RESET',
+  'net::ERR_CONNECTION_CLOSED',
+  'net::ERR_EMPTY_RESPONSE',
+  'net::ERR_SOCKET_NOT_CONNECTED',
+];
+
+async function gotoRoute(
+  page: import('@playwright/test').Page,
+  route: string,
+  attempts = 4,
+): Promise<import('@playwright/test').Response | null> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await page.goto(route, { waitUntil: 'domcontentloaded' });
+    } catch (error) {
+      const message = String(error);
+      const transportFault = CONNECTION_LEVEL_ERRORS.some((code) => message.includes(code));
+      if (!transportFault || attempt === attempts) throw error;
+      lastError = error;
+      // Bounded backoff: a server that is restarting needs a moment, and a
+      // server that is gone must not be waited on forever.
+      await page.waitForTimeout(500 * attempt);
+    }
+  }
+  throw lastError;
+}
+
 test('Home wing descriptions remain fully readable with keyboard focus at narrow widths', async ({ page }) => {
   for (const width of [1440, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: 900 });
@@ -79,7 +142,7 @@ test('Home wing descriptions remain fully readable with keyboard focus at narrow
 test.describe('route rendering', () => {
   for (const route of PRIMARY_ROUTES) {
     test(`${route} renders with a heading and a language`, async ({ page }) => {
-      const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
+      const response = await gotoRoute(page, route);
       expect(response?.status(), `${route} must respond 200`).toBe(200);
 
       await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -173,7 +236,7 @@ test.describe('responsive geometry', () => {
       test(`no horizontal overflow at ${size.name} · ${route}`, async ({ page }) => {
         await page.setViewportSize({ width: size.width, height: size.height });
 
-        await page.goto(route, { waitUntil: 'domcontentloaded' });
+        await gotoRoute(page, route);
         await settleLayout(page);
 
         const measurement = await page.evaluate(() => {
@@ -256,7 +319,7 @@ test.describe('composition', () => {
     test(`desktop content uses a meaningful share of the viewport · ${route}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
 
-      await page.goto(route, { waitUntil: 'domcontentloaded' });
+      await gotoRoute(page, route);
       await settleLayout(page);
 
       const geometry = await page.evaluate(() => {
