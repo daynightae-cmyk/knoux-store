@@ -1,0 +1,35 @@
+{
+  "measuredAt": "2026-12-03T00:17:51.633Z",
+  "base": "http://localhost:3311",
+  "profile": "mobile",
+  "results": [
+    {
+      "route": "/build/pipeline",
+      "requestedViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "profile": "mobile",
+      "url": "http://localhost:3311/build/pipeline",
+      "status": 200,
+      "actualViewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "measurement": {
+        "scrollWidth": 820,
+        "clientWidth": 820,
+        "scrollHeight": 1180,
+        "overflow": 0,
+        "bodyScrollWidth": 820,
+        "bodyClientWidth": 820,
+        "innerWidth": 820,
+        "devicePixelRatio": 2.625,
+        "offenders": [],
+        "offenderCount": 0
+      },
+      "requestFailures": [],
+      "pageErrors": []
+    }
+  ]
+}
