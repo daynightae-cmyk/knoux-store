@@ -480,6 +480,18 @@ nothing else: the squash commit reproduces the reviewed head exactly.
 
 ### 5.4 After the merge
 
+The merge triggered `main`'s own CI run, and it is green on the merge commit
+itself — not only on the pull request's head.
+
+| Check on `main` at `917bf51` | Conclusion |
+| --- | --- |
+| Lint, types, build, tests, coverage, audit | **success** |
+| CodeQL static analysis | **success** |
+| Browser (desktop) | **success** |
+| Browser (tablet) | **success** |
+| Browser (mobile) | **success** |
+| V4 exact-build visual matrix and server provenance | **success** |
+
 | Check | Result |
 | --- | --- |
 | `qa/verify-dependency-closure.mjs --ref main` | **27 / 27** |
