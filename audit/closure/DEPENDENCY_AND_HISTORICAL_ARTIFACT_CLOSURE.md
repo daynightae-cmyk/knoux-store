@@ -615,6 +615,25 @@ model catalogue is empty for a signed-out visitor: the read endpoints refuse
 an anonymous caller, and a change that made them answer would be a security
 regression that would look like a feature.
 
+### 6.2 What happens to the deployment when this report lands
+
+Landing this report advances `main`, and `main` builds a new production
+deployment, which is promoted to the same aliases. The deployment named
+above stops being the newest one.
+
+That is not a gap in the evidence, and the verifier decides it rather than
+assuming it:
+
+| Claim | How it is decided |
+| --- | --- |
+| The promoted deployment was built from a commit that contains `917bf51` | `git merge-base --is-ancestor` against the deployment's `gitSource.sha` |
+| The promoted deployment carries the product source that was measured | the `src/` tree object of the deployment's commit is the same object as on `917bf51` |
+| The published site answers | an HTTP `HEAD` against `https://knoux-store.vercel.app` |
+
+A deployment that changed the product would fail the second claim, and the
+measurements in §5 and §6.1 would then describe a site `main` no longer
+contains — the verifier would say so rather than let the report go stale.
+
 ---
 
 ## 7. Honest classifications
@@ -622,7 +641,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **104 claims, 104 passed, 0 failed**.
+currently reports **110 claims, 110 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |

@@ -124,6 +124,47 @@ if ($deployment) {
   Check 'the deployment came from main' 'main' 'unknown'
 }
 
+# The aliases the deployment carries, and the live site answering.
+$one = npx vercel api "/v13/deployments/$DEPLOY" 2>&1 | Out-String
+try {
+  $detail = $one | ConvertFrom-Json
+  $aliases = @($detail.alias)
+  Check 'the deployment carries the production aliases' 5 $aliases.Count
+  Check 'knoux.store is an alias of the deployment' 1 $(if ($aliases -contains 'knoux.store') { 1 } else { 0 })
+  Check 'knoux-store.vercel.app is an alias of the deployment' 1 $(if ($aliases -contains 'knoux-store.vercel.app') { 1 } else { 0 })
+} catch {
+  Check 'the deployment carries the production aliases' 5 'could not parse'
+  Check 'knoux.store is an alias of the deployment' 1 'could not parse'
+  Check 'knoux-store.vercel.app is an alias of the deployment' 1 'could not parse'
+}
+try {
+  $live = Invoke-WebRequest -Uri 'https://knoux-store.vercel.app' -Method Head -MaximumRedirection 5 -TimeoutSec 30
+  Check 'the published site answers' 200 $live.StatusCode
+} catch { Check 'the published site answers' 200 'could not reach' }
+
+# Whatever deployment is promoted now must carry the same product source as
+# the commit that was measured -- landing this report on main builds a new
+# deployment, and it has to serve the same product.
+$newest = $null
+for ($attempt = 1; $attempt -le 4 -and -not $newest; $attempt++) {
+  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
+  try {
+    $newest = ($list | ConvertFrom-Json).deployments | Where-Object { $_.target -eq 'production' -and $_.gitSource } | Select-Object -First 1
+  } catch { $newest = $null }
+  if (-not $newest) { Start-Sleep -Seconds 10 }
+}
+if ($newest) {
+  $newestSha = $newest.gitSource.sha
+  git merge-base --is-ancestor $FINAL $newestSha 2>$null
+  Check 'the promoted deployment was built from a commit that contains the verified merge commit' 0 $LASTEXITCODE
+  $newestSrc = (git rev-parse "$newestSha`:src" 2>$null).Trim()
+  $verifiedSrc = (git rev-parse "$FINAL`:src" 2>$null).Trim()
+  Check 'the promoted deployment carries the product source that was measured' $verifiedSrc $newestSrc
+} else {
+  Check 'the promoted deployment was built from a commit that contains the verified merge commit' 0 'unknown'
+  Check 'the promoted deployment carries the product source that was measured' 'unknown' 'unknown'
+}
+
 # --- the production smoke -------------------------------------------------
 $smoke = Get-Content 'qa/production/20261203-0554/production-smoke.json' -Raw | ConvertFrom-Json
 Check 'the production smoke verdict' 'PASS' $smoke.verdict
