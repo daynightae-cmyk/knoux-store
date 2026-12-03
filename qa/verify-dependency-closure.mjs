@@ -11,8 +11,6 @@
 // It reads the declared pins out of the ref, and the resolved versions out of
 // the lock files in the ref, so it says what the *repository* contains rather
 // than what happens to be installed on this machine.
-import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const refIndex = process.argv.indexOf('--ref');

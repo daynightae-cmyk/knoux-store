@@ -1,0 +1,513 @@
+# Verifies every factual claim in audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md
+# against live state, and prints PASS/FAIL per claim.
+#
+#   pwsh -File qa/verify-closure-report.ps1
+#
+# A report is only worth what it can be checked against. Every line below
+# names a claim the report makes and the live source that decides it: the
+# git tree, the GitHub API, the Vercel API, the published site, and the
+# evidence files the report cites. It exits non-zero if any claim fails.
+$ErrorActionPreference = 'Continue'
+
+$repo = Split-Path -Parent $PSScriptRoot
+$workspace = Split-Path -Parent $repo
+Set-Location $repo
+
+$FINAL = '917bf510b5519f9fba6081af247cef038a7cea7a'
+$DEPLOY = 'dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H'
+$results = @()
+
+function Check($label, $expected, $actual) {
+  $script:results += [pscustomobject]@{ Claim = $label; Expected = "$expected"; Actual = "$actual"; Ok = "$expected" -eq "$actual" }
+}
+
+# This host's connection to github.com drops occasionally -- git fetch, git
+# push and git ls-remote have all failed with "Failed to connect to
+# github.com:443" during this phase. A verifier that reports a false failure
+# when the network hiccups is worse than no verifier, so every network call
+# is retried and only the final answer counts.
+#
+# The helper returns the raw text, never a parsed value: a PowerShell
+# function unrolls an array on return, so a helper that returned parsed JSON
+# would hand back nothing at all for an empty list, and the caller's count
+# would be one instead of zero.
+function Invoke-WithRetry($scriptBlock, $attempts = 4) {
+  for ($attempt = 1; $attempt -le $attempts; $attempt++) {
+    $text = (& $scriptBlock | Out-String)
+    if ($null -ne $text -and $text.Trim().Length -gt 0) { return $text }
+    if ($attempt -lt $attempts) { Start-Sleep -Seconds (5 * $attempt) }
+  }
+  return ''
+}
+
+# Parses a JSON document, returning an empty list for an empty document so a
+# caller can count it without having to know whether the API answered `[]`.
+function ConvertFrom-JsonText($text) {
+  if ($null -eq $text) { return @() }
+  $trimmed = "$text".Trim()
+  if ($trimmed.Length -eq 0 -or $trimmed -eq '[]') { return @() }
+  try {
+    $parsed = $trimmed | ConvertFrom-Json
+  } catch {
+    return @()
+  }
+  if ($null -eq $parsed) { return @() }
+  return @($parsed)
+}
+
+# --- the repository state -------------------------------------------------
+# The merge commit is the product state that was verified and deployed. The
+# closure report itself lands on top of it, so origin/main moves past it --
+# the claim that has to hold is ancestry, not equality.
+$originMain = (git rev-parse origin/main).Trim()
+git merge-base --is-ancestor $FINAL $originMain 2>$null
+Check 'origin/main contains the verified merge commit' 0 $LASTEXITCODE
+
+# The report lands on top of the verified commit, so the commit that was
+# built and deployed is an ancestor of main rather than main itself. What
+# has to stay identical is the product source: the deployed tree and the
+# tree on main must be the same source, or the measurements describe a
+# site that main no longer contains.
+$productTree = (git rev-parse 'origin/main:src' 2>$null).Trim()
+$verifiedTree = (git rev-parse "$FINAL`:src" 2>$null).Trim()
+Check 'the product source on main is the source that was measured' $verifiedTree $productTree
+$productDiff = (git diff --name-only $FINAL $originMain -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json 2>$null | Out-String).Trim()
+Check 'landing the report changed no product source' '' $productDiff
+
+# The proof that the squash carried the reviewed branch and nothing else:
+# the two trees are the same object.
+$tree = (git rev-parse "$FINAL^{tree}").Trim()
+$branchTree = (git rev-parse 'origin/integration/dependency-closure^{tree}').Trim()
+Check 'the merged tree equals the reviewed branch head tree' $branchTree $tree
+Check 'the merged tree is the recorded tree' 'bf9de6d95510f8dcd8ec399cf6ebb208cf2acc7e' $tree
+
+# --- the dependency closure ----------------------------------------------
+$closure = node qa/verify-dependency-closure.mjs --ref main 2>&1 | Out-String
+if ($closure -match 'checks:\s*(\d+)\s+passed:\s*(\d+)\s+failed:\s*(\d+)') {
+  Check 'the closure harness passes every check' '27 27 0' "$($Matches[1]) $($Matches[2]) $($Matches[3])"
+} else { Check 'the closure harness passes every check' '27 27 0' 'could not parse' }
+
+# --- the advisory ---------------------------------------------------------
+$alert = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/dependabot/alerts/37' 2>$null }))
+Check 'alert #37 is fixed' 'fixed' $alert.state
+Check 'alert #37 was not dismissed' '' $alert.dismissed_at
+$openAlerts = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/dependabot/alerts?state=open&per_page=100' 2>$null }))
+Check 'no Dependabot alert is open' 0 $openAlerts.Count
+
+# --- ws on main -----------------------------------------------------------
+$bridgeLock = git show 'main:bridge/package-lock.json' 2>&1 | Out-String
+if ($bridgeLock -match '"node_modules/ws":\s*\{[^}]*"version":\s*"([^"]+)"') {
+  Check 'main resolves ws to the patched release' '8.23.0' $Matches[1]
+} else { Check 'main resolves ws to the patched release' '8.23.0' 'could not parse' }
+$bridgePkg = git show 'main:bridge/package.json' 2>&1 | Out-String
+if ($bridgePkg -match '"ws":\s*"([^"]+)"') { Check 'main declares the patched ws range' '^8.23.0' $Matches[1] }
+else { Check 'main declares the patched ws range' '^8.23.0' 'could not parse' }
+
+# --- the deployment -------------------------------------------------------
+$deployment = $null
+for ($attempt = 1; $attempt -le 4 -and -not $deployment; $attempt++) {
+  $api = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
+  try {
+    $deployment = ($api | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $DEPLOY }
+  } catch { $deployment = $null }
+  if (-not $deployment) { Start-Sleep -Seconds 10 }
+}Check 'the deployment exists' '1' $(if ($deployment) { 1 } else { 0 })
+if ($deployment) {
+  Check 'the deployment was built from the merge commit' $FINAL $deployment.gitSource.sha
+  Check 'the deployment targets production' 'production' $deployment.target
+  Check 'the deployment is ready and promoted' 'READY PROMOTED' "$($deployment.readyState) $($deployment.readySubstate)"
+  Check 'the deployment came from main' 'main' $deployment.gitSource.ref
+} else {
+  Check 'the deployment was built from the merge commit' $FINAL 'unknown'
+  Check 'the deployment targets production' 'production' 'unknown'
+  Check 'the deployment is ready and promoted' 'READY PROMOTED' 'unknown'
+  Check 'the deployment came from main' 'main' 'unknown'
+}
+
+# The aliases the deployment carries, and the live site answering.
+$one = npx vercel api "/v13/deployments/$DEPLOY" 2>&1 | Out-String
+try {
+  $detail = $one | ConvertFrom-Json
+  $aliases = @($detail.alias)
+  Check 'the deployment carries the production aliases' 5 $aliases.Count
+  Check 'knoux.store is an alias of the deployment' 1 $(if ($aliases -contains 'knoux.store') { 1 } else { 0 })
+  Check 'knoux-store.vercel.app is an alias of the deployment' 1 $(if ($aliases -contains 'knoux-store.vercel.app') { 1 } else { 0 })
+} catch {
+  Check 'the deployment carries the production aliases' 5 'could not parse'
+  Check 'knoux.store is an alias of the deployment' 1 'could not parse'
+  Check 'knoux-store.vercel.app is an alias of the deployment' 1 'could not parse'
+}
+try {
+  $live = Invoke-WebRequest -Uri 'https://knoux-store.vercel.app' -Method Head -MaximumRedirection 5 -TimeoutSec 30
+  Check 'the published site answers' 200 $live.StatusCode
+} catch { Check 'the published site answers' 200 'could not reach' }
+
+# Whatever deployment is promoted now must carry the same product source as
+# the commit that was measured -- landing this report on main builds a new
+# deployment, and it has to serve the same product.
+$newest = $null
+for ($attempt = 1; $attempt -le 4 -and -not $newest; $attempt++) {
+  $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=25' 2>&1 | Out-String
+  try {
+    $newest = ($list | ConvertFrom-Json).deployments | Where-Object { $_.target -eq 'production' -and $_.gitSource } | Select-Object -First 1
+  } catch { $newest = $null }
+  if (-not $newest) { Start-Sleep -Seconds 10 }
+}
+if ($newest) {
+  $newestSha = $newest.gitSource.sha
+  git merge-base --is-ancestor $FINAL $newestSha 2>$null
+  Check 'the promoted deployment was built from a commit that contains the verified merge commit' 0 $LASTEXITCODE
+  $newestSrc = (git rev-parse "$newestSha`:src" 2>$null).Trim()
+  $verifiedSrc = (git rev-parse "$FINAL`:src" 2>$null).Trim()
+  Check 'the promoted deployment carries the product source that was measured' $verifiedSrc $newestSrc
+} else {
+  Check 'the promoted deployment was built from a commit that contains the verified merge commit' 0 'unknown'
+  Check 'the promoted deployment carries the product source that was measured' 'unknown' 'unknown'
+}
+
+# --- the production smoke -------------------------------------------------
+$smoke = Get-Content 'qa/production/20261203-0554/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke verdict' 'PASS' $smoke.verdict
+Check 'the smoke measured 12 routes at 2 viewports' '12 2' "$(@($smoke.routes).Count) $(@($smoke.routes[0].viewports).Count)"
+$bad = @($smoke.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement is a 200 with no overflow and no page error' 0 $bad.Count
+Check 'every anonymous read endpoint refused' 10 (@($smoke.refusals | Where-Object { $_.refused }).Count)
+Check 'the smoke named the deployment commit' $FINAL $smoke.expectedSha
+
+# --- the focus-order probe ------------------------------------------------
+$focus = Get-Content 'qa/production/20261203-0554/focus-probe.json' -Raw | ConvertFrom-Json
+Check 'the focus probe ran against the published site' 'https://knoux-store.vercel.app' $focus.base
+Check 'the focus probe measured the deployment' $DEPLOY $focus.deployment
+Check 'the focus probe covered eight representative routes' 8 @($focus.routes).Count
+Check 'the focus probe walked every route three times' 24 $focus.totalRuns
+Check 'the focus probe reached every focus stop' 333 $focus.totalStops
+Check 'every focus stop showed a visible ring' 0 $focus.stopsWithoutIndicator
+Check 'every focus run had an indicator on every stop' 24 $focus.runsWhereEveryStopHadAnIndicator
+Check 'the /build route has thirteen focus stops' 13 $focus.buildStopCount
+
+# --- the transient overflow probe -----------------------------------------
+$probe = Get-Content 'qa/production/20261203-0554/transient-overflow-probe.json' -Raw | ConvertFrom-Json
+Check 'the transient probe ran against the published site' 'https://knoux-store.vercel.app' $probe.base
+Check 'the transient probe measured the deployment' $DEPLOY $probe.deployment
+Check 'the transient probe took its samples' 358 $probe.totalSamples
+Check 'the transient probe found no sideways scroll' 0 $probe.totalDirtySamples
+Check 'the transient probe found no offending element' 0 (@($probe.runResults | ForEach-Object { $_.offendersSeen } | Where-Object { $_ }).Count)
+
+# --- the route matrix ------------------------------------------------------
+foreach ($f in @('baseline-19d1516.json','current-main.json')) {
+  $m = Get-Content "qa/overflow/$f" -Raw | ConvertFrom-Json
+  $records = @($m.results)
+  Check "the $f route matrix holds every record" 126 $records.Count
+  Check "the $f route matrix has no non-200" 0 (@($records | Where-Object { $_.status -ne 200 }).Count)
+  $max = 0.0
+  foreach ($r in $records) { if ($null -ne $r.measurement.overflow -and [double]$r.measurement.overflow -gt $max) { $max = [double]$r.measurement.overflow } }
+  Check "the $f route matrix measures no horizontal overflow" 0 $max
+  Check "the $f route matrix finds no offending element" 0 (@($records | Where-Object { $_.measurement.offenderCount -gt 0 }).Count)
+  Check "the $f route matrix records no page error" 0 (@($records | Where-Object { @($_.pageErrors).Count -gt 0 }).Count)
+}
+$mainMatrix = Get-Content 'qa/overflow/current-main.json' -Raw | ConvertFrom-Json
+foreach ($route in @('/build/pipeline','/products','/creative')) {
+  $hits = @($mainMatrix.results | Where-Object { $_.route -eq $route })
+  Check "the route $route is measured at every profile" 3 (@($hits | ForEach-Object { $_.profile } | Sort-Object -Unique).Count)
+  Check "the route $route is measured at every width" 6 (@($hits | ForEach-Object { $_.actualViewport.width } | Sort-Object -Unique).Count)
+  Check "the route $route is clean at every measurement" 0 (@($hits | Where-Object { $_.status -ne 200 -or $_.measurement.overflow -gt 0 -or @($_.pageErrors).Count -gt 0 }).Count)
+}
+foreach ($f in @('current-mobile.json','current-tablet.json')) {
+  $m = Get-Content "qa/overflow/$f" -Raw | ConvertFrom-Json
+  Check "the $f spot check has no non-200" 0 (@($m.results | Where-Object { $_.status -ne 200 }).Count)
+  Check "the $f spot check measures no horizontal overflow" 0 (@($m.results | Where-Object { $_.measurement.overflow -gt 0 }).Count)
+}
+
+# --- the visual matrix ----------------------------------------------------
+$matrix = Get-Content 'references/visual-v4-verified/after/capture-matrix.json' -Raw | ConvertFrom-Json
+Check 'the visual matrix has every record' 408 (@($matrix.records).Count)
+Check 'the visual matrix names its commit' '6a4e3c0641e6b42b91fecbb32c5f932b3e897784' $matrix.head
+$mBad = @($matrix.records | Where-Object { $_.status -ne 200 -or $_.overflow -gt 0 -or $_.pageErrors.Count -gt 0 -or $_.cssIntegrity -ne 'PASS' })
+Check 'every visual record is a 200 with no overflow, no page error and a matched stylesheet' 0 $mBad.Count
+
+# --- the local suite logs -------------------------------------------------
+$routeFail = @((Get-Content 'qa/overflow/routes-full-run.log' | Select-String -Pattern '^\s+x\s+\d+')).Count
+Check 'the routes suite log records no failure' 0 $routeFail
+$a11y = Get-Content 'qa/overflow/a11y-isolated.log' | Select-Object -Last 3 | Out-String
+if ($a11y -match '(\d+) passed') { Check 'the accessibility suite log records its pass count' '135' $Matches[1] }
+else { Check 'the accessibility suite log records its pass count' '135' 'could not parse' }
+
+# --- CodeQL ---------------------------------------------------------------
+$qa = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&state=open&per_page=100' 2>$null }))
+Check 'the open CodeQL alert count' 27 $qa.Count
+Check 'no CodeQL alert is an error' 0 (@($qa | Where-Object { $_.rule.severity -eq 'error' }).Count)
+$srcAlerts = @($qa | Where-Object { $_.most_recent_instance.location.path -like 'src/*' })
+Check 'the alerts in shipped source' 3 $srcAlerts.Count
+$allScanning = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&per_page=100' 2>$null }))
+$race = @($allScanning | Where-Object { $_.rule.id -eq 'js/file-system-race' -and $_.most_recent_instance.location.path -like 'src/*' })
+Check 'the file-system race finding is fixed' 'fixed' $race.state
+Check 'the file-system race finding was not dismissed' '' $race.dismissed_at
+
+# --- the pull requests and their branches ---------------------------------
+$closed = 0
+foreach ($n in @(144, 145, 146, 147, 150, 151)) {
+  if ((Invoke-WithRetry { gh pr view $n --json state --jq '.state' 2>$null }).Trim() -eq 'CLOSED') { $closed++ }
+}
+Check 'all six Dependabot pull requests are closed' 6 $closed
+$remote = (Invoke-WithRetry { git ls-remote --heads origin 2>$null })
+$missing = 0
+foreach ($b in @('dependabot/npm_and_yarn/bridge/ws-8.23.0','dependabot/npm_and_yarn/dependencies-edd453eff8','dependabot/pip/dependencies-e5d55da60f','dependabot/pip/polars-2.2.0','dependabot/pip/pymupdf-2.2','dependabot/uv/gateway/dependencies-1eeb8e6a3d')) {
+  if ($remote -notmatch [regex]::Escape($b)) { $missing++ }
+}
+Check 'all six Dependabot branches are still on the remote' 0 $missing
+
+# --- the preserved history ------------------------------------------------
+$tags = @(git tag -l 'archive/branch/*')
+Check 'the archive branch tags are intact' 61 $tags.Count
+foreach ($t in @('archive/branch/traycer/amber-dolphin','archive/branch/traycer/knoux-store-plucky-puma','archive/branch/traycer/knoux-store-smart-elk','archive/branch/traycer/knoux-store-smart-owl','archive/branch/integration/dependency-closure-pre-rebase')) {
+  $sha = git rev-parse $t 2>&1
+  Check "the tag $t exists" '1' $(if ($sha -match '^[0-9a-f]{40}$') { 1 } else { 0 })
+}
+foreach ($t in @('archive/branch/traycer/amber-dolphin','archive/branch/traycer/knoux-store-plucky-puma','archive/branch/traycer/knoux-store-smart-elk','archive/branch/traycer/knoux-store-smart-owl')) {
+  $unmerged = (git rev-list --count "$t" --not main 2>$null).Trim()
+  $expected = if ($t -like '*amber-dolphin') { '2' } else { '0' }
+  Check "the commits $t holds that main does not" $expected $unmerged
+}
+$preserved = @(git for-each-ref --format='%(refname)' refs/recovery refs/knoux-preserve).Count
+Check 'the preserved recovery refs are intact' 37 $preserved
+Check 'the worktrees are intact' 4 @(git worktree list).Count
+
+# Every preserved commit is either patch-equivalent to something in main or
+# is one of the 20 distinct commits that were examined by hand. The tally
+# is `git cherry` summed over the 37 refs, which is how the report's
+# numbers were produced; the distinct count is smaller because several
+# refs share the same commits.
+$equiv = 0
+$notEquiv = 0
+$distinctNotEquiv = @()
+$preservedRefs = @(git for-each-ref --format='%(refname)' refs/recovery refs/knoux-preserve 2>$null)
+foreach ($ref in $preservedRefs) {
+  foreach ($line in @(git cherry main $ref 2>$null)) {
+    if ($line -like '- *') {
+      $equiv++
+    } elseif ($line -like '+ *') {
+      $notEquiv++
+      $sha = $line.Substring(2).Split(' ')[0]
+      if ($distinctNotEquiv -notcontains $sha) { $distinctNotEquiv += $sha }
+    }
+  }
+}
+Check 'the cherry lines that are patch-equivalent to main, summed over the refs' 2374 $equiv
+Check 'the cherry lines that are not patch-equivalent, summed over the refs' 33 $notEquiv
+Check 'the distinct commits that are not patch-equivalent to main' 20 $distinctNotEquiv.Count
+$stashShaped = @($distinctNotEquiv | Where-Object {
+  $subject = (git log -1 --format='%s' $_ 2>$null)
+  $subject -like 'index on*' -or $subject -like 'On *' -or $subject -like 'untracked files on*' -or $subject -like 'WIP on*'
+}).Count
+Check 'the distinct non-equivalent commits that are stash snapshots' 10 $stashShaped
+Check 'the distinct non-equivalent commits that are real commits' 10 ($distinctNotEquiv.Count - $stashShaped)
+$union = @(git rev-list @preservedRefs --not main 2>$null).Count
+Check 'the distinct commits the preserved refs hold that main does not' 205 $union
+$empty = (Get-ChildItem (Join-Path $workspace 'qa-reconciliation-8f1dca6') -Force -ErrorAction SilentlyContinue | Measure-Object).Count
+Check 'the empty reconciliation directory is still there' 0 $empty
+Check 'the scratch copy is still there' 1 $(if (Test-Path (Join-Path $workspace 'buildv3-parity')) { 1 } else { 0 })
+Check 'the stray parent lockfile is still there' 1 $(if (Test-Path (Join-Path $workspace 'package-lock.json')) { 1 } else { 0 })
+
+# --- the scratch copy ------------------------------------------------------
+# The claim is that buildv3-parity holds no unique product code. For the
+# product directories, which are all ASCII paths, a path-set comparison
+# decides it cheaply.
+#
+# For references/ and qa/ the comparison has to be per file: this host's
+# console encoding replaces the Arabic characters in 14 reference file
+# names with '?', so a captured path set would call files that git can
+# resolve "only in the copy". `git cat-file -e` asks git directly.
+$parity = Join-Path $workspace 'buildv3-parity'
+if (Test-Path $parity) {
+  $mainPaths = @{}
+  foreach ($p in @(git ls-tree -r --name-only main 2>$null)) { $mainPaths[$p] = $true }
+  foreach ($d in @('src','scripts','tests','supabase','public','security','windows','openapi')) {
+    $dir = Join-Path $parity $d
+    $only = 0
+    if (Test-Path $dir) {
+      Get-ChildItem $dir -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($parity.Length + 1).Replace('\','/')
+        if (-not $mainPaths.ContainsKey($rel)) { $only++ }
+      }
+    }
+    Check "the copy holds no product file under $d that main does not" 0 $only
+  }
+  foreach ($d in @('references','qa')) {
+    $dir = Join-Path $parity $d
+    $only = 0
+    if (Test-Path $dir) {
+      Get-ChildItem $dir -Recurse -File | ForEach-Object {
+        $rel = $_.FullName.Substring($parity.Length + 1).Replace('\','/')
+        git cat-file -e "main:$rel" 2>$null
+        if ($LASTEXITCODE -ne 0) { $only++ }
+      }
+    }
+    $expected = if ($d -eq 'references') { 532 } else { 53 }
+    Check "the files under $d that only the copy holds" $expected $only
+  }
+} else {
+  Check 'the scratch copy is still there' 0 1
+}
+
+# --- the two commits amber-dolphin held beyond main ------------------------
+$amber = 'archive/branch/traycer/amber-dolphin'
+$amberFiles = @()
+foreach ($c in @(git rev-list $amber --not main 2>$null)) {
+  $amberFiles += @(git show --name-only --format='' $c 2>$null | Where-Object { $_ -ne '' })
+}
+$amberFiles = @($amberFiles | Sort-Object -Unique)
+Check 'the files the amber-dolphin commits changed' 6 $amberFiles.Count
+$missing = 0
+$identical = 0
+foreach ($f in $amberFiles) {
+  $inTag = (git rev-parse "$amber`:$f" 2>$null)
+  $inMain = (git rev-parse "main:$f" 2>$null)
+  if (-not $inMain) { $missing++ }
+  elseif ($inTag.Trim() -eq $inMain.Trim()) { $identical++ }
+}
+Check 'every file the amber-dolphin commits changed is in main' 0 $missing
+Check 'the amber-dolphin files main carries byte-identical' 4 $identical
+
+# --- the artifacts that are claimed not to exist ---------------------------
+$bundle = Get-ChildItem $workspace -Recurse -Force -Filter 'amber-dolphin.bundle' -ErrorAction SilentlyContinue | Select-Object -First 1
+Check 'amber-dolphin.bundle is not on disk' 0 $(if ($bundle) { 1 } else { 0 })
+$bundleRef = @(git for-each-ref --format='%(refname)' 2>$null | Select-String -Pattern 'amber-dolphin\.bundle').Count
+Check 'no ref names amber-dolphin.bundle' 0 $bundleRef
+$bundleCommit = @(git log --all --oneline --name-only --diff-filter=A 2>$null | Select-String -Pattern 'amber-dolphin\.bundle').Count
+Check 'no commit in any history adds amber-dolphin.bundle' 0 $bundleCommit
+
+# --- the contract the traycer branches carried ----------------------------
+$constellation = (git show 'main:e2e/software-universe.spec.ts' 2>$null | Select-String -Pattern 'toHaveCount\(10\)').Count
+Check 'main carries the constellation contract PR #137 landed' 2 $constellation
+
+# --- the CI runs the report cites -----------------------------------------
+# The pull request gate ran on the branch head, before the squash created
+# the merge commit; main's own run ran on the merge commit. Both are named
+# here, because they are two different runs proving two different things.
+$prHead = '2178cbed90c4b4242f9456b8c1fe46795ad5d896'
+$r = gh run view 47039588382 --json status,conclusion,headSha 2>$null | Out-String
+try {
+  $parsed = $r | ConvertFrom-Json
+  Check 'the CI run for the pull request #162 head succeeded' 'completed success' "$($parsed.status) $($parsed.conclusion)"
+  Check 'the CI run for the pull request #162 head ran on the reviewed branch head' $prHead $parsed.headSha
+} catch {
+  Check 'the CI run for the pull request #162 head succeeded' 'completed success' 'could not read'
+  Check 'the CI run for the pull request #162 head ran on the reviewed branch head' $prHead 'could not read'
+}
+$r = gh run view 47046026474 --json status,conclusion,headSha 2>$null | Out-String
+try {
+  $parsed = $r | ConvertFrom-Json
+  Check "the CI run for main's own push run succeeded" 'completed success' "$($parsed.status) $($parsed.conclusion)"
+  Check "the CI run for main's own push run ran on the merge commit" $FINAL $parsed.headSha
+} catch {
+  Check "the CI run for main's own push run succeeded" 'completed success' 'could not read'
+  Check "the CI run for main's own push run ran on the merge commit" $FINAL 'could not read'
+}
+# Six jobs in the Actions run, plus SonarCloud, which is an external check
+# rather than a job -- seven required checks in all.
+$jobs = gh run view 47039588382 --json jobs 2>$null | Out-String
+try {
+  $jobList = @((($jobs | ConvertFrom-Json).jobs) | Where-Object { $_.name })
+  Check 'the pull request #162 gate ran every job' 6 $jobList.Count
+  $notGreen = @($jobList | Where-Object { $_.conclusion -ne 'success' })
+  Check 'every job of the pull request #162 gate is green' 0 $notGreen.Count
+  foreach ($required in @('Lint, types, build, tests, coverage, audit','CodeQL static analysis','Browser (desktop)','Browser (tablet)','Browser (mobile)','V4 exact-build visual matrix and server provenance')) {
+    Check "the pull request #162 gate ran '$required'" 1 (@($jobList | Where-Object { $_.name -eq $required }).Count)
+  }
+} catch {
+  Check 'the pull request #162 gate ran every job' 6 'could not read'
+  Check 'every job of the pull request #162 gate is green' 0 'could not read'
+}
+$rollup = gh pr view 162 --json state,mergedAt,mergeCommit,statusCheckRollup 2>$null | Out-String
+try {
+  $pr = $rollup | ConvertFrom-Json
+  Check 'pull request #162 is merged' 'MERGED' $pr.state
+  Check 'pull request #162 merged into the merge commit' $FINAL $pr.mergeCommit.oid
+  $checks = @($pr.statusCheckRollup | Where-Object { $_.name })
+  Check 'pull request #162 carried seven required checks' 7 (@($checks | Where-Object { $_.name -ne 'CodeRabbit' -and $_.name -ne 'CodeQL' -and $_.name -ne 'Vercel Preview Comments' }).Count)
+  Check 'pull request #162 passed the SonarCloud check' 'SUCCESS' (@($checks | Where-Object { $_.name -eq 'SonarCloud Code Analysis' })[0].conclusion)
+  Check 'no required check on pull request #162 failed' 0 (@($checks | Where-Object { $_.conclusion -eq 'FAILURE' -or $_.conclusion -eq 'CANCELLED' }).Count)
+} catch {
+  Check 'pull request #162 is merged' 'MERGED' 'could not read'
+  Check 'pull request #162 merged into the merge commit' $FINAL 'could not read'
+  Check 'pull request #162 passed the SonarCloud check' 'SUCCESS' 'could not read'
+  Check 'no required check on pull request #162 failed' 0 'could not read'
+}
+
+# --- what the merge commit's own gate measured -----------------------------
+# The verify job's log is the evidence for the numbers in the dependency
+# section: it is the run that executed on 917bf51 itself, so it says what
+# the shipped commit does rather than what a branch did on one machine.
+$verifyJobId = gh run view 47046026474 --json jobs --jq '.jobs[] | select(.name | startswith("Lint")) | .databaseId' 2>$null
+$verifyLog = ''
+if ($verifyJobId) {
+  $verifyLog = gh run view 47046026474 --job $verifyJobId.Trim() --log 2>$null | Out-String
+}
+if ($verifyLog) {
+  Check 'the merge commit gate emitted the stylesheet integrity verdict' 1 ([regex]::Matches($verifyLog, 'CSS integrity PASS: 68 emitted documents, 23 byte-matched HTTP 200 stylesheets, 15 route families')).Count
+  Check 'the stylesheet integrity verdict names the merge commit' 1 ([regex]::Matches($verifyLog, 'head 917bf510b5519f9fba6081af247cef038a7cea7a')).Count
+  # The suite is run twice: once for the test step and once for coverage.
+  Check 'the merge commit gate ran the 1260-test suite twice' 2 ([regex]::Matches($verifyLog, 'tests 1260')).Count
+  Check 'the merge commit gate passed 1260 tests twice' 2 ([regex]::Matches($verifyLog, 'pass 1260')).Count
+  Check 'the merge commit gate failed 0 tests' 2 ([regex]::Matches($verifyLog, 'fail 0')).Count
+  # Once for npm ci, once for the production audit, once for the tooling audit.
+  Check 'the merge commit gate found no vulnerabilities' 3 ([regex]::Matches($verifyLog, 'found 0 vulnerabilities')).Count
+  Check 'the Signal probe reported no failed check' 0 ([regex]::Matches($verifyLog, '"ok": false')).Count
+  foreach ($probeCheck in @('normalize_csv_batches','corpus_group_by_aggregation','polars_surface','httpx_surface','pymupdf_surface')) {
+    Check "the Signal probe ran the check '$probeCheck'" 1 ([regex]::Matches($verifyLog, '"check": "' + $probeCheck + '"')).Count
+  }
+  Check 'the Signal probe ran against polars 2.2.0' 1 ([regex]::Matches($verifyLog, '"polars_version": "2\.2\.0"')).Count
+  Check 'the Signal probe ran against httpx 0.29.0' 1 ([regex]::Matches($verifyLog, '"version": "0\.29\.0"')).Count
+  Check 'the Signal probe ran against PyMuPDF 2.2' 1 ([regex]::Matches($verifyLog, 'PyMuPDF 2\.2: Python bindings')).Count
+  Check 'the Signal probe respected the bounded batch sizes' 1 ([regex]::Matches($verifyLog, '"batch_sizes_respected": true')).Count
+  # The requirement set the report names, installed by the gate itself.
+  $pinned = @('polars-2.2.0','httpx-0.29.0','PyMuPDF-2.2','pydantic-2.14.4','PyYAML-6.0.4','phonenumbers-9.0.44','pyarrow-26.0.1')
+  $installed = @($pinned | Where-Object { $verifyLog -match [regex]::Escape($_) }).Count
+  Check 'the gate installed the pinned Signal requirement set' 7 $installed
+} else {
+  Check 'the merge commit gate emitted the stylesheet integrity verdict' 1 'could not read the log'
+  Check 'the merge commit gate ran the 1260-test suite twice' 2 'could not read the log'
+  Check 'the merge commit gate passed 1260 tests twice' 2 'could not read the log'
+}
+
+# --- what the merge commit's own browser gate measured ---------------------
+# The three browser jobs and the visual matrix ran on the merge commit
+# itself, against a production build. Their logs are the evidence that
+# the shipped commit renders, does not overflow and passes accessibility
+# on every profile.
+$runLog = gh run view 47046026474 --log 2>$null | Out-String
+if ($runLog) {
+  $browserJobs = @(
+    @{ Label = 'desktop'; Passed = 827; Skipped = 15; Minutes = '32.7m' },
+    @{ Label = 'tablet'; Passed = 777; Skipped = 65; Minutes = '20.4m' },
+    @{ Label = 'mobile'; Passed = 780; Skipped = 62; Minutes = '30.4m' }
+  )
+  foreach ($job in $browserJobs) {
+    Check "the Browser ($($job.Label)) gate passed $($job.Passed) checks" 1 ([regex]::Matches($runLog, [regex]::Escape("$($job.Passed) passed ($($job.Minutes))"))).Count
+    Check "the Browser ($($job.Label)) gate skipped $($job.Skipped)" 1 ([regex]::Matches($runLog, [regex]::Escape("$($job.Skipped) skipped"))).Count
+  }
+  Check 'no browser job on the merge commit failed a check' 0 ([regex]::Matches($runLog, '\d+ failed')).Count
+  Check 'the merge commit gate captured all 408 visual records' 1 ([regex]::Matches($runLog, 'captured 408; overflow=0, pageErrors=0')).Count
+  Check 'every visual record the gate captured was a 200 with a matched stylesheet and no overflow' 408 ([regex]::Matches($runLog, 'HTTP200 CSS_PASS overflow=0')).Count
+} else {
+  Check 'the Browser (desktop) gate passed 827 checks' 1 'could not read the log'
+  Check 'the merge commit gate captured all 408 visual records' 1 'could not read the log'
+}
+
+# --- the report itself ----------------------------------------------------
+$report = 'audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md'
+Check 'the closure report exists' 1 $(if (Test-Path $report) { 1 } else { 0 })
+$reportText = Get-Content $report -Raw
+Check 'the report has no unfilled placeholder' 0 ([regex]::Matches($reportText, '__[A-Z_]+__')).Count
+Check 'the report names the merge commit' 1 $(if ($reportText -match [regex]::Escape($FINAL)) { 1 } else { 0 })
+Check 'the report names the deployment' 1 $(if ($reportText -match [regex]::Escape($DEPLOY)) { 1 } else { 0 })
+Check 'the historical closure report was not overwritten' 1 $(if (Test-Path 'audit/closure/FINAL_CLOSURE_REPORT.md') { 1 } else { 0 })
+
+Write-Output ''
+$results | ForEach-Object {
+  "{0}  {1,-62} expected={2}  actual={3}" -f $(if ($_.Ok) { 'PASS' } else { 'FAIL' }), $_.Claim, $_.Expected, $_.Actual
+}
+$failed = @($results | Where-Object { -not $_.Ok })
+Write-Output ''
+Write-Output ("claims: {0}   passed: {1}   failed: {2}" -f $results.Count, ($results.Count - $failed.Count), $failed.Count)
+if ($failed.Count) { exit 1 }
