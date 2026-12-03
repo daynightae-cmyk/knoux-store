@@ -110,20 +110,43 @@ test.describe('keyboard', () => {
       await page.keyboard.press('Tab');
 
       const reached: string[] = [];
+      // Every element that actually receives focus during the walk, with the
+      // computed focus styles captured at the moment it held focus.
+      //
+      // This used to be checked on `document.activeElement` *after* a fixed
+      // number of Tab presses. That was reading whatever the focus order
+      // happened to land on, which is not a stable thing: a route with fewer
+      // focusable controls than the walk length runs off the end of the
+      // document, focus parks on `<body>` and the assertion fails on a page
+      // where every real stop has a perfectly visible ring. `/build` has 13
+      // stops and the walk is 15 presses, which is why it failed intermittently
+      // and only on that route.
+      //
+      // Checking the stops as they are visited is both deterministic and
+      // stricter: every control the keyboard can reach has to show a ring.
+      const withoutIndicator: string[] = [];
       for (let step = 0; step < 14; step += 1) {
         const active = await page.evaluate(() => {
           const element = document.activeElement as HTMLElement | null;
           if (!element || element === document.body) return null;
           const style = getComputedStyle(element);
+          const noOutline = style.outlineStyle === 'none' || style.outlineWidth === '0px';
+          const hasShadow = style.boxShadow !== 'none';
+          const classes = typeof element.className === 'string' ? element.className : '';
           return {
             tag: element.tagName.toLowerCase(),
             label: (element.getAttribute('aria-label') || element.textContent || '').trim().slice(0, 40),
             outline: style.outlineStyle,
             shadow: style.boxShadow,
             border: style.borderColor,
+            visible: !noOutline || hasShadow,
+            marker: `${element.tagName.toLowerCase()}.${classes.trim().split(/\s+/).filter(Boolean).slice(0, 3).join('.')}`,
           };
         });
-        if (active) reached.push(active.tag);
+        if (active) {
+          reached.push(active.tag);
+          if (!active.visible) withoutIndicator.push(active.marker);
+        }
         await page.keyboard.press('Tab');
       }
 
@@ -132,15 +155,7 @@ test.describe('keyboard', () => {
 
       // Focus must be discernible. A focus ring that is `outline: none` with no
       // replacement is invisible to a sighted keyboard user.
-      const visible = await page.evaluate(() => {
-        const element = document.activeElement as HTMLElement | null;
-        if (!element) return false;
-        const style = getComputedStyle(element);
-        const noOutline = style.outlineStyle === 'none' || style.outlineWidth === '0px';
-        const hasShadow = style.boxShadow !== 'none';
-        return !noOutline || hasShadow;
-      });
-      expect(visible, `${route} must show a visible focus indicator`).toBe(true);
+      expect(withoutIndicator, `${route} must show a visible focus indicator`).toEqual([]);
     }
   });
 
