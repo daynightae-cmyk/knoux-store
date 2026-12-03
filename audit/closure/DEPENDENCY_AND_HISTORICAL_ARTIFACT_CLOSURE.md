@@ -15,10 +15,10 @@ classified as blocked. No check was skipped and then reported as passed.
 | Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built, deployed and measured |
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
-| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured |
+| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured. Corrected since, and merged again as [#164](https://github.com/daynightae-cmyk/knoux-store/pull/164), [#165](https://github.com/daynightae-cmyk/knoux-store/pull/165), [#166](https://github.com/daynightae-cmyk/knoux-store/pull/166) and [#167](https://github.com/daynightae-cmyk/knoux-store/pull/167), each of them changing no product source. |
 | Production deployments | Every production deployment built from `main` since the verified merge commit carries the **same** `src/` tree object `339b5948…` — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV`, `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` and `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn`, all `READY` / `PROMOTED`. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count, over the whole deployment history rather than a window of it. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
-| Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
+| Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store`, `https://knoux-store-vv-f7a2799f.vercel.app`, `https://knoux-store-git-main-vv-f7a2799f.vercel.app` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
 | Advisory | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) — **fixed** 2026-12-03T06:05:20Z |
 | Dependabot alerts | 34 total, **34 fixed, 0 open** |
@@ -63,8 +63,9 @@ none by design.
 The assertion now checks each stop the keyboard actually reaches.
 
 The probe (`qa/probe-focus.mjs`) records every stop and its computed focus
-styles. Run against the **published** site on the final deployment, three
-runs on each of eight representative routes:
+styles. Run against the **published** site on the deployment the
+measurements were taken on, three runs on each of eight representative
+routes:
 
 | | |
 | --- | --- |
@@ -105,8 +106,9 @@ A page can be clean at rest and still be dirty mid-transition, so the
 responsive suite's single measurement is not the whole story. The
 transient probe (`qa/probe-overflow-transient.mjs`) installs its sampler
 before the first paint and records the document's geometry continuously.
-Run against the **published** site on the final deployment, three runs of
-six seconds at a 50 ms interval, 1280×800 on the mobile profile:
+Run against the **published** site on the deployment the measurements were
+taken on, three runs of six seconds at a 50 ms interval, 1280×800 on the
+mobile profile:
 
 | | |
 | --- | --- |
@@ -711,15 +713,15 @@ source, and it did.
 
 | Claim | How it is decided | Result |
 | --- | --- | --- |
-| `main` contains the verified merge commit | `git merge-base --is-ancestor` | `820170cb` contains `917bf51` |
+| `main` contains the verified merge commit | `git merge-base --is-ancestor` | the current `main` contains `917bf51` |
 | The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` on both |
 | Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` | **empty** |
 
-The merge added 2 755 lines across seven files — the report, three
-evidence files, the verifier and a `.gitignore` rule — and removed two
-unused imports. No product source, visual or behaviour changed.
+The first merge of this report added 2 755 lines across seven files — the
+report, three evidence files, the verifier and a `.gitignore` rule — and
+removed two unused imports. No product source, visual or behaviour changed.
 
-So the deployment in §6 still serves exactly the tree that the visual
+So the deployments in §6 still serve exactly the tree that the visual
 matrix, the browser suites and the production smoke measured. A later
 commit that moved `main` past `917bf51` without touching those paths
 would leave the evidence intact; a commit that touched them would not, and
@@ -950,7 +952,7 @@ to be a verifier.
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced, all PASS. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
+| Production smoke on the published site | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced, all PASS. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
 
 ---
 
