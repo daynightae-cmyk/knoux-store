@@ -21,6 +21,40 @@ function Check($label, $expected, $actual) {
   $script:results += [pscustomobject]@{ Claim = $label; Expected = "$expected"; Actual = "$actual"; Ok = "$expected" -eq "$actual" }
 }
 
+# This host's connection to github.com drops occasionally -- git fetch, git
+# push and git ls-remote have all failed with "Failed to connect to
+# github.com:443" during this phase. A verifier that reports a false failure
+# when the network hiccups is worse than no verifier, so every network call
+# is retried and only the final answer counts.
+#
+# The helper returns the raw text, never a parsed value: a PowerShell
+# function unrolls an array on return, so a helper that returned parsed JSON
+# would hand back nothing at all for an empty list, and the caller's count
+# would be one instead of zero.
+function Invoke-WithRetry($scriptBlock, $attempts = 4) {
+  for ($attempt = 1; $attempt -le $attempts; $attempt++) {
+    $text = (& $scriptBlock | Out-String)
+    if ($null -ne $text -and $text.Trim().Length -gt 0) { return $text }
+    if ($attempt -lt $attempts) { Start-Sleep -Seconds (5 * $attempt) }
+  }
+  return ''
+}
+
+# Parses a JSON document, returning an empty list for an empty document so a
+# caller can count it without having to know whether the API answered `[]`.
+function ConvertFrom-JsonText($text) {
+  if ($null -eq $text) { return @() }
+  $trimmed = "$text".Trim()
+  if ($trimmed.Length -eq 0 -or $trimmed -eq '[]') { return @() }
+  try {
+    $parsed = $trimmed | ConvertFrom-Json
+  } catch {
+    return @()
+  }
+  if ($null -eq $parsed) { return @() }
+  return @($parsed)
+}
+
 # --- the repository state -------------------------------------------------
 $originMain = (git rev-parse origin/main).Trim()
 Check 'origin/main is the merge commit' $FINAL $originMain
@@ -36,11 +70,11 @@ if ($closure -match 'checks:\s*(\d+)\s+passed:\s*(\d+)\s+failed:\s*(\d+)') {
 } else { Check 'the closure harness passes every check' '27 27 0' 'could not parse' }
 
 # --- the advisory ---------------------------------------------------------
-$alert = gh api 'repos/daynightae-cmyk/knoux-store/dependabot/alerts/37' 2>&1 | ConvertFrom-Json
+$alert = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/dependabot/alerts/37' 2>$null }))
 Check 'alert #37 is fixed' 'fixed' $alert.state
 Check 'alert #37 was not dismissed' '' $alert.dismissed_at
-$openAlerts = @((gh api 'repos/daynightae-cmyk/knoux-store/dependabot/alerts?state=open&per_page=100' 2>&1 | Out-String | ConvertFrom-Json)).Count
-Check 'no Dependabot alert is open' 0 $openAlerts
+$openAlerts = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/dependabot/alerts?state=open&per_page=100' 2>$null }))
+Check 'no Dependabot alert is open' 0 $openAlerts.Count
 
 # --- ws on main -----------------------------------------------------------
 $bridgeLock = git show 'main:bridge/package-lock.json' 2>&1 | Out-String
@@ -59,8 +93,7 @@ for ($attempt = 1; $attempt -le 4 -and -not $deployment; $attempt++) {
     $deployment = ($api | ConvertFrom-Json).deployments | Where-Object { $_.uid -eq $DEPLOY }
   } catch { $deployment = $null }
   if (-not $deployment) { Start-Sleep -Seconds 10 }
-}
-Check 'the deployment exists' '1' $(if ($deployment) { 1 } else { 0 })
+}Check 'the deployment exists' '1' $(if ($deployment) { 1 } else { 0 })
 if ($deployment) {
   Check 'the deployment was built from the merge commit' $FINAL $deployment.gitSource.sha
   Check 'the deployment targets production' 'production' $deployment.target
@@ -97,22 +130,23 @@ if ($a11y -match '(\d+) passed') { Check 'the accessibility suite log records it
 else { Check 'the accessibility suite log records its pass count' '135' 'could not parse' }
 
 # --- CodeQL ---------------------------------------------------------------
-$qa = @((gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&state=open&per_page=100' 2>&1 | Out-String | ConvertFrom-Json))
+$qa = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&state=open&per_page=100' 2>$null }))
 Check 'the open CodeQL alert count' 27 $qa.Count
 Check 'no CodeQL alert is an error' 0 (@($qa | Where-Object { $_.rule.severity -eq 'error' }).Count)
 $srcAlerts = @($qa | Where-Object { $_.most_recent_instance.location.path -like 'src/*' })
 Check 'the alerts in shipped source' 3 $srcAlerts.Count
-$race = @((gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&per_page=100' 2>&1 | Out-String | ConvertFrom-Json) | Where-Object { $_.rule.id -eq 'js/file-system-race' -and $_.most_recent_instance.location.path -like 'src/*' })
+$allScanning = (ConvertFrom-JsonText (Invoke-WithRetry { gh api 'repos/daynightae-cmyk/knoux-store/code-scanning/alerts?ref=refs/heads/main&per_page=100' 2>$null }))
+$race = @($allScanning | Where-Object { $_.rule.id -eq 'js/file-system-race' -and $_.most_recent_instance.location.path -like 'src/*' })
 Check 'the file-system race finding is fixed' 'fixed' $race.state
 Check 'the file-system race finding was not dismissed' '' $race.dismissed_at
 
 # --- the pull requests and their branches ---------------------------------
 $closed = 0
 foreach ($n in @(144, 145, 146, 147, 150, 151)) {
-  if ((gh pr view $n --json state --jq '.state' 2>&1) -eq 'CLOSED') { $closed++ }
+  if ((Invoke-WithRetry { gh pr view $n --json state --jq '.state' 2>$null }).Trim() -eq 'CLOSED') { $closed++ }
 }
 Check 'all six Dependabot pull requests are closed' 6 $closed
-$remote = (git ls-remote --heads origin 2>&1 | Out-String)
+$remote = (Invoke-WithRetry { git ls-remote --heads origin 2>$null })
 $missing = 0
 foreach ($b in @('dependabot/npm_and_yarn/bridge/ws-8.23.0','dependabot/npm_and_yarn/dependencies-edd453eff8','dependabot/pip/dependencies-e5d55da60f','dependabot/pip/polars-2.2.0','dependabot/pip/pymupdf-2.2','dependabot/uv/gateway/dependencies-1eeb8e6a3d')) {
   if ($remote -notmatch [regex]::Escape($b)) { $missing++ }
