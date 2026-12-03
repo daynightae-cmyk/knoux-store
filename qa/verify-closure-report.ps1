@@ -222,6 +222,12 @@ if ($reportDeployment2) {
 # the product source that was measured -- not the same contents, the same
 # git object. Landing a report advances main and builds a new deployment,
 # so the count of deployments grows; the property must not.
+#
+# Nothing here compares against a fixed number of deployments. The first
+# version said "at least three", and went stale the moment a fourth was
+# built -- the same counting mistake the report was corrected for. The
+# claims are stated as properties and the counts are read off the live
+# state.
 $allDeployments = @()
 for ($attempt = 1; $attempt -le 4 -and $allDeployments.Count -eq 0; $attempt++) {
   $list = npx vercel api '/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=50' 2>&1 | Out-String
@@ -249,7 +255,7 @@ foreach ($d in $descendants) {
   if ($tree -eq $verifiedSrc) { $carryingTheMeasuredTree++ }
   else { $wrongTree += $d.uid }
 }
-Check 'at least three production deployments have been built from main since the verified merge' 3 $descendants.Count
+Check 'production deployments have been built from main since the verified merge' 'true' $(if ($descendants.Count -ge 1) { 'true' } else { 'false' })
 Check 'every one of them carries the product source that was measured' 0 $wrongTree.Count
 Check 'the production deployments carrying the measured source' $descendants.Count $carryingTheMeasuredTree
 
@@ -278,6 +284,24 @@ Check 'every smoke measurement against the second report deployment is clean' 0 
 Check 'every anonymous read endpoint still refused after it' 10 (@($smoke3.refusals | Where-Object { $_.refused }).Count)
 Check 'the third smoke named the second report commit' $REPORT2_SHA $smoke3.expectedSha
 Check 'the third smoke measured the same route set' '12 2' "$(@($smoke3.routes).Count) $(@($smoke3.routes[0].viewports).Count)"
+$smoke4 = Get-Content 'qa/production/20261203-1337/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the third report deployment passed' 'PASS' $smoke4.verdict
+$bad4 = @($smoke4.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the third report deployment is clean' 0 $bad4.Count
+Check 'every anonymous read endpoint still refused after it either' 10 (@($smoke4.refusals | Where-Object { $_.refused }).Count)
+Check 'the fourth smoke measured the same route set' '12 2' "$(@($smoke4.routes).Count) $(@($smoke4.routes[0].viewports).Count)"
+# The fourth smoke names the commit it measured, and that commit carries the
+# product source that was measured.
+Check 'the fourth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke4.expectedSha)`:src" 2>$null).Trim()
+# And the four committed smokes name four different commits, each of which
+# carries that same source.
+$smokeShas = @(@($smoke.expectedSha), @($smoke2.expectedSha), @($smoke3.expectedSha), @($smoke4.expectedSha) | Sort-Object -Unique)
+Check 'the committed smokes measured four different commits' 4 $smokeShas.Count
+$smokeWrongTree = 0
+foreach ($sha in $smokeShas) {
+  if ((git rev-parse "$sha`:src" 2>$null | Out-String).Trim() -ne $verifiedSrc) { $smokeWrongTree++ }
+}
+Check 'every commit the smokes measured carries the measured source' 0 $smokeWrongTree
 
 # --- the focus-order probe ------------------------------------------------
 $focus = Get-Content 'qa/production/20261203-0554/focus-probe.json' -Raw | ConvertFrom-Json
