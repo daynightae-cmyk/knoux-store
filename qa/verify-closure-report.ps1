@@ -470,6 +470,30 @@ if ($verifyLog) {
   Check 'the merge commit gate passed 1260 tests twice' 2 'could not read the log'
 }
 
+# --- what the merge commit's own browser gate measured ---------------------
+# The three browser jobs and the visual matrix ran on the merge commit
+# itself, against a production build. Their logs are the evidence that
+# the shipped commit renders, does not overflow and passes accessibility
+# on every profile.
+$runLog = gh run view 47046026474 --log 2>$null | Out-String
+if ($runLog) {
+  $browserJobs = @(
+    @{ Label = 'desktop'; Passed = 827; Skipped = 15; Minutes = '32.7m' },
+    @{ Label = 'tablet'; Passed = 777; Skipped = 65; Minutes = '20.4m' },
+    @{ Label = 'mobile'; Passed = 780; Skipped = 62; Minutes = '30.4m' }
+  )
+  foreach ($job in $browserJobs) {
+    Check "the Browser ($($job.Label)) gate passed $($job.Passed) checks" 1 ([regex]::Matches($runLog, [regex]::Escape("$($job.Passed) passed ($($job.Minutes))"))).Count
+    Check "the Browser ($($job.Label)) gate skipped $($job.Skipped)" 1 ([regex]::Matches($runLog, [regex]::Escape("$($job.Skipped) skipped"))).Count
+  }
+  Check 'no browser job on the merge commit failed a check' 0 ([regex]::Matches($runLog, '\d+ failed')).Count
+  Check 'the merge commit gate captured all 408 visual records' 1 ([regex]::Matches($runLog, 'captured 408; overflow=0, pageErrors=0')).Count
+  Check 'every visual record the gate captured was a 200 with a matched stylesheet and no overflow' 408 ([regex]::Matches($runLog, 'HTTP200 CSS_PASS overflow=0')).Count
+} else {
+  Check 'the Browser (desktop) gate passed 827 checks' 1 'could not read the log'
+  Check 'the merge commit gate captured all 408 visual records' 1 'could not read the log'
+}
+
 # --- the report itself ----------------------------------------------------
 $report = 'audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md'
 Check 'the closure report exists' 1 $(if (Test-Path $report) { 1 } else { 0 })

@@ -534,6 +534,24 @@ own merge commit — none of them reach the browser bundle — and the CI
 browser jobs re-run the **whole** end-to-end suite against the final SHA
 and its production build. `qa/overflow/README.md` records that lineage.
 
+### 5.1a The same measurements, on the merge commit itself
+
+The local runs above are one machine. The merge commit's own gate is not:
+run `47046026474` executed on `917bf51`, against a production build, in
+CI. Its numbers:
+
+| Job | Result |
+| --- | --- |
+| Browser (desktop) | **827 passed**, 15 skipped, 0 failed, 32.7 m |
+| Browser (tablet) | **777 passed**, 65 skipped, 0 failed, 20.4 m |
+| Browser (mobile) | **780 passed**, 62 skipped, 0 failed, 30.4 m |
+| V4 exact-build visual matrix | **408 records** captured — `overflow=0, pageErrors=0`, and all 408 records `HTTP200 CSS_PASS overflow=0` |
+| Lint, types, build, tests, coverage, audit | 1260 tests passed, 0 failed, twice; 0 vulnerabilities in all three audits; stylesheet integrity PASS — 68 documents, 23 byte-matched stylesheets, 15 route families |
+
+Not one check failed on any profile, and the whole run's log contains no
+`N failed` line at all. This is the shipped commit measured, not a branch
+measured.
+
 ### 5.2 The required checks on the merged pull request
 
 `protect-main` requires seven checks, and the rule set is strict. All seven
@@ -682,7 +700,7 @@ contains — the verifier would say so rather than let the report go stale.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **152 claims, 152 passed, 0 failed**.
+currently reports **161 claims, 161 passed, 0 failed**.
 
 | Item | Classification | Why |
 | --- | --- | --- |
