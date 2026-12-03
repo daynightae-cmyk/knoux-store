@@ -94,8 +94,9 @@ export function AppsPage() {
   return (
     <div className={`dev-route ${operational.page} ${styles.page}`} data-reduced={reduced ? '' : undefined}>
       <header className={styles.masthead}>
-        <h1>Applications</h1>
-        <p>Inspect published products, open your local projects, and review workspace activity.</p>
+        <span className="dev-mini-label">APPS / APPLICATION HUB</span>
+        <h1>Application Hub</h1>
+        <p>Discover, launch, and manage KNOuX applications. Build, analyse, and operate across your engineering environment.</p>
       </header>
 
       <div className={styles.toolbar}>
@@ -124,8 +125,11 @@ export function AppsPage() {
         </div>
       </div>
 
-      <details className={styles.toolsDrawer}>
-      <summary>Workspace tools</summary>
+      {/* Reference 08 presents the orbital hub as the primary Application Hub
+          view, not a collapsed drawer. It opens by default; the orbit carries
+          the eight real build-tool stations around the particle core. */}
+      <details className={styles.toolsDrawer} open>
+      <summary>Application hub</summary>
       <nav className={styles.orbitStage} aria-label="Workspace tools">
         <svg className={styles.connectors} viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <ellipse cx="500" cy="312" rx="330" ry="128" stroke="#bb8ef2" strokeOpacity=".28" strokeWidth="1" strokeDasharray="3 5" transform="rotate(-7 500 312)" />

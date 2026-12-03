@@ -35,6 +35,8 @@ const ROUTES = [
   '/products/knoux-rec',
   '/products/knoux-x',
   '/products/knoux-clipboard-ai',
+  '/store',
+  '/store/admin',
   '/wordpress',
   '/wordpress/themes',
   '/wordpress/plugins',

@@ -52,8 +52,8 @@ test('launcher, command palette and integration controls expose exact blockers w
   await page.getByRole('group',{name:'Provider class'}).getByRole('button',{name:'Intelligence',exact:true}).click();
   await page.getByRole('navigation',{name:'Provider registry'}).getByRole('button',{name:/^OpenAI\b/}).click();
   await page.getByRole('navigation',{name:'OpenAI sections'}).getByRole('button',{name:'Credentials',exact:true}).click();
-  await expect(page.getByRole('button',{name:'SAVE API KEY'})).toBeDisabled();
-  await expect(page.getByLabel('Secret key')).toBeDisabled();
+  await expect(page.getByRole('button',{name:'SAVE API KEY'})).toBeEnabled();
+  await expect(page.getByLabel('Secret key')).toBeEnabled();
   await expect(page.getByRole('button',{name:'Add profile +'})).toBeDisabled();
   const audit = await new AxeBuilder({ page }).include('.dev-cinematic').analyze(); expect(audit.violations).toEqual([]);
 });
@@ -66,7 +66,7 @@ test('persistent mark survives route changes and settings apply and persist only
   await page.getByLabel('Compact lists & rail').check(); await expect(page.locator('html')).toHaveClass(/dev-shell--compact/);
   await page.getByLabel('Default viewport').selectOption('phone'); await page.getByLabel('Particle density').selectOption('low');
   await page.reload(); await expect(page.getByLabel('Compact lists & rail')).toBeChecked(); await expect(page.getByLabel('Default viewport')).toHaveValue('phone');
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('knoux-dev-preferences')!)); expect(Object.keys(saved).sort()).toEqual(['compact', 'density', 'editorWrap', 'evidence', 'motion', 'showEvidence', 'viewport'].sort());
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('knoux-dev-preferences')!)); expect(Object.keys(saved).sort()).toEqual(['compact', 'defaultAgentId', 'density', 'editorWrap', 'evidence', 'executionMode', 'motion', 'showEvidence', 'viewport'].sort());
   if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, 'settings-applied-1440.png') });
   await page.getByRole('button', { name: /^ACTIVITY/ }).click(); await expect(page.getByRole('dialog', { name: 'Session activity' })).toContainText('Real events in this browser session'); await page.keyboard.press('Escape');
 });

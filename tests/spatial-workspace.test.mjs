@@ -31,7 +31,10 @@ const types = load('src/lib/build/types.ts');
 const stages = load('src/lib/build/stages.ts');
 const spatial = load('src/lib/build/spatial.ts', { './types': types });
 const engineeringPlan = load('src/lib/build/engineering-plan.ts', { './generated-project-contract.ts': load('src/lib/build/generated-project-contract.ts') });
-const state = load('src/lib/build/workspace-state.ts', { './types': types, './spatial': spatial, './preferences': load('src/lib/build/preferences.ts'), './generator-state': load('src/lib/build/generator-state.ts'), './engineering-plan': engineeringPlan, './knoux-modes': load('src/lib/build/knoux-modes.ts', { './engineering-plan': engineeringPlan }) });
+// preferences.ts validates saved execution modes through the execution-mode module.
+const executionMode = load('src/lib/build/execution-mode.ts');
+const preferences = load('src/lib/build/preferences.ts', { './execution-mode': executionMode });
+const state = load('src/lib/build/workspace-state.ts', { './types': types, './spatial': spatial, './preferences': preferences, './generator-state': load('src/lib/build/generator-state.ts'), './engineering-plan': engineeringPlan, './knoux-modes': load('src/lib/build/knoux-modes.ts', { './engineering-plan': engineeringPlan }) });
 
 /* ------------------------------------------------------------- stage model */
 

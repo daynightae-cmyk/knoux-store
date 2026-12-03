@@ -25,17 +25,43 @@ export type BuildOwner =
   | { ok: false; response: Response };
 
 /**
+ * A browser write must carry this deployment's exact origin.
+ *
+ * `request.nextUrl.origin` is derived from the request host, not from the
+ * body or a caller-supplied header, so it cannot be asked to change. A missing
+ * Origin is refused too: a same-origin fetch always sends it, while a
+ * cross-site form post does not.
+ */
+export function isSameOrigin(request: NextRequest): boolean {
+  const origin = request.headers.get('origin');
+  return Boolean(origin) && origin === request.nextUrl.origin;
+}
+
+/**
  * Same-origin write guard plus owner identity.
  *
  * `unauthorizedMessage` keeps each route's exact 401 wording while the guard
- * and the owner lookup stay in one place.
+ * and the owner lookup stay in one place. Mutations pass `sameOrigin: true`:
+ * a browser session cookie must not be usable from another origin, and a
+ * cross-site form post can carry the cookie without carrying this origin.
  */
 export async function authorizeBuildOwner(
   request: NextRequest,
   unauthorizedMessage: string,
+  options: { sameOrigin?: boolean } = {},
 ): Promise<BuildOwner> {
   const denied = await guardBuildApi(request, { scope: 'write' });
   if (denied) return { ok: false, response: denied };
+
+  if (options.sameOrigin && !isSameOrigin(request)) {
+    return {
+      ok: false,
+      response: NextResponse.json(
+        { error: 'cross-origin-denied', message: 'This write must be same-origin.' },
+        { status: 403, headers: { 'cache-control': 'no-store' } },
+      ),
+    };
+  }
 
   const ownerId = await resolveBuildOwnerId();
   if (!ownerId) {

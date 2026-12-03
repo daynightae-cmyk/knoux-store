@@ -16,7 +16,6 @@ import { cueAtmosphere } from '@/components/build/dev/living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { WordPressCosmicMark } from '../WordPressCosmicMark';
-import studioStyles from '../WordPressStudio.module.css';
 import s from './journeys.module.css';
 
 const STYLES = [
@@ -35,7 +34,6 @@ const PAGES = ['Home', 'Products', 'Category', 'About', 'Contact'] as const;
 const MODULES = ['Hero', 'Banner', 'Products', 'Features', 'Testimonials', 'CTA'] as const;
 
 const STORAGE_KEY = 'knoux-wp-identity-draft';
-type Panel = 'brand' | 'structure' | 'inspector';
 
 export type Draft = {
   name: string; tagline: string; style: (typeof STYLES)[number]['id'];
@@ -108,9 +106,7 @@ export function SiteIdentity() {
   // read after mount so hydration always agrees (same pattern as the studio's
   // intent handoff).
   const [draft, setDraft] = useState<Draft>(DEFAULT_DRAFT);
-  const [panel, setPanel] = useState<Panel>('brand');
   const [saveState, setSaveState] = useState<'idle' | 'saved' | 'invalid' | 'unavailable'>('idle');
-  const dialog = useRef<HTMLDialogElement>(null);
   const nameField = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -128,16 +124,10 @@ export function SiteIdentity() {
     saveIdentityDraft(next);
   }
 
-  function openPanel(selected: Panel) {
-    setPanel(selected);
-    dialog.current?.showModal();
-  }
-
   function saveDraft() {
     const name = draft.name.trim();
     if (!name) {
       setSaveState('invalid');
-      openPanel('brand');
       window.requestAnimationFrame(() => nameField.current?.focus());
       return;
     }
@@ -178,135 +168,124 @@ export function SiteIdentity() {
   const toggleIn = (list: string[], value: string) =>
     list.includes(value) ? list.filter((entry) => entry !== value) : [...list, value];
 
-  const panelTitle = panel === 'brand' ? t('Brand Controls', 'ضوابط العلامة')
-    : panel === 'structure' ? t('Page Structure', 'بنية الصفحات')
-    : t('Inspector', 'الفاحص');
-
   return (
     <section className={s.identityJourney} aria-label={t('Site Identity Setup')}>
       <div className={s.identityToolbar}>
-        <div role="group" aria-label={t('Identity controls', 'أدوات الهوية')}>
-          <button type="button" onClick={() => openPanel('brand')}>{t('Brand Controls', 'ضوابط العلامة')}</button>
-          <button type="button" onClick={() => openPanel('structure')}>{t('Page Structure', 'بنية الصفحات')}</button>
-          <button type="button" onClick={() => openPanel('inspector')}>{t('Inspector', 'الفاحص')}</button>
-        </div>
-        <button type="button" className={s.primaryAction} onClick={saveDraft}>{t('Save draft', 'احفظ المسودة')}</button>
-        {saveState === 'saved' && <span role="status">{t('Identity draft saved in this tab.', 'تم حفظ مسودة الهوية في هذا التبويب.')}</span>}
-        {saveState === 'unavailable' && <span role="alert">{t('Browser storage is unavailable. Your changes are still in this preview.', 'تخزين المتصفح غير متاح. التعديلات ما زالت ظاهرة في المعاينة.')}</span>}
-      </div>
-
-      <div className={s.identityStage}>
-        <div
-          className={s.identityPreview}
-          data-placement={draft.placement}
-          style={{
-            ['--id-primary' as string]: HEX.test(draft.primary) ? draft.primary : '#a855f7',
-            ['--id-secondary' as string]: HEX.test(draft.secondary) ? draft.secondary : '#d8b4fe',
-            ['--id-backdrop' as string]: HEX.test(draft.backdrop) ? draft.backdrop : '#0b0716',
-            ['--id-heading-font' as string]: headingFont.stack,
-            ['--id-body-font' as string]: bodyFont.stack,
-            ['--id-tracking' as string]: style.tracking,
-            ['--id-weight' as string]: style.weight,
-          }}
-        >
-          <div className={s.frameChrome} aria-hidden="true"><i /><i /><i /><span>{displayName} · {t(draft.activePage)}</span></div>
-          <nav className={s.identityPageNav} aria-label={t('Preview pages', 'صفحات المعاينة')}>
-            {draft.pages.map((page) => (
-              <button key={page} type="button" aria-current={draft.activePage === page ? 'page' : undefined}
-                onClick={() => { if (draft.activePage !== page) patch({ activePage: page }, 'confirm'); }}>{t(page)}</button>
-            ))}
-          </nav>
-          <div className={s.previewBody}>
-            <span className={s.previewOrbit} aria-hidden="true" />
-            <span className={s.previewOrbitB} aria-hidden="true" />
-            {draft.modules.includes('Hero') && <WordPressCosmicMark className={s.previewMark} label={t('KNOuX mark placement preview')} />}
-            <p className={s.previewName}>{displayName}</p>
-            <p className={s.previewTagline}>{displayTagline}</p>
-            <span className={s.previewHorizon} aria-hidden="true" />
-          </div>
-          {draft.modules.some((module) => module !== 'Hero') && (
-            <ul className={s.identityModulePreview} aria-label={t('Modules in the draft', 'وحدات المسودة')}>
-              {draft.modules.filter((module) => module !== 'Hero').map((module) => <li key={module}>{t(module)}</li>)}
-            </ul>
-          )}
+        <p className={s.identityMode}>{t('Draft controls, canvas and inspector stay in view.', 'تبقى الضوابط واللوحة والفاحص في العرض.')}</p>
+        <div className={s.identitySave}>
+          <button type="button" className={s.primaryAction} onClick={saveDraft}>{t('Save draft', 'احفظ المسودة')}</button>
+          {saveState === 'saved' && <span role="status">{t('Identity draft saved in this tab.', 'تم حفظ مسودة الهوية في هذا التبويب.')}</span>}
+          {saveState === 'unavailable' && <span role="alert">{t('Browser storage is unavailable. Your changes are still in this preview.', 'تخزين المتصفح غير متاح. التعديلات ما زالت ظاهرة في المعاينة.')}</span>}
         </div>
       </div>
 
-      <dialog ref={dialog} className={studioStyles.contextPanel} aria-labelledby="identity-panel-title">
-        <header>
-          <h3 id="identity-panel-title">{panelTitle}</h3>
-          <button type="button" onClick={() => dialog.current?.close()}>{t('Close', 'إغلاق')}</button>
-        </header>
-        {panel === 'brand' && (
-          <div className={s.identityControls}>
-            <div className={s.panel}>
-              <h3 className={s.panelTitle}>{t('Brand Controls', 'ضوابط العلامة')}</h3>
-              <label className={s.fieldLabel} htmlFor="identity-name">{t('Brand name', 'اسم العلامة')}</label>
-              <input ref={nameField} id="identity-name" aria-invalid={saveState === 'invalid' || undefined} aria-describedby={saveState === 'invalid' ? 'identity-name-error' : undefined} className={s.textField} type="text" value={draft.name} maxLength={40}
-                placeholder="KNOuX Store" onChange={(event) => patch({ name: event.target.value })} />
-              {saveState === 'invalid' && <p id="identity-name-error" role="alert">{t('Enter a brand name to save the draft.', 'اكتب اسم العلامة لحفظ المسودة.')}</p>}
-              <label className={s.fieldLabel} htmlFor="identity-tagline">{t('Tagline', 'الشعار الفرعي')}</label>
-              <input id="identity-tagline" className={s.textField} type="text" value={draft.tagline} maxLength={60}
-                placeholder={t('Digital Headquarters', 'المقر الرقمي')} onChange={(event) => patch({ tagline: event.target.value })} />
-              <span className={s.fieldLabel}>{t('Brand style', 'طراز العلامة')}</span>
-              <div className={s.segmented} role="group" aria-label={t('Brand style')}>
-                {STYLES.map((entry) => (
-                  <button key={entry.id} type="button" aria-pressed={draft.style === entry.id}
-                    onClick={() => patch({ style: entry.id }, 'confirm')}>
-                    {t(entry.en, entry.ar)}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className={s.panel}>
-              <h3 className={s.panelTitle}>{t('Logo Placement', 'موضع الشعار')}</h3>
-              <div className={s.segmented} role="group" aria-label={t('Logo placement')}>
-                {(['start', 'center', 'end'] as const).map((placement) => (
-                  <button key={placement} type="button" aria-pressed={draft.placement === placement}
-                    onClick={() => patch({ placement }, 'confirm')}>
-                    {t(placement === 'start' ? 'Leading' : placement === 'end' ? 'Trailing' : 'Centered',
-                      placement === 'start' ? 'بداية' : placement === 'end' ? 'نهاية' : 'وسط')}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className={s.panel}>
-              <h3 className={s.panelTitle}>{t('Typography', 'الخطوط')}</h3>
-              <label className={s.fieldLabel} htmlFor="identity-heading-font">{t('Headings', 'العناوين')}</label>
-              <select id="identity-heading-font" className={s.themeSelect} value={draft.headingFont}
-                onChange={(event) => patch({ headingFont: event.target.value as Draft['headingFont'] }, 'confirm')}>
-                {FONTS.map((font) => <option key={font.id} value={font.id}>{font.label}</option>)}
-              </select>
-              <span className={s.fontSpecimen} style={{ fontFamily: headingFont.stack }} aria-hidden="true">Aa</span>
-              <label className={s.fieldLabel} htmlFor="identity-body-font">{t('Body text', 'النص')}</label>
-              <select id="identity-body-font" className={s.themeSelect} value={draft.bodyFont}
-                onChange={(event) => patch({ bodyFont: event.target.value as Draft['bodyFont'] }, 'confirm')}>
-                {FONTS.map((font) => <option key={font.id} value={font.id}>{font.label}</option>)}
-              </select>
-              <span className={s.fontSpecimen} style={{ fontFamily: bodyFont.stack }} aria-hidden="true">Aa</span>
-            </div>
-
-            <div className={s.panel}>
-              <h3 className={s.panelTitle}>{t('Color Controls', 'الألوان')}</h3>
-              <div className={s.colorRow}>
-                {([
-                  ['primary', t('Primary', 'أساسي')],
-                  ['secondary', t('Secondary', 'ثانوي')],
-                  ['backdrop', t('Background', 'الخلفية')],
-                ] as const).map(([key, label]) => (
-                  <label key={key} className={s.colorField}>
-                    <span>{label}</span>
-                    <input type="color" value={draft[key]} onChange={(event) => patch({ [key]: event.target.value })} />
-                    <code>{draft[key].toUpperCase()}</code>
-                  </label>
-                ))}
-              </div>
+      <div className={s.identityGrid}>
+        <div className={s.identityRail} role="group" aria-label={t('Identity controls', 'أدوات الهوية')}>
+          <div className={s.panel}>
+            <h3 className={s.panelTitle}>{t('Brand Controls', 'ضوابط العلامة')}</h3>
+            <label className={s.fieldLabel} htmlFor="identity-name">{t('Brand name', 'اسم العلامة')}</label>
+            <input ref={nameField} id="identity-name" aria-invalid={saveState === 'invalid' || undefined} aria-describedby={saveState === 'invalid' ? 'identity-name-error' : undefined} className={s.textField} type="text" value={draft.name} maxLength={40}
+              placeholder="KNOuX Store" onChange={(event) => patch({ name: event.target.value })} />
+            {saveState === 'invalid' && <p id="identity-name-error" role="alert">{t('Enter a brand name to save the draft.', 'اكتب اسم العلامة لحفظ المسودة.')}</p>}
+            <label className={s.fieldLabel} htmlFor="identity-tagline">{t('Tagline', 'الشعار الفرعي')}</label>
+            <input id="identity-tagline" className={s.textField} type="text" value={draft.tagline} maxLength={60}
+              placeholder={t('Digital Headquarters', 'المقر الرقمي')} onChange={(event) => patch({ tagline: event.target.value })} />
+            <span className={s.fieldLabel}>{t('Brand style', 'طراز العلامة')}</span>
+            <div className={s.segmented} role="group" aria-label={t('Brand style')}>
+              {STYLES.map((entry) => (
+                <button key={entry.id} type="button" aria-pressed={draft.style === entry.id}
+                  onClick={() => patch({ style: entry.id }, 'confirm')}>
+                  {t(entry.en, entry.ar)}
+                </button>
+              ))}
             </div>
           </div>
-        )}
-        {panel === 'structure' && (
+
+          <div className={s.panel}>
+            <h3 className={s.panelTitle}>{t('Logo Placement', 'موضع الشعار')}</h3>
+            <div className={s.segmented} role="group" aria-label={t('Logo placement')}>
+              {(['start', 'center', 'end'] as const).map((placement) => (
+                <button key={placement} type="button" aria-pressed={draft.placement === placement}
+                  onClick={() => patch({ placement }, 'confirm')}>
+                  {t(placement === 'start' ? 'Leading' : placement === 'end' ? 'Trailing' : 'Centered',
+                    placement === 'start' ? 'بداية' : placement === 'end' ? 'نهاية' : 'وسط')}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className={s.panel}>
+            <h3 className={s.panelTitle}>{t('Typography', 'الخطوط')}</h3>
+            <label className={s.fieldLabel} htmlFor="identity-heading-font">{t('Headings', 'العناوين')}</label>
+            <select id="identity-heading-font" className={s.themeSelect} value={draft.headingFont}
+              onChange={(event) => patch({ headingFont: event.target.value as Draft['headingFont'] }, 'confirm')}>
+              {FONTS.map((font) => <option key={font.id} value={font.id}>{font.label}</option>)}
+            </select>
+            <span className={s.fontSpecimen} style={{ fontFamily: headingFont.stack }} aria-hidden="true">Aa</span>
+            <label className={s.fieldLabel} htmlFor="identity-body-font">{t('Body text', 'النص')}</label>
+            <select id="identity-body-font" className={s.themeSelect} value={draft.bodyFont}
+              onChange={(event) => patch({ bodyFont: event.target.value as Draft['bodyFont'] }, 'confirm')}>
+              {FONTS.map((font) => <option key={font.id} value={font.id}>{font.label}</option>)}
+            </select>
+            <span className={s.fontSpecimen} style={{ fontFamily: bodyFont.stack }} aria-hidden="true">Aa</span>
+          </div>
+
+          <div className={s.panel}>
+            <h3 className={s.panelTitle}>{t('Color Controls', 'الألوان')}</h3>
+            <div className={s.colorRow}>
+              {([
+                ['primary', t('Primary', 'أساسي')],
+                ['secondary', t('Secondary', 'ثانوي')],
+                ['backdrop', t('Background', 'الخلفية')],
+              ] as const).map(([key, label]) => (
+                <label key={key} className={s.colorField}>
+                  <span>{label}</span>
+                  <input type="color" value={draft[key]} onChange={(event) => patch({ [key]: event.target.value })} />
+                  <code>{draft[key].toUpperCase()}</code>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className={s.identityCanvasColumn}>
+          <div className={s.identityStage}>
+            <div
+              className={s.identityPreview}
+              data-placement={draft.placement}
+              style={{
+                ['--id-primary' as string]: HEX.test(draft.primary) ? draft.primary : '#a855f7',
+                ['--id-secondary' as string]: HEX.test(draft.secondary) ? draft.secondary : '#d8b4fe',
+                ['--id-backdrop' as string]: HEX.test(draft.backdrop) ? draft.backdrop : '#0b0716',
+                ['--id-heading-font' as string]: headingFont.stack,
+                ['--id-body-font' as string]: bodyFont.stack,
+                ['--id-tracking' as string]: style.tracking,
+                ['--id-weight' as string]: style.weight,
+              }}
+            >
+              <div className={s.frameChrome} aria-hidden="true"><i /><i /><i /><span>{displayName} · {t(draft.activePage)}</span></div>
+              <nav className={s.identityPageNav} aria-label={t('Preview pages', 'صفحات المعاينة')}>
+                {draft.pages.map((page) => (
+                  <button key={page} type="button" aria-current={draft.activePage === page ? 'page' : undefined}
+                    onClick={() => { if (draft.activePage !== page) patch({ activePage: page }, 'confirm'); }}>{t(page)}</button>
+                ))}
+              </nav>
+              <div className={s.previewBody}>
+                <span className={s.previewOrbit} aria-hidden="true" />
+                <span className={s.previewOrbitB} aria-hidden="true" />
+                {draft.modules.includes('Hero') && <WordPressCosmicMark className={s.previewMark} label={t('KNOuX mark placement preview')} />}
+                <p className={s.previewName}>{displayName}</p>
+                <p className={s.previewTagline}>{displayTagline}</p>
+                <span className={s.previewHorizon} aria-hidden="true" />
+              </div>
+              {draft.modules.some((module) => module !== 'Hero') && (
+                <ul className={s.identityModulePreview} aria-label={t('Modules in the draft', 'وحدات المسودة')}>
+                  {draft.modules.filter((module) => module !== 'Hero').map((module) => <li key={module}>{t(module)}</li>)}
+                </ul>
+              )}
+            </div>
+          </div>
+
           <div className={s.identityBottom}>
             <div className={s.panel}>
               <h3 className={s.panelTitle}>{t('Page Structure', 'هيكل الصفحات')}</h3>
@@ -331,29 +310,28 @@ export function SiteIdentity() {
               </div>
             </div>
           </div>
-        )}
-        {panel === 'inspector' && (
-          <aside className={`${s.panel} ${s.inspector}`} aria-label={t('Identity inspector')}>
-            <h3 className={s.panelTitle}>{t('Inspector', 'الفاحص')}</h3>
-            <ul className={s.breakpoints}>
-              <li><span>{t('Style', 'الطراز')}</span><b>{t(style.en, style.ar)}</b></li>
-              <li><span>{t('Tracking', 'التباعد')}</span><b>{style.tracking}</b></li>
-              <li><span>{t('Placement', 'الموضع')}</span><b>{draft.placement}</b></li>
-              <li><span>{t('Pages', 'الصفحات')}</span><b>{draft.pages.length}</b></li>
-              <li><span>{t('Modules', 'الوحدات')}</span><b>{draft.modules.length}</b></li>
-              <li><span>{t('Draft', 'المسودة')}</span><b>{t('This tab only', 'هذا التبويب فقط')}</b></li>
-            </ul>
-            <div className={s.actions}>
-              <a className={s.primaryAction} href={requestHref} onClick={() => cueAtmosphere('success')}>
-                {t('Request this identity', 'اطلب هذه الهوية')} →
-              </a>
-            </div>
-            <p className={s.boundary}>
-              {t('A live draft, stored only in this tab. Nothing is published from the studio — KNOuX implements the identity after scope is agreed.', 'مسودة حية محفوظة في هذا التبويب فقط. لا يُنشر شيء من الاستوديو — تنفّذ KNOuX الهوية بعد الاتفاق على النطاق.')}
-            </p>
-          </aside>
-        )}
-      </dialog>
+        </div>
+
+        <aside className={`${s.panel} ${s.inspector}`} aria-label={t('Identity inspector', 'فاحص الهوية')}>
+          <h3 className={s.panelTitle}>{t('Inspector', 'الفاحص')}</h3>
+          <ul className={s.breakpoints}>
+            <li><span>{t('Style', 'الطراز')}</span><b>{t(style.en, style.ar)}</b></li>
+            <li><span>{t('Tracking', 'التباعد')}</span><b>{style.tracking}</b></li>
+            <li><span>{t('Placement', 'الموضع')}</span><b>{draft.placement}</b></li>
+            <li><span>{t('Pages', 'الصفحات')}</span><b>{draft.pages.length}</b></li>
+            <li><span>{t('Modules', 'الوحدات')}</span><b>{draft.modules.length}</b></li>
+            <li><span>{t('Draft', 'المسودة')}</span><b>{t('This tab only', 'هذا التبويب فقط')}</b></li>
+          </ul>
+          <div className={s.actions}>
+            <a className={s.primaryAction} href={requestHref} onClick={() => cueAtmosphere('success')}>
+              {t('Request this identity', 'اطلب هذه الهوية')} →
+            </a>
+          </div>
+          <p className={s.boundary}>
+            {t('A live draft, stored only in this tab. Nothing is published from the studio — KNOuX implements the identity after scope is agreed.', 'مسودة حية محفوظة في هذا التبويب فقط. لا يُنشر شيء من الاستوديو — تنفّذ KNOuX الهوية بعد الاتفاق على النطاق.')}
+          </p>
+        </aside>
+      </div>
     </section>
   );
 }

@@ -34,7 +34,9 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ operationId: string }> },
 ) {
-  const owner = await authorizeBuildOwner(request, 'Sign in to stop generated projects.');
+  const owner = await authorizeBuildOwner(request, 'Sign in to stop generated projects.', {
+    sameOrigin: true,
+  });
   if (!owner.ok) return owner.response;
 
   const operationId = await resolveOperationId(params);
@@ -49,7 +51,9 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ operationId: string }> },
 ) {
-  const owner = await authorizeBuildOwner(request, 'Sign in to cancel deployments.');
+  const owner = await authorizeBuildOwner(request, 'Sign in to cancel deployments.', {
+    sameOrigin: true,
+  });
   if (!owner.ok) return owner.response;
 
   const operationId = await resolveOperationId(params);

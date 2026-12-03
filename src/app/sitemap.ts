@@ -10,6 +10,7 @@ const ORIGIN = 'https://knoux.store';
 const PRIORITY: Record<string, number> = {
   '/': 1,
   '/products': 0.9,
+  '/store': 0.88,
   '/solutions': 0.85,
   '/build': 0.85,
   '/signal': 0.82,
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '/',
     '/products',
+    '/store',
     '/software/kx-private-vpn',
     '/docs/kx-private-vpn',
     '/legal/kx-private-vpn/privacy',
