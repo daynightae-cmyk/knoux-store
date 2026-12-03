@@ -16,7 +16,7 @@ classified as blocked. No check was skipped and then reported as passed.
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
 | This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured. Corrected since, and merged again as [#164](https://github.com/daynightae-cmyk/knoux-store/pull/164), [#165](https://github.com/daynightae-cmyk/knoux-store/pull/165), [#166](https://github.com/daynightae-cmyk/knoux-store/pull/166) and [#167](https://github.com/daynightae-cmyk/knoux-store/pull/167), each of them changing no product source. |
-| Production deployments | Every production deployment built from `main` since the verified merge commit carries the **same** `src/` tree object `339b5948…` — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV`, `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` and `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn`, all `READY` / `PROMOTED`. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count, over the whole deployment history rather than a window of it. |
+| Production deployments | The deployments this phase produced — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV`, `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` and `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn` — all carry the **same** `src/` tree object `339b5948…`, all `READY` / `PROMOTED`, and so does every production deployment built from `main` since the verified merge commit. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count, over the whole deployment history rather than a window of it. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store`, `https://knoux-store-vv-f7a2799f.vercel.app`, `https://knoux-store-git-main-vv-f7a2799f.vercel.app` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
@@ -781,18 +781,26 @@ the counts are read off the live state.
 
 An earlier version of the verifier asked the Vercel API for the fifty most
 recent deployments and treated that window as the project's history. It was
-not: the project has **387 deployments**, of which **34 are production**, and
-that window contained 9 of the 34. The window happened to contain the
-recent ones because the API answers newest first, so the property it
-checked was checked correctly by luck.
+not: the project's history runs to several hundred deployments, of which
+**34** were production when this was found on 2026-12-03, and the window
+held **9** of those 34. The window happened to contain the recent ones
+because the API answers newest first, so the property it checked was
+checked correctly by luck.
 
 The inventory is now paged to the end of the history. The API stops offering
 a next cursor when there is nothing left, and the verifier fails if it
 never gets there or if a deployment is listed twice. Every production
-deployment in the project's history is now classified: **29** are older than
-`917bf51` and carry older product source on purpose — they are the history,
-excluded by ancestry rather than by counting — and **5** are covered by the
-property.
+deployment in the project's history is classified: those older than
+`917bf51` carry older product source on purpose — they are the history,
+excluded by ancestry rather than by counting — and every one that descends
+from it is covered by the property.
+
+The two groups are counted live on every run and printed by the verifier as
+evidence; this report does not write their number down as a threshold. On
+2026-12-03 that run read 34 production deployments, 29 of them older than
+the baseline and 5 covered by it. A deployment built since then changes
+those figures and nothing else — the claims are properties, so the next
+deployment is covered without an edit to this report or to the verifier.
 
 #### 6.0.2 Nothing is cleared by omission
 
@@ -952,7 +960,7 @@ to be a verifier.
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the published site | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced, all PASS. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
+| Production smoke on the published site | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced up to this report's date, all PASS. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
 
 ---
 

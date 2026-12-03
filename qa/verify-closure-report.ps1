@@ -348,6 +348,14 @@ try {
 } catch { $invariant = $null }
 if ($invariant) {
   foreach ($claim in $invariant.claims) { Check $claim.label $claim.expected $claim.actual }
+  # The counts are printed as evidence, never as a threshold. A deployment
+  # built after this report was written changes these numbers and must not
+  # change a single claim -- that is the whole point of stating the
+  # property instead of the tally.
+  Write-Output ("  info  this run read {0} deployments, {1} of them production, {2} covered by the invariant, {3} history, {4} uncovered, {5} uninspectable, {6} carrying the wrong source" -f
+    $invariant.counts.deployments, $invariant.counts.production, $invariant.counts.covered,
+    $invariant.counts.history, $invariant.counts.uncovered, $invariant.counts.uninspectable,
+    $invariant.counts.wrongSource)
 } else {
   Check 'the deployment invariant program produced a result' 'true' 'false'
 }
