@@ -38,7 +38,7 @@
 //      in the report that quotes it.
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 
 const ROOT = process.cwd();
@@ -277,6 +277,14 @@ const main = () => {
       `history: ${counts.history}   uncovered: ${counts.uncovered}   uninspectable: ${counts.uninspectable}   ` +
       `wrong source: ${counts.wrongSource}`,
   );
+
+  // The result is written to a file as well as printed, so that a caller
+  // which has to turn the decision into its own claims -- the report
+  // verifier -- reads a document rather than scraping prose.
+  const out = argument('--out');
+  if (out) {
+    writeFileSync(out, `${JSON.stringify(result, null, 2)}\n`, 'utf8');
+  }
   if (flag('--json')) {
     console.log(JSON.stringify(result, null, 2));
   }

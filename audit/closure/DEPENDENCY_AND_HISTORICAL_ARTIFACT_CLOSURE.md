@@ -16,7 +16,7 @@ classified as blocked. No check was skipped and then reported as passed.
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
 | This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured |
-| Production deployments | Every production deployment built from `main` since the verified merge commit carries the **same** `src/` tree object `339b5948…` — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` and `dpl_3XM9phLLJW7FaM813C6kANvMHv7K`, all `READY` / `PROMOTED`. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count. |
+| Production deployments | Every production deployment built from `main` since the verified merge commit carries the **same** `src/` tree object `339b5948…` — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV`, `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` and `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn`, all `READY` / `PROMOTED`. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count, over the whole deployment history rather than a window of it. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
@@ -585,6 +585,8 @@ executor's peak memory. The security property is unchanged.
 | Route matrix at `19d1516` and at `7777c37` | 126 records each, every route HTTP 200, max overflow 0 px, 0 offenders |
 | `scripts/signal/dependency_probe.py`, both requirement sets | all checks pass |
 | `qa/verify-dependency-closure.mjs --ref main` | **27 / 27** — against `origin/main` before the merge it was 0 / 27 |
+| `node --test tests/deployment-invariant.test.mjs` | **11 / 11** — the source-integrity decision, against a throwaway repository built for the purpose |
+| `qa/verify-closure-negative.tests.ps1` | **3 / 3** — the real inventory passes, and the verifier fails on a wrong-source and on an uninspectable deployment (§6.0.3) |
 
 The two local suites were run at `94e3dda`. **Six** commits landed after it
 on the branch's first-parent path, and none of them can change what those
@@ -730,15 +732,15 @@ the verifier would say so.
 Every deployment this project has built from `main` since the verified merge
 commit is the same product.
 
-| | Measured | First report merge | Second report merge | Third report merge |
-| --- | --- | --- | --- | --- |
-| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` | `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` | `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` |
-| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` | `06376bb5c40fd671b4e428eda58e31c48ebd7018` | `a604abb57deec1c91cfe057aed06e390e449f9d5` |
-| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` |
-| Target | `production` | `production` | `production` | `production` |
-| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
-| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z | 2026-12-03T12:37:07Z | 2026-12-03T13:37:29Z |
-| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | **the same object** | **the same object** | **the same object** |
+| | Measured | First report merge | Second report merge | Third report merge | Fourth report merge |
+| --- | --- | --- | --- | --- | --- |
+| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` | `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` | `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` | `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn` |
+| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` | `06376bb5c40fd671b4e428eda58e31c48ebd7018` | `a604abb57deec1c91cfe057aed06e390e449f9d5` | `8734c88f19e2a764d1cede18804a409331ce285b` |
+| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` |
+| Target | `production` | `production` | `production` | `production` | `production` |
+| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
+| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z | 2026-12-03T12:37:07Z | 2026-12-03T13:37:29Z | 2026-12-03T14:41:57Z |
+| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | **the same object** | **the same object** | **the same object** | **the same object** |
 
 All of them carry the same five aliases: `https://knoux.store`,
 `https://knoux-store.vercel.app`, `https://www.knoux.store`,
@@ -773,9 +775,66 @@ fourth was built — the same counting mistake, one level down, in the thing
 that was supposed to prevent it. The claims are stated as properties and
 the counts are read off the live state.
 
-The project also has **six older production deployments**, from before
-`917bf51`. They carry older product source on purpose — they are the
-history, and the verifier excludes them by ancestry rather than by counting.
+#### 6.0.1 The inventory is read to the end, not sampled
+
+An earlier version of the verifier asked the Vercel API for the fifty most
+recent deployments and treated that window as the project's history. It was
+not: the project has **387 deployments**, of which **34 are production**, and
+that window contained 9 of the 34. The window happened to contain the
+recent ones because the API answers newest first, so the property it
+checked was checked correctly by luck.
+
+The inventory is now paged to the end of the history. The API stops offering
+a next cursor when there is nothing left, and the verifier fails if it
+never gets there or if a deployment is listed twice. Every production
+deployment in the project's history is now classified: **29** are older than
+`917bf51` and carry older product source on purpose — they are the history,
+excluded by ancestry rather than by counting — and **5** are covered by the
+property.
+
+#### 6.0.2 Nothing is cleared by omission
+
+The earlier verifier dropped any deployment whose commit was missing from
+the local clone, because `git merge-base --is-ancestor` fails for an
+unknown commit and for a known non-descendant alike, and the two failures
+were treated as the same answer. They are not: one means "not covered", the
+other means "cannot tell". A deployment nobody can inspect was therefore
+silently cleared and the check still passed.
+
+Now a deployment whose commit cannot be inspected — even after asking the
+remote for it — **fails** the check. The decision lives in
+`qa/verify-deployment-invariant.mjs`, which takes the inventory as input
+precisely so that it can be tested against an inventory that has been
+deliberately broken.
+
+#### 6.0.3 The verifier has been shown to fail
+
+A verifier that has never been shown to fail is not known to be a verifier.
+`qa/verify-closure-negative.tests.ps1` takes the live inventory, breaks it
+twice, and runs the whole report verifier against each broken copy:
+
+| Inventory | Expected | Result |
+| --- | --- | --- |
+| The real one | passes | **264 claims, 264 passed, 0 failed**, exit 0 |
+| One deployment carrying a different `src/` tree | fails | **1 claim failed** — *every covered production deployment carries the measured source*, exit 1 |
+| One deployment whose commit does not exist | fails | **1 claim failed** — *every production deployment's commit could be inspected*, exit 1 |
+
+Only the claim under test fails in each case; the timestamps of the broken
+deployments are set so that they do not displace the promoted deployment
+and fail two claims instead of one.
+
+The wrong-source case needed a commit that contains `917bf51` and carries a
+different `src/` tree. The repository has **30** commits that descend from
+`917bf51` and every one of them carries the same `src/` tree — the report
+merges changed no product source — so the test builds one with
+`git commit-tree`: an object with the baseline as its parent and an older
+commit's content as its tree. That creates an object and **no ref**: no
+branch, tag, index or working-tree file is touched, nothing in the
+project's history changes, and the object is unreferenced.
+
+`tests/deployment-invariant.test.mjs` proves the same decision in CI,
+against a throwaway git repository built for the purpose, with no network
+and no dependency on this project's history.
 
 ### 6.1 The production smoke test
 
@@ -787,21 +846,37 @@ every measurement.
 
 It has been run against every deployment in the table above:
 
-| | Run 1 | Run 2 | Run 3 | Run 4 |
-| --- | --- | --- | --- | --- |
-| Expected commit | `917bf510` | `820170cb` | `06376bb5` | `a604abb` |
-| Base | `https://knoux-store.vercel.app` | the same | the same | the same |
-| Routes measured | 12 × 2 viewports = 24 | 24 | 24 | 24 |
-| Status | **24 / 24 HTTP 200** | **24 / 24** | **24 / 24** | **24 / 24** |
-| Horizontal overflow | **0 px on every measurement** | **0 px** | **0 px** | **0 px** |
-| Page errors | **0** | **0** | **0** | **0** |
-| Uncaught console errors | **0** | **0** | **0** | **0** |
-| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10** | **10 / 10** | **10 / 10** |
-| Verdict | **PASS** | **PASS** | **PASS** | **PASS** |
-| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` | `qa/production/20261203-1237/production-smoke.json` | `qa/production/20261203-1337/production-smoke.json` |
+| | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 |
+| --- | --- | --- | --- | --- | --- |
+| Expected commit | `917bf510` | `820170cb` | `06376bb5` | `a604abb` | `8734c88` |
+| Base | `https://knoux-store.vercel.app` | the same | the same | the same | the same |
+| Routes measured | 12 × 2 viewports = 24 | 24 | 24 | 24 | 24 |
+| Status | **24 / 24 HTTP 200** | **24 / 24** | **24 / 24** | **24 / 24** | **24 / 24** |
+| Horizontal overflow | **0 px on every measurement** | **0 px** | **0 px** | **0 px** | **0 px** |
+| Page errors | **0** | **0** | **0** | **0** | **0** |
+| Console errors, all of them the browser logging an expected refusal | **18** | **18** | **18** | **18** | **18** |
+| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10** | **10 / 10** | **10 / 10** | **10 / 10** |
+| Verdict | **PASS** | **PASS** | **PASS** | **PASS** | **PASS** |
+| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` | `qa/production/20261203-1237/production-smoke.json` | `qa/production/20261203-1337/production-smoke.json` | `qa/production/20261203-1441/production-smoke.json` |
 
 A deployment produced after this table was written is covered by the
 property in §6.0, which the verifier enforces on every run.
+
+**On the console errors.** An earlier version of this report said there
+were none. The evidence said otherwise, and the earlier version was
+wrong: every one of the five runs records **18** console-error entries,
+across four measurements — `/build` and `/build/pipeline`, at a desktop and
+at a mobile width. Every one of them is the same message:
+
+> `Failed to load resource: the server responded with a status of 401 ()`
+
+That is the browser reporting the anonymous read endpoints refusing, which
+is the behaviour this report calls a feature rather than a fault. The claim
+worth making, and the one the verifier checks, is that **every** console
+error is one of those refusals and that nothing threw: *every console error
+is the browser logging the expected refusal* (0 exceptions) and *no smoke
+recorded an uncaught page error* (0). A "0 console errors" row was never
+true; it was a number nobody had measured.
 
 The ten refusals are the point, not a limitation. They are why the signed
 model catalogue is empty for a signed-out visitor: the read endpoints refuse
@@ -812,9 +887,12 @@ regression that would look like a feature.
 
 | Claim | How it is decided |
 | --- | --- |
+| The deployment inventory reached the end of the project history | the Vercel API's pagination cursor, followed until it stops |
+| The deployment inventory listed every deployment once | the deployment ids in the inventory |
 | The promoted deployment was built from a commit that contains `917bf51` | `git merge-base --is-ancestor` against the deployment's `gitSource.sha` |
 | The promoted deployment carries the product source that was measured | the `src/` tree object of the deployment's commit is the same object as on `917bf51` |
 | Every production deployment since the verified merge carries it | the same test, over all of them, by ancestry — with no fixed count |
+| Every production deployment's commit could be inspected | `git cat-file -e` on each deployment's commit, after asking the remote for it |
 | The deployment of this report exists, is production, and is promoted | the Vercel API for each deployment id above |
 | The published site answers | an HTTP `HEAD` against `https://knoux-store.vercel.app` |
 
@@ -825,7 +903,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **237 claims, 237 passed, 0 failed**.
+currently reports **264 claims, 264 passed, 0 failed**.
 
 It also checks that every evidence path this report names is both present
 on disk and **committed in the same commit as the report**. A report that
@@ -839,6 +917,13 @@ columns. A heading lost in an edit leaves the numbers jumping — 3 then 5 —
 and nothing else catches it, because the prose still reads perfectly well.
 That is not hypothetical: it happened while this report was being written,
 which is why the check exists.
+
+And the verifier itself is tested. `qa/verify-closure-negative.tests.ps1`
+runs the whole verifier against inventories that have been deliberately
+broken, and requires it to fail; `tests/deployment-invariant.test.mjs` proves
+the same decision in CI against a repository built for the purpose. §6.0.3
+has the results. A verifier that has never been shown to fail is not known
+to be a verifier.
 
 | Item | Classification | Why |
 | --- | --- | --- |
@@ -865,7 +950,7 @@ which is why the check exists.
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced, all PASS. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
+| Production smoke on the final deployment | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced, all PASS. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
 
 ---
 
