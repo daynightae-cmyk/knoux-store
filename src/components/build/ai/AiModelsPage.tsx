@@ -138,7 +138,7 @@ export function AiModelsPage() {
               ? "Reading model catalog…"
               : error && !models.length
                 ? "Catalog unavailable"
-                : `${models.length.toLocaleString()} models · ${liveProviders} live providers${cachedProviders ? ` · ${cachedProviders} cached` : ""}${refusals.length ? ` · ${refusals.length} refused` : ""} · ${buildableCount.toLocaleString()} buildable`}
+                : `${models.length.toLocaleString()} models · ${liveProviders} live providers${cachedProviders ? ` (${cachedProviders} from cache)` : ""}${refusals.length ? ` · ${refusals.length} refused` : ""} · ${buildableCount.toLocaleString()} buildable`}
           </p>
         </header>
 

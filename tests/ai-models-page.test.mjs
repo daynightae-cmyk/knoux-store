@@ -45,6 +45,13 @@ test('the heading counts the buildable models, not only the published ones', () 
   assert.match(page, /buildable`\}/);
 });
 
+test('the heading does not count the cached providers twice', () => {
+  // A cached catalogue is a live catalogue, so it is already inside the live
+  // count. Adding it again reads as four providers where there are two.
+  assert.match(page, /\(\$\{cachedProviders\} from cache\)/);
+  assert.doesNotMatch(page, /· \$\{cachedProviders\} cached/);
+});
+
 test('a cached live catalogue is still a live catalogue', () => {
   // The cache holds a live reading for its lifetime. Reporting it as "not
   // live" would be a statement about the transport dressed as a statement

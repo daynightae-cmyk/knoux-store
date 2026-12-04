@@ -356,21 +356,31 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
   return <BuildStateContext.Provider value={value}>{children}</BuildStateContext.Provider>;
 }
 
-/** Fetch the canonical server router; cancelled requests cannot overwrite newer intent. */
+/** Fetch the canonical server router; a stale answer cannot overwrite a newer question. */
 function useRuntimeRouting(state: BuildWorkspaceState, dispatch: (action: BuildAction) => void) {
   const { task, routingMode, providerId, modelId, executionMode, providers } = state.ai;
   const hasProviders = providers.length > 0;
-  // One request per distinct intent. The effect depends on the provider list,
-  // which arrives as a fresh array on every read; without this the same
-  // question was asked again and again while the answer was already known.
+  /**
+   * One request per distinct question.
+   *
+   * The question is the query the router is asked together with the
+   * catalogue the answer depends on: the same query against a different
+   * catalogue can have a different answer, so the catalogue is part of the
+   * key. The key is what makes this a question rather than a render.
+   */
   const asked = useRef<string | null>(null);
+  /** Whether this shell is still on screen. An answer that arrives after it is not is dropped. */
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
   useEffect(() => {
     if (!hasProviders) return;
-    const controller = new AbortController();
     // Default/Max is real model selection on the chosen provider. When it
     // resolves, the request is manual with that exact model; when it cannot
     // resolve, the existing router mode is used rather than inventing a model.
-    const selected = providers.find((provider) => provider.id === providerId);
+    const selected = providers.find((provider) => provider.id === providerId) ?? null;
     const resolved = selected
       ? resolveExecutionMode({ mode: executionMode, providerId: selected.id, models: selected.models })
       : null;
@@ -390,34 +400,29 @@ function useRuntimeRouting(state: BuildWorkspaceState, dispatch: (action: BuildA
       }
     }
     const query = params.toString();
-    if (asked.current === query) return;
-    asked.current = query;
-    let settled = false;
+    const catalogue = selected ? `${selected.id}:${selected.models.map((model) => model.id).join(',')}` : '';
+    const key = `${query}|${catalogue}`;
+    if (asked.current === key) return;
+    asked.current = key;
     async function load() {
       try {
-        const response = await fetch(`/api/build/providers?${query}`, { cache: 'no-store', signal: controller.signal });
+        // The request is not cancelled when the shell re-renders: a cancelled
+        // request is a failed request, and every Build page was paying for
+        // one it did not need. An answer that arrives after a newer question
+        // was asked is dropped instead.
+        const response = await fetch(`/api/build/providers?${query}`, { cache: 'no-store' });
         if (!response.ok) throw new Error('Runtime routing unavailable.');
         const result: { routing: RoutingDecision } = await response.json();
-        if (!controller.signal.aborted) {
-          settled = true;
-          dispatch({ type: 'routing/resolved', routing: result.routing });
-        }
+        if (!mounted.current || asked.current !== key) return;
+        dispatch({ type: 'routing/resolved', routing: result.routing });
       } catch {
-        if (!controller.signal.aborted) {
-          settled = true;
-          dispatch({ type: 'routing/resolved', routing: {
-            task, mode: routingMode, providerId: null, modelId: null, reason: [],
-            status: 'unavailable', blocker: 'The canonical runtime router could not be read. No catalog fallback was substituted.',
-          } });
-        }
+        if (!mounted.current || asked.current !== key) return;
+        dispatch({ type: 'routing/resolved', routing: {
+          task, mode: routingMode, providerId: null, modelId: null, reason: [],
+          status: 'unavailable', blocker: 'The canonical runtime router could not be read. No catalog fallback was substituted.',
+        } });
       }
     }
     void load();
-    return () => {
-      controller.abort();
-      // An aborted question was never answered. The same intent must be able
-      // to ask again, so the answer is not remembered as if it had arrived.
-      if (!settled) asked.current = null;
-    };
   }, [task, routingMode, providerId, modelId, executionMode, providers, hasProviders, dispatch]);
 }
