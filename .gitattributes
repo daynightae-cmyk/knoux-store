@@ -1,0 +1,20 @@
+# The production smoke evidence is a measurement, and a measurement is a
+# sequence of bytes.
+#
+# This repository is developed on Windows, where git's `core.autocrlf` turns
+# a text file's line endings into CRLF in the working tree. That is right
+# for source code and wrong for evidence: the committed artifact would stop
+# being the file the run wrote, its digest would change on every checkout,
+# and the check that says "this is the artifact, byte for byte" could not be
+# made at all.
+#
+# The rule below is scoped to the evidence files themselves. It tells git
+# to store and restore them exactly as they are, so the blob in the
+# repository and the file in the working tree are the same bytes, and the
+# SHA-256 recorded for each one keeps its meaning on every machine and
+# every checkout.
+#
+# It applies to the smoke reports. Nothing else in the repository is
+# affected: no other path is named here, and no global `* text=...` rule is
+# set, so every other file keeps the line-ending behaviour it had.
+qa/production/**/production-smoke.json -text

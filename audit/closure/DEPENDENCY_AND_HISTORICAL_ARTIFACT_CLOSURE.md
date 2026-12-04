@@ -588,6 +588,7 @@ executor's peak memory. The security property is unchanged.
 | `scripts/signal/dependency_probe.py`, both requirement sets | all checks pass |
 | `qa/verify-dependency-closure.mjs --ref main` | **27 / 27** — against `origin/main` before the merge it was 0 / 27 |
 | `node --test tests/deployment-invariant.test.mjs` | **11 / 11** — the source-integrity decision, against a throwaway repository built for the purpose |
+| `node --test tests/deployment-inventory.test.mjs` | **25 / 25** — the inventory-completeness decision and the per-page decision, against synthetic histories of more than fifty records spread over several pages and against malformed API responses (§6.0.1) |
 | `qa/verify-closure-negative.tests.ps1` | **3 / 3** — the real inventory passes, and the verifier fails on a wrong-source and on an uninspectable deployment (§6.0.3) |
 
 The two local suites were run at `94e3dda`. **Six** commits landed after it
@@ -716,10 +717,12 @@ source, and it did.
 | `main` contains the verified merge commit | `git merge-base --is-ancestor` | the current `main` contains `917bf51` |
 | The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` on both |
 | Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` | **empty** |
+| Every commit that descends from `917bf51` carries the measured product source | the `src/` tree object of each commit in `917bf51..main` | **every one of them** — checked, not counted |
 
 The first merge of this report added 2 755 lines across seven files — the
 report, three evidence files, the verifier and a `.gitignore` rule — and
-removed two unused imports. No product source, visual or behaviour changed.
+removed two unused imports while narrowing one `.gitignore` rule from
+`/audit/` to `/audit/*`. No product source, visual or behaviour changed.
 
 So the deployments in §6 still serve exactly the tree that the visual
 matrix, the browser suites and the production smoke measured. A later
@@ -734,15 +737,15 @@ the verifier would say so.
 Every deployment this project has built from `main` since the verified merge
 commit is the same product.
 
-| | Measured | First report merge | Second report merge | Third report merge | Fourth report merge | Fifth report merge |
-| --- | --- | --- | --- | --- | --- | --- |
-| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` | `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` | `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` | `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn` | `dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt` |
-| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` | `06376bb5c40fd671b4e428eda58e31c48ebd7018` | `a604abb57deec1c91cfe057aed06e390e449f9d5` | `8734c88f19e2a764d1cede18804a409331ce285b` | `851b3530b0a61b228c874ea2af36626bd69d2e58` |
-| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` |
-| Target | `production` | `production` | `production` | `production` | `production` | `production` |
-| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
-| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z | 2026-12-03T12:37:07Z | 2026-12-03T13:37:29Z | 2026-12-03T14:41:57Z | 2026-12-03T17:44:59Z |
-| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | **the same object** | **the same object** | **the same object** | **the same object** | **the same object** |
+| | Measured | First report merge | Second report merge | Third report merge | Fourth report merge | Fifth report merge | Sixth report merge |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Deployment id | `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` | `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr` | `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV` | `dpl_3XM9phLLJW7FaM813C6kANvMHv7K` | `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn` | `dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt` | `dpl_HdRassMyWNnWbZmGeHkCY3HneVC1` |
+| Built from | `917bf510b5519f9fba6081af247cef038a7cea7a` | `820170cb27d55c69abd530313f96891148406f18` | `06376bb5c40fd671b4e428eda58e31c48ebd7018` | `a604abb57deec1c91cfe057aed06e390e449f9d5` | `8734c88f19e2a764d1cede18804a409331ce285b` | `851b3530b0a61b228c874ea2af36626bd69d2e58` | `04a141a5128af59a32ab3e2631168c117193485e` |
+| `gitSource.ref` / `type` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` | `main` / `github` |
+| Target | `production` | `production` | `production` | `production` | `production` | `production` | `production` |
+| State | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` | `READY` / `PROMOTED` |
+| Created | 2026-12-03T05:54:36Z | 2026-12-03T09:40:30Z | 2026-12-03T12:37:07Z | 2026-12-03T13:37:29Z | 2026-12-03T14:41:57Z | 2026-12-03T17:44:59Z | 2026-12-03T19:57:00Z |
+| `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` | **the same object** | **the same object** | **the same object** | **the same object** | **the same object** | **the same object** |
 
 All of them carry the same five aliases: `https://knoux.store`,
 `https://knoux-store.vercel.app`, `https://www.knoux.store`,
@@ -779,28 +782,142 @@ the counts are read off the live state.
 
 #### 6.0.1 The inventory is read to the end, not sampled
 
-An earlier version of the verifier asked the Vercel API for the fifty most
-recent deployments and treated that window as the project's history. It was
-not: the project's history runs to several hundred deployments, of which
-**34** were production when this was found on 2026-12-03, and the window
-held **9** of those 34. The window happened to contain the recent ones
-because the API answers newest first, so the property it checked was
-checked correctly by luck.
+**The fifty was a page size, not a total.** An earlier version of the
+verifier asked the Vercel API for the fifty most recent deployments and
+treated that window as the project's history. It was not. The deployments
+API states **no total at all**: its `pagination` object carries `count`,
+`next` and `prev`, and nothing that says how many deployments the project
+has. The number of deployments is the sum of every page, and a caller that
+reads one page has read a window. The API's own default page size is
+**twenty**; `limit=100` makes it a hundred. Either way the answer is a
+window.
 
-The inventory is now paged to the end of the history. The API stops offering
-a next cursor when there is nothing left, and the verifier fails if it
-never gets there or if a deployment is listed twice. Every production
-deployment in the project's history is classified: those older than
-`917bf51` carry older product source on purpose — they are the history,
-excluded by ancestry rather than by counting — and every one that descends
-from it is covered by the property.
+When the flaw was found on 2026-12-03, the window held **9** of the **34**
+production deployments the project had built — and it held the right ones
+by luck, because the API answers newest first and the interesting
+deployments were the recent ones. The property was checked correctly over
+the wrong set of records, and it would have stopped being checked correctly
+the moment the deployment it depended on moved out of the window.
+
+**The inventory is now read to the end.** The API hands out a cursor;
+requesting the next page with it returns the next hundred records; the API
+stops offering a cursor when there is nothing left. The verifier follows
+that chain to its end and decides whether it got there.
+
+The decision is not prose in the verifier. It is a program of its own —
+`qa/deployment-inventory.mjs` — which takes the pages that were read as a
+document and answers whether they are the whole history. It is a program
+because a decision that takes a document as input can be tested against a
+document that has been deliberately broken, and it is tested that way in
+`tests/deployment-inventory.test.mjs`, **25 / 25**, with no network and no
+dependency on this project's history:
+
+| Synthetic history | Expected | Result |
+| --- | --- | --- |
+| 137 records over two pages, read to the end | complete | **passes** — 137 distinct records, no duplicates, the end reached |
+| A deployment in a middle page | found | **passes** |
+| A deployment on the **final** page | found | **passes** — the record a truncated inventory would never have seen |
+| The same deployment listed on two pages | fails | **1 claim fails** — *every deployment was listed once* |
+| A page requested with a cursor the API never offered | fails | **1 claim fails** — *the deployment inventory pages form one unbroken chain* |
+| A document whose **first** page names a cursor | fails | **1 claim fails** — *the deployment inventory pages form one unbroken chain* — the read jumped into the middle of the history |
+| A cursor that stops advancing | fails | **1 claim fails** — *the deployment inventory reached the end of the deployment history* |
+| A page that could not be read | fails | **1 claim fails** — *every deployment inventory page was read* |
+| An empty inventory | fails | **2 claims fail** — it is not the end of a history, and it covers nothing |
+| A complete inventory, every deployment carrying the measured source | passes | **passes** — 137 covered, no wrong source |
+| A complete inventory with one deployment on the final page carrying a different `src/` tree | fails | **1 claim fails** — *every covered production deployment carries the measured source* |
+| A complete inventory with one deployment on the final page whose commit does not exist | fails | **1 claim fails** — *every production deployment's commit could be inspected* |
+| A page that offers a cursor | usable | **passes** — the cursor is handed on to the next request |
+| The API's own cursor is a number, and zero is a cursor | usable | **passes** — the cursor is handed on as text, so a zero cannot be dropped from the request |
+| A response with **no** `pagination` object at all | fails | **1 claim fails** — *every deployment inventory page was read* — a malformed response is not the end of the history |
+| A response whose `pagination` is null, or is not an object | fails | **1 claim fails** — the same claim |
+| A response with no deployment list, or no object at all | fails | **1 claim fails** — the same claim |
+| A next cursor that is a boolean, an object, an array or an empty string | fails | **1 claim fails** — the same claim — a cursor that is not a cursor ends nothing |
+| A preview deployment | not production | **passes** — a preview is not a production deployment, and the property says nothing about it |
+
+Two of those cases are the ones that used to pass, and both had to be
+broken before the decision was honest:
+
+- **A cursor that stops advancing is a pagination failure, not the end of
+  the history.** The earlier verifier treated "the API offered no cursor"
+  and "the API offered the cursor it was just given" as the same answer.
+  They are not: the first means the history ended, the second means the
+  pagination stalled. A stalled cursor now fails the end-of-history claim
+  and nothing else, so the failure says exactly what went wrong.
+- **A page that could not be read leaves the history incomplete.** The
+  earlier verifier broke out of its loop and reported what it had. Now the
+  unreadable page is counted and the inventory fails, because an inventory
+  with a hole in it is not an inventory.
+- **The chain has a start as well as a middle.** The first page is the one
+  that was requested with no cursor at all. A document whose first page
+  names a cursor jumped into the middle of the history, and everything older
+  than that jump is missing without anything saying so — so it breaks the
+  same claim a skipped page does.
+
+**The reader no longer decides what one page means.** The completeness
+decision above was sound while the reader that fed it was not. The reader
+read `response.pagination.next`, and a response with **no `pagination` object
+at all** produced the same `null` as a final page — so a malformed response
+ended the read, and the inventory claimed to be the whole history. That is
+the fail-open path the decision program exists to close, and it was open
+even after the decision had been extracted: the decision was right and the
+reader was handing it a lie.
+
+So the rule now lives in the program, one page at a time, and the reader
+asks it. `qa/deployment-inventory.mjs --decide-page <file>` takes one raw
+API response and answers whether it is usable, whether it ends the history,
+and which cursor to ask for next. The rule it applies is the one the API's
+own answers force:
+
+- a response is **usable** when it carries a deployment list and a
+  pagination object;
+- the **absence** of a `next` cursor — the key being absent, or present and
+  null — and only that, means the end of the history;
+- a `next` that is a number or a non-empty string is the cursor to ask for
+  next, and it is handed back as text, because the API's own cursor is a
+  number and a number that happens to be zero is falsy in a reader's
+  conditionals — a cursor passed through unchanged could be dropped from
+  the request, and the read would silently restart at the first page;
+- a `next` that is a boolean, an object, an array or an empty string is not
+  a cursor, and a page that carries one is not usable.
+
+The verdict is a document, not an exit code: a caller never has to read a
+failure out of a process's status. The live verifier reads every page
+through this program, so the rule the CI tests are the rule the run obeys —
+the two can no longer drift apart.
+
+**What the count means, and why it is not in this report.** The provider
+states no total, so the only honest way to say "how many deployments does
+this project have" is to read every page and add them up — and the answer
+is a snapshot of a history that moves. The run on 2026-12-03 read **394**
+records. The run on 2026-12-04 read **393**: the same four pages, the same
+unbroken cursor chain, the same 36 production deployments, the same 7
+covered and the same 29 history — one record fewer among the previews.
+The run that verified this report read **397**: the same four pages, the
+same unbroken cursor chain, the same 36 production deployments, the same 7
+covered and the same 29 history — four more records among the previews.
+The provider states no total, so the report does not claim to know why:
+what it can show is that the number moved while every number the property
+depends on did not. Neither figure is a constant and neither is a
+threshold. What the verifier decides is the **property** — did the read
+reach the end of the history, unbroken and without duplicates — and the
+counts are printed as evidence on every run.
+
+**What the inventory contains.** On 2026-12-04 the full read was **4
+pages**: 100, 100, 100 and 93 records, **393** in all, **0** duplicates,
+and the API offered no cursor after the fourth. Of those, **36** are
+production deployments — every one of them built from `main`, every one of
+them `READY` / `PROMOTED` — and **357** are previews, which the API does
+not label: their `target` is empty and their state is `READY` / `STAGED`.
+The production deployments split by ancestry, not by counting: **29** are
+older than the verified merge commit `917bf51` and carry older product
+source on purpose, and **7** descend from it and are covered by the
+property.
 
 The two groups are counted live on every run and printed by the verifier as
-evidence; this report does not write their number down as a threshold. On
-2026-12-03 that run read 34 production deployments, 29 of them older than
-the baseline and 5 covered by it. A deployment built since then changes
-those figures and nothing else — the claims are properties, so the next
-deployment is covered without an edit to this report or to the verifier.
+evidence; this report does not write their number down as a threshold. A
+deployment built since then changes those figures and nothing else — the
+claims are properties, so the next deployment is covered without an edit
+to this report or to the verifier.
 
 #### 6.0.2 Nothing is cleared by omission
 
@@ -825,7 +942,7 @@ twice, and runs the whole report verifier against each broken copy:
 
 | Inventory | Expected | Result |
 | --- | --- | --- |
-| The real one | passes | **276 claims, 276 passed, 0 failed**, exit 0 |
+| The real one | passes | **294 claims, 294 passed, 0 failed**, exit 0 |
 | One deployment carrying a different `src/` tree | fails | **1 claim failed** — *every covered production deployment carries the measured source*, exit 1 |
 | One deployment whose commit does not exist | fails | **1 claim failed** — *every production deployment's commit could be inspected*, exit 1 |
 
@@ -834,17 +951,100 @@ deployments are set so that they do not displace the promoted deployment
 and fail two claims instead of one.
 
 The wrong-source case needed a commit that contains `917bf51` and carries a
-different `src/` tree. The repository has **30** commits that descend from
-`917bf51` and every one of them carries the same `src/` tree — the report
-merges changed no product source — so the test builds one with
-`git commit-tree`: an object with the baseline as its parent and an older
-commit's content as its tree. That creates an object and **no ref**: no
-branch, tag, index or working-tree file is touched, nothing in the
-project's history changes, and the object is unreferenced.
+different `src/` tree. **Every** commit that descends from `917bf51` carries
+the same `src/` tree — the report merges changed no product source — so
+there is no real commit that can stand for "a covered deployment with the
+wrong source", and the test builds one with `git commit-tree`: an object
+with the baseline as its parent and an older commit's content as its tree.
+That creates an object and **no ref**: no branch, tag, index or
+working-tree file is touched, nothing in the project's history changes, and
+the object is unreferenced.
+
+An earlier version of this paragraph said "the repository has **30** commits
+that descend from `917bf51`". That number was wrong for `main` — where
+there were **6** — and stale for the branch it was really about, and it
+would have moved with every merge, in a report whose whole argument is
+that a count is not a property. The count is gone and the property is
+checked instead: *every commit that descends from the verified merge carries
+the measured product source*.
 
 `tests/deployment-invariant.test.mjs` proves the same decision in CI,
 against a throwaway git repository built for the purpose, with no network
 and no dependency on this project's history.
+
+#### 6.0.4 The seventh deployment, and the evidence that was outside the repository
+
+The sixth report merge landed on `main` as `04a141a5`, and `main` built
+`dpl_HdRassMyWNnWbZmGeHkCY3HneVC1` from it. That deployment was measured
+independently — 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10
+anonymous endpoints still refusing, verdict **PASS** — and the run wrote
+its report **outside** the repository, at
+`D:\Temp\opencode\production-smoke-20261203-1955\production-smoke.json`.
+
+That was deliberate, and it was also a contradiction this report had to
+resolve rather than explain away. Keeping the artifact outside the
+repository avoided a cycle — commit the evidence, the merge builds a
+deployment, measure it, commit that evidence, and the next merge builds
+another deployment — but it left the repository claiming **six** committed
+smokes while a seventh measurement existed only on a machine that will not
+be this one. A report that counts its own evidence has to be able to say
+where the evidence is.
+
+So the seventh artifact is now committed, and the seventh deployment is
+covered by the property without any constant being touched:
+
+| | |
+| --- | --- |
+| The deployment | `dpl_HdRassMyWNnWbZmGeHkCY3HneVC1`, `READY` / `PROMOTED`, target `production`, ref `main` |
+| Built from | `04a141a5128af59a32ab3e2631168c117193485e` |
+| Its `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` — **the same object** as on `917bf51` |
+| The measurement | 12 routes × 2 viewports = **24 / 24 HTTP 200**, **0 px** overflow, **0** page errors, **18** console entries (all of them the browser logging an expected refusal), **10 / 10** anonymous endpoints refusing with `401`, verdict **PASS** |
+| The artifact | `qa/production/20261203-1955/production-smoke.json` |
+| Its SHA-256 | `20eec828ffba45a5c6d8c036502f3cc0942a8b0c0ec8b269234bec2f8797a298` — of the committed blob, and of the file the run wrote |
+
+**The artifact is a copy, byte for byte.** It was not reconstructed from
+the run's output and it was not rewritten to suit a schema: the file was
+copied out of the directory the run wrote it into, and its digest is the
+same on both sides. The verifier checks that digest, so the committed copy
+cannot quietly become a different measurement — and the original file is
+still on disk where the run left it. The seven committed smokes share one
+schema exactly, and the seventh differs from the first six only in the
+commit it names, the measurements it took and the directory it lives in.
+
+**A measurement is a sequence of bytes, and git was changing them.** This
+repository is developed on Windows, where git's `core.autocrlf` turns a
+text file's line endings into CRLF in the working tree. That is right for
+source code and wrong for evidence: the committed artifact would stop being
+the file the run wrote, its digest would change on every checkout, and the
+check that says "this is the artifact, byte for byte" could not be made at
+all. Three of the six older smokes already differed between their blob and
+their working copy on this host, for exactly that reason.
+
+A `.gitattributes` rule now names the evidence files and nothing else:
+
+```
+qa/production/**/production-smoke.json -text
+```
+
+It tells git to store and restore them exactly as they are, so the blob in
+the repository and the file in the working tree are the same bytes, and the
+digest keeps its meaning on every machine and every checkout. **No blob
+changed**: the six older artifacts are bit-for-bit what they were, and the
+seventh was already byte-identical to the file the run wrote. The verifier
+checks the digest of the **committed blob** rather than of the working
+copy, because the blob is the durable fact — the working tree is one
+machine's rendering of it.
+
+**A committed smoke is not what makes a deployment covered.** The property
+in §6.0 is about the source a deployment carries, and the invariant decides
+it from the inventory alone. The seventh deployment is covered because it
+descends from `917bf51` and carries the measured `src/` tree — not because
+a smoke was committed for it, and not because this report mentions it. A
+deployment built after this report lands will be covered the same way,
+with no smoke, no constant and no edit. The smokes are evidence about
+specific deployments; the invariant is the property; conflating the two
+is how a report ends up needing a smoke for every future deployment, and
+that is the cycle this report refuses.
 
 ### 6.1 The production smoke test
 
@@ -856,39 +1056,52 @@ every measurement.
 
 It has been run against every deployment in the table above:
 
-| | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Run 6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Expected commit | `917bf510` | `820170cb` | `06376bb5` | `a604abb` | `8734c88` | `851b3530` |
-| Base | `https://knoux-store.vercel.app` | the same | the same | the same | the same | the same |
-| Routes measured | 12 × 2 viewports = 24 | 24 | 24 | 24 | 24 | 24 |
-| Status | **24 / 24 HTTP 200** | **24 / 24** | **24 / 24** | **24 / 24** | **24 / 24** | **24 / 24** |
-| Horizontal overflow | **0 px on every measurement** | **0 px** | **0 px** | **0 px** | **0 px** | **0 px** |
-| Page errors | **0** | **0** | **0** | **0** | **0** | **0** |
-| Console errors, all of them the browser logging an expected refusal | **18** | **18** | **18** | **18** | **18** | **18** |
-| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10** | **10 / 10** | **10 / 10** | **10 / 10** | **10 / 10** |
-| Verdict | **PASS** | **PASS** | **PASS** | **PASS** | **PASS** | **PASS** |
-| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` | `qa/production/20261203-1237/production-smoke.json` | `qa/production/20261203-1337/production-smoke.json` | `qa/production/20261203-1441/production-smoke.json` | `qa/production/20261203-1753/production-smoke.json` |
+| | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Run 6 | Run 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Expected commit | `917bf510` | `820170cb` | `06376bb5` | `a604abb` | `8734c88` | `851b3530` | `04a141a5` |
+| Base | `https://knoux-store.vercel.app` | the same | the same | the same | the same | the same | the same |
+| Routes measured | 12 × 2 viewports = 24 | 24 | 24 | 24 | 24 | 24 | 24 |
+| Status | **24 / 24 HTTP 200** | **24 / 24** | **24 / 24** | **24 / 24** | **24 / 24** | **24 / 24** | **24 / 24** |
+| Horizontal overflow | **0 px on every measurement** | **0 px** | **0 px** | **0 px** | **0 px** | **0 px** | **0 px** |
+| Page errors | **0** | **0** | **0** | **0** | **0** | **0** | **0** |
+| Console errors, all of them the browser logging an expected refusal | **18** | **18** | **18** | **18** | **18** | **18** | **18** |
+| Anonymous read endpoints refusing | **10 / 10 HTTP 401** | **10 / 10** | **10 / 10** | **10 / 10** | **10 / 10** | **10 / 10** | **10 / 10** |
+| Verdict | **PASS** | **PASS** | **PASS** | **PASS** | **PASS** | **PASS** | **PASS** |
+| Report | `qa/production/20261203-0554/production-smoke.json` | `qa/production/20261203-0940/production-smoke.json` | `qa/production/20261203-1237/production-smoke.json` | `qa/production/20261203-1337/production-smoke.json` | `qa/production/20261203-1441/production-smoke.json` | `qa/production/20261203-1753/production-smoke.json` | `qa/production/20261203-1955/production-smoke.json` |
 
 A deployment produced after this table was written is covered by the
 property in §6.0, which the verifier enforces on every run.
 
-**The sixth deployment, and the proof that the property survives one.**
-The fifth report merge above landed on `main` as `851b3530`, and `main`
-built `dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt` from it — the deployment the
-sixth smoke measured. The invariant was not changed to accommodate it, and
-no constant anywhere was touched: the verifier was run against the live
-inventory with that deployment in it and reported **264 claims, 264
-passed, 0 failed**, with the covered group one larger than the table
-records and every claim still green. The claims added since are evidence
-about that one deployment — its id, its commit, its state — and not a
-change to the invariant; the same run now reports **276 claims, 276
-passed, 0 failed**, and the invariant still prints:
+**The sixth and seventh deployments, and the proof that the property
+survives them.** The fifth report merge above landed on `main` as
+`851b3530`, and `main` built `dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt` from it —
+the deployment the sixth smoke measured. The invariant was not changed to
+accommodate it, and no constant anywhere was touched: the verifier was run
+against the live inventory with that deployment in it and reported **264
+claims, 264 passed, 0 failed**, with the covered group one larger than the
+table records and every claim still green. The claims added since are
+evidence about that one deployment — its id, its commit, its state — and
+not a change to the invariant.
+
+The seventh deployment (`dpl_HdRassMyWNnWbZmGeHkCY3HneVC1`, from
+`04a141a5`) is the same story one step further, and it is the proof that
+the property survives a deployment the report did not have to mention.
+Nothing was edited to accommodate it: no constant, no threshold, no new
+smoke requirement. The verifier reads the inventory, finds the deployment,
+checks its ancestry and checks the `src/` tree it carries, and says so.
+The run reports **294 claims, 294 passed, 0 failed**, and the invariant
+prints:
 
 ```
-deployments: 391   production: 35   covered: 6   history: 29   uncovered: 0   uninspectable: 0   wrong source: 0
+deployments: 393   production: 36   covered: 7   history: 29   uncovered: 0   uninspectable: 0   wrong source: 0
 ```
 
-The deployment was measured independently as well: 24/24 HTTP 200, 0
+Those counts are **evidence, not thresholds**. The `393` is the number of
+records the pages returned that day; the `36` the number of them that are
+production; the `7` and the `29` the two groups the property splits them
+into. A deployment built since then changes them and changes no claim.
+
+Both deployments were measured independently as well: 24/24 HTTP 200, 0
 overflow, 0 page errors, 10/10 anonymous endpoints still refusing, verdict
 **PASS**.
 
@@ -898,9 +1111,9 @@ without this report or the verifier being edited.
 
 **On the console errors.** An earlier version of this report said there
 were none. The evidence said otherwise, and the earlier version was
-wrong: every one of the five runs records **18** console-error entries,
-across four measurements — `/build` and `/build/pipeline`, at a desktop and
-at a mobile width. Every one of them is the same message:
+wrong: every one of the **seven** runs records **18** console-error
+entries, across four measurements — `/build` and `/build/pipeline`, at a
+desktop and at a mobile width. Every one of them is the same message:
 
 > `Failed to load resource: the server responded with a status of 401 ()`
 
@@ -912,6 +1125,15 @@ is the browser logging the expected refusal* (0 exceptions) and *no smoke
 recorded an uncaught page error* (0). A "0 console errors" row was never
 true; it was a number nobody had measured.
 
+The distinction the report keeps: **the endpoints refused, and the browser
+logged the refusal.** Those are two different facts. The refusal is the
+behaviour — ten endpoints, ten `401` responses, every run. The console
+entries are the browser reporting those same refusals to the console. A
+report that counted the console entries as errors, or that counted them as
+zero, would be describing something other than what happened. The verifier
+checks the console entries are *all* refusals and that **no** page error
+was thrown anywhere: 18 of the first, 0 of the second.
+
 The ten refusals are the point, not a limitation. They are why the signed
 model catalogue is empty for a signed-out visitor: the read endpoints refuse
 an anonymous caller, and a change that made them answer would be a security
@@ -919,16 +1141,105 @@ regression that would look like a feature.
 
 ### 6.2 What the verifier decides about the deployment
 
+The inventory claims come from `qa/deployment-inventory.mjs` and the
+source claims from `qa/verify-deployment-invariant.mjs`; the verifier
+turns each of their decisions into a claim of its own and fails if any of
+them fails.
+
 | Claim | How it is decided |
 | --- | --- |
-| The deployment inventory reached the end of the project history | the Vercel API's pagination cursor, followed until it stops |
-| The deployment inventory listed every deployment once | the deployment ids in the inventory |
+| Every deployment inventory page was read | the pages that could not be read are counted, and one unreadable page fails the inventory |
+| The deployment inventory pages form one unbroken chain | the first page names no cursor, and each cursor the API offered is the cursor the next page was requested with |
+| The deployment inventory reached the end of the deployment history | the API stopped offering a next cursor — and only that means the end |
+| Every deployment in the inventory has an id | the `uid` of every record |
+| Every deployment was listed once | the deployment ids in the inventory |
+| The deployment inventory holds at least one deployment | the inventory that was read |
 | The promoted deployment was built from a commit that contains `917bf51` | `git merge-base --is-ancestor` against the deployment's `gitSource.sha` |
 | The promoted deployment carries the product source that was measured | the `src/` tree object of the deployment's commit is the same object as on `917bf51` |
 | Every production deployment since the verified merge carries it | the same test, over all of them, by ancestry — with no fixed count |
 | Every production deployment's commit could be inspected | `git cat-file -e` on each deployment's commit, after asking the remote for it |
 | The deployment of this report exists, is production, and is promoted | the Vercel API for each deployment id above |
 | The published site answers | an HTTP `HEAD` against `https://knoux-store.vercel.app` |
+| Every committed smoke names a commit that carries the measured source | the `src/` tree of each smoke's `expectedSha` |
+| Every console error is the browser logging the expected refusal | every console entry in every committed smoke |
+| No smoke recorded an uncaught page error | every `pageErrors` array in every committed smoke |
+| The seventh smoke artifact is the file the run wrote | the SHA-256 of the committed blob of `qa/production/20261203-1955/production-smoke.json` |
+
+### 6.3 What CI decides, and what only the live verifier can decide
+
+This is the boundary, stated plainly, because the two are different things
+and a report that blurs them is claiming more than it checked.
+
+**CI decides what the repository contains.** The `Verification` workflow
+runs on every push and every pull request, and it is the merge gate: lint,
+types, build, unit tests, coverage, dependency audit, dead-code analysis,
+CodeQL, three browser projects against a production build, the exact-build
+visual matrix, and the SonarCloud analysis. Seven required checks in all.
+Everything it decides is decided **from the repository and from a build of
+it**, with no access to the deployed site, to Vercel, or to a credential
+of any kind.
+
+**The live verifier decides what the deployment carries.**
+`qa/verify-closure-report.ps1` is **not** in CI, and it cannot be. It
+reads the Vercel deployments API, the GitHub API, the published site, and
+the local git history. The repository holds **no secrets and no variables**
+— `gh secret list` and `gh variable list` are both empty, at the
+repository level and in all four environments — and the Vercel credential
+that lets it read the inventory is a machine-local file in the operator's
+own profile, not a repository secret. There is nothing for Actions to
+authenticate with, and a workflow that carried the credential would be
+publishing a token to every workflow in the repository.
+
+**What CI does test of the live verifier's decisions.** The two programs
+that make those decisions are ordinary source files, and their *decisions*
+are tested in CI on every push:
+
+| Program | What CI runs | What it decides |
+| --- | --- | --- |
+| `qa/deployment-inventory.mjs` | `tests/deployment-inventory.test.mjs` — 25 / 25 | whether the pages that were read are the whole history, and what one API response means |
+| `qa/verify-deployment-invariant.mjs` | `tests/deployment-invariant.test.mjs` — 11 / 11 | whether every covered production deployment carries the measured source |
+
+Both suites are hermetic: no network, no dependency on this project's
+history, a throwaway git repository built for the purpose and removed
+afterwards. So the logic CI cannot exercise live — the logic most likely
+to go quietly wrong — is the logic CI does exercise, against inputs that
+were deliberately broken.
+
+**What only the live verifier can decide.** Whether the deployment the
+project published right now carries the source that was measured; whether
+the deployment history was read to its end; whether the published site
+answers; whether the aliases point where they should; whether the
+commits, branches and tags this report names are still where it says they
+are. These need the provider and the network, so they are run by an
+operator:
+
+```
+pwsh -File qa/verify-closure-report.ps1
+```
+
+It exits non-zero if any claim fails, and it prints every claim as
+PASS/FAIL with the expected and the actual value.
+
+**No fake-green workflow was created, and no permanently failing check.**
+A workflow that ran the live verifier without a credential would fail on
+every push and teach everyone to ignore a red X. A workflow that skipped
+the live verifier when it could not authenticate would report success
+without having verified anything. Both are worse than not having the
+workflow. The honest arrangement is the one above: the gate checks the
+repository, the operator checks the deployment, and the report says which
+is which.
+
+**On the network, and on the GitHub API's temper.** The verifier retries:
+this host's connection to `github.com` drops, and the GitHub API answers
+`502` from time to time — it did so on three separate reads during this
+very run, and the first version of the retry left `gh run view` calls
+unretried, so the verifier reported three false failures on a healthy
+repository. The `gh` reads now go through a helper that retries on a
+failed exit code *and* on the failure text, because `gh run view` answers
+a failure with a non-empty message on stderr and a non-empty message is
+not an answer. A verifier that reports a false failure when the network
+hiccups is worse than no verifier, because it is a verifier people learn
+to ignore.
 
 ---
 
@@ -937,7 +1248,7 @@ regression that would look like a feature.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **276 claims, 276 passed, 0 failed**.
+currently reports **294 claims, 294 passed, 0 failed**.
 
 It also checks that every evidence path this report names is both present
 on disk and **committed in the same commit as the report**. A report that
@@ -984,7 +1295,10 @@ to be a verifier.
 | Stripe real-payment verification | **BLOCKED** | No `STRIPE_SECRET_KEY` and no `STRIPE_WEBHOOK_SECRET`; live charges were not authorised. |
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
-| Production smoke on the published site | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced up to this report's date, all PASS. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
+| Production smoke on the published site | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced up to this report's date, seven runs, all PASS, all seven artifacts committed. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
+| The deployment inventory being the whole history | **IMPLEMENTED_AND_VERIFIED** | The pages are followed to the end of the cursor chain - 4 pages, 397 records, 0 duplicates, no cursor offered after the last - and the completeness decision is a tested program of its own, 25/25 against synthetic histories of more than fifty records and against malformed API responses. A stalled cursor, a skipped page, a first page that names a cursor, a response with no pagination metadata and an unreadable page each fail exactly one claim (§6.0.1). |
+| The seventh deployment's evidence | **IMPLEMENTED_AND_VERIFIED** | The artifact was copied byte for byte out of the run that wrote it, its SHA-256 is `20eec828…`, the verifier checks that digest, and the original file is still on disk where the run left it (§6.0.4). |
+| A live-verification workflow in CI | **NOT_IMPLEMENTED** | The repository holds no secrets and no variables, at the repository level and in all four environments, and the Vercel credential is a machine-local file in the operator's profile. A workflow without a credential would fail on every push; one that skipped the verification would report success without verifying anything. The live verifier is an operator-run command and the report says so (§6.3). The *decisions* it makes are tested in CI on every push. |
 
 ---
 
