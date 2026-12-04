@@ -588,7 +588,7 @@ executor's peak memory. The security property is unchanged.
 | `scripts/signal/dependency_probe.py`, both requirement sets | all checks pass |
 | `qa/verify-dependency-closure.mjs --ref main` | **27 / 27** — against `origin/main` before the merge it was 0 / 27 |
 | `node --test tests/deployment-invariant.test.mjs` | **11 / 11** — the source-integrity decision, against a throwaway repository built for the purpose |
-| `node --test tests/deployment-inventory.test.mjs` | **13 / 13** — the inventory-completeness decision, against synthetic histories of more than fifty records spread over several pages (§6.0.1) |
+| `node --test tests/deployment-inventory.test.mjs` | **25 / 25** — the inventory-completeness decision and the per-page decision, against synthetic histories of more than fifty records spread over several pages and against malformed API responses (§6.0.1) |
 | `qa/verify-closure-negative.tests.ps1` | **3 / 3** — the real inventory passes, and the verifier fails on a wrong-source and on an uninspectable deployment (§6.0.3) |
 
 The two local suites were run at `94e3dda`. **Six** commits landed after it
@@ -809,7 +809,7 @@ The decision is not prose in the verifier. It is a program of its own —
 document and answers whether they are the whole history. It is a program
 because a decision that takes a document as input can be tested against a
 document that has been deliberately broken, and it is tested that way in
-`tests/deployment-inventory.test.mjs`, **13 / 13**, with no network and no
+`tests/deployment-inventory.test.mjs`, **25 / 25**, with no network and no
 dependency on this project's history:
 
 | Synthetic history | Expected | Result |
@@ -826,6 +826,13 @@ dependency on this project's history:
 | A complete inventory, every deployment carrying the measured source | passes | **passes** — 137 covered, no wrong source |
 | A complete inventory with one deployment on the final page carrying a different `src/` tree | fails | **1 claim fails** — *every covered production deployment carries the measured source* |
 | A complete inventory with one deployment on the final page whose commit does not exist | fails | **1 claim fails** — *every production deployment's commit could be inspected* |
+| A page that offers a cursor | usable | **passes** — the cursor is handed on to the next request |
+| The API's own cursor is a number, and zero is a cursor | usable | **passes** — the cursor is handed on as text, so a zero cannot be dropped from the request |
+| A response with **no** `pagination` object at all | fails | **1 claim fails** — *every deployment inventory page was read* — a malformed response is not the end of the history |
+| A response whose `pagination` is null, or is not an object | fails | **1 claim fails** — the same claim |
+| A response with no deployment list, or no object at all | fails | **1 claim fails** — the same claim |
+| A next cursor that is a boolean, an object, an array or an empty string | fails | **1 claim fails** — the same claim — a cursor that is not a cursor ends nothing |
+| A preview deployment | not production | **passes** — a preview is not a production deployment, and the property says nothing about it |
 
 Two of those cases are the ones that used to pass, and both had to be
 broken before the decision was honest:
@@ -846,6 +853,38 @@ broken before the decision was honest:
   than that jump is missing without anything saying so — so it breaks the
   same claim a skipped page does.
 
+**The reader no longer decides what one page means.** The completeness
+decision above was sound while the reader that fed it was not. The reader
+read `response.pagination.next`, and a response with **no `pagination` object
+at all** produced the same `null` as a final page — so a malformed response
+ended the read, and the inventory claimed to be the whole history. That is
+the fail-open path the decision program exists to close, and it was open
+even after the decision had been extracted: the decision was right and the
+reader was handing it a lie.
+
+So the rule now lives in the program, one page at a time, and the reader
+asks it. `qa/deployment-inventory.mjs --decide-page <file>` takes one raw
+API response and answers whether it is usable, whether it ends the history,
+and which cursor to ask for next. The rule it applies is the one the API's
+own answers force:
+
+- a response is **usable** when it carries a deployment list and a
+  pagination object;
+- the **absence** of a `next` cursor — the key being absent, or present and
+  null — and only that, means the end of the history;
+- a `next` that is a number or a non-empty string is the cursor to ask for
+  next, and it is handed back as text, because the API's own cursor is a
+  number and a number that happens to be zero is falsy in a reader's
+  conditionals — a cursor passed through unchanged could be dropped from
+  the request, and the read would silently restart at the first page;
+- a `next` that is a boolean, an object, an array or an empty string is not
+  a cursor, and a page that carries one is not usable.
+
+The verdict is a document, not an exit code: a caller never has to read a
+failure out of a process's status. The live verifier reads every page
+through this program, so the rule the CI tests are the rule the run obeys —
+the two can no longer drift apart.
+
 **What the count means, and why it is not in this report.** The provider
 states no total, so the only honest way to say "how many deployments does
 this project have" is to read every page and add them up — and the answer
@@ -853,6 +892,9 @@ is a snapshot of a history that moves. The run on 2026-12-03 read **394**
 records. The run on 2026-12-04 read **393**: the same four pages, the same
 unbroken cursor chain, the same 36 production deployments, the same 7
 covered and the same 29 history — one record fewer among the previews.
+The run that verified this report read **397**: the same four pages, the
+same unbroken cursor chain, the same 36 production deployments, the same 7
+covered and the same 29 history — four more records among the previews.
 The provider states no total, so the report does not claim to know why:
 what it can show is that the number moved while every number the property
 depends on did not. Neither figure is a constant and neither is a
@@ -1154,7 +1196,7 @@ are tested in CI on every push:
 
 | Program | What CI runs | What it decides |
 | --- | --- | --- |
-| `qa/deployment-inventory.mjs` | `tests/deployment-inventory.test.mjs` — 13 / 13 | whether the pages that were read are the whole history |
+| `qa/deployment-inventory.mjs` | `tests/deployment-inventory.test.mjs` — 25 / 25 | whether the pages that were read are the whole history, and what one API response means |
 | `qa/verify-deployment-invariant.mjs` | `tests/deployment-invariant.test.mjs` — 11 / 11 | whether every covered production deployment carries the measured source |
 
 Both suites are hermetic: no network, no dependency on this project's
@@ -1254,7 +1296,7 @@ to be a verifier.
 | Signed, trusted live model catalogue | **BLOCKED** | Returns 0 entries for a signed-out visitor because the read endpoints refuse an anonymous caller. That refusal is the correct behaviour and was not weakened — all ten anonymous read endpoints answer `401` in production. |
 | Generated application execution, bridge pairing, deployment transitions | **BLOCKED** | These require a trusted executor and bridge service that is not available in this environment. |
 | Production smoke on the published site | **PUBLISHED_AND_RUNTIME_VERIFIED** | 12 routes × 2 viewports on the published origin: 24/24 HTTP 200, 0 overflow, 0 page errors, 10/10 anonymous refusals honoured — run against every production deployment this phase produced up to this report's date, seven runs, all PASS, all seven artifacts committed. The console errors the browser reports are the anonymous refusals, and the verifier requires every one of them to be exactly that. The property that holds is stated in §6.0: every production deployment built from `main` since the verified merge carries the product source that was measured, and the verifier enforces it on every run rather than counting deployments. |
-| The deployment inventory being the whole history | **IMPLEMENTED_AND_VERIFIED** | The pages are followed to the end of the cursor chain — 4 pages, 393 records, 0 duplicates, no cursor offered after the last — and the completeness decision is a tested program of its own, 13/13 against synthetic histories of more than fifty records. A stalled cursor, a skipped page, a first page that names a cursor and an unreadable page each fail exactly one claim (§6.0.1). |
+| The deployment inventory being the whole history | **IMPLEMENTED_AND_VERIFIED** | The pages are followed to the end of the cursor chain - 4 pages, 397 records, 0 duplicates, no cursor offered after the last - and the completeness decision is a tested program of its own, 25/25 against synthetic histories of more than fifty records and against malformed API responses. A stalled cursor, a skipped page, a first page that names a cursor, a response with no pagination metadata and an unreadable page each fail exactly one claim (§6.0.1). |
 | The seventh deployment's evidence | **IMPLEMENTED_AND_VERIFIED** | The artifact was copied byte for byte out of the run that wrote it, its SHA-256 is `20eec828…`, the verifier checks that digest, and the original file is still on disk where the run left it (§6.0.4). |
 | A live-verification workflow in CI | **NOT_IMPLEMENTED** | The repository holds no secrets and no variables, at the repository level and in all four environments, and the Vercel credential is a machine-local file in the operator's profile. A workflow without a credential would fail on every push; one that skipped the verification would report success without verifying anything. The live verifier is an operator-run command and the report says so (§6.3). The *decisions* it makes are tested in CI on every push. |
 

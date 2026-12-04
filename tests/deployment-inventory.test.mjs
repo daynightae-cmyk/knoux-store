@@ -32,7 +32,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { evaluateInventory } from '../qa/deployment-inventory.mjs';
+import { evaluateInventory, decidePage } from '../qa/deployment-inventory.mjs';
 import { evaluateDeployments } from '../qa/verify-deployment-invariant.mjs';
 
 const git = (repo, ...args) =>
@@ -323,4 +323,163 @@ test('a preview deployment is not a production deployment', () => {
 
   assert.equal(result.counts.production, 1);
   assert.equal(result.counts.productionFromMain, 1);
+});
+
+// --- the rule that decides what one API response means -------------------
+//
+// The reader used to apply this rule itself, where nothing could test it,
+// and the rule it applied had a hole in it: it read `response.pagination.next`,
+// so a response with no pagination object at all produced the same null as
+// a final page and ended the read. A malformed response was read as "the end
+// of the history", and a truncated inventory looked whole.
+//
+// Only the ABSENCE of a next cursor means the end of the history. These
+// tests are the difference between that rule and the rule that was there.
+
+test('a page that offers a cursor is usable and hands the cursor on', () => {
+  const decision = decidePage({
+    deployments: [deployment('dpl_1', 'a'.repeat(40))],
+    pagination: { count: 100, next: 'cursor-1' },
+  });
+
+  assert.equal(decision.ok, true);
+  assert.equal(decision.next, 'cursor-1');
+  assert.equal(decision.deployments.length, 1);
+  assert.equal(decision.deployments[0].uid, 'dpl_1');
+});
+
+test("the API's own cursor is a number, and a number is a cursor", () => {
+  // The live API sends an epoch-millisecond timestamp as the cursor, not
+  // a string. It is handed on as text, because a number that happened to
+  // be zero is falsy in the reader's conditionals and would be dropped
+  // from the request -- and the read would restart at the first page
+  // instead of advancing.
+  const decision = decidePage({
+    deployments: [deployment('dpl_1', 'a'.repeat(40))],
+    pagination: { count: 100, next: 1796004958848, prev: 1796355315728 },
+  });
+
+  assert.equal(decision.ok, true);
+  assert.equal(decision.next, '1796004958848');
+  assert.equal(typeof decision.next, 'string');
+});
+
+test('a cursor of zero is a cursor, and is handed on as text', () => {
+  const decision = decidePage({
+    deployments: [deployment('dpl_1', 'a'.repeat(40))],
+    pagination: { count: 100, next: 0 },
+  });
+
+  assert.equal(decision.ok, true);
+  assert.equal(decision.next, '0');
+});
+
+test('a final page -- one with no next cursor -- is usable and ends the history', () => {
+  const decision = decidePage({
+    deployments: [deployment('dpl_last', 'a'.repeat(40))],
+    pagination: { count: 93, prev: 'cursor-3' },
+  });
+
+  assert.equal(decision.ok, true);
+  assert.equal(decision.next, null);
+  assert.equal(decision.deployments.length, 1);
+});
+
+test("the API's own final page names a cursor and gives it as null", () => {
+  // The live API does not leave the key out: the last page carries
+  // `"next": null`. That says the same thing as the key being absent --
+  // the API is offering no cursor -- and it must end the history rather
+  // than be read as a malformed cursor.
+  const decision = decidePage({
+    deployments: [deployment('dpl_last', 'a'.repeat(40))],
+    pagination: { count: 97, next: null, prev: 1795182478385 },
+  });
+
+  assert.equal(decision.ok, true);
+  assert.equal(decision.next, null);
+  assert.equal(decision.deployments.length, 1);
+});
+
+test('a response with no pagination object at all is not the end of the history', () => {
+  const decision = decidePage({
+    deployments: [deployment('dpl_1', 'a'.repeat(40))],
+  });
+
+  assert.equal(decision.ok, false);
+  assert.equal(decision.next, null);
+  assert.equal(decision.reason, 'the API did not answer with pagination metadata');
+  assert.equal(decision.deployments.length, 0);
+});
+
+test('a response whose pagination object is null is not the end of the history', () => {
+  const decision = decidePage({
+    deployments: [deployment('dpl_1', 'a'.repeat(40))],
+    pagination: null,
+  });
+
+  assert.equal(decision.ok, false);
+  assert.equal(decision.reason, 'the API did not answer with pagination metadata');
+});
+
+test('a response whose pagination object is not an object is not usable', () => {
+  for (const pagination of ['cursor-1', true, []]) {
+    const decision = decidePage({
+      deployments: [deployment('dpl_1', 'a'.repeat(40))],
+      pagination,
+    });
+
+    assert.equal(decision.ok, false, `pagination ${JSON.stringify(pagination)}`);
+    assert.equal(decision.reason, 'the API did not answer with pagination metadata');
+  }
+});
+
+test('a next cursor that is not a cursor is not usable', () => {
+  for (const next of ['', '   ', true, {}, []]) {
+    const decision = decidePage({
+      deployments: [deployment('dpl_1', 'a'.repeat(40))],
+      pagination: { count: 100, next },
+    });
+
+    assert.equal(decision.ok, false, `next ${JSON.stringify(next)}`);
+    assert.equal(decision.reason, 'the API answered with a next cursor that is not a cursor');
+  }
+});
+
+test('a response with no deployment list is not usable', () => {
+  for (const response of [{}, { pagination: { count: 0 } }, { deployments: {}, pagination: {} }]) {
+    const decision = decidePage(response);
+
+    assert.equal(decision.ok, false);
+    assert.equal(decision.reason, 'the API did not answer with a deployment list');
+  }
+});
+
+test('a response that is not an object at all is not usable', () => {
+  for (const response of [null, undefined, 'not json', 42, []]) {
+    const decision = decidePage(response);
+
+    assert.equal(decision.ok, false);
+    assert.equal(decision.reason, 'the API did not answer with a deployment list');
+  }
+});
+
+test('a page the reader could not use leaves the inventory incomplete', () => {
+  // The end-to-end shape of the defect: a malformed response used to end
+  // the read, and the inventory was then reported as the whole history.
+  // The reader now hands the response to `decidePage` and records a
+  // fetch error when it cannot be used, and a fetch error fails this.
+  const unusable = decidePage({ deployments: [deployment('dpl_1', 'a'.repeat(40))] });
+  assert.equal(unusable.ok, false);
+
+  const result = evaluateInventory({
+    pages: [{ cursor: null, next: null, deployments: [] }],
+    fetchErrors: ['page 1: the API did not answer with pagination metadata'],
+  });
+
+  assert.equal(result.ok, false);
+  assert.equal(result.counts.fetchErrors, 1);
+  assert.equal(
+    result.claims.find((entry) => entry.label === 'every deployment inventory page was read').actual,
+    '1',
+  );
 });

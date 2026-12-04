@@ -182,6 +182,100 @@ export function evaluateInventory({ pages = [], fetchErrors = [] } = {}) {
   };
 }
 
+/**
+ * Decides what ONE API response means.
+ *
+ * This is the rule that the reader used to apply in its own code, where
+ * nothing could test it. It is the same rule the completeness decision
+ * above applies to the pages as a whole, one page at a time:
+ *
+ *   Only the ABSENCE of a next cursor means the end of the history.
+ *
+ * The absence of a next cursor and the absence of pagination metadata are
+ * not the same answer, and the reader used to confuse them: it read
+ * `response.pagination.next`, and a response with no `pagination` object at
+ * all produced the same `null` as a final page, so a malformed response
+ * ended the read and the inventory claimed to be the whole history. That
+ * is the fail-open path this program exists to close, and it was open
+ * even after the completeness decision was extracted -- the decision was
+ * sound and the reader was feeding it a lie.
+ *
+ * What the API actually sends, which the rule has to match:
+ *
+ *   - the cursor is a NUMBER -- an epoch-millisecond timestamp -- on the
+ *     pages that have one, and a STRING would be just as acceptable;
+ *   - the final page carries `"next": null`. The key is present and its
+ *     value is null, which says the same thing as the key being absent:
+ *     the API is offering no cursor;
+ *   - the pagination object is always there, with `count` and `prev`.
+ *
+ * So a response is usable when it carries a deployment list and a
+ * pagination object. A pagination object whose `next` is absent or null
+ * ends the history. A `next` that is a number or a non-empty string is
+ * the cursor to ask for next. A `next` that is a boolean, an object, an
+ * array or an empty string is not a cursor, and a cursor that is not a
+ * cursor ends nothing.
+ *
+ * The cursor is handed back as text. The API's own cursor is a number,
+ * and a number that happens to be zero is falsy in the reader's
+ * conditionals -- so a cursor that was passed through unchanged could be
+ * dropped from the request, and the read would silently restart at the
+ * first page instead of advancing.
+ *
+ * @param {unknown} response the parsed API response
+ * @returns {{ok: boolean, next: string|null, reason: string|null, deployments: object[]}}
+ */
+export function decidePage(response) {
+  const fail = (reason) => ({ ok: false, next: null, reason, deployments: [] });
+
+  if (!response || typeof response !== 'object' || Array.isArray(response)) {
+    return fail('the API did not answer with a deployment list');
+  }
+  if (!Array.isArray(response.deployments)) {
+    return fail('the API did not answer with a deployment list');
+  }
+
+  const hasPagination =
+    Object.prototype.hasOwnProperty.call(response, 'pagination') &&
+    response.pagination !== null &&
+    response.pagination !== undefined &&
+    typeof response.pagination === 'object' &&
+    !Array.isArray(response.pagination);
+  if (!hasPagination) {
+    return fail('the API did not answer with pagination metadata');
+  }
+
+  const deployments = response.deployments
+    .filter((item) => item && typeof item === 'object')
+    .map(pick);
+
+  if (!Object.prototype.hasOwnProperty.call(response.pagination, 'next')) {
+    // The API stops offering a cursor when there is nothing left. This --
+    // and only this -- is the end of the history.
+    return { ok: true, next: null, reason: null, deployments };
+  }
+
+  const next = response.pagination.next;
+  if (next === null || next === undefined) {
+    // The final page names a cursor and gives it as null. That is the API
+    // offering no cursor, which is the end of the history.
+    return { ok: true, next: null, reason: null, deployments };
+  }
+
+  if (typeof next === 'number') {
+    if (!Number.isFinite(next)) {
+      return fail('the API answered with a next cursor that is not a cursor');
+    }
+    return { ok: true, next: String(next), reason: null, deployments };
+  }
+
+  if (typeof next === 'string' && next.trim() !== '') {
+    return { ok: true, next, reason: null, deployments };
+  }
+
+  return fail('the API answered with a next cursor that is not a cursor');
+}
+
 const argument = (name, fallback = null) => {
   const index = process.argv.indexOf(name);
   if (index === -1) return fallback;
@@ -190,10 +284,36 @@ const argument = (name, fallback = null) => {
 };
 
 const main = () => {
+  // The single-page mode. The reader hands over one raw response and gets
+  // back the verdict and the cursor to ask for next. The verdict is in the
+  // JSON, not in the exit code, so a caller never has to read a failure
+  // out of a process's status.
+  const pagePath = argument('--decide-page');
+  if (pagePath) {
+    let response = null;
+    let readable = true;
+    try {
+      response = JSON.parse(readFileSync(pagePath, 'utf8'));
+    } catch {
+      readable = false;
+    }
+    const decision = readable
+      ? decidePage(response)
+      : {
+          ok: false,
+          next: null,
+          reason: 'the API did not answer with a deployment list',
+          deployments: [],
+        };
+    console.log(JSON.stringify(decision));
+    return;
+  }
+
   const pagesPath = argument('--pages');
   if (!pagesPath) {
     console.error(
-      'usage: node qa/deployment-inventory.mjs --pages <file> --out <file> [--inventory-out <file>]',
+      'usage: node qa/deployment-inventory.mjs --pages <file> --out <file> [--inventory-out <file>]' +
+        '\n       node qa/deployment-inventory.mjs --decide-page <file>',
     );
     process.exitCode = 2;
     return;

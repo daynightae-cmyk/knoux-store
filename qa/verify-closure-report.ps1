@@ -271,27 +271,29 @@ try {
       # read as a page that could not be read -- never as the end of the
       # history.
       $raw = npx vercel api $url 2>$null | Out-String
-      $parsed = $null
-      try { $parsed = $raw | ConvertFrom-Json } catch { $parsed = $null }
-      if (-not $parsed -or -not $parsed.deployments) {
-        $fetchErrors += "page ${page}: the API did not answer with a deployment list"
+      # What a page means is decided by qa/deployment-inventory.mjs, which
+      # is tested against synthetic responses in CI. It used to be decided
+      # here, where nothing could test it, and the rule it applied had a
+      # hole in it: the reader read `response.pagination.next`, so a
+      # response with no pagination object at all produced the same null as
+      # a final page and ended the read. A malformed response was read as
+      # "the end of the history", and the inventory claimed to be whole.
+      $pagePath = Join-Path $tempRoot "knoux-page-$([guid]::NewGuid().ToString('N')).json"
+      [System.IO.File]::WriteAllText($pagePath, $raw, (New-Object System.Text.UTF8Encoding $false))
+      $decisionRaw = node qa/deployment-inventory.mjs --decide-page $pagePath 2>$null | Out-String
+      Remove-Item $pagePath -Force -ErrorAction SilentlyContinue
+      $pageDecision = $null
+      try { $pageDecision = $decisionRaw | ConvertFrom-Json } catch { $pageDecision = $null }
+      if (-not $pageDecision -or -not $pageDecision.ok) {
+        $why = if ($pageDecision -and $pageDecision.reason) { $pageDecision.reason } else { 'the page could not be read' }
+        $fetchErrors += "page ${page}: $why"
         break
       }
       # Only the fields the checks read are kept. The full records carry
       # the project's settings for every deployment, and writing those out
       # for hundreds of deployments buys nothing.
-      $items = @()
-      foreach ($item in @($parsed.deployments)) {
-        $items += [pscustomobject]@{
-          uid = $item.uid
-          target = $item.target
-          readyState = $item.readyState
-          readySubstate = $item.readySubstate
-          createdAt = $item.createdAt
-          gitSource = $item.gitSource
-        }
-      }
-      $next = $parsed.pagination.next
+      $items = @($pageDecision.deployments)
+      $next = $pageDecision.next
       $readPages += @{ cursor = $cursor; next = $next; deployments = $items }
       # Only the absence of a next cursor means the end of the history.
       if ($null -eq $next) { break }
