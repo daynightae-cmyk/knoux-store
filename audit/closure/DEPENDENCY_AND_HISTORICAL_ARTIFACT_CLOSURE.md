@@ -717,10 +717,12 @@ source, and it did.
 | `main` contains the verified merge commit | `git merge-base --is-ancestor` | the current `main` contains `917bf51` |
 | The product source on `main` is the source that was measured | the `src/` tree object on `main` is the same object as on `917bf51` | `339b5948a7e6da8a053b013b610925a6d6ce22a1` on both |
 | Landing the report changed no product source | `git diff --name-only 917bf51 main -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json` | **empty** |
+| Every commit that descends from `917bf51` carries the measured product source | the `src/` tree object of each commit in `917bf51..main` | **every one of them** — checked, not counted |
 
 The first merge of this report added 2 755 lines across seven files — the
 report, three evidence files, the verifier and a `.gitignore` rule — and
-removed two unused imports. No product source, visual or behaviour changed.
+removed two unused imports while narrowing one `.gitignore` rule from
+`/audit/` to `/audit/*`. No product source, visual or behaviour changed.
 
 So the deployments in §6 still serve exactly the tree that the visual
 matrix, the browser suites and the production smoke measured. A later
@@ -892,7 +894,7 @@ twice, and runs the whole report verifier against each broken copy:
 
 | Inventory | Expected | Result |
 | --- | --- | --- |
-| The real one | passes | **293 claims, 293 passed, 0 failed**, exit 0 |
+| The real one | passes | **294 claims, 294 passed, 0 failed**, exit 0 |
 | One deployment carrying a different `src/` tree | fails | **1 claim failed** — *every covered production deployment carries the measured source*, exit 1 |
 | One deployment whose commit does not exist | fails | **1 claim failed** — *every production deployment's commit could be inspected*, exit 1 |
 
@@ -901,13 +903,22 @@ deployments are set so that they do not displace the promoted deployment
 and fail two claims instead of one.
 
 The wrong-source case needed a commit that contains `917bf51` and carries a
-different `src/` tree. The repository has **30** commits that descend from
-`917bf51` and every one of them carries the same `src/` tree — the report
-merges changed no product source — so the test builds one with
-`git commit-tree`: an object with the baseline as its parent and an older
-commit's content as its tree. That creates an object and **no ref**: no
-branch, tag, index or working-tree file is touched, nothing in the
-project's history changes, and the object is unreferenced.
+different `src/` tree. **Every** commit that descends from `917bf51` carries
+the same `src/` tree — the report merges changed no product source — so
+there is no real commit that can stand for "a covered deployment with the
+wrong source", and the test builds one with `git commit-tree`: an object
+with the baseline as its parent and an older commit's content as its tree.
+That creates an object and **no ref**: no branch, tag, index or
+working-tree file is touched, nothing in the project's history changes, and
+the object is unreferenced.
+
+An earlier version of this paragraph said "the repository has **30** commits
+that descend from `917bf51`". That number was wrong for `main` — where
+there were **6** — and stale for the branch it was really about, and it
+would have moved with every merge, in a report whose whole argument is
+that a count is not a property. The count is gone and the property is
+checked instead: *every commit that descends from the verified merge carries
+the measured product source*.
 
 `tests/deployment-invariant.test.mjs` proves the same decision in CI,
 against a throwaway git repository built for the purpose, with no network
@@ -1030,7 +1041,7 @@ the property survives a deployment the report did not have to mention.
 Nothing was edited to accommodate it: no constant, no threshold, no new
 smoke requirement. The verifier reads the inventory, finds the deployment,
 checks its ancestry and checks the `src/` tree it carries, and says so.
-The run reports **293 claims, 293 passed, 0 failed**, and the invariant
+The run reports **294 claims, 294 passed, 0 failed**, and the invariant
 prints:
 
 ```
@@ -1189,7 +1200,7 @@ to ignore.
 Every claim in this report is checked by `qa/verify-closure-report.ps1`,
 which reads the live repository, the GitHub API, the Vercel API and the
 evidence files this report cites, and prints PASS/FAIL per claim. It
-currently reports **293 claims, 293 passed, 0 failed**.
+currently reports **294 claims, 294 passed, 0 failed**.
 
 It also checks that every evidence path this report names is both present
 on disk and **committed in the same commit as the report**. A report that

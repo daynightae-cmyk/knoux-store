@@ -170,6 +170,23 @@ Check 'the product source on main is the source that was measured' $verifiedTree
 $productDiff = (git diff --name-only $FINAL $originMain -- src/ public/ bridge/ gateway/ scripts/ package.json package-lock.json 2>$null | Out-String).Trim()
 Check 'landing the report changed no product source' '' $productDiff
 
+# Every commit that descends from the verified merge carries the measured
+# product source. This is the property the report's own merges rely on,
+# and it is checked rather than counted.
+#
+# The report used to say "the repository has thirty commits that descend
+# from the baseline" -- a number that was wrong for `main`, stale for the
+# branch it was really about, and destined to move with every merge, in a
+# report whose whole argument is that a count is not a property. The
+# property holds whatever the number is: each commit is checked, and a
+# commit that changed the product would fail it.
+$descendants = @(git rev-list "$FINAL..$originMain" 2>$null)
+$wrongSourceCommits = 0
+foreach ($c in $descendants) {
+  if ((git rev-parse "${c}:src" 2>$null | Out-String).Trim() -ne $verifiedTree) { $wrongSourceCommits++ }
+}
+Check 'every commit that descends from the verified merge carries the measured product source' 0 $wrongSourceCommits
+
 # The proof that the squash carried the reviewed branch and nothing else:
 # the two trees are the same object.
 $tree = (git rev-parse "$FINAL^{tree}").Trim()
