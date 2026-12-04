@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { OpenAICompatibleAdapter } from './base';
-import { normalizeError } from '../errors';
+import { normalizeError, networkError, timeoutError } from '../errors';
 import type {
   DiscoveryResult,
   GenerationResponse,
@@ -100,11 +100,65 @@ const VISION_MODELS = new Set([
   'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
 ]);
 
+/**
+ * How long a verdict is remembered.
+ *
+ * A refusal of the credential itself is a verdict: the key will not become
+ * valid by waiting, so it is remembered for ten minutes. A provider that did
+ * not answer -- a timeout, a dropped connection, a rate limit -- is not a
+ * verdict about the key, so it is remembered for a minute and then asked
+ * again. What is remembered is the answer itself, error included, so the
+ * interface keeps saying what actually happened.
+ */
 const CACHE_TTL_MS = 10 * 60 * 1000;
+const TRANSIENT_TTL_MS = 60 * 1000;
+
+/**
+ * The models the credential is proven with, in the order they are tried.
+ *
+ * A single probe model is a single point of failure. On 2026-12-05
+ * `nvidia/nemotron-3.5-lightning-30b-a3b` -- the model this adapter was
+ * built around -- stopped answering altogether: the request hung for more
+ * than five minutes while the endpoint itself answered normally. The other
+ * identities answered in between 579 ms and 1242 ms in the same minute.
+ *
+ * So the probe asks more than one model, and a model that cannot answer for
+ * this account -- 404 "not found for account", 410 retired, 422 refused --
+ * is not a verdict about the credential: the next model is asked. A refusal
+ * of the credential itself (401, 403) is the answer, and the probe stops
+ * there.
+ */
+const PROBE_MODELS = [
+  'nvidia/nemotron-3.5-bolt-e4b',
+  'nvidia/nemotron-3-ultra-550b-a55b',
+  'thinkingmachines/inkling-2-small',
+  'z-ai/glm-5.3-flash',
+  'minimaxai/minimax-m3.1-flash',
+  'nvidia/nemotron-3.5-lightning-30b-a3b',
+] as const;
+
+/** One model may take this long before it counts as silent. */
+const PROBE_MODEL_TIMEOUT_MS = 10_000;
+/** The whole probe may take this long before it gives up on the provider. */
+const PROBE_BUDGET_MS = 25_000;
 
 type Cached<T> = { value: T; at: number };
+type Verdict = { ok: boolean; error: NormalizedError | null };
 const catalogueCache = new Map<string, Cached<string[]>>();
-const verifiedCache = new Map<string, Cached<boolean>>();
+const verifiedCache = new Map<string, Cached<Verdict>>();
+/**
+ * The models this credential has actually run.
+ *
+ * NVIDIA publishes one catalogue for every account, and an account may not
+ * run every identity in it: `google/gemma-3-12b-it` answers 404 "not found
+ * for account" here while `nvidia/nemotron-3.5-bolt-e4b` answers in under a
+ * second. The catalogue cannot say which is which -- only a real request
+ * can -- so the models that answered are remembered per credential and
+ * published first. The router breaks its ties by the order it was given,
+ * and a tie broken towards a model the account cannot run is a tie broken
+ * towards a refusal.
+ */
+const workingCache = new Map<string, Set<string>>();
 
 function fingerprint(token: string): string {
   return createHash('sha256').update(token).digest('hex').slice(0, 16);
@@ -186,12 +240,27 @@ function nvidiaError(status: number, bodyText: string | null): NormalizedError {
 }
 
 /**
+ * A verdict that may be remembered.
+ *
+ * Only a refusal of the credential itself is a verdict. A timeout, a dropped
+ * connection, a rate limit or a provider error say nothing about the key:
+ * remembering them would turn a slow provider into "the credential was never
+ * proven" for ten minutes, and the interface would report an authentication
+ * failure that never happened. Those are asked again next time.
+ */
+function isCredentialVerdict(error: NormalizedError | null): boolean {
+  if (!error) return true;
+  return error.category === 'AUTHENTICATION';
+}
+
+/**
  * Clears the process-local NIM caches. A test that measures a different
  * response for the same credential calls this first.
  */
 export function resetNvidiaCaches(): void {
   catalogueCache.clear();
   verifiedCache.clear();
+  workingCache.clear();
 }
 
 /**
@@ -218,9 +287,11 @@ export class NvidiaNimAdapter extends OpenAICompatibleAdapter {
       supportsStructuredOutput: true,
       supportsStreaming: true,
       // The listing answers 200 to any bearer token, so the credential is
-      // proven with one bounded real completion instead.
+      // proven with one bounded real completion instead. The adapter
+      // overrides the probe with a rotating set of models, because a single
+      // silent model must not be able to lock the provider out.
       probeStrategy: 'completion',
-      probeCompletionModel: 'nvidia/nemotron-3.5-lightning-30b-a3b',
+      probeCompletionModel: PROBE_MODELS[0],
       streamUsage: true,
       staticModels: [...NVIDIA_PUBLISHED_MODELS],
       controls: {
@@ -262,20 +333,36 @@ export class NvidiaNimAdapter extends OpenAICompatibleAdapter {
     return null;
   }
 
+  /** Remembers that this credential really ran this model. */
+  private markWorking(token: string, modelId: string): void {
+    const key = fingerprint(token);
+    const models = workingCache.get(key) ?? new Set<string>();
+    models.add(modelId);
+    workingCache.set(key, models);
+  }
+
+  /** The models this credential has run, in the order they were proven. */
+  private workingModels(token: string | null): Set<string> {
+    if (!token) return new Set<string>();
+    return workingCache.get(fingerprint(token)) ?? new Set<string>();
+  }
+
   /** One bounded completion that proves the credential. Cached per key. */
-  private async verify(env: Record<string, string | undefined>): Promise<{ ok: boolean; error: NormalizedError | null }> {
+  private async verify(env: Record<string, string | undefined>): Promise<Verdict> {
     const token = this.credential(env);
     if (!token) {
       return { ok: false, error: normalizeError(401, null) };
     }
     const key = fingerprint(token);
     const cached = verifiedCache.get(key);
-    if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
-      return { ok: cached.value, error: null };
+    if (cached) {
+      const ttl = isCredentialVerdict(cached.value.error) ? CACHE_TTL_MS : TRANSIENT_TTL_MS;
+      if (Date.now() - cached.at < ttl) return cached.value;
     }
     const probe = await this.probe(env);
-    verifiedCache.set(key, { value: probe.authenticated, at: Date.now() });
-    return { ok: probe.authenticated, error: probe.error };
+    const verdict: Verdict = { ok: probe.authenticated, error: probe.error };
+    verifiedCache.set(key, { value: verdict, at: Date.now() });
+    return verdict;
   }
 
   /** The live catalogue. It answers for any token, so it is read only after
@@ -346,13 +433,90 @@ export class NvidiaNimAdapter extends OpenAICompatibleAdapter {
     return model;
   }
 
+  /**
+   * Proves the credential with one real, tiny completion.
+   *
+   * The listing endpoint answers HTTP 200 to any bearer token, so the only
+   * honest proof is an inference call. More than one model is asked, because
+   * a model that is silent today is not a verdict about the key, and a
+   * provider that is silent today is not a provider without models: the
+   * refusal is reported as the refusal it is.
+   */
   override async probe(env: Record<string, string | undefined>): Promise<ProbeResult> {
-    const result = await super.probe(env);
-    if (result.authenticated) {
-      const token = this.credential(env);
-      if (token) verifiedCache.set(fingerprint(token), { value: true, at: Date.now() });
+    const started = Date.now();
+    const token = this.credential(env);
+    if (!token) {
+      return {
+        providerId: this.id,
+        authenticated: false,
+        detail: `No credential present. Set ${NVIDIA_ENV.join(' and ')} on the server.`,
+        error: normalizeError(401, null),
+        latencyMs: 0,
+      };
     }
-    return result;
+    let lastError: NormalizedError | null = null;
+    let lastModel: string = PROBE_MODELS[0];
+    for (const model of PROBE_MODELS) {
+      const spent = Date.now() - started;
+      if (spent >= PROBE_BUDGET_MS) break;
+      lastModel = model;
+      const timeout = Math.max(1000, Math.min(PROBE_MODEL_TIMEOUT_MS, PROBE_BUDGET_MS - spent));
+      try {
+        const response = await fetch(`${NVIDIA_BASE_URL}/chat/completions`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: 'Reply with the single word: ok' }],
+            max_tokens: 8,
+            temperature: 0,
+            stream: false,
+          }),
+          redirect: 'error',
+          signal: AbortSignal.timeout(timeout),
+          cache: 'no-store',
+        });
+        const latencyMs = Date.now() - started;
+        if (response.ok) {
+          await response.text().catch(() => null);
+          verifiedCache.set(fingerprint(token), { value: { ok: true, error: null }, at: Date.now() });
+          this.markWorking(token, model);
+          return {
+            providerId: this.id,
+            authenticated: true,
+            detail: `Authenticated; one-token completion on ${model} answered HTTP ${response.status}.`,
+            error: null,
+            latencyMs,
+          };
+        }
+        const bodyText = await response.text().catch(() => null);
+        const error = this.normalizeError(response.status, bodyText);
+        lastError = error;
+        // A refusal of the credential is the answer. A model that cannot
+        // serve this account is not, and the next model is asked.
+        if (error.category === 'AUTHENTICATION') {
+          return {
+            providerId: this.id,
+            authenticated: false,
+            detail: `Authentication failed (HTTP ${response.status}).`,
+            error,
+            latencyMs,
+          };
+        }
+      } catch (cause) {
+        lastError =
+          cause instanceof Error && cause.name === 'TimeoutError'
+            ? timeoutError()
+            : networkError(cause instanceof Error ? cause.message : 'Network error');
+      }
+    }
+    return {
+      providerId: this.id,
+      authenticated: false,
+      detail: `No probe model answered inside ${PROBE_BUDGET_MS} ms; ${lastModel} was the last one tried.`,
+      error: lastError ?? timeoutError(),
+      latencyMs: Date.now() - started,
+    };
   }
 
   override async discoverModels(env: Record<string, string | undefined>): Promise<DiscoveryResult> {
@@ -380,7 +544,12 @@ export class NvidiaNimAdapter extends OpenAICompatibleAdapter {
         fromCache: false,
       };
     }
-    const catalogModels = catalogue.models.map((modelId) => this.project(modelId));
+    const working = this.workingModels(this.credential(env));
+    const catalogModels = catalogue.models
+      .map((modelId) => this.project(modelId))
+      // The models this credential has run are published first. The rest
+      // keep the catalogue's own order.
+      .sort((a, b) => Number(working.has(b.modelId)) - Number(working.has(a.modelId)));
     const models = catalogModels.filter((model) => model.catalog?.buildEligible === true);
     return {
       providerId: this.id,
@@ -398,6 +567,13 @@ export class NvidiaNimAdapter extends OpenAICompatibleAdapter {
     env: Record<string, string | undefined>,
     signal?: AbortSignal,
   ): Promise<GenerationResponse> {
-    return super.generate(request, env, signal);
+    const response = await super.generate(request, env, signal);
+    // A model that really answered is a model this account can run, and it
+    // is published ahead of the ones nobody has tried yet.
+    if (response.ok) {
+      const token = this.credential(env);
+      if (token) this.markWorking(token, request.modelId);
+    }
+    return response;
   }
 }

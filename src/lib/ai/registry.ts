@@ -451,7 +451,15 @@ export async function discoverAllModels(
  *
  * A provider that refuses is not a provider without models: the refusal is
  * recorded in its health and the others are still resolved.
+ *
+ * A provider that was measured and failed is not measured again on every
+ * request. The refusal is remembered for a minute, because a provider that
+ * did not answer a minute ago may answer now, and a request must not pay for
+ * a timeout twice. A credential that changed is never remembered: it is
+ * measured at once.
  */
+const FAILED_RETRY_MS = 60 * 1000;
+
 export async function resolveRuntime(
   env: Record<string, string | undefined>,
   options: { providerIds?: readonly string[] } = {},
@@ -473,7 +481,19 @@ export async function resolveRuntime(
     // The credential is part of the question. A rotated key is a different
     // credential, and the health of the old one does not answer for it.
     const fingerprint = credentialFingerprint(adapter, env);
-    if (health.auth !== "AUTHENTICATED" || health.credentialFingerprint !== fingerprint) {
+    const credentialChanged = health.credentialFingerprint !== fingerprint;
+    const recentlyFailed =
+      health.auth === "FAILED" &&
+      !credentialChanged &&
+      typeof health.lastTestedAt === "string" &&
+      Number.isFinite(Date.parse(health.lastTestedAt)) &&
+      Date.now() - Date.parse(health.lastTestedAt) < FAILED_RETRY_MS;
+    if (recentlyFailed) {
+      // The refusal is still the answer. It is not measured again for a
+      // minute, and it is not replaced with an empty catalogue.
+      return;
+    }
+    if (credentialChanged || health.auth !== "AUTHENTICATED") {
       // The health that was measured against another credential does not
       // describe this one, so it is cleared before it is measured again. A
       // stale "verified" would keep a provider eligible for a credential that

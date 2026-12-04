@@ -85,9 +85,59 @@ test('the credential is proven with one bounded completion, never with the listi
   assert.equal(ok.authenticated, true);
   assert.equal(calls.length, 1);
   assert.match(calls[0].url, /\/chat\/completions$/);
-  assert.equal(calls[0].body.model, 'nvidia/nemotron-3.5-lightning-30b-a3b');
+  assert.equal(calls[0].body.model, 'nvidia/nemotron-3.5-bolt-e4b');
   assert.ok(calls[0].body.max_tokens <= 16, 'probe must stay bounded');
   assert.equal(calls[0].body.stream, false);
+});
+
+test('a model that cannot serve this account does not lock the provider out', async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = original;
+  });
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push(JSON.parse(options.body).model);
+    // The first identity is not enabled for this account; the next one is.
+    if (calls.length === 1) return new Response(JSON.stringify({ detail: "Function 'x': Not found for account 'y'" }), { status: 404 });
+    return new Response('{}', { status: 200 });
+  };
+  const result = await adapter.probe(env);
+  assert.equal(result.authenticated, true);
+  assert.equal(calls.length, 2);
+  assert.notEqual(calls[0], calls[1]);
+});
+
+test('a silent model is asked around, and a silent provider is reported as a timeout', async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = original;
+  });
+  const silent = () => {
+    const error = new Error('The operation was aborted due to timeout');
+    error.name = 'TimeoutError';
+    throw error;
+  };
+  let calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push(JSON.parse(options.body).model);
+    if (calls.length === 1) return silent();
+    return new Response('{}', { status: 200 });
+  };
+  const recovered = await adapter.probe(env);
+  assert.equal(recovered.authenticated, true, 'one silent model must not end the probe');
+  assert.equal(calls.length, 2);
+
+  resetNvidiaCaches();
+  calls = [];
+  globalThis.fetch = async () => silent();
+  const silentProvider = await adapter.probe(env);
+  assert.equal(silentProvider.authenticated, false);
+  // The truth is a provider that did not answer, never a credential that was
+  // refused: the interface must not report an authentication failure that
+  // never happened.
+  assert.equal(silentProvider.error.category, 'TIMEOUT');
+  assert.equal(silentProvider.error.retryable, true);
 });
 
 test('a listing that answers for any token never authenticates a credential', async (t) => {
@@ -103,8 +153,7 @@ test('a listing that answers for any token never authenticates a credential', as
   // The listing answers 200 for a fabricated key too, so a probe that used it
   // would report a bad key as good.
   const result = await adapter.probe(env);
-  // One call only: the listing answers 200 for a fabricated key too, so a
-  // probe that used it would report a bad key as good.
+  // One call only: the proof is a completion, and the completion answered.
   assert.equal(calls, 1);
   assert.ok(result.authenticated);
 });
@@ -192,6 +241,33 @@ test('discovery separates chat models from the specialised families', async (t) 
   assert.equal(codeModel.catalog.buildEligible, false);
   assert.deepEqual(codeModel.catalog.categories, ['specialised']);
   assert.ok(!result.models.some((model) => model.modelId === 'bigcode/starcoder2-15b'));
+});
+
+test('the models this credential has run are published first', async (t) => {
+  const original = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = original;
+  });
+  globalThis.fetch = async (url) => {
+    if (url.endsWith('/models')) return Response.json(catalogue());
+    return Response.json({ choices: [{ message: { content: 'ok' }, finish_reason: 'stop' }] });
+  };
+  // The catalogue is one list for every account; a real request is the only
+  // thing that says which identities this account can actually run.
+  const generated = await adapter.generate(
+    { providerId: 'nvidia', modelId: 'z-ai/glm-5.3-flash', messages: [{ role: 'user', content: 'test' }] },
+    env,
+  );
+  assert.equal(generated.ok, true);
+  const result = await adapter.discoverModels(env);
+  assert.equal(result.models[0].modelId, 'z-ai/glm-5.3-flash');
+  // The rest keeps the catalogue's own order.
+  assert.deepEqual(result.models.map((model) => model.modelId), [
+    'z-ai/glm-5.3-flash',
+    'nvidia/nemotron-3.5-lightning-30b-a3b',
+    'nvidia/nemotron-3.5-super-vl-120b-a12b',
+    'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
+  ]);
 });
 
 test('vision is advertised only for the models whose image input was proven', async (t) => {
