@@ -91,6 +91,30 @@ const srcTree = (repo, sha) => {
 };
 
 /**
+ * The git facts about a commit, asked once.
+ *
+ * Every answer here is a property of the commit, not of the deployment that
+ * points at it, and a deployment history points at the same commit many
+ * times over: a project with seven merges has seven distinct source commits
+ * across dozens of deployments. Asking git three times per deployment --
+ * once per question -- made a hundred-and-thirty-record synthetic history
+ * cost four hundred git processes and twenty seconds. The cache turns that
+ * into three processes per distinct commit.
+ *
+ * The cache is per decision, not per process, so it can never answer for a
+ * repository it has not looked at.
+ */
+const commitFacts = (repo, sha, cache) => {
+  if (!sha) return { known: false, tree: null };
+  const cached = cache.get(sha);
+  if (cached) return cached;
+  const known = commitExists(repo, sha);
+  const facts = { known, tree: known ? srcTree(repo, sha) : null };
+  cache.set(sha, facts);
+  return facts;
+};
+
+/**
  * Asks the remote for a commit that is missing locally.
  *
  * Used only when `--resolve-unknown` is given. A failure here is not fatal:
@@ -153,6 +177,12 @@ export function evaluateDeployments({
   const uninspectable = [];
   const wrongSource = [];
 
+  // The commit facts and the ancestry answers are cached for this decision.
+  // A deployment history names the same commit repeatedly, and git does not
+  // need to be asked the same question twice.
+  const facts = new Map();
+  const ancestry = new Map();
+
   for (const deployment of production) {
     if (!deployment.gitSource || deployment.gitSource.ref !== 'main') continue;
     const sha = deployment.gitSource.sha;
@@ -162,9 +192,13 @@ export function evaluateDeployments({
       continue;
     }
 
-    let known = commitExists(repo, sha);
+    let known = commitFacts(repo, sha, facts).known;
     if (!known && resolveUnknown) {
       known = fetchCommit(repo, sha);
+      // The fetch may have brought the commit in, so the cached answer for
+      // it is stale and has to go.
+      facts.delete(sha);
+      ancestry.delete(sha);
     }
     if (!known) {
       uninspectable.push({ uid: deployment.uid, sha, reason: 'the commit is not in the repository' });
@@ -178,12 +212,15 @@ export function evaluateDeployments({
       continue;
     }
 
-    if (!contains(repo, baseline, sha)) {
+    if (!ancestry.has(sha)) {
+      ancestry.set(sha, contains(repo, baseline, sha));
+    }
+    if (!ancestry.get(sha)) {
       history.push({ uid: deployment.uid, sha });
       continue;
     }
 
-    const deployed = srcTree(repo, sha);
+    const deployed = commitFacts(repo, sha, facts).tree;
     covered.push({ uid: deployment.uid, sha, tree: deployed });
     if (deployed !== tree) {
       wrongSource.push({ uid: deployment.uid, sha, tree: deployed });

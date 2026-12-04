@@ -42,6 +42,12 @@ $REPORT4_SHA = '8734c88f19e2a764d1cede18804a409331ce285b'
 $REPORT4_DEPLOY = 'dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn'
 $REPORT5_SHA = '851b3530b0a61b228c874ea2af36626bd69d2e58'
 $REPORT5_DEPLOY = 'dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt'
+$REPORT6_SHA = '04a141a5128af59a32ab3e2631168c117193485e'
+$REPORT6_DEPLOY = 'dpl_HdRassMyWNnWbZmGeHkCY3HneVC1'
+# The seventh smoke artifact, copied byte for byte out of the run that
+# measured it. Its digest is pinned so that the committed copy cannot
+# quietly become a different measurement.
+$SMOKE7_SHA256 = '20eec828ffba45a5c6d8c036502f3cc0942a8b0c0ec8b269234bec2f8797a298'
 $results = @()
 
 function Check($label, $expected, $actual) {
@@ -67,6 +73,28 @@ function Invoke-WithRetry($scriptBlock, $attempts = 4) {
   return ''
 }
 
+# Runs a `gh` command and retries while it fails.
+#
+# The GitHub API answers 502 from time to time -- it did, during this very
+# run, on three separate reads -- and a verifier that reports a false
+# failure when the API hiccups is worse than no verifier at all. These
+# reads get their own helper rather than Invoke-WithRetry because that one
+# accepts any non-empty output, and `gh run view` answers a failure with a
+# non-empty message on stderr: "failed to get jobs: HTTP 502". The text is
+# inspected for the failure as well as the exit code, and the last answer
+# is returned either way, so a read that never succeeds still fails the
+# claim it was meant to decide.
+function Invoke-Gh($scriptBlock, $attempts = 5) {
+  $text = ''
+  for ($attempt = 1; $attempt -le $attempts; $attempt++) {
+    $text = (& $scriptBlock 2>&1 | Out-String)
+    $failed = $LASTEXITCODE -ne 0 -or $text -match 'HTTP 5\d\d|failed to get|failed to fetch|connection reset|connection refused|timed out|ETIMEDOUT|ECONNRESET|server error'
+    if (-not $failed) { return $text }
+    if ($attempt -lt $attempts) { Start-Sleep -Seconds (5 * $attempt) }
+  }
+  return $text
+}
+
 # Parses a JSON document, returning an empty list for an empty document so a
 # caller can count it without having to know whether the API answered `[]`.
 function ConvertFrom-JsonText($text) {
@@ -87,6 +115,40 @@ function ConvertFrom-JsonText($text) {
 # endings are normalised before the text is matched against.
 function Get-GitText($rev, $path) {
   return ((git show "${rev}:$path" 2>$null | Out-String) -replace "`r`n", "`n")
+}
+
+# The SHA-256 of a file as it is committed.
+#
+# The bytes that matter for an evidence artifact are the bytes in the
+# repository, not the bytes that happen to be in the working tree: this
+# host checks out text files with CRLF, so a working copy and its blob are
+# not the same file even when nothing was edited. A pipeline would mangle
+# the bytes further, so git is run with its output captured as a stream and
+# the bytes are hashed directly.
+#
+# Returns an empty string when the object cannot be read, so a missing
+# artifact fails the claim rather than silently hashing nothing.
+function Get-GitBlobHash($rev, $path) {
+  try {
+    $start = New-Object System.Diagnostics.ProcessStartInfo
+    $start.FileName = 'git'
+    $start.ArgumentList.Add('cat-file')
+    $start.ArgumentList.Add('blob')
+    $start.ArgumentList.Add("${rev}:$path")
+    $start.RedirectStandardOutput = $true
+    $start.RedirectStandardError = $true
+    $start.UseShellExecute = $false
+    $process = [System.Diagnostics.Process]::Start($start)
+    $buffer = New-Object System.IO.MemoryStream
+    $process.StandardOutput.BaseStream.CopyTo($buffer)
+    $process.WaitForExit()
+    if ($process.ExitCode -ne 0) { return '' }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $hash = $sha.ComputeHash($buffer.ToArray())
+    return ([System.BitConverter]::ToString($hash) -replace '-', '').ToLower()
+  } catch {
+    return ''
+  }
 }
 
 # --- the repository state -------------------------------------------------
@@ -147,17 +209,33 @@ else { Check 'main declares the patched ws range' '^8.23.0' 'could not parse' }
 # inventory is now paged to the end of the history -- the API stops offering
 # a next cursor when there is nothing left -- and the verifier fails if it
 # never gets there, or if a deployment is listed twice.
+#
+# The completeness decision itself lives in qa/deployment-inventory.mjs,
+# which takes the pages that were read as a document and decides whether
+# they are the whole history. It is a program of its own because a decision
+# that takes a document as input can be tested against a document that has
+# been deliberately broken: a history of more than fifty records spread over
+# several pages, a deployment on the final page, a cursor that stops
+# advancing, a page that could not be read, a page that was skipped. See
+# tests/deployment-inventory.test.mjs.
+#
+# Two rules the decision follows, both learned the hard way:
+#
+#   - Only the absence of a next cursor means the end of the history. A
+#     cursor that stops advancing is a pagination failure, and the earlier
+#     version of this block treated the two as the same answer -- which is
+#     how a truncated inventory comes to look like a complete one.
+#   - A page that could not be read leaves the history incomplete. It is
+#     counted, and the check fails; it is never skipped over.
 $tempRoot = [System.IO.Path]::GetTempPath()
 $inventoryPath = Join-Path $tempRoot "knoux-deployments-$([guid]::NewGuid().ToString('N')).json"
+$pagesPath = Join-Path $tempRoot "knoux-pages-$([guid]::NewGuid().ToString('N')).json"
+$decisionPath = Join-Path $tempRoot "knoux-inventory-$([guid]::NewGuid().ToString('N')).json"
 $invariantPath = Join-Path $tempRoot "knoux-invariant-$([guid]::NewGuid().ToString('N')).json"
 $inventory = @()
-$reachedTheEnd = $false
-$duplicateIds = 0
-$pages = 0
 try {
-  $cursor = $null
-  $seen = @{}
-  $collected = @()
+  $fetchErrors = @()
+  $readPages = @()
   if ($Deployments -and (Test-Path $Deployments)) {
     # A supplied inventory is the whole history by construction: the caller
     # is stating what the project's deployments are. The duplicate check
@@ -165,30 +243,29 @@ try {
     # an inventory that cannot be trusted.
     $supplied = Get-Content $Deployments -Raw | ConvertFrom-Json
     $suppliedList = if ($supplied.deployments) { @($supplied.deployments) } else { @($supplied) }
-    foreach ($item in $suppliedList) {
-      if ($seen.ContainsKey($item.uid)) { $duplicateIds++; continue }
-      $seen[$item.uid] = $true
-      $collected += $item
-    }
-    $reachedTheEnd = $true
-    $pages = 1
+    $readPages += @{ cursor = $null; next = $null; deployments = $suppliedList }
   } else {
+    $cursor = $null
     for ($page = 1; $page -le 60; $page++) {
       $url = "/v6/deployments?projectId=prj_myQWIm9ryXpY27vnpRDw1TJ92SXQ&limit=100"
       if ($cursor) { $url += "&until=$cursor" }
-      $api = npx vercel api $url 2>&1 | Out-String
+      # The CLI writes progress to stderr. Mixing that into the response
+      # makes the JSON unparseable, and an unparseable response has to be
+      # read as a page that could not be read -- never as the end of the
+      # history.
+      $raw = npx vercel api $url 2>$null | Out-String
       $parsed = $null
-      try { $parsed = $api | ConvertFrom-Json } catch { $parsed = $null }
-      if (-not $parsed -or -not $parsed.deployments) { break }
-      $items = @($parsed.deployments)
-      $pages++
-      foreach ($item in $items) {
-        if ($seen.ContainsKey($item.uid)) { $duplicateIds++; continue }
-        $seen[$item.uid] = $true
-        # Only the fields the checks read are kept. The full records carry
-        # the project's settings for every deployment, and writing those
-        # out for hundreds of deployments buys nothing.
-        $collected += [pscustomobject]@{
+      try { $parsed = $raw | ConvertFrom-Json } catch { $parsed = $null }
+      if (-not $parsed -or -not $parsed.deployments) {
+        $fetchErrors += "page ${page}: the API did not answer with a deployment list"
+        break
+      }
+      # Only the fields the checks read are kept. The full records carry
+      # the project's settings for every deployment, and writing those out
+      # for hundreds of deployments buys nothing.
+      $items = @()
+      foreach ($item in @($parsed.deployments)) {
+        $items += [pscustomobject]@{
           uid = $item.uid
           target = $item.target
           readyState = $item.readyState
@@ -198,19 +275,29 @@ try {
         }
       }
       $next = $parsed.pagination.next
-      if (-not $next -or $next -eq $cursor) { $reachedTheEnd = $true; break }
+      $readPages += @{ cursor = $cursor; next = $next; deployments = $items }
+      # Only the absence of a next cursor means the end of the history.
+      if ($null -eq $next) { break }
+      # A cursor that stops advancing is a pagination failure, not the end
+      # of the history. The page is kept -- it was read -- and the decision
+      # program sees that the history never ended.
+      if ($next -eq $cursor) { break }
       $cursor = $next
     }
   }
-  $inventory = $collected
-  $json = [pscustomobject]@{ deployments = $collected } | ConvertTo-Json -Depth 8
-  [System.IO.File]::WriteAllText($inventoryPath, $json, (New-Object System.Text.UTF8Encoding $false))
-  if ($InventoryOut) { [System.IO.File]::WriteAllText($InventoryOut, $json, (New-Object System.Text.UTF8Encoding $false)) }
+  $pagesDocument = [pscustomobject]@{ pages = $readPages; fetchErrors = $fetchErrors } | ConvertTo-Json -Depth 12
+  [System.IO.File]::WriteAllText($pagesPath, $pagesDocument, (New-Object System.Text.UTF8Encoding $false))
+  node qa/deployment-inventory.mjs --pages $pagesPath --out $decisionPath --inventory-out $inventoryPath 2>&1 | Out-Null
+  $decision = Get-Content $decisionPath -Raw | ConvertFrom-Json
+  foreach ($claim in $decision.claims) { Check $claim.label $claim.expected $claim.actual }
+  $inventory = @($decision.deployments)
+  if ($InventoryOut) { Copy-Item $inventoryPath $InventoryOut -Force }
+  Write-Output ("  info  this run read {0} deployment records over {1} page(s), {2} of them production, {3} from main" -f
+    $decision.counts.distinct, $decision.counts.pages, $decision.counts.production, $decision.counts.productionFromMain)
 } catch {
   $inventory = @()
+  Check 'the deployment inventory program produced a result' 'true' 'false'
 }
-Check 'the deployment inventory reached the end of the project history' 'true' $(if ($reachedTheEnd) { 'true' } else { 'false' })
-Check 'the deployment inventory listed every deployment once' 0 $duplicateIds
 
 $deployment = @($inventory | Where-Object { $_.uid -eq $DEPLOY })[0]
 Check 'the deployment exists' '1' $(if ($deployment) { 1 } else { 0 })
@@ -334,6 +421,21 @@ if ($reportDeployment5) {
   Check 'the fifth report deployment was built from its commit' $REPORT5_SHA 'unknown'
 }
 
+# The deployment of the sixth report commit -- the one the seventh smoke
+# measured, and the one whose evidence was kept outside the repository
+# until this report brought it in.
+$reportDeployment6 = @($inventory | Where-Object { $_.uid -eq $REPORT6_DEPLOY })[0]
+Check 'the deployment of the sixth report commit exists' '1' $(if ($reportDeployment6) { 1 } else { 0 })
+if ($reportDeployment6) {
+  Check 'the sixth report deployment was built from its commit' $REPORT6_SHA $reportDeployment6.gitSource.sha
+  Check 'the sixth report deployment came from main' 'main' $reportDeployment6.gitSource.ref
+  Check 'the sixth report deployment targets production' 'production' $reportDeployment6.target
+  Check 'the sixth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment6.readyState) $($reportDeployment6.readySubstate)"
+  Check 'the sixth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT6_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the sixth report deployment was built from its commit' $REPORT6_SHA 'unknown'
+}
+
 # The invariant itself.
 #
 # Every production deployment built from `main` since the verified merge
@@ -429,11 +531,27 @@ Check 'the sixth smoke measured the same route set' '12 2' "$(@($smoke6.routes).
 Check 'the sixth smoke named the fifth report commit' $REPORT5_SHA $smoke6.expectedSha
 Check 'the sixth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke6.expectedSha)`:src" 2>$null).Trim()
 
+$smoke7 = Get-Content 'qa/production/20261203-1955/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the sixth report deployment passed' 'PASS' $smoke7.verdict
+$bad7 = @($smoke7.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the sixth report deployment is clean' 0 $bad7.Count
+Check 'every anonymous read endpoint still refused after it as well' 10 (@($smoke7.refusals | Where-Object { $_.refused }).Count)
+Check 'the seventh smoke measured the same route set' '12 2' "$(@($smoke7.routes).Count) $(@($smoke7.routes[0].viewports).Count)"
+Check 'the seventh smoke named the sixth report commit' $REPORT6_SHA $smoke7.expectedSha
+Check 'the seventh smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke7.expectedSha)`:src" 2>$null).Trim()
+# The artifact is a copy of the file the run wrote, not a reconstruction of
+# it. Its digest is the proof, and it is checked against the committed blob
+# so that an edited artifact cannot pass as the original measurement. The
+# blob is what is checked rather than the working copy: this host checks
+# text files out with CRLF, so the working tree and the repository are not
+# the same file even when nothing was edited.
+Check 'the seventh smoke artifact is the file the run wrote' $SMOKE7_SHA256 (Get-GitBlobHash 'HEAD' 'qa/production/20261203-1955/production-smoke.json')
+
 # The committed smokes name different commits, each of which carries that
 # same source. The comparison is between two live counts, not against a
 # constant: adding another committed smoke must not require anything here
 # to change.
-$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5, $smoke6)
+$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5, $smoke6, $smoke7)
 $smokeShas = @($committedSmokes | ForEach-Object { $_.expectedSha })
 $distinctSmokeShas = @($smokeShas | Sort-Object -Unique)
 Check 'every committed smoke measured a different commit' $smokeShas.Count $distinctSmokeShas.Count
@@ -582,7 +700,7 @@ Check 'the two findings in the closure harness were not dismissed' 0 (@($harness
 # --- the pull requests and their branches ---------------------------------
 $closed = 0
 foreach ($n in @(144, 145, 146, 147, 150, 151)) {
-  if ((Invoke-WithRetry { gh pr view $n --json state --jq '.state' 2>$null }).Trim() -eq 'CLOSED') { $closed++ }
+  if ((Invoke-Gh { gh pr view $n --json state --jq '.state' }).Trim() -eq 'CLOSED') { $closed++ }
 }
 Check 'all six Dependabot pull requests are closed' 6 $closed
 $remote = (Invoke-WithRetry { git ls-remote --heads origin 2>$null })
@@ -802,7 +920,7 @@ Check 'main carries the constellation contract PR #137 landed' 2 $constellation
 # the merge commit; main's own run ran on the merge commit. Both are named
 # here, because they are two different runs proving two different things.
 $prHead = '2178cbed90c4b4242f9456b8c1fe46795ad5d896'
-$r = gh run view 47039588382 --json status,conclusion,headSha 2>$null | Out-String
+$r = Invoke-Gh { gh run view 47039588382 --json status,conclusion,headSha }
 try {
   $parsed = $r | ConvertFrom-Json
   Check 'the CI run for the pull request #162 head succeeded' 'completed success' "$($parsed.status) $($parsed.conclusion)"
@@ -811,7 +929,7 @@ try {
   Check 'the CI run for the pull request #162 head succeeded' 'completed success' 'could not read'
   Check 'the CI run for the pull request #162 head ran on the reviewed branch head' $prHead 'could not read'
 }
-$r = gh run view 47046026474 --json status,conclusion,headSha 2>$null | Out-String
+$r = Invoke-Gh { gh run view 47046026474 --json status,conclusion,headSha }
 try {
   $parsed = $r | ConvertFrom-Json
   Check "the CI run for main's own push run succeeded" 'completed success' "$($parsed.status) $($parsed.conclusion)"
@@ -823,7 +941,7 @@ try {
 # main's own run on the commit that carried this report. The report merge
 # must pass the same gate the product merge did -- a documentation commit
 # that broke the build would still be a broken main.
-$r = gh run view 47078357656 --json status,conclusion,headSha 2>$null | Out-String
+$r = Invoke-Gh { gh run view 47078357656 --json status,conclusion,headSha }
 try {
   $parsed = $r | ConvertFrom-Json
   Check "the CI run for main's push of the report merge succeeded" 'completed success' "$($parsed.status) $($parsed.conclusion)"
@@ -832,7 +950,7 @@ try {
   Check "the CI run for main's push of the report merge succeeded" 'completed success' 'could not read'
   Check "the CI run for main's push of the report merge ran on the report commit" $REPORT_SHA 'could not read'
 }
-$reportJobs = gh run view 47078357656 --json jobs 2>$null | Out-String
+$reportJobs = Invoke-Gh { gh run view 47078357656 --json jobs }
 try {
   $reportJobList = @((($reportJobs | ConvertFrom-Json).jobs) | Where-Object { $_.name })
   Check "main's push of the report merge ran every job" 6 $reportJobList.Count
@@ -843,7 +961,7 @@ try {
 }
 # Six jobs in the Actions run, plus SonarCloud, which is an external check
 # rather than a job -- seven required checks in all.
-$jobs = gh run view 47039588382 --json jobs 2>$null | Out-String
+$jobs = Invoke-Gh { gh run view 47039588382 --json jobs }
 try {
   $jobList = @((($jobs | ConvertFrom-Json).jobs) | Where-Object { $_.name })
   Check 'the pull request #162 gate ran every job' 6 $jobList.Count
@@ -856,7 +974,7 @@ try {
   Check 'the pull request #162 gate ran every job' 6 'could not read'
   Check 'every job of the pull request #162 gate is green' 0 'could not read'
 }
-$rollup = gh pr view 162 --json state,mergedAt,mergeCommit,statusCheckRollup 2>$null | Out-String
+$rollup = Invoke-Gh { gh pr view 162 --json state,mergedAt,mergeCommit,statusCheckRollup }
 try {
   $pr = $rollup | ConvertFrom-Json
   Check 'pull request #162 is merged' 'MERGED' $pr.state
@@ -876,10 +994,10 @@ try {
 # The verify job's log is the evidence for the numbers in the dependency
 # section: it is the run that executed on 917bf51 itself, so it says what
 # the shipped commit does rather than what a branch did on one machine.
-$verifyJobId = gh run view 47046026474 --json jobs --jq '.jobs[] | select(.name | startswith("Lint")) | .databaseId' 2>$null
+$verifyJobId = Invoke-Gh { gh run view 47046026474 --json jobs --jq '.jobs[] | select(.name | startswith("Lint")) | .databaseId' }
 $verifyLog = ''
 if ($verifyJobId) {
-  $verifyLog = gh run view 47046026474 --job $verifyJobId.Trim() --log 2>$null | Out-String
+  $verifyLog = Invoke-Gh { gh run view 47046026474 --job $verifyJobId.Trim() --log }
 }
 if ($verifyLog) {
   Check 'the merge commit gate emitted the stylesheet integrity verdict' 1 ([regex]::Matches($verifyLog, 'CSS integrity PASS: 68 emitted documents, 23 byte-matched HTTP 200 stylesheets, 15 route families')).Count
@@ -913,7 +1031,7 @@ if ($verifyLog) {
 # itself, against a production build. Their logs are the evidence that
 # the shipped commit renders, does not overflow and passes accessibility
 # on every profile.
-$runLog = gh run view 47046026474 --log 2>$null | Out-String
+$runLog = Invoke-Gh { gh run view 47046026474 --log }
 if ($runLog) {
   $browserJobs = @(
     @{ Label = 'desktop'; Passed = 827; Skipped = 15; Minutes = '32.7m' },
