@@ -16,7 +16,13 @@
  *   `calm`  — the motion that forces the renderer to repaint a large,
  *             filtered or blended surface is paused; the motion that only
  *             transforms or fades a layer keeps running.
- *   `still` — nothing decorative moves. The composition is painted once.
+ *   `still` — the cheapest decoration is paused too.
+ *
+ * The level governs what the atmosphere may *spend*, not whether it lives.
+ * The identity surfaces — the sky and the living mark — keep a bounded
+ * heartbeat at every level and stop for one reason alone: the visitor asked
+ * for less motion. A host that is merely slow must not be able to delete the
+ * product's own identity with a measurement.
  *
  * The page opens in `calm` and is promoted only when the host has been
  * measured to keep up. A page that hangs on open is a page the visitor has
@@ -61,12 +67,9 @@ function publish(next: AmbientLevel): void {
 }
 
 /** The host's own verdict before anything is measured. */
-function hostCeiling(): AmbientLevel {
-  if (typeof window === 'undefined') return 'full';
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still';
-  const cores = navigator.hardwareConcurrency ?? 8;
-  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-  if (cores <= 4 || memory <= 4) return 'calm';
+export function ambientCeiling(facts: { reducedMotion: boolean; cores: number; memory: number }): AmbientLevel {
+  if (facts.reducedMotion) return 'still';
+  if (facts.cores <= 4 || facts.memory <= 4) return 'calm';
   return 'full';
 }
 
@@ -103,6 +106,12 @@ export function decideAmbientLevel(
 /**
  * Starts the governor. It measures the frame rate, moves one step at a time
  * and stops sampling while the tab is hidden.
+ *
+ * The visitor's own preference outranks every measurement, in both
+ * directions: asking for less motion stills the page at once, and taking the
+ * request back restores the atmosphere. A governor that latched its verdict
+ * would leave a visitor who changed their mind staring at a page that never
+ * moved again.
  */
 export function startAmbientDirector(): () => void {
   if (typeof window === 'undefined') return () => {};
@@ -111,17 +120,12 @@ export function startAmbientDirector(): () => void {
   root.dataset.ambient = 'calm';
   level = 'calm';
 
-  const ceiling = hostCeiling();
-  if (ceiling === 'still') {
-    publish('still');
-    return () => {};
-  }
-
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const samples: Verdict[] = [];
   let frames = 0;
   let windowStart = performance.now();
   let animation = 0;
-  let running = true;
+  let running = false;
 
   const tick = (now: number) => {
     frames += 1;
@@ -137,27 +141,45 @@ export function startAmbientDirector(): () => void {
   };
 
   const start = () => {
-    if (!running) return;
-    cancelAnimationFrame(animation);
+    if (running) return;
+    running = true;
     frames = 0;
     windowStart = performance.now();
     animation = requestAnimationFrame(tick);
   };
+
   const stop = () => {
     running = false;
     cancelAnimationFrame(animation);
   };
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
-    else {
-      running = true;
-      start();
+  /**
+   * The ceiling is re-read whenever the preference changes, not once at
+   * mount: a page opened under `reduce` and then handed back to the visitor
+   * must start moving again.
+   */
+  const applyCeiling = () => {
+    if (reduce.matches) {
+      stop();
+      publish('still');
+      return;
     }
-  });
+    if (level === 'still') publish('calm');
+    if (!running) start();
+  };
 
-  start();
+  const onVisibility = () => {
+    if (document.hidden) stop();
+    else if (!reduce.matches) start();
+  };
+
+  reduce.addEventListener('change', applyCeiling);
+  document.addEventListener('visibilitychange', onVisibility);
+
+  applyCeiling();
   return () => {
     stop();
+    reduce.removeEventListener('change', applyCeiling);
+    document.removeEventListener('visibilitychange', onVisibility);
   };
 }

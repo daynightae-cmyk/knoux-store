@@ -57,11 +57,30 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
     };
   }, [dispatch]);
 
+  /**
+   * The keyboard follows the workspace, not the navigation.
+   *
+   * The workspace is loaded on demand, so the region it renders is not in the
+   * document yet when the navigation that opened it lands. The focus waits
+   * for the region instead of for the moment: the visitor who steps through
+   * the mark arrives with the caret inside the workspace, whether the
+   * workspace took ten milliseconds or ten seconds to arrive.
+   */
   useEffect(() => {
-    if (entered && focusWorkspace.current) {
-      document.getElementById('build-workspace')?.focus();
-      focusWorkspace.current = false;
-    }
+    if (!entered || !focusWorkspace.current) return;
+    const deadline = performance.now() + 5000;
+    let frame = 0;
+    const settle = () => {
+      const region = document.getElementById('build-workspace');
+      if (region) {
+        region.focus();
+        focusWorkspace.current = false;
+        return;
+      }
+      if (performance.now() < deadline) frame = requestAnimationFrame(settle);
+    };
+    settle();
+    return () => cancelAnimationFrame(frame);
   }, [entered]);
 
   // The persistent particle pool lives beside the landing engine aperture.

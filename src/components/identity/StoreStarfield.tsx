@@ -162,12 +162,13 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
 
     const tick = (time: number) => {
       // Respect the current preference even before a queued change event arrives.
-      if (document.hidden || motion.matches || level === 'still') { sync(); return; }
+      if (document.hidden || motion.matches) { sync(); return; }
       if (lastFrame) elapsed += Math.min(time - lastFrame, 100) / 1000;
       lastFrame = time;
       // Slow light needs only a few paints per second; no React renders in the
-      // loop. A host that has been measured as tight gets fewer still.
-      const cadence = level === 'calm' ? 15 : 24;
+      // loop. A host that has been measured as tight gets fewer still — the
+      // sky thins and slows, but it is never deleted by a measurement.
+      const cadence = level === 'still' ? 8 : level === 'calm' ? 15 : 24;
       if (time - lastPaint >= 1000 / cadence) { draw(); lastPaint = time; }
       animation = requestAnimationFrame(tick);
     };
@@ -176,7 +177,7 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
       lastFrame = 0;
       lastPaint = 0;
       if (document.hidden || !width || !height) { element.dataset.motion = 'paused'; return; }
-      const still = motion.matches || level === 'still';
+      const still = motion.matches;
       // The page's own first frame comes first. The sky is a full-viewport
       // canvas; painting it while the page is still assembling itself means
       // the compositor cannot present the page until the sky is ready, which

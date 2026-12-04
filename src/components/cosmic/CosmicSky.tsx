@@ -18,6 +18,12 @@
  *   - reduced motion paints one stable frame and stops;
  *   - mean paint time, star count and motion mode are published as data
  *     attributes so tests measure the real renderer, not a claim.
+ *
+ * The ambient level decides what the sky may spend, not whether it lives.
+ * The sky is the product's identity — the one universe Build and WordPress
+ * share — so it keeps a bounded heartbeat at every level and stops for one
+ * reason alone: the visitor asked for less motion. A host that measured
+ * slowly once must not be able to delete the sky with a single reading.
  */
 import { useEffect, useRef } from 'react';
 import { mixColor, paintPlanet, rgba } from './planet';
@@ -276,14 +282,14 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     function draw(now: number) {
       frame = 0;
       if (document.hidden || !sky.width || !sky.height) return;
-      const still = reduced || motion.matches || level === 'still';
+      const still = reduced || motion.matches;
       if (!still) frame = requestAnimationFrame(draw);
       // The sky drifts: its banks take about a minute to cross and its stars
       // take minutes more. Nothing in it needs thirty frames a second, and
       // every frame it paints is a full-viewport texture the compositor has
       // to upload and blend. A host that has been measured as tight gets
       // fewer still.
-      const cadence = level === 'calm' ? 110 : 66;
+      const cadence = level === 'still' ? 240 : level === 'calm' ? 110 : 66;
       if (!still && previous && now - previous < cadence) return;
       // A frame's timestamp can precede a wake gesture queued in that frame.
       const frameStarted = performance.now();
@@ -350,7 +356,7 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     function refresh() {
       cancelAnimationFrame(frame); previous = 0;
       const now = performance.now();
-      const still = reduced || motion.matches || level === 'still';
+      const still = reduced || motion.matches;
       if (document.hidden || still || !sky.width || !sky.height) {
         if (visibleSince !== null) accumulatedVisibleMs += now - visibleSince;
         visibleSince = null;

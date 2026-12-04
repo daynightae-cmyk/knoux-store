@@ -13,6 +13,12 @@ test('the ambient governor reads a host that cannot afford motion before it meas
   assert.equal(director.AMBIENT_EVENT, 'knoux:ambient');
 });
 
+test('the visitor\'s own preference is the ceiling, and it outranks the host', () => {
+  assert.equal(director.ambientCeiling({ reducedMotion: true, cores: 32, memory: 16 }), 'still');
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 2, memory: 8 }), 'calm');
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 16, memory: 8 }), 'full');
+});
+
 test('one sample is never enough to move the atmosphere', () => {
   assert.equal(director.decideAmbientLevel('calm', [sample(60, 0)], 1000), 'calm');
 });
