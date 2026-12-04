@@ -94,7 +94,15 @@ export function evaluateInventory({ pages = [], fetchErrors = [] } = {}) {
   // The chain. The cursor the API handed out must be the cursor the next
   // page was requested with. If it is not, a page was skipped -- and a
   // skipped page can hold the one deployment the verdict depends on.
+  //
+  // The chain has a start as well as a middle. The first page is the one
+  // that was requested with no cursor at all; a document whose first page
+  // names a cursor jumped into the middle of the history, and everything
+  // older than that jump is missing without anything saying so.
   const gaps = [];
+  if (pageList.length && pageList[0].cursor !== null && pageList[0].cursor !== undefined) {
+    gaps.push({ afterPage: 0, offered: null, requested: pageList[0].cursor });
+  }
   for (let index = 0; index + 1 < pageList.length; index += 1) {
     const offered = pageList[index].next;
     const requested = pageList[index + 1].cursor;
@@ -106,7 +114,7 @@ export function evaluateInventory({ pages = [], fetchErrors = [] } = {}) {
     'the deployment inventory pages form one unbroken chain',
     0,
     gaps.length,
-    'the cursor the API offered must be the cursor the next page was requested with',
+    'the first page names no cursor, and each cursor the API offered is the cursor the next page was requested with',
   );
 
   // The end of the history. Only the absence of a next cursor means it.

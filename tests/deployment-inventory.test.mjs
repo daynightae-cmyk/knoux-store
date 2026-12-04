@@ -178,6 +178,23 @@ test('a page that was skipped breaks the chain and fails', () => {
   assert.equal(claim(result, 'the deployment inventory pages form one unbroken chain').actual, '1');
 });
 
+test('a document whose first page names a cursor breaks the chain and fails', () => {
+  // The first page is the one that was requested with no cursor at all. A
+  // document whose first page names one jumped into the middle of the
+  // history, and everything older than that jump is missing without
+  // anything saying so.
+  const records = Array.from({ length: 137 }, (_, index) =>
+    deployment(`dpl_${index}`, 'a'.repeat(40)),
+  );
+  const pages = paginate(records, 100);
+  pages[0].cursor = 'cursor-nobody-offered';
+
+  const result = evaluateInventory({ pages });
+
+  assert.equal(result.ok, false);
+  assert.equal(claim(result, 'the deployment inventory pages form one unbroken chain').actual, '1');
+});
+
 test('a cursor that stops advancing is not the end of the history', () => {
   // The API keeps offering the same cursor. The history has not ended --
   // the pagination has stalled -- and reporting it as the end is how a
