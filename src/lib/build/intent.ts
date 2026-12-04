@@ -226,12 +226,4 @@ export function compileBuildIntent(rawInput: string): BuildIntent {
 }
 
 /** A compact, human-readable summary used by the workspace header. */
-export function summariseIntent(intent: BuildIntent): string {
-  if (intent.confidence === 'empty') return 'NO SPECIFICATION READ';
-  const parts: string[] = [];
-  if (intent.productKind !== 'unknown') parts.push(intent.productKind.replace(/-/g, ' ').toUpperCase());
-  if (intent.requestedStack.length) parts.push(intent.requestedStack.join(' + '));
-  if (intent.languagePreferences.length) parts.push(intent.languagePreferences.join('/'));
-  if (intent.deploymentTarget !== 'unknown') parts.push(intent.deploymentTarget.toUpperCase());
-  return parts.length ? parts.join(' / ') : 'PARTIAL SPECIFICATION';
-}
+export { summariseIntent } from './intent-summary';

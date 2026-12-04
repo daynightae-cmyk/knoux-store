@@ -2,10 +2,11 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { NormalizedModel, ProviderHealth } from '@/lib/ai/types';
 import { providerState, searchModels } from '@/lib/build/model-search';
+import type { CanonicalRefusal } from './useCanonicalModels';
 import styles from './generator.module.css';
 
-type Props = { models: NormalizedModel[]; providers: ProviderHealth[]; selected: { providerId: string; modelId: string } | null; onSelect: (model: NormalizedModel) => void; disabled?: boolean; loading: boolean; error: string | null };
-export function ModelNavigator({ models, providers, selected, onSelect, disabled, loading, error }: Props) {
+type Props = { models: NormalizedModel[]; providers: ProviderHealth[]; selected: { providerId: string; modelId: string } | null; onSelect: (model: NormalizedModel) => void; disabled?: boolean; loading: boolean; error: string | null; refusals?: CanonicalRefusal[] };
+export function ModelNavigator({ models, providers, selected, onSelect, disabled, loading, error, refusals = [] }: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [provider, setProvider] = useState('');
@@ -41,6 +42,17 @@ export function ModelNavigator({ models, providers, selected, onSelect, disabled
       <span>INTELLIGENCE</span><strong>{chosen ? `${chosen.providerId} / ${chosen.displayName}` : 'Explore providers & models'}</strong><span aria-hidden="true">⌄</span>
     </button>
     {loading ? <p className={styles.note}>Reading canonical model metadata…</p> : error ? <p className={styles.note}>{error}</p> : null}
+    {!loading && !error && refusals.length ? (
+      <ul className={styles.refusals} aria-label="Providers that refused discovery">
+        {refusals.map((refusal) => (
+          <li key={refusal.providerId}>
+            <strong>{refusal.providerId}</strong>
+            <span data-category={refusal.category}>{refusal.category}</span>
+            <small>{refusal.message}</small>
+          </li>
+        ))}
+      </ul>
+    ) : null}
     {open ? <div className={styles.navigatorSurface}>
       <label className={styles.searchLabel} htmlFor={`${id}-search`}>Search intelligence</label>
       <input ref={input} id={`${id}-search`} role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls={`${id}-list`} aria-activedescendant={results[index] ? `${id}-option-${index}` : undefined} value={query} onKeyDown={key} onChange={(event) => { setQuery(event.target.value); setActive(0); }} placeholder="Model, provider or capability" />
@@ -51,7 +63,7 @@ export function ModelNavigator({ models, providers, selected, onSelect, disabled
       <ul id={`${id}-list`} role="listbox" aria-label="Canonical models" className={styles.modelList}>
         {results.map((model, item) => <li key={`${model.providerId}/${model.modelId}`} role="presentation"><button id={`${id}-option-${item}`} type="button" role="option" aria-disabled={!eligible(model)} tabIndex={-1} aria-selected={selected?.providerId === model.providerId && selected.modelId === model.modelId} data-active={item === index} onClick={() => choose(model)}><strong>{model.displayName}</strong><span>{model.providerId} / {model.modelId}</span><small>{eligible(model)?'BUILD CANDIDATE':'CATALOG ONLY · generation unavailable'} · Context {model.contextWindow ?? 'UNKNOWN'} · output {model.maxOutputTokens ?? 'UNKNOWN'} · streaming {model.capabilities.streaming} · tools {model.capabilities.tools} · source {model.source}</small></button></li>)}
       </ul>
-      {!results.length ? <p className={styles.note}>No matching discovered model. {error ?? 'Adjust the search, or inspect provider configuration.'}</p> : null}
+      {!results.length ? <p className={styles.note}>No matching discovered model. {error ?? (refusals.length ? `${refusals.length} provider${refusals.length > 1 ? 's' : ''} refused discovery — see the reasons above.` : 'Adjust the search, or inspect provider configuration.')}</p> : null}
       <button type="button" className={styles.textButton} onClick={close}>Close model navigator</button>
     </div> : null}
   </div>;

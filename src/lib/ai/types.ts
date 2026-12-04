@@ -114,7 +114,12 @@ export type ProviderHealth = {
   tools: SupportState;
   vision: SupportState;
   structuredOutput: SupportState;
-  modelCount: number;
+  /**
+   * How many models were measured for this provider, or null when nobody has
+   * measured it. Zero means "measured, and there are none"; null means "the
+   * count is unknown", and the two must never be confused.
+   */
+  modelCount: number | null;
   lastTestedAt: string | null;
   lastError: NormalizedError | null;
   latencyMs: number | null;

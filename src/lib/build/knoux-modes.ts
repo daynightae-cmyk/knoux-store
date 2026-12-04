@@ -3,26 +3,18 @@ import { PLAN_SECTIONS, parseEngineeringPlan, type EngineeringPlan } from './eng
 
 /**
  * KNOUX product modes — how the SAME canonical provider engine is driven.
- * They are not foundation models and never replace provider/model selection:
- * every pass routes through the existing prepare/stream/generate pipeline
- * with the same auth, quotas, abort and evidence rules.
+ *
+ * The modes themselves live in `knoux-build-mode`, apart from the PRO role
+ * chain that drives them: the reducer needs the mode identity on every pass,
+ * and the role prompts are only needed by the planner.
  */
-export const KNOUX_BUILD_MODES = ['PRO', 'STANDARD'] as const;
-export type KnouxBuildMode = (typeof KNOUX_BUILD_MODES)[number];
-
-export const KNOUX_MODE_LABELS: Record<KnouxBuildMode, string> = {
-  PRO: 'KNOUX PRO',
-  STANDARD: 'KNOUX Standard',
-};
-
-export const KNOUX_MODE_DESCRIPTIONS: Record<KnouxBuildMode, string> = {
-  PRO: 'Multi-agent orchestration · five measured provider passes',
-  STANDARD: 'Efficient single-pass engineering flow',
-};
-
-export function isKnouxBuildMode(value: unknown): value is KnouxBuildMode {
-  return KNOUX_BUILD_MODES.some((mode) => mode === value);
-}
+export {
+  KNOUX_BUILD_MODES,
+  KNOUX_MODE_LABELS,
+  KNOUX_MODE_DESCRIPTIONS,
+  isKnouxBuildMode,
+} from './knoux-build-mode';
+export type { KnouxBuildMode } from './knoux-build-mode';
 
 /** The PRO role chain, in execution order. Architect opens, Reviewer closes. */
 export const PRO_ROLES = ['Architect', 'Coder', 'UI Designer', 'Debugger', 'Reviewer'] as const;

@@ -12,7 +12,7 @@ const { environmentContext } = await import('../src/lib/ai/provider-os/request-r
 const { withProviderRuntime } = await import('../src/lib/ai/provider-os/runtime-context.ts');
 const { OpenAIAdapter } = await import('../src/lib/ai/adapters/openai.ts');
 const { GeminiAdapter } = await import('../src/lib/ai/adapters/gemini.ts');
-const { OpenCodeConsoleV2Adapter } = await import('../src/lib/ai/adapters/opencode-console-v2.ts');
+const { OpenCodeConsoleV2Adapter, resetOpenCodeConsoleCaches } = await import('../src/lib/ai/adapters/opencode-console-v2.ts');
 const { POST: generatePOST } = await import('../src/app/api/build/ai/generate/route.ts');
 const { POST: streamPOST } = await import('../src/app/api/build/ai/stream/route.ts');
 
@@ -44,6 +44,19 @@ const config = () => ({
     models: { 'kimi-k2.6': { name: 'Fixture' } },
   } },
   mcp: { private: { token: 'PRIVATE_CONFIG_MUST_NOT_ESCAPE' } },
+});
+/**
+ * The Console publishes the catalogue of models and the configuration of
+ * this workspace. A generation reads both: the configuration first (it is the
+ * workspace's access authority and the first transport event), the catalogue
+ * second (it is the only authority on what is published).
+ */
+const catalogue = () => ({
+  object: 'list',
+  data: [{
+    id: 'kimi-k2.6', name: 'Fixture Kimi', type: 'chat',
+    modalities: { input: ['text'], output: ['text'] },
+  }],
 });
 const transports = [
   { name: 'OpenAI-compatible', create: () => new OpenAIAdapter(), request: primary, payload: completion },
@@ -86,6 +99,10 @@ function controlledTransport(t, fixture, inference) {
     if (fixture.name === 'Console V2' && url === 'https://opencode.ai/console/api/v2/config') {
       assert.equal(init.headers.authorization, `Bearer ${env.OPENCODE_CONSOLE_TOKEN}`);
       return Response.json(config());
+    }
+    if (fixture.name === 'Console V2' && url === 'https://opencode.ai/inference/openai/v1/models') {
+      assert.equal(init.headers.authorization, `Bearer ${env.OPENCODE_CONSOLE_TOKEN}`);
+      return Response.json(catalogue());
     }
     if (fixture.name === 'Console V2') {
       assert.equal(url, 'https://opencode.ai/inference/openai/v1/chat/completions');
@@ -136,6 +153,12 @@ function events(text) {
 }
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
+// The Console adapter keeps the two Console reads in a process-local cache
+// so a generation does not pay for them twice. A test that measures the
+// transport must start from an empty cache, or the read it is waiting for is
+// served from memory and the measurement is of nothing.
+test.beforeEach(() => resetOpenCodeConsoleCaches());
+
 for (const fixture of transports) {
   test(`${fixture.name}: preaborted generate/stream make zero fetches even without credentials`, async t => {
     let calls = 0;
@@ -169,7 +192,9 @@ for (const fixture of transports) {
     assertAborted(await pending);
     assert.ok(durations.includes(120000));
     if (fixture.name === 'Console V2') assert.ok(durations.includes(10000));
-    assert.equal(calls.length, fixture.name === 'Console V2' ? 2 : 1);
+    // Console V2 reads the workspace configuration, then the catalogue, then
+    // the inference endpoint. Every other transport is one request.
+    assert.equal(calls.length, fixture.name === 'Console V2' ? 3 : 1);
   });
 
   for (const status of [200, 503]) {

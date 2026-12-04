@@ -15,7 +15,7 @@ import { OpenCodeConsoleV2Adapter } from "./adapters/opencode-console-v2";
 import { OllamaAdapter } from "./adapters/ollama";
 import { LMStudioAdapter } from "./adapters/lm-studio";
 import { CustomOpenAIAdapter } from "./adapters/custom-openai";
-import { VENDOR_CONFIGS, VendorAdapter } from "./adapters/vendors";
+import { NvidiaNimAdapter } from "./adapters/nvidia";
 
 import type {
   ProviderHealth,
@@ -56,10 +56,13 @@ export function getRegisteredAdapters(): ProviderAdapter[] {
     new LMStudioAdapter(),
     new CustomOpenAIAdapter(),
     // NVIDIA NIM joins the SAME canonical registry — one adapter identity,
-    // Connect-backed credentials on Vercel, env fallback for local dev. The
-    // remaining vendor configs stay defined but unregistered until each one
-    // is individually integrated and verified.
-    new VendorAdapter(VENDOR_CONFIGS.find((config) => config.id === 'nvidia')!),
+    // Connect-backed credentials on Vercel, env fallback for local dev. It
+    // carries its own adapter because NIM is not "any OpenAI-compatible
+    // host": its listing endpoint does not authenticate, its failures are
+    // structured, and its reasoning models answer in the reasoning field.
+    // The remaining vendor configs stay defined but unregistered until each
+    // one is individually integrated and verified.
+    new NvidiaNimAdapter(),
   ];
   return _adapters;
 }
@@ -154,7 +157,7 @@ export function buildProviderHealth(
       tools: "UNKNOWN",
       vision: "UNKNOWN",
       structuredOutput: "UNKNOWN",
-      modelCount: 0,
+      modelCount: null,
       lastTestedAt: null,
       lastError: null,
       latencyMs: null,
@@ -208,7 +211,14 @@ export function buildProviderHealth(
         : caps.structuredOutput
           ? "SUPPORTED"
           : "UNSUPPORTED",
-    modelCount: getDiscoveryCache(adapter.id)?.models.length ?? 0,
+    // The count is the size of the catalogue the provider actually returned,
+    // not the size of the subset that happens to be build-eligible. A
+    // provider with 72 published models and 30 usable ones has 72 models.
+    modelCount: (() => {
+      const cached = getDiscoveryCache(adapter.id);
+      if (!cached) return null;
+      return cached.catalogModels?.length ?? cached.models.length;
+    })(),
     lastTestedAt: health.lastTestedAt,
     lastError: health.lastError,
     latencyMs: health.latencyMs,

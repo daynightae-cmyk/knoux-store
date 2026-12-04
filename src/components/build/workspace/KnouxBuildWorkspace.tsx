@@ -22,28 +22,42 @@ import {
   useRef,
   type ReactNode,
 } from 'react';
+import dynamic from 'next/dynamic';
 import {
   buildReducer,
   initialBuildState,
   type BuildAction,
   type BuildWorkspaceState,
 } from '@/lib/build/workspace-state';
-import { compileBuildIntent } from '@/lib/build/intent';
 import { resolveExecutionMode, resolveAgentSelection } from '@/lib/build/execution-mode';
 import { useSetStarfieldVisual } from '@/components/identity/StoreStarfieldProvider';
 import { stageToSkyPhase } from '@/lib/build/generator-state';
 import { deriveTopology } from '@/lib/build/topology/derive';
 import { layoutTopology } from '@/lib/build/topology/layout';
-import { summariseIntent } from '@/lib/build/intent';
+import { summariseIntent } from '@/lib/build/intent-summary';
 import type { RoutingDecision } from '@/lib/build/types';
 import { parsePreferences, PREFERENCES_KEY } from '@/lib/build/preferences';
-import { WorkspaceModeSwitcher } from './WorkspaceModeSwitcher';
-import { BuildWorkspaceHeader } from './BuildWorkspaceHeader';
-import { WorkspaceCanvas } from './WorkspaceCanvas';
-import { WorkspaceStatusRail } from './WorkspaceStatusRail';
-import { CommandDeck } from './CommandDeck';
-import { SpatialWorkspace } from '../spatial/SpatialWorkspace';
 import './build-os.css';
+
+/**
+ * The workspace furniture is loaded on demand.
+ *
+ * This module is the workspace's state and context, and it is imported by
+ * every surface of Build — including the landing, which is a single composed
+ * screen and needs none of this furniture. The surfaces themselves pull in the
+ * provider centre, the AI surfaces, the composer and the spatial workspace:
+ * several hundred kilobytes of code that a visitor who never opens the
+ * workspace must not download, parse and evaluate before the landing can
+ * present its first frame.
+ *
+ * They are loaded when the workspace that uses them is rendered.
+ */
+const WorkspaceModeSwitcher = dynamic(() => import('./WorkspaceModeSwitcher').then((module) => module.WorkspaceModeSwitcher));
+const BuildWorkspaceHeader = dynamic(() => import('./BuildWorkspaceHeader').then((module) => module.BuildWorkspaceHeader));
+const WorkspaceCanvas = dynamic(() => import('./WorkspaceCanvas').then((module) => module.WorkspaceCanvas));
+const WorkspaceStatusRail = dynamic(() => import('./WorkspaceStatusRail').then((module) => module.WorkspaceStatusRail));
+const CommandDeck = dynamic(() => import('./CommandDeck').then((module) => module.CommandDeck));
+const SpatialWorkspace = dynamic(() => import('../spatial/SpatialWorkspace').then((module) => module.SpatialWorkspace));
 
 const BuildStateContext = createContext<{
   state: BuildWorkspaceState;
@@ -251,7 +265,15 @@ export function KnouxBuildWorkspace() {
   useRuntimeRouting(state, dispatch);
   useDefaultAgentSelection(state, dispatch);
 
-  const compile = useCallback((raw: string) => {
+  /**
+   * Compiling an intent reads the KNOuX registries, so the compiler and the
+   * catalogue behind it are fetched when a request is actually made -- not
+   * when the workspace opens. The opening of Build must not download every
+   * product, service and capability the institution publishes before it can
+   * show a frame.
+   */
+  const compile = useCallback(async (raw: string) => {
+    const { compileBuildIntent } = await import('@/lib/build/intent');
     dispatch({ type: 'intent/compiled', intent: compileBuildIntent(raw) });
   }, []);
 
@@ -338,6 +360,10 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
 function useRuntimeRouting(state: BuildWorkspaceState, dispatch: (action: BuildAction) => void) {
   const { task, routingMode, providerId, modelId, executionMode, providers } = state.ai;
   const hasProviders = providers.length > 0;
+  // One request per distinct intent. The effect depends on the provider list,
+  // which arrives as a fresh array on every read; without this the same
+  // question was asked again and again while the answer was already known.
+  const asked = useRef<string | null>(null);
   useEffect(() => {
     if (!hasProviders) return;
     const controller = new AbortController();
@@ -355,23 +381,43 @@ function useRuntimeRouting(state: BuildWorkspaceState, dispatch: (action: BuildA
       params.set('model', resolved.modelId);
     } else {
       params.set('mode', routingMode);
-      if (providerId) params.set('provider', providerId);
-      if (modelId) params.set('model', modelId);
+      // In automatic mode the router chooses. Carrying a provider here would
+      // not change its answer, but it would make the answer an input to the
+      // next question.
+      if (routingMode === 'manual') {
+        if (providerId) params.set('provider', providerId);
+        if (modelId) params.set('model', modelId);
+      }
     }
+    const query = params.toString();
+    if (asked.current === query) return;
+    asked.current = query;
+    let settled = false;
     async function load() {
       try {
-        const response = await fetch(`/api/build/providers?${params}`, { cache: 'no-store', signal: controller.signal });
+        const response = await fetch(`/api/build/providers?${query}`, { cache: 'no-store', signal: controller.signal });
         if (!response.ok) throw new Error('Runtime routing unavailable.');
         const result: { routing: RoutingDecision } = await response.json();
-        if (!controller.signal.aborted) dispatch({ type: 'routing/resolved', routing: result.routing });
+        if (!controller.signal.aborted) {
+          settled = true;
+          dispatch({ type: 'routing/resolved', routing: result.routing });
+        }
       } catch {
-        if (!controller.signal.aborted) dispatch({ type: 'routing/resolved', routing: {
-          task, mode: routingMode, providerId: null, modelId: null, reason: [],
-          status: 'unavailable', blocker: 'The canonical runtime router could not be read. No catalog fallback was substituted.',
-        } });
+        if (!controller.signal.aborted) {
+          settled = true;
+          dispatch({ type: 'routing/resolved', routing: {
+            task, mode: routingMode, providerId: null, modelId: null, reason: [],
+            status: 'unavailable', blocker: 'The canonical runtime router could not be read. No catalog fallback was substituted.',
+          } });
+        }
       }
     }
     void load();
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      // An aborted question was never answered. The same intent must be able
+      // to ask again, so the answer is not remembered as if it had arrived.
+      if (!settled) asked.current = null;
+    };
   }, [task, routingMode, providerId, modelId, executionMode, providers, hasProviders, dispatch]);
 }

@@ -19,7 +19,7 @@
 import { clamp01 } from './spatial';
 import { parseEngineeringPlan, type EngineeringSession } from './engineering-plan';
 import { canTransitionPlan } from './generator-state';
-import { isKnouxBuildMode } from './knoux-modes';
+import { isKnouxBuildMode } from './knoux-build-mode';
 import { DEFAULT_PREFERENCES, type WorkspacePreferences } from './preferences';
 import type { IntegrationSnapshot } from './integration-types';
 import type {
@@ -373,7 +373,14 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
     case 'providers/resolved':
       return { ...state, ai: { ...state.ai, providers: action.providers } };
     case 'routing/resolved':
-      return { ...state, ai: { ...state.ai, routing: action.routing, ...(state.ai.routingMode === 'manual' ? {} : { providerId: action.routing.providerId, modelId: action.routing.modelId }) } };
+      // The router's answer is a decision, not a selection. Writing it back
+      // into providerId/modelId fed the router's own output into the next
+      // request, and the two traded places forever: the router answered
+      // "no provider", the selection became empty, the next request asked
+      // again without a provider, the router answered with one, and the
+      // request storm never ended. The decision lives in `ai.routing`; the
+      // selection is the visitor's, and only the visitor changes it.
+      return { ...state, ai: { ...state.ai, routing: action.routing } };
     case 'verification/resolved':
       return { ...state, verification: action.snapshot };
     case 'diagnostics/resolved':

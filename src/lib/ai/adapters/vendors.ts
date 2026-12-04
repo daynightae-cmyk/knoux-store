@@ -54,43 +54,6 @@ function spec(input: VendorSpec): OpenAICompatibleConfig {
 
 export const VENDOR_CONFIGS: OpenAICompatibleConfig[] = [
   spec({
-    id: 'nvidia',
-    displayName: 'NVIDIA NIM',
-    transport: 'NVIDIA NIM',
-    baseUrl: 'https://integrate.api.nvidia.com/v1',
-    requiredEnv: ['NVIDIA_API_KEY', 'NVIDIA_NIM_API_KEY'],
-    vision: true,
-    // integrate.api.nvidia.com/v1/models answers 200 to any bearer token, so a
-    // listing probe would call an invalid key authenticated. One token of a
-    // real completion is the smallest honest test.
-    probeStrategy: 'completion',
-    streamUsage: true,
-    // gpt-oss-20b reached end of life 2026-11-18 (HTTP 410, verified against
-    // the live catalog); gemma-3 variants answer 404 "not found for account"
-    // on this credential. nemotron-3.5-lightning completed a real bounded
-    // inference with HTTP 200 and measured usage (2026-11-22).
-    probeCompletionModel: 'nvidia/nemotron-3.5-lightning-30b-a3b',
-    // Published NVIDIA NIM model identities. Visible even when the provider is
-    // unconfigured, marked catalogue-only (buildEligible: false) so the picker
-    // shows them as "CONFIG REQUIRED" rather than fabricating LIVE availability.
-    staticModels: [
-      'google/gemma-3-12b-it',
-      'google/gemma-3-4b-it',
-      'google/gemma-4-31b-it',
-      'meta/muse-glimmer-30b',
-      'minimaxai/minimax-m3.1-flash',
-      'mistralai/mistral-large-4-1t-a52b',
-      'nvidia/cosmos-reason2-8b',
-      'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
-      'nvidia/nemotron-3-ultra-550b-a55b',
-      'nvidia/nemotron-3.5-bolt-e4b',
-      'nvidia/nemotron-3.5-lightning-30b-a3b',
-      'nvidia/nemotron-3.5-super-vl-120b-a12b',
-      'stepfun-ai/step-5-preview',
-      'z-ai/glm-5.3-flash',
-    ],
-  }),
-  spec({
     id: 'xai',
     displayName: 'xAI',
     transport: 'xAI',

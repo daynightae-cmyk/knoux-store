@@ -31,12 +31,17 @@ async function handleGET(request: NextRequest) {
           source: "CACHED_LIVE" as const,
           discoveredAt: cached.discoveredAt,
           fromCache: true,
+          error: null,
         };
       }
       if (!adapter.isConfigured(providerEnvironment())) {
         // Unconfigured providers with a published static catalogue still show
         // their model identities, marked catalogue-only (CONFIG REQUIRED) so
         // the picker is never empty and never fabricates LIVE availability.
+        //
+        // A published catalogue was not discovered at any particular moment,
+        // so it carries no discovery time at all. Writing "now" here would
+        // claim a live measurement that never happened.
         const staticIds = adapter.staticModels();
         return {
           providerId: adapter.id,
@@ -44,7 +49,7 @@ async function handleGET(request: NextRequest) {
             providerId: adapter.id,
             modelId,
             displayName: modelId,
-            discoveredAt: new Date().toISOString(),
+            discoveredAt: null,
             contextWindow: null,
             maxOutputTokens: null,
             modalities: { text: true, imageInput: false, audioInput: false, audioOutput: false },
@@ -58,6 +63,7 @@ async function handleGET(request: NextRequest) {
           source: "STATIC" as const,
           discoveredAt: new Date().toISOString(),
           fromCache: false,
+          error: null,
         };
       }
       const result = await discoverProviderModels(
@@ -65,12 +71,17 @@ async function handleGET(request: NextRequest) {
         providerEnvironment(),
         false,
       );
+      // A provider that refused — a disabled model, an exhausted allowance, a
+      // wrong key — is not a provider with no models. The refusal travels with
+      // the answer so the interface can say what was refused and why, instead
+      // of reporting an empty catalogue.
       return {
         providerId: adapter.id,
         models: result.catalogModels??result.models,
         source: result.source,
         discoveredAt: result.discoveredAt,
         fromCache: result.fromCache,
+        error: result.error ?? null,
       };
     }),
   );
