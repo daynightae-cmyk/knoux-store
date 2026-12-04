@@ -841,13 +841,16 @@ broken before the decision was honest:
 **What the count means, and why it is not in this report.** The provider
 states no total, so the only honest way to say "how many deployments does
 this project have" is to read every page and add them up — and the answer
-is a snapshot of a history that moves. On 2026-12-03T20:00Z the run read
-**394** records. On 2026-12-04 it read **393**: the same four pages, the
-same cursor chain, one record fewer, because the history is live and
-deployments are removed from it. Neither number is a constant and neither
-is a threshold. What the verifier decides is the **property** — did the
-read reach the end of the history, unbroken and without duplicates — and
-the counts are printed as evidence on every run.
+is a snapshot of a history that moves. The run on 2026-12-03 read **394**
+records. The run on 2026-12-04 read **393**: the same four pages, the same
+unbroken cursor chain, the same 36 production deployments, the same 7
+covered and the same 29 history — one record fewer among the previews.
+The provider states no total, so the report does not claim to know why:
+what it can show is that the number moved while every number the property
+depends on did not. Neither figure is a constant and neither is a
+threshold. What the verifier decides is the **property** — did the read
+reach the end of the history, unbroken and without duplicates — and the
+counts are printed as evidence on every run.
 
 **What the inventory contains.** On 2026-12-04 the full read was **4
 pages**: 100, 100, 100 and 93 records, **393** in all, **0** duplicates,
@@ -1101,7 +1104,7 @@ them fails.
 | Every committed smoke names a commit that carries the measured source | the `src/` tree of each smoke's `expectedSha` |
 | Every console error is the browser logging the expected refusal | every console entry in every committed smoke |
 | No smoke recorded an uncaught page error | every `pageErrors` array in every committed smoke |
-| The seventh smoke artifact is the file the run wrote | the SHA-256 of `qa/production/20261203-1955/production-smoke.json` |
+| The seventh smoke artifact is the file the run wrote | the SHA-256 of the committed blob of `qa/production/20261203-1955/production-smoke.json` |
 
 ### 6.3 What CI decides, and what only the live verifier can decide
 
