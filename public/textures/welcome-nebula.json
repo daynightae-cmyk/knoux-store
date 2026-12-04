@@ -1,0 +1,13 @@
+{
+  "width": 1613,
+  "height": 1008,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "bakedAt": "2026-12-04T09:58:06.576Z",
+  "source": "qa/bake-welcome-sky.mjs",
+  "rules": "qa/welcome-nebula.css",
+  "verifier": "qa/verify-welcome-nebula.mjs",
+  "note": "Chromium painted the frozen rules themselves. Re-run the bake after changing qa/welcome-nebula.css."
+}

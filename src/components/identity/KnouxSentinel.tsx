@@ -9,8 +9,8 @@ import {
   litShards,
   sentinelCore,
   sentinelMarkGlyph,
-  sentinelRegistry,
 } from './sentinel-capability';
+import type { RegistryRead } from './sentinel-registry';
 import './knoux-sentinel.css';
 
 
@@ -53,11 +53,10 @@ const triggerLabel: Record<GuideLanguage, { open: string; collapse: string }> = 
   ar: { open: 'افتح دليل Sentinel', collapse: 'تصغير دليل Sentinel' },
   ur: { open: 'Sentinel رہنما کھولیں', collapse: 'Sentinel رہنما سمیٹیں' },
 };
-export function KnouxSentinel({ expanded = false, docked = false, menuPaused = false, phase = 'idle', language = 'en', onActivate, children }: { expanded?: boolean; docked?: boolean; menuPaused?: boolean; phase?: string; language?: GuideLanguage; onActivate: () => void; children?: ReactNode }) {
+export function KnouxSentinel({ expanded = false, docked = false, menuPaused = false, phase = 'idle', language = 'en', registry, onActivate, children }: { expanded?: boolean; docked?: boolean; menuPaused?: boolean; phase?: string; language?: GuideLanguage; registry: RegistryRead; onActivate: () => void; children?: ReactNode }) {
   const {root,eyes} = useSentinelPresence(expanded || docked);
   const uid = useId().replace(/:/g, '');
 
-  const registry = sentinelRegistry();
   const core = sentinelCore();
   const glyph = sentinelMarkGlyph(GLYPH_BUDGET);
   const aura = auraFor(registry.shippedShare);

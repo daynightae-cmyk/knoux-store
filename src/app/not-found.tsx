@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { primaryNavigation } from '@/data/navigation';
+import { mayPrefetch } from '@/data/prefetch';
 
 export default function NotFound() {
   return (
@@ -19,13 +20,17 @@ export default function NotFound() {
           Headquarters
           <span className="action-arrow" aria-hidden="true">↗</span>
         </Link>
-        <Link href="/build" className="action">
+        <Link href="/build" className="action" prefetch={false}>
           Composer
         </Link>
       </div>
+      {/* The shortcuts name every division. They are a reference, not a set of
+          links the visitor is about to take, and several of them publish a
+          registry or carry a 3D graph — so the page that appears when a route
+          is wrong must not download the whole institution before it is read. */}
       <nav className="not-found-links" aria-label="Division shortcuts">
         {primaryNavigation.map((item) => (
-          <Link key={item.href} href={item.href} className="action">
+          <Link key={item.href} href={item.href} className="action" prefetch={mayPrefetch(item.href)}>
             <span className="mono" style={{ color: 'var(--violet)' }}>
               {item.code}
             </span>

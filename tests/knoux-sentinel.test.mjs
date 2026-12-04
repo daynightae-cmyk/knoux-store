@@ -103,20 +103,25 @@ test('sleep is a closed-eye rest state, not a blink override', () => {
 test('the capability layer reads KNOuX instead of inventing capability', () => {
   const capability = read('src/components/identity/sentinel-capability.ts');
   assert.match(capability, /from '@\/lib\/knouxMark'/);
-  assert.match(capability, /from '@\/data\/software'/);
+  // The registry is read on the server and handed down, so the capability
+  // layer no longer reaches into the catalogue the browser must not download.
+  assert.doesNotMatch(capability, /@\/data\/software/);
   assert.match(capability, /MARK_PATHS/);
   assert.match(capability, /parseMarkPath/);
   assert.doesNotMatch(capability, /Math\.random/);
   for (const fn of [
     'sentinelMarkGlyph',
     'sentinelCore',
-    'sentinelRegistry',
     'capabilityFor',
     'auraFor',
     'litShards',
   ]) {
     assert.match(capability, new RegExp(`export function ${fn}\\(`));
   }
+  // The registry read is its own module, and it reads the real registries.
+  const registry = read('src/components/identity/sentinel-registry.ts');
+  assert.match(registry, /from '@\/data\/software'/);
+  assert.match(registry, /export function sentinelRegistry\(/);
 });
 
 test('the Sentinel is constituted from the canonical mark geometry', () => {
@@ -135,7 +140,10 @@ test('the Sentinel is constituted from the canonical mark geometry', () => {
 });
 
 test('telemetry is counted from the real registry and exposed honestly', () => {
-  assert.match(view, /sentinelRegistry\(\)/);
+  // The registry is read on the server and handed down, so the Sentinel draws
+  // from a prop instead of reading the catalogue itself.
+  assert.doesNotMatch(view, /sentinelRegistry\(\)/);
+  assert.match(view, /registry: RegistryRead/);
   assert.match(view, /data-records=/);
   assert.match(view, /data-shipped=/);
   assert.match(view, /data-shards=/);
@@ -207,6 +215,10 @@ const software = load('src/data/software.ts');
 const entities = load('src/lib/entities.ts');
 const capabilityModule = load('src/components/identity/sentinel-capability.ts', {
   '@/lib/knouxMark': mark,
+});
+// The registry read lives in its own module: it is read on the server and
+// handed to the client components that draw from it.
+const registryModule = load('src/components/identity/sentinel-registry.ts', {
   '@/data/software': software,
   '@/lib/entities': entities,
 });
@@ -264,7 +276,7 @@ test('KNOuX Core is the real centroid of the canonical dot path', () => {
 });
 
 test('telemetry is counted from the real registry, never hard-coded', () => {
-  const read2 = capabilityModule.sentinelRegistry();
+  const read2 = registryModule.sentinelRegistry();
   const expected = software.softwareProducts.length + software.labEntities().length;
   assert.equal(read2.total, expected);
   assert.equal(read2.codes.length, expected);
@@ -276,7 +288,7 @@ test('telemetry is counted from the real registry, never hard-coded', () => {
   assert.equal(summed, software.softwareProducts.length, 'every product status is a real EntityStatus');
   assert.equal(read2.shippedShare, (read2.counts.active + read2.counts['release-candidate']) / expected);
   assert.ok(read2.shippedShare > 0 && read2.shippedShare <= 1);
-  assert.equal(capabilityModule.sentinelRegistry(), read2, 'the registry read is a stable singleton');
+  assert.equal(registryModule.sentinelRegistry(), read2, 'the registry read is a stable singleton');
 });
 
 test('aura and lit shards follow the registry and stay bounded', () => {

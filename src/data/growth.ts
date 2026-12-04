@@ -1,4 +1,7 @@
 import type { DiscoverableEntity } from '@/lib/entities';
+import { growthChannelIndex, type GrowthChannelSlug } from './growth-index';
+
+export type { GrowthChannelSlug } from './growth-index';
 
 /**
  * KNOuX Growth.
@@ -8,8 +11,6 @@ import type { DiscoverableEntity } from '@/lib/entities';
  * or return claims anywhere in this file. A budget entered on the site is used
  * to scope a project, never to project a result.
  */
-
-export type GrowthChannelSlug = 'google-ads' | 'meta-ads' | 'social' | 'content' | 'seo';
 
 /** Channels KNOuX works in. Anything not listed here is not offered. */
 export const growthChannels: readonly GrowthChannelSlug[] = [
@@ -230,14 +231,25 @@ export const growthModules: readonly GrowthModule[] = [
   },
 ];
 
-export const growthChannelsDetail: readonly GrowthChannel[] = [
-  {
-    id: 'growth-google-ads',
-    code: 'GR-01',
-    slug: 'google-ads',
-    name: 'Google Advertising',
-    shortName: 'Google Ads',
-    index: '01',
+/**
+ * The practice behind each channel: what it involves, what a client supplies,
+ * what KNOuX produces. The identity of each channel -- its code, its route and
+ * its name -- comes from the shared index, so a link in the footer and a page
+ * in the growth section can never describe two different channels.
+ */
+type GrowthChannelPractice = {
+  tagline: string;
+  statement: string;
+  /** What a client is responsible for supplying. Prevents silent assumptions. */
+  prerequisites: string[];
+  /** What KNOuX produces. Artefacts, not outcomes. */
+  outputs: string[];
+  moduleIds: string[];
+  relatedEntityIds: string[];
+};
+
+const growthChannelPractices: Record<GrowthChannelSlug, GrowthChannelPractice> = {
+  'google-ads': {
     tagline: 'Paid search, shopping and demand capture',
     statement:
       'Search and shopping campaigns structured around commercial intent, with the negative list treated as a first-class part of the build rather than a cleanup task. Performance Max is used only where the asset structure genuinely supports it.',
@@ -246,13 +258,7 @@ export const growthChannelsDetail: readonly GrowthChannel[] = [
     moduleIds: ['growth-campaign-strategy', 'growth-account-setup', 'growth-search-campaign', 'growth-audience-architecture', 'growth-conversion-tracking', 'growth-landing-integration', 'growth-optimization', 'growth-reporting', 'growth-analytics'],
     relatedEntityIds: ['web-landing', 'creative-campaign', 'growth-technical-seo'],
   },
-  {
-    id: 'growth-meta-ads',
-    code: 'GR-02',
-    slug: 'meta-ads',
-    name: 'Meta Advertising',
-    shortName: 'Meta Ads',
-    index: '02',
+  'meta-ads': {
     tagline: 'Paid social on Instagram and Facebook',
     statement:
       'Placement across Meta with audience exclusions designed up front, creative produced as testable variants, and events sent from the server where measurement reliability requires it.',
@@ -261,13 +267,7 @@ export const growthChannelsDetail: readonly GrowthChannel[] = [
     moduleIds: ['growth-campaign-strategy', 'growth-account-setup', 'growth-social-campaign', 'growth-audience-architecture', 'growth-creative-preparation', 'growth-conversion-tracking', 'growth-optimization', 'growth-reporting'],
     relatedEntityIds: ['creative-campaign', 'creative-launch-content', 'web-landing'],
   },
-  {
-    id: 'growth-social',
-    code: 'GR-03',
-    slug: 'social',
-    name: 'Social Media',
-    shortName: 'Social',
-    index: '03',
+  social: {
     tagline: 'Organic short-form production and publishing',
     statement:
       'A repeatable production line for short-form video and social posts across the platforms a business can realistically maintain, with a published calendar rather than ad-hoc posting.',
@@ -276,13 +276,7 @@ export const growthChannelsDetail: readonly GrowthChannel[] = [
     moduleIds: ['growth-campaign-strategy', 'growth-social-campaign', 'growth-creative-preparation', 'growth-content-production', 'growth-reporting'],
     relatedEntityIds: ['creative-social-content', 'creative-motion', 'growth-meta-ads'],
   },
-  {
-    id: 'growth-content',
-    code: 'GR-04',
-    slug: 'content',
-    name: 'Content Systems',
-    shortName: 'Content',
-    index: '04',
+  content: {
     tagline: 'Material that earns attention over time',
     statement:
       'Content built from subject-matter input rather than generated volume: a topic structure tied to what buyers ask, produced with the people who actually know the subject.',
@@ -291,13 +285,7 @@ export const growthChannelsDetail: readonly GrowthChannel[] = [
     moduleIds: ['growth-campaign-strategy', 'growth-content-production', 'growth-technical-seo', 'growth-reporting'],
     relatedEntityIds: ['creative-editorial', 'web-corporate', 'growth-technical-seo'],
   },
-  {
-    id: 'growth-technical-seo',
-    code: 'GR-05',
-    slug: 'seo',
-    name: 'SEO & Discoverability',
-    shortName: 'SEO',
-    index: '05',
+  seo: {
     tagline: 'Making a site legible to search engines',
     statement:
       'Technical work first: crawlable structure, stable performance, unambiguous structured data and internal linking that distributes authority deliberately. Content work follows the technical baseline.',
@@ -306,7 +294,12 @@ export const growthChannelsDetail: readonly GrowthChannel[] = [
     moduleIds: ['growth-campaign-strategy', 'growth-technical-seo', 'growth-content-production', 'growth-analytics', 'growth-reporting'],
     relatedEntityIds: ['web-performance-audit', 'growth-content', 'wordpress-maintenance'],
   },
-];
+};
+
+export const growthChannelsDetail: readonly GrowthChannel[] = growthChannelIndex.map((entry) => ({
+  ...entry,
+  ...growthChannelPractices[entry.slug],
+}));
 
 export function growthModulesFor(slug: GrowthChannelSlug): GrowthModule[] {
   return growthModules.filter((module) => module.channelSlugs.includes(slug));

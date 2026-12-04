@@ -25,6 +25,7 @@ import {
   ACTIVATION_DURATION_MS, activationPhase, cueAtmosphere, lightningBranches, listenAtmosphere,
   seededRandom, type ActivationPhase, type AtmosphereCue, type LightningPoint,
 } from '@/components/build/dev/living-atmosphere';
+import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
 
 type Star = { x: number; y: number; depth: number; phase: number; cadence: number; spectrum: number };
 type Planet = { x: number; y: number; depth: number; radius: number; tone: [number, number, number]; ring: boolean; drift: number; phase: number };
@@ -244,10 +245,18 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     let frame = 0, previous = 0, pointerX = 0, pointerY = 0, decay: number | undefined;
     let pulseOrigin: LightningPoint | null = null;
     let wakeStarted = -Infinity, paints = 0, paintTotal = 0;
-    // Static (reduced-motion) frames rasterize the nebula banks into this
-    // quarter-resolution buffer and blit it: radial gradients scale losslessly,
-    // so the sky looks identical at a sixteenth of the pixel cost.
+    // The banks are three very large radial gradients. Painting them into the
+    // live surface every frame meant filling more than a million pixels three
+    // times per frame, and they drift on a cycle of about a minute. They are
+    // therefore painted into a quarter-resolution buffer a few times a second
+    // and blitted in between: radial gradients scale without loss, so the sky
+    // is the same sky for a fraction of the work.
     let haze: HTMLCanvasElement | null = null, hazeCtx: CanvasRenderingContext2D | null = null;
+    let hazeAt = -Infinity;
+    const HAZE_INTERVAL = 320;
+    const HAZE_SCALE = 0.25;
+    let level: AmbientLevel = ambientLevel();
+    let presented = false;
     let accumulatedVisibleMs = 0, visibleSince: number | null = null;
     let bounds = stage.getBoundingClientRect();
 
@@ -267,9 +276,15 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     function draw(now: number) {
       frame = 0;
       if (document.hidden || !sky.width || !sky.height) return;
-      const still = reduced || motion.matches;
+      const still = reduced || motion.matches || level === 'still';
       if (!still) frame = requestAnimationFrame(draw);
-      if (!still && previous && now - previous < 32) return;
+      // The sky drifts: its banks take about a minute to cross and its stars
+      // take minutes more. Nothing in it needs thirty frames a second, and
+      // every frame it paints is a full-viewport texture the compositor has
+      // to upload and blend. A host that has been measured as tight gets
+      // fewer still.
+      const cadence = level === 'calm' ? 110 : 66;
+      if (!still && previous && now - previous < cadence) return;
       // A frame's timestamp can precede a wake gesture queued in that frame.
       const frameStarted = performance.now();
       const wakeElapsed = Math.max(0, frameStarted - wakeStarted);
@@ -294,17 +309,23 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       const energy = phase ? Math.pow(1 - wakeElapsed / ACTIVATION_DURATION_MS, 1.5) : 0;
       const renderStarted = performance.now();
       ctx!.clearRect(0, 0, sky.width, sky.height);
-      if (still) {
-        const hw = Math.max(1, Math.round(sky.width / 4)), hh = Math.max(1, Math.round(sky.height / 4));
-        if (!haze || haze.width !== hw || haze.height !== hh) {
-          haze = document.createElement('canvas'); haze.width = hw; haze.height = hh;
-          hazeCtx = haze.getContext('2d');
-        }
-        hazeCtx!.setTransform(hw / sky.width, 0, 0, hh / sky.height, 0, 0);
+      // The banks are cached in a quarter-resolution buffer and refreshed a few
+      // times a second; the stars and worlds are drawn at full resolution on
+      // top of them every frame.
+      const hazeWidth = Math.max(1, Math.round(sky.width * HAZE_SCALE));
+      const hazeHeight = Math.max(1, Math.round(sky.height * HAZE_SCALE));
+      if (!haze || haze.width !== hazeWidth || haze.height !== hazeHeight) {
+        haze = document.createElement('canvas'); haze.width = hazeWidth; haze.height = hazeHeight;
+        hazeCtx = haze.getContext('2d');
+        hazeAt = -Infinity;
+      }
+      if (now - hazeAt >= (still ? Infinity : HAZE_INTERVAL)) {
+        hazeCtx!.setTransform(hazeWidth / sky.width, 0, 0, hazeHeight / sky.height, 0, 0);
         hazeCtx!.clearRect(0, 0, sky.width, sky.height);
         nebula(hazeCtx!, sky, energy);
-        ctx!.drawImage(haze, 0, 0, sky.width, sky.height);
-      } else nebula(ctx!, sky, energy);
+        hazeAt = now;
+      }
+      ctx!.drawImage(haze!, 0, 0, sky.width, sky.height);
       starfield(ctx!, sky, stars, energy, still); planets(ctx!, sky, worlds, still);
       if (!still) { shootingStar(ctx!, sky); lightning(ctx!, sky, visibleSeconds); pulses(ctx!, sky); activation(ctx!, sky, phase, energy); }
       paintTotal += performance.now() - renderStarted; paints++;
@@ -314,10 +335,22 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       surface!.dataset.paints = String(paints);
       surface!.dataset.meanPaintMs = (paintTotal / paints).toFixed(3);
     }
+    /**
+     * The page's own first frame comes first.
+     *
+     * The atmosphere is a full-viewport canvas. Painting it while the page
+     * is still assembling itself means the compositor cannot present the
+     * page until the sky is ready — which is what a visitor experiences as a
+     * page that hangs and then arrives. So the sky waits for the browser to
+     * have presented a frame of the page itself, and only then starts.
+     */
+    function afterFirstPaint(then: () => void) {
+      requestAnimationFrame(() => requestAnimationFrame(() => then()));
+    }
     function refresh() {
       cancelAnimationFrame(frame); previous = 0;
       const now = performance.now();
-      const still = reduced || motion.matches;
+      const still = reduced || motion.matches || level === 'still';
       if (document.hidden || still || !sky.width || !sky.height) {
         if (visibleSince !== null) accumulatedVisibleMs += now - visibleSince;
         visibleSince = null;
@@ -330,7 +363,10 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
           // after the first paint is presented, so deferring this frame
           // defers the page's LCP entry as well. The haze buffer keeps the
           // raster cheap enough to not hold that frame back.
+          hazeAt = -Infinity;
           frame = requestAnimationFrame(draw);
+        } else if (!presented) {
+          afterFirstPaint(() => { presented = true; refresh(); });
         } else frame = requestAnimationFrame(draw);
       }
     }
@@ -389,12 +425,17 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     motion.addEventListener('change', refresh); document.addEventListener('visibilitychange', refresh);
     window.addEventListener('pointermove', follow, { passive: true });
     document.documentElement.addEventListener('pointerleave', settle);
+    const stopAmbient = onAmbientLevel((next) => {
+      level = next;
+      refresh();
+    });
     resize();
     return () => {
       cancelAnimationFrame(frame); clearActivation(); unsubscribe(); observer.disconnect(); window.clearInterval(clock);
       motion.removeEventListener('change', refresh); document.removeEventListener('visibilitychange', refresh);
       window.removeEventListener('pointermove', follow);
       document.documentElement.removeEventListener('pointerleave', settle);
+      stopAmbient();
     };
   }, [reduced]);
   // Nebulae, stars, planets and interaction pulses share one bounded canvas.

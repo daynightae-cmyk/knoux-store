@@ -4,8 +4,9 @@ import { DivisionBridge, NextLink } from '@/components/blocks';
 import { pageMetadata } from '@/lib/metadata';
 import { TrackOnView } from '@/components/TrackOnView';
 import { SolutionsMissionPath } from '@/components/solutions/SolutionsMissionPath';
-import { SolutionMissionRows } from '@/components/SpecialistArchives';
+import { SolutionMissionRows } from '@/components/archives/SolutionMissionRows';
 import { solutions, solutionEntityIds } from '@/data/solutions';
+import { missionSolutions } from '@/data/solutions-field';
 import { entityById } from '@/data/composer-rules';
 import styles from './solutions.module.css';
 
@@ -29,7 +30,7 @@ export default function SolutionsPage() {
       </section>
       <SignalRail division="solutions" path="/solutions" />
 
-      <SolutionMissionRows />
+      <SolutionMissionRows missions={missionSolutions()} />
 
       <section className={`shell ${styles.explanation}`}>
         <div className="dev-state" data-reveal>

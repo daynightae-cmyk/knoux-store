@@ -7,7 +7,7 @@ import { useRef, useState, type CSSProperties, type FormEvent, useEffect, useLay
 import type { NormalizedModel } from '@/lib/ai/types';
 import type { BuildIntent } from '@/lib/build/types';
 import type { EngineeringSession } from '@/lib/build/engineering-plan';
-import { compileBuildIntent, summariseIntent } from '@/lib/build/intent';
+import { summariseIntent } from '@/lib/build/intent-summary';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
@@ -262,7 +262,7 @@ export async function generateProProposal({ request, requirement, intent, contex
   }
 }
 
-export function DevWorkspaceHome() {
+export function DevWorkspaceHome({ registryCount }: { registryCount?: number }) {
   const { state, dispatch } = useBuildWorkspace();
   const [draftOverride, setDraftOverride] = useState<string | null>(null);
   const surface = state.workspace.activeSurface;
@@ -271,7 +271,7 @@ export function DevWorkspaceHome() {
   const input = useRef<HTMLTextAreaElement>(null);
   const planPanel = useRef<HTMLElement>(null);
   const draft = draftOverride ?? state.intent?.rawInput ?? '';
-  const facts = workspaceFacts(state);
+  const facts = workspaceFacts(state, { registryCount });
   const scope = generationCheckoutScope(state);
   const currentScope = useRef(scope);
   const [requests] = useState(createGenerationRequestLock);
@@ -343,6 +343,10 @@ export function DevWorkspaceHome() {
     const record = (message: string) => { if (isCurrent()) dispatch({ type: 'activity/record', message }); };
     const buildMode = state.ai.buildMode;
     dispatch({ type: 'engineering/begin', requestId: request.id, context, requested: { mode: state.ai.routingMode, profile: state.ai.generationProfile, providerId: state.ai.routingMode === 'manual' ? state.ai.providerId : null, modelId: state.ai.routingMode === 'manual' ? state.ai.modelId : null, buildMode } });
+    // The deterministic compiler reads the KNOuX registries. Its code is
+    // fetched when a request is actually made, so opening the landing never
+    // downloads the catalogue the compiler reads.
+    const { compileBuildIntent } = await import('@/lib/build/intent');
     const intent = compileBuildIntent(requirement);
     dispatch({ type: 'intent/compiled', intent });
     try {
@@ -437,7 +441,7 @@ export function DevWorkspaceHome() {
           {streamText && !plan ? <details className={styles.streamEvidence}><summary>Provider text received · {characters.toLocaleString()} characters · unvalidated</summary><pre aria-live="off">{streamText}</pre></details> : null}
           <div className="dev-intent-reading" role="status">{state.intent ? summariseIntent(state.intent) : 'Describe your next system to compile its intent.'}</div>
         </div>
-        <div className="dev-universe__caption"><span>PROJECT CONSTELLATION</span><button type="button" onClick={() => setView('registry')}>EXPLORE {facts.registryCount} PRODUCTS ↗</button></div>
+        <div className="dev-universe__caption"><span>PROJECT CONSTELLATION</span><button type="button" onClick={() => setView('registry')}>{facts.registryCount === null ? 'EXPLORE THE REGISTRY ↗' : `EXPLORE ${facts.registryCount} PRODUCTS ↗`}</button></div>
       </div> : view === 'preview' ? (
         <div className={previewStyles.workspace} data-engineering-workspace data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
           <header className={previewStyles.workspaceHeading}>

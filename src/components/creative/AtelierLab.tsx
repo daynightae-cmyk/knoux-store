@@ -17,14 +17,15 @@
  *   - DPR capped at 2
  *
  * Data rules:
- *   - Only uses real creativeDisciplines from @/data/services
+ *   - Draws only the real creativeDisciplines, read on the server and handed
+ *     down as a projection (the browser never downloads the catalogue)
  *   - No fake projects, clients, metrics or gallery content
  */
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { creativeDisciplines } from '@/data/services';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { CreativeMaterialDiscipline } from '@/data/services-field';
 
 /* ─── Seeded pseudo-random (deterministic, no Math.random) ──────────────── */
 
@@ -480,16 +481,25 @@ function useAtelierCanvas(
 
 /* ─── AtelierLab component ───────────────────────────────────────────────── */
 
-const GRAMMARS = creativeDisciplines.map((d, i) => buildGrammar(codeToSeed(d.code), i));
+/**
+ * The material grammar of each discipline.
+ *
+ * It is derived from the discipline's own code, so the field a visitor sees
+ * for a discipline is the field that discipline always gets. It is computed
+ * per mount rather than at module scope, because the disciplines arrive as a
+ * prop: the browser holds the projection, not the catalogue.
+ */
+const grammarsFor = (disciplines: readonly CreativeMaterialDiscipline[]) =>
+  disciplines.map((discipline, index) => buildGrammar(codeToSeed(discipline.code), index));
 
-export function AtelierLab() {
+export function AtelierLab({ disciplines }: { disciplines: readonly CreativeMaterialDiscipline[] }) {
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const discipline = creativeDisciplines[active];
-  const grammar = GRAMMARS[active];
+  const discipline = disciplines[active];
+  const grammar = useMemo(() => grammarsFor(disciplines)[active], [disciplines, active]);
 
   // Track reduced-motion preference changes
   useEffect(() => {
@@ -519,7 +529,7 @@ export function AtelierLab() {
         <span className="atelier-lab__index-label" aria-hidden="true">
           MATERIAL INDEX
         </span>
-        {creativeDisciplines.map((entry, index) => (
+        {disciplines.map((entry, index) => (
           <button
             key={entry.id}
             type="button"

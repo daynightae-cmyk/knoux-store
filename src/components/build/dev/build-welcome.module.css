@@ -6,6 +6,22 @@
 
 .page { min-height: 100%; display: flex; }
 
+/* The atmosphere arrives after the page's own first frame.
+   The renderer paints these surfaces in milliseconds; the compositor has to
+   rasterise every tile of a sky-sized gradient stack, a blur and a blend
+   before the first frame can be presented. Keeping them out of that first
+   frame is what turns "the page hangs and then you get in" into "the page is
+   there, and the sky arrives into it". */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+.atmosphereIn { opacity: 1; }
+
 .scene {
   --px: 0;
   --py: 0;
@@ -26,65 +42,21 @@
 }
 
 /* ---------------------------------------------------------------- sky ---- */
+/* The nebula is baked.
+   The banks, the star dust and the two diagonal dust lanes were twenty-five
+   radial gradients on a surface the size of the sky. The browser evaluates
+   every gradient over every pixel of that surface, and on a modest GPU the
+   single element cost about a third of the opening's raster budget. The
+   texture was painted by Chromium from these very rules — see
+   qa/bake-welcome-sky.mjs — so it is what the page was already showing,
+   drawn as one image instead of as maths. */
 .nebula {
   position: absolute;
   z-index: -3;
   inset: -6%;
   pointer-events: none;
   translate: calc(var(--px) * -12px) calc(var(--py) * -8px);
-  background-image:
-    radial-gradient(ellipse 54% 44% at 50% 50%, rgba(4, 2, 10, .52), transparent 72%),
-    radial-gradient(circle 1.4px at 12.5% 14%, rgba(255, 255, 255, .9), transparent 100%),
-    radial-gradient(circle 1px at 14% 11.5%, rgba(255, 255, 255, .7), transparent 100%),
-    radial-gradient(circle .9px at 10.5% 16%, rgba(255, 255, 255, .65), transparent 100%),
-    radial-gradient(circle 1.1px at 17% 9%, rgba(255, 255, 255, .75), transparent 100%),
-    radial-gradient(circle .8px at 8% 20%, rgba(216, 180, 254, .5), transparent 100%),
-    radial-gradient(circle .8px at 20% 12%, rgba(216, 180, 254, .5), transparent 100%),
-    radial-gradient(ellipse 7% 5.5% at 13% 15%, rgba(233, 213, 255, .42), transparent 63%),
-    radial-gradient(ellipse 16% 12% at 10% 12%, rgba(192, 132, 252, .38), transparent 65%),
-    radial-gradient(ellipse 26% 22% at 6% 7%, rgba(126, 34, 206, .48), transparent 68%),
-    radial-gradient(ellipse 11% 9% at 9% 26%, rgba(216, 180, 254, .18), transparent 70%),
-    radial-gradient(ellipse 10% 12% at 17% 19%, rgba(4, 2, 10, .34), transparent 68%),
-    radial-gradient(circle 1.3px at 92% 21.5%, rgba(255, 255, 255, .85), transparent 100%),
-    radial-gradient(circle .9px at 93.8% 23.5%, rgba(255, 255, 255, .65), transparent 100%),
-    radial-gradient(circle 1px at 89.8% 25.5%, rgba(255, 255, 255, .6), transparent 100%),
-    radial-gradient(circle .8px at 96% 13%, rgba(216, 180, 254, .5), transparent 100%),
-    radial-gradient(circle .8px at 86% 30%, rgba(216, 180, 254, .45), transparent 100%),
-    radial-gradient(ellipse 7% 5% at 93% 22%, rgba(233, 213, 255, .38), transparent 63%),
-    radial-gradient(ellipse 14% 11% at 95% 19%, rgba(192, 132, 252, .36), transparent 65%),
-    radial-gradient(ellipse 21% 18% at 98% 17%, rgba(107, 33, 168, .46), transparent 68%),
-    radial-gradient(ellipse 9% 8% at 88% 27%, rgba(4, 2, 10, .3), transparent 68%),
-    radial-gradient(ellipse 8% 6% at 96% 9%, rgba(245, 235, 255, .16), transparent 70%),
-    radial-gradient(ellipse 13% 11% at 102% 88%, rgba(168, 85, 247, .46), transparent 68%),
-    radial-gradient(ellipse 7% 6% at 96% 91%, rgba(233, 213, 255, .18), transparent 70%),
-    radial-gradient(ellipse 12% 10% at -2% 72%, rgba(107, 33, 168, .2), transparent 72%);
-}
-/* The reference banks are streaked dust lanes, not round clouds: long
-   rotated gradients carry the diagonal grain in both upper corners. */
-.nebula::before,
-.nebula::after {
-  content: '';
-  position: absolute;
-  inset: -8%;
-  pointer-events: none;
-}
-.nebula::before {
-  transform: rotate(-32deg);
-  background:
-    radial-gradient(ellipse 22% 1.7% at 17% 34%, rgba(233, 213, 255, .38), transparent 70%),
-    radial-gradient(ellipse 27% 3.4% at 12% 37%, rgba(126, 34, 206, .44), transparent 70%),
-    radial-gradient(ellipse 14% 1.2% at 22% 30%, rgba(192, 132, 252, .3), transparent 72%),
-    radial-gradient(ellipse 9% .8% at 19% 32%, rgba(255, 255, 255, .36), transparent 74%);
-  animation: welcomeDust 28s ease-in-out infinite alternate;
-}
-.nebula::after {
-  transform: rotate(27deg);
-  background:
-    radial-gradient(ellipse 18% 1.6% at 84% 28%, rgba(196, 132, 252, .36), transparent 72%),
-    radial-gradient(ellipse 23% 3% at 88% 24%, rgba(107, 33, 168, .44), transparent 72%),
-    radial-gradient(ellipse 12% 1.1% at 80% 31%, rgba(216, 180, 254, .3), transparent 72%),
-    radial-gradient(ellipse 8% .8% at 86% 27%, rgba(255, 255, 255, .32), transparent 74%);
-  animation: welcomeDust 34s ease-in-out infinite alternate-reverse;
+  background: url('/textures/welcome-nebula.webp') 0 0 / 100% 100% no-repeat;
 }
 
 /* Fractal grain over the painted banks. Screen-blended turbulence gives the
@@ -97,21 +69,15 @@
   width: 112%;
   height: 112%;
   pointer-events: none;
-  opacity: .68;
   mix-blend-mode: screen;
   translate: calc(var(--px) * -12px) calc(var(--py) * -8px);
-  -webkit-mask-image:
-    radial-gradient(ellipse 24% 20% at 13% 15%, #000 0 30%, transparent 70%),
-    radial-gradient(ellipse 22% 18% at 94% 21%, #000 0 28%, transparent 70%),
-    radial-gradient(ellipse 16% 15% at 98% 88%, #000 0 24%, transparent 70%),
-    radial-gradient(ellipse 14% 12% at 2% 72%, #000 0 20%, transparent 70%);
-  mask-image:
-    radial-gradient(ellipse 24% 20% at 13% 15%, #000 0 30%, transparent 70%),
-    radial-gradient(ellipse 22% 18% at 94% 21%, #000 0 28%, transparent 70%),
-    radial-gradient(ellipse 16% 15% at 98% 88%, #000 0 24%, transparent 70%),
-    radial-gradient(ellipse 14% 12% at 2% 72%, #000 0 20%, transparent 70%);
+  /* The dust is a baked texture: the same two fractal-noise fields and the
+     same four mask banks the page used to filter and mask live, rendered
+     once by qa/bake-welcome-dust.mjs. A full-viewport filter and mask were
+     re-rasterised every time the sky behind them changed — every frame —
+     and cost about a third of the opening's frame budget. */
+  background: url('/textures/welcome-dust.webp') 0 0 / 100% 100% no-repeat;
 }
-.dustFine { opacity: .45; }
 
 .planetA {
   position: absolute;
@@ -227,8 +193,8 @@
   pointer-events: none;
   filter: drop-shadow(0 0 6px rgba(168, 85, 247, .4));
 }
-.travelA { animation: welcomeTravel 13s linear infinite; }
-.travelB { animation: welcomeTravel 9s linear infinite reverse; }
+.travelA { animation: welcomeTravel 13s linear infinite; animation-play-state: var(--ambient-heavy, running); }
+.travelB { animation: welcomeTravel 9s linear infinite reverse; animation-play-state: var(--ambient-heavy, running); }
 
 .nodeField { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .orbitNode {
@@ -281,6 +247,7 @@
   pointer-events: none;
   background: radial-gradient(circle, rgba(168, 85, 247, .38), rgba(124, 58, 237, .16) 40%, transparent 68%);
   animation: welcomeHalo 7s ease-in-out infinite;
+  animation-play-state: var(--ambient-play, running);
 }
 .mark {
   position: relative;
@@ -294,6 +261,9 @@
     drop-shadow(0 0 22px rgba(192, 132, 252, .56))
     drop-shadow(0 0 62px rgba(124, 58, 237, .46));
   animation: welcomeFloat 9s ease-in-out infinite;
+  /* A floating layer that carries a filter asks the renderer to re-blur the
+     whole mark on every frame of the float. */
+  animation-play-state: var(--ambient-heavy, running);
 }
 .core:hover .mark, .core:focus-visible .mark {
   filter:
@@ -302,7 +272,12 @@
     drop-shadow(0 0 62px rgba(139, 92, 246, .5));
 }
 .core:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 6px; }
-.star { transform-box: fill-box; transform-origin: center; animation: welcomeStar 5.2s ease-in-out infinite; }
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: welcomeStar 5.2s ease-in-out infinite;
+  animation-play-state: var(--ambient-play, running);
+}
 
 /* ---------------------------------------------------------- destinations ---- */
 .nodes { position: absolute; z-index: 4; inset: 0; margin: 0; pointer-events: none; }
@@ -456,6 +431,10 @@
     0 -38px 122px rgba(139, 92, 246, .32),
     inset 0 14px 40px rgba(168, 85, 247, .16);
   animation: welcomeLimb 11s ease-in-out infinite;
+  /* The limb is the largest painted surface on the page and its brightness
+     pulse is a filter, so every frame of the pulse re-rasterises the whole
+     gradient stack behind the glass destinations. */
+  animation-play-state: var(--ambient-heavy, running);
 }
 .limb::before {
   content: '';
@@ -524,7 +503,6 @@
 @keyframes welcomeTwinkle { 0%, 100% { opacity: .52; } 50% { opacity: 1; } }
 @keyframes welcomeStar { 0%, 100% { opacity: .82; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.08); } }
 @keyframes welcomeTravel { to { stroke-dashoffset: -1000; } }
-@keyframes welcomeDust { from { translate: -1.2% -.4%; } to { translate: 1.2% 1.4%; } }
 @keyframes welcomeLimb { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.1); } }
 
 /* Reduced motion: the fractal-noise grain and the orbit drop-shadow are this

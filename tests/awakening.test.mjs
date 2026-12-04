@@ -540,9 +540,11 @@ test('one trigger event, one stage owner', () => {
   assert.match(stageSource, /window\.history\.replaceState/);
   assert.match(launcherSource, /event\.key\.toLowerCase\(\) !== 'k'/);
   assert.match(launcherSource, /closest\('input, textarea, select, \[contenteditable="true"\]'\)/);
-  assert.match(home, /<AwakeningStage \/>/);
-  assert.equal((home.match(/<AwakeningStage \/>/g) ?? []).length, 1);
-  assert.equal((home.match(/<AwakeningLauncher variant="hero" \/>/g) ?? []).length, 1);
+  // The stage owns the overlay and the launcher owns the trigger. The stage is
+  // handed the products it names, read on the server.
+  assert.match(home, /<AwakeningStage registry=\{registry\} products=\{awakening\} productsComplete=\{awakeningComplete\} \/>/);
+  assert.equal((home.match(/<AwakeningStage\b/g) ?? []).length, 1);
+  assert.equal((home.match(/<AwakeningLauncher variant="hero" registry=\{registry\} \/>/g) ?? []).length, 1);
   assert.equal((header.match(/<AwakeningLauncher variant="header"/g) ?? []).length, 1);
   assert.equal((header.match(/<AwakeningLauncher variant="menu"/g) ?? []).length, 1);
 });

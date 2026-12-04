@@ -61,6 +61,14 @@ qa-*.png
 # Local tool state.
 .autohand/
 
+# Ad-hoc measurement scripts written while investigating the opening cost of a
+# page: the browser-graph walkers, the chunk attributors and the trace probes.
+# They are scratch instruments for one investigation, reproducible by hand, and
+# they are not application code -- the repository's own checks live in qa/ and
+# scripts/.
+.measure-*.mjs
+.trace-*.mjs
+
 # The user's own archive. Never tracked, never staged, never touched.
 /Knoux Store.rar
 

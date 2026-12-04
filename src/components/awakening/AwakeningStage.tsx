@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
 import {
   AWAKENING_EVENT,
   AWAKENING_QUERY,
@@ -28,17 +28,14 @@ import {
   type AwakeningBeat,
   type DialogueMood,
 } from '@/lib/awakening/dialogue';
-import {
-  awakeningProducts,
-  awakeningProductsAreComplete,
-  AWAKENING_PRODUCT_COUNT,
-} from '@/lib/awakening/products';
+import type { AwakeningStageProduct } from '@/lib/awakening/stage-products';
 import { SHOUT_ORBS, SHOUT_SPARKS } from '@/lib/awakening/shout';
 import { AwakeningAudio } from '@/lib/awakening/audio';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 import { siteDirection, siteLanguageTag, speechLocale } from '@/lib/i18n/languages';
 import { ForgeSentinel, type ForgeExpression, type ForgeFacing, type ForgeStatus } from './ForgeSentinel';
+import type { RegistryRead } from '@/components/identity/sentinel-registry';
 import { FractureSurface } from './FractureSurface';
 import './knoux-awakening-stage.css';
 import './knoux-awakening-dialogue.css';
@@ -66,12 +63,6 @@ const MOOD_EXPRESSION: Record<DialogueMood, ForgeExpression> = {
   angry: 'angry',
   furious: 'furious',
 };
-
-const PRODUCT_BY_ID = new Map(awakeningProducts.map((product) => [product.id, product]));
-
-function productFor(id?: string) {
-  return id ? PRODUCT_BY_ID.get(id) ?? null : null;
-}
 
 /** Small inline icons, so the bar never depends on a font having a glyph. */
 function SoundIcon({ muted }: { muted: boolean }) {
@@ -163,12 +154,29 @@ function speakerLabel(beat: AwakeningBeat | null, t: (text: string) => string): 
  * routes. Everything is CSS and SVG on a single timer; no frame loop writes
  * React state and no product, claim or route is authored here.
  */
-export function AwakeningStage() {
+export function AwakeningStage({
+  registry,
+  products,
+  productsComplete,
+}: {
+  registry: RegistryRead;
+  products: readonly AwakeningStageProduct[];
+  productsComplete: boolean;
+}) {
   const language = useSiteLanguage();
   const t = (text: string) => translatedSiteCopy(text, language);
   const [state, dispatch] = useReducer(reduceAwakening, undefined, initialAwakeningState);
   const [muted, setMuted] = useState(false);
   const [reduced, setReduced] = useState(false);
+
+  const productById = useMemo(
+    () => new Map(products.map((product) => [product.id, product])),
+    [products],
+  );
+  const productFor = useCallback(
+    (id?: string) => (id ? productById.get(id) ?? null : null),
+    [productById],
+  );
 
   const stageRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -239,7 +247,7 @@ export function AwakeningStage() {
   }, []);
 
   const begin = useCallback((reducedMotion = reducedRef.current) => {
-    if (!awakeningProductsAreComplete()) {
+    if (!productsComplete) {
       dispatch({ type: 'ERROR' });
       return;
     }
@@ -250,7 +258,7 @@ export function AwakeningStage() {
       // Sound is optional. A blocked context must not block the performance.
     }
     dispatch({ type: 'START', reducedMotion });
-  }, []);
+  }, [productsComplete]);
 
   const close = useCallback(() => {
     clearTimer();
@@ -281,7 +289,7 @@ export function AwakeningStage() {
   }, [clearTimer]);
 
   const replay = useCallback(() => {
-    if (!awakeningProductsAreComplete()) {
+    if (!productsComplete) {
       dispatch({ type: 'ERROR' });
       return;
     }
@@ -297,7 +305,7 @@ export function AwakeningStage() {
       // Optional.
     }
     dispatch({ type: 'REPLAY', reducedMotion: reducedRef.current });
-  }, [clearTimer, muted]);
+  }, [clearTimer, muted, productsComplete]);
 
   const toggleMuted = useCallback(() => {
     const next = !muted;
@@ -541,7 +549,7 @@ export function AwakeningStage() {
             <p className="shout-breach__kicker">{t('Behind the fracture')}</p>
             <p className="shout-breach__line">{t('The glass breaks. The work remains.')}</p>
             <ul className="shout-breach__systems" aria-label={t('Verified systems behind the glass')}>
-              {awakeningProducts.map((product) => (
+              {products.map((product) => (
                 <li key={product.id}>
                   <Link href={product.route} className="shout-breach__system" data-product-id={product.id}>
                     <span className="shout-breach__logo">
@@ -694,7 +702,7 @@ export function AwakeningStage() {
           </div>
 
           <ul className="shout-final__products" aria-label={t('Verified systems from the registry')}>
-            {awakeningProducts.map((product) => (
+            {products.map((product) => (
               <li key={product.id}>
                 <Link href={product.route} data-product-id={product.id}>
                   <span className="shout-final__logo">
@@ -715,7 +723,7 @@ export function AwakeningStage() {
           </ul>
 
           <p className="shout-final__foot">
-            {String(AWAKENING_PRODUCT_COUNT).padStart(2, '0')} {t('Verified systems from the registry')}
+            {String(products.length).padStart(2, '0')} {t('Verified systems from the registry')}
             <span aria-hidden="true"> / </span>
             {t('Independent digital engineering')}
           </p>
@@ -855,6 +863,7 @@ export function AwakeningStage() {
               speaking={speaking}
               facing={facing}
               status={sentinelStatus}
+              registry={registry}
             />
             {speaking ? (
               <span className="dialogue-voice" aria-hidden="true">
@@ -911,7 +920,7 @@ export function AwakeningStage() {
 
           {!isFracture ? (
             <ol className="dialogue-registry" aria-label={t('Registry progress')}>
-              {awakeningProducts.map((product) => {
+              {products.map((product) => {
                 const discussed = discussedProductIds.has(product.id);
                 return (
                   <li

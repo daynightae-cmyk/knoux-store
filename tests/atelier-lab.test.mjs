@@ -29,12 +29,23 @@ const atelierCode = atelierSrc
   .replace(/\/\/.*/g, '');
 
 const servicesSrc = readFileSync(join(root, 'src/data/services.ts'), 'utf8');
+const servicesFieldSrc = readFileSync(join(root, 'src/data/services-field.ts'), 'utf8');
 const creativePage = readFileSync(join(root, 'src/app/creative/page.tsx'), 'utf8');
 
 describe('AtelierLab source integrity', () => {
-  test('derives discipline data only from real creativeDisciplines import', () => {
-    assert.match(atelierSrc, /from '@\/data\/services'/);
-    assert.match(atelierSrc, /creativeDisciplines/);
+  test('draws the real creativeDisciplines, read on the server', () => {
+    // The catalogue is the institution's record. The browser does not download
+    // it: the server narrows it to what the lab draws and hands that down.
+    // The lab still draws nothing but the real disciplines.
+    assert.doesNotMatch(atelierSrc, /@\/data\/services['"]/);
+    assert.match(atelierSrc, /import type \{ CreativeMaterialDiscipline \} from '@\/data\/services-field'/);
+    assert.match(atelierSrc, /disciplines: readonly CreativeMaterialDiscipline\[\]/);
+    // And the projection it is handed comes from the real catalogue.
+    assert.match(servicesFieldSrc, /import \{ creativeDisciplines, webSystems \} from '@\/data\/services'/);
+    assert.match(servicesFieldSrc, /export function creativeMaterialDisciplines\(\)/);
+    assert.match(servicesFieldSrc, /creativeDisciplines\.map/);
+    assert.match(creativePage, /creativeMaterialDisciplines\(\)/);
+    assert.match(creativePage, /<MaterialLab disciplines=\{creativeMaterialDisciplines\(\)\}/);
   });
 
   test('no invented gallery, project or client placeholders', () => {
@@ -73,9 +84,9 @@ describe('AtelierLab source integrity', () => {
     assert.doesNotMatch(atelierSrc, /scrollLock|scroll-lock|overflow.*hidden.*body/i);
   });
 
-  test('keyboard: buttons rendered inside disciploines map with aria-pressed', () => {
+  test('keyboard: buttons rendered inside disciplines map with aria-pressed', () => {
     // Buttons are rendered once in .map() template — check for the map+button pattern
-    assert.match(atelierSrc, /creativeDisciplines\.map\([\s\S]*?type="button"/);
+    assert.match(atelierSrc, /disciplines\.map\([\s\S]*?type="button"/);
     // aria-pressed for keyboard state communication
     assert.match(atelierSrc, /aria-pressed=\{active === index\}/);
     // Accessible name must include the visible label (label-in-name): the
@@ -124,7 +135,7 @@ describe('AtelierLab source integrity', () => {
 describe('Creative page structural integrity', () => {
   test('creative/page.tsx still imports MaterialLab (backward compat)', () => {
     assert.match(creativePage, /MaterialLab/);
-    assert.match(creativePage, /from '@\/components\/SpatialExperiences'/);
+    assert.match(creativePage, /from '@\/components\/spatial\/MaterialLab'/);
   });
 
   test('honest archive state DevState is still present on creative page', () => {

@@ -1,0 +1,71 @@
+{
+  "width": 600,
+  "height": 400,
+  "bakedAt": "2026-12-04T07:38:40.813Z",
+  "source": "qa/bake-welcome-dust.mjs",
+  "layers": [
+    {
+      "filter": "dust-a",
+      "baseFrequency": [
+        0.006,
+        0.011
+      ],
+      "octaves": 4,
+      "seed": 17,
+      "colour": [
+        0.62,
+        0.28,
+        0.92
+      ]
+    },
+    {
+      "filter": "dust-b",
+      "baseFrequency": [
+        0.018,
+        0.03
+      ],
+      "octaves": 3,
+      "seed": 41,
+      "colour": [
+        0.82,
+        0.62,
+        1
+      ]
+    }
+  ],
+  "mask": [
+    {
+      "cx": 0.13,
+      "cy": 0.15,
+      "rx": 0.24,
+      "ry": 0.2,
+      "solid": 0.3,
+      "clear": 0.7
+    },
+    {
+      "cx": 0.94,
+      "cy": 0.21,
+      "rx": 0.22,
+      "ry": 0.18,
+      "solid": 0.28,
+      "clear": 0.7
+    },
+    {
+      "cx": 0.98,
+      "cy": 0.88,
+      "rx": 0.16,
+      "ry": 0.15,
+      "solid": 0.24,
+      "clear": 0.7
+    },
+    {
+      "cx": 0.02,
+      "cy": 0.72,
+      "rx": 0.14,
+      "ry": 0.12,
+      "solid": 0.2,
+      "clear": 0.7
+    }
+  ],
+  "elementOpacity": 0.68
+}
