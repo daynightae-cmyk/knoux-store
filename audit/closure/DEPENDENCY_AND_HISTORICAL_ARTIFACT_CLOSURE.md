@@ -15,8 +15,8 @@ classified as blocked. No check was skipped and then reported as passed.
 | Verified product `main` | `917bf510b5519f9fba6081af247cef038a7cea7a` — the squash merge of #162, and the commit that was built, deployed and measured |
 | Closure pull request | [#161](https://github.com/daynightae-cmyk/knoux-store/pull/161) — merged `0200bd2` |
 | Dependency pull request | [#162](https://github.com/daynightae-cmyk/knoux-store/pull/162) — merged `917bf51` |
-| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured. Corrected since, and merged again as [#164](https://github.com/daynightae-cmyk/knoux-store/pull/164), [#165](https://github.com/daynightae-cmyk/knoux-store/pull/165), [#166](https://github.com/daynightae-cmyk/knoux-store/pull/166), [#167](https://github.com/daynightae-cmyk/knoux-store/pull/167) and [#168](https://github.com/daynightae-cmyk/knoux-store/pull/168), each of them changing no product source. |
-| Production deployments | The deployments this phase produced — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV`, `dpl_3XM9phLLJW7FaM813C6kANvMHv7K`, `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn` and `dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt` — all carry the **same** `src/` tree object `339b5948…`, all `READY` / `PROMOTED`, and so does every production deployment built from `main` since the verified merge commit. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count, over the whole deployment history rather than a window of it. |
+| This report | [#163](https://github.com/daynightae-cmyk/knoux-store/pull/163) — merged `820170cb`, **on top of** `917bf51`, changing no product source: the `src/` tree object is identical, so the deployed tree is still the tree that was measured. Corrected since, and merged again as [#164](https://github.com/daynightae-cmyk/knoux-store/pull/164), [#165](https://github.com/daynightae-cmyk/knoux-store/pull/165), [#166](https://github.com/daynightae-cmyk/knoux-store/pull/166), [#167](https://github.com/daynightae-cmyk/knoux-store/pull/167), [#168](https://github.com/daynightae-cmyk/knoux-store/pull/168) and [#169](https://github.com/daynightae-cmyk/knoux-store/pull/169), each of them changing no product source. |
+| Production deployments | The deployments this phase produced — `dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H` (the measured one), `dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr`, `dpl_9NvuwPxPfqy7irRFt5K7JGWybcWV`, `dpl_3XM9phLLJW7FaM813C6kANvMHv7K`, `dpl_EFJ1c1bjUr6Euoa6gA2RziPdjVcn`, `dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt`, `dpl_HdRassMyWNnWbZmGeHkCY3HneVC1` and `dpl_B54MeGTwRih2VvggX67uyiqn1w3t` — all carry the **same** `src/` tree object `339b5948…`, all `READY` / `PROMOTED`, and so does every production deployment built from `main` since the verified merge commit. §6.0 states the property that keeps holding as their number grows, and the verifier enforces it on every run without a fixed count, over the whole deployment history rather than a window of it. |
 | Deployment source | `917bf510b5519f9fba6081af247cef038a7cea7a` (`gitSource.ref = main`, `gitSource.type = github`) |
 | Production aliases | `https://knoux.store`, `https://knoux-store.vercel.app`, `https://www.knoux.store`, `https://knoux-store-vv-f7a2799f.vercel.app`, `https://knoux-store-git-main-vv-f7a2799f.vercel.app` |
 | Closed Dependabot pull requests | #144, #145, #146, #147, #150, #151 — all branches preserved |
@@ -1046,6 +1046,44 @@ specific deployments; the invariant is the property; conflating the two
 is how a report ends up needing a smoke for every future deployment, and
 that is the cycle this report refuses.
 
+### 6.0.5 The eighth deployment, and a merge that touched no product source
+
+The eighth deployment came from a different kind of merge than the seventh.
+`636f876` is the squash of a pull request that changed **only** the closure
+harness — the report, the inventory reader, the invariant reader, the
+verifier, the inventory test, the evidence artifact and the end-to-end spec.
+It touched no file under `src/`, `public/`, `bridge/`, `gateway/`, `scripts/`,
+`package.json` or `package-lock.json`, so the product source it carries is
+the same git object as the source that was measured:
+
+| | |
+| --- | --- |
+| The deployment | `dpl_B54MeGTwRih2VvggX67uyiqn1w3t`, `READY` / `PROMOTED`, target `production`, ref `main` |
+| Built from | `636f876b8af800cf7e13db363dc30a219f875ec1` |
+| Created | 2026-12-04T13:04:42Z |
+| Its `src/` tree | `339b5948a7e6da8a053b013b610925a6d6ce22a1` — **the same object** as on `917bf51` |
+| Its aliases | the same five: `knoux.store`, `knoux-store.vercel.app`, `www.knoux.store`, `knoux-store-vv-f7a2799f.vercel.app`, `knoux-store-git-main-vv-f7a2799f.vercel.app` |
+| The measurement | 12 routes × 2 viewports = **24 / 24 HTTP 200**, **0 px** overflow, **0** page errors, **18** console entries (all of them the browser logging an expected `401`), **10 / 10** anonymous endpoints refusing, verdict **PASS** |
+| The artifact | kept **outside** the repository, at `D:\Temp\opencode\eighth-20261204-1315\production-smoke-20261204-1315\production-smoke.json` — SHA-256 `5d30d8cfca199fbe95bea94e62b8fb496e49eb3a1b59ac6ab02ab9cdad82a5cf` |
+
+**Nothing was weakened to accommodate it.** The verifier was not edited, no
+constant was moved, no threshold was lowered and no smoke was required: the
+run against the live inventory, with this deployment in it, reported **294
+claims, 294 passed, 0 failed** — the same count the seventh deployment
+produced — and the invariant printed:
+
+```
+this run read 399 deployments, 37 of them production, 8 covered by the invariant, 29 history, 0 uncovered, 0 uninspectable, 0 carrying the wrong source
+```
+
+The `399` is the number of records the inventory reader paged to the end of
+the history that day, the `37` the number of them that are production, the
+`8` and the `29` the two groups the property splits them into. The eighth
+deployment is in the covered group for one reason only: it descends from
+`917bf51` and its `src/` tree is the measured object. It did not have to be
+mentioned for that to be true, and this subsection is evidence about it
+rather than the thing that makes it covered.
+
 ### 6.1 The production smoke test
 
 `qa/production-smoke.mjs` measures the **published** site, not a local
@@ -1054,7 +1092,8 @@ and failed responses, for twelve routes at a desktop and a mobile width,
 plus the anonymous-read refusals, with a screenshot and a JSON report for
 every measurement.
 
-It has been run against every deployment in the table above:
+It has been run against every deployment in the table above, and against
+the eighth in §6.0.5:
 
 | | Run 1 | Run 2 | Run 3 | Run 4 | Run 5 | Run 6 | Run 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
