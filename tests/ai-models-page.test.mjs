@@ -70,7 +70,7 @@ test('a refusal is published as a refusal', () => {
 test('the page never fabricates a model, a price or a capability', () => {
   // The table renders what the API returned. Nothing here invents a row.
   assert.doesNotMatch(page, /Math\.random/);
-  assert.doesNotMatch(page, /placeholder\.com/);
+  assert.equal(page.includes('placeholder.com'), false);
   // The discovery timestamp is rendered only when it parses.
   assert.match(page, /Number\.isFinite\(Date\.parse\(model\.discoveredAt\)\)/);
 });

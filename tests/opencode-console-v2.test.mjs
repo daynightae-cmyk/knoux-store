@@ -109,7 +109,7 @@ test('the catalogue, not the configuration, is the model list — and it authent
   assert.equal(result.catalogModels.length, 3);
   assert.equal(result.source, 'LIVE');
   assert.equal(result.error, null);
-  assert.ok(calls.includes('https://opencode.ai/inference/openai/v1/models'));
+  assert.ok(calls.some((call) => String(call) === 'https://opencode.ai/inference/openai/v1/models'));
 });
 
 test('a workspace-disabled model is catalogued, never offered, and never fabricated', async (t) => {
