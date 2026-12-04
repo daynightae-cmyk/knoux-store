@@ -62,6 +62,17 @@ export const NVIDIA_PUBLISHED_MODELS = [
  * translation model are served by other endpoints (404 "404 page not found",
  * 422 or a non-chat answer shape), so they are published in the catalogue
  * but never offered as a build model.
+ *
+ * `starcoder` is in this list for the same reason and was measured the same
+ * way: `bigcode/starcoder2-15b` answers HTTP 404 "404 page not found" on the
+ * chat endpoint, because it is served by the completions endpoint instead.
+ * Publishing it as a build model would offer the workspace a model that can
+ * only fail.
+ *
+ * A model that NVIDIA publishes but that this account may not run -- the two
+ * Gemma identities and `nvidia/cosmos-reason2-8b`, which answer 404 "Not
+ * found for account" -- stays a chat model. The account can enable it, and
+ * the refusal says exactly that when it is refused.
  */
 const NON_CHAT_FAMILIES = [
   'embed',
@@ -74,6 +85,7 @@ const NON_CHAT_FAMILIES = [
   'topic-control',
   'ising-calibration',
   'riva-translate',
+  'starcoder',
 ];
 
 /**

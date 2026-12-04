@@ -6,6 +6,7 @@ import {
   discoverProviderModels,
   getAdapters,
   getDiscoveryCache,
+  resolveRuntime,
 } from "@/lib/ai/registry";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,13 @@ export const dynamic = "force-dynamic";
 async function handleGET(request: NextRequest) {
   const denied = await guardBuildApi(request, { scope: "ai-models" });
   if (denied) return denied;
+
+  // The catalogue and the health of the providers are process-local. A server
+  // that has just started has neither, so the runtime is resolved first and
+  // the answer is held for the life of the process and the cache. This is the
+  // same resolution the router and Senshial ask for, so the model page and
+  // the decisions that use the models cannot disagree.
+  await resolveRuntime(providerEnvironment());
 
   const adapters = getAdapters();
 

@@ -32,6 +32,7 @@ const catalogue = () => ({
     { id: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning', object: 'model' },
     { id: 'nvidia/nemotron-3.5-embed-8b', object: 'model' },
     { id: 'nvidia/nvclip', object: 'model' },
+    { id: 'bigcode/starcoder2-15b', object: 'model' },
     { id: 'nvidia/llama-3.1-nemotron-safety-guard-8b-v3', object: 'model' },
     { id: 'z-ai/glm-5.3-flash', object: 'model' },
   ],
@@ -102,8 +103,9 @@ test('a listing that answers for any token never authenticates a credential', as
   // The listing answers 200 for a fabricated key too, so a probe that used it
   // would report a bad key as good.
   const result = await adapter.probe(env);
+  // One call only: the listing answers 200 for a fabricated key too, so a
+  // probe that used it would report a bad key as good.
   assert.equal(calls, 1);
-  assert.match((calls, 'one call'), /one call/);
   assert.ok(result.authenticated);
 });
 
@@ -178,10 +180,18 @@ test('discovery separates chat models from the specialised families', async (t) 
     'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning',
     'z-ai/glm-5.3-flash',
   ]);
-  assert.equal(result.catalogModels.length, 7);
+  assert.equal(result.catalogModels.length, 8);
   const embedding = result.catalogModels.find((model) => model.modelId === 'nvidia/nemotron-3.5-embed-8b');
   assert.equal(embedding.catalog.buildEligible, false);
   assert.deepEqual(embedding.catalog.categories, ['specialised']);
+  // The code model is published but is not a build candidate: it answers
+  // 404 "404 page not found" on the chat endpoint, because it is served by
+  // the completions endpoint instead. Measured on 2026-12-04.
+  const codeModel = result.catalogModels.find((model) => model.modelId === 'bigcode/starcoder2-15b');
+  assert.ok(codeModel, 'the catalogue publishes every identity the provider lists');
+  assert.equal(codeModel.catalog.buildEligible, false);
+  assert.deepEqual(codeModel.catalog.categories, ['specialised']);
+  assert.ok(!result.models.some((model) => model.modelId === 'bigcode/starcoder2-15b'));
 });
 
 test('vision is advertised only for the models whose image input was proven', async (t) => {
