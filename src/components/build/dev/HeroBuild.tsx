@@ -184,18 +184,13 @@ function OrbitalNode({ angle, radius, size, delay }: Readonly<{ angle: number; r
   );
 }
 
-function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void }>) {
+function Surface({ id }: Readonly<{ id: SurfaceId }>) {
   const { label, hint } = SURFACE_LABELS[id];
   const href = id === 'models' ? '/build/ai/models' : `/build/${id}`;
   const iconPath = SURFACE_ICONS[id];
 
   return (
-    <a href={href} className={`${s.surface} ${s[id]}`} onClick={(e) => {
-      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-        e.preventDefault();
-        onEnter();
-      }
-    }}>
+    <Link href={href} className={`${s.surface} ${s[id]}`}>
       <span className={s.surfaceIcon} aria-hidden="true">
         <svg viewBox="0 0 24 24" width="clamp(24px, 2vw, 36px)" height="clamp(24px, 2vw, 36px)" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d={iconPath} />
@@ -206,7 +201,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void 
         <span className={s.surfaceHint} aria-hidden="true">{hint}</span>
       </span>
       <span className={s.surfaceGlow} aria-hidden="true" />
-    </a>
+    </Link>
   );
 }
 
@@ -248,7 +243,7 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
 
   return (
     <div className={s.page}>
-      <section ref={scene} className={s.scene} role="region" aria-label="Welcome to KNOUX STORE" data-scene="build-hero">
+      <section ref={scene} className={s.scene} aria-label="Welcome to KNOUX STORE" data-scene="build-hero">
         <div className={`${s.atmosphere} ${atmosphere ? s.atmosphereIn : ''}`} aria-hidden="true">
           <div className={s.nebula} />
           <span className={s.planetA} />
@@ -272,18 +267,18 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
             <span className="visually-hidden">KNOuX home</span>
           </Link>
           <h1 id="build-hero-title" className={s.title}>Welcome to KNOUX STORE</h1>
-          <nav className={s.platformLinks} role="navigation" aria-label="Build platform">
+          <nav className={s.platformLinks} aria-label="Build platform">
             <Link href="/build/pipeline" className={s.link}>Verification pipeline</Link>
             <Link href="/build/platform" className={s.link}>One Platform</Link>
           </nav>
         </header>
 
         <div className={s.field}>
-          <div className={s.destinations} role="navigation" aria-label="Build destinations">
+          <nav className={s.destinations} aria-label="Build destinations">
             {surfaces.map((id) => (
-              <Surface key={id} id={id} onEnter={onEnter ?? (() => {})} />
+              <Surface key={id} id={id} />
             ))}
-          </div>
+          </nav>
 
           <div className={s.coreWrap}>
             <svg className={s.rings} viewBox="0 0 1200 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -314,11 +309,11 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
               {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
             </svg>
 
-            <a href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE — enter the engineering workspace">
+            <Link href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE - enter the engineering workspace">
               <span className={s.coreHalo} aria-hidden="true" />
               <span className={s.coreRipple} aria-hidden="true" />
               <Mark uid={uid} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

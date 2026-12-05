@@ -84,13 +84,6 @@
   box-shadow: 0 0 6px rgba(243, 232, 255, 0.6);
   animation: dustDrift linear infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .dustMote {
-    animation: none;
-    opacity: 0.3;
-  }
-}
-
 /* -------------------------------------------------------------- header ---- */
 .header {
   position: relative;
@@ -197,6 +190,8 @@
   background:
     linear-gradient(180deg, rgba(66, 38, 102, .72), rgba(20, 11, 38, .92) 58%),
     radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .17), transparent 66%);
+  /* Keep an explicit opaque base for contrast tooling and translucent fallbacks. */
+  background-color: #1d102f;
   box-shadow:
     inset 0 1px 0 rgba(250, 240, 255, .3),
     inset 0 -16px 28px rgba(8, 3, 18, .5),
@@ -344,10 +339,9 @@
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle, rgba(168, 85, 247, .38), rgba(124, 58, 237, .16) 40%, transparent 68%);
+  opacity: 0;
   animation: welcomeHalo 7s ease-in-out infinite;
   animation-play-state: var(--ambient-play, running);
-  opacity: 0;
-  animation: welcomeHalo 7s ease-in-out infinite, coreHaloBreathe 2.5s ease-in-out infinite;
 }
 .mark {
   position: relative;
@@ -403,13 +397,6 @@
   opacity: 0;
   animation: orbitDrift 10s linear infinite, orbitFade 1.2s ease forwards;
 }
-@media (prefers-reduced-motion: reduce) {
-  .orbitNode {
-    animation: none;
-    opacity: 0.4;
-  }
-}
-
 /* -------------------------------------------------------------- motions ---- */
 @keyframes welcomeFloat {
   0%, 100% { transform: translateY(0); }
@@ -418,10 +405,6 @@
 @keyframes welcomeHalo {
   0%, 100% { transform: scale(1); opacity: 0.6; }
   50% { transform: scale(1.12); opacity: 0.85; }
-}
-@keyframes coreHaloBreathe {
-  0%, 100% { transform: scale(1); opacity: 0.55; }
-  50% { transform: scale(1.18); opacity: 0.75; }
 }
 @keyframes welcomeStar {
   0%, 100% { transform: rotate(0deg) scale(1); }
@@ -456,4 +439,35 @@
   10% { opacity: 0.55; }
   90% { opacity: 0.55; }
   100% { transform: translate(calc(var(--px, 0) * 40px), calc(var(--py, 0) * -40px - 200px)) scale(0.8); opacity: 0; }
+}
+
+/* Reduced motion keeps the approved composition, but removes every ambient,
+   entrance and interaction animation instead of leaving a partial fallback. */
+@media (prefers-reduced-motion: reduce) {
+  .atmosphere,
+  .brand i,
+  .surface,
+  .rings,
+  .core,
+  .coreHalo,
+  .mark,
+  .star,
+  .travelA,
+  .travelB,
+  .orbitNode,
+  .dustMote,
+  .coreRipple {
+    animation: none;
+    transition: none;
+  }
+
+  .atmosphere { opacity: 1; }
+  .surface { opacity: 1; transform: none; }
+  .surface:hover { transform: none; }
+  .rings, .core { opacity: 1; }
+  .core { transform: translate(-50%, -50%); }
+  .core:active { transform: translate(-50%, -50%); }
+  .coreHalo { opacity: 0.6; }
+  .orbitNode { opacity: 0.4; }
+  .dustMote { opacity: 0.3; }
 }
