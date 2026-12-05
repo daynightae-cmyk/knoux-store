@@ -292,7 +292,7 @@
   position: relative;
   display: block;
   width: auto;
-  height: clamp(178px, 23.2vh, 268px>;
+  height: clamp(178px, 23.2vh, 268px);
   aspect-ratio: 312 / 532;
   overflow: visible;
   filter:
@@ -306,7 +306,7 @@
   filter:
     drop-shadow(0 0 5px rgba(255, 255, 255, .8))
     drop-shadow(0 0 24px rgba(216, 180, 254, .62))
-    drop-shadow(0 0 62px rgba(139, 92, 246, ..5));
+    drop-shadow(0 0 62px rgba(139, 92, 246, .5));
 }
 .core:focus-visible {
   outline: 2px solid #e9d5ff;
