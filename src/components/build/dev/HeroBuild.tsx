@@ -150,7 +150,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void 
   const iconPath = SURFACE_ICONS[id];
 
   return (
-    <a href={href} className={`${s.surface} ${s[id]}`} aria-label={label} onClick={(e) => {
+    <a href={href} className={`${s.surface} ${s[id]}`} onClick={(e) => {
       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
         e.preventDefault();
         onEnter();
@@ -163,7 +163,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void 
       </span>
       <span className={s.surfaceText}>
         <span className={s.surfaceLabel}>{label}</span>
-        <span className={s.surfaceHint}>{hint}</span>
+        <span className={s.surfaceHint} aria-hidden="true">{hint}</span>
       </span>
     </a>
   );
