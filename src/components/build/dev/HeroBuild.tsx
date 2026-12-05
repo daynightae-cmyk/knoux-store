@@ -146,11 +146,11 @@ function Mark({ uid }: Readonly<{ uid: string }>) {
 
 function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void }>) {
   const { label, hint } = SURFACE_LABELS[id];
-  const href = `/build/${id}`;
+  const href = id === 'models' ? '/build/ai/models' : `/build/${id}`;
   const iconPath = SURFACE_ICONS[id];
 
   return (
-    <a href={href} className={`${s.surface} ${s[id]}`} onClick={(e) => {
+    <a href={href} className={`${s.surface} ${s[id]}`} aria-label={label} onClick={(e) => {
       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
         e.preventDefault();
         onEnter();
@@ -207,7 +207,7 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
 
   return (
     <div className={s.page}>
-      <section ref={scene} className={s.scene} aria-labelledby="build-hero-title" data-scene="build-hero">
+      <section ref={scene} className={s.scene} role="region" aria-label="Welcome to KNOUX STORE" data-scene="build-hero">
         <div className={`${s.atmosphere} ${atmosphere ? s.atmosphereIn : ''}`} aria-hidden="true">
           <div className={s.nebula} />
           <span className={s.planetA} />
@@ -224,13 +224,14 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
             <span className="visually-hidden">KNOuX home</span>
           </Link>
           <h1 id="build-hero-title" className={s.title}>Welcome to KNOUX STORE</h1>
-          <nav className={s.platformLinks} aria-label="Build platform">
+          <nav className={s.platformLinks} role="navigation" aria-label="Build platform">
             <Link href="/build/pipeline" className={s.link}>Verification pipeline</Link>
+            <Link href="/build/platform" className={s.link}>One Platform</Link>
           </nav>
         </header>
 
         <div className={s.field}>
-          <div className={s.destinations}>
+          <div className={s.destinations} role="navigation" aria-label="Build destinations">
             {surfaces.map((id) => (
               <Surface key={id} id={id} onEnter={onEnter ?? (() => {})} />
             ))}
