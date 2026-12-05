@@ -220,7 +220,7 @@
   display: block;
   font-size: clamp(11px, 1vw, 13px);
   font-weight: 400;
-  opacity: .72e0ff;
+  opacity: .72;
   color: #cdb9e8;
 }
 .surface:hover {
