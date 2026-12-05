@@ -159,7 +159,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void 
         <span className={s.surfaceLabel}>{label}</span>
         <span className={s.surfaceHint}>{hint}</span>
       </span>
-      <span className={s.surfacePin} aria-hidden="true" />
+      <span className={s.pin} aria-hidden="true" />
     </a>
   );
 }

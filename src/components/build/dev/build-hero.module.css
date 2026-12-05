@@ -167,7 +167,8 @@
   height: 8px;
   box-shadow: 0 0 7px 3px rgba(243, 232, 255, .92), 0 0 22px 8px rgba(139, 92, 246, .62);
 }
-.orbitAnchor::after {
+.orbitAnchor::after,
+.pin::after {
   content: '';
   position: absolute;
   inset: -10px;
@@ -299,19 +300,6 @@
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
   opacity: .6;
 }
-.nodeIcon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: clamp(34px, 2.7vw, 50px);
-  aspect-ratio: 1;
-  color: #efe0ff;
-}
-.nodeIcon svg {
-  width: 76%;
-  height: 76%;
-  filter: drop-shadow(0 0 6px rgba(192, 132, 252, .6));
-}
 .pin {
   position: absolute;
   z-index: 2;
@@ -321,15 +309,6 @@
   pointer-events: none;
   background: #fbf5ff;
   box-shadow: 0 0 7px 3px rgba(243, 232, 255, .92), 0 0 22px 8px rgba(139, 92, 246, .6);
-}
-.pin::after {
-  content: '';
-  position: absolute;
-  inset: -10px;
-  background:
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, .62) 46%, transparent) center / 26px 1px no-repeat,
-    linear-gradient(180deg, transparent, rgba(255, 255, 255, .62) 46%, transparent) center / 1px 26px no-repeat,
-    radial-gradient(circle, rgba(216, 180, 254, .5), transparent 66%);
 }
 .build .pin {
   left: 50%;
@@ -370,10 +349,10 @@
       0 0 34px rgba(164, 101, 237, .44),
       0 18px 38px rgba(2, 1, 8, .6);
   }
-  .node:hover .nodeIcon {
+  .node:hover .surfaceIcon {
     color: #fff;
   }
-  .node:hover .nodeIcon svg {
+  .node:hover .surfaceIcon svg {
     filter: drop-shadow(0 0 8px rgba(216, 180, 254, .8));
   }
 }
