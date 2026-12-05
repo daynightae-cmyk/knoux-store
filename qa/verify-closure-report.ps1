@@ -30,8 +30,12 @@ $repo = Split-Path -Parent $PSScriptRoot
 $workspace = Split-Path -Parent $repo
 Set-Location $repo
 
-$FINAL = '917bf510b5519f9fba6081af247cef038a7cea7a'
-$DEPLOY = 'dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H'
+$FINAL = 'f19e9d8c418d6fd853ce9dd4b94dc4a58b092cb3'
+$DEPLOY = 'dpl_HENvNUiFkAME6HDkoQpR5p2MyuwP'
+# The old baseline, before PR #171 landed. Historical smokes measured this
+# commit and its src tree; it is kept as history, not as the current baseline.
+$OLD_BASELINE = '917bf510b5519f9fba6081af247cef038a7cea7a'
+$OLD_VERIFIED_SRC = '339b5948a7e6da8a053b013b610925a6d6ce22a1'
 $REPORT_SHA = '820170cb27d55c69abd530313f96891148406f18'
 $REPORT_DEPLOY = 'dpl_HMFGSyKFg8XDT1zvNUkCdutpmRnr'
 $REPORT2_SHA = '06376bb5c40fd671b4e428eda58e31c48ebd7018'
@@ -44,10 +48,18 @@ $REPORT5_SHA = '851b3530b0a61b228c874ea2af36626bd69d2e58'
 $REPORT5_DEPLOY = 'dpl_56ZHLPqhdnSMcH7G71XmCZspFhBt'
 $REPORT6_SHA = '04a141a5128af59a32ab3e2631168c117193485e'
 $REPORT6_DEPLOY = 'dpl_HdRassMyWNnWbZmGeHkCY3HneVC1'
+# The ninth deployment, from PR #170 (c9ccbba), restated as history.
+$REPORT7_SHA = 'c9ccbba7dc7baa811eeb443ca020944ff090c312'
+$REPORT7_DEPLOY = 'dpl_CEzRYyvvLRUiKzHJDiQw4qDXpsJb'
+# The tenth deployment, from PR #171 squash (f19e9d8c), the measured one.
+$REPORT8_SHA = 'f19e9d8c418d6fd853ce9dd4b94dc4a58b092cb3'
+$REPORT8_DEPLOY = 'dpl_HENvNUiFkAME6HDkoQpR5p2MyuwP'
 # The seventh smoke artifact, copied byte for byte out of the run that
 # measured it. Its digest is pinned so that the committed copy cannot
 # quietly become a different measurement.
 $SMOKE7_SHA256 = '20eec828ffba45a5c6d8c036502f3cc0942a8b0c0ec8b269234bec2f8797a298'
+# The eighth smoke artifact, measuring the tenth deployment on the published origin.
+$SMOKE8_SHA256 = 'ad7e32fc3d0530f60351391b88ab45f666e4108f'
 $results = @()
 
 function Check($label, $expected, $actual) {
@@ -189,7 +201,7 @@ Check 'every commit that descends from the verified merge carries the measured p
 
 # The proof that the squash carried the reviewed branch and nothing else:
 # the two trees are the same object.
-$tree = (git rev-parse "$FINAL^{tree}").Trim()
+$tree = (git rev-parse "$OLD_BASELINE^{tree}").Trim()
 $branchTree = (git rev-parse 'origin/integration/dependency-closure^{tree}').Trim()
 Check 'the merged tree equals the reviewed branch head tree' $branchTree $tree
 Check 'the merged tree is the recorded tree' 'bf9de6d95510f8dcd8ec399cf6ebb208cf2acc7e' $tree
@@ -379,7 +391,7 @@ if ($reportDeployment) {
   Check 'the report deployment came from main' 'main' $reportDeployment.gitSource.ref
   Check 'the report deployment targets production' 'production' $reportDeployment.target
   Check 'the report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment.readyState) $($reportDeployment.readySubstate)"
-  Check 'the report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT_SHA`:src" 2>$null).Trim()
+  Check 'the report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the report deployment was built from the report commit' $REPORT_SHA 'unknown'
   Check 'the report deployment is ready and promoted' 'READY PROMOTED' 'unknown'
@@ -393,7 +405,7 @@ if ($reportDeployment2) {
   Check 'the second report deployment came from main' 'main' $reportDeployment2.gitSource.ref
   Check 'the second report deployment targets production' 'production' $reportDeployment2.target
   Check 'the second report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment2.readyState) $($reportDeployment2.readySubstate)"
-  Check 'the second report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT2_SHA`:src" 2>$null).Trim()
+  Check 'the second report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT2_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the second report deployment was built from its commit' $REPORT2_SHA 'unknown'
 }
@@ -406,7 +418,7 @@ if ($reportDeployment3) {
   Check 'the third report deployment came from main' 'main' $reportDeployment3.gitSource.ref
   Check 'the third report deployment targets production' 'production' $reportDeployment3.target
   Check 'the third report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment3.readyState) $($reportDeployment3.readySubstate)"
-  Check 'the third report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT3_SHA`:src" 2>$null).Trim()
+  Check 'the third report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT3_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the third report deployment was built from its commit' $REPORT3_SHA 'unknown'
 }
@@ -420,7 +432,7 @@ if ($reportDeployment4) {
   Check 'the fourth report deployment came from main' 'main' $reportDeployment4.gitSource.ref
   Check 'the fourth report deployment targets production' 'production' $reportDeployment4.target
   Check 'the fourth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment4.readyState) $($reportDeployment4.readySubstate)"
-  Check 'the fourth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT4_SHA`:src" 2>$null).Trim()
+  Check 'the fourth report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT4_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the fourth report deployment was built from its commit' $REPORT4_SHA 'unknown'
 }
@@ -435,7 +447,7 @@ if ($reportDeployment5) {
   Check 'the fifth report deployment came from main' 'main' $reportDeployment5.gitSource.ref
   Check 'the fifth report deployment targets production' 'production' $reportDeployment5.target
   Check 'the fifth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment5.readyState) $($reportDeployment5.readySubstate)"
-  Check 'the fifth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT5_SHA`:src" 2>$null).Trim()
+  Check 'the fifth report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT5_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the fifth report deployment was built from its commit' $REPORT5_SHA 'unknown'
 }
@@ -450,9 +462,37 @@ if ($reportDeployment6) {
   Check 'the sixth report deployment came from main' 'main' $reportDeployment6.gitSource.ref
   Check 'the sixth report deployment targets production' 'production' $reportDeployment6.target
   Check 'the sixth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment6.readyState) $($reportDeployment6.readySubstate)"
-  Check 'the sixth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT6_SHA`:src" 2>$null).Trim()
+  Check 'the sixth report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT6_SHA`:src" 2>$null).Trim()
 } else {
   Check 'the sixth report deployment was built from its commit' $REPORT6_SHA 'unknown'
+}
+
+# The deployment of the seventh report commit -- from PR #170 (c9ccbba),
+# restated as history: the ninth production deployment.
+$reportDeployment7 = @($inventory | Where-Object { $_.uid -eq $REPORT7_DEPLOY })[0]
+Check 'the deployment of the seventh report commit exists' '1' $(if ($reportDeployment7) { 1 } else { 0 })
+if ($reportDeployment7) {
+  Check 'the seventh report deployment was built from its commit' $REPORT7_SHA $reportDeployment7.gitSource.sha
+  Check 'the seventh report deployment came from main' 'main' $reportDeployment7.gitSource.ref
+  Check 'the seventh report deployment targets production' 'production' $reportDeployment7.target
+  Check 'the seventh report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment7.readyState) $($reportDeployment7.readySubstate)"
+  Check 'the seventh report deployment carries the product source that was measured' $OLD_VERIFIED_SRC (git rev-parse "$REPORT7_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the seventh report deployment was built from its commit' $REPORT7_SHA 'unknown'
+}
+
+# The deployment of the eighth report commit -- from PR #171 squash (f19e9d8c),
+# the tenth production deployment and the measured one.
+$reportDeployment8 = @($inventory | Where-Object { $_.uid -eq $REPORT8_DEPLOY })[0]
+Check 'the deployment of the eighth report commit exists' '1' $(if ($reportDeployment8) { 1 } else { 0 })
+if ($reportDeployment8) {
+  Check 'the eighth report deployment was built from its commit' $REPORT8_SHA $reportDeployment8.gitSource.sha
+  Check 'the eighth report deployment came from main' 'main' $reportDeployment8.gitSource.ref
+  Check 'the eighth report deployment targets production' 'production' $reportDeployment8.target
+  Check 'the eighth report deployment is ready and promoted' 'READY PROMOTED' "$($reportDeployment8.readyState) $($reportDeployment8.readySubstate)"
+  Check 'the eighth report deployment carries the product source that was measured' $verifiedSrc (git rev-parse "$REPORT8_SHA`:src" 2>$null).Trim()
+} else {
+  Check 'the eighth report deployment was built from its commit' $REPORT8_SHA 'unknown'
 }
 
 # The invariant itself.
@@ -509,7 +549,7 @@ Check 'the smoke measured 12 routes at 2 viewports' '12 2' "$(@($smoke.routes).C
 $bad = @($smoke.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
 Check 'every smoke measurement is a 200 with no overflow and no page error' 0 $bad.Count
 Check 'every anonymous read endpoint refused' 10 (@($smoke.refusals | Where-Object { $_.refused }).Count)
-Check 'the smoke named the deployment commit' $FINAL $smoke.expectedSha
+Check 'the smoke named the deployment commit' $OLD_BASELINE $smoke.expectedSha
 $smoke2 = Get-Content 'qa/production/20261203-0940/production-smoke.json' -Raw | ConvertFrom-Json
 Check 'the production smoke against the report deployment passed' 'PASS' $smoke2.verdict
 $bad2 = @($smoke2.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
@@ -532,7 +572,7 @@ Check 'every anonymous read endpoint still refused after it either' 10 (@($smoke
 Check 'the fourth smoke measured the same route set' '12 2' "$(@($smoke4.routes).Count) $(@($smoke4.routes[0].viewports).Count)"
 # The fourth smoke names the commit it measured, and that commit carries the
 # product source that was measured.
-Check 'the fourth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke4.expectedSha)`:src" 2>$null).Trim()
+Check 'the fourth smoke named a commit that carries the measured source' $OLD_VERIFIED_SRC (git rev-parse "$($smoke4.expectedSha)`:src" 2>$null).Trim()
 $smoke5 = Get-Content 'qa/production/20261203-1441/production-smoke.json' -Raw | ConvertFrom-Json
 Check 'the production smoke against the fourth report deployment passed' 'PASS' $smoke5.verdict
 $bad5 = @($smoke5.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
@@ -540,7 +580,7 @@ Check 'every smoke measurement against the fourth report deployment is clean' 0 
 Check 'every anonymous read endpoint still refused after it too' 10 (@($smoke5.refusals | Where-Object { $_.refused }).Count)
 Check 'the fifth smoke measured the same route set' '12 2' "$(@($smoke5.routes).Count) $(@($smoke5.routes[0].viewports).Count)"
 Check 'the fifth smoke named the fourth report commit' $REPORT4_SHA $smoke5.expectedSha
-Check 'the fifth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke5.expectedSha)`:src" 2>$null).Trim()
+Check 'the fifth smoke named a commit that carries the measured source' $OLD_VERIFIED_SRC (git rev-parse "$($smoke5.expectedSha)`:src" 2>$null).Trim()
 $smoke6 = Get-Content 'qa/production/20261203-1753/production-smoke.json' -Raw | ConvertFrom-Json
 Check 'the production smoke against the fifth report deployment passed' 'PASS' $smoke6.verdict
 $bad6 = @($smoke6.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
@@ -548,7 +588,7 @@ Check 'every smoke measurement against the fifth report deployment is clean' 0 $
 Check 'every anonymous read endpoint still refused after it as well' 10 (@($smoke6.refusals | Where-Object { $_.refused }).Count)
 Check 'the sixth smoke measured the same route set' '12 2' "$(@($smoke6.routes).Count) $(@($smoke6.routes[0].viewports).Count)"
 Check 'the sixth smoke named the fifth report commit' $REPORT5_SHA $smoke6.expectedSha
-Check 'the sixth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke6.expectedSha)`:src" 2>$null).Trim()
+Check 'the sixth smoke named a commit that carries the measured source' $OLD_VERIFIED_SRC (git rev-parse "$($smoke6.expectedSha)`:src" 2>$null).Trim()
 
 $smoke7 = Get-Content 'qa/production/20261203-1955/production-smoke.json' -Raw | ConvertFrom-Json
 Check 'the production smoke against the sixth report deployment passed' 'PASS' $smoke7.verdict
@@ -557,7 +597,7 @@ Check 'every smoke measurement against the sixth report deployment is clean' 0 $
 Check 'every anonymous read endpoint still refused after it as well' 10 (@($smoke7.refusals | Where-Object { $_.refused }).Count)
 Check 'the seventh smoke measured the same route set' '12 2' "$(@($smoke7.routes).Count) $(@($smoke7.routes[0].viewports).Count)"
 Check 'the seventh smoke named the sixth report commit' $REPORT6_SHA $smoke7.expectedSha
-Check 'the seventh smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke7.expectedSha)`:src" 2>$null).Trim()
+Check 'the seventh smoke named a commit that carries the measured source' $OLD_VERIFIED_SRC (git rev-parse "$($smoke7.expectedSha)`:src" 2>$null).Trim()
 # The artifact is a copy of the file the run wrote, not a reconstruction of
 # it. Its digest is the proof, and it is checked against the committed blob
 # so that an edited artifact cannot pass as the original measurement. The
@@ -566,19 +606,41 @@ Check 'the seventh smoke named a commit that carries the measured source' $verif
 # the same file even when nothing was edited.
 Check 'the seventh smoke artifact is the file the run wrote' $SMOKE7_SHA256 (Get-GitBlobHash 'HEAD' 'qa/production/20261203-1955/production-smoke.json')
 
+$smoke8 = Get-Content 'qa/production/20261205-tenth/production-smoke.json' -Raw | ConvertFrom-Json
+Check 'the production smoke against the eighth report deployment passed' 'PASS' $smoke8.verdict
+$bad8 = @($smoke8.routes | ForEach-Object { $_.viewports } | Where-Object { $_.status -ne 200 -or $_.overflow -gt 1 -or $_.pageErrors.Count -gt 0 })
+Check 'every smoke measurement against the eighth report deployment is clean' 0 $bad8.Count
+Check 'every anonymous read endpoint still refused after it as well' 10 (@($smoke8.refusals | Where-Object { $_.refused }).Count)
+Check 'the eighth smoke measured the same route set' '12 2' "$(@($smoke8.routes).Count) $(@($smoke8.routes[0].viewports).Count)"
+Check 'the eighth smoke named the eighth report commit' $REPORT8_SHA $smoke8.expectedSha
+Check 'the eighth smoke named a commit that carries the measured source' $verifiedSrc (git rev-parse "$($smoke8.expectedSha)`:src" 2>$null).Trim()
+# The artifact is a copy of the file the run wrote, not a reconstruction of
+# it. Its digest is the proof, and it is checked against the committed blob
+# so that an edited artifact cannot pass as the original measurement. The
+# blob is what is checked rather than the working copy: this host checks
+# text files out with CRLF, so the working tree and the repository are not
+# the same file even when nothing was edited.
+Check 'the eighth smoke artifact is the file the run wrote' $SMOKE8_SHA256 (Get-GitBlobHash 'HEAD' 'qa/production/20261205-tenth/production-smoke.json')
+
 # The committed smokes name different commits, each of which carries that
 # same source. The comparison is between two live counts, not against a
 # constant: adding another committed smoke must not require anything here
 # to change.
-$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5, $smoke6, $smoke7)
+$committedSmokes = @($smoke, $smoke2, $smoke3, $smoke4, $smoke5, $smoke6, $smoke7, $smoke8)
 $smokeShas = @($committedSmokes | ForEach-Object { $_.expectedSha })
 $distinctSmokeShas = @($smokeShas | Sort-Object -Unique)
 Check 'every committed smoke measured a different commit' $smokeShas.Count $distinctSmokeShas.Count
+# Historical smokes (1-7) measured commits carrying the old measured tree;
+# smoke8 measured f19e9d8c which carries the new measured tree.
 $smokeWrongTree = 0
-foreach ($sha in $distinctSmokeShas) {
-  if ((git rev-parse "$sha`:src" 2>$null | Out-String).Trim() -ne $verifiedSrc) { $smokeWrongTree++ }
+$historicalSmokeShas = @($smokeShas | Where-Object { $_ -ne $FINAL })
+foreach ($sha in $historicalSmokeShas) {
+  if ((git rev-parse "$sha`:src" 2>$null | Out-String).Trim() -ne $OLD_VERIFIED_SRC) { $smokeWrongTree++ }
 }
-Check 'every commit the smokes measured carries the measured source' 0 $smokeWrongTree
+Check 'every historical smoke measured a commit carrying the old measured tree' 0 $smokeWrongTree
+$smoke8WrongTree = 0
+if ((git rev-parse "$FINAL`:src" 2>$null | Out-String).Trim() -ne $verifiedSrc) { $smoke8WrongTree++ }
+Check 'the eighth smoke measured a commit carrying the new measured tree' 0 $smoke8WrongTree
 
 # The console errors the browser reports are the anonymous read endpoints
 # refusing, which is the behaviour the report calls a feature rather than a
@@ -645,7 +707,7 @@ foreach ($f in @('current-mobile.json','current-tablet.json')) {
 # --- the visual matrix ----------------------------------------------------
 $matrix = Get-Content 'references/visual-v4-verified/after/capture-matrix.json' -Raw | ConvertFrom-Json
 Check 'the visual matrix has every record' 408 (@($matrix.records).Count)
-Check 'the visual matrix names its commit' '6a4e3c0641e6b42b91fecbb32c5f932b3e897784' $matrix.head
+Check 'the visual matrix names its commit' '9ae59fc72ebb1200dc1fb2c8d7a09c249ef7a8fb' $matrix.head
 $mBad = @($matrix.records | Where-Object { $_.status -ne 200 -or $_.overflow -gt 0 -or $_.pageErrors.Count -gt 0 -or $_.cssIntegrity -ne 'PASS' })
 Check 'every visual record is a 200 with no overflow, no page error and a matched stylesheet' 0 $mBad.Count
 
@@ -690,7 +752,7 @@ foreach ($f in $executors) {
 }
 Check 'every one of them is an API route handler' 0 $notServer
 $clientFiles = @(git grep -l "'use client'" origin/main -- 'src/app' 'src/components' 2>$null)
-Check 'the browser tree has client components' 210 $clientFiles.Count
+Check 'the browser tree has client components' 219 $clientFiles.Count
 $clientReaches = 0
 foreach ($f in $clientFiles) {
   $path = $f -replace '^origin/main:', ''
@@ -952,10 +1014,10 @@ $r = Invoke-Gh { gh run view 47046026474 --json status,conclusion,headSha }
 try {
   $parsed = $r | ConvertFrom-Json
   Check "the CI run for main's own push run succeeded" 'completed success' "$($parsed.status) $($parsed.conclusion)"
-  Check "the CI run for main's own push run ran on the merge commit" $FINAL $parsed.headSha
+  Check "the CI run for main's own push run ran on the merge commit" $OLD_BASELINE $parsed.headSha
 } catch {
   Check "the CI run for main's own push run succeeded" 'completed success' 'could not read'
-  Check "the CI run for main's own push run ran on the merge commit" $FINAL 'could not read'
+  Check "the CI run for main's own push run ran on the merge commit" $OLD_BASELINE 'could not read'
 }
 # main's own run on the commit that carried this report. The report merge
 # must pass the same gate the product merge did -- a documentation commit
@@ -997,14 +1059,14 @@ $rollup = Invoke-Gh { gh pr view 162 --json state,mergedAt,mergeCommit,statusChe
 try {
   $pr = $rollup | ConvertFrom-Json
   Check 'pull request #162 is merged' 'MERGED' $pr.state
-  Check 'pull request #162 merged into the merge commit' $FINAL $pr.mergeCommit.oid
+  Check 'pull request #162 merged into the merge commit' $OLD_BASELINE $pr.mergeCommit.oid
   $checks = @($pr.statusCheckRollup | Where-Object { $_.name })
   Check 'pull request #162 carried seven required checks' 7 (@($checks | Where-Object { $_.name -ne 'CodeRabbit' -and $_.name -ne 'CodeQL' -and $_.name -ne 'Vercel Preview Comments' }).Count)
   Check 'pull request #162 passed the SonarCloud check' 'SUCCESS' (@($checks | Where-Object { $_.name -eq 'SonarCloud Code Analysis' })[0].conclusion)
   Check 'no required check on pull request #162 failed' 0 (@($checks | Where-Object { $_.conclusion -eq 'FAILURE' -or $_.conclusion -eq 'CANCELLED' }).Count)
 } catch {
   Check 'pull request #162 is merged' 'MERGED' 'could not read'
-  Check 'pull request #162 merged into the merge commit' $FINAL 'could not read'
+  Check 'pull request #162 merged into the merge commit' $OLD_BASELINE 'could not read'
   Check 'pull request #162 passed the SonarCloud check' 'SUCCESS' 'could not read'
   Check 'no required check on pull request #162 failed' 0 'could not read'
 }

@@ -1,7 +1,7 @@
 {
   "tool": "qa/probe-focus.mjs",
   "base": "https://knoux-store.vercel.app",
-  "deployment": "dpl_EoNTTvhWnPWKxGNgC2g8T4vuYm6H",
+  "deployment": "dpl_HENvNUiFkAME6HDkoQpR5p2MyuwP",
   "profile": "mobile",
   "runsPerRoute": 3,
   "routes": [
