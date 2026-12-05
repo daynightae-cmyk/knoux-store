@@ -14,6 +14,7 @@
  * animation. The KNOuX mark is filled from MARK_PATHS (never a
  * raster); everything else is glass, blur and light.
  */
+import Link from 'next/link';
 import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
@@ -212,13 +213,13 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
         <div className={s.dust} aria-hidden="true" />
 
         <header className={s.header}>
-          <a href="/" className={s.brand} aria-label="KNOuX Store home">
+          <Link href="/" className={s.brand} aria-label="KNOuX Store home">
             <i aria-hidden="true" />KNOuX <span>STORE</span>
-          </a>
+          </Link>
           <h1 id="build-hero-title" className={s.title}>Welcome to KNOUX STORE</h1>
           <nav className={s.platformLinks} aria-label="Build platform">
-            <a href="/build/platform">One Platform</a>
-            <a href="/build/pipeline">Verification pipeline</a>
+            <Link href="/build/platform">One Platform</Link>
+            <Link href="/build/pipeline">Verification pipeline</Link>
           </nav>
         </header>
 
