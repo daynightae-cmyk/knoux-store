@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
 /**
  * HeroBuild - the /build landing composition.
- *
+ * 
  * Opens with the KNOuX mark at centre stage: 3D glass, rim-lit,
  * pulsing like a heartbeat. Below it sits a single, unambiguous
  * call to action — "Enter the Build workspace". The four build
  * surfaces (Build, Providers, Models, Deployments) orbit around
  * the mark as raised glass pills, labelled plainly so an ordinary
  * visitor never has to guess what each one does.
- *
+ * 
  * No invented counts, no speculative status, no fictional
  * animation. The KNOuX mark is filled from MARK_PATHS (never a
  * raster); everything else is glass, blur and light.
  */
 import Link from 'next/link';
-import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import s from './build-hero.module.css';
@@ -23,17 +23,17 @@ import s from './build-hero.module.css';
 type SurfaceId = 'build' | 'providers' | 'models' | 'deployments';
 
 const SURFACE_LABELS: Record<SurfaceId, { label: string; hint: string }> = {
-  build:      { label: 'Build', hint: 'Engineering workspace' },
-  providers:  { label: 'Providers', hint: 'AI & model providers' },
-  models:     { label: 'Models', hint: 'Model catalogue' },
+  build: { label: 'Build', hint: 'Engineering workspace' },
+  providers: { label: 'Providers', hint: 'AI & model providers' },
+  models: { label: 'Models', hint: 'Model catalogue' },
   deployments: { label: 'Deployments', hint: 'Release pipeline' },
 };
 
-const SURFACE_ROUTES: Record<SurfaceId, string> = {
-  build: '/build/pipeline',
-  providers: '/build/providers',
-  models: '/build/ai/models',
-  deployments: '/build/deployments',
+const SURFACE_ICONS: Record<SurfaceId, string> = {
+  build: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  providers: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z',
+  models: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z',
+  deployments: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z',
 };
 
 function Mark({ uid }: Readonly<{ uid: string }>) {
@@ -146,7 +146,9 @@ function Mark({ uid }: Readonly<{ uid: string }>) {
 
 function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void }>) {
   const { label, hint } = SURFACE_LABELS[id];
-  const href = SURFACE_ROUTES[id];
+  const href = `/build/${id}`;
+  const iconPath = SURFACE_ICONS[id];
+
   return (
     <a href={href} className={`${s.surface} ${s[id]}`} onClick={(e) => {
       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -154,12 +156,15 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void 
         onEnter();
       }
     }}>
-      <span className={s.surfaceIcon} aria-hidden="true" />
+      <span className={s.surfaceIcon} aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="clamp(24px, 2vw, 36px)" height="clamp(24px, 2vw, 36px)" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d={iconPath} />
+        </svg>
+      </span>
       <span className={s.surfaceText}>
         <span className={s.surfaceLabel}>{label}</span>
         <span className={s.surfaceHint}>{hint}</span>
       </span>
-      <span className={s.pin} aria-hidden="true" />
     </a>
   );
 }
@@ -199,7 +204,6 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
   }
 
   const surfaces: SurfaceId[] = ['build', 'providers', 'models', 'deployments'];
-  const go = onEnter ?? (() => {});
 
   return (
     <div className={s.page}>
@@ -211,59 +215,59 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
           <div className={s.limb} />
         </div>
         <div className={s.dust} aria-hidden="true" />
-
+        
         <header className={s.header}>
           <Link href="/" className={s.brand} aria-label="KNOuX Store home">
-            <i aria-hidden="true" />KNOuX <span>STORE</span>
+            <i aria-hidden="true" />
+            <span className="brand-dot" aria-hidden="true"></span>
+            <span className="brand-end">r</span>
+            <span className="visually-hidden">KNOuX home</span>
           </Link>
           <h1 id="build-hero-title" className={s.title}>Welcome to KNOUX STORE</h1>
           <nav className={s.platformLinks} aria-label="Build platform">
-            <Link href="/build/platform">One Platform</Link>
-            <Link href="/build/pipeline">Verification pipeline</Link>
+            <Link href="/build/pipeline" className={s.link}>Verification pipeline</Link>
           </nav>
         </header>
 
         <div className={s.field}>
-          <svg className={s.rings} viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#a678e8" stopOpacity="0.12" />
-                <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
-                <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
-                <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
-                <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
-              </linearGradient>
-              <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
-                <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
-                <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
-              </linearGradient>
-            </defs>
-            <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
-            <g fill="none" vectorEffect="non-scaling-stroke">
-              <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
-              <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
-              <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
-            </g>
-            <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
-            <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-            <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-          </svg>
-
-          <div className={s.nodeField} aria-hidden="true">
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} className={s.orbitNode} style={{ left: `${35.9 + i * 14}%`, top: `${19.5 + i * 10}%`, animationDelay: `${(i * -0.73).toFixed(2)}s` } as CSSProperties} />
+          <div className={s.destinations}>
+            {surfaces.map((id) => (
+              <Surface key={id} id={id} onEnter={onEnter ?? (() => {})} />
             ))}
           </div>
 
-          <a href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE — enter the engineering workspace">
-            <span className={s.coreHalo} aria-hidden="true" />
-            <Mark uid={uid} />
-          </a>
-
-          <nav className={s.nodes} aria-label="Build destinations">
-            {surfaces.map((id) => <Surface key={id} id={id} onEnter={go} />)}
-          </nav>
+          <div className={s.coreWrap}>
+            <svg className={s.rings} viewBox="0 0 1200 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#a678e8" stopOpacity="0.12" />
+                  <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
+                  <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
+                  <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
+                  <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
+                </linearGradient>
+                <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
+                  <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
+                  <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
+              <g fill="none" vectorEffect="non-scaling-stroke">
+                <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
+                <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
+                <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
+              </g>
+              <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+              <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+              <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+            </svg>
+            
+            <a href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE — enter the engineering workspace">
+              <span className={s.coreHalo} aria-hidden="true" />
+              <Mark uid={uid} />
+            </a>
+          </div>
         </div>
       </section>
     </div>
