@@ -16,7 +16,7 @@ import { GenerationProfileRail } from '../generator/GenerationProfileRail';
 import { ModelControlsPanel } from '../generator/ModelControlsPanel';
 import { SplitView } from '../generator/SplitView';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
-import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopedEngineeringSession } from '../generator/GenerationMonitor';
+import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
 import previewStyles from '../generator/preview-workspace.module.css';
 import { profileToControls } from '@/lib/build/profile';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
@@ -59,6 +59,19 @@ export function createGenerationRequestLock() {
     },
     peek: () => active,
     isCurrent: (request: GenerationRequest, scope: string) => active === request && request.scope === scope && !request.controller.signal.aborted,
+    /**
+     * Re-points a live request at the scope the workspace now knows.
+     *
+     * The workspace reads its own checkout in the background. A request made
+     * before that read belongs to the checkout the workspace has just
+     * measured — it is not about another one — so it continues instead of
+     * being cancelled by the workspace's own first measurement.
+     */
+    rebind(request: GenerationRequest, scope: string) {
+      if (!request || active !== request) return null;
+      request.scope = scope;
+      return request;
+    },
     cancel(request = active) {
       if (!request || active !== request) return null;
       active = null;
@@ -278,15 +291,41 @@ export function DevWorkspaceHome({ registryCount }: { registryCount?: number }) 
   const engineering = scopedEngineeringSession(state);
   const { stage, plan, draftPlan, streamText, requested, error: planError, selection, characters, measurement } = engineering;
   const setStage = (stage: EngineeringStage) => { if (engineering.requestId) dispatch({ type: 'engineering/update', requestId: engineering.requestId, patch: { stage } }); };
+  /**
+   * The checkout scope guards the request, and it must not fire on the
+   * workspace's own first measurement.
+   *
+   * The workspace reads its project, its branch and its commit in the
+   * background. When those facts arrive, the scope changes — and a request
+   * that was made a moment earlier was cancelled by the reading of the
+   * facts, with "Request aborted" as the only explanation. A request made
+   * before the workspace knew its checkout is re-pointed at what is now
+   * known and continues; a request made in a different checkout is
+   * cancelled.
+   */
+  const scopeRef = useRef(scope);
   useLayoutEffect(() => {
+    const previous = scopeRef.current;
+    scopeRef.current = scope;
     currentScope.current = scope;
-    return () => {
-      const request = requests.peek();
-      if (request?.scope === scope && requests.cancel(request)) {
-        dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
-      }
-    };
+    const request = requests.peek();
+    if (!request || request.scope !== previous) return;
+    const transition = scopeTransition(previous, scope);
+    if (transition === 'same') return;
+    if (transition === 'discovery') { requests.rebind(request, scope); return; }
+    if (requests.cancel(request)) {
+      dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
+    }
   }, [scope, requests, dispatch]);
+  // Leaving the workspace cancels a request that is still running — and only
+  // that. The scope itself is not a reason: it is read above, and a change of
+  // the checkout is handled there.
+  useLayoutEffect(() => () => {
+    const request = requests.peek();
+    if (request && requests.cancel(request)) {
+      dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
+    }
+  }, [requests, dispatch]);
 
   function cancelPlanning() {
     const request = requests.peek();

@@ -310,10 +310,17 @@ export type BuildAction =
  * context keeps completing until both are measured; a context that already
  * names a fully measured checkout is never rewritten here. Only a real
  * switch (project/activate) replaces a measured context.
+ *
+ * A request that is still in flight counts: the visitor asked for a plan
+ * before the workspace had read its own repository, and the plan that comes
+ * back belongs to that request. Without this, the context stayed empty, the
+ * scope guard dropped the finished plan, and the visitor was shown an empty
+ * workspace with no explanation.
  */
 function adoptInitialCheckout(state: BuildWorkspaceState): BuildWorkspaceState {
   const context = state.engineering.context as (NonNullable<EngineeringSession['context']> & { projectRef?: string | null; projectId?: string | null; headSha?: string | null }) | null;
-  if (!context || !state.engineering.plan || !state.project || !state.git) return state;
+  const inFlight = Boolean(state.engineering.requestId);
+  if (!context || (!state.engineering.plan && !inFlight) || !state.project || !state.git) return state;
   const belongsToThisCheckout = context.projectRef === state.projectRef
     && (context.projectId === null || context.projectId === (state.project.id ?? null));
   const alreadyMeasured = context.projectId !== null && context.branch !== null && context.headSha !== null;
