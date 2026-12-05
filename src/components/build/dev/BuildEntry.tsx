@@ -1,34 +1,31 @@
 'use client';
 
 /**
- * The Build entry.
+ * Build entry - NSIS 82231 ("Welcome to KNOUX STORE").
  *
- * /build opens on the Welcome composition (NSIS 82231) - the whole page is
- * the reference, rendered as code. The engineering workspace opens when an
- * intent exists (a stored sentence, the entry gate, the launcher) or when the
- * visitor steps through the central particle mark. The One Platform
- * constellation (NSIS 82227) is preserved at /build/platform. The gate is
- * mounted here so ?intro=1 reaches it from either surface.
+ * The landing opens on HeroBuild: the KNOuX mark centre stage as a
+ * pulsing 3D glass object, with a single unambiguous call to action
+ * ("Enter the Build workspace") and four raised-glass destination
+ * cards orbiting around it. Everything else is atmospherics — nebula
+ * banks, orbital rings, dust grain and the Earth limb — held off the
+ * first frame so the page opens fast.
+ *
+ * The engineering workspace loads on demand (via `next/dynamic`) only
+ * when the visitor steps through the mark, a stored intent exists, or
+ * the URL carries `#workspace`. That split is what keeps the opening
+ * from hanging: nothing below the landing is evaluated until it is
+ * actually needed.
+ *
+ * The workspace is opened by a deliberate act, so it is loaded when it
+ * is needed, not with the page.
  */
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { BuildEntryGate } from './BuildEntryGate';
-import { BuildWelcomePage } from './BuildWelcomePage';
+import { HeroBuild } from './HeroBuild';
 import { cueAtmosphere } from './living-atmosphere';
 
-/**
- * The workspace is not part of the landing.
- *
- * The landing is the whole viewport for one screen. The workspace behind it
- * is a large client program — the composer, the model navigator, the provider
- * surface, the plan monitor. Loading it with the landing made the browser
- * evaluate the workspace before it could present the first frame, which is
- * what a visitor experiences as a page that hangs and then arrives.
- *
- * The workspace is opened by a deliberate act — stepping through the mark, a
- * stored intent, a project — so it is loaded when it is needed.
- */
 const Workspace = dynamic(
   () => import('./DevWorkspaceHome').then((module) => module.DevWorkspaceHome),
   { ssr: false, loading: () => null },
@@ -57,15 +54,6 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
     };
   }, [dispatch]);
 
-  /**
-   * The keyboard follows the workspace, not the navigation.
-   *
-   * The workspace is loaded on demand, so the region it renders is not in the
-   * document yet when the navigation that opened it lands. The focus waits
-   * for the region instead of for the moment: the visitor who steps through
-   * the mark arrives with the caret inside the workspace, whether the
-   * workspace took ten milliseconds or ten seconds to arrive.
-   */
   useEffect(() => {
     if (!entered || !focusWorkspace.current) return;
     const deadline = performance.now() + 5000;
@@ -83,9 +71,6 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
     return () => cancelAnimationFrame(frame);
   }, [entered]);
 
-  // The persistent particle pool lives beside the landing engine aperture.
-  // On the constellation it would paint a second mark over the sphere, so it
-  // rests invisible here; entering the workspace reveals the same canvas.
   useEffect(() => {
     document.documentElement.toggleAttribute('data-build-constellation', !entered && !state.intent);
     window.dispatchEvent(new Event('knoux:build-surface'));
@@ -104,6 +89,6 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
 
   return <>
     <BuildEntryGate />
-    {workspace ? <Workspace registryCount={registryCount} /> : <BuildWelcomePage onEnter={enterWorkspace} />}
+    {workspace ? <Workspace registryCount={registryCount} /> : <HeroBuild onEnter={enterWorkspace} />}
   </>;
 }

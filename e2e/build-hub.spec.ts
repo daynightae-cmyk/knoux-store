@@ -24,3 +24,41 @@ test('Build hub links to the real platform and preserves workspace entry in brow
   await page.goBack();
   await expect(hub).toBeVisible();
 });
+
+test('Build destination cards navigate with the keyboard instead of opening the workspace', async ({ page }) => {
+  await page.goto('/build');
+  const destinations = page.getByRole('navigation', { name: 'Build destinations' });
+  const providers = destinations.getByRole('link', { name: 'Providers' });
+  await expect(providers).toBeVisible();
+  await providers.focus();
+  await providers.press('Enter');
+  await expect(page).toHaveURL(/\/build\/providers$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('The Build destination opens the workspace without requesting a nonexistent /build/build route', async ({ page }) => {
+  const notFound: number[] = [];
+  page.on('response', (response) => {
+    if (response.url().includes('/build/build')) notFound.push(response.status());
+  });
+  await page.goto('/build');
+  const build = page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' });
+  await expect(build).toHaveAttribute('href', '#workspace');
+  await build.focus();
+  await build.press('Enter');
+  await expect(page).toHaveURL(/\/build#workspace$/);
+  const workspace = page.getByRole('region', { name: 'Build workspace' });
+  await expect(workspace).toBeFocused();
+  expect(notFound).toEqual([]);
+});
+
+test('Build hero is fully static and visible under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/build');
+  const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
+  await expect(hub).toBeVisible();
+  await expect(hub.locator('a[href="/build/providers"]')).toHaveCSS('opacity', '1');
+  await expect(hub.locator('a[href="/build/providers"]')).toHaveCSS('animation-name', 'none');
+  await expect(hub.getByRole('link', { name: /enter the engineering workspace/ })).toHaveCSS('opacity', '1');
+  await expect.poll(() => hub.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
+});
