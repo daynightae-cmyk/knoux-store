@@ -34,6 +34,11 @@ export function DocsPage() {
   const matching = docs.filter((doc) => `${doc.label} ${doc.path}`.toLowerCase().includes(query.trim().toLowerCase()));
   const documentPaths = new Set(docs.map((doc) => doc.path));
   const sourceRevision = state.projectRef ? null : state.git?.headSha;
+  // Where the index came from. A built-in reference index is a fallback, and
+  // a fallback that is not labelled reads like the project's own contents.
+  const indexSource = state.snapshot
+    ? { label: 'PROJECT FILE INDEX', detail: 'Indexed from the workspace snapshot read for this project.' }
+    : { label: 'BUILT-IN REFERENCE INDEX', detail: 'The workspace file list has not been read, so the built-in reference index is shown instead.' };
 
   function selectDocument(path: string) {
     setSelectedPath(path);
@@ -57,7 +62,7 @@ export function DocsPage() {
   }, [selected.path, state.projectRef]);
   return (
     <div className={`dev-route ${styles.page} ${styles.docs} ${reader.page}`} data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
-      <DevPageHeading eyebrow="DOCS / KNOWLEDGE" title="Documentation" description="Read the current project's Markdown files through the read-only adapter." detail={`${docs.length} indexed documents`} />
+      <DevPageHeading eyebrow="DOCS / KNOWLEDGE" title="Documentation" description="Read the current project's Markdown files through the read-only adapter." detail={`${docs.length} indexed documents · ${indexSource.label}`} />
       <div className={reader.desk}>
         <DevPanel title="Document index">
           <label className="dev-search-label" htmlFor="dev-doc-search">Search index</label>
@@ -75,6 +80,7 @@ export function DocsPage() {
           <div className={reader.toolbar}>
             <div className="dev-doc-meta">
               <code>{selected.path}</code><span>Read only</span>
+              <span>{indexSource.label}</span>
               {sourceRevision && <span>HEAD {sourceRevision.slice(0, 12)}{state.git?.dirty ? ' · working tree changes' : ''}</span>}
             </div>
             {document?.content !== undefined && <div className={reader.modes} role="group" aria-label="Document display">
@@ -86,6 +92,7 @@ export function DocsPage() {
             : document?.content === undefined ? <p className="dev-note" role="status">Reading document…</p>
               : mode === 'source' ? <pre className={`dev-doc-content ${reader.raw}`} style={{ whiteSpace: state.preferences.editorWrap ? 'pre-wrap' : 'pre' }}>{document.content}</pre>
                 : <DocsMarkdown key={selected.path} content={document.content} path={selected.path} documentPaths={documentPaths} onDocument={selectDocument} />}
+          <p className="dev-note">{indexSource.detail}</p>
         </DevPanel>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { breadcrumbFor, subnavFor } from '@/data/navigation';
+import { breadcrumbFor, subnavFor } from '@/data/navigation-index';
 import type { DivisionId } from '@/lib/entities';
 
 /**

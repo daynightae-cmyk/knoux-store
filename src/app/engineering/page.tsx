@@ -1,5 +1,5 @@
 import { EngineeringExperience } from '@/components/engineering/EngineeringExperience';
-import { EngineeringCaseFiles } from '@/components/SpecialistArchives';
+import { EngineeringCaseFiles } from '@/components/archives/EngineeringCaseFiles';
 import { DivisionBridge, NextLink } from '@/components/blocks';
 import { pageMetadata } from '@/lib/metadata';
 import styles from './engineering.module.css';

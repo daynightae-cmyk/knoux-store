@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { DiscoverySource, NormalizedModel } from "@/lib/ai/types";
+import type { DiscoverySource, NormalizedError, NormalizedModel } from "@/lib/ai/types";
 import { searchModels } from "@/lib/build/model-search";
 import { cueAtmosphere } from "../dev/living-atmosphere";
 import { useBuildWorkspace } from "../workspace/KnouxBuildWorkspace";
@@ -14,6 +14,11 @@ type ModelEntry = {
   models: NormalizedModel[];
   source: DiscoverySource;
   discoveredAt: string | null;
+  /**
+   * Why a provider refused, when it refused. A refusal is not an empty
+   * catalogue: the provider answered, and the answer was "no".
+   */
+  error: NormalizedError | null;
 };
 
 const discoveryDate = new Intl.DateTimeFormat("en-GB", {
@@ -96,8 +101,26 @@ export function AiModelsPage() {
   const providerFilter = providers.includes(provider) ? provider : "";
   const filtered = searchModels(models, filter, providerFilter, capability ? capability as keyof NormalizedModel["capabilities"] : undefined)
     .sort((a, b) => (descending ? -1 : 1) * modelNameOrder.compare(a.displayName, b.displayName));
-  const liveProviders = data.filter((entry) => entry.source === "LIVE" && entry.models.length).length;
+  /**
+   * A provider is live when its catalogue came from the provider itself.
+   * `CACHED_LIVE` is that same reading held for the cache's lifetime, so it
+   * is a live catalogue too -- saying "0 live providers" because the answer
+   * was served from the cache would be true about the transport and false
+   * about the provider.
+   */
+  const liveProviders = data.filter((entry) => (entry.source === "LIVE" || entry.source === "CACHED_LIVE") && entry.models.length).length;
   const cachedProviders = data.filter((entry) => entry.source === "CACHED_LIVE" && entry.models.length).length;
+  const refusals = data.filter((entry) => entry.error);
+  /**
+   * A model is published, and it is buildable. The catalogue publishes what
+   * the provider offers — including the models this workspace has switched
+   * off, the embeddings and the classifiers. Those belong in the table, and
+   * the table says plainly which ones a build may actually choose, so the
+   * operator never discovers the difference by being refused.
+   */
+  const buildable = (model: NormalizedModel) =>
+    model.modalities.text && model.lifecycle !== "deprecated" && model.catalog?.buildEligible !== false;
+  const buildableCount = models.filter(buildable).length;
 
   return (
     <div className={`dev-route ${styles.discovery}`} data-discovering={pending} data-reduced={state.preferences.motion === "reduced" ? "" : undefined}>
@@ -111,7 +134,11 @@ export function AiModelsPage() {
           <h1>Model Discovery</h1>
           <p>Search the canonical model catalog and inspect capabilities, context limits, discovery source, and timestamp.</p>
           <p className={styles.metrics} aria-live="polite">
-            {pending && !models.length ? "Reading model catalog…" : error && !models.length ? "Catalog unavailable" : `${models.length.toLocaleString()} models · ${liveProviders} live providers${cachedProviders ? ` · ${cachedProviders} cached` : ""}`}
+            {pending && !models.length
+              ? "Reading model catalog…"
+              : error && !models.length
+                ? "Catalog unavailable"
+                : `${models.length.toLocaleString()} models · ${liveProviders} live providers${cachedProviders ? ` (${cachedProviders} from cache)` : ""}${refusals.length ? ` · ${refusals.length} refused` : ""} · ${buildableCount.toLocaleString()} buildable`}
           </p>
         </header>
 
@@ -119,6 +146,25 @@ export function AiModelsPage() {
           <span aria-hidden="true">⟳</span> {pending ? "Discovering…" : "Refresh discovery"}
         </button>
         {error ? <p className={styles.error} role="status">{error}{models.length ? " Previously loaded results remain visible." : ""}</p> : null}
+
+        {refusals.length ? (
+          <section className={styles.refusals} aria-label="Providers that refused discovery">
+            <h2><span aria-hidden="true">⊘</span> Refused discovery ({refusals.length})</h2>
+            <ul>
+              {refusals.map((entry) => (
+                <li key={entry.providerId}>
+                  <span className={styles.refusalProvider}>{entry.providerId}</span>
+                  <span className={styles.refusalCategory} data-category={entry.error?.category}>{entry.error?.category}</span>
+                  {entry.error?.httpStatus ? <span className={styles.refusalStatus}>{entry.error.httpStatus}</span> : null}
+                  <span className={styles.refusalMessage}>{entry.error?.safeMessage || entry.error?.message}</span>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.refusalNote}>
+              A refusal is an answer, not an empty catalogue. The provider was reached; it declined.
+            </p>
+          </section>
+        ) : null}
 
         <div className={styles.filters}>
           <label><span>Search models</span><input type="search" aria-label="Search canonical models" placeholder="Model, provider or capability…" value={filter} onChange={(event) => setFilter(event.target.value)} /></label>
@@ -145,13 +191,14 @@ export function AiModelsPage() {
                   <th scope="col" aria-sort={descending ? "descending" : "ascending"}>
                     <button type="button" onClick={() => setDescending((value) => !value)}>Model name <span aria-hidden="true">{descending ? "▴" : "▾"}</span></button>
                   </th>
-                  {["Model ID", "Provider", "Context", "Max output", "Tools", "Vision", "Streaming", "Reasoning", "Lifecycle", "Source", "Discovered (UTC)"].map((label) => <th scope="col" key={label}>{label}</th>)}
+                  {["Model ID", "Provider", "Buildable", "Context", "Max output", "Tools", "Vision", "Streaming", "Reasoning", "Lifecycle", "Source", "Discovered (UTC)"].map((label) => <th scope="col" key={label}>{label}</th>)}
                 </tr></thead>
                 <tbody>{filtered.map((model, index) => (
                   <tr key={`${model.providerId}:${model.modelId}:${index}`}>
                     <th scope="row">{model.displayName}</th>
                     <td className={styles.modelId}>{model.modelId}</td>
                     <td>{model.providerId}</td>
+                    <td><span className={styles.buildable} data-buildable={buildable(model)}>{buildable(model) ? "YES" : "NO"}</span></td>
                     <td>{model.contextWindow?.toLocaleString() ?? "—"}</td>
                     <td>{model.maxOutputTokens?.toLocaleString() ?? "—"}</td>
                     <td>{model.capabilities.tools}</td>
@@ -169,8 +216,19 @@ export function AiModelsPage() {
             </div>
           ) : (
             <div className={styles.empty}>
-              <p>{pending ? "Reading model catalog…" : error && !models.length ? "Catalog unavailable" : models.length ? "No models match these filters." : "No models discovered."}</p>
-              {!pending && !error && !models.length ? <small>Refresh discovery or <Link href="/build/providers">inspect providers</Link>.</small> : null}
+              <p>
+                {pending
+                  ? "Reading model catalog…"
+                  : error && !models.length
+                    ? "Catalog unavailable"
+                    : models.length
+                      ? "No models match these filters."
+                      : refusals.length
+                        ? `${refusals.length} provider${refusals.length > 1 ? "s" : ""} refused discovery — see the reasons above.`
+                        : "No models discovered."}
+              </p>
+              {!pending && !error && !models.length && !refusals.length ? <small>Refresh discovery or <Link href="/build/providers">inspect providers</Link>.</small> : null}
+              {!pending && !error && !models.length && refusals.length ? <small>Fix the credential or the workspace access, then <Link href="/build/providers">inspect providers</Link>.</small> : null}
             </div>
           )}
         </section>

@@ -2,7 +2,6 @@
 
 import { cueAtmosphere } from './living-atmosphere';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { compileBuildIntent } from '@/lib/build/intent';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { QUICK_INTENTS } from './quick-intents';
 
@@ -52,9 +51,14 @@ export function BuildEntryGate() {
 
     if (stored && stored.trim()) {
       // A prior session in this tab already answered the gate. Rehydrate the
-      // compiled intent rather than asking again.
-      dispatch({ type: 'intent/compiled', intent: compileBuildIntent(stored) });
-      return;
+      // compiled intent rather than asking again. The compiler reads the
+      // KNOuX registries, so it is fetched here -- when an intent actually
+      // exists -- rather than with the page.
+      let cancelled = false;
+      void import('@/lib/build/intent').then(({ compileBuildIntent }) => {
+        if (!cancelled) dispatch({ type: 'intent/compiled', intent: compileBuildIntent(stored as string) });
+      });
+      return () => { cancelled = true; };
     }
 
     // The landing composer collects intent directly; the staged gate remains
@@ -99,7 +103,7 @@ export function BuildEntryGate() {
   }, [phase]);
 
   const confirm = useCallback(
-    (raw: string) => {
+    async (raw: string) => {
       const intent = raw.trim();
       if (!intent) {
         inputRef.current?.focus();
@@ -110,6 +114,9 @@ export function BuildEntryGate() {
       } catch {
         // A blocked storage API must not block entry; the intent still compiles.
       }
+      // The compiler reads the KNOuX registries and is fetched on demand, so
+      // opening Build never pays for the catalogue before it is needed.
+      const { compileBuildIntent } = await import('@/lib/build/intent');
       dispatch({ type: 'intent/compiled', intent: compileBuildIntent(intent) });
       cueAtmosphere('wake');
       setPhase('leaving');

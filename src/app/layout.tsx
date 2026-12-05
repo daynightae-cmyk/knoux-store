@@ -5,13 +5,16 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { CommandPalette } from '@/components/CommandPalette';
 import { RevealObserver } from '@/components/blocks';
 import { SentinelGuideLauncher } from '@/components/identity/SentinelGuideLauncher';
+import { sentinelRegistry } from '@/components/identity/sentinel-registry';
 import { SiteLanguageDocument } from '@/components/i18n/SiteLanguage';
 import { StoreStarfield } from '@/components/identity/StoreStarfield';
 import { StoreStarfieldProvider } from '@/components/identity/StoreStarfieldProvider';
+import { AmbientDirector } from '@/components/identity/AmbientDirector';
 import { motionTokens } from '@/lib/motion';
 import './globals.css';
 import './visual-system-v2.css';
 import './visual-system-v3.css';
+import './ambient.css';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -43,16 +46,22 @@ const structuredData = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // `suppressHydrationWarning` is for the root element only, and only because
-    // of one deliberate thing: the arrival chamber arms itself with an inline
+    // of two deliberate things: the arrival chamber arms itself with an inline
     // script that sets `data-chamber="armed"` on <html> before the first paint,
-    // so the rise can never flash an unstyled form. React did not render that
-    // attribute and reports it as a mismatch on every auth route. The flag
-    // suppresses attribute differences on this element alone; content mismatches
-    // anywhere in the tree are still reported.
-    <html lang="en" suppressHydrationWarning>
+    // so the rise can never flash an unstyled form; and the ambient governor
+    // rewrites `data-ambient` on <html> as soon as it has measured the host.
+    // React did not render those attributes and reports them as a mismatch on
+    // every route. The flag suppresses attribute differences on this element
+    // alone; content mismatches anywhere in the tree are still reported.
+    //
+    // `data-ambient="calm"` ships in the markup on purpose: the opening is
+    // never held hostage by an effect the host has not paid for yet. The
+    // governor promotes it once the frame rate has been measured.
+    <html lang="en" data-ambient="calm" suppressHydrationWarning>
       <body style={motionTokens() as React.CSSProperties}>
         <StoreStarfieldProvider>
         <StoreStarfield />
+        <AmbientDirector />
         <RevealObserver />
         {/* Reconciles <html lang>/<html dir> with the stored preference and
             renders the localized skip link. The attributes above stay
@@ -65,7 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <SiteFooter />
         <CommandPalette />
-        <SentinelGuideLauncher />
+        <SentinelGuideLauncher registry={sentinelRegistry()} />
         {process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production' && <Analytics />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         </StoreStarfieldProvider>

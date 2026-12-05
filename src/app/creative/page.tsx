@@ -5,10 +5,11 @@ import { DivisionBridge, NextLink, RevealGroup } from '@/components/blocks';
 import { DevState } from '@/components/DivisionShell';
 import { pageMetadata } from '@/lib/metadata';
 import { creativeDisciplines } from '@/data/services';
+import { creativeMaterialDisciplines } from '@/data/services-field';
 import { capabilityById } from '@/data/capabilities';
 import { entityById } from '@/data/composer-rules';
 import { TrackOnView } from '@/components/TrackOnView';
-import { MaterialLab } from '@/components/SpatialExperiences';
+import { MaterialLab } from '@/components/spatial/MaterialLab';
 
 export const metadata = pageMetadata(
   'Creative',
@@ -34,7 +35,7 @@ export default function CreativePage() {
         <p style={{ maxWidth: '65ch', marginTop: 12 }}>Edit client drafts, attach private media and inspect platform placements in the existing authenticated workspace.</p>
       </section>
 
-      <section className="shell" style={{ paddingTop: 'clamp(60px, 7vw, 120px)' }}><MaterialLab /></section>
+      <section className="shell" style={{ paddingTop: 'clamp(60px, 7vw, 120px)' }}><MaterialLab disciplines={creativeMaterialDisciplines()} /></section>
 
       <section className="shell" style={{ paddingTop: 'clamp(50px, 6vw, 100px)', paddingBottom: 'clamp(70px, 8vw, 130px)' }}>
         <nav aria-label="Creative disciplines" className="finder-chips">

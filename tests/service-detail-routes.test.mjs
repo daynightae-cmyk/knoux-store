@@ -78,7 +78,7 @@ test("discovery, sitemap and overviews point to canonical detail routes", () => 
     ["services", source],
     ["web overview", webOverview],
     ["creative overview", creativeOverview],
-    ["spatial", read("src", "components", "SpatialExperiences.tsx")],
+    ["spatial", read("src", "components", "spatial", "SystemBlueprint.tsx")],
     ["studio", read("src", "components", "WebSystems.tsx")],
   ]) {
     assert.doesNotMatch(

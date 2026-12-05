@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useReducer, useRef } from 'react';
-import { softwareProducts } from '@/data/software';
+import type { SoftwareFieldProduct } from '@/data/software-field';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 
 // ─── types ───────────────────────────────────────────────────────────────────
 
 type State = {
-  /** Index into softwareProducts, or -1 for none. */
+  /** Index into the field's systems, or -1 for none. */
   active: number;
   /** Whether the current active was set by pointer/keyboard vs scroll. */
   engaged: boolean;
@@ -70,31 +70,45 @@ function bezierPath(nx: number, ny: number): string {
 
 // ─── pre-compute product positions ───────────────────────────────────────────
 
-const POSITIONS = softwareProducts.map((p) => toXY(p.topology.orbit, p.topology.angleDeg));
-const PATHS = softwareProducts.map((_, i) => bezierPath(POSITIONS[i].x, POSITIONS[i].y));
+/**
+ * The orbit geometry is derived from the systems themselves, so it is
+ * computed per render rather than at module scope: the module no longer
+ * holds the registry, the field receives it.
+ */
+function positionsOf(products: readonly SoftwareFieldProduct[]) {
+  return products.map((p) => toXY(p.topology.orbit, p.topology.angleDeg));
+}
+
+function pathsOf(positions: readonly { x: number; y: number }[]) {
+  return positions.map((_, i) => bezierPath(positions[i].x, positions[i].y));
+}
 
 /**
  * Returns true if product at index `b` is directly related to product at `a`.
  */
-function areRelated(a: number, b: number): boolean {
-  const pa = softwareProducts[a];
-  const pb = softwareProducts[b];
+function areRelated(a: number, b: number, products: readonly SoftwareFieldProduct[]): boolean {
+  const pa = products[a];
+  const pb = products[b];
   return pa.relatedIds.includes(pb.id) || pb.relatedIds.includes(pa.id);
 }
 
 // ─── SVG field ────────────────────────────────────────────────────────────────
 
 function SystemFieldSVG({
+  products,
   active,
   onEngage,
   onDisengage,
 }: {
+  products: readonly SoftwareFieldProduct[];
   active: number;
   onEngage: (i: number) => void;
   onDisengage: () => void;
 }) {
   const router = useRouter();
   const hasActive = active >= 0;
+  const positions = positionsOf(products);
+  const paths = pathsOf(positions);
 
   return (
     <svg
@@ -138,14 +152,14 @@ function SystemFieldSVG({
       ))}
 
       {/* Signal paths — core to each node */}
-      {softwareProducts.map((_, i) => {
+      {products.map((_, i) => {
         const isActive = hasActive && active === i;
-        const isRelated = hasActive && active !== i && areRelated(active, i);
+        const isRelated = hasActive && active !== i && areRelated(active, i, products);
         const isReceded = hasActive && !isActive && !isRelated;
         return (
           <path
             key={i}
-            d={PATHS[i]}
+            d={paths[i]}
             className={[
               'sys-field__path',
               isActive ? 'sys-field__path--active' : '',
@@ -185,10 +199,10 @@ function SystemFieldSVG({
       </g>
 
       {/* System nodes */}
-      {softwareProducts.map((product, i) => {
-        const { x, y } = POSITIONS[i];
+      {products.map((product, i) => {
+        const { x, y } = positions[i];
         const isActive = hasActive && active === i;
-        const isRelated = hasActive && active !== i && areRelated(active, i);
+        const isRelated = hasActive && active !== i && areRelated(active, i, products);
         const isReceded = hasActive && !isActive && !isRelated;
 
         return (
@@ -226,14 +240,14 @@ function SystemFieldSVG({
 
             {/* Label — positioned above/below based on angle */}
             <text
-              dy={POSITIONS[i].y < CY - 20 ? -20 : POSITIONS[i].y > CY + 20 ? 22 : 14}
+              dy={positions[i].y < CY - 20 ? -20 : positions[i].y > CY + 20 ? 22 : 14}
               textAnchor="middle"
               className="sys-field__node-label"
             >
               {product.shortName}
             </text>
             <text
-              dy={POSITIONS[i].y < CY - 20 ? -30 : POSITIONS[i].y > CY + 20 ? 33 : -8}
+              dy={positions[i].y < CY - 20 ? -30 : positions[i].y > CY + 20 ? 33 : -8}
               textAnchor="middle"
               className="sys-field__node-code"
             >
@@ -248,8 +262,8 @@ function SystemFieldSVG({
 
 // ─── dossier panel ────────────────────────────────────────────────────────────
 
-function SystemDossier({ active }: { active: number }) {
-  const product = active >= 0 ? (softwareProducts[active] ?? softwareProducts[0]) : softwareProducts[0];
+function SystemDossier({ products, active }: { products: readonly SoftwareFieldProduct[]; active: number }) {
+  const product = active >= 0 ? (products[active] ?? products[0]) : products[0];
   const hasActive = active >= 0;
 
   return (
@@ -299,7 +313,7 @@ function SystemDossier({ active }: { active: number }) {
  * Layout: left identity (SVG topology field + dossier) / right scrollable
  * record list (keyboard reachable, scroll-driven auto-selection).
  */
-export function HomeSoftwareField() {
+export function HomeSoftwareField({ products }: { products: readonly SoftwareFieldProduct[] }) {
   const [state, dispatch] = useReducer(reducer, { active: 0, engaged: false });
   const hostRef = useRef<HTMLDivElement>(null);
   const recordsRef = useRef<HTMLDivElement>(null);
@@ -364,12 +378,13 @@ export function HomeSoftwareField() {
         {/* HUD header */}
         <div className="sys-field__hud">
           <span>KN / SYSTEM FIELD</span>
-          <span>{String(softwareProducts.length).padStart(2, '0')} SYSTEMS</span>
+          <span>{String(products.length).padStart(2, '0')} SYSTEMS</span>
         </div>
 
         {/* Topology SVG */}
         <div className="sys-field__canvas">
           <SystemFieldSVG
+            products={products}
             active={state.active}
             onEngage={handleEngage}
             onDisengage={handleDisengage}
@@ -377,7 +392,7 @@ export function HomeSoftwareField() {
         </div>
 
         {/* Dossier — updates on focus/hover/scroll */}
-        <SystemDossier active={state.active} />
+        <SystemDossier products={products} active={state.active} />
       </aside>
 
       {/* ─── Right: scrollable records ──────────────────────────────────────── */}
@@ -386,7 +401,7 @@ export function HomeSoftwareField() {
         className="sys-field__records"
         aria-label="Verified KNOuX software systems"
       >
-        {softwareProducts.map((product, index) => (
+        {products.map((product, index) => (
           <Link
             key={product.id}
             href={`/products/${product.slug}`}

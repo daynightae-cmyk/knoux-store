@@ -125,8 +125,10 @@ export function AiArenaPage() {
       <DevPanel title={`Model Selection (${validSelected.length}/4)`}>
         {intelligence.loading ? <p className="dev-note" role="status">Reading canonical model discovery…</p> : intelligence.error ? <p className="dev-note" role="alert">{intelligence.error}</p> : availableModels.length === 0 ? (
           <DevEmpty
-            title="NO MODELS AVAILABLE"
-            body="Run model discovery on the Models page first."
+            title={intelligence.refusals.length ? "DISCOVERY REFUSED" : "NO MODELS AVAILABLE"}
+            body={intelligence.refusals.length
+              ? `${intelligence.refusals.map((refusal) => `${refusal.providerId} · ${refusal.category}`).join(' · ')} — the provider answered and declined.`
+              : "Run model discovery on the Models page first."}
           />
         ) : (
           <div

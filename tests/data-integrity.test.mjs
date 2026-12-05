@@ -157,7 +157,12 @@ test('every published software product cites repository evidence', () => {
 });
 
 test('every product route referenced by navigation exists in the registry', () => {
-  const navigation = readFileSync(join(dataDir, 'navigation.ts'), 'utf8');
+  // The navigation is split: the literals the browser holds, and the
+  // subrails and breadcrumbs that read the registries on the server.
+  const navigation = [
+    readFileSync(join(dataDir, 'navigation.ts'), 'utf8'),
+    readFileSync(join(dataDir, 'navigation-index.ts'), 'utf8'),
+  ].join('\n');
   const software = readFileSync(join(dataDir, 'software.ts'), 'utf8');
   for (const match of navigation.matchAll(/href: '(\/[^']+)'/g)) {
     const href = match[1];

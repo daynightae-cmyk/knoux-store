@@ -5,6 +5,7 @@ import { useStarfieldVisual } from './StoreStarfieldProvider';
 import type { StoreStarfieldPhase } from '@/lib/build/generator-state';
 import { paintPlanet } from '@/components/cosmic/planet';
 import { listenAtmosphere } from '@/components/build/dev/living-atmosphere';
+import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
 
 /** One continuous night sky across routes; independent, slow stellar scintillation. */
 export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) {
@@ -49,6 +50,34 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
     let lastPaint = 0;
     let pulse: { time: number; x: number; y: number } | null = null;
     let interaction: { time: number; x: number; y: number } | null = null;
+    let level: AmbientLevel = ambientLevel();
+    let presented = false;
+
+    /**
+     * The halo around a bright star is the same radial falloff every time, in
+     * one of four colours. Building a gradient per star per frame meant two
+     * hundred gradient allocations a frame; the sprites below are built once
+     * and drawn, which is the same picture for a fraction of the work.
+     */
+    const haloSprites = new Map<string, HTMLCanvasElement>();
+    const spriteFor = (colour: string) => {
+      const existing = haloSprites.get(colour);
+      if (existing) return existing;
+      const size = 32;
+      const sprite = document.createElement('canvas');
+      sprite.width = size;
+      sprite.height = size;
+      const paint = sprite.getContext('2d');
+      if (paint) {
+        const halo = paint.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        halo.addColorStop(0, `rgba(${colour}, 0.28)`);
+        halo.addColorStop(1, `rgba(${colour}, 0)`);
+        paint.fillStyle = halo;
+        paint.fillRect(0, 0, size, size);
+      }
+      haloSprites.set(colour, sprite);
+      return sprite;
+    };
 
     const rememberPointer = (event: PointerEvent) => {
       interaction = { time: performance.now(), x: event.clientX, y: event.clientY };
@@ -103,11 +132,11 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
         alpha = Math.min(.87, alpha + lift * .56);
         const colour = lift > .12 ? '207, 161, 255' : star.warm ? '251, 204, 226' : star.depth > .7 ? '190, 224, 255' : '222, 210, 252';
         if (star.radius > 1) {
-          const halo = context.createRadialGradient(x, y, 0, x, y, star.radius * 4);
-          halo.addColorStop(0, `rgba(${colour}, ${alpha * 0.28})`);
-          halo.addColorStop(1, `rgba(${colour}, 0)`);
-          context.fillStyle = halo;
-          context.fillRect(x - star.radius * 4, y - star.radius * 4, star.radius * 8, star.radius * 8);
+          const reach = star.radius * 4;
+          const sprite = spriteFor(colour);
+          context.globalAlpha = alpha;
+          context.drawImage(sprite, x - reach, y - reach, reach * 2, reach * 2);
+          context.globalAlpha = 1;
         }
         context.fillStyle = `rgba(${colour}, ${alpha})`;
         context.beginPath();
@@ -136,8 +165,11 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
       if (document.hidden || motion.matches) { sync(); return; }
       if (lastFrame) elapsed += Math.min(time - lastFrame, 100) / 1000;
       lastFrame = time;
-      // Slow light needs only 30 paints per second; no React renders in the loop.
-      if (time - lastPaint >= 1000 / 30) { draw(); lastPaint = time; }
+      // Slow light needs only a few paints per second; no React renders in the
+      // loop. A host that has been measured as tight gets fewer still — the
+      // sky thins and slows, but it is never deleted by a measurement.
+      const cadence = level === 'still' ? 8 : level === 'calm' ? 15 : 24;
+      if (time - lastPaint >= 1000 / cadence) { draw(); lastPaint = time; }
       animation = requestAnimationFrame(tick);
     };
     const sync = () => {
@@ -145,9 +177,24 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
       lastFrame = 0;
       lastPaint = 0;
       if (document.hidden || !width || !height) { element.dataset.motion = 'paused'; return; }
+      const still = motion.matches;
+      // The page's own first frame comes first. The sky is a full-viewport
+      // canvas; painting it while the page is still assembling itself means
+      // the compositor cannot present the page until the sky is ready, which
+      // is exactly what a visitor experiences as a page that hangs and then
+      // arrives.
+      if (!still && !presented) {
+        element.dataset.motion = 'waiting';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (document.hidden) return;
+          presented = true;
+          sync();
+        }));
+        return;
+      }
       draw();
-      element.dataset.motion = motion.matches ? 'static' : 'animated';
-      if (!motion.matches) animation = requestAnimationFrame(tick);
+      element.dataset.motion = still ? 'static' : 'animated';
+      if (!still) animation = requestAnimationFrame(tick);
     };
     const resize = () => {
       const nextWidth = element.clientWidth, nextHeight = element.clientHeight;
@@ -155,7 +202,10 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
       if (count && nextWidth === width && nextHeight === height && element.width === Math.round(nextWidth * dpr) && element.height === Math.round(nextHeight * dpr)) return;
       width = nextWidth;
       height = nextHeight;
-      count = Math.min(stars.length, Math.max(55, Math.round(width * height / 10000)));
+      // The sky thins out as the host tightens: the composition is the same
+      // sky, with fewer stars in it.
+      const density = level === 'calm' ? 0.55 : level === 'still' ? 0.3 : 1;
+      count = Math.min(stars.length, Math.max(40, Math.round((width * height / 10000) * density)));
       element.width = Math.round(width * dpr);
       element.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -165,6 +215,11 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
     observer.observe(element);
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
+    const stopAmbient = onAmbientLevel((next) => {
+      level = next;
+      resize();
+      sync();
+    });
     resize();
     return () => {
       paint.current = null;
@@ -173,6 +228,7 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
       document.removeEventListener('pointerdown', rememberPointer, true);
+      stopAmbient();
       stopListening();
     };
   }, []);

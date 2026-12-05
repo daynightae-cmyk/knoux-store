@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { buildMarkSamples } from '@/lib/knouxMark';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
 
 /** Persistent canonical identity; routes change the scatter impulse, never the pool. */
 export function BuildLivingMarkBackdrop() {
@@ -30,7 +31,13 @@ export function BuildLivingMarkBackdrop() {
     const aperture = document.querySelector('.dev-engine');
     const container = mark?.parentElement;
     if (!mark || !container) return;
-    if (!aperture) { mark.style.cssText = ''; return; }
+    if (!aperture) {
+      // Release only the placement this effect owns. Wiping the whole inline
+      // style would also wipe styles something else set on the mark -- and a
+      // mark another surface hid must stay hidden.
+      for (const property of ['inset', 'left', 'top', 'width', 'height']) mark.style.removeProperty(property);
+      return;
+    }
     let x = NaN, y = NaN, width = NaN, height = NaN;
     const place = () => {
       const target = aperture.getBoundingClientRect();
@@ -68,6 +75,7 @@ export function BuildLivingMarkBackdrop() {
 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const isCompact = window.innerWidth < 700;
+    let level: AmbientLevel = ambientLevel();
     const budget = Math.min(isCompact ? 1200 : 3200, navigator.hardwareConcurrency <= 4 || state.preferences.density === 'low' ? 1700 : 3200);
     const started = performance.now();
     const samples = buildMarkSamples(budget);
@@ -77,6 +85,13 @@ export function BuildLivingMarkBackdrop() {
     let width = 0, height = 0, frame = 0, last = 0, elapsed = 0;
     let visible = true; let paints = 0; let totalPaintMs = 0;
     const reduced = () => motion.matches || state.preferences.motion === 'reduced';
+    // The mark is the product's identity, not its atmosphere. It keeps
+    // moving at every ambient level -- a visitor who never asked for less
+    // motion must still see the mark alive -- and the ambient level only
+    // decides how much of itself it draws and how often. It stops for one
+    // reason alone: the visitor asked for less motion.
+    const particleBudget = () => (level === 'calm' ? Math.round(samples.length * 0.45) : level === 'still' ? Math.round(samples.length * 0.22) : samples.length);
+    const cadence = () => (level === 'calm' ? 42 : level === 'still' ? 60 : 24);
 
     const draw = (now: number) => {
       // The IntersectionObserver callback is asynchronous; a frame queued
@@ -87,8 +102,9 @@ export function BuildLivingMarkBackdrop() {
         return;
       }
 
-      if (!reduced()) frame = requestAnimationFrame(draw); else frame = 0;
-      if (!reduced() && now - last < 24) return;
+      const still = reduced();
+      if (!still) frame = requestAnimationFrame(draw); else frame = 0;
+      if (!still && now - last < cadence()) return;
       if (!reduced()) elapsed += Math.min((now - last) / 1000, 0.05);
       last = now;
 
@@ -125,11 +141,13 @@ export function BuildLivingMarkBackdrop() {
 
       context.save();
       context.fillStyle = blocked ? '#a89fac' : resolved ? '#fff7e7' : centered ? '#f4eaff' : '#eef1ff';
-      context.shadowBlur = reduced() ? 8 : isCompact ? 17 : 24;
+      context.shadowBlur = reduced() ? 8 : isCompact ? 17 : level === 'calm' ? 14 : 24;
       context.shadowColor = centered ? 'rgba(172, 120, 255, 0.98)' : 'rgba(170, 157, 216, 0.9)';
       context.beginPath();
 
-      for (const particle of samples) {
+      const drawn = particleBudget();
+      for (let index = 0; index < drawn; index += 1) {
+        const particle = samples[index];
         const phase = particle.random * Math.PI * 2;
         const breath = reduced() ? 1 : 1 + Math.sin(elapsed / 4.8 + particle.random * 6) * 0.014;
         const driftX = reduced() || blocked || resolved ? 0 : Math.sin(now * 0.0005 + particle.random * 10) * 0.035;
@@ -164,7 +182,8 @@ export function BuildLivingMarkBackdrop() {
       resize();
       // Surface the loop state so verification can wait for a genuine pause
       // instead of guessing from paint-counter samples on a loaded host.
-      surface.dataset.loop = document.hidden || !visible ? 'paused' : reduced() ? 'stable' : 'running';
+      const still = reduced();
+      surface.dataset.loop = document.hidden || !visible ? 'paused' : still ? 'stable' : 'running';
       frame = requestAnimationFrame(draw);
     };
 
@@ -179,6 +198,10 @@ export function BuildLivingMarkBackdrop() {
     observer.observe(surface);
     const sizeObserver = new ResizeObserver(wake);
     sizeObserver.observe(surface);
+    const stopAmbient = onAmbientLevel((next) => {
+      level = next;
+      wake();
+    });
     wake();
     document.addEventListener('visibilitychange', wake);
     motion.addEventListener('change', wake);
@@ -189,6 +212,7 @@ export function BuildLivingMarkBackdrop() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       sizeObserver.disconnect();
+      stopAmbient();
       document.removeEventListener('visibilitychange', wake);
       motion.removeEventListener('change', wake);
       window.removeEventListener('resize', wake);

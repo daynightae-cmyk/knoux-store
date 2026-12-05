@@ -10,11 +10,14 @@
  * This module is pure and deterministic. It uses no runtime entropy, touches
  * no DOM and performs no I/O, so the same inputs always produce the same
  * Sentinel on every machine and in every test.
+ *
+ * It also reads no catalogue. The registry it counts from lives in
+ * `sentinel-registry`, which is read on the server and handed down, so the
+ * geometry and the mood rules here can be imported by any component without
+ * dragging the institution's catalogue into the browser with it.
  */
 
 import { MARK_PATHS, MARK_VIEW_BOX, parseMarkPath, type MarkGroup, type Point } from '@/lib/knouxMark';
-import { labEntities, softwareProducts } from '@/data/software';
-import type { EntityStatus } from '@/lib/entities';
 
 /** The Sentinel shell's SVG viewBox, owned by `KnouxSentinel`. */
 const SHELL_VIEW_BOX = { width: 80, height: 100 } as const;
@@ -219,55 +222,6 @@ export function sentinelCore(): SentinelCore {
     r: Number((Math.max(maxX - minX, maxY - minY) / 2 * scale).toFixed(3)),
   };
   return core;
-}
-
-export type RegistryRead = {
-  /** Every real software and lab record the Sentinel knows about. */
-  total: number;
-  counts: Readonly<Record<EntityStatus, number>>;
-  /** 0..1 share of records that have actually shipped, not promised. */
-  shippedShare: number;
-  /** Real product codes, in registry order. */
-  codes: readonly string[];
-};
-
-/**
- * Counted straight from the KNOuX registries. This is the Sentinel's telemetry
- * and it is deliberately honest: an empty registry reports zero, and nothing
- * here is hard-coded to look busy.
- */
-let registry: RegistryRead | null = null;
-
-export function sentinelRegistry(): RegistryRead {
-  if (registry) return registry;
-  const codes: string[] = [];
-  const counts = {
-    canonical: 0,
-    active: 0,
-    'release-candidate': 0,
-    'in-development': 0,
-    research: 0,
-    service: 0,
-    planned: 0,
-  } satisfies Record<EntityStatus, number>;
-
-  for (const product of softwareProducts) {
-    counts[product.status] += 1;
-    codes.push(product.code);
-  }
-  for (const entity of labEntities()) {
-    counts[entity.status] += 1;
-    codes.push(entity.code);
-  }
-
-  const total = codes.length;
-  registry = {
-    total,
-    counts,
-    shippedShare: total === 0 ? 0 : (counts.active + counts['release-candidate']) / total,
-    codes,
-  };
-  return registry;
 }
 
 /**

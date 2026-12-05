@@ -150,6 +150,24 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
     return list.map((entry) => this.normalizeModel(entry.id));
   }
 
+  /**
+   * The answer text a provider message carries.
+   *
+   * Most providers put the answer in `content`. Several — every reasoning
+   * model measured on NVIDIA NIM on 2026-12-04, and the OpenCode Console
+   * catalogue that documents `reasoning_field: "reasoning_content"` — put it
+   * in `reasoning_content` and leave `content` null. A provider that answers
+   * in its reasoning field therefore returns an EMPTY answer to the build
+   * unless the field is read too. The default is unchanged: `content` only.
+   */
+  protected extractText(
+    message: { content?: unknown; reasoning_content?: unknown } | null | undefined,
+  ): string {
+    const content = message?.content;
+    if (typeof content === 'string' && content.length > 0) return content;
+    return "";
+  }
+
   protected normalizeModel(modelId: string): NormalizedModel {
     return {
       providerId: this.id,
@@ -254,7 +272,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
         providerId: this.id,
         authenticated: false,
         detail: `Authentication failed (HTTP ${response.status}).`,
-        error: normalizeError(response.status, bodyText),
+        error: this.normalizeError(response.status, bodyText),
         latencyMs,
       };
     } catch (cause) {
@@ -331,7 +349,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
         providerId: this.id,
         authenticated: false,
         detail: `Completion probe failed (HTTP ${response.status}).`,
-        error: normalizeError(response.status, bodyText),
+        error: this.normalizeError(response.status, bodyText),
         latencyMs,
       };
     } catch (cause) {
@@ -382,7 +400,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
           models: [],
           source: "UNKNOWN",
           discoveredAt: new Date().toISOString(),
-          error: normalizeError(response.status, bodyText),
+          error: this.normalizeError(response.status, bodyText),
           fromCache: false,
         };
       }
@@ -451,7 +469,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
         const bodyText = await response.text().catch(() => null);
         transportSignal.throwIfAborted();
         return this.errorResponse(
-          normalizeError(response.status, bodyText),
+          this.normalizeError(response.status, bodyText),
           latencyMs,
           request.modelId,
         );
@@ -516,7 +534,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
         try {
           const chunk = JSON.parse(data);
           if (typeof chunk.model === 'string') modelUsed = chunk.model;
-          const delta = chunk.choices?.[0]?.delta?.content ?? "";
+          const delta = this.extractText(chunk.choices?.[0]?.delta);
           const reason = chunk.choices?.[0]?.finish_reason ?? null;
           if (delta) {
             if (firstTokenTime === null) firstTokenTime = Date.now() - start;
@@ -583,7 +601,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
     if (!response.ok) {
       const bodyText = await response.text().catch(() => null);
       transportSignal.throwIfAborted();
-      yield this.streamError(normalizeError(response.status, bodyText), Date.now() - start);
+      yield this.streamError(this.normalizeError(response.status, bodyText), Date.now() - start);
       return;
     }
     if (!response.body) {
@@ -718,7 +736,7 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
       id?: string;
       model?: string;
     };
-    const text = data.choices?.[0]?.message?.content ?? "";
+    const text = this.extractText(data.choices?.[0]?.message);
     const finishReason = data.choices?.[0]?.finish_reason ?? null;
     const usage: TokenUsage = {
       inputTokens: data.usage?.prompt_tokens ?? null,

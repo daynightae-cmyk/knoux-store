@@ -55,6 +55,12 @@ export default defineConfig([
     // them. Gitignored and reproducible from a running server, so a lint failure
     // inside it describes a scratch file rather than the application.
     'visual-audit/**',
+    // The ad-hoc measurement scripts at the repository root: the browser-graph
+    // walkers, the chunk attributors and the trace probes written while
+    // investigating the opening cost of a page. They are gitignored scratch
+    // instruments for one investigation, not application code.
+    '.measure-*.mjs',
+    '.trace-*.mjs',
     // Local recovery bundles and forensic snapshots. They are preserved on
     // disk on purpose and contain code from other projects, so a lint failure
     // inside them describes an archive rather than the application. Without

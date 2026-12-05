@@ -4,8 +4,9 @@ import { DivisionBridge, NextLink, RevealGroup, SystemIndex, IndexRow } from '@/
 import { BudgetScope, GrowthFlow } from '@/components/GrowthFlow';
 import { pageMetadata } from '@/lib/metadata';
 import { growthChannelsDetail, growthModules } from '@/data/growth';
+import { growthSignalChannels } from '@/data/growth-field';
 import { TrackOnView } from '@/components/TrackOnView';
-import { SignalField } from '@/components/SpatialExperiences';
+import { SignalField } from '@/components/spatial/SignalField';
 import { ProcessArchitecture } from '@/components/ProcessArchitecture';
 
 export const metadata = pageMetadata(
@@ -22,7 +23,7 @@ export default function GrowthPage() {
       <SignalRail division="growth" path="/growth" />
       <div className="shell"><ProcessArchitecture kind="growth" /></div>
 
-      <section className="shell" style={{ paddingTop: 'clamp(60px, 7vw, 120px)' }}><SignalField /></section>
+      <section className="shell" style={{ paddingTop: 'clamp(60px, 7vw, 120px)' }}><SignalField channels={growthSignalChannels()} /></section>
 
       <section className="shell" id="flow" style={{ paddingTop: 'clamp(56px, 7vw, 110px)', paddingBottom: 'clamp(70px, 8vw, 130px)', scrollMarginTop: 80 }}>
         <RevealGroup>

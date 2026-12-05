@@ -11,13 +11,30 @@
  * mounted here so ?intro=1 reaches it from either surface.
  */
 import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { BuildEntryGate } from './BuildEntryGate';
 import { BuildWelcomePage } from './BuildWelcomePage';
-import { DevWorkspaceHome } from './DevWorkspaceHome';
 import { cueAtmosphere } from './living-atmosphere';
 
-export function BuildEntry() {
+/**
+ * The workspace is not part of the landing.
+ *
+ * The landing is the whole viewport for one screen. The workspace behind it
+ * is a large client program — the composer, the model navigator, the provider
+ * surface, the plan monitor. Loading it with the landing made the browser
+ * evaluate the workspace before it could present the first frame, which is
+ * what a visitor experiences as a page that hangs and then arrives.
+ *
+ * The workspace is opened by a deliberate act — stepping through the mark, a
+ * stored intent, a project — so it is loaded when it is needed.
+ */
+const Workspace = dynamic(
+  () => import('./DevWorkspaceHome').then((module) => module.DevWorkspaceHome),
+  { ssr: false, loading: () => null },
+);
+
+export function BuildEntry({ registryCount }: { registryCount?: number }) {
   const { state, dispatch } = useBuildWorkspace();
   const [entered, setEntered] = useState(false);
   const focusWorkspace = useRef(false);
@@ -40,11 +57,30 @@ export function BuildEntry() {
     };
   }, [dispatch]);
 
+  /**
+   * The keyboard follows the workspace, not the navigation.
+   *
+   * The workspace is loaded on demand, so the region it renders is not in the
+   * document yet when the navigation that opened it lands. The focus waits
+   * for the region instead of for the moment: the visitor who steps through
+   * the mark arrives with the caret inside the workspace, whether the
+   * workspace took ten milliseconds or ten seconds to arrive.
+   */
   useEffect(() => {
-    if (entered && focusWorkspace.current) {
-      document.getElementById('build-workspace')?.focus();
-      focusWorkspace.current = false;
-    }
+    if (!entered || !focusWorkspace.current) return;
+    const deadline = performance.now() + 5000;
+    let frame = 0;
+    const settle = () => {
+      const region = document.getElementById('build-workspace');
+      if (region) {
+        region.focus();
+        focusWorkspace.current = false;
+        return;
+      }
+      if (performance.now() < deadline) frame = requestAnimationFrame(settle);
+    };
+    settle();
+    return () => cancelAnimationFrame(frame);
   }, [entered]);
 
   // The persistent particle pool lives beside the landing engine aperture.
@@ -68,6 +104,6 @@ export function BuildEntry() {
 
   return <>
     <BuildEntryGate />
-    {workspace ? <DevWorkspaceHome /> : <BuildWelcomePage onEnter={enterWorkspace} />}
+    {workspace ? <Workspace registryCount={registryCount} /> : <BuildWelcomePage onEnter={enterWorkspace} />}
   </>;
 }

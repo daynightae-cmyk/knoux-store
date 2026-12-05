@@ -2,7 +2,6 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { allEntities } from '@/data/composer-rules';
 import { divisionLabel, searchEntities, type DiscoverableEntity } from '@/lib/entities';
 import { track } from '@/lib/analytics';
 
@@ -13,6 +12,11 @@ import { track } from '@/lib/analytics';
  * services, solutions, divisions and routes. It resolves against the same
  * entity index the division pages render from, so nothing can be findable here
  * that is not published somewhere on the site.
+ *
+ * The index itself is the whole institution's catalogue — every product,
+ * every solution, every service and every route. It is fetched the moment
+ * the palette is opened, not on every page load: a visitor who never searches
+ * must not download the catalogue in order to be told they are not searching.
  */
 
 const GROUP_ORDER = ['solutions', 'web', 'growth', 'creative', 'wordpress', 'software', 'labs', 'institution'] as const;
@@ -53,20 +57,23 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
+  const [entities, setEntities] = useState<readonly DiscoverableEntity[] | null>(null);
+  const [indexFailed, setIndexFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef<HTMLElement | null>(null);
 
   const results = useMemo(() => {
+    const index = entities ?? [];
     if (!query.trim()) {
       // With no query, offer the entry points that orient a new visitor.
-      return allEntities
+      return index
         .filter((entity) => entity.kind === 'solution' || entity.kind === 'route' || entity.code.startsWith('SW'))
         .slice(0, 10);
     }
-    return searchEntities(allEntities, query, 24).map((match) => match.entity);
-  }, [query]);
+    return searchEntities(index, query, 24).map((match) => match.entity);
+  }, [query, entities]);
 
   const grouped = useMemo(() => {
     const buckets = new Map<string, { rank: number; entities: DiscoverableEntity[] }>();
@@ -143,6 +150,24 @@ export function CommandPalette() {
     };
   }, [open]);
 
+  // The catalogue is fetched when the palette opens, and kept for the rest of
+  // the session. A failure is reported rather than hidden: a search surface
+  // that cannot see the institution says so.
+  useEffect(() => {
+    if (!open || entities || indexFailed) return;
+    let cancelled = false;
+    void import('@/data/composer-rules')
+      .then((module) => {
+        if (!cancelled) setEntities(module.allEntities);
+      })
+      .catch(() => {
+        if (!cancelled) setIndexFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, entities, indexFailed]);
+
   useEffect(() => {
     if (!open) return;
     const activeNode = listRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -215,7 +240,7 @@ export function CommandPalette() {
               track({
                 type: 'search_performed',
                 query: event.target.value,
-                resultCount: searchEntities(allEntities, event.target.value, 24).length,
+                resultCount: searchEntities(entities ?? [], event.target.value, 24).length,
                 surface: 'command',
               });
             }}
@@ -232,7 +257,18 @@ export function CommandPalette() {
         </div>
 
         <div className="palette__results" id="command-results" role="listbox" aria-label="Search results" ref={listRef}>
-          {results.length === 0 ? (
+          {indexFailed ? (
+            <p className="palette__empty">
+              <strong>The catalogue could not be read.</strong>
+              The search index is published with the site and was not served. Reload the page, or navigate to a division
+              directly.
+            </p>
+          ) : entities === null ? (
+            <p className="palette__empty" role="status">
+              <strong>Reading the catalogue…</strong>
+              Every published product, service, solution and route is being indexed.
+            </p>
+          ) : results.length === 0 ? (
             <p className="palette__empty">
               <strong>No entry matches &ldquo;{query.trim()}&rdquo;.</strong>
               The index only contains items that are published on this site. Try a product name, a capability
@@ -279,7 +315,7 @@ export function CommandPalette() {
           <span>
             <b>ESC</b> CLOSE
           </span>
-          <span>{results.length} of {allEntities.length} ENTRIES</span>
+          <span>{results.length} of {entities?.length ?? 0} ENTRIES</span>
         </div>
       </div>
     </div>

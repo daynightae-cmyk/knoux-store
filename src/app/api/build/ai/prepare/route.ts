@@ -2,7 +2,7 @@ import { providerRequest } from '@/lib/ai/provider-os/request-runtime';
 import { providerEnvironment } from '@/lib/ai/provider-os/runtime-context';
 import { NextResponse, type NextRequest } from 'next/server';
 import { guardBuildApi } from '@/lib/build/api-guard';
-import { getAdapters, allProviderHealth, discoverProviderModels, updateHealth, getDiscoveryCache } from '@/lib/ai/registry';
+import { getAdapters, allProviderHealth, resolveRuntime, getDiscoveryCache } from '@/lib/ai/registry';
 import { buildRouterInput, routeV2 } from '@/lib/ai/router-v2';
 import { publicRequestOrigin, checkRequestOrigin } from '@/lib/contact/intake-guard';
 import { isGenerationProfile } from '@/lib/build/profile';
@@ -25,16 +25,9 @@ async function handlePOST(request: NextRequest) {
   const selection = body.manualSelection;
   if (manual && (!selection || typeof selection.providerId !== 'string' || typeof selection.modelId !== 'string' || selection.modelId.length > 200)) return NextResponse.json({ message: 'Select a provider and discovered model.' }, { status: 400 });
   const adapters = getAdapters().filter((adapter) => adapter.isConfigured(providerEnvironment()) && (!manual || adapter.id === selection?.providerId));
-  await Promise.allSettled(adapters.map(async (adapter) => {
-    const health = allProviderHealth(providerEnvironment()).find((item) => item.providerId === adapter.id)!;
-    if (health.auth !== 'AUTHENTICATED') {
-      const probe = await adapter.probe(providerEnvironment());
-      updateHealth(adapter.id, { auth: probe.authenticated ? 'AUTHENTICATED' : 'FAILED', lastError: probe.error, latencyMs: probe.latencyMs });
-      if (!probe.authenticated) return;
-    }
-    const discovery = await discoverProviderModels(adapter.id, providerEnvironment());
-    updateHealth(adapter.id, { discovery: discovery.models.length && !discovery.error ? 'DISCOVERY_VERIFIED' : 'FAILED', lastError: discovery.error });
-  }));
+  // The runtime is resolved by the shared helper, so this route, the router
+  // and Senshial ask the providers the same way and cannot drift apart.
+  await resolveRuntime(providerEnvironment(), { providerIds: adapters.map((adapter) => adapter.id) });
   const healthMap = new Map(allProviderHealth(providerEnvironment()).map((health) => [health.providerId, health]));
   const input = buildRouterInput('engineering-plan', manual ? 'manual' : 'auto', body.prompt, { manualSelection: manual ? selection as { providerId: string; modelId: string } : undefined, noFallback: true, toolsRequired: false, structuredOutputRequired: false, generationProfile: profile });
   input.contextRequirement = estimateTokens(body.prompt) + 1;

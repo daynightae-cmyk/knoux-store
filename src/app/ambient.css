@@ -1,0 +1,49 @@
+/* The ambient budget.
+   ---------------------------------------------------------------------------
+   The site paints an atmosphere: a sky, a living mark, nebula banks, an
+   Earth limb, orbital lights. Some of that atmosphere is cheap to move (a
+   layer that only translates or fades), and some of it is not (anything that
+   asks the renderer to repaint a large filtered, blended or masked surface
+   again on the next frame).
+
+   These two custom properties are the whole contract:
+
+     --ambient-heavy  the motion that forces a repaint of a large surface.
+     --ambient-play   every other decorative motion.
+
+   A rule opts in by writing `animation-play-state: var(--ambient-heavy)`.
+   The governor sets the properties from the measured level, so the same
+   composition is presented at the cost the host can actually pay.
+
+   The page ships in `calm`: the opening is never held hostage by an effect
+   that has not been paid for yet. The governor promotes it once the host has
+   been measured.
+
+   The level governs cost, not existence. The surfaces drawn on a canvas —
+   the sky and the living mark — keep a bounded heartbeat at every level;
+   only a visitor who asked for less motion stops them. A slow host pays a
+   smaller canvas bill, not the loss of the composition. */
+
+:root {
+  --ambient-heavy: running;
+  --ambient-play: running;
+}
+
+html[data-ambient='calm'] {
+  --ambient-heavy: paused;
+  --ambient-play: running;
+}
+
+html[data-ambient='still'] {
+  --ambient-heavy: paused;
+  --ambient-play: paused;
+}
+
+/* A still page still shows the composition: the surfaces stay, only the
+   motion stops. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ambient-heavy: paused;
+    --ambient-play: paused;
+  }
+}

@@ -8,9 +8,10 @@ import { SignalRail } from '@/components/DivisionShell';
 import { KxSpotlight } from '@/components/kxvpn/KxSpotlight';
 import { pageMetadata } from '@/lib/metadata';
 import { softwareAuditDate, softwareAuditOwner, softwareProducts } from '@/data/software';
+import { softwareRailProducts } from '@/data/software-field';
 import { divisions } from '@/lib/entities';
 import { SystemsRegister } from '@/components/SystemsRegister';
-import { ProjectRail } from '@/components/SpatialExperiences';
+import { ProjectRail } from '@/components/spatial/ProjectRail';
 import styles from '@/components/ProductUniverse.module.css';
 
 export const metadata = pageMetadata(
@@ -47,7 +48,7 @@ export default function ProductsPage() {
 
       <section className="shell" style={{ paddingTop: 'clamp(70px, 8vw, 130px)' }}>
         <div className="block-head"><div><span className="label label--signal">FEATURED ARCHIVE</span><h2 className="block-head__title">One system<br />at a time.</h2></div><p className="block-head__aside">Move through the same verified registry as the topology. Each system opens into its evidence backed dossier.</p></div>
-        <ProjectRail />
+        <ProjectRail products={softwareRailProducts()} />
       </section>
 
       <RevealGroup>

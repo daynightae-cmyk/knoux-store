@@ -2,7 +2,7 @@ import { providerRequest } from '@/lib/ai/provider-os/request-runtime';
 import { providerEnvironment } from '@/lib/ai/provider-os/runtime-context';
 import { NextResponse, type NextRequest } from 'next/server';
 import { guardBuildApi } from '@/lib/build/api-guard';
-import { allProviderHealth } from '@/lib/ai/registry';
+import { allProviderHealth, resolveRuntime } from '@/lib/ai/registry';
 import { routeV2, buildRouterInput } from '@/lib/ai/router-v2';
 import type { RouterInput } from '@/lib/ai/types';
 
@@ -39,6 +39,13 @@ async function handlePOST(request: NextRequest) {
     });
     input.contextRequirement = built.contextRequirement;
   }
+
+  // The router decides against the catalogue and the health of the providers.
+  // Both are process-local, so a server that has just started has neither --
+  // and a router that reads an empty cache answers that no model exists.
+  // The runtime is resolved first, and the answer is held for the life of
+  // the process and the cache.
+  await resolveRuntime(providerEnvironment());
 
   const healthMap = new Map(allProviderHealth(providerEnvironment()).map((h) => [h.providerId, h]));
   const decision = routeV2(input, healthMap);

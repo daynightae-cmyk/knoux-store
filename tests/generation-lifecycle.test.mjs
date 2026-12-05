@@ -35,7 +35,7 @@ async function exportedHelpers(path, names, dependencies) {
 const runtime = { ...plans, ...knouxModes, profileToControls: profiles.profileToControls };
 runtime.exports = runtime;
 await exportedHelpers('../src/components/build/dev/DevWorkspaceHome.tsx', ['createGenerationRequestLock', 'resolvePlanRuntime', 'executePlanPass', 'generateEngineeringProposal', 'generateProProposal'], runtime);
-const lifecycle = await exportedHelpers('../src/components/build/generator/GenerationMonitor.tsx', ['generationCheckoutScope', 'scopedEngineeringSession', 'currentGenerationChecks', 'measuredGenerationCheck', 'deriveGenerationLifecycle'], { ...plans, currentWorkspaceVerificationChecks });
+const lifecycle = await exportedHelpers('../src/components/build/generator/GenerationMonitor.tsx', ['generationCheckoutScope', 'scopeTransition', 'scopedEngineeringSession', 'currentGenerationChecks', 'measuredGenerationCheck', 'deriveGenerationLifecycle'], { ...plans, currentWorkspaceVerificationChecks });
 const artifact = Object.fromEntries(plans.PLAN_SECTIONS.map((section) => [section, ['Explicit test-only proposal, not executed.']]));
 const routing = { decision: { selected: { providerId: 'deepseek', modelId: 'requested' }, reasons: ['Test-only routing'], fallbackChain: [{ providerId: 'groq', modelId: 'alternate' }] } };
 const frame = (value) => new TextEncoder().encode(`data: ${JSON.stringify(value)}\n\n`);
@@ -380,6 +380,53 @@ test('a proposal compiled before the first checkout measurement adopts it instea
   // A fully measured context that names a different checkout is still discarded.
   const switched = { ...state, git: { ...git, headSha: 'bbb' } };
   assert.equal(lifecycle.scopedEngineeringSession(switched).plan, null);
+});
+
+test('the checkout scope tells a discovery from a switch', () => {
+  // The workspace reads its own project, branch and commit in the
+  // background. That reading is not a checkout switch: a request made
+  // before it is re-pointed, not cancelled.
+  const unknown = JSON.stringify([null, null, null, null, null, null]);
+  const measured = JSON.stringify([null, 'native', 'Native', 'K:/test-only', 'feature', 'aaa']);
+  assert.equal(lifecycle.scopeTransition(unknown, measured), 'discovery');
+  assert.equal(lifecycle.scopeTransition(measured, measured), 'same');
+  // Another project, another branch, another commit: a switch.
+  assert.equal(lifecycle.scopeTransition(measured, JSON.stringify([null, 'other', 'Other', 'K:/other', 'feature', 'aaa'])), 'switch');
+  assert.equal(lifecycle.scopeTransition(measured, JSON.stringify([null, 'native', 'Native', 'K:/test-only', 'main', 'aaa'])), 'switch');
+  assert.equal(lifecycle.scopeTransition(measured, JSON.stringify([null, 'native', 'Native', 'K:/test-only', 'feature', 'bbb'])), 'switch');
+  // The project reference IS the checkout: it changes only when the visitor
+  // moves to another project.
+  assert.equal(lifecycle.scopeTransition(measured, JSON.stringify(['project-1', 'native', 'Native', 'K:/test-only', 'feature', 'aaa'])), 'switch');
+  // Facts that were read and are now unreadable are not a discovery either.
+  assert.equal(lifecycle.scopeTransition(measured, unknown), 'switch');
+});
+
+test('a request made before the workspace measured its checkout is re-pointed, not cancelled', () => {
+  const lock = runtime.createGenerationRequestLock();
+  const request = lock.start('scope-a');
+  assert.ok(request);
+  lock.rebind(request, 'scope-b');
+  assert.equal(lock.isCurrent(request, 'scope-b'), true);
+  assert.equal(lock.isCurrent(request, 'scope-a'), false);
+  assert.equal(lock.peek(), request, 'the request is still alive');
+  assert.equal(lock.cancel(request) !== null, true, 'a switch still cancels it');
+});
+
+test('a request in flight adopts the checkout the workspace has just measured', () => {
+  // The visitor asked for a plan before the workspace had read its own
+  // repository. The finished plan belongs to that request; the context is
+  // completed by the measurement instead of the session being discarded.
+  const unmeasuredContext = { project: null, worktree: null, branch: null, projectRef: null, projectId: null, headSha: null };
+  let state = { ...initialBuildState, projectRef: null, project: null, git: null,
+    engineering: { ...initialBuildState.engineering, requestId: 'request-a', stage: 'GENERATING', context: unmeasuredContext } };
+  const project = { id: 'native', name: 'Native', root: 'K:/test-only', type: 'unknown', framework: null, packageManager: null, currentBranch: null, headSha: null };
+  const git = { available: true, dirty: false, branch: 'feature', headSha: 'aaa', originMainSha: null, ahead: null, behind: null, files: [], commits: [], blocker: null };
+  state = buildReducer(state, { type: 'project/resolved', project, graph: { nodes: [], edges: [] } });
+  state = buildReducer(state, { type: 'git/resolved', git });
+  assert.equal(state.engineering.context.projectId, 'native');
+  assert.equal(state.engineering.context.branch, 'feature');
+  assert.equal(state.engineering.context.headSha, 'aaa');
+  assert.equal(lifecycle.scopedEngineeringSession(state).stage, 'GENERATING');
 });
 
 test('confirmed cancellation is visible only for its own request, never a newer request', () => {

@@ -1,5 +1,5 @@
 import "server-only";
-import { allProviderHealth, updateHealth } from "./registry";
+import { allProviderHealth, resolveRuntime, updateHealth } from "./registry";
 import { recordUsage } from "./usage";
 import { routeV2, buildRouterInput } from "./router-v2";
 import { generateWithFallback } from "./fallback";
@@ -72,6 +72,11 @@ export async function runSenshial(
   });
 
   // Get health for routing
+  // The runtime is resolved first: a decision needs the catalogue and the
+  // health of the providers, and both are process-local. A server that has
+  // just started has neither, and Senshial would answer that no model exists
+  // while the model page, one request away, was showing a hundred.
+  await resolveRuntime(env);
   const healthMap = new Map(
     allProviderHealth(env).map((h) => [h.providerId, h]),
   );

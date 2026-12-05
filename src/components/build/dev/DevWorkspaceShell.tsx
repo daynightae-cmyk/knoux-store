@@ -4,10 +4,8 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { softwareProducts } from '@/data/software';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
-import { EngineeringSky } from './EngineeringSky';
 import { BuildAtmosphere } from './BuildAtmosphere';
 import { BuildSound } from './BuildSound';
 import { cueAtmosphere, engineeringCue } from './living-atmosphere';
@@ -16,6 +14,10 @@ const LivingMark = dynamic(() => import('./BuildLivingMarkBackdrop').then((mod) 
 const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
 const Palette = dynamic(() => import('./WorkspaceUtilities').then((mod) => mod.WorkspaceCommandPalette));
 const Activity = dynamic(() => import('./WorkspaceUtilities').then((mod) => mod.WorkspaceActivity));
+// The engineering sky belongs to the engineering route. It is a full-viewport
+// canvas, and loading it with every other route made the browser carry it
+// through the landing's opening for no reason.
+const EngineeringSky = dynamic(() => import('./EngineeringSky').then((mod) => mod.EngineeringSky), { ssr: false });
 
 export const DEV_DESTINATIONS = [
   { label: 'Getting Started', href: '/build', code: '01', icon: '▣' },
@@ -33,10 +35,28 @@ export const DEV_DESTINATIONS = [
   { label: 'Settings', href: '/build/settings', code: '13', icon: '⚙' },
 ] as const;
 
-export function DevWorkspaceShell({ children }: { children: ReactNode }) {
+/**
+ * The shell is mounted on every Build route.
+ *
+ * The project links it lists and the registry count it reports are read on
+ * the server and handed down. The software registry is the institution's
+ * catalogue -- tens of kilobytes of published records -- and a navigation
+ * rail that shows four names has no reason to make every route download it.
+ */
+export type ShellProjectLink = { id: string; slug: string; name: string };
+
+export function DevWorkspaceShell({
+  children,
+  projects = [],
+  registryCount,
+}: {
+  children: ReactNode;
+  projects?: readonly ShellProjectLink[];
+  registryCount?: number;
+}) {
   const pathname = usePathname();
   const { state } = useBuildWorkspace();
-  const facts = workspaceFacts(state);
+  const facts = workspaceFacts(state, { registryCount });
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<'launcher' | 'palette' | 'activity' | null>(null);
   const lastStage = useRef(state.engineering.stage);
@@ -103,7 +123,7 @@ export function DevWorkspaceShell({ children }: { children: ReactNode }) {
         <div className="dev-sidebar__brand"><Link href="/"><span className="dev-dot" aria-hidden="true" />KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">KNOuX Store home</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label="Close workspace navigation">×</button></div>
         <button type="button" className="dev-sidebar__action" onClick={openLauncher}>New build <span aria-hidden="true">↗</span></button>
         <nav aria-label="Workspace destinations">{DEV_DESTINATIONS.map((item) => <Link key={item.href} href={item.href} className={`dev-nav-link ${pathname === item.href ? 'dev-nav-link--active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{item.label}</Link>)}</nav>
-        <div className="dev-sidebar__projects"><div className="dev-mini-label">PROJECTS <button type="button" onClick={openLauncher} aria-label="Add or open project">+</button></div>{softwareProducts.slice(0, 4).map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
+        <div className="dev-sidebar__projects"><div className="dev-mini-label">PROJECTS <button type="button" onClick={openLauncher} aria-label="Add or open project">+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
         <dl className="dev-sidebar__facts"><dt>ADAPTER STATUS</dt><dd>{facts.adapter}</dd><dt>PROJECT STATUS</dt><dd>{facts.project}</dd><dt>ENVIRONMENT</dt><dd>{facts.environment}</dd></dl>
       </aside>
       <div className="dev-shell__stage" inert={navOpen}>

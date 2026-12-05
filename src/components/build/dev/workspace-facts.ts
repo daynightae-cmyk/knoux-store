@@ -1,9 +1,16 @@
-import { softwareProducts } from '@/data/software';
 import type { BuildWorkspaceState } from '@/lib/build/workspace-state';
 import { currentWorkspaceVerificationChecks } from './verification-results';
 
-/** A display projection of observed facts; no status is promoted to success. */
-export function workspaceFacts(state: BuildWorkspaceState) {
+/**
+ * A display projection of observed facts; no status is promoted to success.
+ *
+ * `registryCount` is handed in rather than read here. The software registry is
+ * the institution's catalogue: tens of kilobytes of published records that the
+ * workspace shell, which is mounted on every Build route, has no reason to
+ * download in order to print a number. The count is read on the server and
+ * passed down, and it is absent when the caller did not measure it.
+ */
+export function workspaceFacts(state: BuildWorkspaceState, options: { registryCount?: number } = {}) {
   const refused = state.access === 'refused';
   const provider = state.ai.providers.find((item) => item.id === state.ai.providerId);
   const checks = currentWorkspaceVerificationChecks(state);
@@ -17,6 +24,6 @@ export function workspaceFacts(state: BuildWorkspaceState) {
     provider: measured ? `${measured.providerId} / ${measured.modelId} · ${generationState}` : provider ? `${provider.displayName} · ${provider.status.toUpperCase()}` : refused ? 'STATE WITHHELD' : 'NO PROVIDER SELECTED',
     verification: checks.length ? `${checks.filter((check) => check.status === 'pass').length}/${checks.length} CHECKS PASS` : 'VERIFICATION NOT RUN',
     deployment: state.adapter.capabilities['deploy.history'] === 'available' ? 'HISTORY NOT READ' : state.adapter.capabilities['deploy.history']?.toUpperCase() ?? 'HISTORY UNKNOWN',
-    registryCount: softwareProducts.length,
+    registryCount: options.registryCount ?? null,
   };
 }

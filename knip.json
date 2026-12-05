@@ -38,6 +38,7 @@
     "src/lib/build/stages.ts": ["exports", "types"],
     "src/lib/build/tokenizer.ts": ["exports", "types"],
     "src/lib/build/workspace-state.ts": ["exports", "types"],
+    "src/lib/build/knoux-modes.ts": ["exports", "types"],
     "src/lib/build/spatial.ts": ["exports", "types"],
     "src/lib/build/types.ts": ["exports", "types"],
     "src/lib/build/deployment.ts": ["exports", "types"],

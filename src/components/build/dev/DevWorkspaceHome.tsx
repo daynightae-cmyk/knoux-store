@@ -7,7 +7,7 @@ import { useRef, useState, type CSSProperties, type FormEvent, useEffect, useLay
 import type { NormalizedModel } from '@/lib/ai/types';
 import type { BuildIntent } from '@/lib/build/types';
 import type { EngineeringSession } from '@/lib/build/engineering-plan';
-import { compileBuildIntent, summariseIntent } from '@/lib/build/intent';
+import { summariseIntent } from '@/lib/build/intent-summary';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
@@ -16,7 +16,7 @@ import { GenerationProfileRail } from '../generator/GenerationProfileRail';
 import { ModelControlsPanel } from '../generator/ModelControlsPanel';
 import { SplitView } from '../generator/SplitView';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
-import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopedEngineeringSession } from '../generator/GenerationMonitor';
+import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
 import previewStyles from '../generator/preview-workspace.module.css';
 import { profileToControls } from '@/lib/build/profile';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
@@ -59,6 +59,19 @@ export function createGenerationRequestLock() {
     },
     peek: () => active,
     isCurrent: (request: GenerationRequest, scope: string) => active === request && request.scope === scope && !request.controller.signal.aborted,
+    /**
+     * Re-points a live request at the scope the workspace now knows.
+     *
+     * The workspace reads its own checkout in the background. A request made
+     * before that read belongs to the checkout the workspace has just
+     * measured — it is not about another one — so it continues instead of
+     * being cancelled by the workspace's own first measurement.
+     */
+    rebind(request: GenerationRequest, scope: string) {
+      if (!request || active !== request) return null;
+      request.scope = scope;
+      return request;
+    },
     cancel(request = active) {
       if (!request || active !== request) return null;
       active = null;
@@ -262,7 +275,7 @@ export async function generateProProposal({ request, requirement, intent, contex
   }
 }
 
-export function DevWorkspaceHome() {
+export function DevWorkspaceHome({ registryCount }: { registryCount?: number }) {
   const { state, dispatch } = useBuildWorkspace();
   const [draftOverride, setDraftOverride] = useState<string | null>(null);
   const surface = state.workspace.activeSurface;
@@ -271,22 +284,48 @@ export function DevWorkspaceHome() {
   const input = useRef<HTMLTextAreaElement>(null);
   const planPanel = useRef<HTMLElement>(null);
   const draft = draftOverride ?? state.intent?.rawInput ?? '';
-  const facts = workspaceFacts(state);
+  const facts = workspaceFacts(state, { registryCount });
   const scope = generationCheckoutScope(state);
   const currentScope = useRef(scope);
   const [requests] = useState(createGenerationRequestLock);
   const engineering = scopedEngineeringSession(state);
   const { stage, plan, draftPlan, streamText, requested, error: planError, selection, characters, measurement } = engineering;
   const setStage = (stage: EngineeringStage) => { if (engineering.requestId) dispatch({ type: 'engineering/update', requestId: engineering.requestId, patch: { stage } }); };
+  /**
+   * The checkout scope guards the request, and it must not fire on the
+   * workspace's own first measurement.
+   *
+   * The workspace reads its project, its branch and its commit in the
+   * background. When those facts arrive, the scope changes — and a request
+   * that was made a moment earlier was cancelled by the reading of the
+   * facts, with "Request aborted" as the only explanation. A request made
+   * before the workspace knew its checkout is re-pointed at what is now
+   * known and continues; a request made in a different checkout is
+   * cancelled.
+   */
+  const scopeRef = useRef(scope);
   useLayoutEffect(() => {
+    const previous = scopeRef.current;
+    scopeRef.current = scope;
     currentScope.current = scope;
-    return () => {
-      const request = requests.peek();
-      if (request?.scope === scope && requests.cancel(request)) {
-        dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
-      }
-    };
+    const request = requests.peek();
+    if (!request || request.scope !== previous) return;
+    const transition = scopeTransition(previous, scope);
+    if (transition === 'same') return;
+    if (transition === 'discovery') { requests.rebind(request, scope); return; }
+    if (requests.cancel(request)) {
+      dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
+    }
   }, [scope, requests, dispatch]);
+  // Leaving the workspace cancels a request that is still running — and only
+  // that. The scope itself is not a reason: it is read above, and a change of
+  // the checkout is handled there.
+  useLayoutEffect(() => () => {
+    const request = requests.peek();
+    if (request && requests.cancel(request)) {
+      dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
+    }
+  }, [requests, dispatch]);
 
   function cancelPlanning() {
     const request = requests.peek();
@@ -343,6 +382,10 @@ export function DevWorkspaceHome() {
     const record = (message: string) => { if (isCurrent()) dispatch({ type: 'activity/record', message }); };
     const buildMode = state.ai.buildMode;
     dispatch({ type: 'engineering/begin', requestId: request.id, context, requested: { mode: state.ai.routingMode, profile: state.ai.generationProfile, providerId: state.ai.routingMode === 'manual' ? state.ai.providerId : null, modelId: state.ai.routingMode === 'manual' ? state.ai.modelId : null, buildMode } });
+    // The deterministic compiler reads the KNOuX registries. Its code is
+    // fetched when a request is actually made, so opening the landing never
+    // downloads the catalogue the compiler reads.
+    const { compileBuildIntent } = await import('@/lib/build/intent');
     const intent = compileBuildIntent(requirement);
     dispatch({ type: 'intent/compiled', intent });
     try {
@@ -437,7 +480,7 @@ export function DevWorkspaceHome() {
           {streamText && !plan ? <details className={styles.streamEvidence}><summary>Provider text received · {characters.toLocaleString()} characters · unvalidated</summary><pre aria-live="off">{streamText}</pre></details> : null}
           <div className="dev-intent-reading" role="status">{state.intent ? summariseIntent(state.intent) : 'Describe your next system to compile its intent.'}</div>
         </div>
-        <div className="dev-universe__caption"><span>PROJECT CONSTELLATION</span><button type="button" onClick={() => setView('registry')}>EXPLORE {facts.registryCount} PRODUCTS ↗</button></div>
+        <div className="dev-universe__caption"><span>PROJECT CONSTELLATION</span><button type="button" onClick={() => setView('registry')}>{facts.registryCount === null ? 'EXPLORE THE REGISTRY ↗' : `EXPLORE ${facts.registryCount} PRODUCTS ↗`}</button></div>
       </div> : view === 'preview' ? (
         <div className={previewStyles.workspace} data-engineering-workspace data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
           <header className={previewStyles.workspaceHeading}>

@@ -1,7 +1,7 @@
 import { PageIntro } from '@/components/PageIntro';
 import { DivisionBridge, NextLink } from '@/components/blocks';
 import { pageMetadata } from '@/lib/metadata';
-import { CaseFileArchive } from '@/components/SpecialistArchives';
+import { CaseFileArchive } from '@/components/archives/CaseFileArchive';
 
 export const metadata = pageMetadata(
   'Work',

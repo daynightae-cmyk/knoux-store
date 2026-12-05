@@ -3,16 +3,21 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { softwareProducts } from '@/data/software';
+import type { SoftwareFieldProduct } from '@/data/software-field';
+import type { MissionSolution } from '@/data/solutions-field';
+import type { RegistryRead } from '@/components/identity/sentinel-registry';
+import type { AwakeningStageProduct } from '@/lib/awakening/stage-products';
 import { QualityControl } from '@/components/QualityControl';
 import { RevealGroup } from '@/components/blocks';
-import { ArchitecturalMap, MissionPath } from '@/components/SpatialExperiences';
+import { ArchitecturalMap } from '@/components/spatial/ArchitecturalMap';
+import { MissionPath } from '@/components/spatial/MissionPath';
 import { HomeSoftwareField } from '@/components/HomeSoftwareField';
 import { HomeCinema } from '@/components/HomeCinema';
 import { AwakeningLauncher } from '@/components/awakening/AwakeningLauncher';
 import { AwakeningStage } from '@/components/awakening/AwakeningStage';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
+import { mayPrefetch } from '@/data/prefetch';
 
 const LivingParticleMark = dynamic(
   () => import('@/components/three/LivingParticleMark').then((m) => m.LivingParticleMark),
@@ -26,8 +31,25 @@ const LivingParticleMark = dynamic(
  * of this site and are not modified. Everything below the fold extends the same
  * design language: indexed rows, 1px lines, monospace metadata, violet used
  * only as a signal.
+ *
+ * The registries are read on the server and handed down. This page publishes
+ * the systems, but publishing a field is not the same as shipping the
+ * catalogue's evidence prose to every browser: the server narrows the
+ * registry to what this page draws and sends that.
  */
-export function HomeExperience() {
+export function HomeExperience({
+  registry,
+  systems,
+  missions,
+  awakening,
+  awakeningComplete,
+}: {
+  registry: RegistryRead;
+  systems: readonly SoftwareFieldProduct[];
+  missions: readonly MissionSolution[];
+  awakening: readonly AwakeningStageProduct[];
+  awakeningComplete: boolean;
+}) {
   const language = useSiteLanguage(), t = (text: string) => translatedSiteCopy(text, language);
   const [progress, setProgress] = useState(0);
   const [settled, setSettled] = useState(false);
@@ -57,7 +79,7 @@ export function HomeExperience() {
           </div>
           {/* The Sentinel and its key sit in the centre of the hall, between the
               particle mark and the wordmark. */}
-          <AwakeningLauncher variant="hero" />
+          <AwakeningLauncher variant="hero" registry={registry} />
           <div className={`arrival-copy ${progress > 0.45 ? 'is-shifting' : ''} ${settled ? 'is-revealed' : ''}`}>
             <p className="eyebrow">
               <span className="pulse-dot" /> {t("ENGINEERING DIGITAL SYSTEMS")}
@@ -71,10 +93,10 @@ export function HomeExperience() {
               {t('Software, systems and the work around them.')}
             </p>
             <div className="arrival-actions">
-              <Link href="/products" className="button-primary">
+              <Link href="/products" className="button-primary" prefetch={mayPrefetch('/products')}>
                 {t('Explore the Universe')} <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/build" className="button-text">
+              <Link href="/build" className="button-text" prefetch={mayPrefetch('/build')}>
                 {t('Tell us what you need')} <span aria-hidden="true">↗</span>
               </Link>
             </div>
@@ -120,13 +142,13 @@ export function HomeExperience() {
               </h2>
             </div>
             <p className="block-index__statement">
-              {String(softwareProducts.length).padStart(2, '0')} {t("audited systems. Each record below opens a real product dossier with its published capabilities, limits and repository evidence.")}
+              {String(systems.length).padStart(2, '0')} {t("audited systems. Each record below opens a real product dossier with its published capabilities, limits and repository evidence.")}
             </p>
           </div>
-          <HomeSoftwareField />
+          <HomeSoftwareField products={systems} />
           <div className="universe-foot">
-            <span>{String(softwareProducts.length).padStart(2, '0')} {t('VERIFIED SYSTEMS / ONE ENGINEERING PRACTICE')}</span>
-            <Link href="/products">{t('OPEN THE UNIVERSE')} ↗</Link>
+            <span>{String(systems.length).padStart(2, '0')} {t('VERIFIED SYSTEMS / ONE ENGINEERING PRACTICE')}</span>
+            <Link href="/products" prefetch={mayPrefetch('/products')}>{t('OPEN THE UNIVERSE')} ↗</Link>
           </div>
         </section>
       </RevealGroup>
@@ -147,7 +169,7 @@ export function HomeExperience() {
               {t("You should not have to know which department serves you. Every solution below is assembled from the same registries the divisions publish.")}
             </p>
           </div>
-          <MissionPath />
+          <MissionPath solutions={missions} />
         </section>
       </RevealGroup>
 
@@ -165,10 +187,10 @@ export function HomeExperience() {
               {t("The KNOuX Composer reads a plain description of your situation and resolves it against the software, WordPress, web, growth and creative registries. It returns a stack you can adjust, and it never fabricates a product, a price, a date or a result.")}
             </p>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              <Link href="/build" className="button-primary">
+              <Link href="/build" className="button-primary" prefetch={mayPrefetch('/build')}>
                 {t('OPEN THE COMPOSER')} <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/solutions" className="text-link">
+              <Link href="/solutions" className="text-link" prefetch={mayPrefetch('/solutions')}>
                 {t('BROWSE SOLUTIONS')} <span aria-hidden="true">↗</span>
               </Link>
             </div>
@@ -193,7 +215,7 @@ export function HomeExperience() {
               ↗
             </span>
           </Link>
-          <Link href="/work">
+          <Link href="/work" prefetch={mayPrefetch('/work')}>
             <span className="eyebrow">06 / {t('Work')}</span>
             <h3>
               {t("Evidence")}
@@ -218,7 +240,7 @@ export function HomeExperience() {
         </section>
       </RevealGroup>
     </main>
-      <AwakeningStage />
+      <AwakeningStage registry={registry} products={awakening} productsComplete={awakeningComplete} />
     </>
   );
 }

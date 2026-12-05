@@ -30,8 +30,10 @@ function load(relativePath, dependencies = {}) {
 
 const entities = load('src/lib/entities.ts');
 const capabilityData = load('src/data/capabilities.ts');
+// The growth catalogue builds its records from the channel index.
+const growthIndex = load('src/data/growth-index.ts');
 const services = load('src/data/services.ts', registryOnly());
-const growth = load('src/data/growth.ts', registryOnly());
+const growth = load('src/data/growth.ts', { ...registryOnly(), './growth-index': growthIndex });
 const solutions = load('src/data/solutions.ts', registryOnly());
 const wordpress = load('src/data/wordpress.ts', registryOnly());
 const software = load('src/data/software.ts', registryOnly());
@@ -49,9 +51,13 @@ const composerRules = load('src/data/composer-rules.ts', {
   '@/data/wordpress': wordpress,
   '@/data/software': software,
 });
+// The summary is a module of its own: the workspace header reads it without
+// the compiler's catalogue behind it.
+const intentSummary = load('src/lib/build/intent-summary.ts');
 const { compileBuildIntent, summariseIntent } = load('src/lib/build/intent.ts', {
   '@/data/composer-rules': composerRules,
   '@/lib/entities': entities,
+  './intent-summary': intentSummary,
 });
 const permissions = load('src/lib/build/permissions.ts');
 const providers = load('tests/fixtures/historical-provider-catalog.ts');
@@ -66,10 +72,13 @@ const generatedContract = load('src/lib/build/generated-project-contract.ts');
 const executionMode = load('src/lib/build/execution-mode.ts');
 const preferences = load('src/lib/build/preferences.ts', { './execution-mode': executionMode });
 const engineeringPlan = load('src/lib/build/engineering-plan.ts', { './generated-project-contract.ts': generatedContract });
-const knouxModes = load('src/lib/build/knoux-modes.ts', { './engineering-plan': engineeringPlan });
+// The modes live in their own module: the workspace reads them without the
+// compiler's plan behind them.
+const buildMode = load('src/lib/build/knoux-build-mode.ts');
+const knouxModes = load('src/lib/build/knoux-modes.ts', { './engineering-plan': engineeringPlan, './knoux-build-mode': buildMode });
 const { buildReducer, initialBuildState, capabilityResolutions, dirtyFiles } = load(
   'src/lib/build/workspace-state.ts',
-  { './spatial': spatial, './preferences': preferences, './generator-state': load('src/lib/build/generator-state.ts'), './engineering-plan': engineeringPlan, './knoux-modes': knouxModes },
+  { './spatial': spatial, './preferences': preferences, './generator-state': load('src/lib/build/generator-state.ts'), './engineering-plan': engineeringPlan, './knoux-modes': knouxModes, './knoux-build-mode': buildMode },
 );
 
 /* ------------------------------------------------------------------- intent */

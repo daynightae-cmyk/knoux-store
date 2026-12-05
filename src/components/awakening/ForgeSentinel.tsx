@@ -2,7 +2,8 @@
 
 import { useId, type CSSProperties } from 'react';
 import { SHARDS } from '@/components/identity/knoux-sentinel';
-import { sentinelCore, sentinelMarkGlyph, litShards, sentinelRegistry } from '@/components/identity/sentinel-capability';
+import { sentinelCore, sentinelMarkGlyph, litShards } from '@/components/identity/sentinel-capability';
+import type { RegistryRead } from '@/components/identity/sentinel-registry';
 import type { AwakeningPhase } from '@/lib/awakening/machine';
 import '@/components/identity/knoux-sentinel.css';
 import './knoux-awakening-identity.css';
@@ -42,6 +43,7 @@ export function ForgeSentinel({
   speaking = false,
   facing = 'center',
   status,
+  registry,
 }: {
   phase: AwakeningPhase;
   compact?: boolean;
@@ -49,11 +51,12 @@ export function ForgeSentinel({
   speaking?: boolean;
   facing?: ForgeFacing;
   status?: ForgeStatus;
+  registry: RegistryRead;
 }) {
   const uid = useId().replace(/:/g, '');
   const glyph = sentinelMarkGlyph(compact ? 22 : 54);
   const core = sentinelCore();
-  const lit = litShards(sentinelRegistry().counts.active);
+  const lit = litShards(registry.counts.active);
 
   return (
     <span

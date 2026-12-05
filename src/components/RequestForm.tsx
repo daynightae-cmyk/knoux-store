@@ -6,7 +6,7 @@ import { track } from '@/lib/analytics';
 import { solutions } from '@/data/solutions';
 import { webSystems } from '@/data/services';
 import { creativeDisciplines } from '@/data/services';
-import { growthChannelsDetail } from '@/data/growth';
+import { growthChannelIndex } from '@/data/growth-index';
 import { softwareProducts } from '@/data/software';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
@@ -156,7 +156,7 @@ export function RequestForm() {
       case 'web':
         return webSystems.map((system) => system.title);
       case 'growth':
-        return growthChannelsDetail.map((channel) => channel.name);
+        return growthChannelIndex.map((channel) => channel.name);
       case 'creative':
         return creativeDisciplines.map((discipline) => discipline.title);
       case 'solution':

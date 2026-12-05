@@ -3,6 +3,7 @@ import Panel from './SentinelGuidePanel';
 import { usePathname } from 'next/navigation';
 import { useCallback,useEffect,useRef,useState,useSyncExternalStore } from 'react';
 import { KnouxSentinel } from './KnouxSentinel';
+import type { RegistryRead } from './sentinel-registry';
 import { KnouxThoughtBubble } from './KnouxThoughtBubble';
 import { SentinelSpotlight } from './SentinelSpotlight';
 import { useCompanionContext } from './useCompanionContext';
@@ -41,7 +42,7 @@ function loadCatalog():Promise<GuideEntry[]> {
     return entries;
   });
 }
-export function SentinelGuideLauncher() {
+export function SentinelGuideLauncher({ registry }: { registry: RegistryRead }) {
   const pathname=usePathname();
   const buildWorkspace=pathname==='/build'||pathname.startsWith('/build/');
   const preferences=JSON.parse(useSyncExternalStore(subscribeSentinelQuiet,sentinelPreferenceSnapshot,sentinelServerSnapshot));
@@ -91,7 +92,7 @@ export function SentinelGuideLauncher() {
   // institutional companion would cover the gateway, the entry control and the
   // Studio toolbar. Other WordPress routes keep the guide.
   if (pathname === '/wordpress') return null;
-  const character=<KnouxSentinel expanded={open} docked={composing||visible||menuOpen} menuPaused={menuOpen} phase={phase} language={language} onActivate={activate}>
+  const character=<KnouxSentinel expanded={open} docked={composing||visible||menuOpen} menuPaused={menuOpen} phase={phase} language={language} registry={registry} onActivate={activate}>
     {visible && <KnouxThoughtBubble language={language} reply={reply} question={question} setQuestion={text=>setQuestionValue({key,text})} onAsk={ask} onStop={stop} onDismiss={dismiss} onSources={()=>{stop();setOpen(true);}} onClear={()=>{stop();setQuestionValue({key,text:''});}} catalog={catalog} composing={composing} />}
   </KnouxSentinel>;
   return <>

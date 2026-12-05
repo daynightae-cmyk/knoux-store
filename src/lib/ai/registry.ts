@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { providerEnabled, providerRuntimeContext, runtimeNamespace, providerRuntimeKey } from "./provider-os/runtime-context";
 import type { ProviderAdapter } from "./contract";
 import { OpenAIAdapter } from "./adapters/openai";
@@ -15,7 +16,7 @@ import { OpenCodeConsoleV2Adapter } from "./adapters/opencode-console-v2";
 import { OllamaAdapter } from "./adapters/ollama";
 import { LMStudioAdapter } from "./adapters/lm-studio";
 import { CustomOpenAIAdapter } from "./adapters/custom-openai";
-import { VENDOR_CONFIGS, VendorAdapter } from "./adapters/vendors";
+import { NvidiaNimAdapter } from "./adapters/nvidia";
 
 import type {
   ProviderHealth,
@@ -56,10 +57,13 @@ export function getRegisteredAdapters(): ProviderAdapter[] {
     new LMStudioAdapter(),
     new CustomOpenAIAdapter(),
     // NVIDIA NIM joins the SAME canonical registry — one adapter identity,
-    // Connect-backed credentials on Vercel, env fallback for local dev. The
-    // remaining vendor configs stay defined but unregistered until each one
-    // is individually integrated and verified.
-    new VendorAdapter(VENDOR_CONFIGS.find((config) => config.id === 'nvidia')!),
+    // Connect-backed credentials on Vercel, env fallback for local dev. It
+    // carries its own adapter because NIM is not "any OpenAI-compatible
+    // host": its listing endpoint does not authenticate, its failures are
+    // structured, and its reasoning models answer in the reasoning field.
+    // The remaining vendor configs stay defined but unregistered until each
+    // one is individually integrated and verified.
+    new NvidiaNimAdapter(),
   ];
   return _adapters;
 }
@@ -88,6 +92,15 @@ type HealthRecord = {
   lastTestedAt: string | null;
   lastError: NormalizedError | null;
   latencyMs: number | null;
+  /**
+   * The credential the health was measured against.
+   *
+   * The health is process-local and the credential is not: a rotated key in a
+   * live process would otherwise keep the health of the old key, and the
+   * interface would report an authentication that was measured against a
+   * credential nobody holds any more.
+   */
+  credentialFingerprint: string | null;
 };
 
 const healthRecords = new Map<string, HealthRecord>();
@@ -105,7 +118,31 @@ function initHealthRecord(providerId: string): HealthRecord {
     lastTestedAt: null,
     lastError: null,
     latencyMs: null,
+    credentialFingerprint: null,
   };
+}
+
+/**
+ * The fingerprint of the credential a provider is configured with.
+ *
+ * It is a digest, never the credential: the point is to tell two credentials
+ * apart, not to publish either of them. A provider that needs no credential
+ * has none, and its fingerprint is null.
+ */
+export function credentialFingerprint(
+  adapter: ProviderAdapter,
+  env: Record<string, string | undefined>,
+): string | null {
+  const parts: string[] = [];
+  for (const name of adapter.requiredEnv) {
+    const value = env[name]?.trim();
+    if (value) parts.push(`${name}=${value}`);
+  }
+  if (!parts.length) return null;
+  // The order is the locale's, not the code point's: two credentials with the
+  // same variables in a different order are the same credential, and the
+  // digest has to say so on every host.
+  return createHash("sha256").update(parts.sort((a, b) => a.localeCompare(b)).join("\n")).digest("hex").slice(0, 16);
 }
 
 function getHealthRecord(providerId: string): HealthRecord {
@@ -154,7 +191,7 @@ export function buildProviderHealth(
       tools: "UNKNOWN",
       vision: "UNKNOWN",
       structuredOutput: "UNKNOWN",
-      modelCount: 0,
+      modelCount: null,
       lastTestedAt: null,
       lastError: null,
       latencyMs: null,
@@ -208,7 +245,14 @@ export function buildProviderHealth(
         : caps.structuredOutput
           ? "SUPPORTED"
           : "UNSUPPORTED",
-    modelCount: getDiscoveryCache(adapter.id)?.models.length ?? 0,
+    // The count is the size of the catalogue the provider actually returned,
+    // not the size of the subset that happens to be build-eligible. A
+    // provider with 72 published models and 30 usable ones has 72 models.
+    modelCount: (() => {
+      const cached = getDiscoveryCache(adapter.id);
+      if (!cached) return null;
+      return cached.catalogModels?.length ?? cached.models.length;
+    })(),
     lastTestedAt: health.lastTestedAt,
     lastError: health.lastError,
     latencyMs: health.latencyMs,
@@ -386,6 +430,97 @@ export async function discoverAllModels(
     results.push(await discoverProviderModels(adapter.id, env, forceRefresh));
   }
   return results;
+}
+
+/**
+ * Resolve the runtime before a decision is made.
+ *
+ * A decision needs two things: the catalogue the router reads and the health
+ * the router filters by. Both are process-local, and a process that has just
+ * started has neither -- a cold function, a fresh container, a restarted
+ * server. A router that reads an empty cache answers "no models are
+ * available", which is true about the cache and false about the providers.
+ *
+ * So the routes that decide ask the providers to prove themselves first: the
+ * adapter is probed, which authenticates it, and its catalogue is discovered,
+ * which verifies the discovery. The answers are then held -- the health for
+ * the life of the process, the catalogue for the life of the cache -- so this
+ * costs one round trip per provider, not one per request.
+ *
+ * The prepare route used to do this by hand. The router and Senshial did
+ * not, and a cold server made them answer that no model existed while the
+ * model page, one request away, was showing a hundred. One implementation,
+ * so the three routes cannot drift apart again.
+ *
+ * A provider that refuses is not a provider without models: the refusal is
+ * recorded in its health and the others are still resolved.
+ *
+ * A provider that was measured and failed is not measured again on every
+ * request. The refusal is remembered for a minute, because a provider that
+ * did not answer a minute ago may answer now, and a request must not pay for
+ * a timeout twice. A credential that changed is never remembered: it is
+ * measured at once.
+ */
+const FAILED_RETRY_MS = 60 * 1000;
+
+export async function resolveRuntime(
+  env: Record<string, string | undefined>,
+  options: { providerIds?: readonly string[] } = {},
+): Promise<void> {
+  const adapters = getAdapters().filter((adapter) =>
+    adapter.isConfigured(env) &&
+    (!options.providerIds || options.providerIds.includes(adapter.id)));
+  await Promise.allSettled(adapters.map(async (adapter) => {
+    // A scoped profile carries its own measured state: the provider service
+    // verified it against the vault credential and read its catalogue. That
+    // state is the authority, and measuring it here would measure it again
+    // against a credential the process does not own.
+    const seeded = providerRuntimeContext()?.seedHealth.get(adapter.id);
+    if (seeded) {
+      await discoverProviderModels(adapter.id, env);
+      return;
+    }
+    const health = getHealth(adapter.id);
+    // The credential is part of the question. A rotated key is a different
+    // credential, and the health of the old one does not answer for it.
+    const fingerprint = credentialFingerprint(adapter, env);
+    const credentialChanged = health.credentialFingerprint !== fingerprint;
+    const recentlyFailed =
+      health.auth === "FAILED" &&
+      !credentialChanged &&
+      typeof health.lastTestedAt === "string" &&
+      Number.isFinite(Date.parse(health.lastTestedAt)) &&
+      Date.now() - Date.parse(health.lastTestedAt) < FAILED_RETRY_MS;
+    if (recentlyFailed) {
+      // The refusal is still the answer. It is not measured again for a
+      // minute, and it is not replaced with an empty catalogue.
+      return;
+    }
+    if (credentialChanged || health.auth !== "AUTHENTICATED") {
+      // The health that was measured against another credential does not
+      // describe this one, so it is cleared before it is measured again. A
+      // stale "verified" would keep a provider eligible for a credential that
+      // was never measured.
+      updateHealth(adapter.id, {
+        auth: "CONFIGURED_UNTESTED",
+        discovery: "CONFIGURED_UNTESTED",
+        credentialFingerprint: fingerprint,
+        lastError: null,
+      });
+      const probe = await adapter.probe(env);
+      updateHealth(adapter.id, {
+        auth: probe.authenticated ? "AUTHENTICATED" : "FAILED",
+        lastError: probe.error,
+        latencyMs: probe.latencyMs,
+      });
+      if (!probe.authenticated) return;
+    }
+    const discovery = await discoverProviderModels(adapter.id, env);
+    updateHealth(adapter.id, {
+      discovery: discovery.models.length && !discovery.error ? "DISCOVERY_VERIFIED" : "FAILED",
+      lastError: discovery.error,
+    });
+  }));
 }
 
 export function getAllDiscoveredModels(): {

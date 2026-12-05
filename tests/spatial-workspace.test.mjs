@@ -34,7 +34,8 @@ const engineeringPlan = load('src/lib/build/engineering-plan.ts', { './generated
 // preferences.ts validates saved execution modes through the execution-mode module.
 const executionMode = load('src/lib/build/execution-mode.ts');
 const preferences = load('src/lib/build/preferences.ts', { './execution-mode': executionMode });
-const state = load('src/lib/build/workspace-state.ts', { './types': types, './spatial': spatial, './preferences': preferences, './generator-state': load('src/lib/build/generator-state.ts'), './engineering-plan': engineeringPlan, './knoux-modes': load('src/lib/build/knoux-modes.ts', { './engineering-plan': engineeringPlan }) });
+const buildMode = load('src/lib/build/knoux-build-mode.ts');
+const state = load('src/lib/build/workspace-state.ts', { './types': types, './spatial': spatial, './preferences': preferences, './generator-state': load('src/lib/build/generator-state.ts'), './engineering-plan': engineeringPlan, './knoux-modes': load('src/lib/build/knoux-modes.ts', { './engineering-plan': engineeringPlan, './knoux-build-mode': buildMode }), './knoux-build-mode': buildMode });
 
 /* ------------------------------------------------------------- stage model */
 

@@ -19,7 +19,7 @@
 import { clamp01 } from './spatial';
 import { parseEngineeringPlan, type EngineeringSession } from './engineering-plan';
 import { canTransitionPlan } from './generator-state';
-import { isKnouxBuildMode } from './knoux-modes';
+import { isKnouxBuildMode } from './knoux-build-mode';
 import { DEFAULT_PREFERENCES, type WorkspacePreferences } from './preferences';
 import type { IntegrationSnapshot } from './integration-types';
 import type {
@@ -310,10 +310,17 @@ export type BuildAction =
  * context keeps completing until both are measured; a context that already
  * names a fully measured checkout is never rewritten here. Only a real
  * switch (project/activate) replaces a measured context.
+ *
+ * A request that is still in flight counts: the visitor asked for a plan
+ * before the workspace had read its own repository, and the plan that comes
+ * back belongs to that request. Without this, the context stayed empty, the
+ * scope guard dropped the finished plan, and the visitor was shown an empty
+ * workspace with no explanation.
  */
 function adoptInitialCheckout(state: BuildWorkspaceState): BuildWorkspaceState {
   const context = state.engineering.context as (NonNullable<EngineeringSession['context']> & { projectRef?: string | null; projectId?: string | null; headSha?: string | null }) | null;
-  if (!context || !state.engineering.plan || !state.project || !state.git) return state;
+  const inFlight = Boolean(state.engineering.requestId);
+  if (!context || (!state.engineering.plan && !inFlight) || !state.project || !state.git) return state;
   const belongsToThisCheckout = context.projectRef === state.projectRef
     && (context.projectId === null || context.projectId === (state.project.id ?? null));
   const alreadyMeasured = context.projectId !== null && context.branch !== null && context.headSha !== null;
@@ -373,7 +380,14 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
     case 'providers/resolved':
       return { ...state, ai: { ...state.ai, providers: action.providers } };
     case 'routing/resolved':
-      return { ...state, ai: { ...state.ai, routing: action.routing, ...(state.ai.routingMode === 'manual' ? {} : { providerId: action.routing.providerId, modelId: action.routing.modelId }) } };
+      // The router's answer is a decision, not a selection. Writing it back
+      // into providerId/modelId fed the router's own output into the next
+      // request, and the two traded places forever: the router answered
+      // "no provider", the selection became empty, the next request asked
+      // again without a provider, the router answered with one, and the
+      // request storm never ended. The decision lives in `ai.routing`; the
+      // selection is the visitor's, and only the visitor changes it.
+      return { ...state, ai: { ...state.ai, routing: action.routing } };
     case 'verification/resolved':
       return { ...state, verification: action.snapshot };
     case 'diagnostics/resolved':

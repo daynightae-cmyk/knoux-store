@@ -5,6 +5,7 @@ import { createProjectAdapter } from '@/lib/build/adapter-factory';
 import { guardBuildApi } from '@/lib/build/api-guard';
 import { taskClasses } from '@/lib/build/model-router';
 import { providerStatuses, runtimeRouting } from '@/lib/build/providers';
+import { resolveRuntime } from '@/lib/ai/registry';
 import type { RoutingMode, TaskClass } from '@/lib/build/types';
 
 export const dynamic = 'force-dynamic';
@@ -29,6 +30,12 @@ async function handleGET(request: NextRequest) {
     ? (taskParam as TaskClass)
     : 'general';
   const mode: RoutingMode = MODES.includes(modeParam) ? modeParam : 'auto';
+
+  // The workspace lists the providers and the routing decision, and both are
+  // read from the catalogue and the health of the providers. A server that
+  // has just started has neither, so the runtime is resolved first and the
+  // answer is held for the life of the process and the cache.
+  await resolveRuntime(providerEnvironment());
 
   const providers = providerStatuses(providerEnvironment());
   const manual =

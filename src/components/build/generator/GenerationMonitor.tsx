@@ -20,6 +20,48 @@ export function generationCheckoutScope(state: CheckoutState) {
   return JSON.stringify([state.projectRef, state.project?.id ?? null, state.project?.name ?? null, state.project?.root ?? null, state.git?.branch ?? null, state.git?.headSha ?? null]);
 }
 
+/**
+ * What a change of the checkout scope means.
+ *
+ * `discovery` — the workspace learned something it did not know: the project,
+ * the branch, the commit. The request was made before the facts were read,
+ * so it is not about another checkout; it is re-pointed at what is now known
+ * and it continues. A visitor whose generation died because the workspace
+ * finished reading its own repository has been told "Request aborted" for
+ * something they did not do.
+ *
+ * `switch` — the scope names another checkout: a different project, a
+ * different branch, a different commit, or facts that were read and are now
+ * unreadable. The request belongs to the old checkout and is cancelled.
+ */
+export function scopeTransition(from: string, to: string): 'same' | 'discovery' | 'switch' {
+  let before: unknown;
+  let after: unknown;
+  try {
+    before = JSON.parse(from);
+    after = JSON.parse(to);
+  } catch {
+    return 'switch';
+  }
+  if (!Array.isArray(before) || !Array.isArray(after) || before.length !== after.length) return 'switch';
+  let learned = false;
+  for (let index = 0; index < before.length; index += 1) {
+    const was = before[index] as string | null | undefined;
+    const now = after[index] as string | null | undefined;
+    if (was === now) continue;
+    // The project reference is the checkout itself: it changes only when the
+    // visitor moves to another project, never when the workspace reads its
+    // own facts.
+    if (index === 0) return 'switch';
+    if (was === null || was === undefined) {
+      learned = true;
+      continue;
+    }
+    return 'switch';
+  }
+  return learned ? 'discovery' : 'same';
+}
+
 /** Legacy or other-checkout proposals cannot become current evidence. */
 export function scopedEngineeringSession(state: CheckoutState & { engineering: EngineeringSession }): EngineeringSession {
   const session = state.engineering;

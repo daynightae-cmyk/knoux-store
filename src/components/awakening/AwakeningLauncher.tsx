@@ -6,6 +6,7 @@ import { AWAKENING_EVENT, AWAKENING_QUERY } from '@/lib/awakening/machine';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 import { ForgeSentinel } from './ForgeSentinel';
+import type { RegistryRead } from '@/components/identity/sentinel-registry';
 import './knoux-awakening-trigger.css';
 
 type LauncherVariant = 'hero' | 'header' | 'menu';
@@ -21,13 +22,20 @@ type LauncherVariant = 'hero' | 'header' | 'menu';
  * `K` is a real shortcut only on the homepage, never while an input, dialog or
  * the stage itself has focus. The button remains the keyboard-accessible path
  * everywhere.
+ *
+ * The registry reading is handed in rather than read here. The Sentinel is
+ * drawn from the real software and lab registries, and those registries are
+ * the institution's catalogue: a header key that appears on every route must
+ * not make every route download it.
  */
 export function AwakeningLauncher({
   variant = 'hero',
   onActivate,
+  registry,
 }: {
   variant?: LauncherVariant;
   onActivate?: () => void;
+  registry?: RegistryRead;
 }) {
   const language = useSiteLanguage();
   const t = (text: string) => translatedSiteCopy(text, language);
@@ -96,7 +104,7 @@ export function AwakeningLauncher({
     <div className="awakening-dock">
       <span className="awakening-dock__orbit" aria-hidden="true" />
       <span className="awakening-dock__figure">
-        <ForgeSentinel phase="idle" />
+        {registry ? <ForgeSentinel phase="idle" registry={registry} /> : null}
       </span>
       <button
         type="button"

@@ -4,8 +4,9 @@ import { DivisionBridge, NextLink, RevealGroup, SystemIndex, IndexRow } from '@/
 import { CapabilityMatrix, SystemsStudio } from '@/components/WebSystems';
 import { pageMetadata } from '@/lib/metadata';
 import { engineeringStages, webSystemCategories, webSystems } from '@/data/services';
+import { webSystemBlueprints } from '@/data/services-field';
 import { TrackOnView } from '@/components/TrackOnView';
-import { SystemBlueprint } from '@/components/SpatialExperiences';
+import { SystemBlueprint } from '@/components/spatial/SystemBlueprint';
 import styles from './web.module.css';
 
 export const metadata = pageMetadata(
@@ -35,7 +36,7 @@ export default async function WebPage({ searchParams }: WebPageProps) {
       </section>
       <SignalRail division="web" path="/web" />
 
-      <section className="shell" style={{ paddingBlock: 'clamp(42px, 6vw, 92px)' }}><SystemBlueprint /></section>
+      <section className="shell" style={{ paddingBlock: 'clamp(42px, 6vw, 92px)' }}><SystemBlueprint systems={webSystemBlueprints()} /></section>
 
       <section className="shell" id="matrix" style={{ paddingBottom: 'clamp(80px, 9vw, 150px)', scrollMarginTop: 80 }}>
         <div className="block-head">

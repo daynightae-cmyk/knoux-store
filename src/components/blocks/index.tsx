@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { observeReveal } from '@/lib/motion';
+import { mayPrefetch } from '@/data/prefetch';
 
 /**
  * Section reveal.
@@ -161,7 +162,7 @@ export function DivisionBridge({
         <h2>{title}</h2>
         <p>{body}</p>
       </div>
-      <Link href={href} className="action">
+      <Link href={href} className="action" prefetch={mayPrefetch(href)}>
         {action}
         <span className="action-arrow" aria-hidden="true">
           ↗
@@ -177,7 +178,7 @@ export function NextLink({ label, name, href }: { label: string; name: string; h
     <div className="next-link" data-reveal>
       <div>
         <span className="next-link__label">{label}</span>
-        <Link href={href} className="next-link__name">
+        <Link href={href} className="next-link__name" prefetch={mayPrefetch(href)}>
           {name}
         </Link>
       </div>

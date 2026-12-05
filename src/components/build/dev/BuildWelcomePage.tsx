@@ -17,6 +17,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import s from './build-welcome.module.css';
 
 type NodeId = 'build' | 'providers' | 'models' | 'terminal' | 'deployments';
@@ -171,8 +172,7 @@ export function BuildWelcomePage({ onEnter }: Readonly<{ onEnter?: () => void }>
   const scene = useRef<HTMLDivElement>(null);
   const ringId = `kw-welcome-ring-${uid}`;
   const ringBId = `kw-welcome-ring-b-${uid}`;
-  const dustAId = `kw-welcome-dust-a-${uid}`;
-  const dustBId = `kw-welcome-dust-b-${uid}`;
+  const atmosphere = useAfterFirstPaint();
 
   // A shallow pointer parallax on the dust banks. The atmosphere canvas
   // already parallaxes the stars; this only moves the painted nebula so the
@@ -215,27 +215,28 @@ export function BuildWelcomePage({ onEnter }: Readonly<{ onEnter?: () => void }>
   return (
     <div className={s.page}>
       <section ref={scene} className={s.scene} aria-labelledby="build-welcome-title" data-scene="build-welcome">
-        <div className={s.nebula} aria-hidden="true" />
-        {/* Fractal dust: seeded turbulence, masked to the nebula banks, so the
-            clouds read as grain instead of painted blobs. Two octaves of
-            violet grain plus a finer lavender pass; static render, the drift
-            animation lives on the wrapper. */}
-        <svg className={s.dust} viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <filter id={dustAId} x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="4" seed="17" result="t" />
-              <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.28  0 0 0 0 0.92  .85 .35 0 0 0" />
-            </filter>
-            <filter id={dustBId} x="0" y="0" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="41" result="t" />
-              <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.82  0 0 0 0 0.62  0 0 0 0 1  0 0 .7 0 0" />
-            </filter>
-          </defs>
-          <rect width="1200" height="800" filter={`url(#${dustAId})`} />
-          <rect width="1200" height="800" filter={`url(#${dustBId})`} className={s.dustFine} />
-        </svg>
-        <span className={s.planetA} aria-hidden="true" />
-        <span className={s.planetB} aria-hidden="true" />
+        {/* The atmosphere waits for the page's own first frame. The renderer
+            paints these surfaces in milliseconds, but the compositor has to
+            rasterise every tile of a sky-sized gradient stack, a blur and a
+            blend before the first frame can be presented — and that wait is
+            what a visitor experiences as a page that hangs and then arrives.
+            The content below is in the first frame; the atmosphere joins it
+            a frame later, and fades in. */}
+        <div className={`${s.atmosphere} ${atmosphere ? s.atmosphereIn : ''}`} aria-hidden="true">
+          <div className={s.nebula} />
+          <span className={s.planetA} />
+          <span className={s.planetB} />
+          <div className={s.limb} />
+        </div>
+        {/* Fractal dust: two fractal-noise fields and four mask banks, baked
+            into one texture by qa/bake-welcome-dust.mjs. The page used to
+            filter and mask this live, which meant re-rasterising a
+            full-viewport surface every time the sky behind it changed — every
+            frame. The baked texture is the same grain in the same banks, and
+            the compositor can draw it without touching a pixel of maths.
+            It stays outside the atmosphere group: it is screened against the
+            sky, and a group of its own would take that backdrop away. */}
+        <div className={s.dust} aria-hidden="true" />
 
         <header className={s.header}>
           <Link href="/" className={s.brand} aria-label="KNOuX Store home">
@@ -321,8 +322,6 @@ export function BuildWelcomePage({ onEnter }: Readonly<{ onEnter?: () => void }>
             </Link>
           </nav>
         </div>
-
-        <div className={s.limb} aria-hidden="true" />
       </section>
     </div>
   );

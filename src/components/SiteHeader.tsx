@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { institutionNavigation, primaryNavigation } from '@/data/navigation';
+import { mayPrefetch } from '@/data/prefetch';
 import { OPEN_EVENT } from '@/components/CommandPalette';
 import { SiteLanguagePicker } from '@/components/i18n/SiteLanguage';
 import { AwakeningLauncher } from '@/components/awakening/AwakeningLauncher';
@@ -83,7 +84,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              prefetch={item.href === '/signal' ? false : undefined}
+              prefetch={mayPrefetch(item.href)}
               aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? 'page' : undefined}
               onClick={() => track({ type: 'division_opened', division: item.label, route: item.href })}
             >
