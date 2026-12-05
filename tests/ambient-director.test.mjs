@@ -27,6 +27,10 @@ test('a modest host is never promoted above the ceiling, and an unknown host is 
   assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 16, memory: 2 }), 'calm');
   // A host that does not report its size is not judged by it.
   assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 0, memory: 0 }), 'full');
+  // Unknown cores but ample memory: not downgraded for an unknown core count.
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 0, memory: 8 }), 'full');
+  // Ample cores but unknown memory: not downgraded for an unknown memory size.
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 8, memory: 0 }), 'full');
   // The ceiling bounds the atmosphere; it never raises it, and a host that
   // is measured to be slow may still be brought down to still.
   assert.equal(director.capToCeiling('full', 'calm'), 'calm');
