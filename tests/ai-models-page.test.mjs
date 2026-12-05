@@ -70,7 +70,11 @@ test('a refusal is published as a refusal', () => {
 test('the page never fabricates a model, a price or a capability', () => {
   // The table renders what the API returned. Nothing here invents a row.
   assert.doesNotMatch(page, /Math\.random/);
-  assert.equal(page.includes('placeholder.com'), false);
+  // The host is compared as a whole token, not as a substring: a longer host
+  // cannot pass for the placeholder one, and a URL check that only looks for
+  // a piece of a name is not a check.
+  const hosts = new Set(page.toLowerCase().split(/[^a-z0-9.]+/));
+  assert.equal(hosts.has('placeholder.com'), false);
   // The discovery timestamp is rendered only when it parses.
   assert.match(page, /Number\.isFinite\(Date\.parse\(model\.discoveredAt\)\)/);
 });

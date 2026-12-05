@@ -19,6 +19,23 @@ test('the visitor\'s own preference is the ceiling, and it outranks the host', (
   assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 16, memory: 8 }), 'full');
 });
 
+test('a modest host is never promoted above the ceiling, and an unknown host is not judged', () => {
+  // One or two processors, or two gigabytes of memory or less: the first
+  // measurement window can look healthy on a host that cannot hold it, and
+  // the visitor pays for that in the frame they are waiting for.
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 1, memory: 8 }), 'calm');
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 16, memory: 2 }), 'calm');
+  // A host that does not report its size is not judged by it.
+  assert.equal(director.ambientCeiling({ reducedMotion: false, cores: 0, memory: 0 }), 'full');
+  // The ceiling bounds the atmosphere; it never raises it, and a host that
+  // is measured to be slow may still be brought down to still.
+  assert.equal(director.capToCeiling('full', 'calm'), 'calm');
+  assert.equal(director.capToCeiling('calm', 'calm'), 'calm');
+  assert.equal(director.capToCeiling('still', 'calm'), 'still');
+  assert.equal(director.capToCeiling('full', 'full'), 'full');
+  assert.equal(director.capToCeiling('calm', 'full'), 'calm');
+});
+
 test('one sample is never enough to move the atmosphere', () => {
   assert.equal(director.decideAmbientLevel('calm', [sample(60, 0)], 1000), 'calm');
 });

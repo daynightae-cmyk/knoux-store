@@ -69,8 +69,25 @@ function publish(next: AmbientLevel): void {
 /** The host's own verdict before anything is measured. */
 export function ambientCeiling(facts: { reducedMotion: boolean; cores: number; memory: number }): AmbientLevel {
   if (facts.reducedMotion) return 'still';
-  if (facts.cores <= 4 || facts.memory <= 4) return 'calm';
+  // A host with one or two processors, or with two gigabytes of memory or
+  // less, is never promoted to the full atmosphere: the first measurement
+  // window can look healthy on a host that cannot hold it, and the visitor
+  // pays for that in the frame they are waiting for. A host that does not
+  // report its size is not judged by it — an unknown is not a verdict.
+  if (facts.cores > 0 && facts.cores <= 2) return 'calm';
+  if (facts.memory > 0 && facts.memory <= 2) return 'calm';
   return 'full';
+}
+
+/**
+ * The level a host may not go above.
+ *
+ * The ceiling bounds the atmosphere; it never raises it. A host that is
+ * measured to be slow may still be brought down to `still` — the ceiling is
+ * a maximum, not a floor.
+ */
+export function capToCeiling(level: AmbientLevel, ceiling: AmbientLevel): AmbientLevel {
+  return LADDER.indexOf(level) > LADDER.indexOf(ceiling) ? ceiling : level;
 }
 
 type Verdict = { fps: number; at: number };
@@ -121,6 +138,11 @@ export function startAmbientDirector(): () => void {
   level = 'calm';
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // What the host says about itself, before a single frame has been
+  // measured. A browser that does not report its size is not judged by it.
+  const hostCores = navigator.hardwareConcurrency || 0;
+  const hostMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 0;
+  const ceiling = () => ambientCeiling({ reducedMotion: reduce.matches, cores: hostCores, memory: hostMemory });
   const samples: Verdict[] = [];
   let frames = 0;
   let windowStart = performance.now();
@@ -134,7 +156,9 @@ export function startAmbientDirector(): () => void {
       samples.push({ fps: (frames * 1000) / elapsed, at: now });
       frames = 0;
       windowStart = now;
-      const next = decideAmbientLevel(level, samples, now);
+      // The measurement may raise the atmosphere; the ceiling may not be
+      // raised by it.
+      const next = capToCeiling(decideAmbientLevel(level, samples, now), ceiling());
       publish(next);
     }
     if (running) animation = requestAnimationFrame(tick);
@@ -159,7 +183,7 @@ export function startAmbientDirector(): () => void {
    * must start moving again.
    */
   const applyCeiling = () => {
-    if (reduce.matches) {
+    if (ceiling() === 'still') {
       stop();
       publish('still');
       return;

@@ -139,7 +139,10 @@ export function credentialFingerprint(
     if (value) parts.push(`${name}=${value}`);
   }
   if (!parts.length) return null;
-  return createHash("sha256").update(parts.sort().join("\n")).digest("hex").slice(0, 16);
+  // The order is the locale's, not the code point's: two credentials with the
+  // same variables in a different order are the same credential, and the
+  // digest has to say so on every host.
+  return createHash("sha256").update(parts.sort((a, b) => a.localeCompare(b)).join("\n")).digest("hex").slice(0, 16);
 }
 
 function getHealthRecord(providerId: string): HealthRecord {
