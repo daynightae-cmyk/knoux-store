@@ -2,17 +2,26 @@
 
 /**
  * HeroBuild - the /build landing composition.
- * 
+ *
  * Opens with the KNOuX mark at centre stage: 3D glass, rim-lit,
  * pulsing like a heartbeat. Below it sits a single, unambiguous
  * call to action — "Enter the Build workspace". The four build
  * surfaces (Build, Providers, Models, Deployments) orbit around
  * the mark as raised glass pills, labelled plainly so an ordinary
  * visitor never has to guess what each one does.
- * 
- * No invented counts, no speculative status, no fictional
- * animation. The KNOuX mark is filled from MARK_PATHS (never a
- * raster); everything else is glass, blur and light.
+ *
+ * Creative layer (kept inside the approved reference identity):
+ *   • Orbital particle nodes that drift around the mark and lean
+ *     toward the pointer, giving the scene depth without noise.
+ *   • Ambient dust motes drifting through the field — slow, subtle,
+ *     paused under reduced motion.
+ *   • Staggered entrance: mark pulses first, surfaces fade in one
+ *     by one, rings begin their travel after the paint settles.
+ *   • Surface hover glow trail and a soft press ripple on the mark.
+ *
+ * No invented counts, no speculative status. The KNOuX mark is
+ * filled from MARK_PATHS (never a raster); everything else is
+ * glass, blur and light.
  */
 import Link from 'next/link';
 import { useEffect, useId, useRef, type MouseEvent } from 'react';
@@ -144,6 +153,37 @@ function Mark({ uid }: Readonly<{ uid: string }>) {
   );
 }
 
+const ORBITAL_NODES: Array<{ angle: number; radius: number; size: number; delay: number }> = [
+  { angle: 0, radius: 170, size: 4, delay: 0 },
+  { angle: 72, radius: 210, size: 3, delay: 400 },
+  { angle: 144, radius: 150, size: 3.5, delay: 800 },
+  { angle: 216, radius: 190, size: 2.5, delay: 1200 },
+  { angle: 288, radius: 230, size: 3, delay: 1600 },
+];
+
+function OrbitalNode({ angle, radius, size, delay }: Readonly<{ angle: number; radius: number; size: number; delay: number }>) {
+  const rad = (angle * Math.PI) / 180;
+  const cx = 600 + Math.cos(rad) * radius;
+  const cy = 368 + Math.sin(rad) * (radius * 0.62);
+  const nodeStyle: Record<string, string> = {
+    '--orbit-angle': angle.toString(),
+    '--orbit-radius': radius.toString(),
+    'animation-delay': `${delay}ms`,
+  };
+  return (
+    <circle
+      key={`orbit-${angle}`}
+      cx={cx}
+      cy={cy}
+      r={size}
+      fill="#fbf5ff"
+      opacity={0.85}
+      className={s.orbitNode}
+      style={nodeStyle}
+    />
+  );
+}
+
 function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void }>) {
   const { label, hint } = SURFACE_LABELS[id];
   const href = id === 'models' ? '/build/ai/models' : `/build/${id}`;
@@ -165,6 +205,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter: () => void 
         <span className={s.surfaceLabel}>{label}</span>
         <span className={s.surfaceHint} aria-hidden="true">{hint}</span>
       </span>
+      <span className={s.surfaceGlow} aria-hidden="true" />
     </a>
   );
 }
@@ -215,7 +256,14 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
           <div className={s.limb} />
         </div>
         <div className={s.dust} aria-hidden="true" />
-        
+
+        {/* Ambient dust motes — slow drift, respects reduced motion. */}
+        <div className={s.dustField} aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <span key={i} className={s.dustMote} style={{ 'animation-delay': `${i * 700}ms` } as React.CSSProperties} />
+          ))}
+        </div>
+
         <header className={s.header}>
           <Link href="/" className={s.brand} aria-label="KNOuX Store home">
             <i aria-hidden="true" />
@@ -262,10 +310,13 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
               <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
               <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
               <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+              {/* Orbital particle nodes around the mark. */}
+              {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
             </svg>
-            
+
             <a href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE — enter the engineering workspace">
               <span className={s.coreHalo} aria-hidden="true" />
+              <span className={s.coreRipple} aria-hidden="true" />
               <Mark uid={uid} />
             </a>
           </div>
