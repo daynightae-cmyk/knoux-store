@@ -184,13 +184,21 @@ function OrbitalNode({ angle, radius, size, delay }: Readonly<{ angle: number; r
   );
 }
 
-function Surface({ id }: Readonly<{ id: SurfaceId }>) {
+function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void }>) {
   const { label, hint } = SURFACE_LABELS[id];
-  const href = id === 'models' ? '/build/ai/models' : `/build/${id}`;
+  const href = id === 'build' ? '#workspace' : id === 'models' ? '/build/ai/models' : `/build/${id}`;
   const iconPath = SURFACE_ICONS[id];
 
   return (
-    <Link href={href} className={`${s.surface} ${s[id]}`}>
+    <Link
+      href={href}
+      className={`${s.surface} ${s[id]}`}
+      onClick={(event) => {
+        if (id !== 'build' || !onEnter || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onEnter();
+      }}
+    >
       <span className={s.surfaceIcon} aria-hidden="true">
         <svg viewBox="0 0 24 24" width="clamp(24px, 2vw, 36px)" height="clamp(24px, 2vw, 36px)" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d={iconPath} />
@@ -276,7 +284,7 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
         <div className={s.field}>
           <nav className={s.destinations} aria-label="Build destinations">
             {surfaces.map((id) => (
-              <Surface key={id} id={id} />
+              <Surface key={id} id={id} onEnter={onEnter} />
             ))}
           </nav>
 

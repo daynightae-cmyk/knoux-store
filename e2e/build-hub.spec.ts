@@ -27,12 +27,29 @@ test('Build hub links to the real platform and preserves workspace entry in brow
 
 test('Build destination cards navigate with the keyboard instead of opening the workspace', async ({ page }) => {
   await page.goto('/build');
-  const providers = page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Providers' });
+  const destinations = page.getByRole('navigation', { name: 'Build destinations' });
+  const providers = destinations.getByRole('link', { name: 'Providers' });
   await expect(providers).toBeVisible();
   await providers.focus();
   await providers.press('Enter');
   await expect(page).toHaveURL(/\/build\/providers$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('The Build destination opens the workspace without requesting a nonexistent /build/build route', async ({ page }) => {
+  const notFound: number[] = [];
+  page.on('response', (response) => {
+    if (response.url().includes('/build/build')) notFound.push(response.status());
+  });
+  await page.goto('/build');
+  const build = page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' });
+  await expect(build).toHaveAttribute('href', '#workspace');
+  await build.focus();
+  await build.press('Enter');
+  await expect(page).toHaveURL(/\/build#workspace$/);
+  const workspace = page.getByRole('region', { name: 'Build workspace' });
+  await expect(workspace).toBeFocused();
+  expect(notFound).toEqual([]);
 });
 
 test('Build hero is fully static and visible under reduced motion', async ({ page }) => {
