@@ -15,7 +15,16 @@
 .note{font-size:12px!important;line-height:1.7!important;color:#bfb7cc;overflow-wrap:anywhere;margin:9px 0}
 .textButton{min-height:44px;padding:9px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#ddd1eb!important;font-size:13px!important;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .profile{margin:12px 0 8px;text-align:left;min-width:0}.profile fieldset{border:0;padding:0;margin:0;min-width:0}.profile legend{font:10px var(--mono,monospace);letter-spacing:.14em;color:#c7bacf;margin-bottom:0}
-.profileOptions{display:flex;gap:12px 28px;flex-wrap:wrap}.profileOptions label{position:relative;display:flex;align-items:center;min-height:44px;min-width:44px;cursor:pointer}.profileOptions input{position:absolute;width:1px;height:1px;opacity:0}.profileOptions span{font:13px var(--mono,monospace);color:#bcb3c9;padding:10px 0;border-bottom:2px solid transparent}.profileOptions input:checked+span{color:#fff4e7;border-color:#c4aecf}.profileOptions label:has(input:focus-visible){outline:2px solid #dabfed;outline-offset:4px}.profileOptions label:has(input:disabled){opacity:.6;cursor:default}
+.profileOptions{display:flex;gap:12px 28px;flex-wrap:wrap}.profileOptions label{position:relative;display:flex;align-items:center;min-height:44px;min-width:44px;cursor:pointer}
+/* The radio input is the real control, so it must *be* the hit target. A 1x1px
+   box left the label's own `<span>` (a later sibling, so painted on top) to
+   receive the click: at 390px the profile radios became unclickable because
+   Playwright's (and a real user's) pointer landed on the span, not the input.
+   Stretching the transparent input across the whole 44x44 label and lifting it
+   above the span makes the label a single, native, keyboard-accessible target.
+   Opacity keeps the span visible underneath; the `:focus-visible` outline on
+   the label and arrow-key radio navigation are unchanged. */
+.profileOptions input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}.profileOptions span{font:13px var(--mono,monospace);color:#bcb3c9;padding:10px 0;border-bottom:2px solid transparent}.profileOptions input:checked+span{color:#fff4e7;border-color:#c4aecf}.profileOptions label:has(input:focus-visible){outline:2px solid #dabfed;outline-offset:4px}.profileOptions label:has(input:disabled){opacity:.6;cursor:default}
 .thinking{font:11px/1.7 var(--mono,monospace);color:#d3c4dc;margin:4px 0}.thinking span{margin-inline-start:.5em;font:12px/1.7 var(--sans,sans-serif);color:#bfb7cc}
 .profile .note{line-height:1.45!important;margin:2px 0}
 .navigator :is(button,input,select):focus-visible{outline:2px solid #dabfed!important;outline-offset:4px}

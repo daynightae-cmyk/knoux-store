@@ -103,7 +103,13 @@
 
 /* Engineering overview: keep the live facts in the quiet area of the artwork. */
 .dev-cinematic .dev-shell__content { position: relative; z-index: 1; }
-.dev-cinematic .dev-status-rail { position: relative; z-index: 2; }
+/* The rail must sit *below* the content stacking context. It is in normal flow,
+   so it never overlaps content by design; but a popover inside the content (the
+   model selector, the generation profile rail) can reach the bottom of the
+   viewport, and that popover must paint above the rail and receive the click.
+   With the rail above the content (z-index 2 > 1) it intercepted those clicks at
+   narrow widths, which made the profile radios unclickable at 390x844. */
+.dev-cinematic .dev-status-rail { position: relative; z-index: 0; }
 .dev-operational-sky {
   position: absolute;
   z-index: -2;
