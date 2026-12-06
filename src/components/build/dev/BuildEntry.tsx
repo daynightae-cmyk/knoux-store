@@ -89,6 +89,6 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
 
   return <>
     <BuildEntryGate />
-    {workspace ? <Workspace registryCount={registryCount} /> : <HeroBuild onEnter={enterWorkspace} />}
+    {workspace ? <Workspace registryCount={registryCount} /> : <HeroBuild onEnter={enterWorkspace} registryCount={registryCount} />}
   </>;
 }

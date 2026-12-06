@@ -1,0 +1,1229 @@
+{
+  "kind": "live capture of the Build landing command rails, projected from workspace facts",
+  "notClaimed": "CPU/memory/disk gauges, agent head-counts and connection badges are deliberately absent; the workspace does not measure them.",
+  "head": "965a92d5d6c85ffe589580260f4ec3339e02709b",
+  "buildId": "hjNg7nKK-Lp0sMranVaeB",
+  "provenance": {
+    "pid": 12912,
+    "startedAt": "2026-12-06T19:01:25.808Z",
+    "root": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement",
+    "port": 4516,
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "entry": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement\\node_modules\\next\\dist\\bin\\next",
+    "head": "965a92d5d6c85ffe589580260f4ec3339e02709b",
+    "observed": {
+      "pid": 12912,
+      "startedAt": "2026-12-06T19:01:25.8128650Z",
+      "commandLine": "\"C:\\Program Files\\nodejs\\node.exe\" \"K:\\Knoux Projects\\_Integration\\knoux-store-refinement\\node_modules\\next\\dist\\bin\\next\" start -H 127.0.0.1 -p 4516",
+      "owner": 12912
+    }
+  },
+  "records": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 944.171875,
+        "viewportHeight": 1080,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 1600,
+      "height": 1000,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 947.1875,
+        "viewportHeight": 1000,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 884.375,
+        "viewportHeight": 900,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 732.6875,
+        "viewportHeight": 768,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 737.890625,
+        "viewportHeight": 800,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 0,
+        "viewportHeight": 768,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 0,
+        "viewportHeight": 1024,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 0,
+        "viewportHeight": 844,
+        "overflow": 0
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "status": 200,
+      "errors": [],
+      "rails": {
+        "left": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "SIGN IN REQUIRED"
+                },
+                {
+                  "label": "Environment",
+                  "value": "UNKNOWN"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "SIGN-IN REQUIRED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "NO RUNTIME REPORTED"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "PROJECT WITHHELD"
+                },
+                {
+                  "label": "Root",
+                  "value": "WITHHELD"
+                },
+                {
+                  "label": "Framework",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Branch",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "NOT REPORTED"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "GIT UNAVAILABLE"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "STATE WITHHELD"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "NONE DETECTED"
+                },
+                {
+                  "label": "Detected",
+                  "value": "STATE WITHHELD"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "h1": [
+          "Welcome to KNOUX STORE"
+        ],
+        "animations": 0,
+        "railBottom": 0,
+        "viewportHeight": 800,
+        "overflow": 0
+      }
+    }
+  ]
+}

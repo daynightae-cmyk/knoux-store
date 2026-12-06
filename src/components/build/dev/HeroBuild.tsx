@@ -27,6 +27,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
+import { BuildCommandRail } from './BuildCommandRails';
 import s from './build-hero.module.css';
 
 type SurfaceId = 'build' | 'providers' | 'models' | 'deployments';
@@ -213,7 +214,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void
   );
 }
 
-export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) {
+export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () => void; registryCount?: number }> = {}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const scene = useRef<HTMLDivElement>(null);
   const ringId = `kb-ring-${uid}`;
@@ -281,14 +282,17 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
           </nav>
         </header>
 
-        <div className={s.field}>
-          <nav className={s.destinations} aria-label="Build destinations">
-            {surfaces.map((id) => (
-              <Surface key={id} id={id} onEnter={onEnter} />
-            ))}
-          </nav>
+        <div className={s.commandLayout}>
+          <BuildCommandRail side="left" registryCount={registryCount} />
 
-          <div className={s.coreWrap}>
+          <div className={s.field}>
+            <nav className={s.destinations} aria-label="Build destinations">
+              {surfaces.map((id) => (
+                <Surface key={id} id={id} onEnter={onEnter} />
+              ))}
+            </nav>
+
+            <div className={s.coreWrap}>
             <svg className={s.rings} viewBox="0 0 1200 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <defs>
                 <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
@@ -322,7 +326,10 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
               <span className={s.coreRipple} aria-hidden="true" />
               <Mark uid={uid} />
             </Link>
+            </div>
           </div>
+
+          <BuildCommandRail side="right" registryCount={registryCount} />
         </div>
       </section>
     </div>
