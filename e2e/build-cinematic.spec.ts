@@ -25,7 +25,13 @@ for (const width of widths) {
       expect(response?.status()).toBe(200);
       await expect(page.locator('#main-content h1')).toHaveCount(1);
       if (route === '/build') {
-        await expect(page.locator('.dev-stage-head')).toBeVisible();
+        // The workspace header is the reusable instrument bar (`.bo-head`): the
+        // identity, the mode slot and the measured facts band. It replaced the
+        // route-private `.dev-stage-head`, so the modes are asserted here rather
+        // than on the old element.
+        await expect(page.locator('.bo-head')).toBeVisible();
+        await expect(page.locator('.bo-head__strip')).toBeAttached();
+        await expect(page.getByRole('group', { name: 'Workspace view' })).toBeVisible();
       } else if (route === '/build/providers') {
         // ProviderCenter adds .standalone which intentionally hides the crumb via CSS
         await expect(page.locator('.dev-crumb')).toBeHidden();

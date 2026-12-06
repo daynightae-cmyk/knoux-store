@@ -289,7 +289,7 @@
 .dossiers :global(.engineering-dossier__evidence code) {
   position: relative;
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   color: #e0c8f7;
   background: rgba(124, 58, 237, 0.16);

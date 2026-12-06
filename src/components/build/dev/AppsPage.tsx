@@ -59,6 +59,24 @@ export function AppsPage() {
   const [family, setFamily] = useState('all');
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
   const [tab, setTab] = useState<'overview' | 'preview'>('overview');
+  const toolsDrawer = useRef<HTMLDetailsElement>(null);
+  /*
+   * The workspace tools orbit is part of this page, not a hidden extra. On a
+   * wide screen it starts open so the management workspace reads as one
+   * composition; on a phone it stays a disclosure so the registry is not
+   * pushed below a stage the operator has to open first. The visitor keeps
+   * control either way: this only decides the initial state, never forces it
+   * back open.
+   */
+  useEffect(() => {
+    const drawer = toolsDrawer.current;
+    if (!drawer) return;
+    const wide = matchMedia('(min-width: 1280px)');
+    const apply = () => { if (wide.matches && !drawer.open) drawer.open = true; };
+    apply();
+    wide.addEventListener('change', apply);
+    return () => wide.removeEventListener('change', apply);
+  }, []);
   const reduced = state.preferences.motion === 'reduced';
   const selected = softwareProducts.find((product) => product.id === selectedId) ?? softwareProducts.find((product) => product.slug === requested) ?? softwareProducts[0];
   const families = useMemo(() => [...new Set(softwareProducts.map((product) => product.family))], []);
@@ -125,10 +143,12 @@ export function AppsPage() {
         </div>
       </div>
 
-      {/* Reference 08 presents the orbital hub as the primary Application Hub
+{/* Reference 08 presents the orbital hub as the primary Application Hub
           view, not a collapsed drawer. It opens by default; the orbit carries
-          the eight real build-tool stations around the particle core. */}
-      <details className={styles.toolsDrawer} open>
+          the eight real build-tool stations around the particle core. The
+          drawer is also wired to the responsive effect above, so a wide screen
+          can bring it forward without a second control. */}
+      <details ref={toolsDrawer} className={styles.toolsDrawer} open>
       <summary>Application hub</summary>
       <nav className={styles.orbitStage} aria-label="Workspace tools">
         <svg className={styles.connectors} viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">

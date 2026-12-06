@@ -25,8 +25,15 @@
   border: 0;
 }
 
-.build-os {
-  /* Derived from the global primitives. Declared once, used everywhere. */
+/*
+ * Derived from the global primitives. Declared once, used everywhere.
+ *
+ * The workspace header is mounted outside `.build-os` — the live engineering
+ * surface lives inside the dev shell — so the tokens have to travel with the
+ * header as well, or the instrument bar would render with unresolved colours.
+ */
+.build-os,
+.bo-head {
   --bo-line-faint: color-mix(in srgb, var(--line) 55%, transparent);
   --bo-line: var(--line);
   --bo-line-bright: var(--line-strong);
@@ -42,7 +49,9 @@
   --bo-mono: var(--mono);
   --bo-sans: var(--sans);
   --bo-rail: 76px;
+}
 
+.build-os {
   position: relative;
   background: var(--bg);
   color: var(--bo-ink);
@@ -64,22 +73,22 @@
   gap: 0;
   border-bottom: 1px solid var(--bo-line);
   background: linear-gradient(180deg, #0c0d0f 0%, var(--panel) 100%);
-  position: sticky;
-  top: 0;
-  z-index: 30;
+  position: relative;
+  z-index: 4;
 }
 
 .bo-head__ident {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 20px;
+  padding: 10px 18px;
   min-width: 0;
+  flex: 0 1 auto;
 }
 
 .bo-head__glyph {
-  width: 22px;
-  height: 30px;
+  width: 20px;
+  height: 28px;
   flex: none;
   opacity: 0.9;
 }
@@ -92,7 +101,7 @@
 }
 
 .bo-head__name {
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bo-ink);
@@ -107,16 +116,59 @@
   letter-spacing: 0.1em;
   color: var(--bo-ink-4);
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-/* Context strip. Facts only, each one separated by a rule rather than a card. */
+/*
+ * The slot between the identity and the facts.
+ *
+ * The workspace view switcher lives here, so one reusable header can carry the
+ * product identity, the current mode controls and the measured facts without
+ * any of them being duplicated per surface.
+ */
+.bo-head__slot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-start: auto;
+  padding-inline: 10px 14px;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+/*
+ * Context strip. Facts only, each one separated by a rule rather than a card.
+ *
+ * One horizontal band at every width. The strip used to wrap, so on a narrow
+ * screen ten facts became four stacked rows and pushed the workspace itself
+ * off the viewport — congestion, not information. The band scrolls instead:
+ * every fact stays present, reachable by wheel, touch or keyboard, and the
+ * header keeps its height.
+ */
 .bo-head__strip {
   display: flex;
   align-items: stretch;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  margin-left: auto;
-  row-gap: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+/*
+ * A flexible spacer that pushes the facts to the far edge when there is room
+ * and collapses to nothing when there is not, so the first fact is never
+ * clipped out of reach the way `justify-content: flex-end` clips it.
+ */
+.bo-head__strip::before {
+  content: "";
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .bo-fact {
@@ -124,9 +176,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  padding: 12px 18px;
+  padding: 9px 16px;
   border-left: 1px solid var(--bo-line-faint);
-  min-width: 108px;
+  min-width: 104px;
   flex: none;
 }
 
@@ -1091,23 +1143,49 @@
     display: none;
   }
   .bo-head {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+  }
+  .bo-head__ident {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .bo-head__slot {
+    padding-inline: 4px 8px;
   }
   .bo-head__strip {
-    width: 100%;
-    margin-left: 0;
-    justify-content: flex-start;
-    border-top: 1px solid var(--bo-line-faint);
+    border-top: 0;
   }
   .bo-fact:first-child {
     border-left: 0;
-    padding-left: 16px;
+    padding-left: 12px;
   }
   .bo-kv {
     grid-template-columns: minmax(0, 1fr);
   }
   .bo-kv dd {
     padding-left: 0;
+  }
+}
+
+/*
+ * On a phone the identity, the mode controls and ten facts cannot share one
+ * row without squeezing the mode controls into unreadability. The header keeps
+ * two bands instead: identity plus controls above, the measured facts on a
+ * scrollable band below. Same facts, same controls, no wrapping rows.
+ */
+@media (max-width: 720px) {
+  .bo-head {
+    flex-wrap: wrap;
+  }
+  .bo-head__ident {
+    flex: 1 1 auto;
+  }
+  .bo-head__slot {
+    flex: 0 0 auto;
+  }
+  .bo-head__strip {
+    flex: 1 0 100%;
+    border-top: 1px solid var(--bo-line-faint);
   }
 }
 
@@ -1120,6 +1198,9 @@
   }
   .bo-genesis__right {
     padding: 16px;
+  }
+  .bo-head__sub {
+    display: none;
   }
   .bo-fact {
     min-width: 78px;
