@@ -15,9 +15,19 @@ const nextConfig = {
 
   // Base44 preview origin — Next.js gates dev assets/HMR by origin; without
   // this the preview's requests for dev modules are blocked.
-  allowedDevOrigins: process.env.BASE44_PUBLIC_HOST_SUFFIX
-    ? ['3000-' + process.env.BASE44_PUBLIC_HOST_SUFFIX]
-    : [],
+  //
+  // The loopback origins belong here for the same reason. The dev server
+  // announces itself as `localhost`, but the QA harness, the health checks and
+  // the owner's own browser address it as `127.0.0.1`. Next.js then rejects the
+  // dev module requests as cross-origin, the client bundle never hydrates and
+  // every route behaves like static HTML: hash navigation, dialogs, menus and
+  // the workspace entry silently do nothing. Allowing the loopback origin
+  // restores the development runtime; production never reads this.
+  allowedDevOrigins: [
+    ...(process.env.BASE44_PUBLIC_HOST_SUFFIX ? ['3000-' + process.env.BASE44_PUBLIC_HOST_SUFFIX] : []),
+    '127.0.0.1',
+    'localhost',
+  ],
 
   /**
    * Applied to every response, including the routes the workspace guard

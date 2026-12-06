@@ -1,0 +1,2063 @@
+{
+  "generatedAt": "2026-12-06T05:30:59.066Z",
+  "base": "http://127.0.0.1:3111",
+  "shots": [
+    {
+      "viewport": "1920",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=PzshB5Xpl_QNXrmfN5FQ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=7K-_cKA3OTExhFSs3aslx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=7K-_cKA3OTExhFSs3aslx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=7K-_cKA3OTExhFSs3aslx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=7K-_cKA3OTExhFSs3aslx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=7K-_cKA3OTExhFSs3aslx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=7K-_cKA3OTExhFSs3aslx' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build-platform.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viGW_8oeA5K2Z8bdxWnff' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viGW_8oeA5K2Z8bdxWnff' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viGW_8oeA5K2Z8bdxWnff' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viGW_8oeA5K2Z8bdxWnff' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build-workspace.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viGW_8oeA5K2Z8bdxWnff' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=6XifLUpNwV3U-AF8enqvv' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=6XifLUpNwV3U-AF8enqvv' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build-apps.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=uFrL-QcvbTfLDyVRmicBk' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=uFrL-QcvbTfLDyVRmicBk' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build-providers.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=I9R00m1uIiXRW4m9epg70' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=I9R00m1uIiXRW4m9epg70' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build-ai-models.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iGFwxizhulPmSvf4k1LqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-build-deployments.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iGFwxizhulPmSvf4k1LqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=fdTl9aTpJhODp1J2udVHu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-wordpress.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=fdTl9aTpJhODp1J2udVHu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=fdTl9aTpJhODp1J2udVHu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-wordpress-studio.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=fdTl9aTpJhODp1J2udVHu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=fdTl9aTpJhODp1J2udVHu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=fdTl9aTpJhODp1J2udVHu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-wordpress-plugins.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=de5cLY1jP-82fF8D8-468' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-growth.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=44POdEaze34Kb5GJ9Uf2F' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=44POdEaze34Kb5GJ9Uf2F' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-command-campaigns.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=1vN-j3wUpON9DgKiG1EkT' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-creative.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=hUKXEjN6pNyH82AWjPSiF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=hUKXEjN6pNyH82AWjPSiF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-web.png"
+    },
+    {
+      "viewport": "1920",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=tvZURrL_0PrFeiuAtV286' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1920-products.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aBF6Tq5R58eJUmB7mNfN_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aBF6Tq5R58eJUmB7mNfN_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aBF6Tq5R58eJUmB7mNfN_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aBF6Tq5R58eJUmB7mNfN_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aBF6Tq5R58eJUmB7mNfN_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aBF6Tq5R58eJUmB7mNfN_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iu07lxXAnqh8Exf4E0uYI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iu07lxXAnqh8Exf4E0uYI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iu07lxXAnqh8Exf4E0uYI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iu07lxXAnqh8Exf4E0uYI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iu07lxXAnqh8Exf4E0uYI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iu07lxXAnqh8Exf4E0uYI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build-platform.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gy1FnM5yPWAIHGVBkEtbo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gy1FnM5yPWAIHGVBkEtbo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gy1FnM5yPWAIHGVBkEtbo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gy1FnM5yPWAIHGVBkEtbo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gy1FnM5yPWAIHGVBkEtbo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build-workspace.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=BOVkRHN8SEKkpL7Kkal35' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=BOVkRHN8SEKkpL7Kkal35' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build-apps.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=prXloUVDvdINJOWLI3idy' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=prXloUVDvdINJOWLI3idy' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build-providers.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=tkIHgQkrkYuMtGxNZM0ne' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build-ai-models.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=KRnRTz_dNznOEJa6Esilc' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=KRnRTz_dNznOEJa6Esilc' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-build-deployments.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=LYxGzhiTj4qOUhZAS7p7v' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-wordpress.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=LYxGzhiTj4qOUhZAS7p7v' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=LYxGzhiTj4qOUhZAS7p7v' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-wordpress-studio.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=LYxGzhiTj4qOUhZAS7p7v' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=LYxGzhiTj4qOUhZAS7p7v' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-wordpress-plugins.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=eUmxy0KmTnnfjA2aN5gQ5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=eUmxy0KmTnnfjA2aN5gQ5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-growth.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xevGRn5-kX0UCOsE30hd6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-command-campaigns.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=NK5AWjQPxk2GCsmh8cdUv' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-creative.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Kw4LfG8IVqz8-rShFSQKI' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-web.png"
+    },
+    {
+      "viewport": "1440",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=jByZo04xUPY79sJR_B9HT' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1440-products.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=X6j8XMXvU913fBqSfGLO0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=X6j8XMXvU913fBqSfGLO0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=X6j8XMXvU913fBqSfGLO0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=X6j8XMXvU913fBqSfGLO0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=X6j8XMXvU913fBqSfGLO0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=X6j8XMXvU913fBqSfGLO0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=t2noxXl3BLFO6QwZ-vG6a' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=t2noxXl3BLFO6QwZ-vG6a' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=t2noxXl3BLFO6QwZ-vG6a' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=t2noxXl3BLFO6QwZ-vG6a' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=t2noxXl3BLFO6QwZ-vG6a' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=t2noxXl3BLFO6QwZ-vG6a' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build-platform.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=FdP6JL5dPuvgdutQxCt8c' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=FdP6JL5dPuvgdutQxCt8c' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=FdP6JL5dPuvgdutQxCt8c' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=FdP6JL5dPuvgdutQxCt8c' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build-workspace.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=9w7jzJkB9f_94qA7Rddn1' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build-apps.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aaUCcBK0tkzyI3WgESkX1' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aaUCcBK0tkzyI3WgESkX1' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=aaUCcBK0tkzyI3WgESkX1' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build-providers.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=uBEwM9ua8Qbx6uoqhmDOG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=uBEwM9ua8Qbx6uoqhmDOG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build-ai-models.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=v95ljP5bDkvqDZpBC9S6N' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=v95ljP5bDkvqDZpBC9S6N' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-build-deployments.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0jtixkDwz_bo6QuDR3vKL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-wordpress.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0jtixkDwz_bo6QuDR3vKL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0jtixkDwz_bo6QuDR3vKL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0jtixkDwz_bo6QuDR3vKL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-wordpress-studio.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0jtixkDwz_bo6QuDR3vKL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0jtixkDwz_bo6QuDR3vKL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-wordpress-plugins.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=5ST8ZJ8hGj1hQG8xOfRU_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-growth.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ul0mt2jflVcdd9S8pfNfH' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ul0mt2jflVcdd9S8pfNfH' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-command-campaigns.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iIGDGJ2VRTumdDIKrtHOX' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=iIGDGJ2VRTumdDIKrtHOX' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-creative.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=hkG0cZgoYQoMrlIAplNLn' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-web.png"
+    },
+    {
+      "viewport": "1280",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ltXqoI_3rPE2JxCHayMNZ' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1280-products.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=bVt_BWYO2_YpZVdO5y4ua' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=bVt_BWYO2_YpZVdO5y4ua' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=bVt_BWYO2_YpZVdO5y4ua' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=bVt_BWYO2_YpZVdO5y4ua' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=bVt_BWYO2_YpZVdO5y4ua' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=bVt_BWYO2_YpZVdO5y4ua' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=822fKUBXixItvDuI4L7Pi' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=822fKUBXixItvDuI4L7Pi' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=822fKUBXixItvDuI4L7Pi' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=822fKUBXixItvDuI4L7Pi' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=822fKUBXixItvDuI4L7Pi' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=822fKUBXixItvDuI4L7Pi' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build-platform.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=UtXYpYN2v6qOnS0BIDSmG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=UtXYpYN2v6qOnS0BIDSmG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=UtXYpYN2v6qOnS0BIDSmG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=UtXYpYN2v6qOnS0BIDSmG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build-workspace.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=N36fgiEO8iKPcss4DQ2uO' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=N36fgiEO8iKPcss4DQ2uO' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build-apps.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=3CCcX0wRYXH_yihFOWuXt' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=3CCcX0wRYXH_yihFOWuXt' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=3CCcX0wRYXH_yihFOWuXt' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build-providers.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=XGp5vIw45iYUKfHB5x9F2' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=XGp5vIw45iYUKfHB5x9F2' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build-ai-models.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viUXYxKVSsKLge6UR8Yx_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=viUXYxKVSsKLge6UR8Yx_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-build-deployments.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=_UBPfVxrivW1wXGci9OnF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-wordpress.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=_UBPfVxrivW1wXGci9OnF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=_UBPfVxrivW1wXGci9OnF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-wordpress-studio.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=_UBPfVxrivW1wXGci9OnF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=_UBPfVxrivW1wXGci9OnF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-wordpress-plugins.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=FIlsVjG3cbMwcvYBqp8Xo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=FIlsVjG3cbMwcvYBqp8Xo' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-growth.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=u_-IoTSuZGHoeQTA6abNV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=u_-IoTSuZGHoeQTA6abNV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-command-campaigns.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xnUWmt-Jd4gUIkHuoRloS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xnUWmt-Jd4gUIkHuoRloS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-creative.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=eXxcbOYy9QTKGxOwos1UL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-web.png"
+    },
+    {
+      "viewport": "1024",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0G2TWdRGBQha6TCQfsEpC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/1024-products.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r1nRsX_T9H_kRXZLku8jY' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r1nRsX_T9H_kRXZLku8jY' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r1nRsX_T9H_kRXZLku8jY' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r1nRsX_T9H_kRXZLku8jY' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r1nRsX_T9H_kRXZLku8jY' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r1nRsX_T9H_kRXZLku8jY' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xQ-d1B8vrp2Wdp6R9mmrB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xQ-d1B8vrp2Wdp6R9mmrB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xQ-d1B8vrp2Wdp6R9mmrB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xQ-d1B8vrp2Wdp6R9mmrB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xQ-d1B8vrp2Wdp6R9mmrB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xQ-d1B8vrp2Wdp6R9mmrB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build-platform.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0gw-U8_LjJUlcA03EILPl' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0gw-U8_LjJUlcA03EILPl' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0gw-U8_LjJUlcA03EILPl' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=0gw-U8_LjJUlcA03EILPl' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build-workspace.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=zYe4QtVj5GtLf1sDAI0Lj' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build-apps.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=IbBkKnARVGlL_lPpbmpNM' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=IbBkKnARVGlL_lPpbmpNM' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=IbBkKnARVGlL_lPpbmpNM' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build-providers.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=c8uoVX_LXD0nVL9Umosxr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build-ai-models.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=c8uoVX_LXD0nVL9Umosxr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=SoFsjaHgHxh3M_DoJAaGH' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-build-deployments.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=SoFsjaHgHxh3M_DoJAaGH' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=W90U51Wqex8ONzLA76X_Y' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-wordpress.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=W90U51Wqex8ONzLA76X_Y' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=W90U51Wqex8ONzLA76X_Y' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-wordpress-studio.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=W90U51Wqex8ONzLA76X_Y' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=W90U51Wqex8ONzLA76X_Y' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-wordpress-plugins.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZE5LQS-qFCM90kxu0GEFG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZE5LQS-qFCM90kxu0GEFG' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-growth.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Of9p3OgFLhVyv8DYzWepK' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-command-campaigns.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=5dlfaSREvRkg5KJLp5-k1' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-creative.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZqCocyWOFyXTfNY0_LyZ9' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-web.png"
+    },
+    {
+      "viewport": "768",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Zq-2F1qZkQNaRehRzYPwM' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/768-products.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VECvTGCFN4N6cnUyjnpqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VECvTGCFN4N6cnUyjnpqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VECvTGCFN4N6cnUyjnpqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VECvTGCFN4N6cnUyjnpqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VECvTGCFN4N6cnUyjnpqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VECvTGCFN4N6cnUyjnpqS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C8gDQ2evNAGYn65doDHJ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C8gDQ2evNAGYn65doDHJ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C8gDQ2evNAGYn65doDHJ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C8gDQ2evNAGYn65doDHJ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C8gDQ2evNAGYn65doDHJ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C8gDQ2evNAGYn65doDHJ7' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build-platform.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=y_4LdosGV3jiSUTLiYzLN' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=y_4LdosGV3jiSUTLiYzLN' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=y_4LdosGV3jiSUTLiYzLN' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=y_4LdosGV3jiSUTLiYzLN' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build-workspace.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=vpO4Q79INnTlmUAEWsfyu' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build-apps.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=5sQeXe5rTiAH-hz8YHQAW' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=5sQeXe5rTiAH-hz8YHQAW' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build-providers.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=z0FJv2m6tYc6BxBvoGN0-' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=z0FJv2m6tYc6BxBvoGN0-' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build-ai-models.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=oe1Rg5fXtb1GblPFQKkcS' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-build-deployments.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C7ZCbxqTBFNzTaFrwqNu5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-wordpress.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C7ZCbxqTBFNzTaFrwqNu5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C7ZCbxqTBFNzTaFrwqNu5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-wordpress-studio.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C7ZCbxqTBFNzTaFrwqNu5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=C7ZCbxqTBFNzTaFrwqNu5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-wordpress-plugins.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=KOpCc1EDkt6l71BLBVZ-f' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-growth.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=XG4ZDCcjrBwF07A8XK9d6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=XG4ZDCcjrBwF07A8XK9d6' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-command-campaigns.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=r2JM2ZQX8-dCsfK0cMekF' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-creative.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Tn81lZhkG9AI8z252HthL' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-web.png"
+    },
+    {
+      "viewport": "390",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=F_P7Mpmw3lVu1xBtognha' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/390-products.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build",
+      "id": "build",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lNGaXNumtKjpgStqIkH76' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lNGaXNumtKjpgStqIkH76' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lNGaXNumtKjpgStqIkH76' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lNGaXNumtKjpgStqIkH76' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lNGaXNumtKjpgStqIkH76' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lNGaXNumtKjpgStqIkH76' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build/platform",
+      "id": "build-platform",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZPsKG89J7XrKOBhBRWPcE' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZPsKG89J7XrKOBhBRWPcE' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZPsKG89J7XrKOBhBRWPcE' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZPsKG89J7XrKOBhBRWPcE' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZPsKG89J7XrKOBhBRWPcE' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=ZPsKG89J7XrKOBhBRWPcE' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "One Platform — KNOuX — KNOuX",
+      "h1": "One Platform",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build-platform.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build#workspace",
+      "id": "build-workspace",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VLWk2J4jLgfQ7bV4IzVhU' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VLWk2J4jLgfQ7bV4IzVhU' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VLWk2J4jLgfQ7bV4IzVhU' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VLWk2J4jLgfQ7bV4IzVhU' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX — KNOuX",
+      "h1": "Welcome to KNOUX STORE",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build-workspace.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build/apps",
+      "id": "build-apps",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=VLWk2J4jLgfQ7bV4IzVhU' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lRDwjoe69vx7JMS98DJw_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Applications",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build-apps.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build/providers",
+      "id": "build-providers",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=lRDwjoe69vx7JMS98DJw_' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=NEwoZyo1JKWeDIbLEDKse' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": null,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build-providers.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build/ai/models",
+      "id": "build-ai-models",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=NEwoZyo1JKWeDIbLEDKse' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=NEwoZyo1JKWeDIbLEDKse' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=NEwoZyo1JKWeDIbLEDKse' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build-ai-models.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/build/deployments",
+      "id": "build-deployments",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Pl_exLDncuTh1B_5rEzXj' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Pl_exLDncuTh1B_5rEzXj' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Pl_exLDncuTh1B_5rEzXj' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=Pl_exLDncuTh1B_5rEzXj' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=DqepGyRK3Cw1jCFSEDhSw' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=DqepGyRK3Cw1jCFSEDhSw' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=DqepGyRK3Cw1jCFSEDhSw' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Deployments",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-build-deployments.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/wordpress",
+      "id": "wordpress",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=DqepGyRK3Cw1jCFSEDhSw' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=DqepGyRK3Cw1jCFSEDhSw' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-wordpress.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/wordpress#studio",
+      "id": "wordpress-studio",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-wordpress-studio.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/wordpress#plugins",
+      "id": "wordpress-plugins",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": null,
+      "title": "WordPress Ecosystem — KNOuX — KNOuX",
+      "h1": "01ARRIVAL EXPERIENCE",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-wordpress-plugins.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/growth",
+      "id": "growth",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=yqcEmr1LgeODadkE6Xlq0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gE4dT6hwBhQ9OvRjTtNCp' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gE4dT6hwBhQ9OvRjTtNCp' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Growth — KNOuX — KNOuX",
+      "h1": "Turn attention intoa clear next move.",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "error": "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+    },
+    {
+      "viewport": "360",
+      "route": "/command/campaigns",
+      "id": "command-campaigns",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gE4dT6hwBhQ9OvRjTtNCp' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gE4dT6hwBhQ9OvRjTtNCp' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gE4dT6hwBhQ9OvRjTtNCp' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=gE4dT6hwBhQ9OvRjTtNCp' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=IPhHIcc5yS_33Ac08CnX0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=IPhHIcc5yS_33Ac08CnX0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=IPhHIcc5yS_33Ac08CnX0' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Social Command Center — KNOuX",
+      "h1": "Campaign production",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-command-campaigns.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/creative",
+      "id": "creative",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=SqBWapzYuiO38NOf6uUSZ' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Creative — KNOuX — KNOuX",
+      "h1": "Systems thathold together.",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-creative.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/web",
+      "id": "web",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=SqBWapzYuiO38NOf6uUSZ' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=TMrYyDVtvYyu5-LS0ky9J' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Web Engineering — KNOuX — KNOuX",
+      "h1": "Systems, notpages.",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-web.png"
+    },
+    {
+      "viewport": "360",
+      "route": "/products",
+      "id": "products",
+      "console": [
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xce8P_grEgyDZTrnFMTbe' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3111/_next/hmr?id=xce8P_grEgyDZTrnFMTbe' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "status": 200,
+      "title": "Software Universe — KNOuX — KNOuX",
+      "h1": "The productuniverse.",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "overflow": 0,
+      "bodyScrollTop": 0,
+      "dialogOpen": null,
+      "brokenImages": [],
+      "screenshot": "qa/owner-curation/before/360-products.png"
+    }
+  ]
+}

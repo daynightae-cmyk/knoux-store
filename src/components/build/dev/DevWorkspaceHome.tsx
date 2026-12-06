@@ -9,6 +9,9 @@ import type { BuildIntent } from '@/lib/build/types';
 import type { EngineeringSession } from '@/lib/build/engineering-plan';
 import { compileBuildIntent, summariseIntent } from '@/lib/build/intent';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { BuildWorkspaceHeader } from '../workspace/BuildWorkspaceHeader';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { workspaceFacts } from './workspace-facts';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { ComposerModelPicker } from '../generator/ComposerModelPicker';
@@ -34,6 +37,14 @@ const INTENT_ICON_PATHS: Record<string, string> = {
   'DESKTOP APP': 'M3 5h18v11H3zM9 20h6M12 16v4',
   ANDROID: 'M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 9a5 5 0 0 1 10 0M4 10v5M20 10v5M9 19v2M15 19v2',
   'SYSTEM TOOL': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1',
+};
+
+/** The workspace modes, in the language of the site. */
+const VIEW_LABELS: Record<'build' | 'preview' | 'code' | 'registry', readonly [string, string]> = {
+  build: ['BUILD', 'بناء'],
+  preview: ['PREVIEW', 'معاينة'],
+  code: ['CODE', 'شفرة'],
+  registry: ['REGISTRY', 'السجل'],
 };
 
 function IntentIcon({ label }: { label: string }) {
@@ -270,6 +281,8 @@ export function DevWorkspaceHome() {
   const planPanel = useRef<HTMLElement>(null);
   const draft = draftOverride ?? state.intent?.rawInput ?? '';
   const facts = workspaceFacts(state);
+  const language = useSiteLanguage();
+  const translate = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
   const scope = generationCheckoutScope(state);
   const currentScope = useRef(scope);
   const [requests] = useState(createGenerationRequestLock);
@@ -357,13 +370,17 @@ export function DevWorkspaceHome() {
   }
 
   return <>
-    <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view}`} aria-label="Build workspace">
-      <header className="dev-stage-head">
-        <span className="dev-mini-label">KNOuX / ENGINEERING ENVIRONMENT</span>
-        <div className="dev-stage-views" role="group" aria-label="Workspace view">
-          {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-pressed={view === item} onClick={() => setView(item)}>{item.toUpperCase()}</button>)}
+    <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view}`} aria-label={translate('Build workspace', 'مساحة عمل البناء')}>
+      {/*
+        The workspace header is the reusable one, not a private one. The mode
+        controls go into its slot, so the identity, the modes and the measured
+        facts share one instrument bar and no surface has to restate them.
+      */}
+      <BuildWorkspaceHeader intentSummary={state.intent ? summariseIntent(state.intent) : null}>
+        <div className="dev-stage-views" role="group" aria-label={translate('Workspace view', 'عرض مساحة العمل')}>
+          {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-pressed={view === item} onClick={() => setView(item)}>{translate(VIEW_LABELS[item][0], VIEW_LABELS[item][1])}</button>)}
         </div>
-      </header>
+      </BuildWorkspaceHeader>
       <details className="dev-context-rail" open={view !== 'preview'}><summary><span>{state.project?.name ?? 'Project not connected'}</span><span>{state.git?.branch ?? 'No branch'}</span><span>{state.engineering.host?.name ?? 'Host unmeasured'}</span><span>{KNOUX_MODE_LABELS[state.ai.buildMode]}</span><span>{selection?.modelId ?? state.ai.modelId ?? 'Model per request'}</span><span>{state.ai.routingMode.toUpperCase()}</span><b>Context ↓</b></summary><dl className="dev-home-context"><div><dt>PROJECT / WORKTREE</dt><dd>{state.project?.root ?? 'NOT CONNECTED'}</dd></div><div><dt>HOST</dt><dd>{state.engineering.host?.kind ?? facts.environment}</dd></div><div><dt>PROVIDER</dt><dd>{facts.provider}</dd></div><div><dt>AGENT / TOOLS</dt><dd>Logical planning profile · provider planning only</dd></div></dl></details>
       {view === 'build' ? <div className="dev-universe">
         <div className="dev-universe__orbit" aria-hidden="true" />
