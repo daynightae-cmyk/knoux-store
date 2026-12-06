@@ -37,6 +37,43 @@ export const DEV_DESTINATIONS = [
   { label: 'Settings', href: '/build/settings', code: '13', icon: '⚙' },
 ] as const;
 
+type UtilityKind = 'launcher' | 'palette' | 'activity' | null;
+
+/**
+ * The one place the workspace decides which utility surface is open. It was a
+ * nested ternary in the shell's return; naming it keeps the shell a flat
+ * composition and gives the decision a single home.
+ */
+function UtilitySurface({ utility, onClose, onLaunch }: { utility: UtilityKind; onClose: () => void; onLaunch: () => void }) {
+  if (utility === 'launcher') return <Launcher onClose={onClose} />;
+  if (utility === 'palette') return <Palette onClose={onClose} onLaunch={onLaunch} />;
+  if (utility === 'activity') return <Activity onClose={onClose} />;
+  return null;
+}
+
+/**
+ * Traps Tab inside the open navigation drawer, closes it on Escape and restores
+ * focus to the toggle on teardown. Returns its own cleanup so the effect body
+ * stays one call.
+ */
+function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | null, onClose: () => void): () => void {
+  const controls = () => Array.from(rail?.querySelectorAll<HTMLElement>('a, button:not(:disabled)') ?? []);
+  controls()[0]?.focus();
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') { onClose(); event.preventDefault(); return; }
+    if (event.key !== 'Tab') return;
+    const items = controls();
+    const first = items[0];
+    const last = items.at(-1);
+    if (event.shiftKey && document.activeElement === first) { last?.focus(); event.preventDefault(); }
+    else if (!event.shiftKey && document.activeElement === last) { first?.focus(); event.preventDefault(); }
+  };
+  const onResize = () => { if (window.innerWidth > 1024) onClose(); };
+  document.addEventListener('keydown', onKey);
+  window.addEventListener('resize', onResize);
+  return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); toggle?.focus(); };
+}
+
 /**
  * The shell is mounted on every Build route.
  *
@@ -60,7 +97,7 @@ export function DevWorkspaceShell({
   const { state } = useBuildWorkspace();
   const facts = workspaceFacts(state, { registryCount });
   const [navOpen, setNavOpen] = useState(false);
-  const [utility, setUtility] = useState<'launcher' | 'palette' | 'activity' | null>(null);
+  const [utility, setUtility] = useState<UtilityKind>(null);
   const lastStage = useRef(state.engineering.stage);
   useEffect(() => {
     const stage = state.engineering.stage;
@@ -102,23 +139,7 @@ export function DevWorkspaceShell({
 
   useEffect(() => {
     if (!navOpen) return;
-    const rail = sidebar.current;
-    const toggle = menu.current;
-    const controls = () => Array.from(rail?.querySelectorAll<HTMLElement>('a, button:not(:disabled)') ?? []);
-    controls()[0]?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { setNavOpen(false); event.preventDefault(); }
-      if (event.key !== 'Tab') return;
-      const items = controls();
-      const first = items[0];
-      const last = items.at(-1);
-      if (event.shiftKey && document.activeElement === first) { last?.focus(); event.preventDefault(); }
-      else if (!event.shiftKey && document.activeElement === last) { first?.focus(); event.preventDefault(); }
-    };
-    const onResize = () => { if (window.innerWidth > 1024) setNavOpen(false); };
-    document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
-    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); toggle?.focus(); };
+    return armNavFocusTrap(sidebar.current, menu.current, () => setNavOpen(false));
   }, [navOpen]);
 
   const landing = pathname === '/build' || pathname === '/build/platform';
@@ -166,6 +187,6 @@ export function DevWorkspaceShell({
         </footer>
       </div>
     </div>
-    {utility === 'launcher' ? <Launcher onClose={() => setUtility(null)} /> : utility === 'palette' ? <Palette onClose={() => setUtility(null)} onLaunch={openLauncher} /> : utility === 'activity' ? <Activity onClose={() => setUtility(null)} /> : null}
+    <UtilitySurface utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
   </div>;
 }

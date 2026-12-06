@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import type { BuildWorkspaceState } from '@/lib/build/workspace-state';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
@@ -17,7 +18,86 @@ function HeadGlyph() {
   );
 }
 
-type Fact = { k: string; v: string; tone?: 'violet' | 'green' | 'amber' | 'red' | 'dim' };
+type Tone = 'violet' | 'green' | 'amber' | 'red' | 'dim';
+type Fact = { k: string; v: string; tone?: Tone };
+type Translate = (english: string, arabic: string) => string;
+
+/*
+ * Each fact is derived in its own small function. The header itself is then a
+ * flat list of reads with no branching, which keeps the component's cognitive
+ * complexity low without moving the honesty rules ("UNREAD", "UNDECLARED",
+ * "UNAVAILABLE") out of one readable place. No value here is invented: every
+ * one is a fetched fact or the explicit record of a missing one.
+ */
+
+function environmentFact(adapter: BuildWorkspaceState['adapter'], copy: Translate): Fact {
+  return {
+    k: copy('Environment', 'البيئة'),
+    v: adapter.environment.toUpperCase(),
+    tone: adapter.environment === 'production' ? 'violet' : 'green',
+  };
+}
+
+function projectFact(project: BuildWorkspaceState['project'], copy: Translate): Fact {
+  return { k: copy('Project', 'المشروع'), v: project?.name ?? 'UNREAD', tone: project ? undefined : 'amber' };
+}
+
+function frameworkFact(project: BuildWorkspaceState['project'], copy: Translate): Fact {
+  const framework = project?.framework ?? 'UNDECLARED';
+  return { k: copy('Framework', 'الإطار التقني'), v: framework, tone: project?.framework ? undefined : 'dim' };
+}
+
+function branchFact(git: BuildWorkspaceState['git'], copy: Translate): Fact {
+  const value = git?.branch ?? (git?.available === false ? 'NO .git' : 'UNREAD');
+  return { k: copy('Branch', 'الفرع'), v: value, tone: git?.branch ? 'green' : 'dim' };
+}
+
+function headFact(git: BuildWorkspaceState['git'], copy: Translate): Fact {
+  return {
+    k: copy('Head', 'آخر التزام'),
+    v: git?.headSha ? git.headSha.slice(0, 10) : 'UNREAD',
+    tone: git?.headSha ? undefined : 'dim',
+  };
+}
+
+function workingTreeFact(git: BuildWorkspaceState['git'], copy: Translate): Fact {
+  let value = 'UNKNOWN';
+  let tone: Tone = 'dim';
+  if (git?.available) {
+    value = git.dirty ? `${git.files.length} CHANGED` : 'CLEAN';
+    tone = git.dirty ? 'amber' : 'green';
+  }
+  return { k: copy('Working tree', 'شجرة العمل'), v: value, tone };
+}
+
+function runtimeFact(runtime: BuildWorkspaceState['runtime'], copy: Translate): Fact {
+  return {
+    k: copy('Runtime', 'بيئة التشغيل'),
+    v: runtime.status.toUpperCase(),
+    tone: runtime.status === 'running' ? 'green' : 'dim',
+  };
+}
+
+function senshialFact(ai: BuildWorkspaceState['ai'], copy: Translate): Fact {
+  return { k: copy('Senshial', 'سينشال'), v: ai.mode.toUpperCase(), tone: ai.mode === 'execute' ? 'amber' : 'violet' };
+}
+
+function routingFact(ai: BuildWorkspaceState['ai'], copy: Translate): Fact {
+  const resolved = ai.routing?.status === 'resolved';
+  const value = resolved
+    ? `${ai.routing?.providerId?.toUpperCase() ?? '—'} / ${(ai.routing?.modelId ?? '—').toUpperCase()}`
+    : 'UNAVAILABLE';
+  return { k: copy('Routing', 'التوجيه'), v: value, tone: resolved ? 'green' : 'dim' };
+}
+
+function configFact(environment: BuildWorkspaceState['environment'], copy: Translate): Fact {
+  const present = environment.signals.filter((signal) => signal.present).length;
+  return {
+    k: copy('Config', 'الإعدادات'),
+    v: `${present}/${environment.signals.length}`,
+    tone: environment.signals.some((signal) => signal.present) ? 'violet' : 'dim',
+  };
+}
 
 /**
  * The one reusable workspace header.
@@ -35,75 +115,20 @@ export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummar
   const { state } = useBuildWorkspace();
   const { adapter, project, git, ai, runtime, environment } = state;
   const language = useSiteLanguage();
-  const copy = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
+  const copy: Translate = (english, arabic) => resolveRouteCopy(language, english, arabic);
 
-  const facts: Fact[] = [];
-
-  facts.push({
-    k: copy('Environment', 'البيئة'),
-    v: adapter.environment.toUpperCase(),
-    tone: adapter.environment === 'production' ? 'violet' : 'green',
-  });
-
-  facts.push({
-    k: copy('Project', 'المشروع'),
-    v: project?.name ?? 'UNREAD',
-    tone: project ? undefined : 'amber',
-  });
-
-  facts.push({
-    k: copy('Framework', 'الإطار التقني'),
-    v: project?.framework ?? 'UNDECLARED',
-    tone: project?.framework ? undefined : 'dim',
-  });
-
-  facts.push({
-    k: copy('Branch', 'الفرع'),
-    v: git?.branch ?? (git?.available === false ? 'NO .git' : 'UNREAD'),
-    tone: git?.branch ? 'green' : 'dim',
-  });
-
-  facts.push({
-    k: copy('Head', 'آخر التزام'),
-    v: git?.headSha ? git.headSha.slice(0, 10) : 'UNREAD',
-    tone: git?.headSha ? undefined : 'dim',
-  });
-
-  facts.push({
-    k: copy('Working tree', 'شجرة العمل'),
-    v: git?.available
-      ? git.dirty
-        ? `${git.files.length} CHANGED`
-        : 'CLEAN'
-      : 'UNKNOWN',
-    tone: git?.dirty ? 'amber' : git?.available ? 'green' : 'dim',
-  });
-
-  facts.push({
-    k: copy('Runtime', 'بيئة التشغيل'),
-    v: runtime.status.toUpperCase(),
-    tone: runtime.status === 'running' ? 'green' : 'dim',
-  });
-
-  facts.push({
-    k: copy('Senshial', 'سينشال'),
-    v: ai.mode.toUpperCase(),
-    tone: ai.mode === 'execute' ? 'amber' : 'violet',
-  });
-
-  facts.push({
-    k: copy('Routing', 'التوجيه'),
-    v: ai.routing?.status === 'resolved'
-      ? `${ai.routing.providerId?.toUpperCase() ?? '—'} / ${(ai.routing.modelId ?? '—').toUpperCase()}`
-      : 'UNAVAILABLE',
-    tone: ai.routing?.status === 'resolved' ? 'green' : 'dim',
-  });
-
-  facts.push({
-    k: copy('Config', 'الإعدادات'),
-    v: `${environment.signals.filter((signal) => signal.present).length}/${environment.signals.length}`,
-    tone: environment.signals.some((signal) => signal.present) ? 'violet' : 'dim',
-  });
+  const facts: Fact[] = [
+    environmentFact(adapter, copy),
+    projectFact(project, copy),
+    frameworkFact(project, copy),
+    branchFact(git, copy),
+    headFact(git, copy),
+    workingTreeFact(git, copy),
+    runtimeFact(runtime, copy),
+    senshialFact(ai, copy),
+    routingFact(ai, copy),
+    configFact(environment, copy),
+  ];
 
   return (
     <header className="bo-head">
