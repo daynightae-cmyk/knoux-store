@@ -1,0 +1,704 @@
+{
+  "kind": "live capture of the Build command rails and the router orbital ring, granted workspace",
+  "workspaceMode": "KNOUX_BUILD_PUBLIC=1 (documented anonymous-demo opt-out)",
+  "notClaimed": "Provider credentials are absent on this host: providers show their real configured/absent state, never a ready fleet.",
+  "head": "328f5217be3bda26dd83ff148981dfec12296101",
+  "buildId": "QI6IGrI9EMtbEt3tlBiRd",
+  "provenance": {
+    "pid": 2756,
+    "startedAt": "2026-12-06T21:51:35.898Z",
+    "root": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement",
+    "port": 4517,
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "entry": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement\\node_modules\\next\\dist\\bin\\next",
+    "head": "328f5217be3bda26dd83ff148981dfec12296101",
+    "observed": {
+      "pid": 2756,
+      "startedAt": "2026-12-06T21:51:35.9035380Z",
+      "commandLine": "\"C:\\Program Files\\nodejs\\node.exe\" \"K:\\Knoux Projects\\_Integration\\knoux-store-refinement\\node_modules\\next\\dist\\bin\\next\" start -H 127.0.0.1 -p 4517",
+      "owner": 2756
+    }
+  },
+  "records": [
+    {
+      "route": "/build",
+      "label": "landing-rails",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "Read-only production checkout"
+                },
+                {
+                  "label": "Environment",
+                  "value": "PRODUCTION"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "MOUNTED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "RUNNING"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "knoux-digital-headquarters"
+                },
+                {
+                  "label": "Root",
+                  "value": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement"
+                },
+                {
+                  "label": "Framework",
+                  "value": "next@^16.4.6"
+                },
+                {
+                  "label": "Branch",
+                  "value": "feat/knoux-remaining-refinement"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "328f521"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "UNCOMMITTED"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "OpenAI · UNCONFIGURED"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "3/15"
+                },
+                {
+                  "label": "OpenAI",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Anthropic",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Google Gemini",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "OpenRouter",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Groq",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Mistral",
+                  "value": "UNCONFIGURED"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "orbit": null
+      }
+    },
+    {
+      "route": "/build",
+      "label": "landing-rails",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "Read-only production checkout"
+                },
+                {
+                  "label": "Environment",
+                  "value": "PRODUCTION"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "MOUNTED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "RUNNING"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "knoux-digital-headquarters"
+                },
+                {
+                  "label": "Root",
+                  "value": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement"
+                },
+                {
+                  "label": "Framework",
+                  "value": "next@^16.4.6"
+                },
+                {
+                  "label": "Branch",
+                  "value": "feat/knoux-remaining-refinement"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "328f521"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "UNCOMMITTED"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "flex",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "OpenAI · UNCONFIGURED"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "3/15"
+                },
+                {
+                  "label": "OpenAI",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Anthropic",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Google Gemini",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "OpenRouter",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Groq",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Mistral",
+                  "value": "UNCONFIGURED"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "orbit": null
+      }
+    },
+    {
+      "route": "/build",
+      "label": "landing-rails",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Status",
+              "rows": [
+                {
+                  "label": "Engine",
+                  "value": "Read-only production checkout"
+                },
+                {
+                  "label": "Environment",
+                  "value": "PRODUCTION"
+                },
+                {
+                  "label": "Workspace",
+                  "value": "MOUNTED"
+                },
+                {
+                  "label": "Runtime",
+                  "value": "RUNNING"
+                }
+              ]
+            },
+            {
+              "title": "Active Project",
+              "rows": [
+                {
+                  "label": "Name",
+                  "value": "knoux-digital-headquarters"
+                },
+                {
+                  "label": "Root",
+                  "value": "K:\\Knoux Projects\\_Integration\\knoux-store-refinement"
+                },
+                {
+                  "label": "Framework",
+                  "value": "next@^16.4.6"
+                },
+                {
+                  "label": "Branch",
+                  "value": "feat/knoux-remaining-refinement"
+                },
+                {
+                  "label": "HEAD",
+                  "value": "328f521"
+                },
+                {
+                  "label": "Working tree",
+                  "value": "UNCOMMITTED"
+                },
+                {
+                  "label": "Registry",
+                  "value": "7 PRODUCTS"
+                }
+              ]
+            }
+          ]
+        },
+        "right": {
+          "display": "none",
+          "cards": [
+            {
+              "title": "Build Pipeline",
+              "rows": [
+                {
+                  "label": "Stage",
+                  "value": "LISTENING"
+                },
+                {
+                  "label": "Plan",
+                  "value": "NO PLAN"
+                },
+                {
+                  "label": "Route",
+                  "value": "OpenAI · UNCONFIGURED"
+                },
+                {
+                  "label": "Verification",
+                  "value": "VERIFICATION NOT RUN"
+                }
+              ]
+            },
+            {
+              "title": "Providers",
+              "rows": [
+                {
+                  "label": "Configured",
+                  "value": "3/15"
+                },
+                {
+                  "label": "OpenAI",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Anthropic",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Google Gemini",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "OpenRouter",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Groq",
+                  "value": "UNCONFIGURED"
+                },
+                {
+                  "label": "Mistral",
+                  "value": "UNCONFIGURED"
+                }
+              ]
+            },
+            {
+              "title": "Agents",
+              "rows": [
+                {
+                  "label": "Default agent",
+                  "value": "NONE SELECTED"
+                },
+                {
+                  "label": "Build mode",
+                  "value": "PRO"
+                },
+                {
+                  "label": "Task mode",
+                  "value": "ASK"
+                },
+                {
+                  "label": "Execution",
+                  "value": "DEFAULT"
+                }
+              ]
+            }
+          ]
+        },
+        "orbit": null
+      }
+    },
+    {
+      "route": "/build/ai/router",
+      "label": "router-orbit",
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": null,
+        "right": null,
+        "orbit": {
+          "label": "Provider ring: 3 of 15 providers configured, around the AUTO router.",
+          "display": "block",
+          "nodes": [
+            {
+              "text": "Ollama",
+              "tone": "configured"
+            },
+            {
+              "text": "LM Studio",
+              "tone": "configured"
+            },
+            {
+              "text": "NVIDIA NIM",
+              "tone": "configured"
+            },
+            {
+              "text": "OpenAI",
+              "tone": "absent"
+            },
+            {
+              "text": "Anthropic",
+              "tone": "absent"
+            },
+            {
+              "text": "Google Gemini",
+              "tone": "absent"
+            },
+            {
+              "text": "ROUTERAUTO",
+              "tone": null
+            }
+          ],
+          "spokes": [
+            "configured",
+            "configured",
+            "configured",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      }
+    },
+    {
+      "route": "/build/ai/router",
+      "label": "router-orbit",
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": null,
+        "right": null,
+        "orbit": {
+          "label": "Provider ring: 3 of 15 providers configured, around the AUTO router.",
+          "display": "block",
+          "nodes": [
+            {
+              "text": "Ollama",
+              "tone": "configured"
+            },
+            {
+              "text": "LM Studio",
+              "tone": "configured"
+            },
+            {
+              "text": "NVIDIA NIM",
+              "tone": "configured"
+            },
+            {
+              "text": "OpenAI",
+              "tone": "absent"
+            },
+            {
+              "text": "Anthropic",
+              "tone": "absent"
+            },
+            {
+              "text": "Google Gemini",
+              "tone": "absent"
+            },
+            {
+              "text": "ROUTERAUTO",
+              "tone": null
+            }
+          ],
+          "spokes": [
+            "configured",
+            "configured",
+            "configured",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      }
+    },
+    {
+      "route": "/build/ai/router",
+      "label": "router-orbit",
+      "width": 1024,
+      "height": 768,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": null,
+        "right": null,
+        "orbit": {
+          "label": "Provider ring: 3 of 15 providers configured, around the AUTO router.",
+          "display": "block",
+          "nodes": [
+            {
+              "text": "Ollama",
+              "tone": "configured"
+            },
+            {
+              "text": "LM Studio",
+              "tone": "configured"
+            },
+            {
+              "text": "NVIDIA NIM",
+              "tone": "configured"
+            },
+            {
+              "text": "OpenAI",
+              "tone": "absent"
+            },
+            {
+              "text": "Anthropic",
+              "tone": "absent"
+            },
+            {
+              "text": "Google Gemini",
+              "tone": "absent"
+            },
+            {
+              "text": "ROUTERAUTO",
+              "tone": null
+            }
+          ],
+          "spokes": [
+            "configured",
+            "configured",
+            "configured",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      }
+    },
+    {
+      "route": "/build/ai/router",
+      "label": "router-orbit",
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "errors": [],
+      "reading": {
+        "overflow": 0,
+        "h1Count": 1,
+        "left": null,
+        "right": null,
+        "orbit": {
+          "label": "Provider ring: 3 of 15 providers configured, around the AUTO router.",
+          "display": "none",
+          "nodes": [
+            {
+              "text": "Ollama",
+              "tone": "configured"
+            },
+            {
+              "text": "LM Studio",
+              "tone": "configured"
+            },
+            {
+              "text": "NVIDIA NIM",
+              "tone": "configured"
+            },
+            {
+              "text": "OpenAI",
+              "tone": "absent"
+            },
+            {
+              "text": "Anthropic",
+              "tone": "absent"
+            },
+            {
+              "text": "Google Gemini",
+              "tone": "absent"
+            },
+            {
+              "text": "ROUTERAUTO",
+              "tone": null
+            }
+          ],
+          "spokes": [
+            "configured",
+            "configured",
+            "configured",
+            "absent",
+            "absent",
+            "absent"
+          ]
+        }
+      }
+    }
+  ]
+}

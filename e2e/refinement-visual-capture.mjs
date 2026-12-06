@@ -37,8 +37,26 @@ try {
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
+      /**
+       * Wait for the workspace facts to arrive rather than for a stopwatch.
+       * `/project` walks the checkout and `/environment` reads the host, so a
+       * fixed delay records whatever happened to be on screen when it elapsed
+       * — on a cold server that is the initial placeholder, and the frame then
+       * documents a refused workspace that was never refused. Each route waits
+       * for the very thing it is capturing to become true.
+       */
       const response = await page.goto(`${server.base}${route}`, { waitUntil: 'load' });
-      await page.waitForTimeout(2500);
+      await page.waitForFunction((name) => {
+        if (name === 'landing-rails') {
+          const section = document.querySelector('section[aria-label="Build status"]');
+          const first = section?.querySelectorAll('article')[0];
+          const row = first?.querySelectorAll('div > div')[0];
+          const value = (row?.children[1]?.textContent ?? '').trim();
+          return Boolean(value) && value !== 'ADAPTER STATE UNKNOWN';
+        }
+        return /providers configured/.test(document.querySelector('figure[aria-label]')?.getAttribute('aria-label') ?? '');
+      }, label, { timeout: 60000 });
+      await page.waitForTimeout(400);
 
       const reading = await page.evaluate(() => {
         const readCards = (railLabel) => {
@@ -81,6 +99,17 @@ try {
 
       if (response.status() !== 200 || errors.length || reading.overflow > 1) {
         throw new Error(`Capture failed for ${label} at ${width}x${height}`);
+      }
+      /**
+       * A refused workspace is a real state, but it is not what this capture is
+       * for: it would record a blank instrument and call it evidence of the
+       * instrument working. Refuse to write that frame.
+       */
+      if (!/providers configured/.test(reading.orbit?.label ?? '') && label === 'router-orbit') {
+        throw new Error(`The provider registry never reached the ring at ${width}x${height}: ${reading.orbit?.label}`);
+      }
+      if (width >= 1280 && reading.left?.cards?.[0]?.rows?.[0]?.value === 'ADAPTER STATE UNKNOWN') {
+        throw new Error(`The workspace facts never reached the rails at ${width}x${height}`);
       }
     }
   }
