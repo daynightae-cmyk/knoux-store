@@ -105,6 +105,10 @@ export function DevWorkspaceShell({
   }, [navOpen]);
 
   const landing = pathname === '/build' || pathname === '/build/platform';
+  // Reference breadcrumb: operational surfaces read `KNOUX / ENGINEERING
+  // ENVIRONMENT`; the router keeps its own `KN / DEV` crumb. The active page
+  // label stays in the top bar's mini-label, so it is not repeated here.
+  const crumb = pathname === '/build/ai/router' ? 'KN / DEV' : 'KNOUX / ENGINEERING ENVIRONMENT';
   // The Provider page paints its own cosmic constellation field, so the shell's
   // shared particle mark rests there. Rendering both put a second animated mark
   // behind the constellation. The mark stays mounted (its own loop reports the
@@ -133,7 +137,7 @@ export function DevWorkspaceShell({
         <LivingMark />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content">
-          <div className="dev-crumb"><span>KN / DEV</span> / {current?.label ?? 'Workspace'}<span className="dev-crumb__right">{facts.environment}</span></div>
+          <div className="dev-crumb"><span>{crumb}</span><span className="dev-crumb__right">{facts.environment}</span></div>
           {children}
         </main>
         <footer className="dev-status-rail" aria-label="Workspace status">
