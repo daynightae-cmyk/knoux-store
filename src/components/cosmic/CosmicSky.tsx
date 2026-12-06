@@ -432,7 +432,12 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     window.addEventListener('pointermove', follow, { passive: true });
     document.documentElement.addEventListener('pointerleave', settle);
     const stopAmbient = onAmbientLevel((next) => {
+      // A still sky is the same image at every ambient level: the level only
+      // chooses an animation cadence. Repainting for it would break the one
+      // promise reduced motion makes — that the atmosphere is not moving.
+      if (next === level) return;
       level = next;
+      if (reduced || motion.matches) return;
       refresh();
     });
     resize();

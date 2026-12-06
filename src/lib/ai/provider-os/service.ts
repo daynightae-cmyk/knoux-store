@@ -5,7 +5,7 @@ import { ScopedProviderSecretStore } from './secret-store';
 import { providerDefinitions, credentialVariable } from './definitions';
 import { agentInventory } from './agent-inventory';
 import { AGENT_PERMISSIONS, type AuthSource, type Binding, type ProviderDefinition, type ProviderProfile, type ProviderWorkspaceSnapshot } from './types';
-import { EMPTY_CONNECTION, defaultPermissions, validIdentifier, validName } from './policy';
+import { EMPTY_CONNECTION, defaultPermissions, validIdentifier, validName, validSecret } from './policy';
 import { endpointSyntax } from './endpoint';
 import { scopedRuntime, environmentContext } from './request-runtime';
 import { withProviderRuntime, providerModelAllowed } from './runtime-context';
@@ -133,6 +133,10 @@ export class ProviderService {
             }
             return;
         }
+        if (action === 'CONNECT_PROVIDER') {
+            await this.connectProvider(input);
+            return;
+        }
         if (action === 'PROFILE_CREATE') {
             const definition = await this.definition(input.providerId), now = new Date().toISOString(), id = randomUUID();
             const profile: ProviderProfile = { id, ownerId: this.repository.ownerId, workspaceId: this.repository.workspaceId, providerId: definition.id, name: name(input.name), enabled: true, active: false, auth: await this.auth(input.auth, definition), permissions: defaultPermissions(), cli: definition.class === 'CODING_AGENT' ? { source: 'PATH', binaryReference: null, arguments: { model: null, profile: null, workingDirectoryReference: null }, role: 'PRIMARY', autoSwitch: false } : null, bindings: { mcp: [], plugins: [], skills: [] }, routing: { automatic: true, modelAllowlist: [], monthlySpendLimit: null }, connection: { ...EMPTY_CONNECTION }, models: [], discoveredAt: null, version: 1, createdAt: now, updatedAt: now };
@@ -238,6 +242,86 @@ export class ProviderService {
             next.cli = { source: cli.source as 'PATH' | 'BUNDLED' | 'CUSTOM', binaryReference: agent.binary, arguments: { model: argument(args.model), profile: argument(args.profile), workingDirectoryReference: argument(args.workingDirectoryReference) }, role: cli.role as 'PRIMARY' | 'REVIEW' | 'FALLBACK', autoSwitch: boolean(cli.autoSwitch) };
         }
         await this.repository.command('PROFILE_UPDATE', { id: profile.id, version: expected, profile: next });
+    }
+    /**
+     * One explicit customer action: store or reuse a provider key, bind it to a
+     * scoped profile, activate that profile and measure authentication plus
+     * model discovery. The key never leaves the server and no connection fact
+     * is written before the provider answers.
+     */
+    private async connectProvider(input: Input): Promise<void> {
+        const definition = await this.definition(input.providerId);
+        if (definition.class !== 'INTELLIGENCE' || !definition.authModes.includes('API_KEY'))
+            throw new ProviderInputError('This provider does not accept an API-key connection.');
+        if (!credentialVariable(definition))
+            throw new ProviderInputError('This provider has no server credential binding.', 409);
+        const secret = typeof input.secret === 'string' ? input.secret : null;
+        if (secret !== null && !validSecret(secret))
+            throw new ProviderInputError('Provide a valid API key without surrounding whitespace or line breaks.');
+        const requested = input.credentialId == null ? null : identity(input.credentialId);
+        let credentialId: string;
+        if (requested) {
+            const row = await this.repository.credentialRow(requested);
+            if (!row || row.provider_id !== definition.id || row.revoked_at)
+                throw new ProviderInputError('Credential binding is unavailable in this workspace.', 403);
+            if (secret !== null) {
+                if (row.name.includes(secret))
+                    throw new ProviderInputError('Keep secret values out of credential names.');
+                await this.store.replace(requested, row.revision, secret, false);
+            }
+            credentialId = requested;
+        }
+        else if (secret !== null) {
+            const label = name(input.name ?? `${definition.name} key`);
+            if (label.includes(secret))
+                throw new ProviderInputError('Keep secret values out of credential names.');
+            credentialId = await this.store.create(definition.id, label, secret);
+        }
+        else {
+            const saved = (await this.repository.credentials([])).find(item => item.providerId === definition.id && item.configured);
+            if (!saved)
+                throw new ProviderInputError('Paste a provider API key to connect.');
+            credentialId = saved.id;
+        }
+        const owned = (await this.repository.profiles()).filter(item => item.providerId === definition.id);
+        let profileId: string;
+        if (owned.length) {
+            const current = owned.find(item => item.active) ?? owned[0];
+            const next: ProviderProfile = {
+                ...current,
+                enabled: true,
+                auth: { mode: 'VAULT_SECRET', credentialId },
+                connection: { ...EMPTY_CONNECTION },
+                models: [],
+                discoveredAt: null,
+            };
+            delete next.providerUsage;
+            delete next.providerLimits;
+            delete next.lastLiveTest;
+            await this.repository.command('PROFILE_UPDATE', { id: current.id, version: current.version, profile: next });
+            profileId = current.id;
+            if (!current.active)
+                await this.repository.command('PROFILE_SWITCH', { id: current.id, version: current.version + 1 });
+        }
+        else {
+            profileId = randomUUID();
+            const now = new Date().toISOString();
+            const profile: ProviderProfile = {
+                id: profileId, ownerId: this.repository.ownerId, workspaceId: this.repository.workspaceId,
+                providerId: definition.id, name: name(input.profileName ?? `${definition.name} connection`),
+                enabled: true, active: false, auth: { mode: 'VAULT_SECRET', credentialId },
+                permissions: defaultPermissions(), cli: null, bindings: { mcp: [], plugins: [], skills: [] },
+                routing: { automatic: true, modelAllowlist: [], monthlySpendLimit: null },
+                connection: { ...EMPTY_CONNECTION }, models: [], discoveredAt: null,
+                version: 1, createdAt: now, updatedAt: now,
+            };
+            await this.repository.command('PROFILE_CREATE', { id: profileId, profile });
+            await this.repository.command('PROFILE_SWITCH', { id: profileId, version: 1 });
+        }
+        const connected = await this.repository.profile(profileId);
+        if (!connected)
+            throw new ProviderStorageError('BLOCKED');
+        await this.testConnection(connected);
     }
     private async testConnection(profile: ProviderProfile): Promise<void> {
         const context = await scopedRuntime(this.repository, [profile], this.operator, this.env, profile.id);

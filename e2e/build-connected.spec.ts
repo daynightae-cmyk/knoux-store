@@ -52,7 +52,11 @@ test('launcher, command palette and integration controls expose exact blockers w
   await page.getByRole('group',{name:'Provider class'}).getByRole('button',{name:'Intelligence',exact:true}).click();
   await page.getByRole('navigation',{name:'Provider registry'}).getByRole('button',{name:/^OpenAI\b/}).click();
   await page.getByRole('navigation',{name:'OpenAI sections'}).getByRole('button',{name:'Credentials',exact:true}).click();
-  await expect(page.getByRole('button',{name:'SAVE API KEY'})).toBeEnabled();
+  // A key is one explicit action now, so the same control stays disabled until
+  // there is something to connect, then submits the key itself.
+  await expect(page.getByRole('button',{name:'SAVE KEY & CONNECT'})).toBeDisabled();
+  await page.getByLabel('Secret key').fill('TEST_ONLY_SENTINEL_NOT_SUBMITTED');
+  await expect(page.getByRole('button',{name:'SAVE KEY & CONNECT'})).toBeEnabled();
   await expect(page.getByLabel('Secret key')).toBeEnabled();
   await expect(page.getByRole('button',{name:'Add profile +'})).toBeDisabled();
   const audit = await new AxeBuilder({ page }).include('.dev-cinematic').analyze(); expect(audit.violations).toEqual([]);

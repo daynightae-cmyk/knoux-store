@@ -109,7 +109,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 103,
+    "line": 104,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={family === 'all'} onClick={() => setFamily('all')}>All apps</button>",
     "status": "enabled",
@@ -127,7 +127,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 105,
+    "line": 106,
     "tag": "button",
     "label": "<button key={item} type=\"button\" aria-pressed={family === item} onClick={() => setFamily(item)}> <span aria-hidden=\"true\">{FAMILY_ICONS[item] ?? '◇'}</span>{item} </button>",
     "status": "enabled",
@@ -145,7 +145,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 114,
+    "line": 115,
     "tag": "input",
     "label": "<div className={styles.search}> <span aria-hidden=\"true\">⌕</span> <label className=\"dev-visually-hidden\" htmlFor=\"dev-app-search\">Search apps, capabilities, or keywords</label> <in",
     "status": "enabled",
@@ -163,7 +163,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 117,
+    "line": 118,
     "tag": "button",
     "label": "\"Grid view\"",
     "status": "enabled",
@@ -181,7 +181,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 120,
+    "line": 121,
     "tag": "button",
     "label": "\"List view\"",
     "status": "enabled",
@@ -199,16 +199,16 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 128,
+    "line": 132,
     "tag": "summary",
-    "label": "<summary>Workspace tools</summary>",
+    "label": "<summary>Application hub</summary>",
     "status": "enabled",
     "enabled": true,
     "blocked": false,
     "blocker": null,
     "handler": "native disclosure",
     "destination": null,
-    "capability": "local-tools",
+    "capability": "generic-ui",
     "data source": "source declaration + build state reducer / runtime route",
     "auth requirement": "none",
     "verification evidence": "static source declaration; runtime state not evaluated",
@@ -217,7 +217,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 152,
+    "line": 156,
     "tag": "Link",
     "label": "<Link key={tool.href} href={tool.href} className={styles.station} style={{ insetInlineStart: `${tool.x}%`, top: `${tool.y}%`, animationDelay: `${index * 70}ms` }}> <span className=",
     "status": "enabled",
@@ -235,7 +235,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 175,
+    "line": 179,
     "tag": "button",
     "label": "<button type=\"button\" key={product.id} className={styles.productCard} aria-pressed={selected.id === product.id} onClick={() => { setSelectedId(product.id); setTab('overview'); }}> ",
     "status": "enabled",
@@ -253,7 +253,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 186,
+    "line": 190,
     "tag": "button",
     "label": "<button type=\"button\" key={product.id} className={selected.id === product.id ? 'dev-list--selected' : ''} onClick={() => { setSelectedId(product.id); setTab('overview'); }}> <span>",
     "status": "enabled",
@@ -271,7 +271,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 201,
+    "line": 205,
     "tag": "button",
     "label": "<button type=\"button\" key={project.path} onClick={() => dispatch({ type: 'project/activate', path: project.path, name: project.name })}>{project.name} · {project.path}</button>",
     "status": "enabled",
@@ -289,7 +289,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 204,
+    "line": 208,
     "tag": "Link",
     "label": "<Link href=\"/build/pipeline\">Inspect build activity ↗</Link>",
     "status": "enabled",
@@ -307,7 +307,7 @@
   },
   {
     "file": "src/components/build/dev/AppsPage.tsx",
-    "line": 204,
+    "line": 208,
     "tag": "Link",
     "label": "<Link href=\"/build/deployments\">Inspect deployments ↗</Link>",
     "status": "enabled",
@@ -325,7 +325,7 @@
   },
   {
     "file": "src/components/build/dev/BuildEntryGate.tsx",
-    "line": 169,
+    "line": 176,
     "tag": "input",
     "label": "<div className=\"dev-entry__field\"> <input id=\"dev-entry-input\" ref={inputRef} value={value} onChange={(event) => setValue(event.target.value)} placeholder=\"Describe your intent…\" a",
     "status": "conditional",
@@ -343,7 +343,7 @@
   },
   {
     "file": "src/components/build/dev/BuildEntryGate.tsx",
-    "line": 180,
+    "line": 187,
     "tag": "button",
     "label": "<button type=\"submit\" className=\"dev-btn dev-btn--primary\" disabled={settled} aria-disabled={settled || !value.trim()}> Enter workspace </button>",
     "status": "conditional",
@@ -361,7 +361,7 @@
   },
   {
     "file": "src/components/build/dev/BuildEntryGate.tsx",
-    "line": 187,
+    "line": 194,
     "tag": "button",
     "label": "<button key={item.label} type=\"button\" disabled={settled} onClick={() => { setValue(item.prompt); inputRef.current?.focus(); }} > {item.label} </button>",
     "status": "conditional",
@@ -502,186 +502,6 @@
     "verification evidence": "static source declaration; runtime state not evaluated",
     "disabled": null,
     "type": "\"button\""
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 208,
-    "tag": "a",
-    "label": "<a href={onEnter ? '#workspace' : '/build/pipeline'} className={`${s.node} ${s.build}`} onClick={enter}> <span className={s.nodeIcon} aria-hidden=\"true\"><NodeIcon id=\"build\" /></sp",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": "{enter}",
-    "destination": "{onEnter ? '#workspace' : '/build/pipeline'}",
-    "capability": "workspace",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 241,
-    "tag": "Link",
-    "label": "\"KNOuX Store home\"",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/\"",
-    "capability": "generic-ui",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 246,
-    "tag": "Link",
-    "label": "<Link href=\"/build/platform\">One Platform</Link>",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build/platform\"",
-    "capability": "generic-ui",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 247,
-    "tag": "Link",
-    "label": "<Link href=\"/build/pipeline\">Verification pipeline</Link>",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build/pipeline\"",
-    "capability": "build-verify",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 289,
-    "tag": "a",
-    "label": "\"KNOuX STORE — enter the engineering workspace\"",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": "{enter}",
-    "destination": "\"#workspace\"",
-    "capability": "workspace",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 294,
-    "tag": "Link",
-    "label": "\"KNOuX STORE - open the Build welcome page\"",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build\"",
-    "capability": "generic-ui",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 302,
-    "tag": "Link",
-    "label": "<Link href=\"/build/providers\" className={`${s.node} ${s.providers}`}> <span className={s.nodeIcon} aria-hidden=\"true\"><NodeIcon id=\"providers\" /></span> <span>Providers</span> <spa",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build/providers\"",
-    "capability": "providers",
-    "data source": "source declaration",
-    "auth requirement": "provider credential + trusted adapter configuration required",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 307,
-    "tag": "Link",
-    "label": "<Link href=\"/build/ai/models\" className={`${s.node} ${s.models}`}> <span className={s.nodeIcon} aria-hidden=\"true\"><NodeIcon id=\"models\" /></span> <span>Models</span> <span classNa",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build/ai/models\"",
-    "capability": "generic-ui",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 312,
-    "tag": "Link",
-    "label": "<Link href=\"/build/terminal\" className={`${s.node} ${s.terminal}`}> <span className={s.nodeIcon} aria-hidden=\"true\"><NodeIcon id=\"terminal\" /></span> <span>Terminal</span> <span cl",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build/terminal\"",
-    "capability": "generic-ui",
-    "data source": "source declaration",
-    "auth requirement": "none",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
-  },
-  {
-    "file": "src/components/build/dev/BuildWelcomePage.tsx",
-    "line": 317,
-    "tag": "Link",
-    "label": "<Link href=\"/build/deployments\" className={`${s.node} ${s.deployments}`}> <span className={s.nodeIcon} aria-hidden=\"true\"><NodeIcon id=\"deployments\" /></span> <span>Deployments</sp",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": null,
-    "destination": "\"/build/deployments\"",
-    "capability": "deployments",
-    "data source": "source declaration",
-    "auth requirement": "proper Vercel API credentials + adapter",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": null
   },
   {
     "file": "src/components/build/dev/DeploymentsPage.tsx",
@@ -901,7 +721,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 364,
+    "line": 409,
     "tag": "button",
     "label": "<button key={item} type=\"button\" aria-pressed={view === item} onClick={() => setView(item)}>{item.toUpperCase()}</button>",
     "status": "enabled",
@@ -919,7 +739,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 367,
+    "line": 412,
     "tag": "summary",
     "label": "<summary><span>{state.project?.name ?? 'Project not connected'}</span><span>{state.git?.branch ?? 'No branch'}</span><span>{state.engineering.host?.name ?? 'Host unmeasured'}</span",
     "status": "enabled",
@@ -937,7 +757,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 382,
+    "line": 426,
     "tag": "Link",
     "label": "<Link href=\"/build/pipeline\" className=\"dev-welcome-pill dev-welcome-pill--build\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 9 5-9 5-9-5Z M3 13l9 5 9-5 M3 17l9 5 9-",
     "status": "enabled",
@@ -955,7 +775,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 383,
+    "line": 427,
     "tag": "Link",
     "label": "<Link href=\"/build/providers\" className=\"dev-welcome-pill dev-welcome-pill--providers\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0Z M",
     "status": "enabled",
@@ -973,7 +793,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 384,
+    "line": 428,
     "tag": "Link",
     "label": "<Link href=\"/build/ai/models\" className=\"dev-welcome-pill dev-welcome-pill--models\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 3 9 5-9 5-9-5Z M3 13l9 5 9-5 M3 17l9 5 ",
     "status": "enabled",
@@ -991,7 +811,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 385,
+    "line": 429,
     "tag": "Link",
     "label": "<Link href=\"/build/terminal\" className=\"dev-welcome-pill dev-welcome-pill--terminal\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6l5 6-5 6M12 18h8\" /></svg>Terminal</Li",
     "status": "enabled",
@@ -1009,7 +829,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 386,
+    "line": 430,
     "tag": "Link",
     "label": "<Link href=\"/build/deployments\" className=\"dev-welcome-pill dev-welcome-pill--deployments\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 2c4 2 6 6 6 10l-3 3h-6l-3-3c0-4 ",
     "status": "enabled",
@@ -1027,7 +847,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 395,
+    "line": 439,
     "tag": "button",
     "label": "<button key={mode} type=\"button\" className=\"dev-knoux-mode\" data-mode={mode} aria-pressed={state.ai.buildMode === mode} disabled={planning} onClick={() => dispatch({ type: 'ai/buil",
     "status": "conditional",
@@ -1045,7 +865,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 403,
+    "line": 467,
     "tag": "textarea",
     "label": "<form className=\"dev-floating-compose\" onSubmit={(event) => void compile(event)}> <label className=\"dev-visually-hidden\" htmlFor=\"dev-intent-input\">Describe what you want to build<",
     "status": "conditional",
@@ -1063,7 +883,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 405,
+    "line": 469,
     "tag": "button",
     "label": "<button type=\"button\" className=\"dev-neon-btn dev-neon-btn--ghost\" onClick={() => setView('preview')}>PREVIEW</button>",
     "status": "enabled",
@@ -1081,7 +901,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 405,
+    "line": 469,
     "tag": "Link",
     "label": "<Link href=\"/build/pipeline\" className=\"dev-neon-btn dev-neon-btn--ghost\">VERIFY ↗</Link>",
     "status": "enabled",
@@ -1099,7 +919,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 406,
+    "line": 470,
     "tag": "button",
     "label": "<button type=\"button\" className={previewStyles.cancelButton} onClick={cancelPlanning}>Cancel planning</button>",
     "status": "enabled",
@@ -1117,7 +937,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 406,
+    "line": 470,
     "tag": "Link",
     "label": "\"Open project files\"",
     "status": "enabled",
@@ -1135,7 +955,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 406,
+    "line": 470,
     "tag": "Link",
     "label": "\"Open terminal\"",
     "status": "enabled",
@@ -1153,7 +973,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 406,
+    "line": 470,
     "tag": "button",
     "label": "\"Generate engineering plan\"",
     "status": "conditional",
@@ -1171,7 +991,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 411,
+    "line": 475,
     "tag": "button",
     "label": "<button type=\"button\" key={item.label} className=\"dev-card dev-card--interactive dev-quick-card\" onClick={() => { setDraftOverride(item.prompt); input.current?.focus(); }}><span cl",
     "status": "enabled",
@@ -1189,7 +1009,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 415,
+    "line": 479,
     "tag": "summary",
     "label": "<summary>Routing and fallback evidence</summary>",
     "status": "enabled",
@@ -1207,7 +1027,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 416,
+    "line": 480,
     "tag": "summary",
     "label": "<summary>Provider text received · {characters.toLocaleString()} characters · unvalidated</summary>",
     "status": "enabled",
@@ -1225,9 +1045,9 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 419,
+    "line": 483,
     "tag": "button",
-    "label": "<button type=\"button\" onClick={() => setView('registry')}>EXPLORE {facts.registryCount} PRODUCTS ↗</button>",
+    "label": "<button type=\"button\" onClick={() => setView('registry')}>{facts.registryCount === null ? 'EXPLORE THE REGISTRY ↗' : `EXPLORE ${facts.registryCount} PRODUCTS ↗`}</button>",
     "status": "enabled",
     "enabled": true,
     "blocked": false,
@@ -1243,7 +1063,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 427,
+    "line": 491,
     "tag": "input",
     "label": "\"Preview width\"",
     "status": "enabled",
@@ -1261,7 +1081,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 429,
+    "line": 493,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={expandedPreview} onClick={() => setExpandedPreview((expanded) => !expanded)}> {expandedPreview ? 'Show generation panel' : '",
     "status": "enabled",
@@ -1279,7 +1099,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 435,
+    "line": 499,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={compactPanel === 'preview'} onClick={() => setCompactPanel('preview')}>Preview</button>",
     "status": "enabled",
@@ -1297,7 +1117,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 436,
+    "line": 500,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={compactPanel === 'generation'} onClick={() => setCompactPanel('generation')}>Workbench</button>",
     "status": "enabled",
@@ -1315,7 +1135,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 442,
+    "line": 506,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={workspaceTool === 'generation'} onClick={() => setWorkspaceTool('generation')}>Generation</button>",
     "status": "enabled",
@@ -1333,7 +1153,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 443,
+    "line": 507,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={workspaceTool === 'source'} onClick={() => setWorkspaceTool('source')}>Source files</button>",
     "status": "enabled",
@@ -1351,7 +1171,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 455,
+    "line": 519,
     "tag": "Link",
     "label": "<Link href=\"/build/providers\">Inspect providers ↗</Link>",
     "status": "enabled",
@@ -1369,7 +1189,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 459,
+    "line": 523,
     "tag": "button",
     "label": "<button type=\"button\" className=\"dev-neon-btn dev-neon-btn--ghost\" onClick={() => setStage('REVIEWING')}>Review plan</button>",
     "status": "enabled",
@@ -1387,7 +1207,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 459,
+    "line": 523,
     "tag": "button",
     "label": "<button type=\"button\" className=\"dev-neon-btn dev-neon-btn--primary\" onClick={() => setShowSplitView(true)}><span aria-hidden=\"true\">▦</span> Open Preview & Code</button>",
     "status": "enabled",
@@ -1405,7 +1225,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 463,
+    "line": 527,
     "tag": "a",
     "label": "<a key={section} href={`#plan-${index}`} onClick={() => { const detail = document.getElementById(`plan-${index}`); if (detail instanceof HTMLDetailsElement) detail.open = true; }}>",
     "status": "enabled",
@@ -1423,7 +1243,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 464,
+    "line": 528,
     "tag": "summary",
     "label": "<summary><span>{String(index + 1).padStart(2, '0')}</span><h3>{section.replaceAll('_', ' ')}</h3><span>{plan[section].length} items</span></summary>",
     "status": "enabled",
@@ -1441,7 +1261,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 465,
+    "line": 529,
     "tag": "button",
     "label": "<button type=\"button\" className=\"dev-neon-btn dev-neon-btn--ghost\" onClick={() => setStage('EXECUTOR_NOT_CONNECTED')}>Check execution availability</button>",
     "status": "enabled",
@@ -1459,7 +1279,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 465,
+    "line": 529,
     "tag": "Link",
     "label": "<Link href=\"/build/pipeline\" className=\"dev-neon-btn dev-neon-btn--success\"><span aria-hidden=\"true\">⌁</span> Inspect real verification ↗</Link>",
     "status": "enabled",
@@ -1477,7 +1297,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceHome.tsx",
-    "line": 469,
+    "line": 533,
     "tag": "Link",
     "label": "<Link href=\"/login?next=%2Fbuild\">SIGN IN TO INSPECT ↗</Link>",
     "status": "enabled",
@@ -1495,7 +1315,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 100,
+    "line": 123,
     "tag": "Link",
     "label": "<Link href=\"/\" className=\"dev-shell__identity\">KNOuX <strong>BUILD</strong>{' '}<span className=\"visually-hidden\">KNOuX Store home</span></Link>",
     "status": "enabled",
@@ -1513,7 +1333,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 100,
+    "line": 123,
     "tag": "button",
     "label": "{`MENU — ${navOpen ? 'Close workspace navigation' : 'Open workspace navigation'}`}",
     "status": "enabled",
@@ -1531,7 +1351,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 102,
+    "line": 125,
     "tag": "button",
     "label": "\"Close workspace navigation\"",
     "status": "enabled",
@@ -1549,7 +1369,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 104,
+    "line": 127,
     "tag": "Link",
     "label": "<Link href=\"/\"><span className=\"dev-dot\" aria-hidden=\"true\" />KNOuX <small>BUILD</small>{' '}<span className=\"visually-hidden\">KNOuX Store home</span></Link>",
     "status": "enabled",
@@ -1567,7 +1387,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 104,
+    "line": 127,
     "tag": "button",
     "label": "\"Close workspace navigation\"",
     "status": "enabled",
@@ -1585,7 +1405,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 105,
+    "line": 128,
     "tag": "button",
     "label": "<button type=\"button\" className=\"dev-sidebar__action\" onClick={openLauncher}>New build <span aria-hidden=\"true\">↗</span></button>",
     "status": "enabled",
@@ -1603,7 +1423,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 106,
+    "line": 129,
     "tag": "Link",
     "label": "<Link key={item.href} href={item.href} className={`dev-nav-link ${pathname === item.href ? 'dev-nav-link--active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined}",
     "status": "enabled",
@@ -1621,7 +1441,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 107,
+    "line": 130,
     "tag": "button",
     "label": "\"Add or open project\"",
     "status": "enabled",
@@ -1639,7 +1459,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 107,
+    "line": 130,
     "tag": "Link",
     "label": "<Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>",
     "status": "enabled",
@@ -1657,7 +1477,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 121,
+    "line": 144,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button>",
     "status": "enabled",
@@ -1675,7 +1495,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 121,
+    "line": 144,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button>",
     "status": "enabled",
@@ -1693,7 +1513,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 123,
+    "line": 146,
     "tag": "Link",
     "label": "<Link href=\"/build/pipeline\">{facts.verification}</Link>",
     "status": "enabled",
@@ -1711,7 +1531,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 124,
+    "line": 147,
     "tag": "Link",
     "label": "<Link href=\"/build/deployments\">DEPLOYMENT · {facts.deployment}</Link>",
     "status": "enabled",
@@ -1729,7 +1549,7 @@
   },
   {
     "file": "src/components/build/dev/DevWorkspaceShell.tsx",
-    "line": 125,
+    "line": 148,
     "tag": "Link",
     "label": "<Link href=\"/build/providers\">{facts.provider}</Link>",
     "status": "enabled",
@@ -1801,7 +1621,7 @@
   },
   {
     "file": "src/components/build/dev/DocsPage.tsx",
-    "line": 64,
+    "line": 69,
     "tag": "input",
     "label": "<DevPanel title=\"Document index\"> <label className=\"dev-search-label\" htmlFor=\"dev-doc-search\">Search index</label> <input id=\"dev-doc-search\" className=\"dev-search\" value={query} ",
     "status": "enabled",
@@ -1819,7 +1639,7 @@
   },
   {
     "file": "src/components/build/dev/DocsPage.tsx",
-    "line": 67,
+    "line": 72,
     "tag": "button",
     "label": "<button type=\"button\" key={doc.path} className={selected.path === doc.path ? 'dev-list--selected' : ''} aria-pressed={selected.path === doc.path} onClick={() => selectDocument(doc.",
     "status": "enabled",
@@ -1837,7 +1657,7 @@
   },
   {
     "file": "src/components/build/dev/DocsPage.tsx",
-    "line": 81,
+    "line": 87,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={mode === 'reader'} onClick={() => setMode('reader')}>Reader</button>",
     "status": "enabled",
@@ -1855,7 +1675,7 @@
   },
   {
     "file": "src/components/build/dev/DocsPage.tsx",
-    "line": 82,
+    "line": 88,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={mode === 'source'} onClick={() => setMode('source')}>Source</button>",
     "status": "enabled",
@@ -2045,6 +1865,96 @@
     "handler": null,
     "destination": "\"/build/pipeline\"",
     "capability": "build-verify",
+    "data source": "source declaration",
+    "auth requirement": "none",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": null
+  },
+  {
+    "file": "src/components/build/dev/HeroBuild.tsx",
+    "line": 193,
+    "tag": "Link",
+    "label": "<Link href={href} className={`${s.surface} ${s[id]}`} onClick={(event) => { if (id !== 'build' || !onEnter || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) retu",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{(event) => {\n        if (id !== 'build' || !onEnter || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;\n        event.preventDefault();\n        onEnter();\n      }}",
+    "destination": "{href}",
+    "capability": "generic-ui",
+    "data source": "source declaration",
+    "auth requirement": "none",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": null
+  },
+  {
+    "file": "src/components/build/dev/HeroBuild.tsx",
+    "line": 271,
+    "tag": "Link",
+    "label": "\"KNOuX Store home\"",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": null,
+    "destination": "\"/\"",
+    "capability": "generic-ui",
+    "data source": "source declaration",
+    "auth requirement": "none",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": null
+  },
+  {
+    "file": "src/components/build/dev/HeroBuild.tsx",
+    "line": 279,
+    "tag": "Link",
+    "label": "<Link href=\"/build/pipeline\" className={s.link}>Verification pipeline</Link>",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": null,
+    "destination": "\"/build/pipeline\"",
+    "capability": "build-verify",
+    "data source": "source declaration",
+    "auth requirement": "none",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": null
+  },
+  {
+    "file": "src/components/build/dev/HeroBuild.tsx",
+    "line": 280,
+    "tag": "Link",
+    "label": "<Link href=\"/build/platform\" className={s.link}>One Platform</Link>",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": null,
+    "destination": "\"/build/platform\"",
+    "capability": "generic-ui",
+    "data source": "source declaration",
+    "auth requirement": "none",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": null
+  },
+  {
+    "file": "src/components/build/dev/HeroBuild.tsx",
+    "line": 320,
+    "tag": "Link",
+    "label": "\"KNOuX STORE - enter the engineering workspace\"",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{enter}",
+    "destination": "\"#workspace\"",
+    "capability": "workspace",
     "data source": "source declaration",
     "auth requirement": "none",
     "verification evidence": "static source declaration; runtime state not evaluated",
@@ -3475,7 +3385,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 95,
+    "line": 115,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" onClick={() => setPublicRefresh((n) => n + 1)}>Refresh public preview</button>",
     "status": "enabled",
@@ -3493,7 +3403,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 108,
+    "line": 128,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={showPublicStore} onClick={() => setShowPublicStore((open) => !open)}> {showPublicStore ? 'Close public preview' : 'Preview p",
     "status": "enabled",
@@ -3511,7 +3421,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 111,
+    "line": 131,
     "tag": "Link",
     "label": "<Link href=\"/login?next=%2Fbuild\">Sign in to inspect</Link>",
     "status": "enabled",
@@ -3529,7 +3439,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 118,
+    "line": 138,
     "tag": "button",
     "label": "<button type=\"button\" key={item} aria-pressed={mode === item} onClick={() => setMode(item)}>{item}</button>",
     "status": "enabled",
@@ -3547,7 +3457,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "summary",
     "label": "<summary>Canvas dimensions, zoom & reference</summary>",
     "status": "enabled",
@@ -3565,7 +3475,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "input",
     "label": "\"Preview width\"",
     "status": "enabled",
@@ -3583,7 +3493,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "input",
     "label": "\"Preview height\"",
     "status": "enabled",
@@ -3601,7 +3511,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "<button type=\"submit\">APPLY SIZE</button>",
     "status": "unknown",
@@ -3619,7 +3529,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => chooseViewport({ ...viewport, width: viewport.height, height: viewport.width, id: 'rotated', label: 'ROTATED' })}>SWAP ORIENTATION</button>",
     "status": "enabled",
@@ -3637,7 +3547,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={fit} onClick={() => setFit(true)}>FIT</button>",
     "status": "enabled",
@@ -3655,7 +3565,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => { setFit(false); setZoom(1); }}>100%</button>",
     "status": "enabled",
@@ -3673,7 +3583,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "input",
     "label": "\"Preview zoom\"",
     "status": "enabled",
@@ -3691,7 +3601,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "input",
     "label": "<label className=\"dev-input-label\">Approved reference screenshot<input type=\"file\" accept=\"image/png,image/jpeg,image/webp\" onChange={(e) => { const file = e.target.files?.[0]; if ",
     "status": "enabled",
@@ -3709,7 +3619,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "{!ghost ? 'Load a reference screenshot first.' : 'Reference overlay opacity'}",
     "status": "conditional",
@@ -3727,7 +3637,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "{!ghost ? 'Load a reference screenshot first.' : 'CSS difference blend of the reference pixels and preview'}",
     "status": "conditional",
@@ -3745,7 +3655,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "input",
     "label": "<label>Real baseline URL<input value={comparisonInput} onChange={(e) => setComparisonInput(e.target.value)} placeholder=\"Same-origin URL\" /></label>",
     "status": "enabled",
@@ -3763,7 +3673,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!comparisonInput.trim()}>COMPARE URL</button>",
     "status": "conditional",
@@ -3781,7 +3691,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 119,
+    "line": 139,
     "tag": "button",
     "label": "\"No baseline selected\"",
     "status": "conditional",
@@ -3799,7 +3709,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 126,
+    "line": 146,
     "tag": "button",
     "label": "{!ready ? 'Inspection requires a loaded same-origin document.' : 'Arm DOM inspection'}",
     "status": "conditional",
@@ -3817,7 +3727,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 129,
+    "line": 149,
     "tag": "select",
     "label": "<select value={route} onChange={(event) => chooseRoute(event.currentTarget.value)}> {!routes.includes(route) && <option value={route}>{route}</option>} {routes.map((item) => <optio",
     "status": "enabled",
@@ -3835,7 +3745,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 133,
+    "line": 153,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" onClick={() => { setReady(false); dispatch({ type: 'preview/refresh' }); }}>REFRESH</button>",
     "status": "enabled",
@@ -3853,7 +3763,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 137,
+    "line": 157,
     "tag": "button",
     "label": "<button type=\"button\" key={item} onClick={() => chooseRoute(item)} aria-pressed={route === item}><span>◌ {item}</span><small>{routeFacts[item] ?? 'NOT LOADED IN THIS SESSION'}</sma",
     "status": "enabled",
@@ -3871,7 +3781,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 141,
+    "line": 161,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={syncScroll} onClick={() => setSyncScroll((v) => !v)}>SYNC SCROLL</button>",
     "status": "enabled",
@@ -3889,7 +3799,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 144,
+    "line": 164,
     "tag": "button",
     "label": "\"Requires same-origin access\"",
     "status": "conditional",
@@ -3907,7 +3817,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 145,
+    "line": 165,
     "tag": "button",
     "label": "\"No captured messages\"",
     "status": "conditional",
@@ -3925,7 +3835,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 146,
+    "line": 166,
     "tag": "button",
     "label": "{!ready ? 'A loaded same-origin document is required.' : !state.preferences.evidence ? 'Enable evidence exports in settings.' : 'Download measured metadata as JSON'}",
     "status": "conditional",
@@ -3943,7 +3853,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 146,
+    "line": 166,
     "tag": "button",
     "label": "\"No authenticated bridge screenshot writer is installed. Browser metadata export does not capture pixels.\"",
     "status": "unknown",
@@ -3961,7 +3871,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 148,
+    "line": 168,
     "tag": "summary",
     "label": "<summary>Runtime & preview evidence</summary>",
     "status": "enabled",
@@ -4375,7 +4285,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 151,
+    "line": 193,
     "tag": "textarea",
     "label": "<form className={styles.compose} onSubmit={(event) => { setSubmitted(null); setFollowUp(''); onCompile(event); }}> <label htmlFor=\"preview-build-intent\">What are you building?</lab",
     "status": "conditional",
@@ -4393,7 +4303,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 154,
+    "line": 196,
     "tag": "select",
     "label": "<select value={state.ai.generationProfile} disabled={planning} onChange={(event) => dispatch({ type: 'ai/profile', profile: event.target.value as GenerationProfile })}> {GENERATION",
     "status": "conditional",
@@ -4411,7 +4321,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 158,
+    "line": 200,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.cancelButton} onClick={onCancel}>Cancel planning</button>",
     "status": "enabled",
@@ -4429,7 +4339,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 159,
+    "line": 201,
     "tag": "button",
     "label": "<button type=\"submit\" className=\"bo-chip\" disabled={!draft.trim() || planning}>Generate engineering plan</button>",
     "status": "conditional",
@@ -4447,7 +4357,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 169,
+    "line": 211,
     "tag": "summary",
     "label": "<summary>Planning model and agent</summary>",
     "status": "enabled",
@@ -4465,7 +4375,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 172,
+    "line": 214,
     "tag": "Link",
     "label": "<Link href=\"/build/engineering?area=agents\">Inspect agent access ↗</Link>",
     "status": "enabled",
@@ -4483,7 +4393,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 181,
+    "line": 223,
     "tag": "Link",
     "label": "<Link href=\"/build/providers\">Inspect providers</Link>",
     "status": "enabled",
@@ -4501,7 +4411,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 191,
+    "line": 233,
     "tag": "button",
     "label": "<button className=\"bo-chip\" type=\"button\" onClick={onReview}>Review plan</button>",
     "status": "enabled",
@@ -4519,7 +4429,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 213,
+    "line": 255,
     "tag": "textarea",
     "label": "<form className={styles.compose} onSubmit={(event) => { event.preventDefault(); const text = followUp.trim(); if (!text || planning) return; setSubmitted({ text, plan: revisionPlan",
     "status": "conditional",
@@ -4537,7 +4447,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 215,
+    "line": 257,
     "tag": "button",
     "label": "<button className=\"bo-chip\" type=\"submit\" disabled={!followUp.trim() || planning}>Generate revised plan</button>",
     "status": "conditional",
@@ -4555,7 +4465,7 @@
   },
   {
     "file": "src/components/build/generator/GenerationMonitor.tsx",
-    "line": 221,
+    "line": 263,
     "tag": "Link",
     "label": "<Link href=\"/build/pipeline\">Open verification ↗</Link>",
     "status": "enabled",
@@ -4645,7 +4555,7 @@
   },
   {
     "file": "src/components/build/generator/ModelNavigator.tsx",
-    "line": 40,
+    "line": 41,
     "tag": "button",
     "label": "<button ref={trigger} type=\"button\" className={styles.intelligence} disabled={disabled} aria-haspopup=\"listbox\" aria-expanded={open} aria-controls={`${id}-list`} onClick={() => set",
     "status": "conditional",
@@ -4663,7 +4573,7 @@
   },
   {
     "file": "src/components/build/generator/ModelNavigator.tsx",
-    "line": 46,
+    "line": 58,
     "tag": "input",
     "label": "<div className={styles.navigatorSurface}> <label className={styles.searchLabel} htmlFor={`${id}-search`}>Search intelligence</label> <input ref={input} id={`${id}-search`} role=\"co",
     "status": "enabled",
@@ -4681,7 +4591,7 @@
   },
   {
     "file": "src/components/build/generator/ModelNavigator.tsx",
-    "line": 47,
+    "line": 59,
     "tag": "select",
     "label": "\"Provider\"",
     "status": "enabled",
@@ -4699,7 +4609,7 @@
   },
   {
     "file": "src/components/build/generator/ModelNavigator.tsx",
-    "line": 48,
+    "line": 60,
     "tag": "input",
     "label": "<label className={styles.providerFilter}><input type=\"checkbox\" checked={showAll} onChange={event=>{setShowAll(event.target.checked);setActive(0);}}/>SHOW ALL — include catalog-onl",
     "status": "enabled",
@@ -4717,7 +4627,7 @@
   },
   {
     "file": "src/components/build/generator/ModelNavigator.tsx",
-    "line": 52,
+    "line": 64,
     "tag": "button",
     "label": "<button id={`${id}-option-${item}`} type=\"button\" role=\"option\" aria-disabled={!eligible(model)} tabIndex={-1} aria-selected={selected?.providerId === model.providerId && selected.",
     "status": "conditional",
@@ -4735,7 +4645,7 @@
   },
   {
     "file": "src/components/build/generator/ModelNavigator.tsx",
-    "line": 55,
+    "line": 67,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.textButton} onClick={close}>Close model navigator</button>",
     "status": "enabled",
@@ -5149,7 +5059,7 @@
   },
   {
     "file": "src/components/build/ai/AiModelsPage.tsx",
-    "line": 118,
+    "line": 146,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.refresh} onClick={refreshCatalog} disabled={pending}> <span aria-hidden=\"true\">⟳</span> {pending ? \"Discovering…\" : \"Refresh discovery\"} </b",
     "status": "conditional",
@@ -5167,7 +5077,7 @@
   },
   {
     "file": "src/components/build/ai/AiModelsPage.tsx",
-    "line": 124,
+    "line": 171,
     "tag": "input",
     "label": "\"Search canonical models\"",
     "status": "enabled",
@@ -5185,7 +5095,7 @@
   },
   {
     "file": "src/components/build/ai/AiModelsPage.tsx",
-    "line": 125,
+    "line": 172,
     "tag": "select",
     "label": "\"Filter models by provider\"",
     "status": "enabled",
@@ -5203,7 +5113,7 @@
   },
   {
     "file": "src/components/build/ai/AiModelsPage.tsx",
-    "line": 129,
+    "line": 176,
     "tag": "select",
     "label": "\"Filter models by capability\"",
     "status": "enabled",
@@ -5221,7 +5131,7 @@
   },
   {
     "file": "src/components/build/ai/AiModelsPage.tsx",
-    "line": 146,
+    "line": 193,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => setDescending((value) => !value)}>Model name <span aria-hidden=\"true\">{descending ? \"▴\" : \"▾\"}</span></button>",
     "status": "enabled",
@@ -5239,7 +5149,25 @@
   },
   {
     "file": "src/components/build/ai/AiModelsPage.tsx",
-    "line": 173,
+    "line": 231,
+    "tag": "Link",
+    "label": "<Link href=\"/build/providers\">inspect providers</Link>",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": null,
+    "destination": "\"/build/providers\"",
+    "capability": "providers",
+    "data source": "source declaration",
+    "auth requirement": "provider credential + trusted adapter configuration required",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": null
+  },
+  {
+    "file": "src/components/build/ai/AiModelsPage.tsx",
+    "line": 232,
     "tag": "Link",
     "label": "<Link href=\"/build/providers\">inspect providers</Link>",
     "status": "enabled",
@@ -5419,7 +5347,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 275,
+    "line": 306,
     "tag": "input",
     "label": "<label className={styles.search}>Search providers<input type=\"search\" value={search} onChange={event => { setSearch(event.target.value); if (providerBrowse.current) providerBrowse.",
     "status": "enabled",
@@ -5437,7 +5365,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 275,
+    "line": 306,
     "tag": "select",
     "label": "<select disabled={busy} value={data.workspaceId ?? ''} onChange={event => void command({ action: 'WORKSPACE_SELECT' }, event.target.value)}>{data.workspaces.map(workspace => <optio",
     "status": "conditional",
@@ -5455,7 +5383,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 275,
+    "line": 306,
     "tag": "button",
     "label": "<button type=\"button\" disabled={busy} onClick={() => void load().catch(() => setMessage('Provider refresh failed.'))}>Refresh facts ↗</button>",
     "status": "conditional",
@@ -5473,7 +5401,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 275,
+    "line": 306,
     "tag": "button",
     "label": "<button type=\"button\" disabled={busy} onClick={() => { const name = window.prompt('New provider workspace name'); if (name) void command({ action: 'WORKSPACE_CREATE', name }); }}>A",
     "status": "conditional",
@@ -5491,7 +5419,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 283,
+    "line": 314,
     "tag": "Link",
     "label": "<Link href=\"/login\">Sign in</Link>",
     "status": "enabled",
@@ -5509,7 +5437,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 284,
+    "line": 315,
     "tag": "button",
     "label": "<button key={id} type=\"button\" aria-pressed={category === id} onClick={() => { setCategory(id); setSelected(''); setTab('Overview'); if (wizard) closeWizard(); if (providerBrowse.c",
     "status": "enabled",
@@ -5527,7 +5455,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 322,
+    "line": 353,
     "tag": "Link",
     "label": "<Link href=\"/build\" key={surface} onClick={() => dispatch({ type: 'surface/active', surface })}>{label}</Link>",
     "status": "enabled",
@@ -5545,7 +5473,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 326,
+    "line": 357,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={isConstellation} onClick={() => setMode('constellation')}>Constellation</button>",
     "status": "enabled",
@@ -5563,7 +5491,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 327,
+    "line": 358,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={!isConstellation} onClick={() => setMode('catalog')}>Intelligence catalog</button>",
     "status": "enabled",
@@ -5581,7 +5509,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 335,
+    "line": 366,
     "tag": "summary",
     "label": "<summary>Browse providers &#8599;</summary>",
     "status": "enabled",
@@ -5599,7 +5527,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 335,
+    "line": 366,
     "tag": "button",
     "label": "<button key={item.id} type=\"button\" aria-current={selected === item.id ? 'true' : undefined} onClick={() => choose(item)}><ProviderMark definition={item} /><span><strong>{item.name",
     "status": "enabled",
@@ -5617,7 +5545,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 336,
+    "line": 367,
     "tag": "summary",
     "label": "<summary>{isConstellation ? 'Search & workspace' : 'Platform facts'}</summary>",
     "status": "enabled",
@@ -5635,7 +5563,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 348,
+    "line": 379,
     "tag": "button",
     "label": "<button key={provider.id} type=\"button\" aria-current={selected === provider.id ? 'true' : undefined} onClick={() => choose(provider)}> <ProviderMark definition={provider} /><span>{",
     "status": "enabled",
@@ -5653,7 +5581,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 354,
+    "line": 385,
     "tag": "button",
     "label": "\"Previous provider orbit page\"",
     "status": "conditional",
@@ -5671,7 +5599,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 356,
+    "line": 387,
     "tag": "button",
     "label": "\"Next provider orbit page\"",
     "status": "conditional",
@@ -5689,7 +5617,25 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 365,
+    "line": 396,
+    "tag": "button",
+    "label": "<button type=\"button\" disabled={!writable || busy} onClick={() => { setTab('Credentials'); requestAnimationFrame(() => document.getElementById('provider-secret-key')?.focus()); }}>",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{() => { setTab('Credentials'); requestAnimationFrame(() => document.getElementById('provider-secret-key')?.focus()); }}",
+    "destination": null,
+    "capability": "providers",
+    "data source": "source declaration",
+    "auth requirement": "encrypted writable vault required",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{!writable || busy}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/providers/ProviderCenter.tsx",
+    "line": 396,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy} onClick={event => openWizard(event.currentTarget)}>Add profile +</button>",
     "status": "conditional",
@@ -5707,7 +5653,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 365,
+    "line": 396,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy} onClick={() => update({ enabled: !profile.enabled })}>{profile.enabled ? 'Disable provider' : 'Enable provider'}</button>",
     "status": "conditional",
@@ -5725,7 +5671,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 365,
+    "line": 396,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy} onClick={() => void command({ action: 'TEST_CONNECTION', id: profile.id, version: profile.version })}>Test connection</button>",
     "status": "conditional",
@@ -5743,7 +5689,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 365,
+    "line": 396,
     "tag": "a",
     "label": "<a href={definition.docsUrl} target=\"_blank\" rel=\"noopener noreferrer\" className={styles.docsLink}><span aria-hidden=\"true\">↗</span> Get API Key</a>",
     "status": "enabled",
@@ -5761,7 +5707,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 366,
+    "line": 397,
     "tag": "button",
     "label": "<button type=\"button\" key={item} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>",
     "status": "enabled",
@@ -5779,7 +5725,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 370,
+    "line": 401,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy || item.active} onClick={() => void command({ action: 'PROFILE_SWITCH', id: item.id, version: item.version })}>Use {item.name}</bu",
     "status": "conditional",
@@ -5797,7 +5743,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 370,
+    "line": 401,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy} onClick={() => { const next = window.prompt('Profile name', item.name); if (next) void command({ action: 'PROFILE_UPDATE', id: it",
     "status": "conditional",
@@ -5815,7 +5761,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 374,
+    "line": 405,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy} onClick={event => openWizard(event.currentTarget, item)}>Edit authentication for {item.name}</button>",
     "status": "conditional",
@@ -5833,7 +5779,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 374,
+    "line": 405,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy} onClick={() => { if (window.confirm(`Delete profile ${item.name}? Its credential will be retained.`)) void command({ action: 'PRO",
     "status": "conditional",
@@ -5851,7 +5797,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 377,
+    "line": 408,
     "tag": "input",
     "label": "<label>Monthly spending ceiling (USD)<input name=\"limit\" type=\"number\" min=\"0\" max=\"1000000\" step=\"0.01\" defaultValue={profile.routing.monthlySpendLimit ?? ''} key={`${profile.id}-",
     "status": "unknown",
@@ -5869,7 +5815,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 377,
+    "line": 408,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>Save spending ceiling</button>",
     "status": "conditional",
@@ -5887,7 +5833,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 378,
+    "line": 409,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!vaultWritable || busy} onClick={() => { setEditCredential(item.id); setRotate(false); setSecret(''); }}>Replace {item.name}</button>",
     "status": "conditional",
@@ -5905,7 +5851,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 378,
+    "line": 409,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!vaultWritable || busy} onClick={() => { setEditCredential(item.id); setRotate(true); setSecret(''); }}>Rotate {item.name}</button>",
     "status": "conditional",
@@ -5923,7 +5869,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 378,
+    "line": 409,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy || !item.configured} onClick={() => { if (window.confirm('Revoke this credential and invalidate every dependent profile?')) void c",
     "status": "conditional",
@@ -5941,7 +5887,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 381,
+    "line": 412,
     "tag": "button",
     "label": "{item.referencedBy.length ? 'Remove all profile bindings before deletion.' : undefined}",
     "status": "conditional",
@@ -5959,9 +5905,9 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 387,
+    "line": 418,
     "tag": "input",
-    "label": "<label>Credential name<input required maxLength={80} value={credentialName} onChange={event => setCredentialName(event.target.value)}/></label>",
+    "label": "<label>Credential name <span>(optional)</span><input maxLength={80} placeholder={`${definition.name} key`} value={credentialName} onChange={event => setCredentialName(event.target.",
     "status": "enabled",
     "enabled": true,
     "blocked": false,
@@ -5977,7 +5923,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 387,
+    "line": 418,
     "tag": "button",
     "label": "<button type=\"button\" onClick={clearCredentialDraft}>Add a different credential</button>",
     "status": "enabled",
@@ -5995,9 +5941,9 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 389,
+    "line": 420,
     "tag": "input",
-    "label": "<label htmlFor=\"provider-secret-key\">Secret key <input id=\"provider-secret-key\" type=\"password\" autoComplete=\"new-password\" spellCheck={false} autoCapitalize=\"none\" required maxLen",
+    "label": "<label htmlFor=\"provider-secret-key\">Secret key <input id=\"provider-secret-key\" type={showSecret ? 'text' : 'password'} autoComplete=\"new-password\" spellCheck={false} autoCapitaliz",
     "status": "conditional",
     "enabled": false,
     "blocked": false,
@@ -6008,14 +5954,32 @@
     "data source": "source declaration",
     "auth requirement": "encrypted writable vault required",
     "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": "{!vaultWritable}",
-    "type": "\"password\""
+    "disabled": "{busy}",
+    "type": "{showSecret ? 'text' : 'password'}"
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 392,
+    "line": 423,
     "tag": "button",
-    "label": "<button type=\"button\" disabled={!vaultWritable || busy} onClick={event => void pasteSecret(event.currentTarget)}>Paste from clipboard</button>",
+    "label": "<button type=\"button\" disabled={busy} aria-pressed={showSecret} onClick={() => setShowSecret(value => !value)}>{showSecret ? 'Hide' : 'Show'}</button>",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{() => setShowSecret(value => !value)}",
+    "destination": null,
+    "capability": "providers",
+    "data source": "source declaration",
+    "auth requirement": "encrypted writable vault required",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{busy}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/providers/ProviderCenter.tsx",
+    "line": 424,
+    "tag": "button",
+    "label": "<button type=\"button\" disabled={busy} onClick={event => void pasteSecret(event.currentTarget)}>Paste from clipboard</button>",
     "status": "conditional",
     "enabled": false,
     "blocked": false,
@@ -6026,14 +5990,32 @@
     "data source": "source declaration",
     "auth requirement": "encrypted writable vault required",
     "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": "{!vaultWritable || busy}",
+    "disabled": "{busy}",
     "type": "\"button\""
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 395,
+    "line": 425,
     "tag": "button",
-    "label": "<button type=\"submit\" disabled={!vaultWritable || busy}>{editCredential ? 'Save replacement' : 'SAVE API KEY'}</button>",
+    "label": "<button type=\"button\" disabled={busy || !secret} onClick={() => setSecret('')}>Clear</button>",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{() => setSecret('')}",
+    "destination": null,
+    "capability": "providers",
+    "data source": "source declaration",
+    "auth requirement": "encrypted writable vault required",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{busy || !secret}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/providers/ProviderCenter.tsx",
+    "line": 429,
+    "tag": "button",
+    "label": "<button type=\"submit\" disabled={busy || (!editCredential && !secret)}>{editCredential ? 'Save replacement' : 'SAVE KEY & CONNECT'}</button>",
     "status": "conditional",
     "enabled": false,
     "blocked": false,
@@ -6044,12 +6026,12 @@
     "data source": "source declaration",
     "auth requirement": "encrypted writable vault required",
     "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": "{!vaultWritable || busy}",
+    "disabled": "{busy || (!editCredential && !secret)}",
     "type": "\"submit\""
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 403,
+    "line": 437,
     "tag": "input",
     "label": "<label>Endpoint URL<input name=\"endpoint\" type=\"url\" required defaultValue={'endpoint' in profile.auth ? profile.auth.endpoint : ''}/></label>",
     "status": "blocked",
@@ -6067,7 +6049,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 403,
+    "line": 437,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>Save endpoint</button>",
     "status": "conditional",
@@ -6085,7 +6067,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 404,
+    "line": 438,
     "tag": "input",
     "label": "<label>Search models<input type=\"search\" value={modelSearch} onChange={event => { setModelSearch(event.target.value); setModelPage(0); }}/></label>",
     "status": "enabled",
@@ -6103,7 +6085,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 404,
+    "line": 438,
     "tag": "input",
     "label": "<label className={styles.check}><input type=\"checkbox\" checked={showAll} onChange={event => { setShowAll(event.target.checked); setModelPage(0); }}/>SHOW ALL</label>",
     "status": "enabled",
@@ -6121,7 +6103,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 404,
+    "line": 438,
     "tag": "input",
     "label": "<label className={styles.check}><input type=\"checkbox\" checked={freeOnly} onChange={event => { setFreeOnly(event.target.checked); setModelPage(0); }}/>FREE only</label>",
     "status": "enabled",
@@ -6139,7 +6121,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 404,
+    "line": 438,
     "tag": "button",
     "label": "<button type=\"button\" disabled={modelPage === 0} onClick={() => setModelPage(page => page - 1)}>Previous models</button>",
     "status": "conditional",
@@ -6157,7 +6139,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 404,
+    "line": 438,
     "tag": "button",
     "label": "<button type=\"button\" disabled={(modelPage + 1) * 30 >= models.length} onClick={() => setModelPage(page => page + 1)}>Next models</button>",
     "status": "conditional",
@@ -6175,7 +6157,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 406,
+    "line": 440,
     "tag": "input",
     "label": "<label className={styles.check}><input type=\"checkbox\" checked={profile.routing.automatic} disabled={!writable || busy} onChange={event => update({ routing: { ...profile.routing, a",
     "status": "conditional",
@@ -6193,7 +6175,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 406,
+    "line": 440,
     "tag": "input",
     "label": "<label className={styles.check} key={model.modelId}><input type=\"checkbox\" name=\"model\" value={model.modelId} defaultChecked={profile.routing.modelAllowlist.includes(model.modelId)",
     "status": "unknown",
@@ -6211,7 +6193,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 406,
+    "line": 440,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>Save model policy</button>",
     "status": "conditional",
@@ -6229,7 +6211,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 407,
+    "line": 441,
     "tag": "select",
     "label": "<select name={id} defaultValue={profile.permissions[id]}><option>DENY</option><option>ASK</option><option>ALLOW</option></select>",
     "status": "unknown",
@@ -6247,7 +6229,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 407,
+    "line": 441,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>Save permission policy</button>",
     "status": "conditional",
@@ -6265,7 +6247,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 408,
+    "line": 442,
     "tag": "input",
     "label": "<label className={styles.check} key={item.id}><input name=\"binding\" value={item.id} type=\"checkbox\" defaultChecked={profile.bindings[tab === 'MCP' ? 'mcp' : tab === 'Plugins' ? 'pl",
     "status": "unknown",
@@ -6283,7 +6265,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 408,
+    "line": 442,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>Save {tab} bindings</button>",
     "status": "conditional",
@@ -6301,7 +6283,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 410,
+    "line": 444,
     "tag": "input",
     "label": "<label key={key}>{label}<input name={key} maxLength={80}/></label>",
     "status": "unknown",
@@ -6319,7 +6301,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 410,
+    "line": 444,
     "tag": "select",
     "label": "<select name=\"role\"><option>PRIMARY</option><option>REVIEW</option><option>FALLBACK</option></select>",
     "status": "unknown",
@@ -6337,7 +6319,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 410,
+    "line": 444,
     "tag": "input",
     "label": "<label className={styles.check}><input type=\"checkbox\" name=\"autoSwitch\"/>Allow switching when an executor becomes available</label>",
     "status": "unknown",
@@ -6355,7 +6337,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 410,
+    "line": 444,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>Save structured configuration</button>",
     "status": "conditional",
@@ -6373,7 +6355,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 412,
+    "line": 446,
     "tag": "input",
     "label": "<label className={styles.check}><input type=\"checkbox\" checked={billing} onChange={event => setBilling(event.target.checked)}/>I acknowledge that a live generation test may incur p",
     "status": "enabled",
@@ -6391,7 +6373,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 412,
+    "line": 446,
     "tag": "input",
     "label": "<label className={styles.check}><input type=\"checkbox\" checked={streamBilling} onChange={event => setStreamBilling(event.target.checked)}/>Also run a separate tiny streaming reques",
     "status": "enabled",
@@ -6409,7 +6391,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 412,
+    "line": 446,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!writable || busy || !billing} onClick={() => void command({ action: 'RUN_LIVE_GENERATION_TEST', id: profile.id, version: profile.version, billingAc",
     "status": "conditional",
@@ -6427,7 +6409,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "button",
     "label": "<button type=\"button\" onClick={closeWizard}>Close</button>",
     "status": "enabled",
@@ -6445,7 +6427,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "input",
     "label": "<label>Profile name<input autoFocus required maxLength={80} value={profileName} onChange={event => setProfileName(event.target.value)}/></label>",
     "status": "enabled",
@@ -6463,7 +6445,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "select",
     "label": "<select value={authMode} onChange={event => { setAuthMode(event.target.value as AuthSource['mode']); setReference(event.target.value === 'ENV_REFERENCE' ? definition?.environmentNa",
     "status": "enabled",
@@ -6481,7 +6463,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "select",
     "label": "<select value={reference} onChange={event => setReference(event.target.value)}>{definition?.environmentNames.map(variable => <option key={variable}>{variable}</option>)}</select>",
     "status": "enabled",
@@ -6499,7 +6481,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "input",
     "label": "<label>CLI profile reference<input required maxLength={80} value={reference} onChange={event => setReference(event.target.value)}/></label>",
     "status": "enabled",
@@ -6517,7 +6499,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "input",
     "label": "<label>Endpoint URL<input required type=\"url\" value={reference} onChange={event => setReference(event.target.value)} placeholder={authMode === 'LOCAL_ENDPOINT' ? 'http://127.0.0.1:",
     "status": "enabled",
@@ -6535,7 +6517,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "select",
     "label": "<select value={credentialId} onChange={event => setCredentialId(event.target.value)}><option value=\"\">Unconfigured / no credential</option>{credentials.filter(item => item.configur",
     "status": "enabled",
@@ -6553,7 +6535,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderCenter.tsx",
-    "line": 416,
+    "line": 450,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!writable || busy}>{editProfile ? \"Save authentication\" : \"Create profile\"}</button>",
     "status": "conditional",
@@ -6735,7 +6717,7 @@
     "file": "src/components/build/providers/ProviderHero.tsx",
     "line": 557,
     "tag": "button",
-    "label": "<button type=\"button\" className={s.dossierGetApi} onClick={onGetApi}>Get API</button>",
+    "label": "<button type=\"button\" className={s.dossierGetApi} onClick={onGetApi}>{connection === 'VERIFIED' ? 'API key' : 'Connect'}</button>",
     "status": "enabled",
     "enabled": true,
     "blocked": false,
@@ -6877,9 +6859,9 @@
   },
   {
     "file": "src/components/build/providers/ProviderHero.tsx",
-    "line": 756,
+    "line": 757,
     "tag": "button",
-    "label": "<button type=\"button\" onClick={onTest} disabled={!profile || !writable || busy}><Glyph shape=\"play\" />Test Connection</button>",
+    "label": "<button type=\"button\" onClick={onTest} disabled={!writable || busy}><Glyph shape=\"play\" />Test Connection</button>",
     "status": "conditional",
     "enabled": false,
     "blocked": false,
@@ -6890,12 +6872,30 @@
     "data source": "source declaration",
     "auth requirement": "provider credential + trusted adapter configuration required",
     "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": "{!profile || !writable || busy}",
+    "disabled": "{!writable || busy}",
     "type": "\"button\""
   },
   {
     "file": "src/components/build/providers/ProviderHero.tsx",
-    "line": 757,
+    "line": 758,
+    "tag": "button",
+    "label": "<button type=\"button\" onClick={onGetApi} disabled={!writable || busy}><Glyph shape=\"key\" />Connect provider</button>",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{onGetApi}",
+    "destination": null,
+    "capability": "providers",
+    "data source": "source declaration",
+    "auth requirement": "provider credential + trusted adapter configuration required",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{!writable || busy}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/providers/ProviderHero.tsx",
+    "line": 759,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => onDetailTab('Models')}><Glyph shape=\"cube\" />Choose model</button>",
     "status": "enabled",
@@ -6913,7 +6913,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderHero.tsx",
-    "line": 758,
+    "line": 760,
     "tag": "button",
     "label": "<button type=\"button\" onClick={onInspect}><Glyph shape=\"layers\" />Use in Project</button>",
     "status": "enabled",
@@ -6931,7 +6931,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderHero.tsx",
-    "line": 759,
+    "line": 761,
     "tag": "button",
     "label": "<button type=\"button\" onClick={onBrowse}><Glyph shape=\"grid\" />View Model Catalog</button>",
     "status": "enabled",
@@ -6949,7 +6949,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderHero.tsx",
-    "line": 760,
+    "line": 762,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => onDetailTab('Routing')}><Glyph shape=\"graph\" />Edit Routing</button>",
     "status": "enabled",
@@ -6967,7 +6967,7 @@
   },
   {
     "file": "src/components/build/providers/ProviderHero.tsx",
-    "line": 773,
+    "line": 775,
     "tag": "button",
     "label": "<button type=\"button\" className={s.more} onClick={onBrowse}> More providers <small>And {Math.max(0, definitions.length - nodes.length)} more in the catalog</small> </button>",
     "status": "enabled",

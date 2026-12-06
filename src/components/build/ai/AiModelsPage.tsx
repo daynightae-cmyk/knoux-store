@@ -134,6 +134,7 @@ export function AiModelsPage() {
           <h1>Model Discovery</h1>
           <p>Search the canonical model catalog and inspect capabilities, context limits, discovery source, and timestamp.</p>
           <p className={styles.metrics} aria-live="polite">
+            <span aria-hidden="true">✦ </span>
             {pending && !models.length
               ? "Reading model catalog…"
               : error && !models.length
@@ -167,7 +168,7 @@ export function AiModelsPage() {
         ) : null}
 
         <div className={styles.filters}>
-          <label><span>Search models</span><input type="search" aria-label="Search canonical models" placeholder="Model, provider or capability…" value={filter} onChange={(event) => setFilter(event.target.value)} /></label>
+          <label className={styles.search}><span>Search models</span><span className={styles.searchIcon} aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg></span><input type="search" aria-label="Search canonical models" placeholder="Model, provider or capability…" value={filter} onChange={(event) => setFilter(event.target.value)} /></label>
           <label className={styles.facet}><span>Provider</span><select aria-label="Filter models by provider" value={providerFilter} onChange={(event) => setProvider(event.target.value)}>
             <option value="">All providers</option>
             {providers.map((item) => <option key={item} value={item}>{item}</option>)}

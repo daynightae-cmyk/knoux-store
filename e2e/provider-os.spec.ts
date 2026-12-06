@@ -20,6 +20,24 @@ test('Provider OS HTTP boundary refuses anonymous and cross-site credential acce
         expect(await result.text()).not.toContain(value);
     }
 });
+test('one key action connects the provider, activates its profile and reveals the discovered catalog', async ({ page }) => {
+    const fixture = await providerFixture(page);
+    await page.goto('/build/providers');
+    const registry = await openProviderRegistry(page);
+    await registry.getByRole('button', { name: /^OpenAI\b/ }).click();
+    const tabs = page.getByRole('navigation', { name: 'OpenAI sections' });
+    await tabs.getByRole('button', { name: 'Credentials', exact: true }).click();
+    const value = 'TEST_ONLY_SENTINEL_WRITE_ONLY';
+    await page.getByLabel('Secret key').fill(value);
+    await page.getByRole('button', { name: 'SAVE KEY & CONNECT', exact: true }).click();
+    await expect(page.getByText('OpenAI: connected.', { exact: false })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Models', exact: true })).toContainText('Text · CONTRACT FIXTURE');
+    const request = fixture.requests.at(-1) as { action?: string; secret?: string; providerId?: string };
+    expect(request.action).toBe('CONNECT_PROVIDER');
+    expect(request.providerId).toBe('openai');
+    expect(request.secret).toBe(value);
+    expect(await page.locator('body').innerText()).not.toContain(value);
+});
 test('catalog, profile switching, disabling and write-only credential rotation have truthful UI contracts', async ({ page }) => {
     const fixture = await providerFixture(page);
     await page.goto('/build/providers');

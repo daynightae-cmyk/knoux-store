@@ -52,6 +52,19 @@ export async function providerFixture(page: Page) {
             }
             if (body.action === 'PROFILE_CREATE')
                 data.profiles.push({ ...first, id: '66666666-6666-4666-8666-666666666666', name: body.name, active: false, auth: body.auth, connection: { ...EMPTY_CONNECTION }, models: [], version: 1 });
+            if (body.action === 'CONNECT_PROVIDER') {
+                const providerId = String(body.providerId);
+                const definition = data.definitions.find(item => item.id === providerId);
+                const connected = {
+                    ...profile('77777777-7777-4777-8777-777777777777', `${definition?.name ?? providerId} connection`, true),
+                    providerId,
+                    auth: { mode: 'VAULT_SECRET' as const, credentialId: '88888888-8888-4888-8888-888888888888' },
+                    connection: { ...EMPTY_CONNECTION, configuration: 'CONFIGURED' as const, auth: 'AUTHENTICATED' as const, discovery: 'DISCOVERY_VERIFIED' as const, blocker: null, lastTestedAt: now, lastSuccessAt: now },
+                };
+                for (const item of data.profiles.filter(item => item.providerId === providerId)) item.active = false;
+                data.profiles.push(connected);
+                data.credentials.push({ id: '88888888-8888-4888-8888-888888888888', name: String(body.name ?? `${definition?.name ?? providerId} key`), providerId, source: 'VAULT_SECRET', configured: true, revision: 1, createdAt: now, updatedAt: now, lastVerifiedAt: now, revokedAt: null, referencedBy: [connected.id] });
+            }
         }
         return route.fulfill({ json: data });
     });

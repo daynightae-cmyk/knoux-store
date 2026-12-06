@@ -753,7 +753,9 @@ export function ProviderHero({
               </div>
 
               <div className={s.dossierActions}>
-                <button type="button" onClick={onTest} disabled={!profile || !writable || busy}><Glyph shape="play" />Test Connection</button>
+                {profile
+                  ? <button type="button" onClick={onTest} disabled={!writable || busy}><Glyph shape="play" />Test Connection</button>
+                  : <button type="button" onClick={onGetApi} disabled={!writable || busy}><Glyph shape="key" />Connect provider</button>}
                 <button type="button" onClick={() => onDetailTab('Models')}><Glyph shape="cube" />Choose model</button>
                 <button type="button" onClick={onInspect}><Glyph shape="layers" />Use in Project</button>
                 <button type="button" onClick={onBrowse}><Glyph shape="grid" />View Model Catalog</button>
