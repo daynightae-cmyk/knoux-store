@@ -147,7 +147,26 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
             setData(result);
             if (workspaceId) clearCredentialDraft();
             window.dispatchEvent(new Event('knoux-provider-profiles-changed'));
-            if (input.action === 'TEST_CONNECTION') {
+            if (input.action === 'CONNECT_PROVIDER') {
+                const providerId = String(input.providerId ?? '');
+                const snapshot = result as ProviderWorkspaceSnapshot;
+                const after = snapshot.profiles?.find(item => item.providerId === providerId && item.active)
+                    ?? snapshot.profiles?.find(item => item.providerId === providerId);
+                const name = definitions.find(item => item.id === providerId)?.name ?? 'Provider';
+                if (result.persistence === 'AVAILABLE' && after && providerConnectionLabel(after) === 'VERIFIED') {
+                    setCelebration(value => ({ name, sequence: (value?.sequence ?? 0) + 1 }));
+                    cueAtmosphere('provider-authenticated');
+                    setTab('Models');
+                    setModelPage(0);
+                    setMessage(`${name}: connected. ${after.models.length} model${after.models.length === 1 ? '' : 's'} discovered and available in Build. Generation is not tested.`);
+                    requestAnimationFrame(() => {
+                        detail.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                        detail.current?.focus({ preventScroll: true });
+                    });
+                } else {
+                    setMessage(`${name}: connection result ${providerConnectionLabel(after)}. ${after?.connection.blocker ?? 'The provider did not verify authentication and discovery.'}`);
+                }
+            } else if (input.action === 'TEST_CONNECTION') {
                 const before = data?.profiles.find(item => item.id === input.id);
                 const after = (result as ProviderWorkspaceSnapshot).profiles?.find(item => item.id === input.id);
                 if (result.persistence === 'AVAILABLE' && freshVerifiedConnection(before, after)) {
@@ -256,7 +275,12 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
             return;
         }
         const existing = credentials.find(item => item.id === editCredential);
-        const saved = await command(existing ? { action: rotate ? 'CREDENTIAL_ROTATE' : 'CREDENTIAL_REPLACE', id: existing.id, version: existing.revision, secret } : { action: 'CREDENTIAL_CREATE', providerId: definition.id, name: credentialName, secret });
+        // A new key is one explicit connect action: save, bind, activate, verify
+        // and discover. Replacing an existing key keeps its separate rotation
+        // semantics so a customer can rotate without claiming a fresh test.
+        const saved = await command(existing
+            ? { action: rotate ? 'CREDENTIAL_ROTATE' : 'CREDENTIAL_REPLACE', id: existing.id, version: existing.revision, secret }
+            : { action: 'CONNECT_PROVIDER', providerId: definition.id, name: credentialName.trim() || undefined, secret });
         if (saved) setSecret('');
     }
     async function pasteSecret(field: HTMLElement) {
@@ -369,7 +393,7 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
         {!embedded ? <div className={styles.detailMark} aria-hidden="true">
           <svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`}>{MARK_PATHS.map(({ id, d }) => <path key={id} d={d} />)}</svg>
         </div> : null}
-        <header className={styles.detailHeading}><span className={styles.eyebrow}>{definition.class.replace('_', ' ')} / {definition.transport}</span><h2 className={styles.detailTitle}>{embedded ? null : <ProviderMark definition={definition} />}{definition.name}</h2><p data-provider-connection>Connection: <strong>{providerConnectionLabel(profile)}</strong></p>{profile ? <p>Profile: <strong>{profile.name}</strong> · {profile.active ? "ACTIVE" : "INACTIVE"} · {profile.enabled ? "ENABLED" : "DISABLED"}</p> : null}<p>{definition.gateway ? 'Gateway transport. Author namespaces do not prove the actual upstream route.' : definition.detectionOnly ? 'CLI discovery is a separate fact from authentication and execution.' : 'A scoped profile feeds the existing KNOuX adapters and Router V2.'}</p><div className={styles.actions}><button type="button" disabled={!writable || busy} onClick={event => openWizard(event.currentTarget)}>Add profile +</button>{profile ? <><button type="button" disabled={!writable || busy} onClick={() => update({ enabled: !profile.enabled })}>{profile.enabled ? 'Disable provider' : 'Enable provider'}</button><button type="button" disabled={!writable || busy} onClick={() => void command({ action: 'TEST_CONNECTION', id: profile.id, version: profile.version })}>Test connection</button></> : null}{definition.docsUrl ? <a href={definition.docsUrl} target="_blank" rel="noopener noreferrer" className={styles.docsLink}><span aria-hidden="true">↗</span> Get API Key</a> : null}</div><small>Connection testing checks authentication and discovery only; it does not generate content.</small></header>
+        <header className={styles.detailHeading}><span className={styles.eyebrow}>{definition.class.replace('_', ' ')} / {definition.transport}</span><h2 className={styles.detailTitle}>{embedded ? null : <ProviderMark definition={definition} />}{definition.name}</h2><p data-provider-connection>Connection: <strong>{providerConnectionLabel(profile)}</strong></p>{profile ? <p>Profile: <strong>{profile.name}</strong> · {profile.active ? "ACTIVE" : "INACTIVE"} · {profile.enabled ? "ENABLED" : "DISABLED"}</p> : null}<p>{definition.gateway ? 'Gateway transport. Author namespaces do not prove the actual upstream route.' : definition.detectionOnly ? 'CLI discovery is a separate fact from authentication and execution.' : 'A scoped profile feeds the existing KNOuX adapters and Router V2.'}</p><div className={styles.actions}>{!profile && definition.authModes.includes('API_KEY') ? <button type="button" disabled={!writable || busy} onClick={() => { setTab('Credentials'); requestAnimationFrame(() => document.getElementById('provider-secret-key')?.focus()); }}>Connect provider +</button> : null}<button type="button" disabled={!writable || busy} onClick={event => openWizard(event.currentTarget)}>Add profile +</button>{profile ? <><button type="button" disabled={!writable || busy} onClick={() => update({ enabled: !profile.enabled })}>{profile.enabled ? 'Disable provider' : 'Enable provider'}</button><button type="button" disabled={!writable || busy} onClick={() => void command({ action: 'TEST_CONNECTION', id: profile.id, version: profile.version })}>Test connection</button></> : null}{definition.docsUrl ? <a href={definition.docsUrl} target="_blank" rel="noopener noreferrer" className={styles.docsLink}><span aria-hidden="true">↗</span> Get API Key</a> : null}</div><small>Connection testing checks authentication and discovery only; it does not generate content.</small></header>
         <nav className={styles.tabs} aria-label={`${definition.name} sections`}>{definition.tabs.map(item => <button type="button" key={item} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>)}</nav>
         <section className={styles.tabContent} aria-label={tab}>
         {tab === 'Endpoint' && definition.class === 'CUSTOM' ? <CustomMetadata /> : null}
@@ -390,8 +414,8 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
                             void command({ action: 'CREDENTIAL_DELETE', id: item.id, version: item.revision });
                     }}>Delete {item.name}</button></div></article>)}
           <form key={`${definition.id}:${editCredential}`} className={styles.form} onSubmit={event => void saveSecret(event)}>
-            <h4>{editCredential ? rotate ? 'Rotate credential' : 'Replace credential' : 'Add credential'}</h4>
-            {!editCredential ? <label>Credential name<input required maxLength={80} value={credentialName} onChange={event => setCredentialName(event.target.value)}/></label> : <button type="button" onClick={clearCredentialDraft}>Add a different credential</button>}
+            <h4>{editCredential ? rotate ? 'Rotate credential' : 'Replace credential' : 'Connect this provider'}</h4>
+            {!editCredential ? <label>Credential name <span>(optional)</span><input maxLength={80} placeholder={`${definition.name} key`} value={credentialName} onChange={event => setCredentialName(event.target.value)}/></label> : <button type="button" onClick={clearCredentialDraft}>Add a different credential</button>}
             <label htmlFor="provider-secret-key">Secret key
               <input id="provider-secret-key" type={showSecret ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} autoCapitalize="none" dir="ltr" required maxLength={8192} disabled={busy} value={secret} onChange={event => setSecret(event.target.value)} aria-describedby="provider-secret-state"/>
             </label>
@@ -400,8 +424,9 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
               <button type="button" disabled={busy} onClick={event => void pasteSecret(event.currentTarget)}>Paste from clipboard</button>
               <button type="button" disabled={busy || !secret} onClick={() => setSecret('')}>Clear</button>
             </div>
-            <p id="provider-secret-state" role="status" data-secret-writable={vaultWritable ? 'true' : 'false'}>{vaultWritable ? 'The key is stored server-side and never returned to this page. The field clears after a successful save.' : 'Credential storage is not writable on this deployment; entry is allowed, but saving will be refused until it is configured.'}</p>
-            <button type="submit" disabled={busy}>{editCredential ? 'Save replacement' : 'SAVE API KEY'}</button>
+            <p id="provider-secret-state" role="status" data-secret-writable={vaultWritable ? 'true' : 'false'}>{vaultWritable ? editCredential ? 'The key is stored server-side and never returned to this page. The field clears after a successful save.' : 'The key is stored server-side, verified against the provider, and never returned to this page. A scoped profile is activated automatically and its discovered models appear below.' : 'Credential storage is not writable on this deployment; entry is allowed, but saving will be refused until it is configured.'}</p>
+            {busy && !editCredential ? <p role="status">Connecting: verifying the key and discovering the model catalog…</p> : null}
+            <button type="submit" disabled={busy || (!editCredential && !secret)}>{editCredential ? 'Save replacement' : 'SAVE KEY & CONNECT'}</button>
           </form>
         </> : null}
         {tab === 'Endpoint' ? <><h3>Endpoint binding</h3><p>{profile && 'endpoint' in profile.auth ? profile.auth.endpoint : 'No endpoint bound.'}</p><p>{definition.class === 'LOCAL' ? 'Loopback only, through an authorized local server. A hosted deployment cannot execute a runtime on your computer.' : 'Public HTTPS only. The server operator must allow the hostname; DNS is checked and the socket is pinned. Redirects are refused.'}</p>{profile ? <form className={styles.form} onSubmit={event => {

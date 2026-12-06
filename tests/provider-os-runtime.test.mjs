@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { enableTypeScriptResolution } from './load.mjs';
 enableTypeScriptResolution();
 const {environmentContext,scopedRuntime}=await import('../src/lib/ai/provider-os/request-runtime.ts');
@@ -86,6 +87,50 @@ test('reported usage projects only measured numeric fields, preserves unknown an
 test('bridge metadata projection cannot smuggle tokens, claim authentication or widen execution permissions',()=>{
   const projection=inventoryProjection({agents:[{id:'agent:codex',name:'Codex',binary:'C:/trusted/codex.exe',source:'CUSTOM',version:'1.2.3',measuredAt:now,detected:true,authenticated:'AUTHENTICATED',executable:true,token:'TEST_ONLY_SECRET',capabilities:[{id:'PUSH',allowed:'ALLOW',supported:'VERIFIED',currentlyAvailable:true}]}],inventory:[{id:'mcp:local',name:'Local',kind:'MCP',source:'PROJECT',state:'UNTESTED',measuredAt:now,environmentNames:['API_KEY','BAD=VALUE'],env:{API_KEY:'TEST_ONLY_SECRET'}}]});
   assert.equal(projection.agents[0].authenticated,'UNTESTED');assert.equal(projection.agents[0].executable,false);assert.ok(projection.agents[0].capabilities.every(cap=>cap.allowed==='DENY'&&!cap.currentlyAvailable));assert.deepEqual(projection.inventory[0].environmentNames,['API_KEY']);assert.equal(JSON.stringify(projection).includes('TEST_ONLY_SECRET'),false);
+});
+test('one connect action stores the key, binds an active profile and measures the provider without echoing the secret',async()=>{
+  const {ProviderSecretCipher}=await import('../src/lib/ai/provider-os/secret-cipher.ts');
+  const credentials=new Map(),profiles=new Map(),audit=[];
+  const repository={
+    ownerId:owner,workspaceId:owner,
+    credentialRow:async requested=>credentials.get(requested)??null,
+    credentials:async()=>[...credentials.values()].map(row=>({id:row.id,name:row.name,providerId:row.provider_id,source:'VAULT_SECRET',configured:Boolean(row.encrypted_value)&&!row.revoked_at,revision:row.revision,createdAt:now,updatedAt:now,revokedAt:row.revoked_at,lastVerifiedAt:null,referencedBy:[]})),
+    profiles:async()=>[...profiles.values()].map(item=>structuredClone(item)),
+    profile:async requested=>profiles.has(requested)?structuredClone(profiles.get(requested)):null,
+    command:async(action,payload={})=>{
+      audit.push({action,payload});
+      if(action==='CREDENTIAL_CREATE')credentials.set(payload.id,{id:payload.id,owner_id:owner,workspace_id:owner,provider_id:payload.providerId,name:payload.name,encrypted_value:payload.encryptedValue,revision:1,revoked_at:null});
+      else if(action==='CREDENTIAL_REPLACE'||action==='CREDENTIAL_ROTATE'){const row=credentials.get(payload.id);row.encrypted_value=payload.encryptedValue;row.revision++;for(const item of profiles.values())if(item.auth.credentialId===row.id){item.version++;item.connection=payload.resetConnection;item.models=[];item.discoveredAt=null;}}
+      else if(action==='PROFILE_CREATE')profiles.set(payload.id,{...structuredClone(payload.profile),active:false,version:1});
+      else if(action==='PROFILE_UPDATE'){const current=profiles.get(payload.id);profiles.set(payload.id,{...structuredClone(payload.profile),active:current.active,version:current.version+1});}
+      else if(action==='PROFILE_SWITCH'){const target=profiles.get(payload.id);for(const item of profiles.values())if(item.providerId===target.providerId){item.active=item.id===target.id;item.version++;}}
+      else if(action==='CONNECTION_UPDATED'){const current=profiles.get(payload.id);profiles.set(payload.id,{...structuredClone(payload.profile),active:current.active,version:current.version+1});}
+    }
+  };
+  const key=randomBytes(32).toString('base64'),secret='TEST_ONLY_PROVIDER_KEY';
+  const service=new ProviderService(repository,false,{KNOUX_PROVIDER_VAULT_KEY:key},async()=>({agents:[],inventory:[],blocker:null}));
+  const original=globalThis.fetch;
+  globalThis.fetch=async()=>new Response(JSON.stringify({error:{message:'Invalid API Key'}}),{status:401,headers:{'content-type':'application/json'}});
+  try{
+    await assert.rejects(service.command({action:'CONNECT_PROVIDER',providerId:'groq'}),/Paste a provider API key/);
+    await assert.rejects(service.command({action:'CONNECT_PROVIDER',providerId:'groq',secret:` ${secret} `}),/valid API key/);
+    await service.command({action:'CONNECT_PROVIDER',providerId:'groq',secret});
+    const [stored]=[...profiles.values()],credential=[...credentials.values()][0];
+    assert.equal(credential.provider_id,'groq');assert.equal(credential.name,'Groq key');
+    assert.equal(stored.providerId,'groq');assert.equal(stored.name,'Groq connection');assert.equal(stored.active,true);
+    assert.equal(stored.auth.mode,'VAULT_SECRET');assert.equal(stored.auth.credentialId,credential.id);
+    assert.equal(stored.connection.configuration,'CONFIGURED');assert.equal(stored.connection.auth,'FAILED');assert.equal(stored.connection.discovery,'UNTESTED');assert.deepEqual(stored.models,[]);
+    assert.equal(JSON.stringify([...profiles.values()]).includes(secret),false);
+    assert.equal(JSON.stringify([...credentials.values()]).includes(secret),false);
+    assert.equal(JSON.stringify(audit).includes(secret),false);
+    assert.ok(audit.some(entry=>entry.action==='CREDENTIAL_CREATE'));
+    assert.ok(audit.some(entry=>entry.action==='PROFILE_CREATE'));
+    assert.ok(audit.some(entry=>entry.action==='PROFILE_SWITCH'));
+    assert.ok(audit.some(entry=>entry.action==='CONNECTION_UPDATED'));
+    await service.command({action:'CONNECT_PROVIDER',providerId:'groq'});
+    assert.equal(credentials.size,1);
+    assert.equal(audit.filter(entry=>entry.action==='CREDENTIAL_CREATE').length,1);
+  }finally{globalThis.fetch=original;}
 });
 test('server commands reject ownership changes, self-escalation and billable tests without explicit acknowledgement',async()=>{
   const service=new ProviderService(repository,false,{});
