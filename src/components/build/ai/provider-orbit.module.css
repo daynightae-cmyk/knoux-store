@@ -1,0 +1,140 @@
+/* ============================================================
+   ProviderOrbit - a reusable orbital ring.
+
+   Sizing and the badge shell follow the approved router graphic
+   (raised glass discs on a nebula ring), so the ring reads as the
+   same instrument it replaces. Tones are the only thing that
+   changes per node; nothing here animates unless the visitor has
+   not asked for reduced motion.
+   ============================================================ */
+
+.orbit {
+  position: relative;
+  display: block;
+  margin: 0;
+  color: #ebdaff;
+}
+
+.orbit svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.spoke {
+  stroke: #bd8feeaa;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.spoke[data-tone='selected'] { stroke: #8ff0c8; stroke-opacity: .95; stroke-width: 1.6; }
+.spoke[data-tone='accepted'] { stroke: #d3a8ff; stroke-opacity: .8; }
+.spoke[data-tone='rejected'] { stroke: #ff9aa5; stroke-opacity: .5; stroke-dasharray: 3 5; }
+.spoke[data-tone='configured'] { stroke: #bd8feeaa; }
+.spoke[data-tone='absent'] { stroke: #8f7fa699; stroke-dasharray: 2 6; }
+
+.node,
+.core {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  border-radius: 50%;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: var(--font-mono, monospace);
+  border: 1px solid #c29de8b8;
+  color: #f1e5fc;
+  background-color: #1e1630;
+  background-image: radial-gradient(circle at 42% 40%, #4a2e6c, #191123);
+  box-shadow: 0 0 17px #9e59cf66, inset 0 0 14px #c592f733;
+}
+
+.node {
+  width: clamp(48px, 4.4vw, 68px);
+  aspect-ratio: 1;
+  padding: 4px;
+  overflow: hidden;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .01em;
+}
+
+.node[data-tone='selected'] {
+  border-color: #7fe6bd;
+  color: #ccffe6;
+  background-image: radial-gradient(circle at 42% 40%, #1d5c45, #0c211a);
+  box-shadow: 0 0 24px #68dbadaa, inset 0 0 16px #68dbad44;
+}
+
+.node[data-tone='accepted'] {
+  border-color: #dabbf9;
+  color: #f7edff;
+  box-shadow: 0 0 22px #bb7cf98c, inset 0 0 16px #c592f763;
+}
+
+.node[data-tone='rejected'] {
+  border-color: #e79aa4aa;
+  color: #ffd3d8;
+  background-image: radial-gradient(circle at 42% 40%, #4a2633, #1d1218);
+  box-shadow: 0 0 12px #ff8d9855, inset 0 0 12px #ff8d9826;
+}
+
+.node[data-tone='absent'] {
+  border-color: #9c8bb4a6;
+  color: #d3c8e2;
+  background-image: radial-gradient(circle at 42% 40%, #2a233b, #15111f);
+  box-shadow: 0 0 10px #9e59cf33, inset 0 0 12px #c592f71f;
+}
+
+.core {
+  width: clamp(72px, 6.4vw, 96px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-color: #dabbf9;
+  box-shadow: 0 0 24px #bb7cf9ab, inset 0 0 16px #c592f763;
+}
+
+.coreLabel {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fbf5ff;
+}
+
+.coreDetail {
+  display: block;
+  max-width: 100%;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 8px;
+  line-height: 1.1;
+  color: #c9b7e6;
+}
+
+/* A travelling signal along the spokes while the router is evaluating. It is
+   the same affordance the approved graphic used, moved onto the ring. */
+@media (prefers-reduced-motion: no-preference) {
+  .orbit[data-routing='true'] .spoke {
+    stroke-dasharray: 5 5;
+    animation: orbit-signal 1.2s linear infinite;
+  }
+  .orbit[data-routing='true'] .core {
+    animation: orbit-pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes orbit-signal {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes orbit-pulse {
+  to { box-shadow: 0 0 34px #bb7cf9cc, inset 0 0 16px #c592f773; }
+}

@@ -3,6 +3,8 @@ import { cueAtmosphere } from '../dev/living-atmosphere';
 import { useState } from "react";
 import { AiCenterPage } from "./AiCenterLayout";
 import { DevPanel } from "../dev/DevUI";
+import { ProviderOrbit } from "./ProviderOrbit";
+import { routerOrbit } from "./router-orbit-facts";
 import { useBuildWorkspace } from "../workspace/KnouxBuildWorkspace";
 import styles from "./router-workspace.module.css";
 
@@ -95,6 +97,8 @@ export function AiRouterPage() {
     }
   }
 
+  const orbit = routerOrbit(state.ai.providers, decision, mode);
+
   return (
     <div className={styles.router} data-routing={loading} data-reduced={state.preferences.motion === "reduced" ? "" : undefined}>
     <AiCenterPage
@@ -107,13 +111,14 @@ export function AiRouterPage() {
             factors. AUTO explains its decision. MANUAL is never silently
             overridden.
           </p>
-          <figure className={styles.network} aria-label="Automatic routing factors">
-            <svg viewBox="0 0 440 236" aria-hidden="true" preserveAspectRatio="none">
-              <path d="M220 204Q166 124 35 135 M220 204Q184 87 114 72 M220 204Q215 85 220 37 M220 204Q268 75 334 72 M220 204Q302 106 410 135" />
-            </svg>
-            <span>Cost</span><span>Latency</span><span>Quality</span><span>Context</span><span>Health</span>
-            <figcaption>{mode.toUpperCase()}</figcaption>
-          </figure>
+          <ProviderOrbit
+            className={styles.orbitSlot}
+            nodes={orbit.nodes}
+            coreLabel={orbit.coreLabel}
+            coreDetail={orbit.coreDetail}
+            ariaLabel={orbit.ariaLabel}
+            routing={loading}
+          />
         </header>
       }
     >
