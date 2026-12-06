@@ -89,7 +89,6 @@ test('bridge metadata projection cannot smuggle tokens, claim authentication or 
   assert.equal(projection.agents[0].authenticated,'UNTESTED');assert.equal(projection.agents[0].executable,false);assert.ok(projection.agents[0].capabilities.every(cap=>cap.allowed==='DENY'&&!cap.currentlyAvailable));assert.deepEqual(projection.inventory[0].environmentNames,['API_KEY']);assert.equal(JSON.stringify(projection).includes('TEST_ONLY_SECRET'),false);
 });
 test('one connect action stores the key, binds an active profile and measures the provider without echoing the secret',async()=>{
-  const {ProviderSecretCipher}=await import('../src/lib/ai/provider-os/secret-cipher.ts');
   const credentials=new Map(),profiles=new Map(),audit=[];
   const repository={
     ownerId:owner,workspaceId:owner,
