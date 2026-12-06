@@ -559,7 +559,7 @@ export function ProviderHero({
                   <i aria-hidden="true" />
                   {connection ?? 'NOT CONFIGURED'}
                 </span>
-                <button type="button" className={s.dossierGetApi} onClick={onGetApi}>Get API</button>
+                <button type="button" className={s.dossierGetApi} onClick={onGetApi}>{connection === 'VERIFIED' ? 'API key' : 'Connect'}</button>
               </header>
 
               <nav className={s.dossierTabs} aria-label="Constellation dossier sections">
