@@ -35,42 +35,42 @@ export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummar
   const { state } = useBuildWorkspace();
   const { adapter, project, git, ai, runtime, environment } = state;
   const language = useSiteLanguage();
-  const t = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
+  const copy = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
 
   const facts: Fact[] = [];
 
   facts.push({
-    k: t('Environment', 'البيئة'),
+    k: copy('Environment', 'البيئة'),
     v: adapter.environment.toUpperCase(),
     tone: adapter.environment === 'production' ? 'violet' : 'green',
   });
 
   facts.push({
-    k: t('Project', 'المشروع'),
+    k: copy('Project', 'المشروع'),
     v: project?.name ?? 'UNREAD',
     tone: project ? undefined : 'amber',
   });
 
   facts.push({
-    k: t('Framework', 'الإطار التقني'),
+    k: copy('Framework', 'الإطار التقني'),
     v: project?.framework ?? 'UNDECLARED',
     tone: project?.framework ? undefined : 'dim',
   });
 
   facts.push({
-    k: t('Branch', 'الفرع'),
+    k: copy('Branch', 'الفرع'),
     v: git?.branch ?? (git?.available === false ? 'NO .git' : 'UNREAD'),
     tone: git?.branch ? 'green' : 'dim',
   });
 
   facts.push({
-    k: t('Head', 'آخر التزام'),
+    k: copy('Head', 'آخر التزام'),
     v: git?.headSha ? git.headSha.slice(0, 10) : 'UNREAD',
     tone: git?.headSha ? undefined : 'dim',
   });
 
   facts.push({
-    k: t('Working tree', 'شجرة العمل'),
+    k: copy('Working tree', 'شجرة العمل'),
     v: git?.available
       ? git.dirty
         ? `${git.files.length} CHANGED`
@@ -80,19 +80,19 @@ export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummar
   });
 
   facts.push({
-    k: t('Runtime', 'بيئة التشغيل'),
+    k: copy('Runtime', 'بيئة التشغيل'),
     v: runtime.status.toUpperCase(),
     tone: runtime.status === 'running' ? 'green' : 'dim',
   });
 
   facts.push({
-    k: t('Senshial', 'سينشال'),
+    k: copy('Senshial', 'سينشال'),
     v: ai.mode.toUpperCase(),
     tone: ai.mode === 'execute' ? 'amber' : 'violet',
   });
 
   facts.push({
-    k: t('Routing', 'التوجيه'),
+    k: copy('Routing', 'التوجيه'),
     v: ai.routing?.status === 'resolved'
       ? `${ai.routing.providerId?.toUpperCase() ?? '—'} / ${(ai.routing.modelId ?? '—').toUpperCase()}`
       : 'UNAVAILABLE',
@@ -100,7 +100,7 @@ export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummar
   });
 
   facts.push({
-    k: t('Config', 'الإعدادات'),
+    k: copy('Config', 'الإعدادات'),
     v: `${environment.signals.filter((signal) => signal.present).length}/${environment.signals.length}`,
     tone: environment.signals.some((signal) => signal.present) ? 'violet' : 'dim',
   });
@@ -110,9 +110,9 @@ export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummar
       <div className="bo-head__ident">
         <HeadGlyph />
         <div className="bo-head__title">
-          <span className="bo-head__name">{t('KNOuX Build OS', 'نظام KNOuX للبناء')}</span>
+          <span className="bo-head__name">{copy('KNOuX Build OS', 'نظام KNOuX للبناء')}</span>
           <span className="bo-head__sub">
-            {intentSummary ? intentSummary : t('INTENT NOT COMPILED', 'لم تُترجم النية بعد')}
+            {intentSummary ? intentSummary : copy('INTENT NOT COMPILED', 'لم تُترجم النية بعد')}
             {adapter.id !== 'pending' ? ` · ${adapter.label}` : ''}
           </span>
         </div>
@@ -123,7 +123,7 @@ export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummar
         name a keyboard user lands on a scrollable box with no way to know what
         it holds.
       */}
-      <div className="bo-head__strip" role="group" tabIndex={0} aria-label={t('Workspace facts', 'حقائق مساحة العمل')}>
+      <div className="bo-head__strip" role="group" tabIndex={0} aria-label={copy('Workspace facts', 'حقائق مساحة العمل')}>
         {facts.map((fact) => (
           <div className="bo-fact" key={fact.k}>
             <span className="bo-fact__k">{fact.k}</span>
