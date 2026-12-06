@@ -415,7 +415,7 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
                     }}>Delete {item.name}</button></div></article>)}
           <form key={`${definition.id}:${editCredential}`} className={styles.form} onSubmit={event => void saveSecret(event)}>
             <h4>{editCredential ? rotate ? 'Rotate credential' : 'Replace credential' : 'Connect this provider'}</h4>
-            {!editCredential ? <label>Credential name <span>(optional)</span><input maxLength={80} placeholder={`${definition.name} key`} value={credentialName} onChange={event => setCredentialName(event.target.value)}/></label> : <button type="button" onClick={clearCredentialDraft}>Add a different credential</button>}
+            {!editCredential ? <label>Credential name <span aria-hidden="true">(optional)</span><input aria-label="Credential name" maxLength={80} placeholder={`${definition.name} key`} value={credentialName} onChange={event => setCredentialName(event.target.value)}/></label> : <button type="button" onClick={clearCredentialDraft}>Add a different credential</button>}
             <label htmlFor="provider-secret-key">Secret key
               <input id="provider-secret-key" type={showSecret ? 'text' : 'password'} autoComplete="new-password" spellCheck={false} autoCapitalize="none" dir="ltr" required maxLength={8192} disabled={busy} value={secret} onChange={event => setSecret(event.target.value)} aria-describedby="provider-secret-state"/>
             </label>
