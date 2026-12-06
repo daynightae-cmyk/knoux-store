@@ -1,6 +1,9 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { useBuildWorkspace } from './KnouxBuildWorkspace';
 
 /** The canonical mark, so the workspace header carries the same identity. */
@@ -16,45 +19,58 @@ function HeadGlyph() {
 
 type Fact = { k: string; v: string; tone?: 'violet' | 'green' | 'amber' | 'red' | 'dim' };
 
-/** Everything below is derived from a fetched fact or the explicit absence of one. */
-export function BuildWorkspaceHeader({ intentSummary }: { intentSummary: string | null }) {
+/**
+ * The one reusable workspace header.
+ *
+ * Every Build surface that needs a header uses this component: the product
+ * identity, the measured facts and, through the slot, the controls of the
+ * surface itself. The facts are never invented — every value below is derived
+ * from a fetched fact or from the explicit absence of one.
+ *
+ * The copy follows the site language, because the Arabic workspace reference
+ * is a right-to-left composition and an English instrument bar inside it would
+ * be a mirrored page rather than an Arabic one.
+ */
+export function BuildWorkspaceHeader({ intentSummary, children }: { intentSummary: string | null; children?: ReactNode }) {
   const { state } = useBuildWorkspace();
   const { adapter, project, git, ai, runtime, environment } = state;
+  const language = useSiteLanguage();
+  const t = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
 
   const facts: Fact[] = [];
 
   facts.push({
-    k: 'Environment',
+    k: t('Environment', 'البيئة'),
     v: adapter.environment.toUpperCase(),
     tone: adapter.environment === 'production' ? 'violet' : 'green',
   });
 
   facts.push({
-    k: 'Project',
+    k: t('Project', 'المشروع'),
     v: project?.name ?? 'UNREAD',
     tone: project ? undefined : 'amber',
   });
 
   facts.push({
-    k: 'Framework',
+    k: t('Framework', 'الإطار التقني'),
     v: project?.framework ?? 'UNDECLARED',
     tone: project?.framework ? undefined : 'dim',
   });
 
   facts.push({
-    k: 'Branch',
+    k: t('Branch', 'الفرع'),
     v: git?.branch ?? (git?.available === false ? 'NO .git' : 'UNREAD'),
     tone: git?.branch ? 'green' : 'dim',
   });
 
   facts.push({
-    k: 'Head',
+    k: t('Head', 'آخر التزام'),
     v: git?.headSha ? git.headSha.slice(0, 10) : 'UNREAD',
     tone: git?.headSha ? undefined : 'dim',
   });
 
   facts.push({
-    k: 'Working tree',
+    k: t('Working tree', 'شجرة العمل'),
     v: git?.available
       ? git.dirty
         ? `${git.files.length} CHANGED`
@@ -64,19 +80,19 @@ export function BuildWorkspaceHeader({ intentSummary }: { intentSummary: string 
   });
 
   facts.push({
-    k: 'Runtime',
+    k: t('Runtime', 'بيئة التشغيل'),
     v: runtime.status.toUpperCase(),
     tone: runtime.status === 'running' ? 'green' : 'dim',
   });
 
   facts.push({
-    k: 'Senshial',
+    k: t('Senshial', 'سينشال'),
     v: ai.mode.toUpperCase(),
     tone: ai.mode === 'execute' ? 'amber' : 'violet',
   });
 
   facts.push({
-    k: 'Routing',
+    k: t('Routing', 'التوجيه'),
     v: ai.routing?.status === 'resolved'
       ? `${ai.routing.providerId?.toUpperCase() ?? '—'} / ${(ai.routing.modelId ?? '—').toUpperCase()}`
       : 'UNAVAILABLE',
@@ -84,7 +100,7 @@ export function BuildWorkspaceHeader({ intentSummary }: { intentSummary: string 
   });
 
   facts.push({
-    k: 'Config',
+    k: t('Config', 'الإعدادات'),
     v: `${environment.signals.filter((signal) => signal.present).length}/${environment.signals.length}`,
     tone: environment.signals.some((signal) => signal.present) ? 'violet' : 'dim',
   });
@@ -94,14 +110,20 @@ export function BuildWorkspaceHeader({ intentSummary }: { intentSummary: string 
       <div className="bo-head__ident">
         <HeadGlyph />
         <div className="bo-head__title">
-          <span className="bo-head__name">KNOuX Build OS</span>
+          <span className="bo-head__name">{t('KNOuX Build OS', 'نظام KNOuX للبناء')}</span>
           <span className="bo-head__sub">
-            {intentSummary ? intentSummary : 'INTENT NOT COMPILED'}
+            {intentSummary ? intentSummary : t('INTENT NOT COMPILED', 'لم تُترجم النية بعد')}
             {adapter.id !== 'pending' ? ` · ${adapter.label}` : ''}
           </span>
         </div>
       </div>
-      <div className="bo-head__strip">
+      {children ? <div className="bo-head__slot">{children}</div> : null}
+      {/*
+        The strip is a scroll region, so it is focusable and named. Without the
+        name a keyboard user lands on a scrollable box with no way to know what
+        it holds.
+      */}
+      <div className="bo-head__strip" role="group" tabIndex={0} aria-label={t('Workspace facts', 'حقائق مساحة العمل')}>
         {facts.map((fact) => (
           <div className="bo-fact" key={fact.k}>
             <span className="bo-fact__k">{fact.k}</span>

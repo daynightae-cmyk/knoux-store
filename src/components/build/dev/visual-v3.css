@@ -299,3 +299,14 @@
 }
 @keyframes figure-points-breathe { from { opacity: .45; } to { opacity: .94; } }
 @keyframes figure-cloud-breathe { from { transform: scale(.94); } to { transform: scale(1.06); } }
+
+/*
+ * The context rail carries six facts and a disclosure. At 360px the last item
+ * fell onto a second line, so the rail grew by a row and the workspace lost
+ * vertical room it needs. The facts stay the same; the gap between them is
+ * what shrinks.
+ */
+@media(max-width:400px){
+  .dev-context-rail>summary{gap:7px 9px;font-size:10.5px}
+  .dev-context-rail>summary span+span:before{margin-right:8px}
+}

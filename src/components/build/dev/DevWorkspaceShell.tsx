@@ -9,6 +9,8 @@ import { workspaceFacts } from './workspace-facts';
 import { BuildAtmosphere } from './BuildAtmosphere';
 import { BuildSound } from './BuildSound';
 import { cueAtmosphere, engineeringCue } from './living-atmosphere';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
 
 const LivingMark = dynamic(() => import('./BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
@@ -82,6 +84,21 @@ export function DevWorkspaceShell({
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const current = DEV_DESTINATIONS.find((item) => pathname === item.href);
+  /*
+   * The workspace is a mode of `/build`, not a different destination. The
+   * label follows the mode, so the shell does not keep announcing "Welcome"
+   * while the engineering workspace is on screen.
+   */
+  const [hash, setHash] = useState('');
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash);
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+  const language = useSiteLanguage();
+  const workspaceLabel = resolveRouteCopy(language, 'Workspace', 'مساحة العمل');
+  const surfaceLabel = hash === '#workspace' ? workspaceLabel : (current?.label ?? workspaceLabel);
 
   useEffect(() => {
     if (!navOpen) return;
@@ -120,7 +137,7 @@ export function DevWorkspaceShell({
         is exactly what landmark navigation cannot reach. The class list is
         unchanged, so the existing layout rules that target `.dev-shell__top`
         and its children still apply to it. */}
-    <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">KNOuX Store home</span></Link><span className="dev-mini-label">{current?.label ?? 'Workspace'}</span><button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? 'Close workspace navigation' : 'Open workspace navigation'}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">Open workspace navigation</span></button></header>
+    <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">KNOuX Store home</span></Link><span className="dev-mini-label">{surfaceLabel}</span><button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? 'Close workspace navigation' : 'Open workspace navigation'}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">Open workspace navigation</span></button></header>
     <div className="dev-shell__grid">
       {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label="Close workspace navigation" onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>
@@ -137,7 +154,7 @@ export function DevWorkspaceShell({
         <LivingMark />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content">
-          <div className="dev-crumb"><span>{crumb}</span><span className="dev-crumb__right">{facts.environment}</span></div>
+<div className="dev-crumb"><span>{crumb}</span> / {surfaceLabel}<span className="dev-crumb__right">{facts.environment}</span></div>
           {children}
         </main>
         <footer className="dev-status-rail" aria-label="Workspace status">
