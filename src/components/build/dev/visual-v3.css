@@ -2,8 +2,7 @@
 .dev-cinematic{background:#07050e;padding:16px 20px 16px 0}
 .dev-cinematic .dev-shell__stage{border:0;border-radius:0;background:transparent;box-shadow:none}
 .dev-cinematic .dev-shell__content{--dev-content-pad:32px;padding:0 var(--dev-content-pad) 32px}
-.dev-cinematic .dev-nav-link{font-size:13px;min-height:44px;border:0;border-radius:0}
-.dev-cinematic .dev-nav-link--active{background:linear-gradient(90deg,rgba(168,85,247,.16),transparent);box-shadow:inset 2px 0 #c084fc}
+.dev-cinematic .dev-nav-link{font-size:13px}
 .dev-cinematic .dev-mini-label{font-size:11px;color:#bcb6c6}
 .dev-context-rail{position:relative;z-index:3;margin:4px 0 20px}
 .dev-context-rail>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;cursor:pointer;list-style:none;font-size:12px;color:#beb9c6;padding:14px 0}

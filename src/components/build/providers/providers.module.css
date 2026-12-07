@@ -93,7 +93,7 @@
 
 @media (min-width: 1000px) {
   :global(.dev-cinematic):has(.standalone) :global(.dev-sidebar nav) { gap: 2px; }
-  :global(.dev-cinematic):has(.standalone) :global(.dev-nav-link) { min-height: 34px; }
+  :global(.dev-cinematic):has(.standalone) :global(.dev-nav-link) { min-height: 44px; }
   .workspaceViews { position: absolute; top: -55px; right: 0; z-index: 2; display: flex; gap: 7px; }
   .workspaceViews a { padding: 8px 12px; color: #cfc1e0; text-decoration: none; font: 10px var(--font-mono,monospace); text-transform: uppercase; }
   .workspaceViews a:first-child { border: 1px solid #b692dd62; border-radius: 6px; background: #32224d79; color: white; }

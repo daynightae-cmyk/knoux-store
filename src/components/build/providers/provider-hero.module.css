@@ -439,6 +439,7 @@
   flex-direction: column;
   gap: 9px;
   padding-top: 4px;
+  perspective: 1200px;
 }
 
 /* The reference orbit leans inward at the top: the first node on each arc
@@ -470,12 +471,33 @@
   color: #e9def7;
   text-align: left;
   cursor: pointer;
-  transition: border-color .2s, box-shadow .2s, background .2s, opacity .2s;
+  transform-style: preserve-3d;
+  transition: border-color .2s, box-shadow .2s, background .2s, opacity .2s, transform .25s cubic-bezier(.16, .84, .34, 1);
+}
+
+/* A glass highlight that catches the light as the node turns toward the
+   viewer. Purely decorative: it never takes the pointer and it is not a
+   stand-in for connection state. */
+.node::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 84% at 16% -6%, rgba(244, 236, 255, .22), transparent 48%);
+  opacity: 0;
+  transition: opacity .25s ease;
 }
 
 .node:hover {
   border-color: rgba(233, 213, 255, .7);
-  box-shadow: 0 0 26px rgba(168, 85, 247, .45);
+  box-shadow: 0 0 30px rgba(168, 85, 247, .5), 0 12px 26px rgba(3, 1, 9, .42);
+  transform: translateY(-2px) rotateX(2.6deg);
+}
+
+.node:hover::after,
+.node[aria-pressed='true']::after {
+  opacity: 1;
 }
 
 .node[aria-pressed='true'] {
