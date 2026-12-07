@@ -388,6 +388,17 @@ export const ROUTE_COPY: Record<string, readonly [string, string]> = {
   "Choose a theme to carry into the request. Nothing is installed or published from this page.": ["اختر قالباً ليُرفق بالطلب. لا يتم تثبيت أو نشر أي شيء من هذه الصفحة.","درخواست میں شامل کرنے کے لیے ایک تھیم منتخب کریں۔ اس صفحے سے کچھ انسٹال یا شائع نہیں ہوتا۔"],
   "Studio status": ["حالة الاستوديو","اسٹوڈیو کی حالت"],
   "Themes loaded": ["القوالب المحمّلة","لوڈ شدہ تھیمز"],
+  "Studio sections": ["أقسام الاستوديو","اسٹوڈیو کے حصے"],
+  "Next move": ["الخطوة التالية","اگلا قدم"],
+  "WordPress.org live": ["ووردبريس.أورج مباشر","وورڈپریس ڈاٹ آرگ لائیو"],
+  "No matching entries": ["لا توجد نتائج مطابقة","کوئی مماثل اندراج نہیں"],
+  "Directory unavailable": ["الدليل غير متاح","ڈائریکٹری دستیاب نہیں"],
+  "Registry connected": ["السجل متصل","رجسٹری منسلک ہے"],
+  "Registry offline": ["السجل غير متصل","رجسٹری آف لائن ہے"],
+  "Live": ["مباشر","لائیو"],
+  "No matches": ["لا نتائج","کوئی مماثلت نہیں"],
+  "No theme is selected. The official directory returned no entries this visit, so there is nothing to preview. Open the full catalogue or compose a request without a theme.": ["لا يوجد قالب مختار. لم يُرجع الدليل الرسمي أي نتائج هذه الزيارة، لذا لا توجد معاينة. افتح الفهرس الكامل أو اكتب طلباً بدون قالب.","کوئی تھیم منتخب نہیں۔ سرکاری ڈائریکٹری نے اس وزٹ میں کوئی اندراج واپس نہیں کیا، اس لیے پیش نظارہ موجود نہیں۔ مکمل کیٹلاگ کھولیں یا تھیم کے بغیر درخواست لکھیں۔"],
+  "No plugin is selected. The official directory returned no entries this visit, so there are no registry facts to show. Open the full catalogue to browse the live directory.": ["لا توجد إضافة مختارة. لم يُرجع الدليل الرسمي أي نتائج هذه الزيارة، لذا لا توجد بيانات لعرضها. افتح الفهرس الكامل لتصفح الدليل المباشر.","کوئی پلگ ان منتخب نہیں۔ سرکاری ڈائریکٹری نے اس وزٹ میں کوئی اندراج واپس نہیں کیا، اس لیے دکھانے کے لیے کوئی رجسٹری ڈیٹا نہیں۔ لائیو ڈائریکٹری دیکھنے کے لیے مکمل کیٹلاگ کھولیں۔"],
   "KNOuX releases": ["إصدارات KNOuX","KNOuX کے اجرا"],
   "Observed at page render · WordPress.org": ["رُصد عند عرض الصفحة · WordPress.org","صفحہ رینڈر ہونے پر مشاہدہ کیا گیا · WordPress.org"],
   "Domain journey": ["رحلة النطاق","ڈومین کا سفر"],
@@ -766,6 +777,29 @@ export const ROUTE_COPY: Record<string, readonly [string, string]> = {
   "Performance for this client": ["الأداء لهذا العميل","اس کلائنٹ کی کارکردگی"],
   "Workspace navigation": ["تنقل مساحة العمل","ورک اسپیس نیویگیشن"],
   "Close navigation ×": ["إغلاق التنقل ×","نیویگیشن بند کریں ×"],
+  // Reference-fidelity chrome from the WordPress studio, explorer and hub
+  // rebuild. The routes author their Arabic inline (which `resolveRouteCopy`
+  // prefers); these entries supply Urdu and — for the pillar titles held in
+  // arrays, which the call-site gate cannot see — keep the string resolvable
+  // at all, so none of it silently falls back to English.
+  "Card layout": ["تخطيط البطاقات","کارڈ لے آؤٹ"],
+  "Grid view": ["عرض شبكي","گرڈ منظر"],
+  "List view": ["عرض قائمة","فہرست منظر"],
+  "Uncategorised": ["غير مصنّف","غیر درجہ بند"],
+  "Official author screenshot · not a live site": ["لقطة شاشة رسمية للمؤلف · ليست موقعاً حياً","سرکاری مصنف کا اسکرین شاٹ · لائیو سائٹ نہیں"],
+  "Filter by loaded category": ["تصفية حسب فئة محمّلة","لوڈ شدہ زمرے کے لحاظ سے فلٹر کریں"],
+  "Categories": ["الفئات","زمرے"],
+  "Loaded counts": ["أعداد محمّلة","لوڈ شدہ تعداد"],
+  "All": ["الكل","تمام"],
+  "No loaded plugin matches this search or category. Clear it or open the full catalogue.": ["لا توجد إضافة محمّلة تطابق البحث أو الفئة. امسحه أو افتح الفهرس الكامل.","کوئی لوڈ شدہ پلگ ان اس تلاش یا زمرے سے مماثل نہیں۔ اسے صاف کریں یا مکمل کیٹلاگ کھولیں۔"],
+  "Selection tray summary": ["ملخص مجموعة الاختيار","انتخاب کی ٹرے کا خلاصہ"],
+  "Selected plugin names": ["أسماء الإضافات المختارة","منتخب پلگ انز کے نام"],
+  "No theme selected": ["لا يوجد قالب مختار","کوئی تھیم منتخب نہیں"],
+  "WordPress version not reported": ["إصدار ووردبريس غير مُبلَّغ عنه","ورڈپریس ورژن رپورٹ نہیں ہوا"],
+  "WordPress pillars": ["ركائز ووردبريس","ورڈپریس کے ستون"],
+  "WordPress Sites": ["مواقع ووردبريس","ورڈپریس سائٹس"],
+  "Official theme directory": ["دليل القوالب الرسمي","سرکاری تھیم ڈائریکٹری"],
+  "Official plugin directory": ["دليل الإضافات الرسمي","سرکاری پلگ ان ڈائریکٹری"],
 };
 
 /**

@@ -58,6 +58,77 @@ const JOURNEYS = [
 export type StudioJourney = (typeof JOURNEYS)[number]['id'];
 export const STUDIO_JOURNEY_COUNT = JOURNEYS.length;
 
+/**
+ * The reference shell closes with a horizontal command dock under the stage.
+ * Every entry is a real destination that already exists above: five journeys
+ * plus the WordPress library dialog, which is the honest home of Blocks. No
+ * entry is invented and no button claims a destination it does not open.
+ */
+const DOCK_ORDER: readonly (StudioJourney | 'blocks')[] = [
+  'theme',
+  'plugins',
+  'canvas',
+  'blocks',
+  'identity',
+  'operations',
+];
+
+const JOURNEY_BY_ID = Object.fromEntries(
+  JOURNEYS.map((entry) => [entry.id, entry] as const),
+) as Record<StudioJourney, (typeof JOURNEYS)[number]>;
+
+function DockGlyph({ id }: { id: string }) {
+  switch (id) {
+    case 'theme':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <path d="M3 9h18M9 4v16" />
+        </svg>
+      );
+    case 'plugins':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 3v5M15 3v5" />
+          <path d="M7 8h10v2a5 5 0 0 1-10 0z" />
+          <path d="M12 15v6" />
+        </svg>
+      );
+    case 'canvas':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+      );
+    case 'blocks':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      );
+    case 'identity':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 8h8M17 8h3M4 16h3M12 16h8" />
+          <circle cx="15" cy="8" r="2.4" />
+          <circle cx="9.5" cy="16" r="2.4" />
+        </svg>
+      );
+    case 'operations':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 12h4l2.5 6L13 6l2.5 6H21" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 export function WordPressStudio({
   themes,
   plugins,
@@ -90,6 +161,17 @@ export function WordPressStudio({
   const pluginCatalog = useStudioCatalog('plugin', plugins, plugins.length ? 'ok' : 'unavailable', active === 'arrival' || active === 'plugins');
   const theme = themeCatalog.items.find((item) => item.slug === slug) ?? (selectedTheme?.slug === slug ? selectedTheme : undefined);
   const plugin = pluginCatalog.items.find((item) => item.slug === pluginSlug) ?? (selectedPlugin?.slug === pluginSlug ? selectedPlugin : undefined);
+
+  // One registry verdict for the whole surface: both catalogues come from the
+  // same WordPress.org API, so a reachable-but-empty answer is not an outage.
+  const registryLive = themeCatalog.state === 'ok' || pluginCatalog.state === 'ok';
+  const registryEmpty = !registryLive && (themeCatalog.state === 'empty' || pluginCatalog.state === 'empty');
+  const registryTone = registryLive ? 'ok' : registryEmpty ? 'idle' : 'off';
+  const registryLabel = registryLive
+    ? t('WordPress.org live', 'ووردبريس.أورج مباشر')
+    : registryEmpty
+      ? t('No matching entries', 'لا توجد نتائج مطابقة')
+      : t('Directory unavailable', 'الدليل غير متاح');
 
   const restoreDraft = useCallback((saved: WordPressDraft) => {
     restoreLookup.current?.abort();
@@ -248,15 +330,55 @@ export function WordPressStudio({
         <StudioDraftControls visible title={() => readIdentityDraft().name.trim() || 'WordPress site draft'} snapshot={snapshot} onRestore={restoreDraft} />
       </dialog>
 
-      {active === 'arrival' && <dialog ref={library} className={`${styles.contextPanel} ${styles.libraryPanel}`} aria-labelledby="wordpress-library-panel">
+      {/* The library dialog stays mounted so the command dock's Blocks entry
+          can open it from any journey. It is closed until requested. */}
+      <dialog ref={library} className={`${styles.contextPanel} ${styles.libraryPanel}`} aria-labelledby="wordpress-library-panel">
         <header>
           <h3 id="wordpress-library-panel">{t('WordPress library', 'مكتبة ووردبريس')}</h3>
           <button type="button" onClick={() => library.current?.close()}>{t('Close', 'إغلاق')}</button>
         </header>
         <WordPressLibraryGateway />
-      </dialog>}
+      </dialog>
 
-      <div className={styles.body}>
+      <div className={styles.statusStrip} data-studio-status-strip>
+        <span className={styles.statusBrand}>KNOuX <b>STORE</b> <span aria-hidden="true">/</span> WordPress Studio</span>
+        <span className={styles.statusItem} data-tone={registryTone}>
+          <i aria-hidden="true" />
+          {registryLabel}
+        </span>
+        <span className={styles.statusItem}>{themeCatalog.items.length} {t('themes', 'قالب')}</span>
+        <span className={styles.statusItem}>{pluginCatalog.items.length} {t('plugins', 'إضافة')}</span>
+      </div>
+
+      <div className={styles.workspace}>
+        {/* The reference dashboards all carry the ten journeys as a permanent
+            rail. It is presentational navigation only: the modal remains the
+            keyboard-first route, and the rail disappears before the journey
+            grids need their width. */}
+        <nav className={styles.workspaceRail} aria-label={t('Studio sections', 'أقسام الاستوديو')} data-studio-rail>
+          <p className={styles.railBrand}>KNOuX <span>STUDIO</span></p>
+          <ol className={styles.railList}>
+            {JOURNEYS.map((entry) => (
+              <li key={entry.id}>
+                <button
+                  type="button"
+                  className={styles.railItem}
+                  aria-pressed={entry.id === active}
+                  onClick={() => changeJourney(entry.id)}
+                >
+                  <span className={styles.railCode}>{entry.code}</span>
+                  <span className={styles.railLabel}>{t(entry.label, entry.ar)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <span className={styles.railFoot}>
+            <i aria-hidden="true" data-tone={registryLive || registryEmpty ? 'ok' : 'off'} />
+            {registryLive || registryEmpty ? t('Registry connected', 'السجل متصل') : t('Registry offline', 'السجل غير متصل')}
+          </span>
+        </nav>
+
+        <div className={styles.body}>
         {active !== 'arrival' && <h2 ref={journeyHeading} tabIndex={-1} className={styles.heading}>{t(journey.label, journey.ar)}</h2>}
         {active === 'arrival' && (
           <section className={styles.section} aria-label={t('Document previews', 'معاينات المستند')}>
@@ -324,7 +446,100 @@ export function WordPressStudio({
 
         <a className={styles.request} href={`/contact?${requestParams.toString()}`}>{t('Compose a site request')} ↗</a>
         <a className={styles.browse} href="/wordpress/themes">{t('Search the full catalogue')} →</a>
+        </div>
+
+        <aside className={styles.studioAside} aria-label={t('Studio status', 'حالة الاستوديو')} data-studio-aside>
+          <section className={styles.asideCard}>
+            <header className={styles.asideHead}>
+              <span className={styles.asideCode}>00</span>
+              <h3>{t('Studio status', 'حالة الاستوديو')}</h3>
+            </header>
+            <dl className={styles.asideFacts}>
+              <div><dt>{t('Themes loaded', 'القوالب المحمّلة')}</dt><dd>{themeCatalog.items.length}</dd></div>
+              <div><dt>{t('Plugins loaded', 'الإضافات المحمّلة')}</dt><dd>{pluginCatalog.items.length}</dd></div>
+              <div><dt>{t('Directory', 'الدليل')}</dt><dd>{registryLive ? t('Live', 'مباشر') : registryEmpty ? t('No matches', 'لا نتائج') : t('Unavailable', 'غير متاح')}</dd></div>
+              <div><dt>{t('Selected theme', 'القالب المختار')}</dt><dd>{theme?.name ?? t('None', 'لا شيء')}</dd></div>
+            </dl>
+          </section>
+
+          <section className={styles.asideCard}>
+            <header className={styles.asideHead}>
+              <span className={styles.asideCode}>01</span>
+              <h3>{t('Next move', 'الخطوة التالية')}</h3>
+            </header>
+            <div className={styles.asideLinks}>
+              <button type="button" onClick={() => changeJourney('theme')}>{t('Theme Explorer', 'مستكشف القوالب')} <span aria-hidden="true">→</span></button>
+              <button type="button" onClick={() => changeJourney('plugins')}>{t('Plugin Intelligence', 'ذكاء الإضافات')} <span aria-hidden="true">→</span></button>
+              <button type="button" onClick={() => changeJourney('composer')}>{t('Visual Composer', 'المحرر المرئي')} <span aria-hidden="true">→</span></button>
+              <button type="button" onClick={() => changeJourney('build')}>{t('Build & Deployment', 'البناء والنشر')} <span aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section className={`${styles.asideCard} ${styles.asideOrbit}`} aria-hidden="true">
+            <span className={styles.asideOrbitMark} />
+            <span className={styles.asideOrbitRing} />
+            <span className={styles.asideOrbitRing} data-ring="outer" />
+            <small>KNOuX / WP</small>
+          </section>
+        </aside>
       </div>
+
+      {/* Horizontal command dock — the reference's glass switcher. It mirrors
+          six real destinations and is hidden below 900px, where the modal
+          remains the small-screen journey switcher. */}
+      <nav className={styles.dock} data-studio-dock aria-label={t('Studio destinations', 'وجهات الاستوديو')}>
+        {DOCK_ORDER.map((id) => {
+          if (id === 'blocks') {
+            return (
+              <button key="blocks" type="button" className={styles.dockItem} aria-haspopup="dialog"
+                onClick={() => library.current?.showModal()}>
+                <span className={styles.dockGlyph} aria-hidden="true">
+                  <DockGlyph id="blocks" />
+                </span>
+                <span className={styles.dockLabel}>{t('Blocks', 'الكتل')}</span>
+              </button>
+            );
+          }
+          const entry = JOURNEY_BY_ID[id];
+          const label = t(entry.label, entry.ar);
+          return (
+            <button key={id} type="button" className={styles.dockItem} aria-pressed={id === active} title={label}
+              onClick={() => changeJourney(id)}>
+              <span className={styles.dockGlyph} aria-hidden="true">
+                <DockGlyph id={id} />
+                <small className={styles.dockCode}>{entry.code}</small>
+              </span>
+              <span className={styles.dockLabel}>{label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Footer status bar — only observed state. The registry verdict is the
+          same one the strip and aside read; counts come from the loaded
+          catalogue; the WordPress version is reported as unobserved rather
+          than filled with a number the app has never seen. */}
+      <footer className={styles.studioFooter} data-studio-footer aria-label={t('Studio status', 'حالة الاستوديو')}>
+        <span className={styles.footerItem} data-tone={registryTone}>
+          <i aria-hidden="true" />
+          <span className={styles.footerValue}>{registryLabel}</span>
+        </span>
+        <span className={styles.footerItem}>
+          <span className={styles.footerKey}>{t('Themes loaded', 'القوالب المحمّلة')}</span>
+          <span className={styles.footerValue}>{themeCatalog.items.length}</span>
+        </span>
+        <span className={styles.footerItem}>
+          <span className={styles.footerKey}>{t('Plugins loaded', 'الإضافات المحمّلة')}</span>
+          <span className={styles.footerValue}>{pluginCatalog.items.length}</span>
+        </span>
+        <span className={styles.footerItem}>
+          <span className={styles.footerKey}>{t('Selected theme', 'القالب المختار')}</span>
+          <span className={styles.footerValue}>{theme?.name ?? t('No theme selected', 'لا يوجد قالب مختار')}</span>
+        </span>
+        <span className={styles.footerItem}>
+          <span className={styles.footerValue}>{t('WordPress version not reported', 'إصدار ووردبريس غير مُبلَّغ عنه')}</span>
+        </span>
+      </footer>
     </section>
   );
 }

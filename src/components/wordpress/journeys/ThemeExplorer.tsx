@@ -21,6 +21,7 @@ import s from './journeys.module.css';
 
 const SELECTED_THEME_KEY = 'knoux-wp-selected-theme';
 const FILTERS = ['All', 'blog', 'e-commerce', 'portfolio', 'business', 'magazine'] as const;
+type ThemeView = 'grid' | 'list';
 
 function formatInstalls(value: number) {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
@@ -41,6 +42,7 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All');
   const [device, setDevice] = useState<PreviewDevice>('desktop');
+  const [view, setView] = useState<ThemeView>('grid');
   const [savedSlug, setSavedSlug] = useState('');
   const selectedHeading = useRef<HTMLHeadingElement>(null);
   const previewPanel = useRef<HTMLElement>(null);
@@ -103,8 +105,37 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
     <section className={s.explorer} aria-label={t('Theme Explorer')}>
       <div className={s.library}>
         <header className={s.libraryHead}>
-          <h3 className={s.panelTitle}>{t('Theme Library')}</h3>
-          <span className={s.count}>{themes.length} {t('themes loaded', 'قالب محمّل')}</span>
+          <div className={s.libraryTitle}>
+            <h3 className={s.panelTitle}>{t('Theme Library')}</h3>
+            <span className={s.count}><b>{themes.length}</b> {t('themes loaded', 'قالب محمّل')}</span>
+          </div>
+          <div className={s.viewToggle} role="group" aria-label={t('Card layout')}>
+            <button
+              type="button"
+              aria-pressed={view === 'grid'}
+              aria-label={t('Grid view', 'عرض شبكي')}
+              onClick={() => { if (view !== 'grid') { cueAtmosphere('settle'); setView('grid'); } }}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1.2" />
+                <rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1.2" />
+                <rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1.2" />
+                <rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1.2" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              aria-pressed={view === 'list'}
+              aria-label={t('List view', 'عرض قائمة')}
+              onClick={() => { if (view !== 'list') { cueAtmosphere('settle'); setView('list'); } }}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <rect x="1.5" y="2" width="13" height="2.2" rx="1.1" />
+                <rect x="1.5" y="6.9" width="13" height="2.2" rx="1.1" />
+                <rect x="1.5" y="11.8" width="13" height="2.2" rx="1.1" />
+              </svg>
+            </button>
+          </div>
         </header>
         {!directory && <label className={s.search}>
           <span className={s.visuallyHidden}>{t('Search themes')}</span>
@@ -126,7 +157,7 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
           ))}
         </div>
         {filtered.length ? (
-          <ul className={s.grid} aria-label={t('Themes')}>
+          <ul className={view === 'list' ? s.cardList : s.grid} aria-label={t('Themes')}>
             {filtered.map((item) => {
               const isSelected = theme?.slug === item.slug;
               return (
@@ -143,8 +174,9 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
                     </span>
                     <span className={s.cardBody}>
                       <span className={s.cardName}>{item.name}</span>
+                      <span className={s.cardAuthor}>{item.author}</span>
                       <span className={s.cardMeta}>
-                        {item.tags.slice(0, 2).join(' · ') || item.author}
+                        <span className={s.cardTags}>{item.tags.slice(0, 2).join(' · ') || t('Uncategorised', 'غير مصنّف')}</span>
                         {typeof item.rating === 'number' && item.rating > 0 ? (
                           <span className={s.rating}>★ {(item.rating / 20).toFixed(1)}{item.ratingCount ? ` (${item.ratingCount})` : ''}</span>
                         ) : null}
@@ -176,9 +208,13 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
             ))}
           </div>
           <DeviceFrame device={device} theme={theme} />
+          <p className={s.frameCaption}>{t('Official author screenshot · not a live site', 'لقطة شاشة رسمية للمؤلف · ليست موقعاً حياً')}</p>
           <div className={s.detail}>
             <header className={s.detailHead}>
-              <h4 ref={selectedHeading} tabIndex={-1}>{theme.name}</h4>
+              <div className={s.detailNameRow}>
+                <h4 ref={selectedHeading} tabIndex={-1}>{theme.name}</h4>
+                <span className={s.selectedFlagStatic}>{t('Selected', 'مختار')}</span>
+              </div>
               {typeof theme.rating === 'number' && theme.rating > 0 ? (
                 <span className={s.rating}>★ {(theme.rating / 20).toFixed(1)}{theme.ratingCount ? ` (${theme.ratingCount.toLocaleString()} ${t('reviews', 'تقييم')})` : ''}</span>
               ) : null}
@@ -214,7 +250,19 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
             <p className={s.boundary}>{t('Official registry facts, verbatim. KNOuX installs and configures after scope is agreed — nothing runs from this preview.')}</p>
           </div>
         </aside>
-      ) : null}
+      ) : (
+        <aside ref={previewPanel} className={`${s.stagePanel} ${s.stageEmpty}`} aria-label={t('Selected theme')}>
+          <div className={s.emptyDevice} aria-hidden="true">
+            <span className={s.emptyDeviceBar}><i /><i /><i /></span>
+            <span className={s.emptyDeviceRing} />
+            <span className={s.emptyDeviceCore} />
+          </div>
+          <p className={s.empty} role="status">
+            {t('No theme is selected. The official directory returned no entries this visit, so there is nothing to preview. Open the full catalogue or compose a request without a theme.', 'لا يوجد قالب مختار. لم يُرجع الدليل الرسمي أي نتائج هذه الزيارة، لذا لا توجد معاينة. افتح الفهرس الكامل أو اكتب طلباً بدون قالب.')}
+          </p>
+          <a className={s.ghostAction} href="/wordpress/themes">{t('Open the theme catalogue', 'افتح دليل القوالب')} →</a>
+        </aside>
+      )}
     </section>
   );
 }

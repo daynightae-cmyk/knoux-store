@@ -121,7 +121,7 @@ export function WordPressExperience({
   return (
     <div className="wp-experience" data-wordpress-experience data-phase={entered ? 'studio' : 'arrival'}>
       <div ref={returnFocus} className="wp-experience__arrival" hidden={entered}>
-        <WordPressWelcome active={!entered} themesLoaded={themes.length} directoryState={directoryState} journeyCount={STUDIO_JOURNEY_COUNT} onEnter={openStudio} />
+        <WordPressWelcome active={!entered} themesLoaded={themes.length} pluginsLoaded={plugins.length} directoryState={directoryState} journeyCount={STUDIO_JOURNEY_COUNT} onEnter={openStudio} />
       </div>
       <dialog ref={studioDialog} className="wp-experience__studio" id="studio" aria-labelledby="wordpress-studio-title"
         onCancel={(event) => {
