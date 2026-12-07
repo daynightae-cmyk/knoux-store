@@ -139,7 +139,7 @@ export function BuildPipelinePage() {
 
       <div className={styles.vapor} aria-hidden="true">
         {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <span key={i} className={styles.wisp} style={{ left: `${15 + i * 10}%`, top: `${25 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+          <span key={i} className={styles.wisp} data-wisp="" style={{ left: `${15 + i * 10}%`, top: `${25 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
         ))}
       </div>
 
@@ -171,7 +171,7 @@ export function BuildPipelinePage() {
           <strong>{activeLabel ? `Running ${activeLabel}…` : failed ? `${failed.id.toUpperCase()} needs attention` : engineering.stage === 'GENERATING' ? 'Planning in progress…' : 'No task running'}</strong>
           <small>{activeLabel ? 'Allowlisted host verification · progress is not fabricated.' : failed ? 'The last measured run reported a failure. Review the output console.' : 'Run an allowlisted check below. Percentage progress is never invented.'}</small>
         </span>
-        <span className={styles.progressTrack} data-indeterminate={Boolean(activeLabel) || undefined} aria-hidden="true">{activeLabel ? <i /> : null}</span>
+        <span className={styles.progressTrack} data-progress-track="" data-indeterminate={Boolean(activeLabel) || undefined} aria-hidden="true">{activeLabel ? <i /> : null}</span>
         <span className={styles.progressActions}>
           <button type="button" disabled title="Host verification tasks cannot be paused from this workspace.">❚❚ Pause</button>
           <button type="button" disabled title="No cancellation channel exists for a host task; aborting the response would not stop it.">◻ Cancel</button>

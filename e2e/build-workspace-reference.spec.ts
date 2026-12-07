@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Engineering workspace reference fidelity', () => {
-  test('enters the workspace and renders the build-flow composition', async ({ page }) => {
+  test('enters the workspace and renders the build surface composition', async ({ page }) => {
     await page.goto('/build');
     await page.getByRole('link', { name: /enter the engineering workspace/ }).click();
     await expect(page).toHaveURL(/\/build#workspace$/);
@@ -9,17 +9,22 @@ test.describe('Engineering workspace reference fidelity', () => {
     const workspace = page.getByRole('region', { name: 'Build workspace' });
     await expect(workspace).toBeVisible();
 
-    // Build-flow stepper exists with real stage checks
-    await expect(page.getByText(/Request|Planning|Code|Build|Test|Preview|Deploy/i)).toBeVisible();
+    // The reference composition: the view switcher and the live preview region
+    // are the real workspace, not a replayed landing gate.
+    const views = workspace.getByRole('group', { name: 'Workspace view' });
+    await expect(views).toBeVisible();
+    await expect(workspace.getByRole('region', { name: 'Preview workspace' })).toBeVisible();
 
-    // Honest empty log when nothing has run
-    await expect(page.getByText('NO SESSION EVENTS')).toBeVisible();
+    // Switching to the build view reveals the orbital destination pills.
+    await views.getByRole('button', { name: 'BUILD' }).click();
+    await expect(workspace.getByRole('link', { name: 'Deployments' })).toBeVisible();
   });
 
   test('engineering route renders its sky figure and console regions', async ({ page }) => {
     await page.goto('/build/engineering');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Build workspace' })).toBeVisible();
+    await expect(page.locator('.dev-operational-sky')).toBeAttached();
+    await expect(page.getByRole('navigation', { name: 'Engineering areas' })).toBeVisible();
   });
 
   test('workspace is fully static under reduced motion', async ({ page }) => {

@@ -305,6 +305,7 @@
   .scene:hover .orbits, .scene:focus-within .orbits { animation-play-state: paused; }
 }
 @keyframes oneOrbitRotate { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: no-preference) {
   .orbits g[data-node] { animation: oneStarBreath 5.4s ease-in-out infinite; }
   .orbits g[data-node]:nth-of-type(2n) { animation-delay: -1.8s; }
   .orbits g[data-node]:nth-of-type(3n) { animation-delay: -3.4s; }
