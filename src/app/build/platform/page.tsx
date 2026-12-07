@@ -1,5 +1,6 @@
 import { BuildPlatformEntry } from '@/components/build/dev/BuildPlatformEntry';
 import { pageMetadata } from '@/lib/metadata';
+import { softwareProducts } from '@/data/software';
 
 export const metadata = pageMetadata(
   'One Platform',
@@ -8,5 +9,5 @@ export const metadata = pageMetadata(
 );
 
 export default function Page() {
-  return <BuildPlatformEntry />;
+  return <BuildPlatformEntry registryCount={softwareProducts.length} />;
 }

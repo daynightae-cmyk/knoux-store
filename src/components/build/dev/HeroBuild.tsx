@@ -27,7 +27,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
-import { BuildCommandRail } from './BuildCommandRails';
+import { BuildCommandRail, BuildStatusBar } from './BuildCommandRails';
 import s from './build-hero.module.css';
 
 type SurfaceId = 'build' | 'providers' | 'models' | 'deployments';
@@ -331,6 +331,8 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
 
           <BuildCommandRail side="right" registryCount={registryCount} />
         </div>
+
+        <BuildStatusBar registryCount={registryCount} />
         </section>
       </div>
   );

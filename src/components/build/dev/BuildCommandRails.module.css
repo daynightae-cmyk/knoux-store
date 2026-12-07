@@ -93,3 +93,129 @@
     font-size: 11.5px;
   }
 }
+
+/* ============================================================
+   Landing foot strip (the "status bar along the foot").
+
+   The landing is a full-bleed scene that overflows its stage, so
+   the strip is pinned to the visible foot of the frame rather than
+   the scene's clipped padding. It reads the same workspace facts
+   the rails do; nothing here is measured by the interface. No
+   animation is attached, so it is static under reduced motion.
+   ============================================================ */
+.statusBar {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(1720px, calc(100vw - 28px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.5vw, 26px);
+  padding: clamp(8px, 0.85vw, 12px) clamp(14px, 1.7vw, 26px);
+  border-radius: 14px;
+  border: 1px solid rgba(196, 158, 245, 0.3);
+  background-color: #150b29;
+  background-image: linear-gradient(180deg, rgba(58, 32, 92, 0.5), rgba(12, 7, 24, 0.88));
+  box-shadow:
+    inset 0 1px 0 rgba(248, 240, 255, 0.16),
+    0 16px 40px rgba(2, 1, 8, 0.52);
+  backdrop-filter: blur(10px);
+  text-align: left;
+}
+
+.statusBarBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: #fff;
+  font-size: clamp(11px, 0.9vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.statusBarBrand i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: #fbf5ff;
+  box-shadow: 0 0 8px 2px rgba(196, 132, 252, 0.85);
+}
+
+.statusBarBrand span {
+  font-size: 0.82em;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: #cbb9e6;
+  transform: translateX(0.14em);
+}
+
+.statusBarList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 1.3vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.statusBarItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* A dot separator reads cleaner on a translucent bar than item borders. */
+.statusBarItem + .statusBarItem::before {
+  content: "";
+  align-self: center;
+  width: 3px;
+  height: 3px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: rgba(216, 180, 254, 0.55);
+}
+
+.statusBarLabel {
+  color: #bda9dd;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.statusBarValue {
+  color: #f3ebff;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .statusBar {
+    gap: 8px;
+    padding: 7px 12px;
+  }
+  .statusBarList {
+    gap: 7px 12px;
+  }
+  .statusBarLabel {
+    font-size: 8.5px;
+  }
+  .statusBarValue {
+    font-size: 10px;
+  }
+}
