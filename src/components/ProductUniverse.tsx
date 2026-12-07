@@ -131,7 +131,7 @@ export function ProductUniverse() {
     for (const product of softwareProducts) {
       for (const otherId of product.relatedIds) {
         if (!base.has(otherId)) continue;
-        const key = [product.id, otherId].sort().join('::');
+        const key = [product.id, otherId].sort((a, b) => a.localeCompare(b)).join('::');
         if (seen.has(key)) continue;
         seen.add(key);
         edges.push({ from: product.id, to: otherId, key });

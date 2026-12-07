@@ -391,11 +391,10 @@
 
 /* Orbital particle nodes drifting around the mark. */
 .orbitNode {
-  position: absolute;
   fill: #fbf5ff;
-  box-shadow: 0 0 6px rgba(243, 232, 255, 0.9);
   opacity: 0;
-  animation: orbitDrift 10s linear infinite, orbitFade 1.2s ease forwards;
+  transform-origin: 600px 368px;
+  animation: orbitDrift 18s linear infinite, orbitFade 1.2s ease forwards;
 }
 /* -------------------------------------------------------------- motions ---- */
 @keyframes welcomeFloat {
@@ -428,8 +427,8 @@
   100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 @keyframes orbitDrift {
-  from { transform: rotate(0deg) translateX(var(--orbit-radius, 0)) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(var(--orbit-radius, 0)) rotate(-360deg); }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 @keyframes orbitFade {
   to { opacity: 0.85; }

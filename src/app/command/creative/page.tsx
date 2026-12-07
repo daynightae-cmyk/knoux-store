@@ -18,6 +18,8 @@ import { CommandShell } from '@/components/command/CommandShell';
 import { areaBySlug } from '@/components/command/navigation';
 import { Pane, Section } from '@/components/command/primitives';
 import { useWorkspace } from '@/components/command/workspace-context';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
 
 import styles from '@/components/command/command.module.css';
 
@@ -27,6 +29,8 @@ export default function CreativePage() {
 
 function Creative() {
   const { records, activeClient } = useWorkspace();
+  const language = useSiteLanguage();
+  const t = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const area = areaBySlug('creative')!;
   const creatives = records.creatives;
 
@@ -35,18 +39,18 @@ function Creative() {
       area={area}
       dock={{
         surface: 'creative-studio',
-        contextLine: `${activeClient.name} · ${creatives.length} draft(s) · ${creatives.filter((c) => c.aiGenerated).length} AI-generated`,
+        contextLine: `${activeClient.name} · ${creatives.length} ${t('draft(s)', 'مسودات')} · ${creatives.filter((c) => c.aiGenerated).length} ${t('AI-generated', 'مولّدة بالذكاء الاصطناعي')}`,
       }}
       facts={[
-        { label: 'Drafts', value: String(creatives.length) },
-        { label: 'Approved', value: String(creatives.filter((c) => c.status === 'APPROVED').length) },
+        { label: t('Drafts', 'المسودات'), value: String(creatives.length) },
+        { label: t('Approved', 'معتمدة'), value: String(creatives.filter((c) => c.status === 'APPROVED').length) },
       ]}
     >
       <CreateGrowthDraft key={activeClient.id} kind="creative" />
       <AdPreviewTheatre />
-      <Section title="Brand context" note="What constrains every draft below.">
+      <Section title={t('Brand context', 'سياق العلامة التجارية')} note={t('What constrains every draft below.', 'ما يقيّد كل مسودة أدناه.')}>
         <div className={styles.commandGrid3 ?? ''}>
-          <Pane title="Forbidden claims">
+          <Pane title={t('Forbidden claims', 'الادعاءات الممنوعة')}>
             <ul className={styles.ccPaneList ?? ''}>
               {activeClient.brand.forbiddenClaims.map((claim) => (
                 <li key={claim} style={{ display: 'flex', gap: 8 }}>
@@ -59,7 +63,7 @@ function Creative() {
             </ul>
           </Pane>
 
-          <Pane title="Register">
+          <Pane title={t('Register', 'النبرة والأسلوب')}>
             <p className={styles.ccPaneBody ?? ''}>{activeClient.brand.tone}</p>
             {activeClient.brand.arabicStyle ? (
               <p className={styles.ccPaneBody ?? ''}>
@@ -73,7 +77,7 @@ function Creative() {
             ) : null}
           </Pane>
 
-          <Pane title="Approved assets">
+          <Pane title={t('Approved assets', 'الأصول المعتمدة')}>
             <ul className={styles.ccPaneList ?? ''}>
               {activeClient.brand.approvedAssets.map((asset) => (
                 <li key={asset}>{asset}</li>
@@ -81,7 +85,7 @@ function Creative() {
             </ul>
             {activeClient.brand.previousWinningCreativeIds.length > 0 ? (
               <p className={styles.ccPaneBody ?? ''} style={{ marginTop: 6, fontSize: 12 }}>
-                <strong>Previously winning:</strong>{' '}
+                <strong>{t('Previously winning:', 'أعمال ناجحة سابقة:')}</strong>{' '}
                 {activeClient.brand.previousWinningCreativeIds.join(', ')}
               </p>
             ) : null}

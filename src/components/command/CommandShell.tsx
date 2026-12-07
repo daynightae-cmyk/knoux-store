@@ -76,8 +76,8 @@ export function CommandShell({ area, children, dock, facts = [], production }: C
 
   const navigationContent = (<>
           <div className={styles.commandSwitch ?? ''}>
-            <span className={styles.commandSwitchLabel ?? ''}>Client workspace</span>
-            <div className={styles.commandSwitchRow ?? ''} role="group" aria-label="Select client">
+            <span className={styles.commandSwitchLabel ?? ''}>{t('Client workspace', 'مساحة عمل العميل')}</span>
+            <div className={styles.commandSwitchRow ?? ''} role="group" aria-label={t('Select client', 'اختر العميل')}>
               {clients.map((client) => (
                 <button
                   key={client.id}
@@ -126,9 +126,9 @@ export function CommandShell({ area, children, dock, facts = [], production }: C
           </div>
 
           <div className={styles.commandRailGroup ?? ''}>
-            <p className={styles.commandRailLabel ?? ''}>Public division</p>
+            <p className={styles.commandRailLabel ?? ''}>{t('Public division', 'القسم العام')}</p>
             <Link onClick={() => setNavigationOpen(false)} href="/growth" className={styles.commandNavItem ?? ''}>
-              <span>KNOuX Growth</span>
+              <span>{t('KNOuX Growth', 'نمو KNOuX')}</span>
               <span className={styles.commandNavCode ?? ''}>04</span>
             </Link>
           </div>
@@ -152,15 +152,15 @@ export function CommandShell({ area, children, dock, facts = [], production }: C
             </div>
           ))}
           <div className={styles.commandFact ?? ''}>
-            <span className={styles.commandFactLabel ?? ''}>Connection health</span>
+            <span className={styles.commandFactLabel ?? ''}>{t('Connection health', 'حالة الاتصال')}</span>
             <span className={styles.commandFactValue ?? ''} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
               {isDemoWorkspace ? (
                 <CapabilityBadge state="CONFIG_REQUIRED" />
               ) : (
-                <span>Stored workspace · {connections.filter((connection) => connection.state === 'CONNECTED' && connection.origin !== 'FIXTURE').length}/{connections.length} connected</span>
+                <span>{t('Stored workspace', 'مساحة عمل محفوظة')} · {connections.filter((connection) => connection.state === 'CONNECTED' && connection.origin !== 'FIXTURE').length}/{connections.length} {t('connected', 'متصل')}</span>
               )}
-              {needsWork > 0 ? <span>{needsWork} need attention</span> : null}
-              {blocked > 0 ? <span>{blocked} blocked</span> : null}
+              {needsWork > 0 ? <span>{needsWork} {t('need attention', 'تحتاج مراجعة')}</span> : null}
+              {blocked > 0 ? <span>{blocked} {t('blocked', 'محجوب')}</span> : null}
             </span>
           </div>
           {/* The command route group hides the site masthead, so the one site
@@ -174,17 +174,17 @@ export function CommandShell({ area, children, dock, facts = [], production }: C
       </header>
 
       <div className={styles.commandBody ?? ''}>
-        <button className={styles.commandNavigationToggle} type="button" aria-label={`Workspace navigation for ${activeClient.name}`} aria-haspopup="dialog" aria-controls="command-navigation" aria-expanded={navigationOpen} onClick={() => setNavigationOpen(true)}>{activeClient.name}<span>Workspace navigation +</span></button>
-        {!fullWidth && <nav className={styles.commandRail} aria-label="Command Center sections">{navigationContent}</nav>}
-        <dialog ref={navigation} id="command-navigation" className={styles.navigationDialog} aria-label="Workspace navigation" onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); setNavigationOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) setNavigationOpen(false); }}><button type="button" className={styles.closeNavigation} onClick={() => setNavigationOpen(false)}>Close navigation ×</button><nav aria-label="Mobile Command Center sections">{navigationContent}</nav></dialog>
+        <button className={styles.commandNavigationToggle} type="button" aria-label={t(`Workspace navigation for ${activeClient.name}`, `تنقل مساحة العمل لـ ${activeClient.name}`)} aria-haspopup="dialog" aria-controls="command-navigation" aria-expanded={navigationOpen} onClick={() => setNavigationOpen(true)}>{activeClient.name}<span>{t('Workspace navigation +', 'تنقل مساحة العمل +')}</span></button>
+        {!fullWidth && <nav className={styles.commandRail} aria-label={t('Command Center sections', 'أقسام مركز القيادة')}>{navigationContent}</nav>}
+        <dialog ref={navigation} id="command-navigation" className={styles.navigationDialog} aria-label={t('Workspace navigation', 'تنقل مساحة العمل')} onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); setNavigationOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) setNavigationOpen(false); }}><button type="button" className={styles.closeNavigation} onClick={() => setNavigationOpen(false)}>{t('Close navigation ×', 'إغلاق التنقل ×')}</button><nav aria-label={t('Mobile Command Center sections', 'أقسام مركز القيادة للجوال')}>{navigationContent}</nav></dialog>
 
         <main className={styles.commandMain ?? ''} id="main-content" tabIndex={-1}>
           <div className={styles.commandHead ?? ''}>
             <div className={styles.commandHeadText ?? ''}>
               <span className={styles.commandEyebrow ?? ''}>
-                {fullWidth ? 'KNOuX Growth / Client Studio' : area.code} · {activeClient.name}
+                {fullWidth ? t('KNOuX Growth / Client Studio', 'نمو KNOuX / استوديو العميل') : area.code} · {activeClient.name}
               </span>
-              <h1 className={styles.commandTitle ?? ''}>{fullWidth ? t('Campaign production') : t(area.label, area.labelAr)}</h1>
+              <h1 className={styles.commandTitle ?? ''}>{fullWidth ? t('Campaign production', 'إنتاج الحملات') : t(area.label, area.labelAr)}</h1>
               {!fullWidth && <p className={styles.commandLede ?? ''}>{area.purpose}</p>}
             </div>
             <div className={styles.commandHeadActions ?? ''}>

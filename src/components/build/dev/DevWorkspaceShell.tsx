@@ -22,19 +22,19 @@ const Activity = dynamic(() => import('./WorkspaceUtilities').then((mod) => mod.
 const EngineeringSky = dynamic(() => import('./EngineeringSky').then((mod) => mod.EngineeringSky), { ssr: false });
 
 export const DEV_DESTINATIONS = [
-  { label: 'Getting Started', href: '/build', code: '01', icon: '▣' },
-  { label: 'Engineering', href: '/build/engineering', code: '02', icon: '◈' },
-  { label: 'Build', href: '/build/pipeline', code: '03', icon: '⌁' },
-  { label: 'Apps', href: '/build/apps', code: '04', icon: '⬡' },
-  { label: 'Services', href: '/build/services', code: '05', icon: '⌘' },
-  { label: 'Deployments', href: '/build/deployments', code: '06', icon: '◉' },
-  { label: 'Docs & Knowledge', href: '/build/docs', code: '07', icon: '▤' },
-  { label: 'Terminal', href: '/build/terminal', code: '08', icon: '▸' },
-  { label: 'PowerShell', href: '/build/powershell', code: '09', icon: '▷' },
-  { label: 'Providers', href: '/build/providers', code: '10', icon: '✣' },
-  { label: 'Models', href: '/build/ai/models', code: '11', icon: '◈' },
-  { label: 'Model Routing', href: '/build/ai/router', code: '12', icon: '⧉' },
-  { label: 'Settings', href: '/build/settings', code: '13', icon: '⚙' },
+  { label: 'Getting Started', ar: 'البداية', href: '/build', code: '01', icon: '▣' },
+  { label: 'Engineering', ar: 'الهندسة', href: '/build/engineering', code: '02', icon: '◈' },
+  { label: 'Build', ar: 'البناء', href: '/build/pipeline', code: '03', icon: '⌁' },
+  { label: 'Apps', ar: 'التطبيقات', href: '/build/apps', code: '04', icon: '⬡' },
+  { label: 'Services', ar: 'الخدمات', href: '/build/services', code: '05', icon: '⌘' },
+  { label: 'Deployments', ar: 'النشر', href: '/build/deployments', code: '06', icon: '◉' },
+  { label: 'Docs & Knowledge', ar: 'الوثائق والمعرفة', href: '/build/docs', code: '07', icon: '▤' },
+  { label: 'Terminal', ar: 'الطرفية', href: '/build/terminal', code: '08', icon: '▸' },
+  { label: 'PowerShell', ar: 'باورشل', href: '/build/powershell', code: '09', icon: '▷' },
+  { label: 'Providers', ar: 'المزودون', href: '/build/providers', code: '10', icon: '✣' },
+  { label: 'Models', ar: 'النماذج', href: '/build/ai/models', code: '11', icon: '◈' },
+  { label: 'Model Routing', ar: 'توجيه النماذج', href: '/build/ai/router', code: '12', icon: '⧉' },
+  { label: 'Settings', ar: 'الإعدادات', href: '/build/settings', code: '13', icon: '⚙' },
 ] as const;
 
 type UtilityKind = 'launcher' | 'palette' | 'activity' | null;
@@ -134,8 +134,9 @@ export function DevWorkspaceShell({
     return () => window.removeEventListener('hashchange', sync);
   }, []);
   const language = useSiteLanguage();
-  const workspaceLabel = resolveRouteCopy(language, 'Workspace', 'مساحة العمل');
-  const surfaceLabel = hash === '#workspace' ? workspaceLabel : (current?.label ?? workspaceLabel);
+  const copy = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
+  const workspaceLabel = copy('Workspace', 'مساحة العمل');
+  const surfaceLabel = hash === '#workspace' ? workspaceLabel : (current ? copy(current.label, current.ar) : workspaceLabel);
 
   useEffect(() => {
     if (!navOpen) return;
@@ -158,14 +159,14 @@ export function DevWorkspaceShell({
         is exactly what landmark navigation cannot reach. The class list is
         unchanged, so the existing layout rules that target `.dev-shell__top`
         and its children still apply to it. */}
-    <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">KNOuX Store home</span></Link><span className="dev-mini-label">{surfaceLabel}</span><button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? 'Close workspace navigation' : 'Open workspace navigation'}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">Open workspace navigation</span></button></header>
+    <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><span className="dev-mini-label">{surfaceLabel}</span><button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل') : copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">{copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}</span></button></header>
     <div className="dev-shell__grid">
-      {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label="Close workspace navigation" onClick={() => setNavOpen(false)} /> : null}
+      {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>
-        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-dot" aria-hidden="true" />KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">KNOuX Store home</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label="Close workspace navigation">×</button></div>
-        <button type="button" className="dev-sidebar__action" onClick={openLauncher}>New build <span aria-hidden="true">↗</span></button>
-        <nav aria-label="Workspace destinations">{DEV_DESTINATIONS.map((item) => <Link key={item.href} href={item.href} className={`dev-nav-link ${pathname === item.href ? 'dev-nav-link--active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{item.label}</Link>)}</nav>
-        <div className="dev-sidebar__projects"><div className="dev-mini-label">PROJECTS <button type="button" onClick={openLauncher} aria-label="Add or open project">+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
+        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-dot" aria-hidden="true" />KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
+        <button type="button" className="dev-sidebar__action" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
+        <nav aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item) => <Link key={item.href} href={item.href} className={`dev-nav-link ${pathname === item.href ? 'dev-nav-link--active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{copy(item.label, item.ar)}</Link>)}</nav>
+        <div className="dev-sidebar__projects"><div className="dev-mini-label">{copy('PROJECTS', 'المشاريع')} <button type="button" onClick={openLauncher} aria-label={copy('Add or open project', 'إضافة أو فتح مشروع')}>+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
         <dl className="dev-sidebar__facts"><dt>ADAPTER STATUS</dt><dd>{facts.adapter}</dd><dt>PROJECT STATUS</dt><dd>{facts.project}</dd><dt>ENVIRONMENT</dt><dd>{facts.environment}</dd></dl>
       </aside>
       <div className="dev-shell__stage" inert={navOpen}>

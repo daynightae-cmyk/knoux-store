@@ -116,7 +116,7 @@
 .commandStrip {
   display: flex;
   align-items: stretch;
-  margin-left: auto;
+  margin-inline-start: auto;
   min-width: 0;
   overflow: hidden;
 }
@@ -128,7 +128,7 @@
   justify-content: center;
   gap: 1px;
   padding: 0 14px;
-  border-left: 1px solid var(--cc-line);
+  border-inline-start: 1px solid var(--cc-line);
   min-width: 0;
 }
 
@@ -171,7 +171,7 @@
   top: var(--cc-bar);
   height: calc(100vh - var(--cc-bar));
   overflow-y: auto;
-  border-right: 1px solid var(--cc-line);
+  border-inline-end: 1px solid var(--cc-line);
   background: color-mix(in srgb, var(--panel) 70%, transparent);
   padding-bottom: 28px;
 }
@@ -204,7 +204,7 @@
   padding: 6px 16px;
   color: var(--cc-ink-3);
   text-decoration: none;
-  border-left: 2px solid transparent;
+  border-inline-start: 2px solid transparent;
   transition: color 120ms linear, background 120ms linear;
 }
 
@@ -217,7 +217,7 @@
 
 .commandNavItem[aria-current='page'] {
   color: var(--cc-ink);
-  border-left-color: var(--cc-violet);
+  border-inline-start-color: var(--cc-violet);
   background: color-mix(in srgb, var(--cc-violet) 8%, transparent);
 }
 
@@ -225,7 +225,7 @@
   font-family: var(--cc-mono);
   font-size: 11px;
   color: var(--cc-ink-4);
-  margin-left: auto;
+  margin-inline-start: auto;
   flex: none;
 }
 

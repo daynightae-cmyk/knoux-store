@@ -34,6 +34,8 @@ import {
 } from '@/components/command/primitives';
 import { useWorkspace } from '@/components/command/workspace-context';
 import { cueAtmosphere } from '@/components/build/dev/living-atmosphere';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
 
 import {
   daysInclusive,
@@ -55,6 +57,8 @@ export default function CampaignsPage() {
 
 function Campaigns() {
   const { records, activeClient, isDemoWorkspace, selectedCreativeId, selectCreative } = useWorkspace();
+  const language = useSiteLanguage();
+  const t = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const area = areaBySlug('campaigns')!;
   const campaigns = records.campaigns;
   const rows = records.performanceRows;
@@ -90,8 +94,8 @@ function Campaigns() {
     <CommandShell
       area={area}
       production={{ actions: <>
-        {isDemoWorkspace && <span className={studio.demoLabel}>Demo workspace</span>}
-        <Link className={studio.secondary} href="/command/clients">Clients</Link>
+        {isDemoWorkspace && <span className={studio.demoLabel}>{t('Demo workspace', 'مساحة عمل تجريبية')}</span>}
+        <Link className={studio.secondary} href="/command/clients">{t('Clients', 'العملاء')}</Link>
       </> }}
       dock={{
         surface: 'campaigns',
@@ -99,11 +103,11 @@ function Campaigns() {
         inputs: { campaignId: selected?.id, objective: selected?.objective, platforms: selected?.platforms },
         contextLine: selected
           ? `${selected.name} · ${selected.status} · ${formatBudget(selected.budgetMinor, selected.currency)}`
-          : `${campaigns.length} campaign(s)`,
+          : `${campaigns.length} ${t('campaign(s)', 'حملات')}`,
       }}
       facts={[
-        { label: 'Awaiting approval', value: String(awaiting.length) },
-        { label: 'Approved, not live', value: String(campaigns.filter((c) => c.status === 'APPROVED').length) },
+        { label: t('Awaiting approval', 'بانتظار الموافقة'), value: String(awaiting.length) },
+        { label: t('Approved, not live', 'معتمدة، غير منشورة'), value: String(campaigns.filter((c) => c.status === 'APPROVED').length) },
       ]}
     >
       {!isDemoWorkspace && <dialog ref={creation} className={studio.dialog} aria-label="New campaign">
@@ -124,9 +128,9 @@ function Campaigns() {
       </dialog>}
 
       {selected && (
-        <Section title="Approval record" note={CAMPAIGN_STATUS_MEANING[selected.status]}>
+        <Section title={t('Approval record', 'سجل الموافقة')} note={CAMPAIGN_STATUS_MEANING[selected.status]}>
           <div className={styles.commandGrid2 ?? ''}>
-            <Pane title="Plan as recorded">
+            <Pane title={t('Plan as recorded', 'الخطة كما سُجّلت')}>
               <div className={styles.ccApprovalFacts ?? ''}>
                 <Fact label="Client" value={activeClient.name} />
                 <Fact label="Objective" value={selected.objective} />
@@ -161,7 +165,7 @@ function Campaigns() {
               </p>
             </Pane>
 
-            <Pane title="Lifecycle" className={styles.ccApproval ?? ''}>
+            <Pane title={t('Lifecycle', 'دورة الحياة')} className={styles.ccApproval ?? ''}>
               <p className={styles.ccPaneBody ?? ''}>
                 Status <strong>{selected.status}</strong>. Legal next states:{' '}
                 {nextStates(selected.status).join(', ') || 'none — terminal'}.
@@ -193,7 +197,7 @@ function Campaigns() {
         </Section>
       )}
 
-      <Section title="Campaign field vocabulary" note="The fields a plan must carry before it can be approved.">
+      <Section title={t('Campaign field vocabulary', 'مفردات حقول الحملة')} note={t('The fields a plan must carry before it can be approved.', 'الحقول التي يجب أن تحملها الخطة قبل اعتمادها.')}>
         <div className={styles.commandGrid3 ?? ''}>
           <MetricCell label="Objectives" value={null} note={CAMPAIGN_OBJECTIVES.join(' · ')} />
           <MetricCell label="Platforms" value={null} note={CAMPAIGN_PLATFORMS.join(' · ')} />
@@ -209,9 +213,9 @@ function Campaigns() {
         </div>
       </Section>
 
-      <Section title="Performance for this client" note="Normalised. Absent metrics remain absent.">
+      <Section title={t('Performance for this client', 'الأداء لهذا العميل')} note={t('Normalised. Absent metrics remain absent.', 'موحّد. المقاييس الغائبة تبقى غائبة.')}>
         {rows.length === 0 ? (
-          <EmptyState title="No performance rows" />
+          <EmptyState title={t('No performance rows', 'لا توجد صفوف أداء')} />
         ) : (
           <div tabIndex={0} role="group" aria-label="Scrollable table" className={styles.ccTableWrap ?? ''}>
             <table className={styles.ccTable ?? ''}>

@@ -772,7 +772,8 @@
   background:transparent;
   color:#eeeae5;
   outline:none;
-  font:13px inherit;
+  font-size:13px;
+  font-family:inherit;
 }
 
 .field input:focus,.field select:focus{border-bottom-color:#9683b2}

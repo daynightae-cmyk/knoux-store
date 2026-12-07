@@ -15,10 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const system = findWebSystem(slug);
   if (!system) notFound();
-  return {
-    ...pageMetadata(system.title, system.statement, `/web/${system.slug}`),
-    title: { absolute: `${system.title} — KNOuX` },
-  };
+  return pageMetadata(system.title, system.statement, `/web/${system.slug}`);
 }
 
 export default async function WebSystemPage({ params }: Props) {

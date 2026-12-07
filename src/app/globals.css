@@ -1309,7 +1309,7 @@
 .contact-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .contact-aside { position: sticky; top: 100px; }
 .contact-aside__line { font-size: 14px; margin: 14px 0 12px; overflow-wrap: anywhere; }
-.contact-aside__line a { text-decoration: underline; textUnderlineOffset: 4px; }
+.contact-aside__line a { text-decoration: underline; text-underline-offset: 4px; }
 .contact-aside__note { font-size: 12px; line-height: 1.65; color: var(--dim); margin: 0; }
 .contact-aside__list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .contact-aside__list li { display: flex; gap: 12px; font-size: 12.5px; color: var(--muted); }
@@ -2288,7 +2288,7 @@ html[data-chamber="armed"] .arrival-figure{transform:translateX(-150px)}
 /* The node lights the moment the figure stops: the KNOuX beat that replaces
    the reference's handbag drop. */
 .arrival-figure.is-arrived .arrival-figure__node-core{opacity:1;filter:drop-shadow(0 0 6px rgba(161,138,203,.85))}
-.arrival-figure.is-arrived .arrival-figure__shadow{rx:30}
+.arrival-figure.is-arrived .arrival-figure__shadow{rx:30px}
 
 /* Limbs. Pivots are written onto the elements from the figure's own geometry,
    so a change to the drawing cannot leave the cycle rotating about a point that

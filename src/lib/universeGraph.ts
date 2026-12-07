@@ -254,7 +254,7 @@ export function buildUniverseGraph(
   for (const product of products) {
     for (const otherId of product.relatedIds) {
       if (!anchors.has(otherId)) continue;
-      const key = [product.id, otherId].sort().join('~');
+      const key = [product.id, otherId].sort((a, b) => a.localeCompare(b)).join('~');
       if (seen.has(key)) continue;
       seen.add(key);
       edges.push({

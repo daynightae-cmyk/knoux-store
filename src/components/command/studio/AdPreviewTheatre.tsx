@@ -79,7 +79,7 @@ function Theatre({ campaignId, presentation, onReview }: TheatreProps) {
   const campaign = campaignPlans.find((item) => item.id === (campaignId ?? edit?.creative.campaignId));
   const violations = edit ? brandViolations(edit, activeClient.brand.forbiddenClaims) : [];
   const patch = (value: Parameters<typeof editCreative>[1]) => current && editCreative(current.id, value);
-  const label = (en: string, ar: string) => edit?.locale === 'ar' ? ar : en;
+  const label = (en: string, ar: string) => edit?.locale === 'ar' || language === 'ar' ? ar : en;
   const live = !isDemoWorkspace;
   useEffect(() => {
     if (!live || !activeClient) return undefined;
@@ -160,7 +160,7 @@ function Theatre({ campaignId, presentation, onReview }: TheatreProps) {
   );
 
   return <section className={styles.theatre} data-production-theatre={production || undefined} aria-label="Ad Preview Theatre">
-    <div className={styles.toolbar}><div>{!production && <span className={styles.eyebrow}>GROWTH OS / CREATIVE INSTRUMENT</span>}<h2>{production ? prod('Final preview', 'المعاينة النهائية') : label('Ad Preview Theatre', 'معاينة الإعلان')}</h2></div><span className={styles.state}>{isDemoWorkspace ? 'DEMO / FIXTURE' : 'STORED SOURCE'} · {production ? prod('NOT PUBLISHED', 'غير منشور') : 'NOT PUBLISHED'}</span></div>
+    <div className={styles.toolbar}><div>{!production && <span className={styles.eyebrow}>{prod('GROWTH OS / CREATIVE INSTRUMENT', 'نظام النمو / أداة الإبداع')}</span>}<h2>{production ? prod('Final preview', 'المعاينة النهائية') : prod('Ad Preview Theatre', 'مسرح معاينة الإعلان')}</h2></div><span className={styles.state}>{isDemoWorkspace ? prod('DEMO / FIXTURE', 'بيئة تجريبية') : prod('STORED SOURCE', 'مصدر محفوظ')} · {prod('NOT PUBLISHED', 'غير منشور')}</span></div>
     {production ? <div className={styles.productionControls}>
       <label>{prod('Ad placement', 'موضع الإعلان')}<select value={placement} onChange={(event) => { setPlacement(event.target.value as PlacementId); setAspect('preset'); }}>
         {PLACEMENTS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}

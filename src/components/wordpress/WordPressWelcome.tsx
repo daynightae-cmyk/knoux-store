@@ -76,8 +76,8 @@ export function WordPressWelcome({ active, themesLoaded, directoryState, journey
           <div className={s.cardShine} aria-hidden="true" />
           <h2>KNOuX <span>STORE</span></h2>
           <p className={s.cardLede}>Premium WordPress Ecosystem<br /><span lang="ar">منظومة ووردبريس الاحترافية</span></p>
-          <nav className={s.libraryNav} aria-label="WordPress destinations">
-            {LIBRARY.map((item) => <Link href={item.href} key={item.title}><WpIcon name={item.icon} /><span><b>{item.title}</b><small lang="ar">{item.ar}</small></span><i aria-hidden="true">›</i></Link>)}
+          <nav className={s.libraryNav} aria-label={ar ? 'وجهات ووردبريس' : 'WordPress destinations'}>
+            {LIBRARY.map((item) => <Link href={item.href} key={item.title} title={ar ? `${item.ar} — ${item.title}` : item.title}><WpIcon name={item.icon} /><span><b>{item.title}</b><small lang="ar">{item.ar}</small></span><i aria-hidden="true">›</i></Link>)}
           </nav>
         </aside>
 
@@ -100,9 +100,21 @@ export function WordPressWelcome({ active, themesLoaded, directoryState, journey
 
       <a href="#studio" className={s.enter} onClick={enterStudio} data-enter-studio><span><b>Enter WordPress Studio</b><small lang="ar">دخول إلى استوديو ووردبريس</small></span><i aria-hidden="true">→</i></a>
       <nav className={s.features} aria-label={ar ? 'اختصارات الاستوديو' : 'Studio shortcuts'}>
-        {FEATURES.map((item) => item.href.startsWith('#')
-          ? <a href={item.href} key={item.title} onClick={enterStudio}><WpIcon name={item.icon} /><span><b>{item.title}</b><small>{item.subtitle}</small></span></a>
-          : <Link href={item.href} key={item.title}><WpIcon name={item.icon} /><span><b>{item.title}</b><small>{item.subtitle}</small></span></Link>)}
+        {FEATURES.map((item) => {
+          const content = (
+            <>
+              <WpIcon name={item.icon} />
+              <span>
+                <b lang={ar ? 'ar' : undefined}>{ar ? item.ar : item.title}</b>
+                <small>{ar ? item.title : item.subtitle}</small>
+              </span>
+            </>
+          );
+          const tooltip = ar ? `${item.ar} — ${item.title}` : `${item.title} — ${item.subtitle}`;
+          return item.href.startsWith('#')
+            ? <a href={item.href} key={item.title} title={tooltip} onClick={enterStudio}>{content}</a>
+            : <Link href={item.href} key={item.title} title={tooltip}>{content}</Link>;
+        })}
       </nav>
       <div className={s.limb} aria-hidden="true" />
     </section>

@@ -15,14 +15,11 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const discipline = findCreativeDiscipline(slug);
   if (!discipline) notFound();
-  return {
-    ...pageMetadata(
-      discipline.title,
-      discipline.statement,
-      `/creative/${discipline.slug}`,
-    ),
-    title: { absolute: `${discipline.title} — KNOuX` },
-  };
+  return pageMetadata(
+    discipline.title,
+    discipline.statement,
+    `/creative/${discipline.slug}`,
+  );
 }
 
 export default async function CreativeDisciplinePage({ params }: Props) {

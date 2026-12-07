@@ -43,16 +43,16 @@ function useRouteCopy() {
 }
 
 const JOURNEYS = [
-  { id: 'arrival', code: '01', label: 'Arrival' },
-  { id: 'domain', code: '02', label: 'Domain Intelligence' },
-  { id: 'theme', code: '03', label: 'Theme Explorer' },
-  { id: 'identity', code: '04', label: 'Site Identity' },
-  { id: 'plugins', code: '05', label: 'Plugin Intelligence' },
-  { id: 'canvas', code: '06', label: 'Live Responsive Canvas' },
-  { id: 'composer', code: '07', label: 'Visual Composer' },
-  { id: 'hosting', code: '08', label: 'Hosting & Infrastructure' },
-  { id: 'build', code: '09', label: 'Build & Deployment' },
-  { id: 'operations', code: '10', label: 'Operations Command Center' },
+  { id: 'arrival', code: '01', label: 'Arrival', ar: 'بوابة الوصول' },
+  { id: 'domain', code: '02', label: 'Domain Intelligence', ar: 'ذكاء النطاقات' },
+  { id: 'theme', code: '03', label: 'Theme Explorer', ar: 'مستكشف القوالب' },
+  { id: 'identity', code: '04', label: 'Site Identity', ar: 'هوية الموقع' },
+  { id: 'plugins', code: '05', label: 'Plugin Intelligence', ar: 'ذكاء الإضافات' },
+  { id: 'canvas', code: '06', label: 'Live Responsive Canvas', ar: 'لوحة الاستجابة الحية' },
+  { id: 'composer', code: '07', label: 'Visual Composer', ar: 'المحرر المرئي' },
+  { id: 'hosting', code: '08', label: 'Hosting & Infrastructure', ar: 'الاستضافة والبنية التحتية' },
+  { id: 'build', code: '09', label: 'Build & Deployment', ar: 'البناء والنشر' },
+  { id: 'operations', code: '10', label: 'Operations Command Center', ar: 'مركز عمليات القيادة' },
 ] as const;
 
 export type StudioJourney = (typeof JOURNEYS)[number]['id'];
@@ -214,7 +214,7 @@ export function WordPressStudio({
       <div className={styles.toolbar}>
         <button ref={journeyTrigger} type="button" onClick={() => journeys.current?.showModal()}>{t('Studio journeys', 'رحلات الاستوديو')}</button>
         <button type="button" onClick={() => accountDrafts.current?.showModal()}>{t('Account drafts', 'مسودات الحساب')}</button>
-        {active === 'arrival' && <button type="button" onClick={() => library.current?.showModal()}>{t('WordPress library')}</button>}
+        {active === 'arrival' && <button type="button" onClick={() => library.current?.showModal()}>{t('WordPress library', 'مكتبة ووردبريس')}</button>}
         {active !== 'arrival' && <button type="button" onClick={() => changeJourney('arrival')}>{t('Preview orbit', 'مدار المعاينة')}</button>}
       </div>
 
@@ -224,15 +224,18 @@ export function WordPressStudio({
           <button type="button" onClick={() => journeys.current?.close()}>{t('Close', 'إغلاق')}</button>
         </header>
         <nav className={styles.rail} aria-label={t('Studio journeys', 'رحلات الاستوديو')}>
-          {JOURNEYS.map((entry) => (
-            <button key={entry.id} type="button" className={styles.journey} aria-pressed={entry.id === active}
-              onClick={() => {
-                journeys.current?.close();
-                changeJourney(entry.id);
-              }}>
-              {entry.label}
-            </button>
-          ))}
+          {JOURNEYS.map((entry) => {
+            const label = t(entry.label, entry.ar);
+            return (
+              <button key={entry.id} type="button" className={styles.journey} aria-pressed={entry.id === active} title={label}
+                onClick={() => {
+                  journeys.current?.close();
+                  changeJourney(entry.id);
+                }}>
+                {label}
+              </button>
+            );
+          })}
         </nav>
       </dialog>
 
@@ -247,14 +250,14 @@ export function WordPressStudio({
 
       {active === 'arrival' && <dialog ref={library} className={`${styles.contextPanel} ${styles.libraryPanel}`} aria-labelledby="wordpress-library-panel">
         <header>
-          <h3 id="wordpress-library-panel">{t('WordPress library')}</h3>
+          <h3 id="wordpress-library-panel">{t('WordPress library', 'مكتبة ووردبريس')}</h3>
           <button type="button" onClick={() => library.current?.close()}>{t('Close', 'إغلاق')}</button>
         </header>
         <WordPressLibraryGateway />
       </dialog>}
 
       <div className={styles.body}>
-        {active !== 'arrival' && <h2 ref={journeyHeading} tabIndex={-1} className={styles.heading}>{journey.label}</h2>}
+        {active !== 'arrival' && <h2 ref={journeyHeading} tabIndex={-1} className={styles.heading}>{t(journey.label, journey.ar)}</h2>}
         {active === 'arrival' && (
           <section className={styles.section} aria-label={t('Document previews', 'معاينات المستند')}>
             {intent && <p className={styles.intent} role="status"><span>{t('Your words', 'وصفك')}</span> “{intent}”</p>}

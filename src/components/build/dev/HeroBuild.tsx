@@ -24,7 +24,7 @@
  * glass, blur and light.
  */
 import Link from 'next/link';
-import { useEffect, useId, useRef, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import s from './build-hero.module.css';
@@ -40,9 +40,9 @@ const SURFACE_LABELS: Record<SurfaceId, { label: string; hint: string }> = {
 
 const SURFACE_ICONS: Record<SurfaceId, string> = {
   build: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
-  providers: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z',
-  models: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z',
-  deployments: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z',
+  providers: 'M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0ZM12 16v5',
+  models: 'm12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
+  deployments: 'M12 2l4 2.2v4.4L12 10.8 8 8.6V4.2ZM7.5 11l4 2.2v4.4l-4 2.2-4-2.2v-4.4Zm9 0 4 2.2v4.4l-4 2.2-4-2.2v-4.4Z',
 };
 
 function Mark({ uid }: Readonly<{ uid: string }>) {
@@ -165,11 +165,11 @@ function OrbitalNode({ angle, radius, size, delay }: Readonly<{ angle: number; r
   const rad = (angle * Math.PI) / 180;
   const cx = 600 + Math.cos(rad) * radius;
   const cy = 368 + Math.sin(rad) * (radius * 0.62);
-  const nodeStyle: Record<string, string> = {
-    '--orbit-angle': angle.toString(),
-    '--orbit-radius': radius.toString(),
-    'animation-delay': `${delay}ms`,
-  };
+  const nodeStyle = {
+    '--orbit-angle': `${angle}deg`,
+    '--orbit-radius': `${radius}px`,
+    animationDelay: `${delay}ms`,
+  } as CSSProperties;
   return (
     <circle
       key={`orbit-${angle}`}
@@ -263,15 +263,15 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
         {/* Ambient dust motes — slow drift, respects reduced motion. */}
         <div className={s.dustField} aria-hidden="true">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-            <span key={i} className={s.dustMote} style={{ 'animation-delay': `${i * 700}ms` } as React.CSSProperties} />
+            <span key={i} className={s.dustMote} style={{ animationDelay: `${i * 700}ms` }} />
           ))}
         </div>
 
         <header className={s.header}>
           <Link href="/" className={s.brand} aria-label="KNOuX Store home">
             <i aria-hidden="true" />
-            <span className="brand-dot" aria-hidden="true"></span>
-            <span className="brand-end">r</span>
+            KNOuX
+            <span>STORE</span>
             <span className="visually-hidden">KNOuX home</span>
           </Link>
           <h1 id="build-hero-title" className={s.title}>Welcome to KNOUX STORE</h1>
@@ -293,38 +293,38 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
               <defs>
                 <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0" stopColor="#a678e8" stopOpacity="0.12" />
-                  <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
-                  <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
-                  <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
-                  <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
-                </linearGradient>
-                <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
-                  <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
-                  <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
-                </linearGradient>
-              </defs>
-              <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
-              <g fill="none" vectorEffect="non-scaling-stroke">
-                <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
-                <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
-                <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
-              </g>
-              <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
-              <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-              <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-              {/* Orbital particle nodes around the mark. */}
-              {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
-            </svg>
-
-            <Link href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE - enter the engineering workspace">
-              <span className={s.coreHalo} aria-hidden="true" />
-              <span className={s.coreRipple} aria-hidden="true" />
-              <Mark uid={uid} />
-            </Link>
+                    <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
+                    <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
+                    <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
+                    <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
+                  </linearGradient>
+                  <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
+                    <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
+                    <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
+                <g fill="none" vectorEffect="non-scaling-stroke">
+                  <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
+                  <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
+                  <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
+                </g>
+                <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+                <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+                <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+                {/* Orbital particle nodes around the mark. */}
+                {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
+              </svg>
+  
+              <Link href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE - enter the engineering workspace">
+                <span className={s.coreHalo} aria-hidden="true" />
+                <span className={s.coreRipple} aria-hidden="true" />
+                <Mark uid={uid} />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
   );
 }

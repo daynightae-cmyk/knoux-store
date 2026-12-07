@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { formatBrandedTitle, normalizePageTitle } from '@/lib/metadata';
 
 /**
  * Auth route metadata.
@@ -12,12 +13,14 @@ import type { Metadata } from 'next';
  * titles, canonicals and social cards.
  */
 export function authRouteMetadata(path: string, title: string, description: string): Metadata {
+  const base = normalizePageTitle(title);
+  const branded = formatBrandedTitle(title);
   return {
-    title,
+    title: base || { absolute: 'KNOuX' },
     description,
     alternates: { canonical: `https://knoux.store${path}` },
     openGraph: {
-      title: `${title} — KNOuX`,
+      title: branded,
       description,
       url: `https://knoux.store${path}`,
       siteName: 'KNOuX',
