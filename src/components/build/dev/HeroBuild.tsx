@@ -27,6 +27,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
+import { BuildCommandRail } from './BuildCommandRails';
 import s from './build-hero.module.css';
 
 type SurfaceId = 'build' | 'providers' | 'models' | 'deployments';
@@ -213,7 +214,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void
   );
 }
 
-export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) {
+export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () => void; registryCount?: number }> = {}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const scene = useRef<HTMLDivElement>(null);
   const ringId = `kb-ring-${uid}`;
@@ -268,9 +269,9 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
         </div>
 
         <header className={s.header}>
-          <Link href="/" className={s.brand} aria-label="KNOuX Store home">
+          <Link href="/" className={s.brand}>
             <i aria-hidden="true" />
-            KNOuX
+            KNOuX{' '}
             <span>STORE</span>
             <span className="visually-hidden">KNOuX home</span>
           </Link>
@@ -281,49 +282,55 @@ export function HeroBuild({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) 
           </nav>
         </header>
 
-        <div className={s.field}>
-          <nav className={s.destinations} aria-label="Build destinations">
-            {surfaces.map((id) => (
-              <Surface key={id} id={id} onEnter={onEnter} />
-            ))}
-          </nav>
+        <div className={s.commandLayout}>
+          <BuildCommandRail side="left" registryCount={registryCount} />
 
-          <div className={s.coreWrap}>
-            <svg className={s.rings} viewBox="0 0 1200 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <defs>
-                <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#a678e8" stopOpacity="0.12" />
-                    <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
-                    <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
-                    <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
-                    <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
-                  </linearGradient>
-                  <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
-                    <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
-                    <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
-                  </linearGradient>
-                </defs>
-                <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
-                <g fill="none" vectorEffect="non-scaling-stroke">
-                  <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
-                  <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
-                  <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
-                </g>
-                <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
-                <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-                <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-                {/* Orbital particle nodes around the mark. */}
-                {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
-              </svg>
+          <div className={s.field}>
+            <nav className={s.destinations} aria-label="Build destinations">
+              {surfaces.map((id) => (
+                <Surface key={id} id={id} onEnter={onEnter} />
+              ))}
+            </nav>
   
-              <Link href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE - enter the engineering workspace">
-                <span className={s.coreHalo} aria-hidden="true" />
-                <span className={s.coreRipple} aria-hidden="true" />
-                <Mark uid={uid} />
-              </Link>
+            <div className={s.coreWrap}>
+              <svg className={s.rings} viewBox="0 0 1200 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <defs>
+                  <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#a678e8" stopOpacity="0.12" />
+                      <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
+                      <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
+                      <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
+                      <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
+                    </linearGradient>
+                    <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
+                      <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
+                      <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
+                  <g fill="none" vectorEffect="non-scaling-stroke">
+                    <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
+                    <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
+                    <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
+                  </g>
+                  <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+                  <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+                  <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+                  {/* Orbital particle nodes around the mark. */}
+                  {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
+                </svg>
+    
+                <Link href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE - enter the engineering workspace">
+                  <span className={s.coreHalo} aria-hidden="true" />
+                  <span className={s.coreRipple} aria-hidden="true" />
+                  <Mark uid={uid} />
+                </Link>
+              </div>
             </div>
-          </div>
+
+          <BuildCommandRail side="right" registryCount={registryCount} />
+        </div>
         </section>
       </div>
   );
