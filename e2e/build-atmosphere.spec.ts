@@ -15,10 +15,18 @@ test('shared atmosphere is bounded, click-through, static in reduced motion and 
   await expect(sky).toHaveAttribute('data-motion', 'stable');
   await expect(sky).toHaveCSS('pointer-events', 'none');
   // The ambient governor settles to `still` after mount, and a late layout
-  // resize can legitimately repaint the static sky once. Wait for both to
-  // land, then the sky must hold that frame with no further paint at all.
+  // resize can legitimately repaint the static sky once - the command rails
+  // make the landing taller, so that resize can land after a fixed 150ms wait.
+  // Wait for the paint count to hold across a full window, then require it to
+  // hold again: the invariant is "no paint once the frame has settled", and a
+  // real animation loop can never reach quiescence.
   await expect(page.locator('html')).toHaveAttribute('data-ambient', 'still');
-  await page.waitForTimeout(150);
+  await expect.poll(async () => {
+    const before = Number(await sky.getAttribute('data-paints'));
+    await page.waitForTimeout(300);
+    const after = Number(await sky.getAttribute('data-paints'));
+    return after - before;
+  }, { timeout: 20_000, intervals: [100] }).toBe(0);
   const stable = await sky.getAttribute('data-paints');
   await page.waitForTimeout(300);
   expect(await sky.getAttribute('data-paints')).toBe(stable);
@@ -49,11 +57,34 @@ test('real launcher activation coalesces repeated triggers and follows all four 
   await page.evaluate(() => {
     const host = document.querySelector('.dev-shell__stage')!;
     const evidence: { phase: string; at: number }[] = [];
+    // A phase window that elapses while the main thread is blocked is emitted
+    // as a catch-up when the frame resumes, so a phase can be recorded late by
+    // exactly the stall and no more. Measure the stall instead of assuming one.
+    const stall = { max: 0, previous: 0 };
+    const onFrame = (now: number) => {
+      if (stall.previous) stall.max = Math.max(stall.max, now - stall.previous);
+      stall.previous = now;
+      requestAnimationFrame(onFrame);
+    };
+    requestAnimationFrame(onFrame);
     (window as unknown as { activationEvidence: typeof evidence }).activationEvidence = evidence;
-    new MutationObserver(() => {
+    (window as unknown as { activationStall: typeof stall }).activationStall = stall;
+    new MutationObserver((records) => {
+      // CosmicSky emits every crossed phase in one synchronous loop so a
+      // loaded host still observes the full sequence. A callback that only
+      // reads the current value sees only the last write of that loop;
+      // `oldValue` carries each write's predecessor, so no written phase is
+      // lost when the loop catches up in a single task.
+      for (const record of records) {
+        const previous = record.oldValue;
+        if (previous && evidence.at(-1)?.phase !== previous) evidence.push({ phase: previous, at: performance.now() });
+      }
       const phase = (host as HTMLElement).dataset.cosmicPhase ?? 'idle';
-      if (evidence.at(-1)?.phase !== phase) evidence.push({ phase, at: performance.now() });
-    }).observe(host, { attributes: true, attributeFilter: ['data-cosmic-phase'] });
+      if (evidence.at(-1)?.phase !== phase) {
+        if (phase === 'prepare') { stall.max = 0; stall.previous = 0; }
+        evidence.push({ phase, at: performance.now() });
+      }
+    }).observe(host, { attributes: true, attributeFilter: ['data-cosmic-phase'], attributeOldValue: true });
   });
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
@@ -70,11 +101,16 @@ test('real launcher activation coalesces repeated triggers and follows all four 
   // Phase durations are fixed source timers (250/700/1500/4750ms); the
   // measured instants add MutationObserver delivery latency, which stretches
   // on a loaded CI host (observed: 360ms on a tablet shard). Only the upper
-  // envelope covers that delay — the lower bounds and the phase sequence
+  // envelope covers that delay - the lower bounds and the phase sequence
   // assertion are unchanged, so a skipped or reordered phase still fails.
+  // The envelope is widened by the *measured* longest frame gap of this run,
+  // because a block that spans a phase window is emitted as a catch-up when
+  // the frame resumes: the phase cannot be earlier than the host allowed.
+  const stallMs = await page.evaluate(() => (window as unknown as { activationStall: { max: number } }).activationStall.max);
+  const allowance = Math.min(Math.max(stallMs, 0), 4000);
   for (const [index, lower, upper] of [[1, 230, 950], [2, 680, 1450], [3, 1480, 2400], [4, 4700, 6800]]) {
     expect(measured[index].at - start).toBeGreaterThanOrEqual(lower);
-    expect(measured[index].at - start).toBeLessThan(upper);
+    expect(measured[index].at - start).toBeLessThan(upper + allowance);
   }
 });
 

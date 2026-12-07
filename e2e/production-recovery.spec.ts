@@ -71,13 +71,25 @@ test('WordPress studio changes official selection, sizes the screenshot and carr
   // current cockpit no longer renders; the sheet is named "Choose a theme"
   // and lists theme buttons instead.
   let choices = studio.locator('button[data-cockpit-theme]');
-  if ((await choices.count()) === 0) {
-    await studio.getByRole('button', { name: /^Themes/ }).click();
+  // Zero choices does not imply a collapsed panel: the mobile dock button is
+  // always in the DOM and merely hidden on desktop, where the themes panel is
+  // already expanded. Only open the sheet when that dock control is visible.
+  const themesDock = studio.getByRole('button', { name: /^Themes/ });
+  if ((await choices.count()) === 0 && (await themesDock.count()) > 0 && await themesDock.first().isVisible()) {
+    await themesDock.first().click();
     choices = page.getByRole('dialog', { name: 'Choose a theme' }).locator('button[data-cockpit-theme]');
   }
   // A live upstream failure is a legitimate state, not a fixture substitute.
+  // The expanded panel and the sheet both report the outage in their own status.
   if ((await choices.count()) === 0) {
-    await expect(page.getByRole('dialog', { name: 'Choose a theme' }).locator('status')).toContainText('unavailable');
+    const themesSheet = page.getByRole('dialog', { name: 'Choose a theme' });
+    const themesSurface = (await themesSheet.count()) > 0
+      ? themesSheet
+      : studio.getByRole('complementary', { name: 'Themes' });
+    await expect(
+      themesSurface.getByRole('status').filter({ hasText: /unavailable|could not be reached/ }).first(),
+    ).toBeVisible();
+    await expect(studio.getByRole('link', { name: 'Compose a site request' })).toBeVisible();
     return;
   }
   const first = choices.first();
