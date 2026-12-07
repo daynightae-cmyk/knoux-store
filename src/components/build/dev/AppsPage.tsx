@@ -184,6 +184,11 @@ export function AppsPage() {
             <span className={styles.stationOpen}>{tool.action} <span aria-hidden="true">{tool.action === 'Launch' ? '▸' : '↗'}</span></span>
           </Link>
         ))}
+        <div className={styles.vapor} aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <span key={i} className={styles.wisp} style={{ left: `${20 + i * 13}%`, top: `${30 + i * 11}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+          ))}
+        </div>
       </nav>
       </details>
 

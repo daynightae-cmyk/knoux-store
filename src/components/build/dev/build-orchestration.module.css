@@ -26,6 +26,22 @@
 .session[data-live='true'] strong i { background: #68dbad; box-shadow: 0 0 9px #68dbadaa; }
 .session small { color: #c4a6e6; font: 10.5px var(--font-mono, monospace); }
 
+/* Steam / vapor wisps around the station field and screen edges. */
+.vapor { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.wisp { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px); animation: orchWispRise linear infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .page:not([data-reduced]) .wisp { animation-play-state: running; }
+  .page:hover .wisp, .page:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes orchWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 .masthead { margin: 0 0 26px; }
 .masthead h1 { margin: 10px 0 12px; color: #f7f2fd; font-size: clamp(34px, 4.2vw, 56px); font-weight: 450; letter-spacing: -.03em; line-height: 1.05; }
 .masthead > p { margin: 0; max-width: 76ch; color: #d3c2ec; font-size: clamp(13px, 1.3vw, 15.5px); line-height: 1.6; }

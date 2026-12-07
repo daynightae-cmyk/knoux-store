@@ -97,6 +97,59 @@
   border-color: rgba(216, 180, 254, .15);
 }
 
+/* The reference orbit rotates continuously and slowly. It pauses on hover of a
+   node or the dossier, and stops entirely under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-paused='true']) .orbitField {
+    animation: providerOrbitRotate 72s linear infinite;
+  }
+  .hero:not([data-paused='true']) .orbitField::before {
+    animation: providerOrbitRotate 96s linear infinite reverse;
+  }
+  .hero:not([data-paused='true']) .orbitField::after {
+    animation: providerOrbitRotate 120s linear infinite;
+  }
+  .hero:hover .orbitField,
+  .hero:focus-within .orbitField {
+    animation-play-state: paused;
+  }
+}
+@keyframes providerOrbitRotate {
+  to { rotate: 360deg; }
+}
+
+/* ── vapor / steam wisps ──────────────────────────────────────────────────
+   Soft translucent wisps rising around planet edges and along screen edges.
+   Slow drift + fade + slight scale; opacity stays low so text is never
+   obscured. Paused on hover and under reduced motion. ───────────────────── */
+
+.vapor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wisp {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+  animation: providerWispRise linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-paused='true']) .wisp { animation-play-state: running; }
+  .hero:hover .wisp, .hero:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes providerWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 /* ── title band ─────────────────────────────────────────────────────────── */
 
 .header {

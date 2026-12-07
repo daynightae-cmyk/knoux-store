@@ -124,6 +124,11 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
           </ul>
         </div>
         <div className={s.limb} aria-hidden="true" />
+        <div className={s.vapor} aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+            <span key={i} className={s.wisp} style={{ left: `${15 + i * 9}%`, top: `${20 + i * 10}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+          ))}
+        </div>
         <BuildStatusBar registryCount={registryCount} />
       </div>
     </div>

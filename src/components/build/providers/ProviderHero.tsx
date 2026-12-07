@@ -432,6 +432,11 @@ export function ProviderHero({
       <div className={s.nebula} aria-hidden="true" />
       <div className={s.stars} aria-hidden="true" />
       <div className={s.orbitField} aria-hidden="true" />
+      <div className={s.vapor} aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+          <span key={i} className={s.wisp} style={{ left: `${20 + i * 8}%`, top: `${30 + i * 6}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 4}px`, height: `${14 + i * 4}px` }} />
+        ))}
+      </div>
 
       <button type="button" className={s.motionControl} aria-pressed={paused} onClick={() => setPaused(value => !value)}>
         {paused ? 'Resume orbit' : 'Pause orbit'}

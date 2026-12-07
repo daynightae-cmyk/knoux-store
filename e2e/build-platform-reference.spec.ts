@@ -1,0 +1,82 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('One Platform reference fidelity', () => {
+  test('renders the ONE PLATFORM composition with orbiting destinations and honest status', async ({ page }) => {
+    await page.goto('/build/platform');
+    const scene = page.locator('[data-scene="one-platform"]');
+    await expect(scene).toBeVisible();
+
+    // Landmark and heading
+    await expect(page.getByRole('navigation', { name: 'Build platform navigation' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('One Platform');
+
+    // Central core + orbiting destinations (9 pills)
+    const core = page.locator('.core');
+    await expect(core).toBeVisible();
+    const destinations = page.getByRole('list', { name: 'One Platform destinations' });
+    await expect(destinations).toBeVisible();
+    await expect(destinations.getByRole('link')).toHaveCount(8);
+
+    // Each destination links to a real route
+    await expect(destinations.getByRole('link', { name: 'Apps' })).toHaveAttribute('href', '/build/apps');
+    await expect(destinations.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
+    await expect(destinations.getByRole('link', { name: 'Model Discovery' })).toHaveAttribute('href', '/build/ai/models');
+    await expect(destinations.getByRole('link', { name: 'Model Routing' })).toHaveAttribute('href', '/build/ai/router');
+    await expect(destinations.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/build/services');
+    await expect(destinations.getByRole('link', { name: 'Deployments' })).toHaveAttribute('href', '/build/deployments');
+
+    // Earth limb present
+    await expect(page.locator('.limb')).toBeVisible();
+
+    // Orbit rotates (animation present on the orbits SVG)
+    await expect(page.locator('.orbits')).toHaveCSS('animation-name', 'oneOrbitRotate');
+  });
+
+  test('stops orbit animation under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/build/platform');
+    await expect(page.locator('.orbits')).toHaveCSS('animation-name', 'none');
+  });
+
+  test('shows honest NOT MEASURED state when no workspace reading exists', async ({ page }) => {
+    await page.goto('/build/platform');
+    // The cards carry detail text; when no reading exists the card says so
+    await expect(page.locator('.cardDetail')).toContainText('NOT MEASURED');
+  });
+
+  test('no horizontal overflow at 390px', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/build/platform');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+    await expect(page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  });
+});
+
+test.describe('Build landing hero', () => {
+  test('renders the hero composition with vapor wisps and orbiting rings', async ({ page }) => {
+    await page.goto('/build');
+    const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
+    await expect(hub).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    // Four destination surfaces exist and link to real routes
+    await expect(page.getByRole('navigation', { name: 'Build destinations' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Build' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
+    await expect(page.getByRole('link', { name: 'Models' })).toHaveAttribute('href', '/build/ai/models');
+    await expect(page.getByRole('link', { name: 'Deployments' })).toHaveAttribute('href', '/build/deployments');
+
+    // Vapor wisps present
+    await expect(page.locator('.wisp').first()).toBeVisible();
+  });
+
+  test('hero is fully static under reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/build');
+    const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
+    await expect(hub).toBeVisible();
+    await expect(page.locator('.surface')).toHaveCSS('animation-name', 'none');
+    await expect.poll(() => hub.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  });
+});

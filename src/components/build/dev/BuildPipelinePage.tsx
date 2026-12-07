@@ -137,6 +137,12 @@ export function BuildPipelinePage() {
         </div>
       </div>
 
+      <div className={styles.vapor} aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <span key={i} className={styles.wisp} style={{ left: `${15 + i * 10}%`, top: `${25 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+        ))}
+      </div>
+
       <header className={styles.masthead}>
         <span className="dev-mini-label">BUILD / ORCHESTRATION</span>
         <h1>Live Build Orchestration</h1>

@@ -268,6 +268,13 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
           ))}
         </div>
 
+        {/* Steam / vapor wisps around planet edges and screen edges. */}
+        <div className={s.vapor} aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+            <span key={i} className={s.wisp} style={{ left: `${10 + i * 11}%`, top: `${15 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+          ))}
+        </div>
+
         <header className={s.header}>
           <Link href="/" className={s.brand}>
             <i aria-hidden="true" />

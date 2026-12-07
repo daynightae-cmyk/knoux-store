@@ -220,6 +220,34 @@
 .deployments { right: 9%; top: 64%; }
 .control { left: 50%; top: 80%; translate: -50% 0; }
 
+/* Steam / vapor wisps around planet edges and screen edges — slow, soft,
+   translucent. Paused on hover and under reduced motion. Never obscures text. */
+.vapor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wisp {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+  animation: oneWispRise linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes oneWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 /* Earth horizon: the reference's planet limb, drawn as layered gradients.
    The bright atmospheric rim hugs the arc; the surface below is near-black
    with city lights, exactly like the reference's night-side Earth. */
@@ -272,6 +300,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .core { animation: oneCoreFloat 7s ease-in-out infinite; }
+  .orbits { animation: oneOrbitRotate 60s linear infinite; }
+  .cards li:hover .card, .cards li:focus-within .card { animation-play-state: paused; }
+  .scene:hover .orbits, .scene:focus-within .orbits { animation-play-state: paused; }
+}
+@keyframes oneOrbitRotate { to { rotate: 360deg; } }
   .orbits g[data-node] { animation: oneStarBreath 5.4s ease-in-out infinite; }
   .orbits g[data-node]:nth-of-type(2n) { animation-delay: -1.8s; }
   .orbits g[data-node]:nth-of-type(3n) { animation-delay: -3.4s; }

@@ -100,6 +100,11 @@ export function ServicesPage() {
             ))}
           </svg>
           <ParticleMark patternId="services-platform-mark" className={styles.mark} dense />
+          <div className={styles.vapor} aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span key={i} className={styles.wisp} style={{ left: `${20 + i * 13}%`, top: `${25 + i * 11}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+            ))}
+          </div>
         </div>
         <aside className={styles.registry} aria-label="Service registry">
           <header><span className={styles.registryPulse} aria-hidden="true" />Service registry</header>

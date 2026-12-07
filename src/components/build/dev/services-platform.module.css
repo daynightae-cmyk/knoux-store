@@ -32,6 +32,21 @@
 .orbit { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 4px #9d68e6); }
 .mark { width: clamp(120px, 13vw, 190px); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px #b67cff); }
 
+/* Steam / vapor wisps around planet edges and screen edges. */
+.vapor { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.wisp { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px); animation: svcWispRise linear infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .mastheadScene:hover .wisp, .mastheadScene:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes svcWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 .registry {
   position: absolute;
   z-index: 3;
