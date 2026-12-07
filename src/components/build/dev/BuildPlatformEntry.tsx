@@ -9,11 +9,11 @@
 import { useEffect } from 'react';
 import { OnePlatformPage } from './OnePlatformPage';
 
-export function BuildPlatformEntry() {
+export function BuildPlatformEntry({ registryCount }: { registryCount?: number }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-build-constellation', '');
     window.dispatchEvent(new Event('knoux:build-surface'));
     return () => document.documentElement.removeAttribute('data-build-constellation');
   }, []);
-  return <OnePlatformPage />;
+  return <OnePlatformPage registryCount={registryCount} />;
 }

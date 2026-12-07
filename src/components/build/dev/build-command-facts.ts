@@ -31,6 +31,9 @@ export type CommandCard = {
 
 export type CommandOptions = { registryCount?: number | null };
 
+/** A single fact in the landing foot strip: a small label and its read value. */
+export type CommandStatusItem = { id: string; label: string; value: string };
+
 /** A commit is only ever shown at its short width; the full hash is never folded to a guess. */
 function shortSha(sha: string | null | undefined): string | null {
   if (!sha) return null;
@@ -126,6 +129,33 @@ export function buildCommandCards(state: BuildWorkspaceState, options: CommandOp
         { label: 'Execution', value: state.ai.executionMode.toUpperCase() },
       ],
     },
+  ];
+}
+
+/**
+ * The landing foot strip.
+ *
+ * The approved references (KNOUX Build Command Stage-13, One Platform Command
+ * Hub-7) both draw a status line along the very foot of the frame. The shell
+ * already owns one for the operational surfaces, but the full-bleed landing
+ * hides it so nothing crowds the scene. This is that line, projected from the
+ * same workspace facts the rails read and returned as plain items so it can be
+ * read (and tested) without a browser. No value is invented: a fact the
+ * workspace has not read is stated as unread, and the registry is only counted
+ * when the caller passed a measured count.
+ */
+export function buildCommandStatusBar(state: BuildWorkspaceState, options: CommandOptions = {}): CommandStatusItem[] {
+  const facts = workspaceFacts(state, { registryCount: options.registryCount ?? undefined });
+  return [
+    { id: 'engine', label: 'Build Engine', value: facts.adapter },
+    { id: 'runtime', label: 'Local Runtime', value: facts.runtime },
+    {
+      id: 'registry',
+      label: 'Registry',
+      value: facts.registryCount == null ? 'NOT MEASURED' : `${facts.registryCount} PRODUCTS`,
+    },
+    { id: 'verification', label: 'Verification', value: facts.verification },
+    { id: 'deployment', label: 'Deployment', value: facts.deployment },
   ];
 }
 

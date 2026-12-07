@@ -16,6 +16,7 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { platformRuntime } from '@/lib/build/platform-runtime';
 import { ParticleMark } from '@/components/brand/ParticleMark';
 import { DevStatus } from './DevUI';
+import { BuildStatusBar } from './BuildCommandRails';
 import s from './one-platform.module.css';
 
 const CARDS = [
@@ -38,7 +39,7 @@ const NODES: ReadonlyArray<readonly [number, number]> = [
   [452, 528], [948, 528], [700, 66], [700, 556],
 ];
 
-export function OnePlatformPage({ onEnter }: Readonly<{ onEnter?: () => void }> = {}) {
+export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?: () => void; registryCount?: number }> = {}) {
   const { state } = useBuildWorkspace();
   const services = platformRuntime(state);
   const serviceMap = new Map(services.map((svc) => [svc.door, svc]));
@@ -123,6 +124,7 @@ export function OnePlatformPage({ onEnter }: Readonly<{ onEnter?: () => void }> 
           </ul>
         </div>
         <div className={s.limb} aria-hidden="true" />
+        <BuildStatusBar registryCount={registryCount} />
       </div>
     </div>
   );
