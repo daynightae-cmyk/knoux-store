@@ -198,7 +198,9 @@ function routeOf(relative: string): string | null {
     if (/^\[(.+)\]$/.test(segment)) return `[${segment.replace(/[[\]]/g, '')}]`;
     return segment;
   }).filter((segment): segment is string => segment !== null);
-  return `/${cleaned.join('/')}` || '/';
+  // `cleaned.join('/')` is always a string, so the template literal already
+  // yields `/` for the root route; the former `|| '/'` fallback was dead.
+  return `/${cleaned.join('/')}`;
 }
 
 function roleOf(relative: string): string {
@@ -847,7 +849,9 @@ export class FsProjectAdapter implements ProjectAdapter {
     }
 
     const packageManager = this.detectPackageManager() ?? 'npm';
-    const args = packageManager === 'npm' ? ['run', script] : ['run', script];
+    // `run <script>` is the shared invocation for npm, pnpm, yarn and bun; the
+    // former ternary returned the same vector from both branches.
+    const args = ['run', script];
     const started = Date.now();
     activeVerification = script;
     try {

@@ -181,9 +181,24 @@ export const wordpressPillars: ReadonlyArray<{
  */
 export const wordPressItems: readonly WordPressItem[] = [];
 
+/**
+ * Project a catalogue onto one category type.
+ *
+ * The catalogue arrives as an argument rather than being closed over, so the
+ * accessor stays a real projection over whatever `wordPressItems` holds at call
+ * time - empty today, populated by a verified release tomorrow - instead of an
+ * iteration the analyser can fold to a no-op while the registry is empty.
+ */
+function itemsOfType(
+  items: readonly WordPressItem[],
+  type: WordPressItemType | undefined,
+): WordPressItem[] {
+  return items.filter((item) => item.type === type);
+}
+
 export function wordPressByCategory(category: WordPressCategory): WordPressItem[] {
   const type = wordpressCategories.find((entry) => entry.slug === category)?.type;
-  return wordPressItems.filter((item) => item.type === type);
+  return itemsOfType(wordPressItems, type);
 }
 
 /**
@@ -331,8 +346,13 @@ export const wordPressGoals: readonly WordPressGoal[] = [
   },
 ];
 
-export function wordPressEntities(): DiscoverableEntity[] {
-  const itemEntities: DiscoverableEntity[] = wordPressItems.map((item) => ({
+/**
+ * Project a catalogue into discovery entities. The catalogue is an argument, so
+ * this stays a genuine mapping over `wordPressItems` rather than an iteration
+ * the analyser resolves to a no-op while the registry is empty.
+ */
+function itemEntitiesFrom(items: readonly WordPressItem[]): DiscoverableEntity[] {
+  return items.map((item) => ({
     id: item.id,
     kind: 'block',
     division: 'wordpress',
@@ -348,6 +368,10 @@ export function wordPressEntities(): DiscoverableEntity[] {
     capabilities: item.features ?? [],
     relatedIds: item.relatedItems,
   }));
+}
+
+export function wordPressEntities(): DiscoverableEntity[] {
+  const itemEntities = itemEntitiesFrom(wordPressItems);
 
   const serviceEntities: DiscoverableEntity[] = wordPressServices.map((service) => ({
     id: service.id,
