@@ -127,7 +127,7 @@ export function AiRouterPage({
      * synchronous setState. Starting it from its own async frame states the
      * actual shape, and matches how the other workspace fetchers mount.
      */
-    (async () => {
+    void (async () => {
       await loadProviders(controller.signal);
     })();
     window.addEventListener("knoux-provider-profiles-changed", refresh);

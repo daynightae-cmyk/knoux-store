@@ -80,7 +80,7 @@ export function PowerShellPage() {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    void (async () => {
       try {
         const response = await fetch('/api/build/bridge/status', { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
         const body = readBridgeStatus(response.status, await response.json().catch(() => null));
