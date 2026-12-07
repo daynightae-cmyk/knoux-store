@@ -37,7 +37,7 @@
 .dev-worktree-list h2,.dev-agent-profiles h2{font-size:23px;font-weight:400;letter-spacing:-.03em}
 .dev-worktree-list p,.dev-agent-profiles p{font-size:14px;line-height:1.65;color:#bbb4ca}
 @media(max-width:1024px){.dev-worktree-list,.dev-agent-profiles{grid-template-columns:1fr}}
-.dev-cinematic .dev-nav-link{font-size:13px;min-height:40px}
+.dev-cinematic .dev-nav-link{font-size:13px}
 .dev-cinematic .dev-mini-label,.dev-cinematic .dev-compiler-note{font-size:11px;line-height:1.6}
 .dev-cinematic .dev-hud{font-size:11px;max-width:240px}
 .dev-cinematic .dev-sidebar__facts,.dev-cinematic .dev-sidebar__facts dd{font-size:11px}

@@ -217,7 +217,7 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel] { display: n
 @media (min-width: 1025px) {
   .dev-cinematic.dev-shell--landing { padding-block: 4px 6px; }
   .dev-cinematic.dev-shell--landing .dev-sidebar nav { gap: 3px; }
-  .dev-cinematic.dev-shell--landing .dev-nav-link { min-height: 34px; }
+  .dev-cinematic.dev-shell--landing .dev-nav-link { min-height: 44px; }
 }
 
 @media (max-width: 600px) {

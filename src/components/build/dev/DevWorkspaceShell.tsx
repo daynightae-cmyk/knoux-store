@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
 import { BuildAtmosphere } from './BuildAtmosphere';
+import { BuildRouteTransition } from './BuildRouteTransition';
 import { BuildSound } from './BuildSound';
 import { cueAtmosphere, engineeringCue } from './living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
@@ -174,6 +175,7 @@ export function DevWorkspaceShell({
         <div className="dev-drawn-limb" aria-hidden="true" />
         <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
         <LivingMark />
+        <BuildRouteTransition label={surfaceLabel} />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content">
 <div className="dev-crumb"><span>{crumb}</span> / {surfaceLabel}<span className="dev-crumb__right">{facts.environment}</span></div>
