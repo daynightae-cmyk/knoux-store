@@ -416,7 +416,7 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
                 {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
               </svg>
 
-              <Link href="#workspace" className={s.core} onClick={enter} data-core="" aria-label="KNOuX STORE - enter the engineering workspace">
+              <Link href="#workspace" className={s.core} onClick={enter} data-core="" aria-label="Enter engineering workspace">
                 <span className={s.coreHalo} aria-hidden="true" />
                 <span className={s.coreRipple} aria-hidden="true" />
                 <Mark uid={uid} />
