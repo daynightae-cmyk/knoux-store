@@ -40,8 +40,8 @@
   -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(243, 232, 255, .12), 0 14px 40px rgba(3, 1, 9, .45);
 }
-.libraryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.count { font: 11px var(--mono, monospace); letter-spacing: .06em; color: #b9a4d4; }
+.libraryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.count { font: 11px var(--mono, monospace); letter-spacing: .06em; color: #b9a4d4; min-width: 0; overflow-wrap: anywhere; }
 
 .search {
   position: relative;
@@ -1014,6 +1014,8 @@
   background: rgba(16, 9, 30, .45);
   color: #cdbde2;
   font-size: 11.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: border-color 160ms ease, background 160ms ease, translate 160ms ease;
 }
@@ -1201,7 +1203,7 @@
   .identityRail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .composerGrid { grid-template-columns: 1fr; }
   .composerRail, .composerPalette { position: static; }
-  .explorer { grid-template-columns: 1fr; }
+  .explorer { grid-template-columns: minmax(0, 1fr); }
   .canvasJourney { grid-template-columns: 1fr; }
   .canvasSide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .domainColumns { grid-template-columns: 1fr; }
@@ -1367,11 +1369,12 @@
   border: 1px solid rgba(160, 130, 190, .24);
   border-radius: 11px;
   background: rgba(14, 8, 26, .45);
+  min-width: 0;
 }
-.categoryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.categoryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
 .categoryLabel { font: 600 10px var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: #a87ce2; }
-.categoryHint { font: 10px var(--mono, monospace); letter-spacing: .04em; color: #8e7aa8; }
-.categoryChips { display: flex; flex-wrap: wrap; gap: 6px; }
+.categoryHint { font: 10px var(--mono, monospace); letter-spacing: .04em; color: #8e7aa8; min-width: 0; overflow-wrap: anywhere; }
+.categoryChips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .categoryChip {
   display: inline-flex;
   align-items: center;
@@ -1383,6 +1386,8 @@
   background: rgba(26, 14, 46, .45);
   color: #cdbde2;
   font-size: 11.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }

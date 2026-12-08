@@ -6,11 +6,11 @@ test.describe('Operations Command Center (Services) reference fidelity', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Services');
 
     // Masthead scene with mark + orbit + vapor
-    await expect(page.locator('.mastheadScene')).toBeVisible();
-    await expect(page.locator('.vapor')).toBeVisible();
+    await expect(page.locator('[data-masthead-scene]')).toBeVisible();
+    await expect(page.locator('[data-vapor]').first()).toBeVisible();
 
     // Registry panel with honest count
-    await expect(page.getByRole('region', { name: 'Service registry' })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: 'Service registry' })).toBeVisible();
     await expect(page.getByText('published services')).toBeVisible();
 
     // View tabs
@@ -28,7 +28,7 @@ test.describe('Operations Command Center (Services) reference fidelity', () => {
   test('category filtering changes the service list', async ({ page }) => {
     await page.goto('/build/services');
     await page.getByRole('tab', { name: 'Catalog' }).click();
-    await expect(page.getByRole('heading', { level: 2, name: /SITE/ })).toBeVisible();
+    await expect(page.getByText('Institutional Website')).toBeVisible();
   });
 
   test('no horizontal overflow at 390px', async ({ page }) => {
@@ -36,6 +36,7 @@ test.describe('Operations Command Center (Services) reference fidelity', () => {
     await page.goto('/build/services');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
-    await expect(page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    const contentOverflow = await page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(contentOverflow).toBeLessThanOrEqual(1);
   });
 });

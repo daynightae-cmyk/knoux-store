@@ -180,7 +180,6 @@ export function PluginIntelligence({ plugins, directory = false, selectedSlug, s
               return (
                 <li key={item.slug} className={s.pluginRowWrap}>
                   <button type="button" className={s.pluginCard} aria-pressed={isSelected}
-                    aria-label={`${item.name} ${item.author}`}
                     onClick={() => selectPlugin(item.slug)}>
                     <span className={s.pluginCardHead}>
                       {item.iconUrl ? (

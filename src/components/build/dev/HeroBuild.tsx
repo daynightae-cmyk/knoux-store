@@ -194,6 +194,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void
     <Link
       href={href}
       className={`${s.surface} ${s[id]}`}
+      data-surface=""
       onClick={(event) => {
         if (id !== 'build' || !onEnter || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -271,7 +272,7 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
         {/* Steam / vapor wisps around planet edges and screen edges. */}
         <div className={s.vapor} aria-hidden="true">
           {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <span key={i} className={s.wisp} style={{ left: `${10 + i * 11}%`, top: `${15 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+            <span key={i} className={s.wisp} data-wisp="" style={{ left: `${10 + i * 11}%`, top: `${15 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
           ))}
         </div>
 

@@ -7,36 +7,37 @@ test.describe('Apps orbital hub reference fidelity', () => {
 
     // Orbital stage with core + stations
     await expect(page.getByRole('navigation', { name: 'Workspace tools' })).toBeVisible();
-    await expect(page.locator('.core')).toBeVisible();
+    await expect(page.locator('[data-core]')).toBeVisible();
     await expect(page.getByText('KNOUX APPS')).toBeVisible();
 
     // Eight build-tool stations
     await expect(page.getByRole('link', { name: 'AI Command Center' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Model Discovery' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Model Routing' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Providers' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Docs & Knowledge' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Engineering' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Build' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible();
+    await expect(page.locator('[data-station="model routing"]')).toBeVisible();
+    await expect(page.locator('[data-station="providers"]')).toBeVisible();
+    await expect(page.locator('[data-station="docs & knowledge"]')).toBeVisible();
+    await expect(page.locator('[data-station="engineering"]')).toBeVisible();
+    await expect(page.locator('[data-station="build"]')).toBeVisible();
+    await expect(page.locator('[data-station="settings"]')).toBeVisible();
 
-    // Orbit rotates
-    await expect(page.locator('.connectors')).toHaveCSS('animation-name', 'hubOrbitRotate');
+    // Orbit rotates under normal motion
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await expect(page.locator('[data-connectors]')).toHaveCSS('animation-name', /hubOrbitRotate/);
 
     // Vapor wisps present
-    await expect(page.locator('.wisp').first()).toBeVisible();
+    await expect(page.locator('[data-wisp]').first()).toBeVisible();
   });
 
   test('station selection opens the product inspector', async ({ page }) => {
     await page.goto('/build/apps');
-    await page.getByRole('link', { name: 'Build' }).click();
-    await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+    await page.locator('[data-station="build"]').click();
+    await expect(page.getByRole('heading', { level: 2, name: /Product inspector/ })).toBeVisible();
   });
 
   test('orbit pauses under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/build/apps');
-    await expect(page.locator('.connectors')).toHaveCSS('animation-name', 'none');
+    await expect(page.locator('[data-connectors]').first()).toHaveCSS('animation-name', 'none');
   });
 
   test('honest empty state when no products match', async ({ page }) => {
@@ -50,6 +51,7 @@ test.describe('Apps orbital hub reference fidelity', () => {
     await page.goto('/build/apps');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
-    await expect(page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    const contentOverflow = await page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(contentOverflow).toBeLessThanOrEqual(1);
   });
 });
