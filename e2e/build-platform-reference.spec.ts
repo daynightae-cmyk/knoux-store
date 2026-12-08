@@ -41,8 +41,9 @@ test.describe('One Platform reference fidelity', () => {
 
   test('shows honest NOT MEASURED state when no workspace reading exists', async ({ page }) => {
     await page.goto('/build/platform');
-    // The cards carry detail text; when no reading exists the card says so
-    await expect(page.locator('[data-card-detail]').first()).toContainText('has not arrived');
+    // Without a signed-in workspace, card details state the authentication
+    // gate instead of implying a live measurement.
+    await expect(page.locator('[data-card-detail]').first()).toContainText('Sign in with a KNOuX Build account');
   });
 
   test('no horizontal overflow at 390px', async ({ page }) => {
@@ -77,9 +78,10 @@ test.describe('Build landing hero', () => {
     // Four destination surfaces exist and link to real routes
     await expect(page.getByRole('navigation', { name: 'Build destinations' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
-    await expect(page.getByRole('link', { name: 'Models' })).toHaveAttribute('href', '/build/ai/models');
-    await expect(page.getByRole('link', { name: 'Deployments' })).toHaveAttribute('href', '/build/deployments');
+    const destinations = page.getByRole('navigation', { name: 'Build destinations' });
+    await expect(destinations.getByRole('link', { name: 'Providers', exact: true })).toHaveAttribute('href', '/build/providers');
+    await expect(destinations.getByRole('link', { name: 'Models', exact: true })).toHaveAttribute('href', '/build/ai/models');
+    await expect(destinations.getByRole('link', { name: 'Deployments', exact: true })).toHaveAttribute('href', '/build/deployments');
 
     // Vapor wisps present
     await expect(page.locator('[data-wisp]').first()).toBeVisible();

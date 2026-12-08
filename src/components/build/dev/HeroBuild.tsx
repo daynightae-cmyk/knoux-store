@@ -30,6 +30,7 @@ import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'r
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import { BuildCommandRail, BuildStatusBar } from './BuildCommandRails';
+import { BuildStarfield } from './BuildStarfield';
 import s from './build-hero.module.css';
 
 type SurfaceId = 'build' | 'providers' | 'models' | 'deployments';
@@ -306,22 +307,7 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
         </div>
 
         {/* Drawn starfield: two parallax layers plus a twinkle set. */}
-        <div className={s.stars} data-starfield="" aria-hidden="true">
-          {STARS.map((star, index) => (
-            <span
-              key={`star-${index}`}
-              className={star.bright ? `${s.starPoint} ${s.starBright}` : s.starPoint}
-              style={{
-                left: `${star.left}%`,
-                top: `${star.top}%`,
-                width: `${star.size}px`,
-                height: `${star.size}px`,
-                animationDelay: `${star.delay}s`,
-                animationDuration: `${star.duration}s`,
-              }}
-            />
-          ))}
-        </div>
+        <BuildStarfield stars={STARS} className={s.stars} starClassName={s.starPoint} brightClassName={s.starBright} />
 
         <div className={s.dust} aria-hidden="true" />
 

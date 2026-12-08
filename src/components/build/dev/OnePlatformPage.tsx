@@ -17,6 +17,7 @@ import { platformRuntime } from '@/lib/build/platform-runtime';
 import { ParticleMark } from '@/components/brand/ParticleMark';
 import { DevStatus } from './DevUI';
 import { BuildStatusBar } from './BuildCommandRails';
+import { BuildStarfield } from './BuildStarfield';
 import s from './one-platform.module.css';
 
 const CARDS = [
@@ -83,22 +84,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
     <div className={s.page}>
       <div className={s.scene} data-scene="one-platform">
         <div className={s.nebula} aria-hidden="true" />
-        <div className={s.stars} data-starfield="" aria-hidden="true">
-          {STARS.map((star, index) => (
-            <span
-              key={`star-${index}`}
-              className={star.bright ? `${s.starPoint} ${s.starBright}` : s.starPoint}
-              style={{
-                left: `${star.left}%`,
-                top: `${star.top}%`,
-                width: `${star.size}px`,
-                height: `${star.size}px`,
-                animationDelay: `${star.delay}s`,
-                animationDuration: `${star.duration}s`,
-              }}
-            />
-          ))}
-        </div>
+        <BuildStarfield stars={STARS} className={s.stars} starClassName={s.starPoint} brightClassName={s.starBright} />
 
         {/* The constellation hides the workspace shell chrome, so this page
             carries its own visible navigation landmark: a keyboard user can
