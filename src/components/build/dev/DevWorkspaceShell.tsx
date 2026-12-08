@@ -101,6 +101,16 @@ export function DevWorkspaceShell({
   const facts = workspaceFacts(state, { registryCount });
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<UtilityKind>(null);
+  /*
+   * The arrival is a signature, not a one-off. A visitor can replay it from the
+   * rail without reloading the workspace: the nonce remounts the presentational
+   * overlay, and the attribute is armed first so its effect runs the sequence.
+   * The demo path never depends on a remembered session flag.
+   */
+  const [bootNonce, setBootNonce] = useState(0);
+  function replayArrival() {
+    setBootNonce((value) => value + 1);
+  }
   const lastStage = useRef(state.engineering.stage);
   useEffect(() => {
     const stage = state.engineering.stage;
@@ -206,7 +216,7 @@ export function DevWorkspaceShell({
         <div className="dev-drawn-limb" aria-hidden="true" />
         <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
         <LivingMark />
-        <BuildBootSequence />
+        <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
         <BuildRouteTransition label={surfaceLabel} code={current?.code} />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content">
@@ -214,7 +224,7 @@ export function DevWorkspaceShell({
           {children}
         </main>
         <footer className="dev-status-rail" aria-label="Workspace status">
-          <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button><BuildSound /></div>
+          <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button><button type="button" className="dev-utility-replay" onClick={replayArrival} aria-label={copy('Replay the KNOUX arrival', 'إعادة تشغيل وصول كنوكس')}>{copy('ARRIVAL', 'الوصول')} <span aria-hidden="true">↺</span></button><BuildSound /></div>
           <span><i aria-hidden="true" />{facts.runtime}</span>
           <Link href="/build/pipeline">{facts.verification}</Link>
           <Link href="/build/deployments">DEPLOYMENT · {facts.deployment}</Link>
