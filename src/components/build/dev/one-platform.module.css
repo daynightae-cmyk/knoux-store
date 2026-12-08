@@ -1,7 +1,8 @@
 /* NSIS 82227 — One Platform, the Build entry itself. One full-page card:
-   nebula field, orbital glass destinations around the canonical particle
-   sphere, Earth-horizon glow. Every value is code; no reference image is
-   placed anywhere in this scene. */
+   nebula banks and a drawn starfield, an orbital constellation around the
+   canonical particle sphere, raised glass destinations, and the Earth
+   horizon. Every value is code; no reference image is placed anywhere in
+   this scene. */
 .page { min-height: 100%; display: flex; }
 .scene {
   position: relative;
@@ -12,16 +13,26 @@
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
+  height: 100dvh;
   margin-inline: calc(-1 * var(--dev-content-pad, 32px));
   /* The field ends above the horizon like the reference: the Control card
      rests over the limb, never on the viewport edge. */
-  padding: 34px 24px clamp(110px, 13vh, 150px);
+  padding: 30px 24px clamp(110px, 13vh, 150px);
   text-align: center;
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 50%, rgba(30, 15, 56, .26), transparent 74%),
+    radial-gradient(ellipse 46% 30% at 50% 104%, rgba(76, 29, 149, .24), transparent 72%),
+    #07050e;
 }
+/* Below the wide constellation breakpoint the shell keeps its compact
+   header, so the scene gives it that height. */
+@media (max-width: 1120px) {
+  .scene { height: auto; min-height: calc(100dvh - 60px); }
+}
+
+/* --------------------------------------------------------------- sky ---- */
 /* The reference sky is near-black between the cloud banks; the veil is the
-   FIRST layer of the same background so the corner banks survive. A painted
-   gradient is used instead of a mask: the mask forces an extra offscreen
-   buffer on every Build page and costs more than the veil. */
+   FIRST layer of the same background so the corner banks survive. */
 .nebula {
   position: absolute;
   z-index: -3;
@@ -29,40 +40,75 @@
   pointer-events: none;
   background-image:
     radial-gradient(ellipse 60% 50% at 50% 56%, rgba(7, 5, 14, .5), transparent 74%),
-    radial-gradient(ellipse 20% 16% at 2% 2%, rgba(139, 70, 245, .55), transparent 62%),
-    radial-gradient(ellipse 10% 8% at 12% 12%, rgba(216, 180, 254, .34), transparent 66%),
-    radial-gradient(ellipse 20% 18% at 99% 6%, rgba(158, 62, 240, .52), transparent 60%),
-    radial-gradient(ellipse 9% 8% at 89% 19%, rgba(196, 132, 252, .3), transparent 66%),
-    radial-gradient(ellipse 14% 20% at 101% 60%, rgba(134, 44, 216, .34), transparent 64%),
-    radial-gradient(ellipse 16% 18% at -1% 76%, rgba(120, 48, 226, .36), transparent 64%),
-    radial-gradient(ellipse 10% 9% at 7% 93%, rgba(180, 110, 250, .26), transparent 68%),
-    radial-gradient(ellipse 10% 9% at 93% 91%, rgba(170, 100, 248, .24), transparent 68%),
-    radial-gradient(ellipse 78% 40% at 50% 112%, rgba(109, 40, 217, .5), transparent 62%);
+    radial-gradient(ellipse 22% 18% at 2% 2%, rgba(139, 70, 245, .6), transparent 62%),
+    radial-gradient(ellipse 11% 9% at 12% 12%, rgba(216, 180, 254, .36), transparent 66%),
+    radial-gradient(ellipse 22% 19% at 99% 6%, rgba(158, 62, 240, .58), transparent 60%),
+    radial-gradient(ellipse 10% 9% at 89% 19%, rgba(232, 121, 249, .28), transparent 66%),
+    radial-gradient(ellipse 15% 21% at 101% 60%, rgba(134, 44, 216, .38), transparent 64%),
+    radial-gradient(ellipse 17% 19% at -1% 76%, rgba(120, 48, 226, .4), transparent 64%),
+    radial-gradient(ellipse 11% 9% at 7% 93%, rgba(180, 110, 250, .28), transparent 68%),
+    radial-gradient(ellipse 11% 9% at 93% 91%, rgba(170, 100, 248, .26), transparent 68%),
+    radial-gradient(ellipse 78% 40% at 50% 112%, rgba(109, 40, 217, .52), transparent 62%);
 }
 /* The reference's nebula is streaked, not blobbed: two diagonal cloud banks
    (upper-left and right edge) drawn as elongated rotated gradients. */
 .nebula::before, .nebula::after { content: ''; position: absolute; inset: -22%; pointer-events: none; }
-/* Streaks brightened: the reference banks read as lit dust lanes, not haze. */
 .nebula::before {
   transform: rotate(-24deg);
   background:
-    radial-gradient(ellipse 46% 7% at 24% 30%, rgba(168, 85, 247, .24), transparent 70%),
-    radial-gradient(ellipse 30% 4% at 18% 36%, rgba(216, 180, 254, .18), transparent 72%),
-    radial-gradient(ellipse 40% 6% at 30% 24%, rgba(124, 58, 237, .2), transparent 70%);
+    radial-gradient(ellipse 46% 7% at 24% 30%, rgba(168, 85, 247, .28), transparent 70%),
+    radial-gradient(ellipse 30% 4% at 18% 36%, rgba(216, 180, 254, .2), transparent 72%),
+    radial-gradient(ellipse 40% 6% at 30% 24%, rgba(232, 121, 249, .16), transparent 70%);
 }
 .nebula::after {
   transform: rotate(28deg);
   background:
-    radial-gradient(ellipse 42% 7% at 78% 34%, rgba(147, 51, 234, .22), transparent 70%),
-    radial-gradient(ellipse 26% 4% at 84% 42%, rgba(196, 132, 252, .16), transparent 72%),
-    radial-gradient(ellipse 34% 5% at 72% 58%, rgba(126, 34, 206, .16), transparent 70%);
+    radial-gradient(ellipse 42% 7% at 78% 34%, rgba(147, 51, 234, .26), transparent 70%),
+    radial-gradient(ellipse 26% 4% at 84% 42%, rgba(232, 121, 249, .14), transparent 72%),
+    radial-gradient(ellipse 34% 5% at 72% 58%, rgba(126, 34, 206, .18), transparent 70%);
 }
-.brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-.brand i { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px #b57aff; }
-.brand span { font-size: 12px; font-weight: 400; letter-spacing: .38em; color: #cbb9e6; }
-.title { margin: 10px 0 0; color: #faf7ff; font-size: clamp(48px, 6.4vw, 104px); font-weight: 500; letter-spacing: -.03em; line-height: 1.02; text-shadow: 0 0 40px rgba(196, 132, 252, .4); }
-.lede { margin: 14px 0 0; color: #cfc0e8; font-size: clamp(17px, 2vw, 30px); letter-spacing: .02em; }
-.lede b { color: #a78bda; padding: 0 16px; font-weight: 400; }
+
+/* Drawn starfield. Static under reduced motion; twinkles otherwise. */
+.stars {
+  position: absolute;
+  z-index: -2;
+  inset: -4%;
+  pointer-events: none;
+}
+.starPoint {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #fbf5ff;
+  box-shadow: 0 0 6px rgba(243, 232, 255, .7);
+  opacity: .5;
+}
+.starBright {
+  box-shadow: 0 0 9px 1px rgba(216, 180, 254, .9), 0 0 18px rgba(168, 85, 247, .5);
+}
+
+.brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; color: #fff; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+.brand i { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px #b57aff; animation: oneTwinkle 6.2s ease-in-out infinite; }
+.brand span { font-size: 11px; font-weight: 400; letter-spacing: .38em; color: #cbb9e6; }
+.title {
+  margin: 12px 0 0;
+  color: #faf7ff;
+  font-size: clamp(44px, 5.9vw, 92px);
+  font-weight: 300;
+  letter-spacing: -.035em;
+  line-height: 1.02;
+  text-shadow: 0 0 44px rgba(196, 132, 252, .42);
+}
+.lede {
+  margin: 14px 0 0;
+  color: #d3c3ec;
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: clamp(11px, 1.15vw, 16px);
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.lede b { color: #b79be0; padding: 0 14px; font-weight: 400; }
 
 /* Visible navigation for the constellation page: the shell chrome is hidden
    while this scene is on screen, so the landmark lives here. A glass pill
@@ -96,13 +142,13 @@
 }
 .topNav a:hover { color: #fff; border-color: rgba(216, 180, 254, .65); background: rgba(46, 26, 78, .66); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 18px rgba(168, 85, 247, .35); }
 .topNav a:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .topNav { position: static; justify-content: center; max-width: none; margin: 0 0 10px; }
 }
 
 /* The constellation occupies the remaining scene height; card coordinates
    below are percentages measured against reference 82227. */
-.field { position: relative; z-index: 1; width: min(1360px, 100%); flex: 1; min-height: 520px; margin-top: 18px; }
+.field { position: relative; z-index: 1; width: min(1380px, 100%); flex: 1; min-height: 520px; margin-top: 16px; }
 .orbits { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 3px rgba(157, 104, 230, .55)); }
 .core {
   position: absolute;
@@ -110,7 +156,7 @@
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  width: clamp(210px, 20vw, 290px);
+  width: clamp(230px, 21vw, 320px);
   aspect-ratio: 1;
   border-radius: 50%;
   background:
@@ -131,7 +177,7 @@
   inset: -34%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .34), rgba(109, 40, 217, .16) 42%, transparent 68%);
+  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .36), rgba(109, 40, 217, .16) 42%, transparent 68%);
 }
 .core::before {
   content: '';
@@ -143,12 +189,13 @@
 }
 .coreBtn { font: inherit; color: inherit; cursor: pointer; appearance: none; }
 .coreBtn:hover, .coreBtn:focus-visible { border-color: #ecd9ff; box-shadow: inset 0 0 50px rgba(168, 85, 247, .5), inset 0 -18px 40px rgba(147, 51, 234, .34), 0 0 70px rgba(139, 79, 217, .7), 0 0 150px rgba(109, 40, 217, .42); }
-.mark { position: absolute; top: 40%; left: 50%; translate: -50% -50%; width: 48%; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #d8b4fe) drop-shadow(0 0 22px rgba(200, 150, 255, .85)); }
-.coreLabel { position: absolute; bottom: 16%; left: 0; right: 0; text-align: center; color: #fff; font-size: clamp(14px, 1.4vw, 19px); font-weight: 700; letter-spacing: .06em; }
+.core:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 6px; }
+.mark { position: absolute; top: 40%; left: 50%; translate: -50% -50%; width: 50%; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #d8b4fe) drop-shadow(0 0 22px rgba(200, 150, 255, .85)); }
+.coreLabel { position: absolute; bottom: 15%; left: 0; right: 0; text-align: center; color: #fff; font-size: clamp(14px, 1.4vw, 19px); font-weight: 700; letter-spacing: .06em; }
 .coreLabel small { font-weight: 400; letter-spacing: .26em; color: #d9c8f2; }
 
 .cards { position: absolute; z-index: 2; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-.cards li { position: absolute; width: clamp(260px, 22vw, 340px); pointer-events: auto; }
+.cards li { position: absolute; width: clamp(266px, 22.5vw, 336px); pointer-events: auto; }
 .card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -159,14 +206,14 @@
   gap: 10px 14px;
   width: 100%;
   padding: 14px 18px;
-  border: 1px solid rgba(202, 164, 245, .5);
+  border: 1px solid rgba(206, 170, 250, .52);
   border-radius: 18px;
-  background: linear-gradient(150deg, rgba(56, 33, 88, .82), rgba(17, 10, 32, .93) 72%);
+  background: linear-gradient(152deg, rgba(60, 36, 96, .84), rgba(17, 10, 32, .94) 72%);
   box-shadow:
-    inset 0 1px 0 rgba(243, 232, 255, .2),
-    inset 0 0 22px rgba(168, 85, 247, .14),
-    0 0 22px rgba(139, 79, 217, .3),
-    0 16px 34px rgba(2, 1, 8, .55);
+    inset 0 1px 0 rgba(243, 232, 255, .24),
+    inset 0 0 22px rgba(168, 85, 247, .15),
+    0 0 26px rgba(139, 79, 217, .32),
+    0 18px 38px rgba(2, 1, 8, .55);
   color: #f4edfc !important;
   text-align: start;
   text-decoration: none !important;
@@ -187,9 +234,10 @@
 .card::after { bottom: -3px; inset-inline-end: 14px; width: 16px; height: 16px; opacity: .7; }
 .card:hover, .card:focus-visible {
   border-color: #e6ccff;
-  translate: 0 -2px;
-  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .28), inset 0 0 28px rgba(182, 120, 248, .24), 0 0 34px rgba(164, 101, 237, .5), 0 16px 34px rgba(2, 1, 8, .55);
+  translate: 0 -3px;
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .3), inset 0 0 30px rgba(182, 120, 248, .26), 0 0 40px rgba(164, 101, 237, .58), 0 18px 38px rgba(2, 1, 8, .55);
 }
+.card:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 3px; }
 .tile {
   grid-area: tile;
   flex: none;
@@ -198,17 +246,18 @@
   width: 48px;
   height: 48px;
   border-radius: 13px;
-  border: 1px solid rgba(201, 162, 255, .4);
-  background: linear-gradient(150deg, rgba(105, 68, 158, .55), rgba(38, 20, 60, .92));
-  box-shadow: inset 0 0 14px rgba(182, 120, 248, .26);
+  border: 1px solid rgba(201, 162, 255, .42);
+  background: linear-gradient(150deg, rgba(105, 68, 158, .56), rgba(38, 20, 60, .92));
+  box-shadow: inset 0 0 14px rgba(182, 120, 248, .28), 0 0 12px rgba(139, 79, 217, .18);
   color: #e9d5ff;
 }
-.tile svg { width: 25px; height: 25px; }
+.tile svg { width: 25px; height: 25px; filter: drop-shadow(0 0 4px rgba(200, 150, 255, .55)); }
 .cardText { grid-area: text; display: grid; gap: 4px; min-width: 0; }
 .cardText strong { font-size: 16px; font-weight: 700; letter-spacing: .01em; }
-.cardText small { color: #c9b7e5; font-size: 12.5px; line-height: 1.5; }
+.cardText small { color: #cdbce8; font-size: 12.5px; line-height: 1.45; }
+.cardText :global(.dev-tag) { justify-self: start; align-self: start; margin-top: 2px; font-size: 10px; letter-spacing: .08em; }
 /* Measured capability reading carried by each glass card (main #129). */
-.cardDetail { grid-area: detail; color: #a89cc7; font-size: 11.5px; line-height: 1.4; margin-top: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cardDetail { grid-area: detail; color: #b3a4d0; font-size: 11.5px; line-height: 1.4; margin-top: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Reference positions, measured on 01_One_Platform.png (fractions of the
    constellation field, core centred like the orbit ellipses). */
 .apps { left: 50%; top: 0; translate: -50% 0; }
@@ -220,12 +269,30 @@
 .deployments { right: 9%; top: 64%; }
 .control { left: 50%; top: 80%; translate: -50% 0; }
 
-/* Steam / vapor wisps around planet edges and screen edges — slow, soft,
-   translucent. Paused on hover and under reduced motion. Never obscures text. */
+.fieldNote {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: -30px;
+  translate: -50% 0;
+  margin: 0;
+  color: #bda9dd;
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Steam / vapor wisps around the limb, the core and screen edges — slow,
+   soft, translucent. Paused on hover and under reduced motion. Never
+   obscures text or controls. */
 .vapor {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
@@ -233,19 +300,9 @@
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(10px);
-  animation: oneWispRise linear infinite;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wisp { animation: none !important; opacity: .06 !important; }
-}
-@keyframes oneWispRise {
-  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
-  40% { opacity: .14; }
-  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+  filter: blur(18px);
+  background: radial-gradient(circle at 50% 50%, rgba(233, 213, 255, .34), rgba(168, 85, 247, .15) 40%, rgba(124, 58, 237, 0) 72%);
+  opacity: 0;
 }
 
 /* Earth horizon: the reference's planet limb, drawn as layered gradients.
@@ -253,81 +310,137 @@
    with city lights, exactly like the reference's night-side Earth. */
 .limb {
   position: absolute;
-  z-index: 0;
-  left: -16%;
-  right: -16%;
-  bottom: calc(-1 * clamp(110px, 12vw, 170px));
-  height: clamp(230px, 24vw, 330px);
+  z-index: -1;
+  left: -18%;
+  right: -18%;
+  bottom: calc(-1 * clamp(120px, 14vw, 190px));
+  height: clamp(300px, 30vw, 430px);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  border-top: 2px solid rgba(248, 236, 255, .95);
+  border-top: 2px solid rgba(248, 236, 255, .98);
   background:
-    radial-gradient(ellipse 22% 14% at 50% 0%, rgba(240, 218, 255, .9), transparent 78%),
-    radial-gradient(ellipse 58% 20% at 50% -2%, rgba(168, 85, 247, .4), transparent 80%),
-    radial-gradient(ellipse 96% 96% at 50% -10%, rgba(44, 24, 88, .4), rgba(5, 3, 12, .99) 42%),
+    radial-gradient(ellipse 44% 22% at 50% 0%, rgba(232, 208, 255, .95), transparent 74%),
+    radial-gradient(ellipse 66% 44% at 50% 4%, rgba(168, 85, 247, .5), transparent 78%),
+    radial-gradient(ellipse 100% 94% at 50% -18%, rgba(58, 30, 108, .72), rgba(5, 3, 12, .99) 60%),
     #05030c;
-  box-shadow: 0 -8px 28px rgba(226, 196, 255, .65), inset 0 12px 30px rgba(196, 132, 252, .22);
+  box-shadow: 0 -22px 64px rgba(226, 196, 255, .62), 0 -2px 20px rgba(255, 255, 255, .42), inset 0 22px 60px rgba(196, 132, 252, .3);
   pointer-events: none;
 }
-/* The tall atmospheric bloom is painted, not blurred: a radial gradient over
-   the limb replaces the 140px shadow that dominated software paint time. */
-.limb::after {
-  content: '';
+.limbRim {
   position: absolute;
-  left: -6%;
-  right: -6%;
-  bottom: 55%;
-  height: 150%;
+  left: 2%;
+  right: 2%;
+  top: -1px;
+  height: 56px;
   border-radius: 50%;
-  background: radial-gradient(ellipse 56% 34% at 50% 100%, rgba(168, 85, 247, .42), transparent 74%);
   pointer-events: none;
+  background: radial-gradient(ellipse 46% 100% at 50% 0%, rgba(255, 255, 255, .96), rgba(226, 196, 255, .58) 40%, transparent 76%);
+  filter: blur(3px);
+  box-shadow: 0 0 34px 8px rgba(216, 180, 254, .4);
 }
-.limb::before {
-  content: '';
+.limbSurface {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .96;
   background-image:
-    radial-gradient(circle 2px at 24% 34%, rgba(255, 190, 140, .8), transparent 100%),
-    radial-gradient(circle 1.6px at 31% 52%, rgba(255, 170, 120, .7), transparent 100%),
-    radial-gradient(circle 2.4px at 47% 26%, rgba(255, 200, 150, .85), transparent 100%),
-    radial-gradient(circle 1.4px at 55% 44%, rgba(255, 180, 130, .65), transparent 100%),
-    radial-gradient(circle 2px at 66% 30%, rgba(255, 190, 140, .75), transparent 100%),
-    radial-gradient(circle 1.6px at 74% 48%, rgba(255, 170, 120, .6), transparent 100%),
-    radial-gradient(circle 1.2px at 40% 60%, rgba(255, 200, 150, .5), transparent 100%),
-    radial-gradient(circle 1.4px at 60% 62%, rgba(255, 180, 130, .5), transparent 100%);
-  opacity: .8;
+    radial-gradient(circle 2.1px at 24% 9%, rgba(255, 190, 140, .95), transparent 100%),
+    radial-gradient(circle 1.5px at 31% 15%, rgba(255, 170, 120, .9), transparent 100%),
+    radial-gradient(circle 2.6px at 47% 6%, rgba(255, 200, 150, .96), transparent 100%),
+    radial-gradient(circle 1.4px at 55% 13%, rgba(255, 180, 130, .82), transparent 100%),
+    radial-gradient(circle 2px at 66% 8%, rgba(255, 190, 140, .92), transparent 100%),
+    radial-gradient(circle 1.6px at 74% 16%, rgba(255, 170, 120, .8), transparent 100%),
+    radial-gradient(circle 1.3px at 40% 19%, rgba(255, 200, 150, .7), transparent 100%),
+    radial-gradient(circle 1.4px at 60% 21%, rgba(255, 180, 130, .68), transparent 100%),
+    radial-gradient(circle 1.8px at 86% 7%, rgba(255, 194, 144, .88), transparent 100%),
+    radial-gradient(circle 1.2px at 13% 12%, rgba(255, 188, 136, .75), transparent 100%),
+    radial-gradient(circle 1.5px at 9% 18%, rgba(255, 196, 150, .66), transparent 100%),
+    radial-gradient(circle 1.3px at 92% 19%, rgba(255, 188, 138, .62), transparent 100%),
+    radial-gradient(circle 1.1px at 36% 11%, rgba(255, 210, 160, .7), transparent 100%),
+    radial-gradient(circle 1.1px at 57% 5%, rgba(255, 200, 150, .66), transparent 100%),
+    radial-gradient(circle 1.2px at 80% 22%, rgba(255, 190, 140, .58), transparent 100%),
+    radial-gradient(circle 1px at 20% 22%, rgba(255, 196, 150, .5), transparent 100%),
+    radial-gradient(ellipse 58% 16% at 50% 2%, rgba(255, 196, 150, .22), transparent 74%),
+    radial-gradient(ellipse 64% 30% at 50% 8%, rgba(139, 92, 246, .28), transparent 72%);
+}
+.limbCities {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 130px;
+  pointer-events: none;
+  filter: blur(1px);
+  background:
+    radial-gradient(ellipse 16% 22% at 50% 4%, rgba(232, 121, 249, .3), transparent 70%),
+    radial-gradient(ellipse 9% 16% at 34% 8%, rgba(196, 132, 252, .24), transparent 72%),
+    radial-gradient(ellipse 11% 18% at 66% 7%, rgba(192, 132, 252, .22), transparent 72%);
+}
+/* Dense warm city lights along the crest: a repeated mote texture under a
+   radial mask, so the night side of the limb is inhabited, not a gradient. */
+.limbSurface::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40%;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(255, 198, 152, .92) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 47% 62%, rgba(255, 178, 126, .82) 0 .9px, transparent 1.4px),
+    radial-gradient(circle at 78% 35%, rgba(255, 214, 172, .88) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 32% 84%, rgba(255, 190, 140, .7) 0 .8px, transparent 1.2px);
+  background-size: 118px 60px, 82px 44px, 152px 72px, 64px 36px;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+  opacity: .7;
+  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0, rgba(0, 0, 0, .55) 42%, transparent 80%);
+  mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0, rgba(0, 0, 0, .55) 42%, transparent 80%);
 }
 
+/* ------------------------------------------------------------- motion ---- */
 @media (prefers-reduced-motion: no-preference) {
   .core { animation: oneCoreFloat 7s ease-in-out infinite; }
-  .orbits { animation: oneOrbitRotate 60s linear infinite; }
-  .cards li:hover .card, .cards li:focus-within .card { animation-play-state: paused; }
+  .orbits { animation: oneOrbitRotate 80s linear infinite; }
   .scene:hover .orbits, .scene:focus-within .orbits { animation-play-state: paused; }
-}
-@keyframes oneOrbitRotate { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: no-preference) {
-  .orbits g[data-node] { animation: oneStarBreath 5.4s ease-in-out infinite; }
-  .orbits g[data-node]:nth-of-type(2n) { animation-delay: -1.8s; }
-  .orbits g[data-node]:nth-of-type(3n) { animation-delay: -3.4s; }
-  .orbits [data-travel] { stroke-dasharray: 10 620; animation: oneOrbitTravel 11s linear infinite; }
-  .orbits [data-travel='b'] { animation-duration: 14s; animation-delay: -5s; }
-  .limb { animation: oneLimbGlow 9s ease-in-out infinite; }
   .card { animation: oneCardIn .8s cubic-bezier(.16, 1, .3, 1) backwards; }
   .discovery .card, .routing .card { animation-delay: .08s; }
   .providers .card, .docs .card { animation-delay: .16s; }
   .services .card, .deployments .card { animation-delay: .24s; }
   .control .card { animation-delay: .32s; }
+  .orbits g[data-node] { animation: oneStarBreath 5.4s ease-in-out infinite; }
+  .orbits g[data-node]:nth-of-type(2n) { animation-delay: -1.8s; }
+  .orbits g[data-node]:nth-of-type(3n) { animation-delay: -3.4s; }
+  .orbits [data-travel] { stroke-dasharray: 10 620; animation: oneOrbitTravel 11s linear infinite; }
+  .orbits [data-travel='b'] { animation-duration: 14s; animation-delay: -5s; }
+  .orbits [data-travel='c'] { animation-duration: 17s; animation-delay: -8s; }
+  .limb { animation: oneLimbGlow 9s ease-in-out infinite; }
+  .brand i { animation-duration: 6.2s; }
+  .starPoint { animation: oneStarTwinkle ease-in-out infinite; }
+  .wisp { animation: oneWispRise ease-in-out infinite; }
+  .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
+  .scene:hover .core, .scene:focus-within .core { animation-play-state: paused; }
 }
+@keyframes oneTwinkle { 0%, 100% { box-shadow: 0 0 14px 4px #b57aff; transform: scale(1); } 50% { box-shadow: 0 0 20px 7px #d8b4fe; transform: scale(1.1); } }
 @keyframes oneCoreFloat { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% calc(-50% - 8px); } }
 @keyframes oneStarBreath { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes oneStarTwinkle { 0%, 100% { opacity: .22; transform: scale(.82); } 50% { opacity: .9; transform: scale(1.15); } }
 @keyframes oneOrbitTravel { to { stroke-dashoffset: -630; } }
+@keyframes oneOrbitRotate { to { rotate: 360deg; } }
 @keyframes oneLimbGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.14); } }
 @keyframes oneCardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes oneWispRise {
+  0% { transform: translate3d(0, 24px, 0) scale(.72); opacity: 0; }
+  28% { opacity: .5; }
+  62% { opacity: .3; }
+  100% { transform: translate3d(18px, -110px, 0) scale(1.18); opacity: 0; }
+}
 
-/* Tablet: the constellation keeps its orbital identity down to 700px. */
+/* Tablet: the constellation keeps its orbital identity down to 1121px. */
 @media (max-width: 1120px) {
   .cards li { width: clamp(206px, 22vw, 250px); }
-  .card { padding: 12px 14px; gap: 11px; }
+  .card { padding: 12px 14px; gap: 10px; }
   .tile { width: 42px; height: 42px; }
   .cardText strong { font-size: 14.5px; }
   .cardText small { font-size: 11.5px; }
@@ -338,25 +451,88 @@
   .services { left: 4%; }
   .deployments { right: 4%; }
 }
-/* Phone and small tablet: one column, core first — the same scene
-   re-composed, still one card. The bottom pad keeps the horizon visible
-   under the last cards instead of pushing it off-screen. */
+
+/* Compact constellation: the core at the top, the destinations in a dense
+   grid below. This keeps every card legible in one frame at 1024px. */
+@media (max-width: 1120px) {
+  .scene { padding: 16px 18px 20px; }
+  .brand { font-size: 19px; }
+  .brand span { font-size: 10px; }
+  .title { font-size: clamp(38px, 5.4vw, 56px); margin-top: 8px; }
+  .lede { margin-top: 10px; font-size: 10.5px; }
+  .field { min-height: 0; display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+  .orbits { inset: 0; opacity: .8; }
+  .core { position: relative; left: auto; top: auto; translate: none; animation: none; width: clamp(170px, 20vw, 200px); flex: none; }
+  .cards {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .cards li { position: static; width: auto; }
+  .apps, .discovery, .routing, .providers, .docs, .services, .deployments, .control {
+    left: auto;
+    right: auto;
+    top: auto;
+    translate: none;
+    grid-column: auto;
+  }
+  .card { padding: 10px 12px; gap: 8px 10px; border-radius: 15px; }
+  .tile { width: 38px; height: 38px; border-radius: 10px; }
+  .tile svg { width: 21px; height: 21px; }
+  .cardText strong { font-size: 14px; }
+  .cardText small { font-size: 11px; }
+  .cardDetail { -webkit-line-clamp: 1; font-size: 10.5px; }
+  .fieldNote { display: none; }
+}
+
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cardDetail { -webkit-line-clamp: 2; }
+  .title { font-size: clamp(40px, 8vw, 60px); }
+}
+
+/* Tablet landscape: the shell keeps a slim header, so the scene's own brand
+   moves to the start of the first row while the navigation pills hold the end.
+   At 1024px they would otherwise overlap in the centre. */
+@media (min-width: 761px) and (max-width: 1120px) {
+  .brand { align-self: flex-start; }
+}
+
+/* Phone: one column of cards under the core — the same scene re-composed. */
 @media (max-width: 760px) {
-  .scene { min-height: 0; padding: 22px 16px clamp(120px, 26vw, 170px); margin-inline: calc(-1 * var(--dev-content-pad, 20px)); }
-  .title { font-size: clamp(38px, 11vw, 52px); }
-  .lede { font-size: 15px; }
-  .lede b { padding: 0 7px; }
-  .field { display: flex; flex-direction: column; align-items: center; min-height: 0; margin-top: 18px; padding-bottom: 0; }
-  .orbits { display: none; }
-  .core { position: relative; left: auto; top: auto; translate: none; width: min(230px, 66vw); order: -1; }
-  .cards { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 22px; }
-  .cards li { position: static; width: auto; translate: none; }
+  .scene { min-height: 0; padding: 20px 16px 22px; margin-inline: calc(-1 * var(--dev-content-pad, 20px)); }
+  /* The foot strip joins the flow on phones instead of pinning over the
+     destination grid, so every card can be read by scrolling. */
+  .scene > :global(footer[data-build-status-bar]) {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: 100%;
+    margin-top: 18px;
+  }
+  .title { font-size: clamp(36px, 10vw, 52px); }
+  .lede { font-size: 10px; letter-spacing: .16em; }
+  .lede b { padding: 0 6px; }
+  .field { margin-top: 14px; }
+  .core { width: min(230px, 62vw); }
+  .cards { margin-top: 18px; gap: 10px; }
+  .cards li { width: auto; }
   .apps, .control { grid-column: 1 / -1; }
   .card { height: 100%; padding: 12px 13px; }
   .cardText small { font-size: 11.5px; }
-  .limb { left: -34%; right: -34%; bottom: calc(-1 * clamp(120px, 30vw, 160px)); height: clamp(190px, 52vw, 240px); }
+  .cardDetail { -webkit-line-clamp: 2; }
+  .limb { left: -40%; right: -40%; top: 68vh; bottom: auto; height: clamp(230px, 40vh, 330px); }
+  .fieldNote { margin-top: 12px; }
+  .vapor { opacity: .8; }
 }
 @media (max-width: 420px) {
-  .cards { grid-template-columns: 1fr; }
-  .brand { font-size: 19px; }
+  /* The shell already shows the KNOuX BUILD identity at this width; the
+     scene brand would only repeat it. Dropping it keeps the nav on one row. */
+  .brand { display: none; }
+  .topNav { gap: 3px; }
+  .topNav a { padding: 6px 7px; font-size: 8px; letter-spacing: .08em; }
 }

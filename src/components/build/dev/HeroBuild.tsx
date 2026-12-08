@@ -4,16 +4,18 @@
  * HeroBuild - the /build landing composition.
  *
  * Opens with the KNOuX mark at centre stage: 3D glass, rim-lit,
- * pulsing like a heartbeat. Below it sits a single, unambiguous
- * call to action — "Enter the Build workspace". The four build
- * surfaces (Build, Providers, Models, Deployments) orbit around
- * the mark as raised glass pills, labelled plainly so an ordinary
- * visitor never has to guess what each one does.
+ * pulsing like a heartbeat, sitting on the curve of a luminous
+ * Earth limb. Above it, the four build surfaces (Build, Providers,
+ * Models, Deployments) rest on raised-glass destination cards over
+ * a wide orbital arc. Below, the landing foot carries the measured
+ * workspace facts.
  *
  * Creative layer (kept inside the approved reference identity):
+ *   • A drawn starfield with slow twinkle and pointer parallax.
  *   • Orbital particle nodes that drift around the mark and lean
  *     toward the pointer, giving the scene depth without noise.
- *   • Ambient dust motes drifting through the field — slow, subtle,
+ *   • Ambient dust motes and many soft vapor wisps drifting around
+ *     the limb, the core and the screen edges — slow, subtle,
  *     paused under reduced motion.
  *   • Staggered entrance: mark pulses first, surfaces fade in one
  *     by one, rings begin their travel after the paint settles.
@@ -45,6 +47,41 @@ const SURFACE_ICONS: Record<SurfaceId, string> = {
   models: 'm12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
   deployments: 'M12 2l4 2.2v4.4L12 10.8 8 8.6V4.2ZM7.5 11l4 2.2v4.4l-4 2.2-4-2.2v-4.4Zm9 0 4 2.2v4.4l-4 2.2-4-2.2v-4.4Z',
 };
+
+/* A deterministic sky. No randomness, so the server and the client
+   paint the same stars and hydration never disagrees. */
+const STARS = Array.from({ length: 46 }, (_, index) => ({
+  left: ((index * 37 + 11) % 100),
+  top: ((index * 53 + 7) % 100),
+  size: index % 11 === 0 ? 3 : index % 5 === 0 ? 2 : 1,
+  delay: -((index * 0.73) % 7.4),
+  duration: 4.6 + (index % 6) * 1.1,
+  bright: index % 4 === 0,
+}));
+
+/* Vapor bank positions: a ring of small wisps around the limb crest,
+   a tighter cluster around the core, and a few along the screen edges.
+   Deterministic so SSR and hydration agree. */
+const WISPS = [
+  { left: '3%', top: '66%', size: 96, delay: -2, duration: 24 },
+  { left: '11%', top: '78%', size: 150, delay: -9, duration: 31 },
+  { left: '22%', top: '71%', size: 88, delay: -14, duration: 26 },
+  { left: '31%', top: '86%', size: 180, delay: -4, duration: 36 },
+  { left: '43%', top: '75%', size: 120, delay: -19, duration: 29 },
+  { left: '52%', top: '88%', size: 200, delay: -7, duration: 38 },
+  { left: '61%', top: '74%', size: 104, delay: -23, duration: 27 },
+  { left: '70%', top: '85%', size: 168, delay: -11, duration: 34 },
+  { left: '81%', top: '72%', size: 92, delay: -17, duration: 25 },
+  { left: '90%', top: '80%', size: 140, delay: -3, duration: 32 },
+  { left: '97%', top: '64%', size: 86, delay: -21, duration: 28 },
+  { left: '47%', top: '52%', size: 72, delay: -13, duration: 22 },
+  { left: '55%', top: '61%', size: 64, delay: -8, duration: 20 },
+  { left: '1%', top: '34%', size: 84, delay: -6, duration: 30 },
+  { left: '99%', top: '28%', size: 78, delay: -15, duration: 27 },
+  { left: '6%', top: '12%', size: 62, delay: -22, duration: 33 },
+  { left: '94%', top: '9%', size: 58, delay: -10, duration: 24 },
+  { left: '38%', top: '42%', size: 54, delay: -18, duration: 21 },
+] as const;
 
 function Mark({ uid }: Readonly<{ uid: string }>) {
   const bodyId = `kb-body-${uid}`;
@@ -201,6 +238,7 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void
         onEnter();
       }}
     >
+      <span className={s.surfacePad} aria-hidden="true" />
       <span className={s.surfaceIcon} aria-hidden="true">
         <svg viewBox="0 0 24 24" width="clamp(24px, 2vw, 36px)" height="clamp(24px, 2vw, 36px)" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d={iconPath} />
@@ -220,6 +258,7 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
   const scene = useRef<HTMLDivElement>(null);
   const ringId = `kb-ring-${uid}`;
   const ringBId = `kb-ring-b-${uid}`;
+  const skyId = `kb-sky-${uid}`;
   const atmosphere = useAfterFirstPaint();
 
   useEffect(() => {
@@ -256,10 +295,34 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
       <section ref={scene} className={s.scene} aria-label="Welcome to KNOUX STORE" data-scene="build-hero">
         <div className={`${s.atmosphere} ${atmosphere ? s.atmosphereIn : ''}`} aria-hidden="true">
           <div className={s.nebula} />
+          <div className={s.nebulaBank} />
           <span className={s.planetA} />
           <span className={s.planetB} />
-          <div className={s.limb} />
+          <div className={s.limb} data-limb="">
+            <span className={s.limbRim} />
+            <span className={s.limbSurface} />
+            <span className={s.limbCities} />
+          </div>
         </div>
+
+        {/* Drawn starfield: two parallax layers plus a twinkle set. */}
+        <div className={s.stars} data-starfield="" aria-hidden="true">
+          {STARS.map((star, index) => (
+            <span
+              key={`star-${index}`}
+              className={star.bright ? `${s.starPoint} ${s.starBright}` : s.starPoint}
+              style={{
+                left: `${star.left}%`,
+                top: `${star.top}%`,
+                width: `${star.size}px`,
+                height: `${star.size}px`,
+                animationDelay: `${star.delay}s`,
+                animationDuration: `${star.duration}s`,
+              }}
+            />
+          ))}
+        </div>
+
         <div className={s.dust} aria-hidden="true" />
 
         {/* Ambient dust motes — slow drift, respects reduced motion. */}
@@ -269,11 +332,49 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
           ))}
         </div>
 
-        {/* Steam / vapor wisps around planet edges and screen edges. */}
-        <div className={s.vapor} aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <span key={i} className={s.wisp} data-wisp="" style={{ left: `${10 + i * 11}%`, top: `${15 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+        {/* Steam / vapor wisps around the limb, the core and the screen edges. */}
+        <div className={s.vapor} data-vapor="" aria-hidden="true">
+          {WISPS.map((wisp, i) => (
+            <span
+              key={`wisp-${i}`}
+              className={s.wisp}
+              data-wisp=""
+              style={{
+                left: wisp.left,
+                top: wisp.top,
+                width: `${wisp.size}px`,
+                height: `${wisp.size}px`,
+                animationDelay: `${wisp.delay}s`,
+                animationDuration: `${wisp.duration}s`,
+              }}
+            />
           ))}
+        </div>
+
+        {/* Wide orbital arc behind the destination row and the core. */}
+        <div className={s.orbitSky} data-hero-orbits="" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id={skyId} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#e2c4ff" stopOpacity="0" />
+                <stop offset="0.2" stopColor="#e2c4ff" stopOpacity="0.55" />
+                <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.7" />
+                <stop offset="0.8" stopColor="#c9a2ff" stopOpacity="0.45" />
+                <stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <g fill="none">
+              <ellipse cx="720" cy="408" rx="662" ry="196" transform="rotate(-5 720 408)" stroke={`url(#${skyId})`} strokeWidth="1.1" />
+              <ellipse cx="720" cy="408" rx="526" ry="150" transform="rotate(-5 720 408)" stroke="#c9a2ff" strokeOpacity="0.26" strokeWidth="0.9" />
+              <ellipse cx="720" cy="408" rx="372" ry="98" transform="rotate(-5 720 408)" stroke="#b98cf0" strokeOpacity="0.18" strokeWidth="0.8" />
+            </g>
+            <g fill="#f3e8ff">
+              <circle cx="142" cy="412" r="2.4" opacity="0.8" />
+              <circle cx="1298" cy="392" r="2.2" opacity="0.75" />
+              <circle cx="336" cy="318" r="1.7" opacity="0.6" />
+              <circle cx="1108" cy="510" r="1.9" opacity="0.65" />
+            </g>
+          </svg>
         </div>
 
         <header className={s.header}>
@@ -291,57 +392,58 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
         </header>
 
         <div className={s.commandLayout}>
+          <nav className={s.destinations} aria-label="Build destinations">
+            {surfaces.map((id) => (
+              <Surface key={id} id={id} onEnter={onEnter} />
+            ))}
+          </nav>
+
           <BuildCommandRail side="left" registryCount={registryCount} />
 
           <div className={s.field}>
-            <nav className={s.destinations} aria-label="Build destinations">
-              {surfaces.map((id) => (
-                <Surface key={id} id={id} onEnter={onEnter} />
-              ))}
-            </nav>
-  
             <div className={s.coreWrap}>
               <svg className={s.rings} viewBox="0 0 1200 736" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                 <defs>
                   <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0" stopColor="#a678e8" stopOpacity="0.12" />
-                      <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
-                      <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
-                      <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
-                      <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
-                    </linearGradient>
-                    <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
-                      <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
-                      <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
-                    </linearGradient>
-                  </defs>
-                  <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
-                  <g fill="none" vectorEffect="non-scaling-stroke">
-                    <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
-                    <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
-                    <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
-                  </g>
-                  <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
-                  <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-                  <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
-                  {/* Orbital particle nodes around the mark. */}
-                  {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
-                </svg>
-    
-                <Link href="#workspace" className={s.core} onClick={enter} aria-label="KNOuX STORE - enter the engineering workspace">
-                  <span className={s.coreHalo} aria-hidden="true" />
-                  <span className={s.coreRipple} aria-hidden="true" />
-                  <Mark uid={uid} />
-                </Link>
-              </div>
+                    <stop offset="0.24" stopColor="#e2c4ff" stopOpacity="0.5" />
+                    <stop offset="0.5" stopColor="#fbf5ff" stopOpacity="0.62" />
+                    <stop offset="0.76" stopColor="#c9a2ff" stopOpacity="0.46" />
+                    <stop offset="1" stopColor="#8b5cf6" stopOpacity="0.14" />
+                  </linearGradient>
+                  <linearGradient id={ringBId} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stopColor="#b98cf0" stopOpacity="0.12" />
+                    <stop offset="0.5" stopColor="#f3e8ff" stopOpacity="0.42" />
+                    <stop offset="1" stopColor="#9d6be8" stopOpacity="0.1" />
+                  </linearGradient>
+                </defs>
+                <ellipse cx="600" cy="368" rx="374" ry="282" fill="none" stroke="#a855f7" strokeOpacity="0.12" strokeWidth="6" vectorEffect="non-scaling-stroke" />
+                <g fill="none" vectorEffect="non-scaling-stroke">
+                  <ellipse cx="600" cy="368" rx="364" ry="272" stroke={`url(#${ringId})`} strokeWidth="1.05" />
+                  <ellipse cx="600" cy="368" rx="318" ry="246" transform="rotate(17 600 368)" stroke="#c9a2ff" strokeOpacity="0.16" strokeWidth="0.8" />
+                  <ellipse cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" stroke={`url(#${ringBId})`} strokeWidth="0.85" />
+                  <ellipse cx="600" cy="332" rx="252" ry="108" transform="rotate(-7 600 332)" stroke="#c9a2ff" strokeOpacity="0.1" strokeWidth="0.7" />
+                </g>
+                <path d="M600 96v110" stroke="#e2c4ff" strokeOpacity="0.2" strokeWidth="0.9" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+                <ellipse className={s.travelA} cx="600" cy="368" rx="364" ry="272" fill="none" stroke="#f8f1ff" strokeWidth="1.35" strokeDasharray="2 998" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+                <ellipse className={s.travelB} cx="600" cy="332" rx="223" ry="90" transform="rotate(-7 600 332)" fill="none" stroke="#f3e8ff" strokeWidth="1.1" strokeDasharray="1.4 998.6" strokeLinecap="round" pathLength="1000" vectorEffect="non-scaling-stroke" />
+                {ORBITAL_NODES.map((node) => <OrbitalNode key={node.angle} {...node} />)}
+              </svg>
+
+              <Link href="#workspace" className={s.core} onClick={enter} data-core="" aria-label="KNOuX STORE - enter the engineering workspace">
+                <span className={s.coreHalo} aria-hidden="true" />
+                <span className={s.coreRipple} aria-hidden="true" />
+                <Mark uid={uid} />
+                <span className={s.coreHint} aria-hidden="true">Enter engineering workspace</span>
+              </Link>
             </div>
+          </div>
 
           <BuildCommandRail side="right" registryCount={registryCount} />
         </div>
 
         <BuildStatusBar registryCount={registryCount} />
-        </section>
-      </div>
+      </section>
+    </div>
   );
 }

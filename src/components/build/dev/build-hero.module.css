@@ -1,9 +1,10 @@
 /* ============================================================
    HeroBuild - /build landing.
-   Full-page cosmic glass scene: painted nebula banks, orbital
-   rings, the canonical particle mark at centre, four raised
-   glass destination cards above it. Ambient dust motes and
-   orbital particle nodes give depth without noise.
+   Full-page cosmic glass scene: a huge Earth limb along the foot,
+   painted nebula banks and a drawn starfield, a wide orbital arc
+   behind the destination row, and the canonical particle mark at
+   centre stage inside a local ring system. Vapor wisps drift
+   around the limb, the core and the screen edges.
    ============================================================ */
 
 .page {
@@ -12,24 +13,33 @@
   flex-direction: column;
 }
 
-/* The scene contains the mark and destinations. */
+/* The scene is one non-scrolling frame on desktop. */
 .scene {
   --px: 0;
   --py: 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  flex: 1;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
+  height: 100dvh;
   margin-inline: calc(-1 * var(--dev-content-pad, 0px));
-  padding: clamp(22px, 5.3vh, 56px) clamp(18px, 4vw, 64px) clamp(110px, 22vh, 240px);
+  padding: clamp(16px, 3.2vh, 32px) clamp(16px, 3.4vw, 52px) 0;
   text-align: center;
   background:
-    radial-gradient(ellipse 74% 56% at 50% 54%, rgba(28, 14, 52, .28), transparent 72%),
-    radial-gradient(ellipse 42% 34% at 50% 104%, rgba(76, 29, 149, .2), transparent 72%);
+    radial-gradient(ellipse 72% 54% at 50% 48%, rgba(28, 14, 52, .3), transparent 72%),
+    radial-gradient(ellipse 48% 34% at 50% 102%, rgba(76, 29, 149, .26), transparent 74%);
+}
+/* Below the desktop rail breakpoint the constellation still lives under
+   the shell's compact header, so the scene gives that header its height. */
+@media (max-width: 1024px) {
+  .scene {
+    height: auto;
+    min-height: calc(100dvh - 64px);
+  }
 }
 
 /* ---------------------------------------------------------------- sky ---- */
@@ -51,7 +61,169 @@
   pointer-events: none;
   translate: calc(var(--px) * -12px) calc(var(--py) * -8px);
   background: url('/textures/welcome-nebula.webp') 0 0 / 100% 100% no-repeat;
+  opacity: .9;
 }
+/* Streaked banks, drawn as layered gradients over the bitmap nebula.
+   Violets on the left, magenta-violet on the right, like the reference. */
+.nebulaBank {
+  position: absolute;
+  z-index: -2;
+  inset: -14%;
+  pointer-events: none;
+  translate: calc(var(--px) * -16px) calc(var(--py) * -11px);
+  background:
+    radial-gradient(ellipse 34% 9% at 18% 24%, rgba(216, 180, 254, .26), transparent 70%),
+    radial-gradient(ellipse 26% 7% at 9% 33%, rgba(168, 85, 247, .3), transparent 72%),
+    radial-gradient(ellipse 22% 6% at 27% 16%, rgba(232, 121, 249, .16), transparent 72%),
+    radial-gradient(ellipse 30% 8% at 84% 20%, rgba(196, 132, 252, .24), transparent 70%),
+    radial-gradient(ellipse 22% 7% at 93% 31%, rgba(217, 70, 239, .16), transparent 72%),
+    radial-gradient(ellipse 18% 5% at 74% 33%, rgba(147, 51, 234, .22), transparent 72%);
+  transform: rotate(-8deg);
+}
+.planetA,
+.planetB {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  translate: calc(var(--px) * -6px) calc(var(--py) * -4px);
+}
+.planetA {
+  z-index: -2;
+  left: 4.5%;
+  top: 27%;
+  width: clamp(20px, 2.2vw, 34px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 34% 28%, #f3e8ff, #a855f7 34%, #5b21b6 62%, #2e1065 88%);
+  box-shadow: 0 0 22px rgba(168, 85, 247, .55), 0 0 60px rgba(124, 58, 237, .28);
+  opacity: .82;
+}
+.planetB {
+  z-index: -2;
+  right: 6%;
+  top: 16%;
+  width: clamp(16px, 1.6vw, 24px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 32% 28%, #e9d5ff, #8b5cf6 40%, #4c1d95 80%);
+  box-shadow: 0 0 18px rgba(139, 92, 246, .55);
+  opacity: .7;
+}
+
+/* --------------------------------------------------------------- limb ---- */
+/* The Earth limb: a huge arc along the foot of the frame, lit along its
+   rim, dark below with city lights. Percentage-sized so it scales with
+   the viewport rather than any content rail. */
+.limb {
+  position: absolute;
+  z-index: -2;
+  left: -22%;
+  right: -22%;
+  bottom: -12%;
+  height: clamp(280px, 42vh, 440px);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border-top: 2px solid rgba(250, 240, 255, .98);
+  background:
+    radial-gradient(ellipse 44% 20% at 50% 0%, rgba(224, 196, 255, .82), transparent 72%),
+    radial-gradient(ellipse 100% 92% at 50% -20%, rgba(61, 31, 122, .62), rgba(7, 5, 14, .99) 62%),
+    #05030c;
+  box-shadow:
+    0 -18px 58px rgba(217, 184, 255, .5),
+    0 -2px 16px rgba(255, 255, 255, .38),
+    inset 0 18px 54px rgba(168, 85, 247, .24);
+  pointer-events: none;
+}
+.limbRim {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: -1px;
+  height: 30px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 100% at 50% 0%, rgba(255, 255, 255, .92), rgba(224, 196, 255, .5) 42%, transparent 76%);
+  filter: blur(2px);
+}
+.limbSurface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle 2.4px at 22% 8%, rgba(255, 196, 150, .95), transparent 100%),
+    radial-gradient(circle 1.8px at 30% 16%, rgba(255, 176, 128, .88), transparent 100%),
+    radial-gradient(circle 2.8px at 44% 5%, rgba(255, 210, 160, .96), transparent 100%),
+    radial-gradient(circle 1.6px at 53% 14%, rgba(255, 186, 138, .8), transparent 100%),
+    radial-gradient(circle 2.2px at 64% 7%, rgba(255, 196, 150, .92), transparent 100%),
+    radial-gradient(circle 1.8px at 73% 17%, rgba(255, 176, 128, .78), transparent 100%),
+    radial-gradient(circle 1.4px at 39% 21%, rgba(255, 210, 160, .68), transparent 100%),
+    radial-gradient(circle 1.6px at 58% 24%, rgba(255, 186, 138, .66), transparent 100%),
+    radial-gradient(circle 2px at 84% 6%, rgba(255, 200, 150, .86), transparent 100%),
+    radial-gradient(circle 1.3px at 12% 13%, rgba(255, 190, 140, .72), transparent 100%),
+    radial-gradient(circle 1.7px at 8% 19%, rgba(255, 196, 150, .6), transparent 100%),
+    radial-gradient(circle 1.5px at 91% 20%, rgba(255, 188, 138, .58), transparent 100%),
+    radial-gradient(circle 1.2px at 26% 25%, rgba(255, 210, 160, .58), transparent 100%),
+    radial-gradient(circle 1.2px at 68% 28%, rgba(255, 196, 150, .55), transparent 100%),
+    radial-gradient(ellipse 58% 16% at 50% 2%, rgba(255, 196, 150, .2), transparent 74%),
+    radial-gradient(ellipse 62% 30% at 50% 8%, rgba(139, 92, 246, .26), transparent 72%);
+  opacity: .95;
+}
+.limbCities {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 16% 22% at 50% 4%, rgba(232, 121, 249, .28), transparent 70%),
+    radial-gradient(ellipse 9% 16% at 34% 8%, rgba(196, 132, 252, .22), transparent 72%),
+    radial-gradient(ellipse 11% 18% at 66% 7%, rgba(192, 132, 252, .2), transparent 72%);
+  filter: blur(1px);
+}
+/* Dense warm city lights: a repeated mote texture masked to the crest, so
+   the limb reads as a lit planet rather than a smooth gradient. */
+.limbSurface::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38%;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(255, 198, 152, .92) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 47% 62%, rgba(255, 178, 126, .82) 0 .9px, transparent 1.4px),
+    radial-gradient(circle at 78% 35%, rgba(255, 214, 172, .88) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 32% 84%, rgba(255, 190, 140, .7) 0 .8px, transparent 1.2px);
+  background-size: 122px 62px, 84px 46px, 158px 74px, 66px 38px;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+  opacity: .72;
+  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0, rgba(0, 0, 0, .55) 42%, transparent 80%);
+  mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0, rgba(0, 0, 0, .55) 42%, transparent 80%);
+}
+
+/* -------------------------------------------------------------- stars ---- */
+.stars {
+  position: absolute;
+  z-index: -2;
+  inset: -4%;
+  pointer-events: none;
+  translate: calc(var(--px) * 10px) calc(var(--py) * 7px);
+}
+.starPoint {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #fbf5ff;
+  box-shadow: 0 0 6px rgba(243, 232, 255, .7);
+  opacity: .55;
+  animation: starTwinkle ease-in-out infinite;
+  will-change: opacity, transform;
+}
+.starBright {
+  box-shadow: 0 0 9px 1px rgba(216, 180, 254, .9), 0 0 18px rgba(168, 85, 247, .5);
+}
+
 .dust {
   position: absolute;
   z-index: -3;
@@ -63,10 +235,6 @@
   translate: calc(var(--px) * -12px) calc(var(--py) * -8px);
   background: url('/textures/welcome-dust.webp') 0 0 / 100% 100% no-repeat;
 }
-
-/* Ambient dust motes drifting through the field — slow, subtle, paused
-   under reduced motion. They live inside the field so they scroll with
-   the content and are screened against the sky behind them. */
 .dustField {
   position: absolute;
   z-index: -2;
@@ -84,6 +252,25 @@
   box-shadow: 0 0 6px rgba(243, 232, 255, 0.6);
   animation: dustDrift linear infinite;
 }
+
+/* ------------------------------------------------------ wide sky orbit ---- */
+.orbitSky {
+  position: absolute;
+  z-index: -1;
+  left: -6%;
+  right: -6%;
+  top: 6%;
+  height: 74%;
+  pointer-events: none;
+  opacity: .9;
+  translate: calc(var(--px) * 6px) calc(var(--py) * 4px);
+}
+.orbitSky svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 /* -------------------------------------------------------------- header ---- */
 .header {
   position: relative;
@@ -95,10 +282,10 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: clamp(9px, .8vw, 14px);
+  gap: clamp(9px, .8vw, 13px);
   margin: 0;
   color: #fff;
-  font-size: clamp(22px, 2.3vw, 42px);
+  font-size: clamp(19px, 1.9vw, 30px);
   font-weight: 700;
   letter-spacing: -.025em;
   line-height: 1;
@@ -125,28 +312,44 @@
 }
 .title {
   max-width: none;
-  margin: clamp(24px, 4.4vh, 48px) 0 0;
+  margin: clamp(16px, 3vh, 32px) 0 0;
   color: #f8f4ff;
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(36px, 4.95vw, 90px);
+  font-size: clamp(34px, 5.1vw, 80px);
   font-weight: 300;
-  letter-spacing: -.026em;
-  line-height: .92;
-  text-shadow: 0 0 44px rgba(196, 132, 252, .24);
+  letter-spacing: -.028em;
+  line-height: .96;
+  text-shadow: 0 0 48px rgba(196, 132, 252, .28);
 }
 .platformLinks {
   display: flex;
-  gap: clamp(16px, 2vw, 28px);
-  margin-top: clamp(14px, 2.4vh, 24px);
+  align-items: center;
+  gap: clamp(22px, 2.6vw, 40px);
+  margin-top: clamp(12px, 2vh, 20px);
 }
 .platformLinks a {
+  position: relative;
   color: #d8c8f0;
-  font-size: clamp(13px, 1.15vw, 16px);
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: clamp(10px, 1vw, 13px);
   font-weight: 500;
-  letter-spacing: .02em;
+  letter-spacing: .22em;
+  text-transform: uppercase;
   text-decoration: none;
-  opacity: .85;
+  opacity: .9;
   transition: opacity .2s, color .2s;
+}
+.platformLinks a + a::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * clamp(11px, 1.3vw, 20px));
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c9a2ff;
+  box-shadow: 0 0 6px rgba(201, 162, 255, .8);
+  transform: translate(-50%, -50%);
 }
 .platformLinks a:hover, .platformLinks a:focus-visible {
   opacity: 1;
@@ -154,10 +357,9 @@
 }
 
 /* ------------------------------------------------------ command layout ---- */
-/* The rails and the hero field share one grid. On a narrow screen the rails
-   are hidden and this is the single centred column it has always been; on a
-   wide screen they sit either side of the mark and the status bar spans the
-   foot. */
+/* Wide screens: the destination row spans the frame above a three-column
+   row of status rail / core / routing rail. Narrow screens collapse to a
+   single centred column; the rails hide themselves below 1280px. */
 .commandLayout {
   position: relative;
   z-index: 4;
@@ -166,10 +368,14 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "dest"
+    "field";
   justify-items: center;
-  align-items: center;
-  gap: clamp(18px, 2.4vh, 30px);
-  margin-top: clamp(24px, 4.6vh, 50px);
+  align-items: start;
+  gap: clamp(8px, 1.4vh, 18px);
+  margin-top: clamp(10px, 2vh, 22px);
+  padding-bottom: clamp(72px, 12vh, 132px);
 }
 .commandLayout > * {
   min-width: 0;
@@ -177,63 +383,73 @@
 @media (min-width: 1280px) {
   .commandLayout {
     grid-template-columns: minmax(0, 250px) minmax(0, 1fr) minmax(0, 250px);
+    grid-template-areas:
+      "dest dest dest"
+      "left field right";
+    align-items: center;
+    gap: clamp(10px, 1.6vh, 20px) clamp(12px, 1.6vw, 30px);
   }
+  /* Keep the honest meta rails inside the single frame: they are chrome,
+     not the subject, so they scale down rather than push the mark off. */
+  .commandLayout > section[data-side] {
+    zoom: .8;
+    gap: 10px;
+    mask-image: linear-gradient(180deg, #000 0, #000 92%, transparent 100%);
+  }
+  .commandLayout > section[data-side='left'] { grid-area: left; }
+  .commandLayout > section[data-side='right'] { grid-area: right; }
 }
-
-/* -------------------------------------------------------------- field ---- */
-.field {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+/* On a short desktop the routing rail's third card (agent selection) would
+   run under the pinned foot strip. It is chrome, not the subject: the same
+   facts stay in the workspace, so the hero drops it rather than clip it. */
+@media (min-width: 1280px) and (max-height: 940px) {
+  .commandLayout > section[data-side='right'] article:nth-child(n + 3) {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------- destinations row ---- */
 .destinations {
+  grid-area: dest;
   position: relative;
   z-index: 6;
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(14px, 2vw, 24px);
-  padding: 0 clamp(12px, 3vw, 40px);
+  width: min(1120px, 100%);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
 }
 .surface {
   position: relative;
   z-index: 4;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 22px;
-  border-radius: 20px;
-  border: 1px solid rgba(206, 170, 250, .46);
+  gap: clamp(9px, 1vw, 14px);
+  min-height: clamp(68px, 8vh, 88px);
+  padding: clamp(10px, 1.1vw, 16px) clamp(12px, 1.4vw, 20px);
+  border-radius: 18px;
+  border: 1px solid rgba(212, 176, 255, .5);
   background:
-    linear-gradient(180deg, rgba(66, 38, 102, .72), rgba(20, 11, 38, .92) 58%),
-    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .17), transparent 66%);
-  /* Keep an explicit opaque base for contrast tooling and translucent fallbacks. */
+    linear-gradient(160deg, rgba(72, 44, 112, .82), rgba(20, 11, 38, .96) 62%),
+    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .2), transparent 66%);
+  /* Opaque base for contrast tooling and translucent fallbacks. */
   background-color: #1d102f;
   box-shadow:
-    inset 0 1px 0 rgba(250, 240, 255, .3),
-    inset 0 -16px 28px rgba(8, 3, 18, .5),
-    inset 0 0 22px rgba(168, 85, 247, .12),
-    0 0 30px rgba(139, 79, 217, .44),
-    0 14px 34px rgba(2, 1, 8, .55);
-  backdrop-filter: blur(9px);
+    inset 0 1px 0 rgba(250, 240, 255, .32),
+    inset 0 -18px 26px rgba(8, 3, 18, .46),
+    inset 0 0 24px rgba(168, 85, 247, .14),
+    0 0 28px rgba(139, 79, 217, .34),
+    0 18px 42px rgba(2, 1, 8, .52);
+  backdrop-filter: blur(10px);
   transition:
     transform .28s cubic-bezier(.16, 1, .3, 1),
     border-color .28s,
     box-shadow .28s,
     background .28s;
   pointer-events: auto;
-  white-space: nowrap;
+  text-align: left;
   color: #fbf7ff !important;
   font-family: Verdana, Geneva, sans-serif;
-  font-size: clamp(14px, 1.4vw, 20px);
+  font-size: clamp(14px, 1.3vw, 18px);
   font-weight: 500;
   letter-spacing: .004em;
   text-decoration: none !important;
@@ -241,93 +457,132 @@
   transform: translateY(12px);
   animation: surfaceRise .5s cubic-bezier(.16, 1, .3, 1) forwards;
 }
+/* The lit pedestal under each raised card. */
+.surfacePad {
+  position: absolute;
+  z-index: -1;
+  left: 6%;
+  right: 6%;
+  bottom: -15px;
+  height: 26px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 100% at 50% 40%, rgba(196, 132, 252, .45), rgba(139, 92, 246, .16) 52%, transparent 78%);
+  filter: blur(4px);
+}
 .surfaceIcon {
   display: grid;
   place-items: center;
   flex: none;
-  width: clamp(24px, 2vw, 36px);
+  width: clamp(38px, 3.2vw, 48px);
   aspect-ratio: 1;
+  border-radius: 13px;
+  border: 1px solid rgba(201, 162, 255, .38);
+  background: linear-gradient(150deg, rgba(105, 68, 158, .52), rgba(38, 20, 60, .9));
+  box-shadow: inset 0 0 14px rgba(182, 120, 248, .24);
   color: #efe0ff;
-  transition: color .28s ease;
+  transition: color .28s ease, box-shadow .28s ease, border-color .28s ease;
 }
 .surfaceIcon svg {
-  width: 76%;
-  height: 76%;
+  width: 56%;
+  height: 56%;
   filter: drop-shadow(0 0 6px rgba(192, 132, 252, .6));
 }
 .surfaceText {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
-  min-height: clamp(40px, 5vh, 54px);
-  justify-content: center;
+  gap: 3px;
+  min-width: 0;
 }
 .surfaceLabel {
   display: block;
-  font-size: clamp(15px, 1.4vw, 20px);
+  font-size: clamp(15px, 1.3vw, 19px);
   font-weight: 600;
+  line-height: 1.1;
 }
 .surfaceHint {
   display: block;
-  font-size: clamp(11px, 1vw, 13px);
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: clamp(9px, .82vw, 11px);
   font-weight: 400;
-  opacity: .72;
-  color: #cdb9e8;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #d3c3ec;
+  opacity: .92;
 }
 .surfaceGlow {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(circle at 30% 30%, rgba(216, 180, 254, .35), transparent 55%);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(235, 214, 255, .32), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 46%);
   opacity: 0;
-  transition: opacity .28s ease, transform .28s cubic-bezier(.16, 1, .3, 1);
-  transform: scale(.85);
+  transition: opacity .28s ease;
 }
-.surface:hover {
-  transform: translateY(-3px) scale(.992);
-  border-color: rgba(238, 218, 255, .86);
+.surface:hover,
+.surface:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(240, 222, 255, .9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .38),
+    inset 0 -18px 26px rgba(8, 3, 18, .42),
+    inset 0 0 28px rgba(182, 120, 248, .22),
+    0 0 40px rgba(164, 101, 237, .55),
+    0 22px 46px rgba(2, 1, 8, .5);
 }
-.surface:hover .surfaceIcon {
+.surface:hover .surfaceIcon,
+.surface:focus-visible .surfaceIcon {
   color: #fff;
+  border-color: rgba(238, 218, 255, .62);
+  box-shadow: inset 0 0 18px rgba(216, 180, 254, .38);
 }
-.surface:hover .surfaceIcon svg {
-  filter: drop-shadow(0 0 8px rgba(216, 180, 254, .8));
+.surface:hover .surfaceIcon svg,
+.surface:focus-visible .surfaceIcon svg {
+  filter: drop-shadow(0 0 8px rgba(216, 180, 254, .85));
 }
-.surface:hover .surfaceGlow {
+.surface:hover .surfaceGlow,
+.surface:focus-visible .surfaceGlow {
   opacity: 1;
-  transform: scale(1.05);
 }
 .surface:focus-visible {
   outline: 2px solid #e9d5ff;
   outline-offset: 4px;
 }
+/* Build is the primary way in; it carries the brighter rim like the
+   reference's leading destination. */
+.surface.build {
+  border-color: rgba(238, 218, 255, .66);
+  background:
+    linear-gradient(160deg, rgba(92, 56, 140, .84), rgba(24, 13, 44, .96) 62%),
+    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(216, 180, 254, .24), transparent 66%);
+}
 
-/* Staggered entrance delay per surface index — applied inline via style. */
+/* Staggered entrance per surface index. */
 .surface:nth-child(1) { animation-delay: 700ms; }
 .surface:nth-child(2) { animation-delay: 900ms; }
 .surface:nth-child(3) { animation-delay: 1100ms; }
 .surface:nth-child(4) { animation-delay: 1300ms; }
 
 /* ------------------------------------------------------- mark core ---- */
+.field {
+  grid-area: field;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
 .coreWrap {
   position: relative;
-  width: clamp(360px, 56vh, 720px);
-  height: clamp(360px, 56vh, 720px);
+  width: clamp(330px, 52vh, 560px);
+  height: clamp(330px, 52vh, 560px);
   display: grid;
   place-items: center;
-  margin-top: clamp(16px, 3vh, 40px);
-}
-
-/* The landing is a single non-scrolling frame. On a short desktop the rails
-   have to fit inside it, so the mark gives up some footprint to buy that room;
-   the tall composition is untouched. */
-@media (min-width: 1280px) and (max-height: 860px) {
-  .coreWrap {
-    width: clamp(300px, 46vh, 620px);
-    height: clamp(300px, 46vh, 620px);
-  }
 }
 .rings {
   position: absolute;
@@ -373,7 +628,7 @@
   inset: -10%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(168, 85, 247, .38), rgba(124, 58, 237, .16) 40%, transparent 68%);
+  background: radial-gradient(circle, rgba(168, 85, 247, .4), rgba(124, 58, 237, .17) 40%, transparent 68%);
   opacity: 0;
   animation: welcomeHalo 7s ease-in-out infinite;
   animation-play-state: var(--ambient-play, running);
@@ -382,7 +637,7 @@
   position: relative;
   display: block;
   width: auto;
-  height: clamp(178px, 23.2vh, 268px);
+  height: clamp(200px, 29vh, 320px);
   aspect-ratio: 312 / 532;
   overflow: visible;
   filter:
@@ -397,6 +652,20 @@
     drop-shadow(0 0 5px rgba(255, 255, 255, .8))
     drop-shadow(0 0 24px rgba(216, 180, 254, .62))
     drop-shadow(0 0 62px rgba(139, 92, 246, .5));
+}
+.coreHint {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+  color: #d8c8f0;
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: clamp(9px, .78vw, 11px);
+  font-weight: 500;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: .86;
 }
 .core:focus-visible {
   outline: 2px solid #e9d5ff;
@@ -423,17 +692,17 @@
   animation: welcomeStar 5.2s ease-in-out infinite;
   animation-play-state: var(--ambient-play, running);
 }
-
-/* Orbital particle nodes drifting around the mark. */
 .orbitNode {
   fill: #fbf5ff;
   opacity: 0;
   transform-origin: 600px 368px;
   animation: orbitDrift 18s linear infinite, orbitFade 1.2s ease forwards;
 }
-/* Steam / vapor wisps rising around planet edges and screen edges. Slow,
-   soft, translucent; paused on hover and under reduced motion. Never
-   obscures text or controls. */
+
+/* ------------------------------------------------------------- vapor ---- */
+/* Many small steam wisps around the limb, the core and the screen edges.
+   Slow, soft, translucent; paused on hover and under reduced motion.
+   Never obscures text or controls. */
 .vapor {
   position: absolute;
   inset: 0;
@@ -445,19 +714,14 @@
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(10px);
-  animation: heroWispRise linear infinite;
+  filter: blur(18px);
+  background: radial-gradient(circle at 50% 50%, rgba(233, 213, 255, .34), rgba(168, 85, 247, .15) 40%, rgba(124, 58, 237, 0) 72%);
+  opacity: 0;
+  animation: heroWispRise ease-in-out infinite;
+  will-change: transform, opacity;
 }
 @media (prefers-reduced-motion: no-preference) {
   .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wisp { animation: none !important; opacity: .06 !important; }
-}
-@keyframes heroWispRise {
-  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
-  40% { opacity: .14; }
-  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
 }
 
 /* -------------------------------------------------------------- motions ---- */
@@ -503,6 +767,155 @@
   90% { opacity: 0.55; }
   100% { transform: translate(calc(var(--px, 0) * 40px), calc(var(--py, 0) * -40px - 200px)) scale(0.8); opacity: 0; }
 }
+@keyframes starTwinkle {
+  0%, 100% { opacity: .22; transform: scale(.82); }
+  50% { opacity: .9; transform: scale(1.12); }
+}
+@keyframes heroWispRise {
+  0% { transform: translate3d(0, 26px, 0) scale(.7); opacity: 0; }
+  28% { opacity: .5; }
+  62% { opacity: .3; }
+  100% { transform: translate3d(18px, -110px, 0) scale(1.18); opacity: 0; }
+}
+
+/* --------------------------------------------------------- responsive ---- */
+@media (max-width: 1100px) {
+  .destinations {
+    width: min(920px, 100%);
+  }
+  .surface {
+    min-height: 68px;
+    padding: 10px 12px;
+    gap: 9px;
+    border-radius: 15px;
+  }
+  .surfaceIcon {
+    width: 36px;
+  }
+  .surfaceHint {
+    letter-spacing: .05em;
+  }
+}
+
+@media (max-width: 900px) {
+  .destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(620px, 100%);
+  }
+  .surface {
+    min-height: 62px;
+  }
+}
+
+@media (max-width: 700px) {
+  .scene {
+    padding-inline: 14px;
+  }
+  .title {
+    font-size: clamp(33px, 8.8vw, 44px);
+    margin-top: 14px;
+  }
+  .platformLinks {
+    gap: 22px;
+    margin-top: 10px;
+  }
+  .commandLayout {
+    gap: 8px;
+    margin-top: 12px;
+    padding-bottom: 72px;
+  }
+  .coreWrap {
+    width: 262px;
+    height: 262px;
+  }
+  .mark {
+    height: 196px;
+  }
+  .coreHint {
+    top: calc(100% + 4px);
+    letter-spacing: .24em;
+  }
+  .destinations {
+    gap: 9px;
+  }
+  .surface {
+    min-height: 60px;
+    border-radius: 14px;
+  }
+  .surfaceLabel {
+    font-size: 14px;
+  }
+  .surfaceIcon {
+    width: 32px;
+    border-radius: 10px;
+  }
+  .limb {
+    left: -34%;
+    right: -34%;
+    bottom: -10%;
+    height: clamp(210px, 30vh, 300px);
+  }
+  .orbitSky {
+    top: 3%;
+    height: 62%;
+    opacity: .7;
+  }
+  .planetA { top: 30%; }
+  .planetB { display: none; }
+}
+
+@media (max-width: 480px) {
+  .scene {
+    padding-inline: 12px;
+  }
+  /* Phones keep the two-by-two destination block from the reference rather
+     than a single tall column: the mark stays in frame above the foot strip. */
+  .destinations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  .surface {
+    min-height: 58px;
+    padding: 8px 10px;
+    gap: 7px;
+    border-radius: 13px;
+  }
+  .surfaceIcon {
+    width: 30px;
+    border-radius: 9px;
+  }
+  .surfaceLabel {
+    font-size: 13.5px;
+    line-height: 1.06;
+  }
+  .surfaceHint {
+    font-size: 8px;
+    letter-spacing: .02em;
+  }
+  .coreWrap {
+    width: 286px;
+    height: 286px;
+  }
+  .mark {
+    height: 208px;
+  }
+  .coreHint {
+    top: calc(100% + 6px);
+    font-size: 8.5px;
+    letter-spacing: .18em;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 701px) {
+  .coreWrap {
+    width: clamp(300px, 46vh, 480px);
+    height: clamp(300px, 46vh, 480px);
+  }
+  .mark {
+    height: clamp(180px, 26vh, 260px);
+  }
+}
 
 /* Reduced motion keeps the approved composition, but removes every ambient,
    entrance and interaction animation instead of leaving a partial fallback. */
@@ -519,9 +932,11 @@
   .travelB,
   .orbitNode,
   .dustMote,
+  .wisp,
+  .starPoint,
   .coreRipple {
-    animation: none;
-    transition: none;
+    animation: none !important;
+    transition: none !important;
   }
 
   .atmosphere { opacity: 1; }
@@ -533,4 +948,6 @@
   .coreHalo { opacity: 0.6; }
   .orbitNode { opacity: 0.4; }
   .dustMote { opacity: 0.3; }
+  .starPoint { opacity: .5; }
+  .wisp { opacity: .1; }
 }
