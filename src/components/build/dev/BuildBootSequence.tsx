@@ -18,7 +18,7 @@
  *     returning visitor or a reduced-motion host never sees it;
  *   - it is presentational only: aria-hidden, no focusable descendants and
  *     pointer-events:none, so it can never swallow a click or a Tab stop;
- *   - Escape ends it immediately, and the whole sequence is 1.25s + a 0.5s
+ *   - Escape ends it immediately, and the whole sequence is 1.65s + a 0.5s
  *     release, so it cannot hold the platform hostage;
  *   - timers are cleaned up on unmount, and the session flag is written on
  *     every exit path so the boot can never loop.
@@ -28,13 +28,13 @@ import { useEffect, useRef, useState } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 
 const SESSION_KEY = 'knoux-build-boot';
-const HOLD_MS = 1250;
+const HOLD_MS = 1650;
 const RELEASE_MS = 520;
 
 const PHASES = [
   { at: 0, label: 'KNOUX BUILD' },
-  { at: 420, label: 'ENGINEERING ENVIRONMENT' },
-  { at: 880, label: 'ENTERING WORKSPACE' },
+  { at: 520, label: 'ENGINEERING ENVIRONMENT' },
+  { at: 1120, label: 'ENTERING WORKSPACE' },
 ] as const;
 
 function remember() {
@@ -46,13 +46,23 @@ function remember() {
   }
 }
 
-export function BuildBootSequence() {
+export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
   const overlay = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<string>(PHASES[0].label);
 
   useEffect(() => {
     const element = overlay.current;
     const root = document.documentElement;
+    /*
+     * A replay is armed here rather than by the caller: the shell remounts this
+     * component with `replay`, and the previous instance's cleanup runs during
+     * that same commit. If the caller armed the attribute first, the outgoing
+     * cleanup would read it as an abandoned boot and disarm the new one before
+     * it could start. Owning the arm inside the fresh instance removes the race.
+     */
+    if (replay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.dataset.buildBoot = 'armed';
+    }
     if (!element || root.dataset.buildBoot !== 'armed') return;
 
     let cancelled = false;
@@ -129,7 +139,7 @@ export function BuildBootSequence() {
       </div>
       <div className="dev-boot__meta">
         <span>KN / BUILD — 01</span>
-        <span data-boot-phase>{phase}</span>
+        <span data-boot-phase key={phase}>{phase}</span>
         <span>ESC TO ENTER</span>
       </div>
     </div>

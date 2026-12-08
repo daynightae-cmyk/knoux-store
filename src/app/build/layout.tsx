@@ -38,8 +38,8 @@ export default function BuildLayout({ children }: { children: ReactNode }) {
 var path=window.location.pathname.replace(/\\/+$/,'');
 if(path!=='/build')return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-if(window.sessionStorage.getItem('knoux-build-boot'))return;
-if(window.sessionStorage.getItem('knoux-dev-entry-intent'))return;
+var force=/[?&]boot=1(?:&|$)/.test(window.location.search);
+if(!force&&window.sessionStorage.getItem('knoux-build-boot'))return;
 document.documentElement.dataset.buildBoot='armed';
 }catch(e){}})();` }} />
     <DevWorkspaceShell projects={shellProjects} registryCount={registryCount}>{children}</DevWorkspaceShell>

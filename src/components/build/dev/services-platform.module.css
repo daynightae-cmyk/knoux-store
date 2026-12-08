@@ -46,9 +46,9 @@
 .tabs button[aria-selected='true'] { color: #f4ecfd; border-bottom-color: #dec0ff; box-shadow: 0 10px 16px -12px #bb7fff; }
 .tabs button:hover { color: #f4ecfd; }
 
-.mastheadScene { position: relative; z-index: 1; min-height: 220px; display: grid; place-items: center; pointer-events: none; }
+.mastheadScene { position: relative; z-index: 1; min-height: 252px; display: grid; place-items: end center; padding-bottom: 12px; pointer-events: none; background: radial-gradient(circle at 50% 62%, rgba(168, 85, 247, .16), transparent 62%); }
 .orbit { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 4px #9d68e6); }
-.mark { width: clamp(120px, 13vw, 190px); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px #b67cff); }
+.mark { width: clamp(76px, 7vw, 102px); opacity: .94; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px #b67cff); }
 
 /* Steam / vapor wisps around planet edges and screen edges. */
 .vapor { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
