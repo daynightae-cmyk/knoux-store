@@ -427,11 +427,16 @@ export function ProviderHero({
   };
 
   return (
-    <section ref={hero} className={s.hero} data-paused={paused} aria-label="Provider Constellation">
+    <section ref={hero} className={s.hero} data-hero="" data-paused={paused} aria-label="Provider Constellation">
       <div className={s.sky} aria-hidden="true" />
       <div className={s.nebula} aria-hidden="true" />
       <div className={s.stars} aria-hidden="true" />
-      <div className={s.orbitField} aria-hidden="true" />
+      <div className={s.orbitField} data-orbit-field="" aria-hidden="true" />
+      <div className={s.vapor} aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+          <span key={i} className={s.wisp} style={{ left: `${20 + i * 8}%`, top: `${30 + i * 6}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 4}px`, height: `${14 + i * 4}px` }} />
+        ))}
+      </div>
 
       <button type="button" className={s.motionControl} aria-pressed={paused} onClick={() => setPaused(value => !value)}>
         {paused ? 'Resume orbit' : 'Pause orbit'}
@@ -522,7 +527,7 @@ export function ProviderHero({
         </div>
 
         <div className={s.coreColumn}>
-          <div className={s.core}>
+          <div className={s.core} data-core="">
             <span className={s.coreHalo} aria-hidden="true" />
             <span className={s.coreOrb}>
               <svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} aria-hidden="true">

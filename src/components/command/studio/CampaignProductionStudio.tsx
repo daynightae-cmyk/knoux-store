@@ -283,28 +283,52 @@ export function CampaignProductionStudio({
               <span className={styles.hint}>{t('Session', 'الجلسة')}</span>
             </header>
             <div className={styles.cardBody}>
-              <div className={styles.pair}>
-                <label className={styles.field}>
-                  <span>{t('Client', 'العميل')}</span>
-                  <select value={activeClient.id} onChange={(event) => chooseClient(event.target.value)}>
-                    {clients.map((client) => (
-                      <option key={client.id} value={client.id}>
-                        {client.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className={styles.field}>
-                  <span>{t('Campaign', 'الحملة')}</span>
-                  <select value={plan.id} onChange={(event) => chooseCampaign(event.target.value)}>
-                    {campaigns.map((campaign) => (
-                      <option key={campaign.id} value={campaign.id}>
-                        {campaign.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+              <div className={styles.clientRail} role="group" aria-label={t('Clients', 'العملاء')}>
+                {clients.map((client) => {
+                  const isActive = client.id === activeClient.id;
+                  return (
+                    <button
+                      type="button"
+                      key={client.id}
+                      className={styles.clientCard}
+                      aria-pressed={isActive}
+                      onClick={() => chooseClient(client.id)}
+                    >
+                      <span
+                        className={styles.clientMark}
+                        aria-hidden="true"
+                        style={
+                          {
+                            '--mark-a': client.brand.colors[0] ?? '#2b1a4a',
+                            '--mark-b': client.brand.colors[1] ?? '#7a4fd0',
+                          } as CSSProperties
+                        }
+                      >
+                        {client.name.slice(0, 1)}
+                      </span>
+                      <span className={styles.clientMeta}>
+                        <strong>{client.name}</strong>
+                        <small>
+                          {client.businessCategory} · {client.city}
+                        </small>
+                      </span>
+                      <span className={styles.clientBadge} data-origin={client.origin}>
+                        {client.origin === 'FIXTURE' ? 'DEMO' : 'LIVE'}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
+              <label className={styles.field}>
+                <span>{t('Campaign', 'الحملة')}</span>
+                <select value={plan.id} onChange={(event) => chooseCampaign(event.target.value)}>
+                  {campaigns.map((campaign) => (
+                    <option key={campaign.id} value={campaign.id}>
+                      {campaign.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <div className={styles.buttonRow}>
                 <button
                   type="button"

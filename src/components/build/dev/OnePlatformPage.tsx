@@ -67,7 +67,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
         <h1 className={s.title}>One Platform</h1>
         <p className={s.lede}>Services <b aria-hidden="true">•</b> Apps <b aria-hidden="true">•</b> Intelligence <b aria-hidden="true">•</b> Control</p>
         <div className={s.field}>
-          <svg className={s.orbits} viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
+          <svg className={s.orbits} data-orbits="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="#bb8ef2" strokeWidth="1">
               <ellipse cx="700" cy="310" rx="640" ry="238" opacity=".22" />
               <ellipse cx="700" cy="310" rx="500" ry="176" opacity=".32" transform="rotate(-4 700 310)" />
@@ -92,11 +92,11 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
             ))}
           </svg>
           {onEnter ? (
-            <button type="button" className={`${s.core} ${s.coreBtn}`} onClick={onEnter} aria-label="KNOuX STORE — enter the engineering workspace">
+            <button type="button" className={`${s.core} ${s.coreBtn}`} data-core="" onClick={onEnter} aria-label="KNOuX STORE — enter the engineering workspace">
               {core}
             </button>
           ) : (
-            <Link href="/build" className={s.core} aria-label="KNOuX STORE - open the Build welcome page">
+            <Link href="/build" className={s.core} data-core="" aria-label="KNOuX STORE - open the Build welcome page">
               {core}
             </Link>
           )}
@@ -116,14 +116,19 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
                       <small>{card.body}</small>
                       {value && <DevStatus label={value} tone={svc?.reading === 'measured' ? 'ok' : svc?.reading === 'unmeasured' ? 'none' : 'warn'} />}
                     </span>
-                    <span className={s.cardDetail} title={detail}>{detail.length > 160 ? `${detail.slice(0, 160)}…` : detail}</span>
+                    <span className={s.cardDetail} data-card-detail="" title={detail}>{detail.length > 160 ? `${detail.slice(0, 160)}…` : detail}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
         </div>
-        <div className={s.limb} aria-hidden="true" />
+        <div className={s.limb} data-limb="" aria-hidden="true" />
+        <div className={s.vapor} aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+            <span key={i} className={s.wisp} data-wisp="" style={{ left: `${15 + i * 9}%`, top: `${20 + i * 10}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+          ))}
+        </div>
         <BuildStatusBar registryCount={registryCount} />
       </div>
     </div>

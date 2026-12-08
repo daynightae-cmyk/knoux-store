@@ -171,6 +171,21 @@
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px; }
 }
 
+/* Steam / vapor wisps around the limb and screen edges. */
+.vapor { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.wisp { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px); animation: releaseWispRise linear infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes releaseWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 /* Reference 10 full-page composition — masthead over the planet limb, six
    view tabs, glass saucers on the stations, and the two-column release desk.
    Every surface keeps the measured-state contract: OBSERVED or UNVERIFIED. */

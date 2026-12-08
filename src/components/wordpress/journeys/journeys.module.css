@@ -40,8 +40,8 @@
   -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(243, 232, 255, .12), 0 14px 40px rgba(3, 1, 9, .45);
 }
-.libraryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.count { font: 11px var(--mono, monospace); letter-spacing: .06em; color: #b9a4d4; }
+.libraryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
+.count { font: 11px var(--mono, monospace); letter-spacing: .06em; color: #b9a4d4; min-width: 0; overflow-wrap: anywhere; }
 
 .search {
   position: relative;
@@ -164,6 +164,46 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(243, 232, 255, .14), 0 14px 44px rgba(3, 1, 9, .5);
+}
+
+/* An honest empty stage: the reference keeps its preview column at all times,
+   so an unreachable registry shows a dormant frame and says why. */
+.stageEmpty {
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  text-align: center;
+}
+.emptyDevice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 300px);
+  aspect-ratio: 16 / 10;
+  margin: 6px 0 4px;
+  overflow: hidden;
+  border: 1px dashed rgba(196, 164, 255, .28);
+  border-radius: 14px;
+  background: linear-gradient(165deg, rgba(35, 22, 61, .4), rgba(8, 5, 16, .5));
+}
+.emptyDeviceBar { position: absolute; inset: 10px 10px auto; display: flex; gap: 4px; }
+.emptyDeviceBar i { width: 6px; height: 6px; border-radius: 50%; background: rgba(196, 164, 255, .35); }
+.emptyDeviceRing {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(168, 85, 247, .28);
+  border-radius: 50%;
+  transform: rotateX(64deg) rotateZ(-18deg);
+}
+.emptyDeviceCore {
+  width: 34px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(245, 236, 255, .85), rgba(168, 85, 247, .7));
+  box-shadow: 0 0 34px rgba(168, 85, 247, .5);
+  transform: rotate(-22deg);
+  opacity: .8;
 }
 .deviceRail { display: flex; gap: 7px; }
 .deviceChip {
@@ -974,6 +1014,8 @@
   background: rgba(16, 9, 30, .45);
   color: #cdbde2;
   font-size: 11.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: border-color 160ms ease, background 160ms ease, translate 160ms ease;
 }
@@ -1161,7 +1203,7 @@
   .identityRail { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .composerGrid { grid-template-columns: 1fr; }
   .composerRail, .composerPalette { position: static; }
-  .explorer { grid-template-columns: 1fr; }
+  .explorer { grid-template-columns: minmax(0, 1fr); }
   .canvasJourney { grid-template-columns: 1fr; }
   .canvasSide { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .domainColumns { grid-template-columns: 1fr; }
@@ -1261,3 +1303,225 @@
 }
 .domainConnection summary strong { margin-inline-start: 12px; color: #ddbbfa; }
 .domainConnection p { margin: 0 0 12px; }
+
+/* ------------------------------------------- theme / plugin density chrome --- */
+.libraryTitle { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.count b { font: 600 13px var(--mono, monospace); color: #e9d5ff; letter-spacing: .02em; }
+.libraryHead .viewToggle { align-self: center; }
+
+/* Real grid/list layout switch: aria-pressed drives the active side. */
+.viewToggle {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+  padding: 3px;
+  border: 1px solid rgba(160, 130, 190, .28);
+  border-radius: 10px;
+  background: rgba(12, 7, 22, .55);
+}
+.viewToggle button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #b9a4d4;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+.viewToggle button:hover { color: #f3ecfb; background: rgba(58, 32, 96, .45); }
+.viewToggle button[aria-pressed='true'] {
+  background: linear-gradient(140deg, #e9d5ff, #c4a1f0);
+  color: #22103a;
+  box-shadow: 0 0 12px rgba(196, 164, 255, .35);
+}
+.viewToggle button:focus-visible { outline: 2px solid #e5ccff; outline-offset: 2px; }
+.viewToggle svg { width: 15px; height: 15px; fill: currentColor; }
+
+.cardAuthor { font-size: 11px; color: #8e7aa8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cardTags { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cardList { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cardList .card { flex-direction: row; align-items: stretch; }
+.cardList .card:hover { translate: 0 -1px; }
+.cardList .thumb { width: 148px; flex: none; }
+.cardList .cardBody { flex: 1; min-width: 0; justify-content: center; gap: 4px; padding: 10px 14px; }
+.cardList .cardName { font-size: 15px; }
+
+.frameCaption {
+  margin: -2px 0 0;
+  font: 10.5px/1.5 var(--mono, monospace);
+  letter-spacing: .04em;
+  color: #8e7aa8;
+  text-align: center;
+}
+.detailNameRow { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; min-width: 0; }
+
+/* Category rail — chips counted across the loaded plugins only. */
+.categoryRail {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid rgba(160, 130, 190, .24);
+  border-radius: 11px;
+  background: rgba(14, 8, 26, .45);
+  min-width: 0;
+}
+.categoryHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.categoryLabel { font: 600 10px var(--mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: #a87ce2; }
+.categoryHint { font: 10px var(--mono, monospace); letter-spacing: .04em; color: #8e7aa8; min-width: 0; overflow-wrap: anywhere; }
+.categoryChips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.categoryChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 164, 255, .24);
+  background: rgba(26, 14, 46, .45);
+  color: #cdbde2;
+  font-size: 11.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+.categoryChip b { font: 600 10.5px var(--mono, monospace); color: #b9a4d4; }
+.categoryChip:hover { border-color: rgba(226, 196, 255, .55); color: #f3ecfb; }
+.categoryChip:focus-visible { outline: 2px solid #e5ccff; outline-offset: 2px; }
+.categoryChip[aria-pressed='true'] {
+  background: linear-gradient(140deg, #e9d5ff, #c4a1f0);
+  border-color: transparent;
+  color: #22103a;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(196, 164, 255, .3);
+}
+.categoryChip[aria-pressed='true'] b { color: #4c2a72; }
+
+/* Denser plugin cards built only from returned fields. */
+.pluginCard {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 13px;
+  border: 1px solid rgba(160, 130, 190, .3);
+  border-radius: 12px;
+  background: rgba(16, 9, 30, .55);
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+.pluginCard:hover { border-color: rgba(226, 196, 255, .55); }
+.pluginCard[aria-pressed='true'] {
+  border-color: #c4a1f0;
+  background: rgba(58, 32, 96, .42);
+  box-shadow: 0 0 0 1px #c4a1f0, 0 0 22px rgba(168, 85, 247, .28);
+}
+.pluginCard:focus-visible { outline: 2px solid #e5ccff; outline-offset: 2px; }
+.pluginCardHead { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pluginCardTitles { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.pluginName { font-size: 14.5px; color: #f3ecfb; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pluginAuthor { font-size: 11px; color: #a394b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pluginInstalls { flex: none; font: 500 11.5px var(--mono, monospace); color: #e9d5ff; white-space: nowrap; }
+.pluginCardDesc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c9bed8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pluginCardFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pluginCardTags { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.pluginCardTags span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 130, 190, .28);
+  background: rgba(26, 14, 46, .4);
+  color: #b9a4d4;
+  font-size: 10.5px;
+  text-transform: capitalize;
+}
+.pluginCompat { display: flex; align-items: center; gap: 8px; font: 10.5px var(--mono, monospace); color: #9d8bb5; white-space: nowrap; }
+.pluginCompat .rating { font-size: 11px; }
+
+/* Persistent selection tray bar — summary plus review, still no install. */
+.trayBar {
+  position: sticky;
+  bottom: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border: 1px solid rgba(196, 164, 255, .4);
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(46, 26, 80, .82), rgba(13, 8, 24, .92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgba(3, 1, 9, .55), 0 0 24px rgba(147, 51, 234, .2);
+}
+.trayBar .trayLabel { display: inline-flex; align-items: baseline; gap: 4px; }
+.trayNames { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.trayNames li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid rgba(196, 164, 255, .32);
+  border-radius: 999px;
+  background: rgba(16, 9, 30, .6);
+  font-size: 11.5px;
+  color: #e6daf5;
+}
+.trayName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trayNames button {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(160, 130, 190, .25);
+  color: #e6daf5;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+.trayNames button:hover { background: rgba(226, 196, 255, .45); color: #22103a; }
+.trayNames button:focus-visible { outline: 2px solid #e5ccff; outline-offset: 2px; }
+.trayReview {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(140deg, #f1e4ff, #c9a2ff);
+  color: #22103a;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgba(196, 164, 255, .4);
+  transition: box-shadow 200ms ease, translate 200ms ease;
+}
+.trayReview:hover { translate: 0 -1px; box-shadow: 0 0 34px rgba(196, 164, 255, .55); }
+.trayReview:focus-visible { outline: 2px solid #e5ccff; outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .cardList .thumb { width: 104px; }
+  .trayBar { position: static; }
+  .trayReview { width: 100%; }
+  .trayName { max-width: 120px; }
+}

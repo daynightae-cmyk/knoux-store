@@ -121,6 +121,11 @@ export function DeploymentsPage() {
         </div>
       </div>
       <div className={s.limb} aria-hidden="true" />
+      <div className={s.vapor} aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <span key={i} className={s.wisp} style={{ left: `${20 + i * 13}%`, top: `${30 + i * 10}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+        ))}
+      </div>
     </header>
 
     <div id="dep-panel" role="tabpanel" aria-labelledby={`dep-tab-${view}`}>

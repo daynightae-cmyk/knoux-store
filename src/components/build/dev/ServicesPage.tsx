@@ -91,7 +91,7 @@ export function ServicesPage() {
             ))}
           </div>
         </div>
-        <div className={styles.mastheadScene} aria-hidden="true">
+        <div className={styles.mastheadScene} data-masthead-scene="" aria-hidden="true">
           <svg className={styles.orbit} viewBox="0 0 420 240" fill="none">
             <ellipse cx="210" cy="120" rx="190" ry="74" stroke="#bb8ef2" strokeOpacity=".45" strokeWidth="1" transform="rotate(-8 210 120)" />
             <ellipse cx="210" cy="120" rx="120" ry="44" stroke="#c9a2ff" strokeOpacity=".35" strokeWidth="1" transform="rotate(6 210 120)" />
@@ -100,6 +100,11 @@ export function ServicesPage() {
             ))}
           </svg>
           <ParticleMark patternId="services-platform-mark" className={styles.mark} dense />
+          <div className={styles.vapor} aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span key={i} className={styles.wisp} data-vapor="" style={{ left: `${20 + i * 13}%`, top: `${25 + i * 11}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+            ))}
+          </div>
         </div>
         <aside className={styles.registry} aria-label="Service registry">
           <header><span className={styles.registryPulse} aria-hidden="true" />Service registry</header>

@@ -431,6 +431,35 @@
   transform-origin: 600px 368px;
   animation: orbitDrift 18s linear infinite, orbitFade 1.2s ease forwards;
 }
+/* Steam / vapor wisps rising around planet edges and screen edges. Slow,
+   soft, translucent; paused on hover and under reduced motion. Never
+   obscures text or controls. */
+.vapor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wisp {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+  animation: heroWispRise linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes heroWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 /* -------------------------------------------------------------- motions ---- */
 @keyframes welcomeFloat {
   0%, 100% { transform: translateY(0); }
