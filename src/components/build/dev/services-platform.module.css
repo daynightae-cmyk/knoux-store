@@ -4,6 +4,24 @@
    on luminous connector paths. Every value comes from the published registry. */
 .page { --svc-glow: #a572e665; min-width: 0; }
 
+.operationsDeck { position: relative; display: grid; gap: 16px; margin: 8px 0 26px; padding: clamp(16px, 2.4vw, 28px); overflow: hidden; border: 1px solid #c59be75a; border-radius: 26px; background: radial-gradient(ellipse at 50% 85%, #8052bb35, transparent 50%), linear-gradient(145deg, #201333e8, #0b0814f2 72%); box-shadow: inset 0 1px 0 #f3e8ff27, 0 20px 55px #03010870; }
+.operationsDeck::after { content: ''; position: absolute; z-index: 0; left: -8%; right: -8%; bottom: -190px; height: 260px; border: 1px solid #d8b4fe82; border-radius: 50%; box-shadow: 0 -14px 40px #a855f744; pointer-events: none; }
+.operationsDeck > * { position: relative; z-index: 1; }
+.operationsDeck > header { text-align: center; }
+.operationsDeck h2 { margin: 7px 0; color: #f5edff; font-size: clamp(22px, 3vw, 34px); }
+.operationsDeck header p { margin: 0; color: #c5afd9; }
+.operationsMetrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.operationsMetrics article, .operationsModules article { display: grid; gap: 8px; min-width: 0; padding: 16px; border: 1px solid #c49ae74a; border-radius: 20px; background: linear-gradient(145deg, #38234eaf, #120d1ee8); box-shadow: inset 0 1px 0 #f7edff1c, 0 10px 25px #03010850; }
+.operationsMetrics span, .operationsModules span { color: #c9b2df; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.operationsMetrics strong { color: #f5edff; font-size: clamp(15px, 1.5vw, 22px); overflow-wrap: anywhere; }
+.operationsMetrics small { color: #ab95c3; font-size: 11px; }
+.operationsModules { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+.operationsModules article { min-height: 78px; align-content: center; padding: 12px; }
+.operationsModules strong { color: #efe4fd; font-size: 12px; }
+.operationsModules span { font: 9px var(--font-mono, monospace); }
+@media (max-width: 820px) { .operationsMetrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .operationsModules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .operationsMetrics { grid-template-columns: minmax(0, 1fr); } .operationsModules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .masthead {
   position: relative;
   display: grid;

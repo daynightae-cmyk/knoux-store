@@ -35,6 +35,13 @@ test.describe('Build & Deployment reference fidelity', () => {
     await expect(page.locator('#pipeline-station-evidence').getByRole('heading', { level: 2 })).toHaveText('Build');
   });
 
+  test('deployment path selection is local and does not imply a deployment', async ({ page }) => {
+    await page.goto('/build/pipeline');
+    await page.getByRole('radio', { name: /Production UNVERIFIED/ }).check();
+    await expect(page.getByRole('radio', { name: /Production UNVERIFIED/ })).toBeChecked();
+    await expect(page.getByText('Selection only · deployment is not connected.')).toBeVisible();
+  });
+
   test('pause and cancel are explicitly disabled for host tasks', async ({ page }) => {
     await page.goto('/build/pipeline');
     await expect(page.getByRole('button', { name: '❚❚ Pause' })).toBeDisabled();

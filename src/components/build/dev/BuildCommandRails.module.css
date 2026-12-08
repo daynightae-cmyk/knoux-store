@@ -23,24 +23,51 @@
 }
 
 .card {
-  border-radius: 16px;
-  border: 1px solid rgba(196, 158, 245, .3);
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(206, 170, 250, .36);
   background-color: #170d2d;
-  background-image: linear-gradient(180deg, rgba(58, 32, 92, .55), rgba(14, 8, 28, .82));
+  background-image:
+    linear-gradient(118deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, .015) 32%, transparent 56%),
+    linear-gradient(180deg, rgba(58, 32, 92, .6), rgba(14, 8, 28, .86));
   box-shadow:
-    inset 0 1px 0 rgba(248, 240, 255, .18),
-    0 14px 34px rgba(2, 1, 8, .42);
+    inset 0 1px 0 rgba(248, 240, 255, .22),
+    inset 0 0 26px rgba(168, 85, 247, .1),
+    0 0 24px rgba(139, 79, 217, .18),
+    0 16px 36px rgba(2, 1, 8, .48);
   padding: clamp(12px, 1.1vw, 16px);
+  overflow: hidden;
 }
-
+/* A violet edge-light on the rail cards, like the reference glass. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 213, 255, .6), transparent);
+  pointer-events: none;
+}
 .cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 10px;
-  color: #d9c9f2;
+  color: #e3d6f8;
   font-family: Verdana, Geneva, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
+}
+.cardTitle::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #fff, #c9a2ff);
+  box-shadow: 0 0 8px rgba(216, 180, 254, .8);
 }
 
 .rows {
@@ -205,17 +232,32 @@
 }
 
 @media (max-width: 640px) {
+  /* The foot strip is a single scrollable line on phones. The brand is
+     already in the header, so the width goes to the facts instead of a
+     five-line wrap that would sit on the entry control. */
   .statusBar {
-    gap: 8px;
-    padding: 7px 12px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 8px 14px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
   }
+  .statusBar::-webkit-scrollbar { display: none; }
+  .statusBarBrand { display: none; }
   .statusBarList {
-    gap: 7px 12px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 10px;
   }
+  .statusBarItem { flex: none; }
   .statusBarLabel {
     font-size: 8.5px;
   }
   .statusBarValue {
     font-size: 10px;
+    white-space: nowrap;
   }
 }

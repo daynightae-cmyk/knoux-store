@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
 import { BuildAtmosphere } from './BuildAtmosphere';
+import { BuildBootSequence } from './BuildBootSequence';
 import { BuildRouteTransition } from './BuildRouteTransition';
 import { BuildSound } from './BuildSound';
 import { cueAtmosphere, engineeringCue } from './living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 
 const LivingMark = dynamic(() => import('./BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
@@ -121,7 +123,35 @@ export function DevWorkspaceShell({
   }, []);
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
+  const destinations = useRef<HTMLElement>(null);
   const current = DEV_DESTINATIONS.find((item) => pathname === item.href);
+  /*
+   * One luminous capsule travels to the active destination instead of each
+   * link painting its own unrelated highlight. The measurement is read from
+   * the real rendered link, so it stays correct when a label wraps, when the
+   * drawer opens on a narrow host, and when the interface language changes
+   * the rail's direction. Only CSS custom properties are written here: no
+   * React state, so following the capsule never re-renders the workspace.
+   */
+  useEffect(() => {
+    const list = destinations.current;
+    if (!list) return;
+    const place = () => {
+      const active = list.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active) {
+        list.style.setProperty('--rail-on', '0');
+        return;
+      }
+      list.style.setProperty('--rail-y', `${active.offsetTop}px`);
+      list.style.setProperty('--rail-h', `${active.offsetHeight}px`);
+      list.style.setProperty('--rail-on', '1');
+    };
+    place();
+    const frame = requestAnimationFrame(place);
+    const observer = new ResizeObserver(place);
+    observer.observe(list);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); };
+  }, [pathname]);
   /*
    * The workspace is a mode of `/build`, not a different destination. The
    * label follows the mode, so the shell does not keep announcing "Welcome"
@@ -145,6 +175,7 @@ export function DevWorkspaceShell({
   }, [navOpen]);
 
   const landing = pathname === '/build' || pathname === '/build/platform';
+  const platform = pathname === '/build/platform';
   // Reference breadcrumb: operational surfaces read `KNOUX / ENGINEERING
   // ENVIRONMENT`; the router keeps its own `KN / DEV` crumb. The active page
   // label stays in the top bar's mini-label, so it is not repeated here.
@@ -154,7 +185,7 @@ export function DevWorkspaceShell({
   // behind the constellation. The mark stays mounted (its own loop reports the
   // pause) rather than being removed, so nothing else in the shell changes shape.
   const constellation = pathname === '/build/providers';
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}`}>
+  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is
@@ -164,9 +195,9 @@ export function DevWorkspaceShell({
     <div className="dev-shell__grid">
       {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>
-        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-dot" aria-hidden="true" />KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
+        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-sidebar__mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false"><defs><linearGradient id="knoux-rail-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#ddc9ff" /><stop offset="1" stopColor="#a855f7" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#knoux-rail-mark)" />)}</svg></span>KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
         <button type="button" className="dev-sidebar__action" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
-        <nav aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item) => <Link key={item.href} href={item.href} className={`dev-nav-link ${pathname === item.href ? 'dev-nav-link--active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{copy(item.label, item.ar)}</Link>)}</nav>
+        <nav ref={destinations} aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item, index) => <Link key={item.href} href={item.href} style={{ '--rail-index': index } as CSSProperties} className={`dev-nav-link ${pathname === item.href ? 'dev-nav-link--active' : ''}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{copy(item.label, item.ar)}</Link>)}</nav>
         <div className="dev-sidebar__projects"><div className="dev-mini-label">{copy('PROJECTS', 'المشاريع')} <button type="button" onClick={openLauncher} aria-label={copy('Add or open project', 'إضافة أو فتح مشروع')}>+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
         <dl className="dev-sidebar__facts"><dt>ADAPTER STATUS</dt><dd>{facts.adapter}</dd><dt>PROJECT STATUS</dt><dd>{facts.project}</dd><dt>ENVIRONMENT</dt><dd>{facts.environment}</dd></dl>
       </aside>
@@ -175,7 +206,8 @@ export function DevWorkspaceShell({
         <div className="dev-drawn-limb" aria-hidden="true" />
         <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
         <LivingMark />
-        <BuildRouteTransition label={surfaceLabel} />
+        <BuildBootSequence />
+        <BuildRouteTransition label={surfaceLabel} code={current?.code} />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content">
 <div className="dev-crumb"><span>{crumb}</span> / {surfaceLabel}<span className="dev-crumb__right">{facts.environment}</span></div>

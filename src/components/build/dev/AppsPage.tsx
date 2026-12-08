@@ -177,10 +177,7 @@ export function AppsPage() {
             <span className={styles.stationIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={tool.icon} /></svg>
             </span>
-            <span className={styles.stationText}>
-              <strong>{tool.label}</strong>
-              <small>{tool.description}</small>
-            </span>
+            <span className={styles.stationText}><strong>{tool.label}</strong><small>{tool.description}</small></span>
             <span className={styles.stationOpen}>{tool.action} <span aria-hidden="true">{tool.action === 'Launch' ? '▸' : '↗'}</span></span>
           </Link>
         ))}
@@ -222,6 +219,11 @@ export function AppsPage() {
       )}
       {inspector}
       </div>
+
+      <section className={styles.createBand} aria-label="Create application">
+        <div><span className="dev-mini-label">NEW WORKSPACE</span><h2>Create a new application</h2><p>Start in the existing engineering workspace. Runtime and project facts appear after the workspace reports them.</p></div>
+        <Link href="/build#workspace">Open Build workspace <span aria-hidden="true">→</span></Link>
+      </section>
 
       <DevPanel title="Local workspace projects">
         <p className="dev-note">Separate from the published KNOuX product registry. Local projects require their paired bridge.</p>

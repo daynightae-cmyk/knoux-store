@@ -41,8 +41,18 @@ test.describe('One Platform reference fidelity', () => {
 
   test('shows honest NOT MEASURED state when no workspace reading exists', async ({ page }) => {
     await page.goto('/build/platform');
-    // The cards carry detail text; when no reading exists the card says so
-    await expect(page.locator('[data-card-detail]').first()).toContainText('has not arrived');
+    // The authentication gate is stated once as a visible session note, and
+    // every door is marked refused instead of implying a live measurement.
+    await expect(page.getByRole('note', { name: /Sign in with a KNOuX Build account/ })).toBeVisible();
+    const doors = page.locator('[data-card] a[data-reading]');
+    await expect(doors).toHaveCount(8);
+    await expect(doors.first()).toHaveAttribute('data-reading', 'refused');
+    await expect(page.locator('[data-card-detail]').first()).toContainText('Needs project read and file listing.');
+    const details = await page.locator('[data-card-detail]').allTextContents();
+    expect(details).toHaveLength(8);
+    expect(details.every((detail) => detail.startsWith('Needs '))).toBe(true);
+    // A refused read cannot print a capability count.
+    await expect(page.locator('[data-card-detail] b')).toHaveCount(0);
   });
 
   test('no horizontal overflow at 390px', async ({ page }) => {
@@ -52,6 +62,59 @@ test.describe('One Platform reference fidelity', () => {
     expect(overflow).toBeLessThanOrEqual(1);
     const contentOverflow = await page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(contentOverflow).toBeLessThanOrEqual(1);
+  });
+
+  test('narrow screens can scroll through every destination to the create action and status', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/build/platform');
+    const create = page.getByRole('link', { name: 'Create New Application' });
+    const status = page.locator('[data-build-status-bar]');
+    await create.scrollIntoViewIfNeeded();
+    await expect(create).toBeVisible();
+    await status.scrollIntoViewIfNeeded();
+    await expect(status).toBeVisible();
+    await expect(page.getByRole('list', { name: 'One Platform destinations' }).getByRole('link', { name: /Control/ })).toBeVisible();
+  });
+
+  test('short desktop and reference viewports keep Control, Create and status reachable without overlap', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 720 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/build/platform');
+      const control = page.getByRole('link', { name: /Control/ });
+      const create = page.getByRole('link', { name: 'Create New Application' });
+      const status = page.locator('[data-build-status-bar]');
+      await control.scrollIntoViewIfNeeded();
+      await expect(control).toBeVisible();
+      await create.scrollIntoViewIfNeeded();
+      await expect(create).toBeVisible();
+      const geometry = await page.evaluate(() => {
+        const get = (selector: string) => {
+          const rect = document.querySelector(selector)!.getBoundingClientRect();
+          return { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, height: rect.height };
+        };
+        return {
+          scene: get('[data-scene="one-platform"]'),
+          create: get('a[href="/build#workspace"]'),
+          status: get('[data-build-status-bar]'),
+          scrollHeight: document.documentElement.scrollHeight,
+          viewportHeight: window.innerHeight,
+          horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(geometry.create.height).toBeGreaterThan(0);
+      expect(geometry.status.top).toBeGreaterThanOrEqual(geometry.create.bottom - 1);
+      expect(geometry.scene.bottom).toBeGreaterThanOrEqual(geometry.status.bottom - 1);
+      expect(geometry.scrollHeight).toBeGreaterThanOrEqual(geometry.scene.bottom - 1);
+      expect(geometry.horizontalOverflow).toBeLessThanOrEqual(1);
+      if (viewport.width > 1120 && viewport.height <= 960) {
+        expect(geometry.scrollHeight).toBeGreaterThan(viewport.height);
+      }
+      await expect(status).toBeVisible();
+      if (viewport.width === 1280) {
+        await create.click();
+        await expect(page).toHaveURL(/\/build#workspace$/);
+      }
+    }
   });
 });
 
@@ -65,9 +128,10 @@ test.describe('Build landing hero', () => {
     // Four destination surfaces exist and link to real routes
     await expect(page.getByRole('navigation', { name: 'Build destinations' })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
-    await expect(page.getByRole('link', { name: 'Models' })).toHaveAttribute('href', '/build/ai/models');
-    await expect(page.getByRole('link', { name: 'Deployments' })).toHaveAttribute('href', '/build/deployments');
+    const destinations = page.getByRole('navigation', { name: 'Build destinations' });
+    await expect(destinations.getByRole('link', { name: 'Providers', exact: true })).toHaveAttribute('href', '/build/providers');
+    await expect(destinations.getByRole('link', { name: 'Models', exact: true })).toHaveAttribute('href', '/build/ai/models');
+    await expect(destinations.getByRole('link', { name: 'Deployments', exact: true })).toHaveAttribute('href', '/build/deployments');
 
     // Vapor wisps present
     await expect(page.locator('[data-wisp]').first()).toBeVisible();

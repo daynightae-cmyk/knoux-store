@@ -12,6 +12,9 @@ test.describe('Operations Command Center (Services) reference fidelity', () => {
     // Registry panel with honest count
     await expect(page.getByRole('complementary', { name: 'Service registry' })).toBeVisible();
     await expect(page.getByText('published services')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Operations command center' })).toBeVisible();
+    await expect(page.getByText('NO INCIDENT DATA')).toBeVisible();
+    await expect(page.getByText('No automation controls are connected')).toBeVisible();
 
     // View tabs
     await expect(page.getByRole('tab', { name: 'Overview' })).toBeVisible();
