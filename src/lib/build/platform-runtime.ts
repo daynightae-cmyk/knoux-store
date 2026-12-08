@@ -193,6 +193,11 @@ export function aggregateReading(
   return { reading, available, total };
 }
 
+/** The one sentence every refused surface quotes; it is stated once, in the
+ *  session pill, instead of being repeated inside eight cards. */
+export const REFUSED_NOTICE =
+  'Sign in with a KNOuX Build account to read the workspace. Nothing is inferred while the reading is withheld.';
+
 function doorDetail(
   base: (typeof DOORS)[number],
   capabilities: Partial<Record<BuildCapability, CapabilityStatus>>,
@@ -201,7 +206,9 @@ function doorDetail(
 ): string {
   switch (reading) {
     case 'refused':
-      return 'Sign in with a KNOuX Build account to read the workspace. Nothing is inferred while the reading is withheld.';
+      // The access refusal is named once in the session pill; each door still
+      // states the exact capability it would read, never a fabricated count.
+      return `Needs ${labelList(base.requires)}.`;
     case 'unmeasured':
       return 'The workspace reading has not arrived in this session yet. This card shows no assumed value.';
     case 'measured':

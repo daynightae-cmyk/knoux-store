@@ -14,10 +14,10 @@
 import Link from 'next/link';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { currentWorkspaceVerificationChecks, currentBuildReceipt } from './verification-results';
-import { platformRuntime } from '@/lib/build/platform-runtime';
+import { platformRuntime, REFUSED_NOTICE } from '@/lib/build/platform-runtime';
 import { ParticleMark } from '@/components/brand/ParticleMark';
-import { DevStatus } from './DevUI';
 import { BuildStatusBar } from './BuildCommandRails';
+import { buildCommandCards } from './build-command-facts';
 import { BuildStarfield } from './BuildStarfield';
 import s from './one-platform.module.css';
 
@@ -41,6 +41,17 @@ const NODES: ReadonlyArray<readonly [number, number]> = [
   [452, 528], [948, 528], [700, 66], [700, 556],
   [340, 330], [1060, 330],
 ];
+
+/* One short word per door, so the card carries the measured state without a
+   paragraph. These are the platform readings, not new claims. */
+const STATE_LABELS = {
+  measured: 'MEASURED',
+  refused: 'SIGN-IN',
+  blocked: 'BLOCKED',
+  unconfigured: 'SETUP',
+  'not-run': 'NOT RUN',
+  unmeasured: 'UNMEASURED',
+} as const;
 
 /* A deterministic sky, so server and client paint the same stars. */
 const STARS = Array.from({ length: 58 }, (_, index) => ({
@@ -73,12 +84,26 @@ const WISPS = [
 
 export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?: () => void; registryCount?: number }> = {}) {
   const { state } = useBuildWorkspace();
+  const refused = state.access === 'refused';
   const services = platformRuntime(state);
   const buildReceipt = currentBuildReceipt(currentWorkspaceVerificationChecks(state), state.verification?.capturedAt);
   const serviceMap = new Map(services.map((svc) => [svc.door, svc]));
+  /* The reference's side panels are the workspace's own facts: the project
+     card and the pipeline card are the same rows the Build landing rails
+     read, so the hub can never disagree with the surface it opens. */
+  const commandMap = new Map(buildCommandCards(state, { registryCount }).map((card) => [card.id, card]));
+  const projectRows = (commandMap.get('project')?.rows ?? []).filter((row) =>
+    ['Name', 'Branch', 'HEAD', 'Working tree'].includes(row.label),
+  );
+  const pipelineRows = (commandMap.get('pipeline')?.rows ?? []).filter((row) =>
+    ['Stage', 'Plan', 'Route', 'Verification'].includes(row.label),
+  );
   const core = (
     <>
+      <span className={s.coreAura} aria-hidden="true" />
+      <span className={s.coreIris} aria-hidden="true" />
       <ParticleMark patternId="one-platform-mark" className={s.mark} dense />
+      <span className={s.coreSheen} aria-hidden="true" />
       <span className={s.coreLabel}>KNOuX <small>STORE</small></span>
     </>
   );
@@ -101,19 +126,54 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
         <p className={s.brand}><i aria-hidden="true" /> KNOuX <span>BUILD</span></p>
         <h1 className={s.title}>One Platform</h1>
         <p className={s.lede}>Services <b aria-hidden="true">•</b> Apps <b aria-hidden="true">•</b> Intelligence <b aria-hidden="true">•</b> Control</p>
-        <div className={s.measurements}>
-          <aside className={`${s.sidePanel} ${s.platformStatus}`} aria-label="Platform status">
-            <strong>Platform Status</strong>
-            {services.slice(0, 4).map((service) => <span key={service.door}><i aria-hidden="true" />{service.door}<b>{service.value ?? 'NOT MEASURED'}</b></span>)}
-          </aside>
-          <aside className={`${s.sidePanel} ${s.runtimeStatus}`} aria-label="Runtime monitor">
-            <strong>Runtime Monitor</strong>
-            <span>CPU<b>NOT MEASURED</b></span><span>RAM<b>NOT MEASURED</b></span>
-            <span>Build<b>{!buildReceipt ? 'NOT RUN' : buildReceipt.status === 'pass' ? 'MEASURED' : 'MEASURED · FAILURE'}</b></span>
-            <span>Deploy<b>UNVERIFIED</b></span>
-          </aside>
-        </div>
+        {refused ? (
+          <span className={s.sessionPill} role="note" aria-label={REFUSED_NOTICE}>
+            <i aria-hidden="true" /> Signed out · live readings withheld
+          </span>
+        ) : (
+          <span className={s.flourish} aria-hidden="true"><i /></span>
+        )}
         <div className={s.field}>
+          {/* The reference floats four glass panels over the scene: platform
+              status and the active project on the left, the runtime monitor
+              and the pipeline on the right. */}
+          <div className={s.measurements}>
+            <div className={s.panelStack}>
+              <aside className={s.sidePanel} aria-label="Platform status">
+                <strong>Platform Status <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
+                {services.slice(0, 4).map((service) => (
+                  <span key={service.door} data-reading={service.reading}>
+                    <i aria-hidden="true" />{service.door}<b>{service.value ?? 'NOT MEASURED'}</b>
+                  </span>
+                ))}
+              </aside>
+              <aside className={s.sidePanel} aria-label="Active project">
+                <strong>Active Project <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
+                {projectRows.map((row) => (
+                  <span key={row.label} className={s.plainRow}>
+                    {row.label}<b>{row.value}</b>
+                  </span>
+                ))}
+              </aside>
+            </div>
+            <div className={s.panelStack}>
+              <aside className={s.sidePanel} aria-label="Runtime monitor">
+                <strong>Runtime Monitor <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
+                <span data-reading="unmeasured">CPU<b>NOT MEASURED</b></span><span data-reading="unmeasured">RAM<b>NOT MEASURED</b></span>
+                <span data-reading={!buildReceipt ? 'not-run' : buildReceipt.status === 'pass' ? 'measured' : 'blocked'}>Build<b>{!buildReceipt ? 'NOT RUN' : buildReceipt.status === 'pass' ? 'MEASURED' : 'MEASURED · FAILURE'}</b></span>
+                <span data-reading="unmeasured">Deploy<b>UNVERIFIED</b></span>
+              </aside>
+              <aside className={s.sidePanel} aria-label="Build pipeline">
+                <strong>Build Pipeline <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
+                {pipelineRows.map((row) => (
+                  <span key={row.label} className={s.plainRow}>
+                    {row.label}<b>{row.value}</b>
+                  </span>
+                ))}
+              </aside>
+            </div>
+          </div>
+          <span className={s.beam} aria-hidden="true" />
           <svg className={s.orbits} data-orbits="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="#bb8ef2" strokeWidth="1">
               <ellipse data-ring="outer" cx="700" cy="310" rx="760" ry="292" opacity=".12" transform="rotate(2 700 310)" />
@@ -150,29 +210,70 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
               {core}
             </Link>
           )}
+          {/* The reference's rings pass in FRONT of the planet on the lower
+              arc. Drawn separately so the core stays a real control. */}
+          <svg className={s.orbitFront} data-orbit-front="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="one-front-a" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#8b5cf6" stopOpacity="0" />
+                <stop offset=".22" stopColor="#c9a2ff" stopOpacity=".85" />
+                <stop offset=".5" stopColor="#f5ecff" stopOpacity=".95" />
+                <stop offset=".78" stopColor="#c9a2ff" stopOpacity=".85" />
+                <stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="one-front-b" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#a855f7" stopOpacity="0" />
+                <stop offset=".3" stopColor="#e9d5ff" stopOpacity=".55" />
+                <stop offset=".5" stopColor="#ffffff" stopOpacity=".8" />
+                <stop offset=".7" stopColor="#e9d5ff" stopOpacity=".55" />
+                <stop offset="1" stopColor="#a855f7" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M96 318 Q700 622 1304 318" fill="none" stroke="url(#one-front-a)" strokeWidth="1.4" />
+            <path d="M214 300 Q700 506 1186 300" fill="none" stroke="url(#one-front-b)" strokeWidth="1" opacity=".6" />
+          </svg>
           <ul className={s.cards} aria-label="One Platform destinations">
             {CARDS.map((card) => {
               const svc = serviceMap.get(card.id);
               const value = svc?.value;
+              const reading = svc?.reading ?? 'unmeasured';
               const detail = svc?.detail ?? 'The workspace reading has not arrived in this session yet.';
               return (
                 <li key={card.id} className={s[card.id]} data-card="">
-                  <Link href={card.href} className={s.card}>
+                  <Link href={card.href} className={s.card} data-reading={reading}>
+                    {/* The reference draws every destination as a lit glass
+                        sphere over a name plate. */}
                     <span className={s.tile} aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill={'solid' in card ? 'currentColor' : 'none'} fillRule="evenodd" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={card.icon} /></svg>
                     </span>
-                    <span className={s.cardText}>
+                    <span className={s.cardPill}>
                       <strong>{card.title}</strong>
-                      <small>{card.body}</small>
-                      {value && <DevStatus label={value} tone={svc?.reading === 'measured' ? 'ok' : svc?.reading === 'unmeasured' ? 'none' : 'warn'} />}
+                      <span className={s.cardState} data-reading={reading}>{STATE_LABELS[reading]}</span>
                     </span>
-                    <span className={s.cardDetail} data-card-detail="" title={detail}>{detail.length > 160 ? `${detail.slice(0, 160)}…` : detail}</span>
+                    <span className={s.cardCaption}>
+                      <small>{card.body}</small>
+                      <span className={s.cardDetail} data-card-detail="" title={detail}>
+                        {value && <b className={s.cardCount}>{value}</b>}
+                        {detail.length > 120 ? `${detail.slice(0, 120)}…` : detail}
+                      </span>
+                    </span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <Link href="/build#workspace" className={s.createCta}>Create New Application <span aria-hidden="true">→</span></Link>
+          {/* The reference stands the entry action on a lit dais under the
+              planet, with the horizon behind it. */}
+          <div className={s.dais} aria-hidden="true">
+            <span className={s.daisRim} />
+            <span className={s.daisGlow} />
+          </div>
+          <Link href="/build#workspace" className={s.createCta}>
+            <span className={s.ctaIcon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2Z M4 7.2l8 4.3 8-4.3M12 11.5V21" /></svg>
+            </span>
+            Create New Application <span className={s.ctaArrow} aria-hidden="true">→</span>
+          </Link>
           <p className={s.fieldNote} aria-hidden="true">Select a destination to enter</p>
         </div>
         <div className={s.limb} data-limb="" aria-hidden="true">

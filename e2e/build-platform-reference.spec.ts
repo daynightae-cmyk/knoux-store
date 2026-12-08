@@ -41,9 +41,18 @@ test.describe('One Platform reference fidelity', () => {
 
   test('shows honest NOT MEASURED state when no workspace reading exists', async ({ page }) => {
     await page.goto('/build/platform');
-    // Without a signed-in workspace, card details state the authentication
-    // gate instead of implying a live measurement.
-    await expect(page.locator('[data-card-detail]').first()).toContainText('Sign in with a KNOuX Build account');
+    // The authentication gate is stated once as a visible session note, and
+    // every door is marked refused instead of implying a live measurement.
+    await expect(page.getByRole('note', { name: /Sign in with a KNOuX Build account/ })).toBeVisible();
+    const doors = page.locator('[data-card] a[data-reading]');
+    await expect(doors).toHaveCount(8);
+    await expect(doors.first()).toHaveAttribute('data-reading', 'refused');
+    await expect(page.locator('[data-card-detail]').first()).toContainText('Needs project read and file listing.');
+    const details = await page.locator('[data-card-detail]').allTextContents();
+    expect(details).toHaveLength(8);
+    expect(details.every((detail) => detail.startsWith('Needs '))).toBe(true);
+    // A refused read cannot print a capability count.
+    await expect(page.locator('[data-card-detail] b')).toHaveCount(0);
   });
 
   test('no horizontal overflow at 390px', async ({ page }) => {
