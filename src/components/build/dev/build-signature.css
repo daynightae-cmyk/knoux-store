@@ -140,11 +140,13 @@
   transition: transform .5s var(--kn-spring), height .5s var(--kn-spring), opacity .3s ease;
   pointer-events: none;
 }
-/* The capsule's energy bead, riding the seam at the stage edge. */
+/* The capsule's energy bead rides its inner seam. Keeping the ornament inside
+   the navigation box preserves the glow without creating horizontal scroll
+   overflow in the drawer or in the denser operational surfaces. */
 .dev-cinematic .dev-sidebar nav::after {
   content: '';
   position: absolute;
-  inset-inline-end: -15px;
+  inset-inline-end: 2px;
   top: 0;
   width: 3px;
   height: calc(var(--rail-h, 48px) * .5);
@@ -578,7 +580,6 @@ html[data-build-boot='armed'] .dev-boot {
    6. Compact and still hosts
    ------------------------------------------------------------------------ */
 @media (max-width: 1024px) {
-  .dev-cinematic .dev-sidebar nav::after { inset-inline-end: -19px; }
   .dev-boot__meta { letter-spacing: .18em; }
 }
 @media (max-width: 600px) {
