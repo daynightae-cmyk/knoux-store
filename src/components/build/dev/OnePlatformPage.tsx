@@ -113,6 +113,18 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
         <p className={s.brand}><i aria-hidden="true" /> KNOuX <span>BUILD</span></p>
         <h1 className={s.title}>One Platform</h1>
         <p className={s.lede}>Services <b aria-hidden="true">•</b> Apps <b aria-hidden="true">•</b> Intelligence <b aria-hidden="true">•</b> Control</p>
+        <div className={s.measurements}>
+          <aside className={`${s.sidePanel} ${s.platformStatus}`} aria-label="Platform status">
+            <strong>Platform Status</strong>
+            {services.slice(0, 4).map((service) => <span key={service.door}><i aria-hidden="true" />{service.door}<b>{service.value ?? 'NOT MEASURED'}</b></span>)}
+          </aside>
+          <aside className={`${s.sidePanel} ${s.runtimeStatus}`} aria-label="Runtime monitor">
+            <strong>Runtime Monitor</strong>
+            <span>CPU<b>NOT MEASURED</b></span><span>RAM<b>NOT MEASURED</b></span>
+            <span>Build<b>{state.verification?.checks.length ? 'MEASURED' : 'NOT RUN'}</b></span>
+            <span>Deploy<b>UNVERIFIED</b></span>
+          </aside>
+        </div>
         <div className={s.field}>
           <svg className={s.orbits} data-orbits="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="#bb8ef2" strokeWidth="1">
@@ -172,6 +184,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
               );
             })}
           </ul>
+          <Link href="/build#workspace" className={s.createCta}>Create New Application <span aria-hidden="true">→</span></Link>
           <p className={s.fieldNote} aria-hidden="true">Select a destination to enter</p>
         </div>
         <div className={s.limb} data-limb="" aria-hidden="true">

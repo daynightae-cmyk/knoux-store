@@ -5,6 +5,13 @@
    destination is a real route and every product value comes from the
    verified registry — nothing here invents runtime state. */
 .page { --hub-glow: #a572e665; min-width: 0; }
+.createBand { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 24px 0; padding: clamp(18px, 3vw, 30px); border: 1px solid #d0a5f65c; border-radius: 24px; background: radial-gradient(ellipse at 85% 50%, #7a45a53b, transparent 45%), linear-gradient(110deg, #241538, #100b1b); box-shadow: inset 0 1px 0 #f5ebff24, 0 16px 34px #03010870; }
+.createBand h2 { margin: 6px 0; color: #f4eaff; font-size: clamp(20px, 2.4vw, 30px); }
+.createBand p { max-width: 64ch; margin: 0; color: #c3b0d7; font-size: 13px; line-height: 1.5; }
+.createBand > a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; flex: none; padding: 0 20px; border: 1px solid #dec0ffad; border-radius: 999px; background: linear-gradient(135deg, #7145a4, #382052); color: #fff; font-weight: 650; text-decoration: none; box-shadow: 0 0 24px #945bd64f, inset 0 1px 0 #fff4; }
+.createBand > a:hover { translate: 0 -2px; border-color: #fff; box-shadow: 0 0 30px #b577f080; }
+.createBand > a:focus-visible { outline: 2px solid #f0ddff; outline-offset: 3px; }
+@media (max-width: 620px) { .createBand { align-items: stretch; flex-direction: column; } .createBand > a { width: 100%; box-sizing: border-box; } }
 
 .masthead { position: relative; margin: 18px 0 8px; }
 .masthead h1 { margin: 10px 0 12px; color: #f7f2fd; font-size: clamp(38px, 4.6vw, 64px); font-weight: 450; letter-spacing: -.035em; line-height: 1.04; }
@@ -86,6 +93,7 @@
 
 .station {
   position: absolute;
+  z-index: 2;
   transform: translate(-50%, -50%);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -149,7 +157,7 @@
   .connectors { display: none; }
   .core { position: static; transform: none; grid-column: 1 / -1; justify-self: center; width: 172px; margin-bottom: 6px; }
   :global([dir='rtl']) .core { transform: none; }
-  .station { position: static; transform: none; width: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
+  .station { position: static; z-index: 2; transform: none; width: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
   :global([dir='rtl']) .station { transform: none; }
   .stationText small { -webkit-line-clamp: unset; display: block; }
   .stationOpen { justify-self: auto; align-self: center; }

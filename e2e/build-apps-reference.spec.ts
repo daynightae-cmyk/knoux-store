@@ -28,10 +28,11 @@ test.describe('Apps orbital hub reference fidelity', () => {
     await expect(page.locator('[data-wisp]').first()).toBeVisible();
   });
 
-  test('station selection opens the product inspector', async ({ page }) => {
+  test('Build station navigates to orchestration and product selection updates the inspector', async ({ page }) => {
     await page.goto('/build/apps');
-    await page.locator('[data-station="build"]').click();
-    await expect(page.getByRole('heading', { level: 2, name: /Product inspector/ })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Workspace tools' }).locator('[data-station="build"]').first()).toHaveAttribute('href', '/build/pipeline');
+    await page.getByRole('button', { name: /KNOuX Forge/ }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'KNOuX Forge' })).toBeVisible();
   });
 
   test('orbit pauses under reduced motion', async ({ page }) => {

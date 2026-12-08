@@ -53,6 +53,18 @@ test.describe('One Platform reference fidelity', () => {
     const contentOverflow = await page.locator('#main-content').evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(contentOverflow).toBeLessThanOrEqual(1);
   });
+
+  test('narrow screens can scroll through every destination to the create action and status', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/build/platform');
+    const create = page.getByRole('link', { name: 'Create New Application' });
+    const status = page.locator('[data-build-status-bar]');
+    await create.scrollIntoViewIfNeeded();
+    await expect(create).toBeVisible();
+    await status.scrollIntoViewIfNeeded();
+    await expect(status).toBeVisible();
+    await expect(page.getByRole('list', { name: 'One Platform destinations' }).getByRole('link', { name: /Control/ })).toBeVisible();
+  });
 });
 
 test.describe('Build landing hero', () => {

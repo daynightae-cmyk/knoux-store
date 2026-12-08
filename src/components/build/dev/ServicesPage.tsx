@@ -113,6 +113,19 @@ export function ServicesPage() {
         </aside>
       </div>
 
+      <section className={styles.operationsDeck} aria-label="Operations command center">
+        <header><span className="dev-mini-label">10 · OPERATIONS COMMAND CENTER</span><h2>Service Operations</h2><p>مركز تشغيل الخدمات — بيانات الحالة تعرض ما تم قياسه فقط.</p></header>
+        <div className={styles.operationsMetrics}>
+          <article><span>Registry count</span><strong>{webSystems.length}</strong><small>Published records</small></article>
+          <article><span>Runtime health</span><strong>{runtimeOnline ? 'RUNNING' : 'NOT MEASURED'}</strong><small>{runtimeOnline ? 'Workspace runtime reports active' : 'No live health reading'}</small></article>
+          <article><span>Incidents</span><strong>NO INCIDENT DATA</strong><small>Incident feed is not connected</small></article>
+          <article><span>Automation</span><strong>UNAVAILABLE</strong><small>No automation controls are connected</small></article>
+        </div>
+        <div className={styles.operationsModules} aria-label="Operational modules">
+          {['Security monitoring', 'Performance analytics', 'Maintenance controls', 'Operational modules', 'Alert stream', 'Service status'].map((module) => <article key={module}><strong>{module}</strong><span>{module === 'Service status' ? `${webSystems.length} published records` : 'NOT MEASURED'}</span></article>)}
+        </div>
+      </section>
+
       <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${view}`}>
         {view === 'overview' || view === 'catalog' ? (
           <>

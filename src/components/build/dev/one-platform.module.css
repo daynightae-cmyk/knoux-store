@@ -27,7 +27,12 @@
 /* Below the wide constellation breakpoint the shell keeps its compact
    header, so the scene gives it that height. */
 @media (max-width: 1120px) {
-  .scene { height: auto; min-height: calc(100dvh - 60px); }
+  .scene { height: auto; min-height: calc(100dvh - 60px); overflow-x: clip; overflow-y: visible; }
+  :global(html:has(.dev-shell--platform)), :global(body:has(.dev-shell--platform)) { overflow-x: hidden; overflow-y: auto; }
+  :global(.dev-cinematic.dev-shell--platform) { height: auto; min-height: 100dvh; overflow: visible; }
+  :global(.dev-cinematic.dev-shell--platform .dev-shell__grid) { height: auto; min-height: 0; }
+  :global(.dev-cinematic.dev-shell--platform .dev-shell__stage) { height: auto; min-height: calc(100dvh - 76px); overflow: visible; }
+  .scene > :global(footer[data-build-status-bar]) { position: static; left: auto; bottom: auto; transform: none; width: 100%; margin-top: 18px; }
 }
 
 /* --------------------------------------------------------------- sky ---- */
@@ -109,6 +114,7 @@
   text-transform: uppercase;
 }
 .lede b { color: #b79be0; padding: 0 14px; font-weight: 400; }
+.measurements { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; width: min(1380px, 100%); margin-top: 14px; }
 
 /* Visible navigation for the constellation page: the shell chrome is hidden
    while this scene is on screen, so the landmark lives here. A glass pill
@@ -149,6 +155,16 @@
 /* The constellation occupies the remaining scene height; card coordinates
    below are percentages measured against reference 82227. */
 .field { position: relative; z-index: 1; width: min(1380px, 100%); flex: 1; min-height: 520px; margin-top: 16px; }
+.sidePanel { position: relative; z-index: 4; display: grid; gap: 9px; width: clamp(205px, 17vw, 250px); padding: 15px; border: 1px solid #d2a9fb70; border-radius: 19px; background: linear-gradient(145deg, #251638ed, #0c0916f2); box-shadow: inset 0 1px 0 #fff3, 0 12px 32px #02010888, 0 0 24px #a855f733; text-align: start; color: #f3eaff; }
+.platformStatus { left: 0; }
+.runtimeStatus { right: 0; }
+.sidePanel > strong { padding-bottom: 6px; border-bottom: 1px solid #c8a1e84a; font-size: 13px; }
+.sidePanel > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #dfd0ef; font-size: 11px; }
+.sidePanel > span i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #b896dc; box-shadow: 0 0 8px #b896dc; }
+.sidePanel > span b { color: #c4a6e6; font: 9px var(--font-mono, monospace); text-align: end; }
+.createCta { position: absolute; z-index: 5; left: 50%; bottom: -6%; translate: -50% 0; display: inline-flex; align-items: center; gap: 18px; padding: 15px 30px; border: 1px solid #e4cbff; border-radius: 999px; background: linear-gradient(100deg, #3f2167, #170e2c); box-shadow: 0 0 30px #a855f777, inset 0 1px 0 #fff5; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.createCta:hover { translate: -50% -2px; box-shadow: 0 0 42px #b577f099, inset 0 1px 0 #fff6; }
+.createCta:focus-visible { outline: 2px solid #f0ddff; outline-offset: 4px; }
 .orbits { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 3px rgba(157, 104, 230, .55)); }
 .core {
   position: absolute;
@@ -267,7 +283,7 @@
 .docs { right: 2%; top: 38%; }
 .services { left: 9%; top: 64%; }
 .deployments { right: 9%; top: 64%; }
-.control { left: 50%; top: 80%; translate: -50% 0; }
+.control { left: 50%; top: 70%; translate: -50% 0; }
 
 .fieldNote {
   display: none;
@@ -461,6 +477,9 @@
   .title { font-size: clamp(38px, 5.4vw, 56px); margin-top: 8px; }
   .lede { margin-top: 10px; font-size: 10.5px; }
   .field { min-height: 0; display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
+  .measurements { align-items: stretch; flex-direction: column; width: min(100%, 520px); margin-top: 12px; }
+  .sidePanel { position: relative; inset: auto; width: 100%; box-sizing: border-box; margin-top: 0; }
+  .createCta { position: relative; left: auto; bottom: auto; translate: none; margin-top: 18px; max-width: 100%; box-sizing: border-box; white-space: normal; justify-content: center; }
   .orbits { inset: 0; opacity: .8; }
   .core { position: relative; left: auto; top: auto; translate: none; animation: none; width: clamp(170px, 20vw, 200px); flex: none; }
   .cards {

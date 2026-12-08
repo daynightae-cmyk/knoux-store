@@ -145,6 +145,7 @@ export function DevWorkspaceShell({
   }, [navOpen]);
 
   const landing = pathname === '/build' || pathname === '/build/platform';
+  const platform = pathname === '/build/platform';
   // Reference breadcrumb: operational surfaces read `KNOUX / ENGINEERING
   // ENVIRONMENT`; the router keeps its own `KN / DEV` crumb. The active page
   // label stays in the top bar's mini-label, so it is not repeated here.
@@ -154,7 +155,7 @@ export function DevWorkspaceShell({
   // behind the constellation. The mark stays mounted (its own loop reports the
   // pause) rather than being removed, so nothing else in the shell changes shape.
   const constellation = pathname === '/build/providers';
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}`}>
+  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is
