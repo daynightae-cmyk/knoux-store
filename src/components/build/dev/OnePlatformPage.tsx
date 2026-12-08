@@ -13,6 +13,7 @@
  */
 import Link from 'next/link';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { currentWorkspaceVerificationChecks, currentBuildReceipt } from './verification-results';
 import { platformRuntime } from '@/lib/build/platform-runtime';
 import { ParticleMark } from '@/components/brand/ParticleMark';
 import { DevStatus } from './DevUI';
@@ -73,6 +74,7 @@ const WISPS = [
 export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?: () => void; registryCount?: number }> = {}) {
   const { state } = useBuildWorkspace();
   const services = platformRuntime(state);
+  const buildReceipt = currentBuildReceipt(currentWorkspaceVerificationChecks(state), state.verification?.capturedAt);
   const serviceMap = new Map(services.map((svc) => [svc.door, svc]));
   const core = (
     <>
@@ -107,7 +109,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
           <aside className={`${s.sidePanel} ${s.runtimeStatus}`} aria-label="Runtime monitor">
             <strong>Runtime Monitor</strong>
             <span>CPU<b>NOT MEASURED</b></span><span>RAM<b>NOT MEASURED</b></span>
-            <span>Build<b>{state.verification?.checks.length ? 'MEASURED' : 'NOT RUN'}</b></span>
+            <span>Build<b>{!buildReceipt ? 'NOT RUN' : buildReceipt.status === 'pass' ? 'MEASURED' : 'MEASURED · FAILURE'}</b></span>
             <span>Deploy<b>UNVERIFIED</b></span>
           </aside>
         </div>

@@ -555,3 +555,16 @@
   .topNav { gap: 3px; }
   .topNav a { padding: 6px 7px; font-size: 8px; letter-spacing: .08em; }
 }
+
+/* Short wide screens keep the orbital composition at its reference scale and
+   let the page grow instead of cropping. This block is last on purpose: it
+   overrides the base .field flex sizing, which the earlier short-height rule
+   lost to source order. 570px keeps the Control card inside the 900px
+   reference fold; the CTA hangs 44px below the field so it clears that card,
+   and the status rail follows in flow 60px after the field. */
+@media (min-width: 1121px) and (max-height: 960px) {
+  .scene { height: auto; min-height: 100dvh; overflow: visible; padding-bottom: 40px; }
+  .field { flex: none; height: 570px; min-height: 570px; }
+  .createCta { bottom: -44px; }
+  .scene > :global(footer[data-build-status-bar]) { position: static; left: auto; bottom: auto; transform: none; width: 100%; margin-top: 60px; }
+}

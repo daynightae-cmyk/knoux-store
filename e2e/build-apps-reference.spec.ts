@@ -5,27 +5,38 @@ test.describe('Apps orbital hub reference fidelity', () => {
     await page.goto('/build/apps');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Application Hub');
 
-    // Orbital stage with core + stations
-    await expect(page.getByRole('navigation', { name: 'Workspace tools' })).toBeVisible();
-    await expect(page.locator('[data-core]')).toBeVisible();
-    await expect(page.getByText('KNOUX APPS')).toBeVisible();
+    /*
+     * Orbital stage with core + stations.
+     *
+     * Every hub locator is scoped to the hub's own navigation. React can keep
+     * an offscreen copy of the route mounted for a few frames during a
+     * transition on a slow device; that copy is out of the accessibility tree
+     * (the failure-time accessibility snapshot contains one navigation), but a
+     * raw attribute locator still counts it, which is what turned this into a
+     * strict-mode failure in CI. The subject of the test is the visible hub's
+     * composition, so the visible hub is what it queries.
+     */
+    const hub = page.getByRole('navigation', { name: 'Workspace tools' });
+    await expect(hub).toBeVisible();
+    await expect(hub.locator('[data-core]')).toBeVisible();
+    await expect(hub.getByText('KNOUX APPS')).toBeVisible();
 
     // Eight build-tool stations
-    await expect(page.getByRole('link', { name: 'AI Command Center' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Model Discovery' })).toBeVisible();
-    await expect(page.locator('[data-station="model routing"]')).toBeVisible();
-    await expect(page.locator('[data-station="providers"]')).toBeVisible();
-    await expect(page.locator('[data-station="docs & knowledge"]')).toBeVisible();
-    await expect(page.locator('[data-station="engineering"]')).toBeVisible();
-    await expect(page.locator('[data-station="build"]')).toBeVisible();
-    await expect(page.locator('[data-station="settings"]')).toBeVisible();
+    await expect(hub.getByRole('link', { name: 'AI Command Center' })).toBeVisible();
+    await expect(hub.getByRole('link', { name: 'Model Discovery' })).toBeVisible();
+    await expect(hub.locator('[data-station="model routing"]')).toBeVisible();
+    await expect(hub.locator('[data-station="providers"]')).toBeVisible();
+    await expect(hub.locator('[data-station="docs & knowledge"]')).toBeVisible();
+    await expect(hub.locator('[data-station="engineering"]')).toBeVisible();
+    await expect(hub.locator('[data-station="build"]')).toBeVisible();
+    await expect(hub.locator('[data-station="settings"]')).toBeVisible();
 
     // Orbit rotates under normal motion
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await expect(page.locator('[data-connectors]')).toHaveCSS('animation-name', /hubOrbitRotate/);
+    await expect(hub.locator('[data-connectors]')).toHaveCSS('animation-name', /hubOrbitRotate/);
 
     // Vapor wisps present
-    await expect(page.locator('[data-wisp]').first()).toBeVisible();
+    await expect(hub.locator('[data-wisp]').first()).toBeVisible();
   });
 
   test('Build station navigates to orchestration and product selection updates the inspector', async ({ page }) => {

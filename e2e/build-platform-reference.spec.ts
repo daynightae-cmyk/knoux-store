@@ -66,6 +66,47 @@ test.describe('One Platform reference fidelity', () => {
     await expect(status).toBeVisible();
     await expect(page.getByRole('list', { name: 'One Platform destinations' }).getByRole('link', { name: /Control/ })).toBeVisible();
   });
+
+  test('short desktop and reference viewports keep Control, Create and status reachable without overlap', async ({ page }) => {
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 1440, height: 720 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/build/platform');
+      const control = page.getByRole('link', { name: /Control/ });
+      const create = page.getByRole('link', { name: 'Create New Application' });
+      const status = page.locator('[data-build-status-bar]');
+      await control.scrollIntoViewIfNeeded();
+      await expect(control).toBeVisible();
+      await create.scrollIntoViewIfNeeded();
+      await expect(create).toBeVisible();
+      const geometry = await page.evaluate(() => {
+        const get = (selector: string) => {
+          const rect = document.querySelector(selector)!.getBoundingClientRect();
+          return { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, height: rect.height };
+        };
+        return {
+          scene: get('[data-scene="one-platform"]'),
+          create: get('a[href="/build#workspace"]'),
+          status: get('[data-build-status-bar]'),
+          scrollHeight: document.documentElement.scrollHeight,
+          viewportHeight: window.innerHeight,
+          horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect(geometry.create.height).toBeGreaterThan(0);
+      expect(geometry.status.top).toBeGreaterThanOrEqual(geometry.create.bottom - 1);
+      expect(geometry.scene.bottom).toBeGreaterThanOrEqual(geometry.status.bottom - 1);
+      expect(geometry.scrollHeight).toBeGreaterThanOrEqual(geometry.scene.bottom - 1);
+      expect(geometry.horizontalOverflow).toBeLessThanOrEqual(1);
+      if (viewport.width > 1120 && viewport.height <= 960) {
+        expect(geometry.scrollHeight).toBeGreaterThan(viewport.height);
+      }
+      await expect(status).toBeVisible();
+      if (viewport.width === 1280) {
+        await create.click();
+        await expect(page).toHaveURL(/\/build#workspace$/);
+      }
+    }
+  });
 });
 
 test.describe('Build landing hero', () => {

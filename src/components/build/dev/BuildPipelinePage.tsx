@@ -19,7 +19,7 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
 import { useWorkspaceVerification } from './useWorkspaceVerification';
 import { workspaceFacts } from './workspace-facts';
-import { currentWorkspaceVerificationChecks } from './verification-results';
+import { currentWorkspaceVerificationChecks, releaseReadiness } from './verification-results';
 import styles from './build-orchestration.module.css';
 import operational from './operational-v3.module.css';
 
@@ -99,8 +99,9 @@ export function BuildPipelinePage() {
   const facts = workspaceFacts(state);
   const engineering = state.engineering;
   const currentChecks = currentWorkspaceVerificationChecks(state);
-  const measuredChecks = !state.projectRef && state.git?.headSha && state.verification?.headSha === state.git.headSha ? state.verification.checks : [];
+  const measuredChecks = currentChecks;
   const byId = new Map(currentChecks.map((check) => [check.id, check]));
+  const readiness = releaseReadiness(currentChecks, state.verification?.capturedAt);
   const reduced = state.preferences.motion === 'reduced';
 
   const checkState = (id: string): StationState => running === id ? 'running' : byId.get(id)?.status === 'pass' ? 'pass' : byId.get(id)?.status === 'fail' || byId.get(id)?.status === 'blocked' ? 'blocked' : 'pending';
@@ -159,10 +160,10 @@ export function BuildPipelinePage() {
               ['Prepare & Resolve', 'Request'],
               ['Build & Compile', 'Build'],
               ['Test & Validate', 'Test'],
-              ['Package & Sign', 'Preview'],
+              ['Package & Sign', null],
               ['Deploy & Release', 'Deploy'],
             ].map(([label, station]) => {
-              const item = stations.find((candidate) => candidate.label === station);
+              const item = station ? stations.find((candidate) => candidate.label === station) : undefined;
               return <li key={label} data-state={item?.state ?? 'pending'}><strong>{label}</strong><span>{item?.evidence ?? 'NOT MEASURED'}</span></li>;
             })}
           </ol>
@@ -176,15 +177,12 @@ export function BuildPipelinePage() {
         <aside className={styles.checkpointRail} aria-label="Validation checkpoints">
           <h2>Validation Checkpoints</h2>
           {[
-            { label: 'Code Quality', check: 'lint' },
-            { label: 'Tests & Coverage', check: 'test' },
-            { label: 'Security Scan' },
-            { label: 'Dependency Integrity' },
-            { label: 'Release Readiness', check: 'build' },
-          ].map(({ label, check }) => {
-            const evidence = check ? byId.get(check) : undefined;
-            return <div key={label}><strong>{label}</strong><span>{evidence?.status.toUpperCase() ?? 'NOT RUN'}</span></div>;
-          })}
+            { label: 'Code Quality', status: byId.get('lint')?.status.toUpperCase() ?? 'NOT RUN' },
+            { label: 'Tests & Coverage', status: byId.get('test')?.status.toUpperCase() ?? 'NOT RUN' },
+            { label: 'Security Scan', status: 'NOT RUN' },
+            { label: 'Dependency Integrity', status: 'NOT RUN' },
+            { label: readiness.label, status: readiness.status },
+          ].map(({ label, status }) => <div key={label}><strong>{label}</strong><span>{status}</span></div>)}
           <h2>Deployment Paths</h2>
           {['Production', 'Staging', 'Development'].map((path) => <label key={path}><input type="radio" name="deployment-path" value={path.toLowerCase()} checked={deploymentPath === path.toLowerCase()} onChange={() => setDeploymentPath(path.toLowerCase())} />{path}<span>UNVERIFIED</span></label>)}
           <small className={styles.pathNote}>Selection only · deployment is not connected.</small>
