@@ -14,7 +14,7 @@ test('Build hub links to the real platform and preserves workspace entry in brow
   await expect(page).toHaveURL(/\/build\/platform$/);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.goBack();
-  await hub.getByRole('link', { name: /enter the engineering workspace/ }).click();
+  await hub.getByRole('link', { name: 'Enter engineering workspace' }).click();
   await expect(page).toHaveURL(/\/build#workspace$/);
   const workspace = page.getByRole('region', { name: 'Build workspace' });
   await expect(workspace).toBeFocused();
@@ -59,6 +59,6 @@ test('Build hero is fully static and visible under reduced motion', async ({ pag
   await expect(hub).toBeVisible();
   await expect(hub.locator('a[href="/build/providers"]')).toHaveCSS('opacity', '1');
   await expect(hub.locator('a[href="/build/providers"]')).toHaveCSS('animation-name', 'none');
-  await expect(hub.getByRole('link', { name: /enter the engineering workspace/ })).toHaveCSS('opacity', '1');
+  await expect(hub.getByRole('link', { name: 'Enter engineering workspace' })).toHaveCSS('opacity', '1');
   await expect.poll(() => hub.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
 });
