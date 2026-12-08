@@ -9,6 +9,7 @@ import '@/components/build/dev/dev-connected.css';
 import '@/components/build/dev/engineering-os.css';
 import '@/components/build/dev/visual-v3.css';
 import '@/components/build/dev/landing-v3.css';
+import '@/components/build/dev/build-signature.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,5 +23,25 @@ const shellProjects = softwareProducts.slice(0, 4).map((product) => ({ id: produ
 const registryCount = softwareProducts.length;
 
 export default function BuildLayout({ children }: { children: ReactNode }) {
-  return <BuildStateProvider><DevWorkspaceShell projects={shellProjects} registryCount={registryCount}>{children}</DevWorkspaceShell></BuildStateProvider>;
+  return <BuildStateProvider>
+    {/*
+      Arms the KNOUX arrival before the first paint. This has to be an inline
+      script: if the boot waited for hydration, the platform would paint, then
+      get covered, which is the exact flash a boot exists to prevent.
+      It arms only a fresh `/build` arrival — never a deep link into an
+      operational surface, never a reduced-motion host, and never twice in a
+      tab. A remembered intent also counts as a return visit: the visitor has
+      already entered this workspace here. The overlay itself is rendered by
+      BuildBootSequence and stays display:none without this attribute.
+    */}
+    <script dangerouslySetInnerHTML={{ __html: `(function(){try{
+var path=window.location.pathname.replace(/\\/+$/,'');
+if(path!=='/build')return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(window.sessionStorage.getItem('knoux-build-boot'))return;
+if(window.sessionStorage.getItem('knoux-dev-entry-intent'))return;
+document.documentElement.dataset.buildBoot='armed';
+}catch(e){}})();` }} />
+    <DevWorkspaceShell projects={shellProjects} registryCount={registryCount}>{children}</DevWorkspaceShell>
+  </BuildStateProvider>;
 }
