@@ -27,8 +27,7 @@
     "src/lib/auth/provider.ts",
     "src/lib/supabase/client.ts",
     "src/lib/ai/adapters/vendors.ts",
-    "src/components/build/providers/UniversalProviderEngine.tsx",
-    "src/components/build/dev/BuildWelcomePage.tsx"
+    "src/components/build/providers/UniversalProviderEngine.tsx"
   ],
   "ignoreDependencies": [],
   "ignoreBinaries": [],

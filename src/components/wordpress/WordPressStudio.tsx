@@ -26,9 +26,6 @@ import { PluginIntelligence } from './journeys/PluginIntelligence';
 import { JOURNEYS, type StudioJourney } from './WordPressJourneys';
 import styles from './WordPressStudio.module.css';
 
-export { STUDIO_JOURNEY_COUNT } from './WordPressJourneys';
-export type { StudioJourney } from './WordPressJourneys';
-
 /**
  * WordPress Studio — ten journeys, in the order the work actually happens.
  *
