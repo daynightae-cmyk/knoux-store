@@ -97,13 +97,12 @@
 .brand span { font-size: 11px; font-weight: 400; letter-spacing: .38em; color: #cbb9e6; }
 .title {
   margin: 12px 0 0;
-  font-size: clamp(44px, 5.9vw, 92px);
-  font-weight: 600;
-  letter-spacing: .075em;
-  line-height: 1.02;
-  text-transform: uppercase;
+  font-size: clamp(48px, 6.4vw, 104px);
+  font-weight: 350;
+  letter-spacing: -.028em;
+  line-height: 1;
   color: transparent;
-  background: linear-gradient(180deg, #ffffff 8%, #efe4ff 48%, #b98ff2 100%);
+  background: linear-gradient(180deg, #ffffff 8%, #f3e9ff 48%, #c3a0f5 100%);
   -webkit-background-clip: text;
   background-clip: text;
   filter: drop-shadow(0 8px 34px rgba(168, 85, 247, .38));
@@ -111,11 +110,9 @@
 .lede {
   margin: 14px 0 0;
   color: #d3c3ec;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-size: clamp(11px, 1.15vw, 16px);
-  font-weight: 500;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  font-size: clamp(16px, 1.8vw, 26px);
+  font-weight: 400;
+  letter-spacing: .035em;
 }
 .lede b { color: #b79be0; padding: 0 14px; font-weight: 400; }
 /* The reference separates the subtitle from the field with a hairlined
@@ -142,30 +139,29 @@
   background: linear-gradient(135deg, #fff, #c9a2ff);
   box-shadow: 0 0 14px 2px rgba(216, 180, 254, .85);
 }
-/* The reference carries a single glass pill under the subtitle. This is that
-   slot, used for the one honest session fact instead of a repeated sentence. */
+/* The honest session fact sits in the reference's quiet gap between the
+   subtitle and the ring: one micro line, no second chrome pill. */
 .sessionPill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 14px;
-  padding: 7px 16px 6px;
-  border-radius: 999px;
-  border: 1px solid rgba(216, 180, 254, .45);
-  background: linear-gradient(180deg, rgba(76, 44, 118, .55), rgba(24, 13, 42, .7));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 22px rgba(139, 79, 217, .35);
-  color: #e9dcfb;
-  font: 9px/1.2 ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-weight: 600;
-  letter-spacing: .18em;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: #b7a6d0;
+  font: 9px/1.3 ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-weight: 500;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 .sessionPill i {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: #d8b4fe;
-  box-shadow: 0 0 10px #d8b4fe;
+  background: #c084fc;
+  box-shadow: 0 0 8px #c084fc;
 }
 /* The reference floats its glass panels over the scene: platform status and
    the active project on the left, the runtime monitor and the pipeline on
@@ -191,32 +187,28 @@
 .topNav {
   position: absolute;
   z-index: 3;
-  top: 18px;
-  inset-inline-end: 18px;
+  top: 24px;
+  inset-inline-end: 26px;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
-  max-width: calc(100% - 36px);
+  gap: 4px 18px;
+  max-width: calc(100% - 52px);
 }
 .topNav a {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .18em;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .16em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #e6d9fb;
-  padding: 8px 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(196, 132, 252, .28);
-  background: rgba(22, 13, 40, .55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 4px 18px rgba(5, 2, 12, .35);
-  transition: color 160ms, border-color 160ms, background 160ms, box-shadow 160ms;
+  color: #b9a8d2;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  transition: color 160ms;
 }
-.topNav a:hover { color: #fff; border-color: rgba(216, 180, 254, .65); background: rgba(46, 26, 78, .66); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 18px rgba(168, 85, 247, .35); }
-.topNav a:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
+.topNav a:hover { color: #fff; }
+.topNav a:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 3px; }
 @media (max-width: 760px) {
   .topNav { position: static; justify-content: center; max-width: none; margin: 0 0 10px; }
 }
@@ -327,20 +319,20 @@
   left: 50%;
   top: 45%;
   translate: -50% -50%;
-  width: clamp(196px, 16.5vw, 262px);
+  width: clamp(220px, 19vw, 292px);
   aspect-ratio: 1;
   border-radius: 50%;
   background:
     radial-gradient(circle at 32% 22%, rgba(255, 255, 255, .3), transparent 26%),
-    radial-gradient(circle at 50% 36%, rgba(120, 64, 200, .62), rgba(14, 8, 28, .96) 64%),
-    radial-gradient(circle at 50% 106%, rgba(196, 88, 255, .58), transparent 56%);
+    radial-gradient(circle at 50% 36%, rgba(126, 66, 208, .58), rgba(14, 8, 28, .95) 63%),
+    radial-gradient(circle at 50% 106%, rgba(203, 92, 255, .7), transparent 60%);
   border: 2px solid rgba(248, 240, 255, .96);
   box-shadow:
     inset 0 0 26px rgba(226, 208, 255, .5),
-    inset 0 0 78px rgba(120, 60, 200, .34),
-    inset 0 -26px 52px rgba(192, 88, 255, .44),
-    0 0 44px rgba(214, 176, 255, .78),
-    0 0 120px rgba(139, 79, 217, .6);
+    inset 0 0 78px rgba(120, 60, 200, .32),
+    inset 0 -26px 54px rgba(202, 94, 255, .5),
+    0 0 30px rgba(214, 176, 255, .62),
+    0 0 82px rgba(139, 79, 217, .4);
 }
 /* The reference's planet is lit from below by the horizon: a bright rim runs
    along its lower edge. */
@@ -361,10 +353,10 @@
    ring and a specular sheen sitting on top of the mark. */
 .coreAura {
   position: absolute;
-  inset: -22%;
+  inset: -16%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, rgba(168, 85, 247, .3), rgba(139, 79, 217, .12) 46%, transparent 68%);
+  background: radial-gradient(circle at 50% 52%, rgba(168, 85, 247, .24), rgba(139, 79, 217, .09) 46%, transparent 68%);
 }
 .coreIris {
   position: absolute;
@@ -387,20 +379,54 @@
   filter: blur(7px);
   transform: rotate(-28deg);
 }
+/* The knot crosses at a single hot point in the reference; the flare is one
+   radial burst plus two thin rays, painted under the wordmark. */
+.coreFlare {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  width: 26%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95) 0 3%, rgba(240, 226, 255, .42) 12%, rgba(168, 85, 247, .16) 34%, transparent 62%);
+  filter: blur(.4px);
+}
+.coreFlare::before,
+.coreFlare::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.coreFlare::before {
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9) 34%, rgba(255, 255, 255, .9) 66%, transparent);
+}
+.coreFlare::after {
+  width: 1.5px;
+  height: 82%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .72) 36%, rgba(255, 255, 255, .72) 64%, transparent);
+}
 /* The wide bloom is a gradient, not a 120px shadow: gradients paint far
    cheaper in software rendering and read the same on screen. */
 .core::after {
   content: '';
   position: absolute;
-  inset: -34%;
+  inset: -24%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .36), rgba(109, 40, 217, .16) 42%, transparent 68%);
+  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .28), rgba(109, 40, 217, .12) 42%, transparent 68%);
 }
-.core::before {
+/* The outer hairline ring rides on the aura so it cannot overwrite the lit
+   lower rim declared above. */
+.coreAura::after {
   content: '';
   position: absolute;
-  inset: -14px;
+  inset: 13%;
   border-radius: 50%;
   border: 1px solid rgba(196, 132, 252, .22);
   pointer-events: none;
@@ -416,127 +442,104 @@
 .coreLabel small { font-weight: 400; letter-spacing: .26em; color: #d9c8f2; }
 
 /* --------------------------------------------------------- orbit ring ---- */
-/* The reference's destinations are lit glass spheres riding an orbital ring,
-   each over a name plate. The hub keeps that grammar and carries the honest
-   reading under every door. */
+/* Reference 82227: eight wide glass cards ride the orbit around the sphere.
+   Each card is a real destination, its one-line scope and an honest reading.
+   The reading is a small dot plus the link's accessible name, so the card can
+   keep the reference's clean icon-title-description anatomy. */
 .cards { position: absolute; z-index: 3; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-.cards li { position: absolute; width: auto; pointer-events: auto; translate: -50% -50%; }
+.cards li { position: absolute; width: clamp(250px, 21vw, 320px); pointer-events: auto; translate: -50% -50%; }
 .card {
   position: relative;
   display: grid;
-  justify-items: center;
-  gap: 9px;
-  width: max-content;
-  max-width: 220px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid rgba(216, 182, 255, .34);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 84% 130% at 6% 0%, rgba(255, 255, 255, .1), transparent 62%),
+    linear-gradient(155deg, rgba(49, 27, 86, .78), rgba(17, 10, 32, .9) 62%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .16),
+    inset 0 0 28px rgba(139, 79, 217, .16),
+    0 16px 40px rgba(2, 1, 8, .42),
+    0 0 22px rgba(139, 79, 217, .12);
+  backdrop-filter: blur(12px) saturate(1.12);
+  -webkit-backdrop-filter: blur(12px) saturate(1.12);
   color: #f4edfc !important;
-  text-align: center;
+  text-align: start;
   text-decoration: none !important;
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
 }
+.card:hover, .card:focus-visible {
+  border-color: rgba(242, 224, 255, .74);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    inset 0 0 32px rgba(168, 85, 247, .22),
+    0 20px 48px rgba(2, 1, 8, .5),
+    0 0 34px rgba(168, 85, 247, .28);
+}
+.card:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 4px; }
 .tile {
-  position: relative;
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  border: 1px solid rgba(232, 214, 255, .62);
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 214, 255, .5);
   background:
-    radial-gradient(circle at 38% 26%, rgba(255, 255, 255, .34), transparent 40%),
-    radial-gradient(circle at 50% 70%, rgba(112, 52, 180, .92), rgba(20, 10, 38, .98) 74%);
+    radial-gradient(circle at 36% 24%, rgba(255, 255, 255, .26), transparent 42%),
+    linear-gradient(155deg, rgba(107, 63, 174, .62), rgba(24, 13, 44, .9) 72%);
   box-shadow:
-    inset 0 0 0 3px rgba(12, 6, 24, .48),
-    inset 0 0 20px rgba(196, 132, 252, .5),
-    0 0 0 5px rgba(168, 85, 247, .1),
-    0 0 30px rgba(139, 79, 217, .65);
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    inset 0 0 16px rgba(196, 132, 252, .34),
+    0 0 18px rgba(139, 79, 217, .3);
   color: #f6ecff;
   transition: box-shadow .25s, border-color .25s;
 }
-/* The orbit halo that tightens when a door is taken. */
-.tile::after {
-  content: '';
-  position: absolute;
-  inset: -9px;
-  border-radius: 50%;
-  border: 1px solid rgba(196, 132, 252, .26);
-  opacity: 0;
-  transition: opacity .3s;
-}
 .card:hover .tile, .card:focus-visible .tile {
-  border-color: rgba(245, 234, 255, .92);
+  border-color: rgba(245, 234, 255, .9);
   box-shadow:
-    inset 0 0 0 3px rgba(12, 6, 24, .45),
-    inset 0 0 22px rgba(216, 180, 254, .6),
-    0 0 0 5px rgba(196, 132, 252, .16),
-    0 0 34px rgba(168, 85, 247, .8);
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    inset 0 0 20px rgba(216, 180, 254, .5),
+    0 0 24px rgba(168, 85, 247, .5);
 }
-.card:hover .tile::after, .card:focus-visible .tile::after { opacity: 1; }
-.tile svg { width: 28px; height: 28px; filter: drop-shadow(0 0 6px rgba(214, 176, 255, .75)); }
-.cardPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px 5px;
-  border-radius: 999px;
-  border: 1px solid rgba(220, 194, 255, .42);
-  background: linear-gradient(180deg, rgba(54, 30, 94, .82), rgba(14, 8, 28, .9));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 0 22px rgba(139, 79, 217, .45);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-}
-.cardPill strong { font-size: 13px; font-weight: 700; letter-spacing: .015em; white-space: nowrap; }
-/* One honest word per door, set beside the name. No colour is invented for a
-   reading the workspace has not taken. */
+.tile svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px rgba(214, 176, 255, .7)); }
+.cardCopy { display: grid; gap: 5px; min-width: 0; }
+.cardTitle { color: #fff; font-size: 19.5px; font-weight: 650; letter-spacing: -.008em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline-end: 10px; }
+.cardBody { color: #cdbcea; font-size: 13.5px; line-height: 1.4; }
+/* One dot per door: measured, refused, blocked, unconfigured, not run or
+   unmeasured. The word itself rides on the link's accessible name. */
 .cardState {
-  flex: none;
-  padding-left: 8px;
-  border-left: 1px solid rgba(206, 170, 250, .24);
-  color: #b9a7d6;
-  font: 7.5px/1 ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.cardState[data-reading='measured'] { color: #8ff0c0; }
-.cardState[data-reading='refused'] { color: #e9d5ff; }
-.cardState[data-reading='blocked'] { color: #fcd34d; }
-.cardState[data-reading='unconfigured'] { color: #fbbf24; }
-.cardState[data-reading='not-run'] { color: #b3a3c9; }
-.cardState[data-reading='unmeasured'] { color: #b3a3c9; }
-/* The measured capability reading, opened on the door itself. */
-.cardCaption {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  translate: -50% 0;
-  width: max-content;
-  max-width: 240px;
-  display: grid;
-  gap: 4px;
-  padding: 9px 13px;
-  border-radius: 13px;
-  border: 1px solid rgba(206, 170, 250, .32);
-  background: rgba(12, 7, 24, .93);
-  box-shadow: 0 14px 34px rgba(2, 1, 8, .65), inset 0 1px 0 rgba(255, 255, 255, .08);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .22s ease, translate .22s ease;
+  top: 16px;
+  right: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b7ba8;
+  box-shadow: 0 0 7px rgba(139, 123, 168, .6);
 }
-.cardCaption small { color: #cbb9e8; font-size: 11px; line-height: 1.35; }
-.cardDetail { color: #a99ac4; font-size: 10px; line-height: 1.4; }
-.cardCount { color: #d8c8f2; font: 9px/1.2 ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace; letter-spacing: .06em; margin-inline-end: 6px; }
-.card:hover .cardCaption, .card:focus-visible .cardCaption { opacity: 1; translate: -50% 5px; }
-.card:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 6px; border-radius: 14px; }
+.cardState[data-reading='measured'] { background: #6ee7b7; box-shadow: 0 0 8px #6ee7b7; }
+.cardState[data-reading='refused'] { background: #c084fc; box-shadow: 0 0 8px #c084fc; }
+.cardState[data-reading='blocked'] { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+.cardState[data-reading='unconfigured'] { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+.cardState[data-reading='not-run'] { background: #8b7ba8; box-shadow: none; }
+.cardState[data-reading='unmeasured'] { background: #8b7ba8; box-shadow: none; }
 /* Ring geometry read off the approved hub: eight doors on an ellipse around
-   the planet, mirrored left/right. */
-.control { left: 29%; top: 17%; }
-.apps { left: 71%; top: 17%; }
-.services { left: 24.5%; top: 41%; }
-.discovery { left: 75.5%; top: 41%; }
-.deployments { left: 28%; top: 66%; }
-.providers { left: 72%; top: 66%; }
-.docs { left: 39%; top: 81%; }
-.routing { left: 61%; top: 81%; }
+   the planet, mirrored left/right, Control at the base above the entry dais. */
+.apps { left: 50%; top: 10%; }
+.discovery { left: 24%; top: 27%; }
+.routing { left: 76%; top: 27%; }
+.providers { left: 16%; top: 49%; }
+.docs { left: 84%; top: 49%; }
+.services { left: 24%; top: 73%; }
+.deployments { left: 76%; top: 73%; }
+.control { left: 50%; top: 89%; }
 
 .fieldNote {
   display: none;
@@ -582,8 +585,11 @@
   z-index: -1;
   left: -18%;
   right: -18%;
-  bottom: calc(-1 * clamp(120px, 14vw, 190px));
-  height: clamp(300px, 30vw, 430px);
+  /* A shallow, very wide arc: the crest sits around 86% of the viewport like
+     reference 82227, with the night side filling the foot of the frame. */
+  bottom: -4vh;
+  height: 18vh;
+  min-height: 150px;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   border-top: 2px solid rgba(248, 236, 255, .98);
   background:
@@ -599,7 +605,7 @@
   left: 2%;
   right: 2%;
   top: -1px;
-  height: 56px;
+  height: 46px;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(ellipse 46% 100% at 50% 0%, rgba(255, 255, 255, .96), rgba(226, 196, 255, .58) 40%, transparent 76%);
@@ -638,7 +644,7 @@
   left: 0;
   right: 0;
   top: 0;
-  height: 130px;
+  height: 72px;
   pointer-events: none;
   filter: blur(1px);
   background:
@@ -719,8 +725,8 @@
   .scene { padding: 16px 18px 20px; }
   .brand { font-size: 19px; }
   .brand span { font-size: 10px; }
-  .title { font-size: clamp(38px, 5.4vw, 56px); margin-top: 8px; letter-spacing: .05em; }
-  .lede { margin-top: 10px; font-size: 10.5px; }
+  .title { font-size: clamp(38px, 5.4vw, 56px); margin-top: 8px; letter-spacing: -.02em; }
+  .lede { margin-top: 10px; font-size: clamp(14px, 1.9vw, 19px); letter-spacing: .03em; }
   .flourish { margin-top: 12px; }
   .orbitFront, .beam { display: none; }
   .field { min-height: 0; display: flex; flex-direction: column; align-items: center; margin-top: 8px; }
@@ -734,10 +740,10 @@
   .cards {
     position: static;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     width: 100%;
-    margin-top: 14px;
+    margin-top: 18px;
   }
   .cards li { position: static; width: auto; translate: none; }
   .apps, .discovery, .routing, .providers, .docs, .services, .deployments, .control {
@@ -747,39 +753,25 @@
     translate: none;
     grid-column: auto;
   }
-  .card { width: 100%; max-width: none; gap: 7px; }
-  .tile { width: 46px; height: 46px; }
+  .card { width: 100%; padding: 13px 14px; }
+  .tile { width: 44px; height: 44px; border-radius: 12px; }
   .tile svg { width: 22px; height: 22px; }
-  .cardPill { padding: 4px 10px 3px; gap: 6px; }
-  .cardPill strong { font-size: 11.5px; white-space: normal; text-align: center; }
-  .cardState { font-size: 7px; }
-  /* No hover on a touch screen: the reading is always open there. */
-  .cardCaption {
-    position: static;
-    opacity: 1;
-    translate: none;
-    width: 100%;
-    max-width: none;
-    padding: 0;
-    border: none;
-    background: none;
-    box-shadow: none;
-    gap: 2px;
-  }
-  .cardCaption small { font-size: 10px; text-align: center; }
-  .cardDetail { font-size: 9.5px; text-align: center; }
+  .cardTitle { font-size: 14.5px; white-space: normal; }
+  .cardBody { font-size: 11px; }
+  .cardState { top: 11px; right: 11px; }
   .fieldNote { display: none; }
 }
 
 @media (max-width: 900px) {
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .title { font-size: clamp(40px, 8vw, 60px); }
+  .title { font-size: clamp(44px, 9vw, 64px); }
 }
 
 @media (max-height: 900px) and (min-width: 1121px) {
-  .title { font-size: clamp(40px, 4.6vw, 68px); }
+  /* Reference 82227 sets "One Platform" at roughly 6.5% of the frame width;
+     84px read a step small beside the 296px cards. */
+  .title { font-size: clamp(44px, 6.5vw, 96px); }
   .lede { margin-top: 10px; }
-  .sessionPill { margin-top: 10px; }
+  .sessionPill { margin-top: 8px; }
 }
 
 /* Tablet landscape: the shell keeps a slim header, so the scene's own brand
@@ -804,17 +796,25 @@
   }
   .title { font-size: clamp(36px, 10vw, 52px); letter-spacing: .03em; }
   .flourish { width: 220px; margin-top: 10px; }
-  .lede { font-size: 10px; letter-spacing: .16em; }
+  .lede { font-size: 11.5px; letter-spacing: .1em; line-height: 1.5; }
   .lede b { padding: 0 6px; }
   .field { margin-top: 14px; }
   .core { width: min(230px, 62vw); }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 6px; margin-top: 20px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
   .cards li { width: auto; }
-  .cardPill { flex-direction: column; gap: 2px; padding: 6px 10px 5px; }
-  .cardState { border-left: none; padding-left: 0; }
-  .limb { left: -40%; right: -40%; top: 68vh; bottom: auto; height: clamp(230px, 40vh, 330px); }
+  .card { padding: 12px 13px; gap: 11px; }
+  .cardBody { font-size: 10.5px; }
+  /* On phones the ring is stacked into cards, so the limb belongs to the
+     foot of the whole scene, never across the destination grid. */
+  .limb { left: -40%; right: -40%; top: auto; bottom: -40px; height: clamp(200px, 26vh, 280px); }
   .fieldNote { margin-top: 12px; }
   .vapor { opacity: .8; }
+}
+@media (max-width: 600px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 12px 14px; }
+  .cardTitle { font-size: 15px; }
+  .cardBody { font-size: 11px; }
 }
 @media (max-width: 420px) {
   /* The shell already shows the KNOuX BUILD identity at this width; the
@@ -831,10 +831,28 @@
    height-aware field, the CTA stands on the dais below it, and the status
    rail follows in flow so the two never overlap. */
 @media (min-width: 1121px) and (max-height: 960px) {
-  .scene { height: auto; min-height: 100dvh; overflow: visible; padding-bottom: 40px; }
-  .field { flex: none; height: clamp(430px, calc(100dvh - 340px), 600px); min-height: 430px; }
+  /* The header, 64px of dais clearance, the status bar and the foot padding
+     are fixed costs here. The field receives what is left; the scene then
+     keeps a designed planet foot below the strip, so the limb bleeds past the
+     fold exactly as it does in the reference instead of stopping at it. */
+  .scene { height: auto; min-height: 100dvh; overflow-x: clip; overflow-y: visible; padding-bottom: clamp(56px, 8vh, 88px); }
+  .field { flex: none; height: clamp(380px, calc(100dvh - 370px), 600px); min-height: 380px; }
   /* The entry action hangs below the ring so it never lands on a door. */
   .dais { bottom: -56px; }
-  .createCta { bottom: -26px; }
+  .createCta { bottom: -56px; }
   .scene > :global(footer[data-build-status-bar]) { position: static; left: auto; bottom: auto; transform: none; width: 100%; margin-top: 64px; }
+}
+/* Short laptops still keep five vertical ring levels. The cards lose their
+   padding and icon size instead of colliding; nothing is clipped or hidden. */
+@media (min-width: 1121px) and (max-height: 820px) {
+  /* Short laptops cannot afford the full reference type scale; the ring
+     geometry survives, the type steps down instead of clipping. */
+  .title { font-size: clamp(40px, 4.6vw, 66px); }
+  .lede { font-size: clamp(15px, 1.5vw, 20px); }
+  .card { gap: 10px; padding: 10px 12px; border-radius: 14px; }
+  .tile { width: 40px; height: 40px; border-radius: 11px; }
+  .tile svg { width: 20px; height: 20px; }
+  .cardTitle { font-size: 14px; }
+  .cardBody { font-size: 10.5px; line-height: 1.32; }
+  .cardState { top: 10px; right: 10px; }
 }
