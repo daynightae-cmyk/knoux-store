@@ -6,13 +6,18 @@ test.describe('Deployments release center reference fidelity', () => {
   });
 
   test('renders release environments and measured release evidence', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Deployments', level: 1 })).toBeVisible();
+    // 77d22b5 renamed this surface to the Release Center; the honest-state
+    // contracts it must still carry are asserted below.
+    await expect(page.getByRole('heading', { name: 'Live Release Center', level: 1 })).toBeVisible();
     await expect(page.getByRole('tablist', { name: 'Deployment views' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Deployment Environments' })).toBeVisible();
-    await expect(page.getByText('UNVERIFIED', { exact: true }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Release UNVERIFIED' })).toBeVisible();
+    await expect(page.getByText('UNVERIFIED', { exact: true }).first()).toBeVisible();
     await expect(page.getByText(/NO DEPLOYMENT RECORD IN THIS WORKSPACE/)).toBeVisible();
-    await expect(page.getByText(/Promote to Production · BLOCKED/)).toBeVisible();
+    // The promote control is a blocked span, not an enabled button: promotion
+    // requires an authorized, verified deployment trigger.
+    await expect(page.getByText(/Promote · BLOCKED/)).toBeVisible();
+    await expect(page.locator('[data-blocked]')).toBeVisible();
+    await expect(page.getByText(/Promotion requires an authorized release path/)).toBeVisible();
   });
 
   test('deployment views switch content and support arrow-key navigation', async ({ page }) => {
