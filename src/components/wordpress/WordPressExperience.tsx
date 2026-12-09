@@ -1,9 +1,25 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ExternalItem, ExternalQueryState } from '@/lib/wordpress/external';
 import { WordPressWelcome } from './WordPressWelcome';
-import { WordPressStudio, STUDIO_JOURNEY_COUNT, type StudioJourney } from './WordPressStudio';
+import { STUDIO_JOURNEY_COUNT, type StudioJourney } from './WordPressJourneys';
+
+// Ten interactive journeys are non-critical until the visitor opens Studio.
+// Once opened, the same mounted instance is retained across Back/Close so all
+// drafts and selections keep their existing lifecycle.
+const WordPressStudio = dynamic(
+  () => import('./WordPressStudio').then((module) => module.WordPressStudio),
+  {
+    loading: () => (
+      <div role="status" style={{ minHeight: 320, padding: 48, color: '#e9ddf6', background: '#09070e' }}>
+        <span id="wordpress-studio-title">KNOuX Studio</span>
+        <p>Opening the Studio…</p>
+      </div>
+    ),
+  },
+);
 
 // Canonical addresses precede the aliases accepted by older links.
 const HASH_JOURNEYS: Record<string, StudioJourney> = {
@@ -48,6 +64,7 @@ export function WordPressExperience({
   directoryState: ExternalQueryState;
 }>) {
   const [entered, setEntered] = useState(false);
+  const [hasOpenedStudio, setHasOpenedStudio] = useState(false);
   const [journey, setJourney] = useState<StudioJourney>('arrival');
   const returnFocus = useRef<HTMLDivElement>(null);
   const studioDialog = useRef<HTMLDialogElement>(null);
@@ -59,7 +76,10 @@ export function WordPressExperience({
       const requested = journeyFromHash(window.location.hash);
       closing.current = false;
       setEntered(requested !== null);
-      if (requested) setJourney(requested);
+      if (requested) {
+        setHasOpenedStudio(true);
+        setJourney(requested);
+      }
     };
     syncFromLocation();
     window.addEventListener('popstate', syncFromLocation);
@@ -92,6 +112,7 @@ export function WordPressExperience({
     const focused = document.activeElement;
     trigger.current = focused instanceof HTMLElement && returnFocus.current?.contains(focused) ? focused : null;
     setJourney('arrival');
+    setHasOpenedStudio(true);
     setEntered(true);
     if (window.location.hash !== '#studio') {
       window.history.pushState({ knouxWordPressStudio: true }, '', `${window.location.pathname}${window.location.search}#studio`);
@@ -129,7 +150,7 @@ export function WordPressExperience({
           event.preventDefault();
           closeStudio();
         }}>
-        <WordPressStudio themes={themes} plugins={plugins} active={journey} onJourneyChange={changeJourney} onBack={closeStudio} />
+        {hasOpenedStudio ? <WordPressStudio themes={themes} plugins={plugins} active={journey} onJourneyChange={changeJourney} onBack={closeStudio} /> : null}
       </dialog>
     </div>
   );

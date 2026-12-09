@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { ExternalItem } from '@/lib/wordpress/external';
 import { formatCount, formatOfficialDate } from '@/lib/wordpress/external';
@@ -293,7 +294,7 @@ export function WordPressCockpit({ themes, plugins, selectedSlug, pluginSlug, ki
         {wide
           ? <ThemeSelector themes={themes} selectedSlug={selectedSlug} active={kind === 'theme'} onSelect={chooseTheme} query={themeQuery} onQuery={setThemeQuery} t={t} catalog={themeCatalog} />
           : <button type="button" className={s.panelCatalogLink} onClick={() => { setThemeSheetOpen(true); themeSheet.current?.showModal(); }}>{t('Choose a theme', 'اختر قالباً')} <span aria-hidden="true">↗</span></button>}
-        <a className={s.panelCatalogLink} href="/wordpress/themes">{t('Full theme catalogue', 'فهرس القوالب الكامل')} <span aria-hidden="true">↗</span></a>
+        <Link className={s.panelCatalogLink} href="/wordpress/themes" prefetch={false}>{t('Full theme catalogue', 'فهرس القوالب الكامل')} <span aria-hidden="true">↗</span></Link>
       </aside>
 
       <section className={`${s.cockpitPanel} ${s.previewPanel}`} aria-labelledby="wp-cockpit-preview-title">
@@ -377,7 +378,7 @@ export function WordPressCockpit({ themes, plugins, selectedSlug, pluginSlug, ki
         {wide
           ? <PluginSelector plugins={plugins} selectedSlug={pluginSlug} active={kind === 'plugin'} onSelect={choosePlugin} query={pluginQuery} onQuery={setPluginQuery} t={t} catalog={pluginCatalog} />
           : <button type="button" className={s.panelCatalogLink} onClick={() => { setPluginSheetOpen(true); pluginSheet.current?.showModal(); }}>{t('Choose a plugin', 'اختر إضافة')} <span aria-hidden="true">↗</span></button>}
-        <a className={s.panelCatalogLink} href="/wordpress/plugins">{t('Full plugin catalogue', 'فهرس الإضافات الكامل')} <span aria-hidden="true">↗</span></a>
+        <Link className={s.panelCatalogLink} href="/wordpress/plugins" prefetch={false}>{t('Full plugin catalogue', 'فهرس الإضافات الكامل')} <span aria-hidden="true">↗</span></Link>
       </aside>
       {(kind === 'theme' || kind === 'site') && <div className={`${s.deviceSwitch} ${s.orbitalDeviceDock}`} role="group" aria-label={t('Preview device', 'جهاز المعاينة')}>
         {devices.map(({ value, label, icon }) => <button key={value} type="button" aria-pressed={device === value} onClick={() => {

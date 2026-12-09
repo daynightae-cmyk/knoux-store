@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { wordPressServices } from '@/data/wordpress';
 
@@ -144,12 +145,12 @@ export function HostingRack() {
           </p>
         </div>
         <div className="rack__commercial-actions">
-          <a className="action action--primary" href="/contact?intent=infrastructure">
+          <Link className="action action--primary" href="/contact?intent=infrastructure">
             Discuss infrastructure
-          </a>
-          <a className="action" href="/contact">
+          </Link>
+          <Link className="action" href="/contact">
             Contact KNOuX
-          </a>
+          </Link>
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageIntro } from '@/components/PageIntro';
 import { SignalRail } from '@/components/DivisionShell';
 import { DivisionBridge, NextLink, RevealGroup, SystemIndex, IndexRow } from '@/components/blocks';
@@ -115,9 +116,9 @@ export default async function WebPage({ searchParams }: WebPageProps) {
           </div>
           <p className="block-head__aside">
             Whatever the system type, the work runs through the same engineering stages. The{' '}
-            <a href="/engineering" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
+            <Link href="/engineering" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
               engineering page
-            </a>{' '}
+            </Link>{' '}
             sets out what each one covers.
           </p>
         </div>
