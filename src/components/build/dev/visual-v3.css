@@ -70,14 +70,19 @@
   .dev-cinematic .dev-status-rail__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
   .dev-cinematic .dev-status-rail__facts>*{min-width:0;white-space:nowrap}
 }
-/* The floating companion's resting corner is over the status rail on every
-   Build surface. Lift the character above the rail and keep it clickable;
-   the expanded guide panel keeps its own in-dialog geometry. */
+/* The companion rests inside the status rail's reserved end zone. Lifting it
+   above the rail put its SVG over the generation-profile radios at 390px;
+   keeping it in the rail preserves both hit targets without hiding either. */
+.dev-cinematic .dev-status-rail{padding-inline-end:88px}
 body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){
-  left:auto;top:auto;right:18px;bottom:92px;transform:none!important;
+  left:auto;top:auto;right:18px;bottom:max(12px,env(safe-area-inset-bottom));transform:none!important;
 }
 @media(max-width:1024px){
-  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){bottom:102px}
+  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+  .dev-cinematic .dev-status-rail{padding-inline-end:78px}
+  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){right:8px;bottom:max(6px,env(safe-area-inset-bottom));width:48px;height:60px}
 }
 /* Nav labels wrap at 200-218px (Docs & Knowledge is two lines). The index
    belongs to the first line, not the middle of the wrapped block. */

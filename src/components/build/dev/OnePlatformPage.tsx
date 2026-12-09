@@ -195,7 +195,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
                     data-reading={reading}
                     title={detail}
                     aria-describedby={`platform-detail-${card.id}`}
-                    aria-label={`${card.title} — ${card.body} ${STATE_LABELS[reading]}${value ? ` ${value}` : ''}`}
+                    aria-label={`${card.title} ${card.body} ${STATE_LABELS[reading]}${value ? ` ${value}` : ''}`}
                   >
                     {/* Reference 82227 draws every destination as a wide
                         glass card: icon tile, name, one honest line. The
@@ -204,7 +204,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
                       <svg viewBox="0 0 24 24" fill={'solid' in card ? 'currentColor' : 'none'} fillRule="evenodd" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={card.icon} /></svg>
                     </span>
                     <span className={s.cardCopy}>
-                      <strong className={s.cardTitle}>{card.title}</strong>
+                      <strong className={s.cardTitle}>{card.title}</strong>{' '}
                       <small className={s.cardBody}>{card.body}</small>
                     </span>
                     <span className={s.cardState} data-reading={reading} aria-hidden="true" />

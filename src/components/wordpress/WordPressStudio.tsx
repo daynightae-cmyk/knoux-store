@@ -135,6 +135,7 @@ export function WordPressStudio({
   const restoreLookup = useRef<AbortController | null>(null);
   const journeyHeading = useRef<HTMLHeadingElement>(null);
   const journeyTrigger = useRef<HTMLButtonElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
   const [primary, setPrimary] = useState<'draft' | 'starter'>('draft');
   const [slug, setSlug] = useState<string>(themes[0]?.slug ?? '');
   const [pluginSlug, setPluginSlug] = useState<string>(plugins[0]?.slug ?? '');
@@ -187,6 +188,17 @@ export function WordPressStudio({
   }, [themes, plugins]);
 
   useEffect(() => () => restoreLookup.current?.abort(), []);
+
+  /**
+   * The Studio is dynamically imported. The parent opens the dialog and asks
+   * for this button in the same commit, before this child exists, so that
+   * focus attempt is necessarily a no-op on first entry. Focus here, after the
+   * real button has mounted, and keep the keyboard journey inside the modal.
+   */
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => backButton.current?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   function snapshot(): WordPressDraftDocument {
     const selectedPlugins = pluginSlug && previewKind === 'plugin' && !pluginSlugs.includes(pluginSlug)
@@ -268,7 +280,7 @@ export function WordPressStudio({
   return (
     <section className={styles.studio} aria-label="WordPress Studio" data-preview-home={active === 'arrival'}>
       <header className={styles.header}>
-        <button id="wordpress-studio-back" type="button" className={styles.back} onClick={onBack}>
+        <button ref={backButton} id="wordpress-studio-back" type="button" className={styles.back} onClick={onBack}>
           <span aria-hidden="true">←</span> {t('Exit to arrival', 'العودة إلى بوابة الدخول')}
         </button>
         <SiteLanguagePicker />
