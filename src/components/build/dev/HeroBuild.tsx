@@ -282,6 +282,13 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
         const y = Math.max(-1, Math.min(1, (event.clientY / window.innerHeight - 0.5) * 2));
         element.style.setProperty('--px', x.toFixed(3));
         element.style.setProperty('--py', y.toFixed(3));
+        // The lens is positioned inside the scene, so viewport coordinates
+        // are rebased onto the scene origin. This is read per frame on
+        // purpose: the shell sets its rail width after mount and moves the
+        // scene by that amount, so a cached origin would be stale.
+        const rect = element.getBoundingClientRect();
+        element.style.setProperty('--lx', `${event.clientX - rect.left}px`);
+        element.style.setProperty('--ly', `${event.clientY - rect.top}px`);
       });
     };
     window.addEventListener('pointermove', move, { passive: true });
@@ -306,11 +313,21 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
           <div className={s.nebula} />
           <div className={s.nebulaBank} />
           <div className={s.limb} data-limb="">
+            <span className={s.limbCrest} />
             <span className={s.limbRim} />
             <span className={s.limbSurface} />
             <span className={s.limbCities} />
           </div>
         </div>
+
+        {/* Two deep star clusters seated in the nebula banks. Deterministic
+            focal points only: they add photographic grain to the sky and
+            never carry meaning. */}
+        <div className={s.starCluster} aria-hidden="true" />
+
+        {/* A soft lens that follows the pointer across the scene. Pure light,
+            painted under every control and never a pointer target. */}
+        <div className={s.pointerLight} aria-hidden="true" />
 
         {/* Drawn starfield: two parallax layers plus a twinkle set. */}
         <BuildStarfield stars={STARS} className={s.stars} starClassName={s.starPoint} brightClassName={s.starBright} />
