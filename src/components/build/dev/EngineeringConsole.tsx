@@ -43,10 +43,29 @@ export function EngineeringConsole({ area }: { area: string }) {
     return () => controller.abort();
   }, [request]);
   const host = context?.host;
-  return <div className="dev-route dev-engineering-console"><header className="dev-engineering-head"><span className="dev-mini-label">ENGINEERING / ACTIVE ENVIRONMENT</span><h1>{active.charAt(0).toUpperCase() + active.slice(1)}</h1><p>Measured host and project facts, resolved capabilities, and explicit operating boundaries.</p><span className="dev-engineering-head__detail">{context ? `Last checked ${context.measuredAt}` : 'UNTESTED'}</span></header>
+  return <div className="dev-route dev-engineering-console">
+    <header className="dev-engineering-banner">
+      <span className="dev-engineering-banner__orbit" aria-hidden="true" />
+      <span className="dev-engineering-banner__limb" aria-hidden="true" />
+      <span className="dev-engineering-banner__vignette" aria-hidden="true" />
+      <p className="dev-engineering-banner__brand"><i aria-hidden="true" />KNOuX <span>STORE</span></p>
+      <div className="dev-engineering-banner__title">
+        <span className="dev-mini-label">ENGINEERING / ACTIVE ENVIRONMENT</span>
+        <h1>Engineering Environment</h1>
+        <p>Measured host and project facts, resolved capabilities, and explicit operating boundaries.</p>
+        <span className="dev-engineering-banner__stamp">{context ? `Last checked ${context.measuredAt}` : busy ? 'MEASURING HOST' : 'HOST UNMEASURED'}</span>
+      </div>
+    </header>
     <nav className="dev-engineering-tabs" aria-label="Engineering areas">{AREAS.map((item) => <Link key={item} aria-current={active === item ? 'page' : undefined} href={`/build/engineering?area=${item}`}>{item}</Link>)}</nav>
     <div className="dev-actions"><button type="button" disabled={busy} onClick={() => { setBusy(true); setError(null); retry((current) => current + 1); }}><span aria-hidden="true">⟳</span>{busy ? 'Measuring…' : 'Refresh host facts'}</button></div>
-    {error ? <p role="alert" className="dev-plan-error">{error}</p> : null}
+    {error ? <div role="alert" className="dev-engineering-alert">
+      <span className="dev-engineering-alert__icon" aria-hidden="true">!</span>
+      <div>
+        <strong>Environment not measured</strong>
+        <p>{error}</p>
+        <p className="dev-engineering-alert__hint">The console below stays on its last measured facts. Nothing is promoted to a healthy state while the host is unread.</p>
+      </div>
+    </div> : null}
     <section className="dev-evidence-strip" aria-label="Measurement summary">
       <div><span>HOST</span><strong>{host ? 'MEASURED' : busy ? 'MEASURING' : 'UNMEASURED'}</strong><small>{context ? `Last checked ${context.measuredAt}` : 'No host response yet'}</small></div>
       <div><span>WORKTREES</span><strong>{context?.worktreeCount ?? 'UNKNOWN'}</strong><small>{context?.worktreeBlocker ? 'Blocker reported' : 'Read-only inspection'}</small></div>
