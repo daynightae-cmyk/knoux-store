@@ -133,6 +133,40 @@ export function DevWorkspaceShell({
   }, []);
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLElement>(null);
+  /*
+   * The stage is a fixed-height instrument, so a long surface scrolls inside
+   * it. A hairline on the status rail reports how far into the surface the
+   * visitor is — the difference between "this page ends here" and "there is
+   * more below". One custom property is written per frame; no React state, so
+   * following a scroll never re-renders a section.
+   */
+  useEffect(() => {
+    const scroller = content.current;
+    const host = stage.current;
+    if (!scroller || !host) return;
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const range = scroller.scrollHeight - scroller.clientHeight;
+      const ratio = range > 4 ? Math.min(1, Math.max(0, scroller.scrollTop / range)) : 0;
+      host.style.setProperty('--kn-read', ratio.toFixed(4));
+      host.style.setProperty('--kn-read-on', range > 4 ? '1' : '0');
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    paint();
+    scroller.addEventListener('scroll', queue, { passive: true });
+    const observer = new ResizeObserver(queue);
+    observer.observe(scroller);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      scroller.removeEventListener('scroll', queue);
+      observer.disconnect();
+      host.style.removeProperty('--kn-read');
+      host.style.removeProperty('--kn-read-on');
+    };
+  }, [pathname]);
   const destinations = useRef<HTMLElement>(null);
   const current = DEV_DESTINATIONS.find((item) => pathname === item.href);
   /*
@@ -211,7 +245,7 @@ export function DevWorkspaceShell({
         <div className="dev-sidebar__projects"><div className="dev-mini-label">{copy('PROJECTS', 'المشاريع')} <button type="button" onClick={openLauncher} aria-label={copy('Add or open project', 'إضافة أو فتح مشروع')}>+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
         <dl className="dev-sidebar__facts"><dt>ADAPTER STATUS</dt><dd>{facts.adapter}</dd><dt>PROJECT STATUS</dt><dd>{facts.project}</dd><dt>ENVIRONMENT</dt><dd>{facts.environment}</dd></dl>
       </aside>
-      <div className="dev-shell__stage" inert={navOpen}>
+      <div className="dev-shell__stage" ref={stage} inert={navOpen}>
         <div className="dev-drawn-sky" aria-hidden="true" />
         <div className="dev-drawn-limb" aria-hidden="true" />
         <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
@@ -219,7 +253,7 @@ export function DevWorkspaceShell({
         <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
         <BuildRouteTransition label={surfaceLabel} code={current?.code} />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
-        <main id="main-content" tabIndex={0} className="dev-shell__content">
+        <main id="main-content" tabIndex={0} className="dev-shell__content" ref={content}>
 <div className="dev-crumb"><span>{crumb}</span> / {surfaceLabel}<span className="dev-crumb__right">{facts.environment}</span></div>
           {children}
         </main>
