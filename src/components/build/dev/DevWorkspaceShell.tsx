@@ -254,15 +254,18 @@ export function DevWorkspaceShell({
         <BuildRouteTransition label={surfaceLabel} code={current?.code} />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content" ref={content}>
-<div className="dev-crumb"><span>{crumb}</span> / {surfaceLabel}<span className="dev-crumb__right">{facts.environment}</span></div>
+          <div className="dev-crumb"><span className="dev-crumb__path" title={`${crumb} / ${surfaceLabel}`}><span>{crumb}</span> / {surfaceLabel}</span><span className="dev-crumb__right">{facts.environment}</span></div>
           {children}
+          <div className="dev-scroll-scrim" aria-hidden="true" />
         </main>
         <footer className="dev-status-rail" aria-label="Workspace status">
           <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button><button type="button" className="dev-utility-replay" onClick={replayArrival} aria-label={copy('Replay the KNOUX arrival', 'إعادة تشغيل وصول كنوكس')}>{copy('ARRIVAL', 'الوصول')} <span aria-hidden="true">↺</span></button><BuildSound /></div>
-          <span><i aria-hidden="true" />{facts.runtime}</span>
-          <Link href="/build/pipeline">{facts.verification}</Link>
-          <Link href="/build/deployments">DEPLOYMENT · {facts.deployment}</Link>
-          <Link href="/build/providers">{facts.provider}</Link>
+          <div className="dev-status-rail__facts">
+            <span><i aria-hidden="true" />{facts.runtime}</span>
+            <Link href="/build/pipeline">{facts.verification}</Link>
+            <Link href="/build/deployments">DEPLOYMENT · {facts.deployment}</Link>
+            <Link href="/build/providers">{facts.provider}</Link>
+          </div>
         </footer>
       </div>
     </div>

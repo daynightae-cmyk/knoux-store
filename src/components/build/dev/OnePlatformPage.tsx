@@ -13,11 +13,9 @@
  */
 import Link from 'next/link';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
-import { currentWorkspaceVerificationChecks, currentBuildReceipt } from './verification-results';
 import { platformRuntime, REFUSED_NOTICE } from '@/lib/build/platform-runtime';
 import { ParticleMark } from '@/components/brand/ParticleMark';
 import { BuildStatusBar } from './BuildCommandRails';
-import { buildCommandCards } from './build-command-facts';
 import { BuildStarfield } from './BuildStarfield';
 import s from './one-platform.module.css';
 
@@ -86,24 +84,14 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
   const { state } = useBuildWorkspace();
   const refused = state.access === 'refused';
   const services = platformRuntime(state);
-  const buildReceipt = currentBuildReceipt(currentWorkspaceVerificationChecks(state), state.verification?.capturedAt);
   const serviceMap = new Map(services.map((svc) => [svc.door, svc]));
-  /* The reference's side panels are the workspace's own facts: the project
-     card and the pipeline card are the same rows the Build landing rails
-     read, so the hub can never disagree with the surface it opens. */
-  const commandMap = new Map(buildCommandCards(state, { registryCount }).map((card) => [card.id, card]));
-  const projectRows = (commandMap.get('project')?.rows ?? []).filter((row) =>
-    ['Name', 'Branch', 'HEAD', 'Working tree'].includes(row.label),
-  );
-  const pipelineRows = (commandMap.get('pipeline')?.rows ?? []).filter((row) =>
-    ['Stage', 'Plan', 'Route', 'Verification'].includes(row.label),
-  );
   const core = (
     <>
       <span className={s.coreAura} aria-hidden="true" />
       <span className={s.coreIris} aria-hidden="true" />
       <ParticleMark patternId="one-platform-mark" className={s.mark} dense />
       <span className={s.coreSheen} aria-hidden="true" />
+      <span className={s.coreFlare} aria-hidden="true" />
       <span className={s.coreLabel}>KNOuX <small>STORE</small></span>
     </>
   );
@@ -134,45 +122,6 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
           <span className={s.flourish} aria-hidden="true"><i /></span>
         )}
         <div className={s.field}>
-          {/* The reference floats four glass panels over the scene: platform
-              status and the active project on the left, the runtime monitor
-              and the pipeline on the right. */}
-          <div className={s.measurements}>
-            <div className={s.panelStack}>
-              <aside className={s.sidePanel} aria-label="Platform status">
-                <strong>Platform Status <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
-                {services.slice(0, 4).map((service) => (
-                  <span key={service.door} data-reading={service.reading}>
-                    <i aria-hidden="true" />{service.door}<b>{service.value ?? 'NOT MEASURED'}</b>
-                  </span>
-                ))}
-              </aside>
-              <aside className={s.sidePanel} aria-label="Active project">
-                <strong>Active Project <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
-                {projectRows.map((row) => (
-                  <span key={row.label} className={s.plainRow}>
-                    {row.label}<b>{row.value}</b>
-                  </span>
-                ))}
-              </aside>
-            </div>
-            <div className={s.panelStack}>
-              <aside className={s.sidePanel} aria-label="Runtime monitor">
-                <strong>Runtime Monitor <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
-                <span data-reading="unmeasured">CPU<b>NOT MEASURED</b></span><span data-reading="unmeasured">RAM<b>NOT MEASURED</b></span>
-                <span data-reading={!buildReceipt ? 'not-run' : buildReceipt.status === 'pass' ? 'measured' : 'blocked'}>Build<b>{!buildReceipt ? 'NOT RUN' : buildReceipt.status === 'pass' ? 'MEASURED' : 'MEASURED · FAILURE'}</b></span>
-                <span data-reading="unmeasured">Deploy<b>UNVERIFIED</b></span>
-              </aside>
-              <aside className={s.sidePanel} aria-label="Build pipeline">
-                <strong>Build Pipeline <span className={s.panelArrow} aria-hidden="true">↗</span></strong>
-                {pipelineRows.map((row) => (
-                  <span key={row.label} className={s.plainRow}>
-                    {row.label}<b>{row.value}</b>
-                  </span>
-                ))}
-              </aside>
-            </div>
-          </div>
           <span className={s.beam} aria-hidden="true" />
           <svg className={s.orbits} data-orbits="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
             <g fill="none" stroke="#bb8ef2" strokeWidth="1">
@@ -240,23 +189,29 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
               const detail = svc?.detail ?? 'The workspace reading has not arrived in this session yet.';
               return (
                 <li key={card.id} className={s[card.id]} data-card="">
-                  <Link href={card.href} className={s.card} data-reading={reading}>
-                    {/* The reference draws every destination as a lit glass
-                        sphere over a name plate. */}
+                  <Link
+                    href={card.href}
+                    className={s.card}
+                    data-reading={reading}
+                    title={detail}
+                    aria-describedby={`platform-detail-${card.id}`}
+                    aria-label={`${card.title} — ${card.body} ${STATE_LABELS[reading]}${value ? ` ${value}` : ''}`}
+                  >
+                    {/* Reference 82227 draws every destination as a wide
+                        glass card: icon tile, name, one honest line. The
+                        measured reading rides at the card's top edge. */}
                     <span className={s.tile} aria-hidden="true">
                       <svg viewBox="0 0 24 24" fill={'solid' in card ? 'currentColor' : 'none'} fillRule="evenodd" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={card.icon} /></svg>
                     </span>
-                    <span className={s.cardPill}>
-                      <strong>{card.title}</strong>
-                      <span className={s.cardState} data-reading={reading}>{STATE_LABELS[reading]}</span>
+                    <span className={s.cardCopy}>
+                      <strong className={s.cardTitle}>{card.title}</strong>
+                      <small className={s.cardBody}>{card.body}</small>
                     </span>
-                    <span className={s.cardCaption}>
-                      <small>{card.body}</small>
-                      <span className={s.cardDetail} data-card-detail="" title={detail}>
-                        {value && <b className={s.cardCount}>{value}</b>}
-                        {detail.length > 120 ? `${detail.slice(0, 120)}…` : detail}
-                      </span>
-                    </span>
+                    <span className={s.cardState} data-reading={reading} aria-hidden="true" />
+                    {/* The exact reading or the exact missing capability is
+                        read by assistive tech and carried in the tooltip; the
+                        reference card keeps one visible line only. */}
+                    <span id={`platform-detail-${card.id}`} className="sr-only" data-card-detail="">{detail}</span>
                   </Link>
                 </li>
               );

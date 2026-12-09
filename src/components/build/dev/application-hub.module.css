@@ -71,7 +71,7 @@
   border-radius: 0 !important; padding: 0 !important; min-height: 0 !important; width: 100%;
 }
 .search:focus-within { border-color: #dbb5ff; box-shadow: 0 0 14px #a465ed4d; }
-.viewToggle { display: flex; border: 1px solid #b393d35f; border-radius: 10px; overflow: hidden; }
+.viewToggle { display: flex; flex: none; border: 1px solid #b393d35f; border-radius: 10px; overflow: hidden; }
 .viewToggle button {
   display: grid; place-items: center; width: 42px; min-height: 42px; border: 0;
   background: #170f26cc; color: #b79bd8; cursor: pointer;

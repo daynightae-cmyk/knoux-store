@@ -232,32 +232,33 @@
 }
 
 @media (max-width: 640px) {
-  /* The foot strip is a single scrollable line on phones. The brand is
-     already in the header, so the width goes to the facts instead of a
-     five-line wrap that would sit on the entry control. */
+  /* Two columns of facts, no sideways scroller: every value is on screen
+     without a gesture, and the brand is already in the header above. */
   .statusBar {
     flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 14px;
-    padding: 8px 14px;
+    justify-content: center;
+    gap: 0;
+    padding: 8px 12px;
     min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
+    overflow: visible;
   }
-  .statusBar::-webkit-scrollbar { display: none; }
   .statusBarBrand { display: none; }
   .statusBarList {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 4px 12px;
+    width: 100%;
   }
-  .statusBarItem { flex: none; }
+  .statusBarItem { flex: none; min-width: 0; gap: 3px; flex-wrap: wrap; }
+  .statusBarItem + .statusBarItem::before { display: none; }
   .statusBarLabel {
-    font-size: 8.5px;
+    font-size: 8px;
+    letter-spacing: .1em;
   }
   .statusBarValue {
-    font-size: 10px;
-    white-space: nowrap;
+    font-size: 9.5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

@@ -106,12 +106,13 @@ export function DeploymentsPage() {
     viewButtons.current[next]?.focus();
   }
 
-  return <div className={`dev-route dev-route--wide ${styles.page} ${styles.deployment} ${s.page}`} data-reduced={reduced ? '' : undefined}>
+  return <div className={`dev-route dev-route--wide ${styles.page} ${styles.deployment} ${s.page}`} data-surface="deployments" data-reduced={reduced ? '' : undefined}>
     <header className={s.masthead}>
       <div className={s.mastheadText}>
-        <span className="dev-mini-label">ENGINEERING / RELEASE CENTER</span>
-        <h1>Deployments</h1>
-        <p>Orbital release center for KNOuX. Promote, release, and operate across environments — every claim below is a measured fact, never a promise.</p>
+        <p className={s.brand}><i aria-hidden="true" />KNOuX <span>STORE</span></p>
+        <h1>Live Release Center</h1>
+        <p className={s.releaseLede}>Build <b aria-hidden="true">·</b> Verify <b aria-hidden="true">·</b> Deploy <b aria-hidden="true">·</b> Update</p>
+        <p className={s.mastheadNote}>Every claim below is a measured fact, never a promise.</p>
         <div className={s.tabs} role="tablist" aria-label="Deployment views">
           {VIEWS.map((entry, index) => (
             <button key={entry.id} type="button" role="tab" id={`dep-tab-${entry.id}`} aria-selected={view === entry.id} aria-controls="dep-panel" tabIndex={view === entry.id ? 0 : -1} ref={(node) => { viewButtons.current[index] = node; }} onKeyDown={(event) => moveView(event, index)} onClick={() => setView(entry.id)}>
@@ -131,91 +132,88 @@ export function DeploymentsPage() {
     <div id="dep-panel" role="tabpanel" aria-labelledby={`dep-tab-${view}`}>
       {view === 'releases' ? (
         <>
-          <section aria-label="Deployment environments">
-            <h2 className={s.sectionHead}><span aria-hidden="true">+</span> Deployment Environments</h2>
+          <section className={s.stationField} aria-label="Deployment environments">
+            <span className={s.orbitLine} aria-hidden="true" />
             <ol className={s.stations}>
               {STATIONS.map((station, index) => {
                 const isObserved = observed(station.id);
                 return <li key={station.id} className={s.station} data-observed={isObserved}>
                   <span className={s.stationLabel}><Icon d={station.icon} />{station.label}</span>
-                  <small className={s.stationRole}>{station.role}</small>
-                  <span className={s.saucer} aria-hidden="true"><i /><i /><i /><b /><u /></span>
+                  <span className={s.saucer} aria-hidden="true"><i /><i /><i /><span className={s.tower} /><b /><u /></span>
                   {index < STATIONS.length - 1 ? <span className={s.chevrons} aria-hidden="true">❯❯❯</span> : null}
-                  <span className={s.badge} data-tone={isObserved ? 'ok' : 'none'}>{isObserved ? 'OBSERVED' : 'UNVERIFIED'}</span>
-                  <span className={s.stationChips}>
-                    {stationMeta(station.id).map(([label, value]) => <span key={label} className={s.chip}><Icon d="M6 3v12M6 15a3 3 0 1 0 3 3M18 9a3 3 0 1 0-3-3M18 9c0 4-6 3-9 6" /><em>{value}</em></span>)}
+                  <span className={s.stationFoot}>
+                    <span className={s.badge} data-tone={isObserved ? 'ok' : 'none'}>{isObserved ? 'OBSERVED' : 'UNVERIFIED'}</span>
+                    <button type="button" className={s.inspectStation} aria-pressed={station.id === environment} aria-controls="release-environment-evidence" onClick={() => setEnvironment(station.id)}>
+                      Inspect {station.label.toLowerCase()}
+                    </button>
                   </span>
-                  <button type="button" className={s.inspectStation} aria-pressed={station.id === environment} aria-controls="release-environment-evidence" onClick={() => setEnvironment(station.id)}>
-                    Inspect {station.label.toLowerCase()}
-                  </button>
                 </li>;
               })}
             </ol>
-            <section className={s.environmentEvidence} id="release-environment-evidence" aria-labelledby="release-environment-title" aria-live="polite">
-              <div>
-                <h3 id="release-environment-title">{selectedEnvironment.label}</h3>
-                <p>{selectedEnvironment.role}</p>
-              </div>
-              <dl>
-                {stationMeta(environment).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-                {observed(environment) && environment !== 'local' && <div><dt>Source</dt><dd>{facts?.source ?? 'WITHHELD'}</dd></div>}
-              </dl>
-            </section>
           </section>
 
-          <section aria-label="Release evidence">
-            <h2 className={s.sectionHead}><span aria-hidden="true">+</span> Recent Releases</h2>
-            <div className={s.desk}>
-              <div className={s.ledger}>
-                {commits.length === 0 ? (
-                  <DevEmpty title="SOURCE UNREAD" body="The git ledger has not reported commits to this workspace. Release history cannot be invented from an unread source." />
-                ) : (
-                  <ol aria-label="Commit ledger">
-                    {commits.slice(0, 5).map((commit) => (
-                      <li key={commit.sha} data-head={commit.sha === headSha ? '' : undefined}>
-                        <span className={s.ledgerIcon} aria-hidden="true"><Icon d={VIEWS[0].icon} /></span>
-                        <span className={s.ledgerBody}>
-                          <strong>{commit.sha.slice(0, 7)} {commit.sha === headSha ? <em className={s.tagHead}>HEAD</em> : null}</strong>
-                          <small>{commit.subject}</small>
-                        </span>
-                        <time dateTime={commit.at}>{relativeTime(commit.at)}</time>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-                <p className={s.ledgerNote}>Commits are source history, not deployments. A commit is never shown as released without a deployment record.</p>
+          <section className={s.releasePanel} aria-label="Release evidence panel">
+            <div className={s.releaseHead}>
+              <span className={s.releaseTile} aria-hidden="true"><Icon d={VIEWS[0].icon} /></span>
+              <div className={s.releaseTitle}>
+                <h2>{releaseId ? `Release ${releaseId.slice(0, 12)}` : 'Release UNVERIFIED'}</h2>
+                <p>{releaseId ? 'DEPLOYMENT · RELEASE · UPDATES' : 'NO DEPLOYMENT RECORD IN THIS WORKSPACE'}</p>
               </div>
+              <span className={s.promote} data-blocked="" title={state.adapter.blockers['deploy.trigger'] ?? 'No verified deployment trigger'}>
+                <Icon d="M8 5v14l11-7Z" /> Promote · BLOCKED
+              </span>
+            </div>
+            <ol className={s.steps} aria-label="Release progression">
+              {steps.map((step, index) => <li key={step.label} data-state={step.state}>
+                <span className={s.stepIcon} aria-hidden="true"><Icon d={step.icon} strokeWidth={1.8} /></span>
+                <strong>{step.label}</strong>
+                <small>{step.detail}</small>
+                {index < steps.length - 1 ? <i className={s.stepLink} aria-hidden="true" /> : null}
+              </li>)}
+            </ol>
+            <dl className={s.facts}>
+              <div><dt>Commit</dt><dd>{headSha?.slice(0, 12) ?? 'UNAVAILABLE'}</dd></div>
+              <div><dt>Branch</dt><dd>{state.git?.branch ?? 'UNAVAILABLE'}</dd></div>
+              <div><dt>Verification</dt><dd>{verificationCount ? `${verificationCount} RECORDED CHECKS` : 'NOT RUN'}</dd></div>
+              {snapshot && <div><dt>Verification source</dt><dd>{currentCleanSource ? 'CURRENT CLEAN REVISION' : 'SNAPSHOT ONLY'}</dd></div>}
+              <div><dt>Source</dt><dd>{facts?.source ?? 'WITHHELD'}</dd></div>
+              <div><dt>Environment</dt><dd>{facts?.environment ?? 'UNAVAILABLE'}</dd></div>
+              <div><dt>History</dt><dd>UNCONNECTED</dd></div>
+            </dl>
+            <p className={s.blockedNote}>{state.adapter.blockers['deploy.trigger'] ?? 'This workspace has no verified deployment trigger. Promotion requires an authorized release path.'} <Link href="/build/pipeline">Inspect verification ↗</Link></p>
+          </section>
 
-              <section className={s.releasePanel} aria-label="Release evidence panel">
-                <div className={s.releaseHead}>
-                  <span className={s.releaseTile} aria-hidden="true"><Icon d={VIEWS[0].icon} /></span>
-                  <div>
-                    <h2>{releaseId ? `Release ${releaseId.slice(0, 12)}` : 'Release UNVERIFIED'}</h2>
-                    <p>{releaseId ? 'DEPLOYMENT RECORD OBSERVED' : 'NO DEPLOYMENT RECORD IN THIS WORKSPACE'}</p>
-                  </div>
-                  <span className={s.promote} data-blocked="" title={state.adapter.blockers['deploy.trigger'] ?? 'No verified deployment trigger'}>
-                    <Icon d="M8 5v14l11-7Z" /> Promote to Production · BLOCKED
-                  </span>
-                </div>
-                <ol className={s.steps} aria-label="Release progression">
-                  {steps.map((step, index) => <li key={step.label} data-state={step.state}>
-                    <span className={s.stepIcon} aria-hidden="true"><Icon d={step.icon} strokeWidth={1.8} /></span>
-                    <strong>{step.label}</strong>
-                    <small>{step.detail}</small>
-                    {index < steps.length - 1 ? <i className={s.stepLink} aria-hidden="true" /> : null}
-                  </li>)}
+          <section className={s.environmentEvidence} id="release-environment-evidence" aria-labelledby="release-environment-title" aria-live="polite">
+            <div>
+              <h2 id="release-environment-title">{selectedEnvironment.label}</h2>
+              <p>{selectedEnvironment.role}</p>
+            </div>
+            <dl>
+              {stationMeta(environment).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+              {observed(environment) && environment !== 'local' && <div><dt>Source</dt><dd>{facts?.source ?? 'WITHHELD'}</dd></div>}
+            </dl>
+          </section>
+
+          <section aria-label="Source history">
+            <h2 className={s.sectionHead}><span aria-hidden="true">+</span> Recent Source History</h2>
+            <div className={s.ledger}>
+              {commits.length === 0 ? (
+                <DevEmpty title="SOURCE UNREAD" body="The git ledger has not reported commits to this workspace. Release history cannot be invented from an unread source." />
+              ) : (
+                <ol aria-label="Commit ledger">
+                  {commits.slice(0, 5).map((commit) => (
+                    <li key={commit.sha} data-head={commit.sha === headSha ? '' : undefined}>
+                      <span className={s.ledgerIcon} aria-hidden="true"><Icon d={VIEWS[0].icon} /></span>
+                      <span className={s.ledgerBody}>
+                        <strong>{commit.sha.slice(0, 7)} {commit.sha === headSha ? <em className={s.tagHead}>HEAD</em> : null}</strong>
+                        <small>{commit.subject}</small>
+                      </span>
+                      <time dateTime={commit.at}>{relativeTime(commit.at)}</time>
+                    </li>
+                  ))}
                 </ol>
-                <dl className={s.facts}>
-                  <div><dt>Commit</dt><dd>{headSha?.slice(0, 12) ?? 'UNAVAILABLE'}</dd></div>
-                  <div><dt>Branch</dt><dd>{state.git?.branch ?? 'UNAVAILABLE'}</dd></div>
-                  <div><dt>Verification</dt><dd>{verificationCount ? `${verificationCount} RECORDED CHECKS` : 'NOT RUN'}</dd></div>
-                  {snapshot && <div><dt>Verification source</dt><dd>{currentCleanSource ? 'CURRENT CLEAN REVISION' : 'SNAPSHOT ONLY'}</dd></div>}
-                  <div><dt>Source</dt><dd>{facts?.source ?? 'WITHHELD'}</dd></div>
-                  <div><dt>Environment</dt><dd>{facts?.environment ?? 'UNAVAILABLE'}</dd></div>
-                  <div><dt>History</dt><dd>UNCONNECTED</dd></div>
-                </dl>
-                <p className={s.blockedNote}>{state.adapter.blockers['deploy.trigger'] ?? 'This workspace has no verified deployment trigger. Promotion requires an authorized release path.'} <Link href="/build/pipeline">Inspect verification ↗</Link></p>
-              </section>
+              )}
+              <p className={s.ledgerNote}>Commits are source history, not deployments. A commit is never shown as released without a deployment record.</p>
             </div>
           </section>
         </>
