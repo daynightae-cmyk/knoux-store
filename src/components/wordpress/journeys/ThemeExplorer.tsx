@@ -10,6 +10,7 @@
  * images through the existing allowlisted proxy, never recoloured or faked.
  * "Use this theme" composes a real request; nothing is installed from here.
  */
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { formatCount, formatOfficialDate, type ExternalItem } from '@/lib/wordpress/external';
 import { cueAtmosphere } from '@/components/build/dev/living-atmosphere';
@@ -96,7 +97,7 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
       <section className={s.panel}>
         <h3 className={s.panelTitle}>{t('Theme Explorer')}</h3>
         <p className={s.empty} role="status">{t('The official theme directory is unavailable this visit. Browse the full catalogue or compose a request without a theme.')}</p>
-        <a className={s.ghostAction} href="/wordpress/themes">{t('Open the theme catalogue')} →</a>
+        <Link className={s.ghostAction} href="/wordpress/themes" prefetch={false}>{t('Open the theme catalogue')} →</Link>
       </section>
     );
   }
@@ -260,7 +261,7 @@ export function ThemeExplorer({ themes, selectedSlug, selectedItem, onSelect, di
           <p className={s.empty} role="status">
             {t('No theme is selected. The official directory returned no entries this visit, so there is nothing to preview. Open the full catalogue or compose a request without a theme.', 'لا يوجد قالب مختار. لم يُرجع الدليل الرسمي أي نتائج هذه الزيارة، لذا لا توجد معاينة. افتح الفهرس الكامل أو اكتب طلباً بدون قالب.')}
           </p>
-          <a className={s.ghostAction} href="/wordpress/themes">{t('Open the theme catalogue', 'افتح دليل القوالب')} →</a>
+          <Link className={s.ghostAction} href="/wordpress/themes" prefetch={false}>{t('Open the theme catalogue', 'افتح دليل القوالب')} →</Link>
         </aside>
       )}
     </section>

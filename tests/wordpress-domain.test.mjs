@@ -502,14 +502,14 @@ test('the gateway is a router and a report, and reads the real registry', () => 
 test('legacy WordPress deep links select existing journeys in the same immersive shell', () => {
   const page = sourceOf('src/app/wordpress/page.tsx');
   const experience = sourceOf('src/components/wordpress/WordPressExperience.tsx');
-  const studio = sourceOf('src/components/wordpress/WordPressStudio.tsx');
+  const journeys = sourceOf('src/components/wordpress/WordPressJourneys.ts');
   assert.equal((page.match(/<WordPressExperience\b/g) ?? []).length, 1);
   for (const [hash, journey] of Object.entries({
     studio: 'arrival', system: 'arrival', domain: 'domain', infrastructure: 'hosting',
     library: 'theme', operate: 'operations', launch: 'composer',
   })) {
     assert.ok(experience.includes(`'#${hash}': '${journey}'`), `#${hash} must still open ${journey}`);
-    assert.ok(studio.includes(`id: '${journey}'`), `${journey} must exist in the studio`);
+    assert.ok(journeys.includes(`id: '${journey}'`), `${journey} must exist in the studio`);
   }
 });
 

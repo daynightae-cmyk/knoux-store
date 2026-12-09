@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { visualProfileFor } from '@/data/product-visuals';
 import type { SoftwareProduct } from '@/data/software';
 
@@ -132,10 +133,10 @@ export function ProductBlocks({ product }: ProductBlocksProps) {
                     <span className="action-arrow" aria-hidden="true">↗</span>
                   </a>
                 ) : null}
-                <a className="action" href="/contact">
+                <Link className="action" href="/contact">
                   Request access
                   <span className="action-arrow" aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
 
