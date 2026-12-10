@@ -1,0 +1,144 @@
+.signature {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: 160px;
+  block-size: 272px;
+  isolation: isolate;
+  pointer-events: none;
+  vertical-align: middle;
+}
+
+.boot { inline-size: 112px; block-size: 190px; }
+.inline { inline-size: 48px; block-size: 66px; }
+
+.canvas,
+.mark,
+.aperture {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.canvas { z-index: 3; }
+.mark {
+  z-index: 2;
+  overflow: visible;
+  opacity: .24;
+  filter: drop-shadow(0 0 12px rgba(192, 132, 252, .52));
+  transition: opacity .3s ease;
+}
+
+.signature[data-state='held'] .mark { opacity: .24; filter: grayscale(.7); }
+.signature[data-state='still'] .mark { opacity: .46; }
+.signature[data-state='living'] .mark { opacity: .26; }
+.signature[data-state='gate'] .mark { opacity: 0; transition: opacity .5s ease-in; }
+
+.orbitPrimary,
+.orbitSecondary {
+  position: absolute;
+  z-index: 1;
+  inset: 12% -32%;
+  border: 1px solid rgba(210, 177, 255, .28);
+  border-radius: 50%;
+  transform: rotate(-14deg) scaleY(.48);
+  box-shadow: 0 0 18px rgba(158, 93, 230, .1);
+}
+
+.orbitSecondary {
+  inset: 24% -18%;
+  border-style: dashed;
+  border-color: rgba(192, 132, 252, .24);
+  transform: rotate(19deg) scaleY(.52);
+}
+
+.satellite {
+  position: absolute;
+  z-index: 4;
+  inset: 4% -28%;
+  border-radius: 50%;
+  transform: rotate(-14deg) scaleY(.5);
+}
+
+.satellite::before,
+.satellite::after {
+  content: '';
+  position: absolute;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: #f7edff;
+  box-shadow: 0 0 8px #d8b4fe, 0 0 18px rgba(168, 85, 247, .7);
+}
+
+.satellite::before { inset-block-start: 8%; inset-inline-start: 24%; }
+.satellite::after { inset-block-end: 9%; inset-inline-end: 22%; inline-size: 3px; block-size: 3px; }
+
+.aperture {
+  z-index: 5;
+  inset-block-start: 50%;
+  block-size: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #bd82ff 28%, #fff 50%, #bd82ff 72%, transparent);
+  box-shadow: 0 0 14px #c084fc, 0 0 46px rgba(168, 85, 247, .65);
+  transform: scaleX(.1);
+}
+
+.signature[data-state='gate'] .aperture { animation: gatewayOpen .52s cubic-bezier(.65, 0, .35, 1) forwards; }
+.signature[data-state='held'] .orbitPrimary,
+.signature[data-state='held'] .orbitSecondary,
+.signature[data-state='held'] .satellite,
+.signature[data-state='still'] .orbitPrimary,
+.signature[data-state='still'] .orbitSecondary,
+.signature[data-state='still'] .satellite { animation: none; opacity: .46; }
+
+.inline .orbitPrimary { inset: 16% -18%; }
+.inline .orbitSecondary { inset: 28% -10%; }
+.inline .satellite { inset: 10% -14%; }
+.inline .satellite::before,
+.inline .satellite::after { inline-size: 2px; block-size: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature[data-state='living'] .orbitPrimary,
+  .signature[data-state='forming'] .orbitPrimary { animation: signatureOrbit 12s linear infinite; }
+  .signature[data-state='living'] .orbitSecondary,
+  .signature[data-state='forming'] .orbitSecondary { animation: signatureOrbitReverse 17s linear infinite; }
+  .signature[data-state='living'] .satellite { animation: satelliteBreathe 5s ease-in-out infinite; }
+  .signature[data-state='living'] .mark { animation: signatureBreathe 4.8s ease-in-out infinite; }
+}
+
+@keyframes signatureOrbit {
+  from { transform: rotate(-14deg) scaleY(.48); }
+  to { transform: rotate(346deg) scaleY(.48); }
+}
+
+@keyframes signatureOrbitReverse {
+  from { transform: rotate(19deg) scaleY(.52); }
+  to { transform: rotate(-341deg) scaleY(.52); }
+}
+
+@keyframes satelliteBreathe {
+  0%, 100% { opacity: .56; }
+  50% { opacity: 1; }
+}
+
+@keyframes signatureBreathe {
+  0%, 100% { opacity: .14; }
+  50% { opacity: .26; }
+}
+
+@keyframes gatewayOpen {
+  0% { opacity: 0; transform: scaleX(.1); }
+  42% { opacity: 1; }
+  100% { opacity: .95; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature,
+  .signature * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .signature[data-state='gate'] .aperture { opacity: 1; transform: none; }
+}

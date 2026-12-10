@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
+import { KnouxLivingSignature } from './KnouxLivingSignature';
 import styles from './operational-v3.module.css';
 
 const AREAS = ['overview', 'agents', 'worktrees', 'projects', 'host', 'capabilities', 'sessions', 'permissions', 'diagnostics'] as const;
@@ -48,6 +49,7 @@ export function EngineeringConsole({ area }: { area: string }) {
       <span className="dev-engineering-banner__orbit" aria-hidden="true" />
       <span className="dev-engineering-banner__limb" aria-hidden="true" />
       <span className="dev-engineering-banner__vignette" aria-hidden="true" />
+      <KnouxLivingSignature variant="boot" state="held" className="dev-engineering-banner__signature" />
       <p className="dev-engineering-banner__brand"><i aria-hidden="true" />KNOuX <span>STORE</span></p>
       <div className="dev-engineering-banner__title">
         <span className="dev-mini-label">ENGINEERING / ACTIVE ENVIRONMENT</span>

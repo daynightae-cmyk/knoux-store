@@ -45,3 +45,13 @@ A reference can refine a protected surface only within an explicitly reopened sc
 - Provider owner-curation image `knoux_provider_constellation_dashboard.png` is the sole primary; `knoux_provider_intelligence_dashboard.png` is a named catalog-state variant. Their original bytes remain read-only.
 - DPR is 1 unless a reference explicitly requires another DPR.
 - Screenshot comparison reports image dimensions, anchor alignment, MAE and changed-pixel ratio. These are measurements, not subjective parity claims.
+
+## Build visual recovery — 2026-12-10
+
+| Decision | Rationale | Evidence |
+|---|---|---|
+| The Living K is a shared engine over `knouxMark.ts`, never a redrawn logo | The official geometry is the only permitted mark | `src/components/build/dev/KnouxLivingSignature.tsx` |
+| `held` survives reduced motion; only animated states become `still` | A blocked surface must stay muted, and reduced motion only removes motion | component + `e2e/build-living-signature.spec.ts` |
+| The live wordmark is no longer the landing subject | It competed with the canonical mark; the reference composition is orbital | `HeroBuild.tsx`; `KnouxWordmark.tsx` kept in the tree but unused |
+| The glossy floor fades before the limb | An opaque floor painted the frame's only strong light source out of the composition | `build-hero.module.css` |
+| The recovery is committed on `feat/build-living-signature` | The shared working tree had moved to the ops ledger branch before this work committed | six commits on `9a92d8c`; nothing pushed |

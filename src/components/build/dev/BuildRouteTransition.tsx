@@ -1,71 +1,121 @@
 'use client';
 
 /**
- * The KNOUX route transition.
+ * Build-local pending-navigation feedback.
  *
- * The shell lives in the Build layout, so it stays mounted while the visitor
- * moves between Build surfaces. This overlay is the moment in between: the
- * canonical KNOUX mark inside two counter-turning orbit rings, the wordmark and
- * a sweeping boot line, shown for a beat on a client-side route change and then
- * dissolved.
- *
- * It is deliberately careful:
- *   - it never appears on the initial document load (Playwright and a direct
- *     deep link both land on the page itself, not on a splash);
- *   - it is presentational only -- aria-hidden and pointer-events:none, so it
- *     never intercepts a click or a screen reader;
- *   - it is skipped entirely under prefers-reduced-motion, and the stylesheet
- *     hides it there too;
- *   - it lives inside the shell stage (position:absolute; inset:0), so it can
- *     never add a document scrollbar.
- *
- * The beat is applied imperatively because it is an external, timed visual
- * state rather than React data: there is no cascading render, and the
- * `data-route-count` probe records each activation for the browser suite even
- * when the assertion samples after the 720ms window.
+ * Link/history events provide intent and `usePathname` confirms the committed
+ * destination. Fast commits clear the pending timer before any veil exists;
+ * only slow navigation reveals the compact Living K. The counter remains a
+ * diagnostic of real Build-to-Build commits, not a claim that a loader painted.
  */
-
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { KnouxLivingSignature } from './KnouxLivingSignature';
 
-const TRANSITION_MS = 720;
+const REVEAL_AFTER_MS = 220;
+const RECOVERY_MS = 8000;
+const ARRIVE_MS = 260;
+
+function buildPath(pathname: string) {
+  return pathname === '/build' || pathname.startsWith('/build/');
+}
+
+function intendedAnchor(event: MouseEvent) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
+  if (!(event.target instanceof Element)) return null;
+  const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+  if (!anchor || anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) return null;
+  const destination = new URL(anchor.href, window.location.href);
+  const current = new URL(window.location.href);
+  if (destination.origin !== current.origin || !buildPath(destination.pathname) || destination.pathname === current.pathname) return null;
+  return destination;
+}
 
 export function BuildRouteTransition({ label, code }: Readonly<{ label?: string; code?: string }>) {
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const count = useRef(0);
+  const finishIntent = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    const element = overlay.current;
+    if (!element) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let revealTimer = 0;
+    let recoveryTimer = 0;
+
+    const clear = () => {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(recoveryTimer);
+      revealTimer = 0;
+      recoveryTimer = 0;
+      element.classList.remove('is-active');
+    };
+    finishIntent.current = clear;
+
+    const begin = (destination: URL) => {
+      if (motion.matches || !buildPath(destination.pathname)) return;
+      clear();
+      element.dataset.destination = destination.pathname;
+      revealTimer = window.setTimeout(() => {
+        if (!motion.matches) element.classList.add('is-active');
+      }, REVEAL_AFTER_MS);
+      // Failure recovery returns to the still-usable workspace automatically;
+      // there is no decorative retry button and no input is ever blocked.
+      recoveryTimer = window.setTimeout(clear, RECOVERY_MS);
+    };
+    const click = (event: MouseEvent) => {
+      const destination = intendedAnchor(event);
+      if (destination) begin(destination);
+    };
+    const history = () => begin(new URL(window.location.href));
+    const pageHide = () => clear();
+
+    document.addEventListener('click', click, { capture: true, passive: true });
+    window.addEventListener('popstate', history);
+    window.addEventListener('pagehide', pageHide);
+    window.addEventListener('pageshow', pageHide);
+    motion.addEventListener('change', clear);
+    return () => {
+      clear();
+      finishIntent.current = () => {};
+      document.removeEventListener('click', click, true);
+      window.removeEventListener('popstate', history);
+      window.removeEventListener('pagehide', pageHide);
+      window.removeEventListener('pageshow', pageHide);
+      motion.removeEventListener('change', clear);
+    };
+  }, []);
 
   useEffect(() => {
     const element = overlay.current;
     if (!element) return;
     if (first.current) {
-      // A hard load or deep link: the page is already the destination.
       first.current = false;
       element.dataset.routeCount = '0';
+      finishIntent.current();
       return;
     }
-    if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishIntent.current();
       return;
     }
+
     count.current += 1;
     element.dataset.routeCount = String(count.current);
-    element.classList.add('is-active');
-    // The destination surface takes one breath as the gate dissolves. The class
-    // is re-armed from a forced reflow because the same element is reused on
-    // every route; remounting <main> would throw away the visitor's state.
+    const wasPending = element.classList.contains('is-active');
+    finishIntent.current();
     const content = document.getElementById('main-content');
-    content?.classList.remove('dev-content--arriving');
-    if (content) void content.offsetWidth;
-    content?.classList.add('dev-content--arriving');
-    const timer = window.setTimeout(() => element.classList.remove('is-active'), TRANSITION_MS);
-    const settle = window.setTimeout(() => content?.classList.remove('dev-content--arriving'), TRANSITION_MS + 120);
+    if (!wasPending || !content) return;
+
+    content.classList.remove('dev-content--arriving');
+    void content.offsetWidth;
+    content.classList.add('dev-content--arriving');
+    const settle = window.setTimeout(() => content.classList.remove('dev-content--arriving'), ARRIVE_MS);
     return () => {
-      window.clearTimeout(timer);
       window.clearTimeout(settle);
-      element.classList.remove('is-active');
-      content?.classList.remove('dev-content--arriving');
+      content.classList.remove('dev-content--arriving');
     };
   }, [pathname]);
 
@@ -74,18 +124,7 @@ export function BuildRouteTransition({ label, code }: Readonly<{ label?: string;
       <div className="dev-route-transition__veil" />
       <div className="dev-route-transition__core">
         <span className="dev-route-transition__mark">
-          <svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false">
-            <defs>
-              <linearGradient id="knoux-route-mark" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#f4ecff" />
-                <stop offset="0.55" stopColor="#c6a8ff" />
-                <stop offset="1" stopColor="#8b5cf6" />
-              </linearGradient>
-            </defs>
-            {MARK_PATHS.map((path) => (
-              <path key={path.id} d={path.d} fill="url(#knoux-route-mark)" />
-            ))}
-          </svg>
+          <KnouxLivingSignature variant="inline" state="forming" />
         </span>
         {code ? <span className="dev-route-transition__code">{`SECTION ${code}`}</span> : null}
         <span className="dev-route-transition__word">KNOuX</span>

@@ -3,15 +3,14 @@
 /**
  * HeroBuild — the /build arrival.
  *
- * A cinematic brand frame: the KNOUX wordmark hangs in deep space, its left
- * half dissolving into a living field of motes and luminous droplets while
- * the right half stays a crisp, faceted white. The word reflects into a
- * glossy violet floor, the nebula banks breathe behind it, and the five
- * destinations rest in a glass rack beneath the horizon.
+ * A cinematic brand frame: the official geometric signature hangs in deep
+ * space above a glossy violet floor, the nebula banks breathe behind it, five
+ * real destinations occupy the orbit around it, and a lit planetary limb
+ * closes the foot of the frame.
  *
- * The wordmark itself is real software (KnouxWordmark): glyph pixels sampled
- * into ~2k particles that assemble from the imagination cloud, drift, and
- * yield to the pointer. Nothing here is a raster screenshot.
+ * The signature itself is real software (KnouxLivingSignature): the canonical
+ * mark geometry sampled into particles that assemble, hold and breathe.
+ * Nothing here is a raster screenshot.
  *
  * Honest surface: the status strip reads the same workspace reducer as the
  * workspace shell, so no count or state is invented for the landing.
@@ -21,7 +20,7 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import { BuildStatusBar } from './BuildCommandRails';
 import { BuildStarfield } from './BuildStarfield';
-import { KnouxWordmark } from './KnouxWordmark';
+import { KnouxLivingSignature } from './KnouxLivingSignature';
 import s from './build-hero.module.css';
 
 type SurfaceId = 'build' | 'providers' | 'models' | 'terminal' | 'deployments';
@@ -229,7 +228,13 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
           </div>
         </header>
 
-        <div className={s.wordStage}>
+        <div className={s.titleBand}>
+          <span className={s.kicker}>Welcome to</span>
+          <h1 className={s.heading}>KNOUX <span>STORE</span></h1>
+          <p className={s.tagline}>A cinematic engineering platform.</p>
+        </div>
+
+        <div className={s.orbitStage}>
           <div className={s.floor} aria-hidden="true" />
           <div className={s.orbs} aria-hidden="true">
             {ORBS.map((orb, index) => (
@@ -249,23 +254,26 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
               />
             ))}
           </div>
-
-          <h1 className={s.heading}>
-            <span className={s.kicker}>Welcome to</span>
-            <span className={s.canvasMount}>
-              <KnouxWordmark />
-            </span>
-            <span className="visually-hidden"> KNOUX STORE</span>
-          </h1>
+          <svg className={s.orbitRings} viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="1.3">
+              <ellipse cx="600" cy="270" rx="520" ry="178" opacity=".5" />
+              <ellipse cx="600" cy="270" rx="380" ry="122" opacity=".32" transform="rotate(-7 600 270)" />
+              <path d="M142 193 420 110 600 270 790 112 1058 193M238 412 430 430 600 270 820 428 962 412" opacity=".26" />
+            </g>
+            <g fill="#f3e8ff">
+              <circle cx="170" cy="178" r="3" /><circle cx="1030" cy="190" r="3" />
+              <circle cx="190" cy="390" r="2.5" /><circle cx="1010" cy="382" r="2.5" />
+            </g>
+          </svg>
+          <div className={s.signature}>
+            <KnouxLivingSignature variant="hero" state="living" />
+          </div>
+          <nav className={s.rack} aria-label="Build destinations">
+            {surfaces.map((id) => (
+              <Surface key={id} id={id} onEnter={enterWorkspace} />
+            ))}
+          </nav>
         </div>
-
-        <p className={s.tagline}>A cinematic engineering platform.</p>
-
-        <nav className={s.rack} aria-label="Build destinations">
-          {surfaces.map((id) => (
-            <Surface key={id} id={id} onEnter={enterWorkspace} />
-          ))}
-        </nav>
 
         <BuildStatusBar registryCount={registryCount} />
       </section>

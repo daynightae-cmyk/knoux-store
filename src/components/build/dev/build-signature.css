@@ -346,10 +346,9 @@
    ------------------------------------------------------------------------ */
 .dev-route-transition__veil {
   background:
-    linear-gradient(180deg, transparent calc(50% - .5px), rgba(233, 213, 255, .32) 50%, transparent calc(50% + .5px)),
-    radial-gradient(ellipse 40% 40% at 50% 46%, rgba(147, 51, 234, .4), transparent 68%),
-    radial-gradient(ellipse 70% 40% at 50% 104%, rgba(76, 29, 149, .5), transparent 72%),
-    rgba(4, 2, 10, .9);
+    linear-gradient(180deg, transparent calc(50% - .5px), rgba(233, 213, 255, .18) 50%, transparent calc(50% + .5px)),
+    radial-gradient(ellipse 34% 36% at 50% 46%, rgba(147, 51, 234, .2), transparent 70%);
+  backdrop-filter: none;
 }
 .dev-route-transition__veil::before,
 .dev-route-transition__veil::after {
@@ -543,13 +542,7 @@ html[data-build-boot='armed'] .dev-boot {
   background: #f5ecff;
   box-shadow: 0 0 12px rgba(233, 213, 255, .95), 0 0 26px rgba(168, 85, 247, .8);
 }
-.dev-boot__mark { position: relative; display: grid; place-items: center; width: 100px; height: 142px; }
-.dev-boot__mark svg {
-  width: 74px;
-  height: 124px;
-  filter: drop-shadow(0 0 18px rgba(192, 132, 252, .85)) drop-shadow(0 0 46px rgba(147, 51, 234, .5));
-  animation: knBootMark 1.5s var(--kn-ease) forwards;
-}
+.dev-boot__mark { position: relative; display: grid; place-items: center; width: 132px; height: 190px; }
 .dev-boot__word {
   font: 600 20px/1 var(--sans, sans-serif);
   letter-spacing: .5em;
@@ -679,7 +672,7 @@ html[data-build-boot='armed'] .dev-boot {
 }
 @media (max-width: 600px) {
   .dev-boot__orbit { width: 138px; height: 138px; }
-  .dev-boot__mark svg { width: 52px; height: 88px; }
+  .dev-boot__mark { transform: scale(.74); }
   .dev-boot__word { font-size: 16px; }
   .dev-boot__meta span:first-child,
   .dev-boot__meta span:last-child { display: none; }
@@ -703,7 +696,6 @@ html[data-build-boot='armed'] .dev-boot {
   .dev-boot__orbit::before,
   .dev-boot__orbit::after,
   .dev-boot__satellite,
-  .dev-boot__mark svg,
   .dev-boot__line i,
   .dev-boot__meta [data-boot-phase],
   .dev-boot__corner { animation: none !important; }
