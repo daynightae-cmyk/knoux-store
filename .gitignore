@@ -197,3 +197,9 @@ gateway/.venv*/
 # Visual acceptance evidence (generated, large)
 visual-audit/
 .vercel
+
+# One-off probe output written while investigating the Build parity and the
+# living arrival hero: full-page screenshots plus measurement JSON per commit.
+# Reproducible from the running build, and the maintained visual-parity
+# capture entrypoints live under qa/visual-parity/ instead.
+/qa/build-parity/
