@@ -175,7 +175,13 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
           <div className={s.nebulaBank} />
         </div>
 
-        <div className={s.starCluster} aria-hidden="true" />
+        <div className={s.starCluster} aria-hidden="true">
+          <span className={`${s.starField} ${s.starFieldD}`} />
+          <span className={`${s.starField} ${s.starFieldC}`} />
+          <span className={`${s.starField} ${s.starFieldB}`} />
+          <span className={`${s.starField} ${s.starFieldA}`} />
+          <span className={`${s.starField} ${s.starNebula}`} />
+        </div>
         <div className={s.pointerLight} aria-hidden="true" />
 
         {/* Drawn starfield: two parallax layers plus a twinkle set. */}
