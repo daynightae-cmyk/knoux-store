@@ -49,6 +49,14 @@ function remember() {
 export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
   const overlay = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<string>(PHASES[0].label);
+  /*
+   * `replay` is mount-only by contract: the shell remounts this overlay with a
+   * fresh key to replay the arrival, so the value an instance starts with is the
+   * value it plays. Reading it through a ref keeps the sequence effect keyed on
+   * the mount alone, and stops a later prop change from arming a boot whose
+   * timers belong to an effect that will never run again.
+   */
+  const replayOnMount = useRef(replay);
 
   useEffect(() => {
     const element = overlay.current;
@@ -60,7 +68,7 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
      * cleanup would read it as an abandoned boot and disarm the new one before
      * it could start. Owning the arm inside the fresh instance removes the race.
      */
-    if (replay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (replayOnMount.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       root.dataset.buildBoot = 'armed';
     }
     if (!element || root.dataset.buildBoot !== 'armed') return;
