@@ -215,3 +215,82 @@ present, which is evidence it does not break the mobile status strip.
 
 Rebase `wip/providers-catalog-hero` onto `origin/main` and open its PR; ask the
 owner whether local `main` may be moved to `8cf7fa3`.
+
+## Run 6 — 2026-12-10 (sixth run)
+
+### Verified SHAs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` | `95873ee` | unchanged this run |
+| local `main` | `cdad541` | untouched, still squash-diverged (owner decision) |
+| `feat/build-living-k-parity` (this run's head) | `1f9767e` | PR #194 |
+| parent of the above | `8c4bbdd` | catalog surface, verified in run 5 |
+
+### Failures found
+
+1. **Run 5's two typecheck errors are gone — cause identified.** The untracked
+   `src/components/build/dev/SignatureBoot.tsx` now compiles: it reads
+   `state.terminal.sessions.length`, and `git`, `adapter`, `projectRef` and
+   `terminal` all exist on `BuildWorkspaceState`. Nothing references the file
+   yet (it is a self-declared "not wired to a route"), so it is stranded work,
+   not a defect. `npm run typecheck` exits 0 with it present.
+2. **Run 5's unfinished repair is complete in the tree** — no `measuring` or
+   `state.session` reference remains. No further edit was needed.
+3. **`next-env.d.ts` was rewritten by the parity tooling** to point at
+   `.next-parity/types/...`; `tsconfig.json` keeps `.next-parity/**` includes.
+   `npm run build` rewrites `next-env.d.ts` back to `.next/types/...`, so the
+   file is generated, not source. `tsconfig.json`'s two extra include lines are
+   a local capture-tooling accommodation and were **not** committed.
+
+### Recovered unique work — MERGED INTO MAIN: NOT YET
+
+`wip/providers-catalog-hero` (PR #191) carried exactly three things `main` did
+not have: the catalog surface (`8c4bbdd`, verified run 5), `tests/server.mjs`,
+and the `BuildBootSequence` `replay` ref. #191 itself rewrites the pre-#189 hero
+and cannot be merged. The two missing pieces were taken from that branch onto
+`8c4bbdd` and committed as `1f9767e`:
+
+- `tests/server.mjs` — a child's output goes to a temp log so an exit quotes
+  what `next start` printed; a busy port is waited out instead of failing every
+  test in the file.
+- `BuildBootSequence.tsx` — `replay` read through a ref, keeping the effect
+  mount-keyed. This is the same behaviour run 2's note described; the branch's
+  version is now on this PR.
+
+### Tests on `1f9767e`
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | exit 0 |
+| `npm run lint` | 0 errors, 1 known `BuildBootSequence` warning |
+| `npm test` | **1389/1389 pass**, 0 fail (58.9s) |
+| `npm run build` | exit 0 |
+| `npm run audit:css-integrity` | PASS — 68 documents, 26 stylesheets, 15 route families |
+
+### GitHub
+
+- **PR #194 opened** (`feat/build-living-k-parity` → `main`), two commits.
+- Checks at end of run: SonarCloud, Gitar, both Vercel deployments **pass**;
+  Lint/types/build/tests, CodeQL, Browser (desktop/tablet/mobile) and the V4
+  exact-build visual matrix still **pending**. `mergeStateStatus: BLOCKED`
+  because those are not green yet — not a policy block.
+
+### Remaining blockers (unchanged, owner decisions)
+
+1. Local `main` (`cdad541`) vs `origin/main` (`95873ee`) — squash divergence.
+2. PR #187 — close (merging it would regress the rail seam).
+3. PR #191 — close once #194 lands; it is now fully superseded.
+4. Untracked `SignatureBoot.tsx` + `signature-boot.module.css` — finish and wire
+   it, or drop it. Do not delete without the owner's word.
+5. `docs/visual-parity/BUILD_VISUAL_AUDIT_AND_AGENT_PROMPT.md` — untracked.
+6. `qa/visual-parity/8c4bbdd…/` — 153 untracked capture files from run 5's
+   before-baseline probes; `qa/build-parity/` scratch; both listed, not deleted.
+7. `recovery/software-universe-bafc4ba` (WIP) and Dependabot #178/#181/#182/#183.
+
+### Next concrete action
+
+Read PR #194's browser and visual-matrix checks when they finish; if green,
+squash-merge, verify `origin/main` moved and its tree carries the catalog, then
+close #191 and delete `feat/build-living-k-parity`, `recover/catalog-on-main` and
+`wip/providers-catalog-hero`.
