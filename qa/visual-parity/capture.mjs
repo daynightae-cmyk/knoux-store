@@ -178,8 +178,13 @@ try {
           await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
           await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
           if (state === 'catalog') {
-            const openCatalog = page.getByRole('button', { name: 'Open the provider catalog' });
+            /* The catalog is entered through the one accessible provider view
+               switch. ProviderCenter previously rendered a second, identical
+               group, so this name resolved to two buttons and the capture
+               could not open the catalog at all. */
+            const openCatalog = page.getByRole('button', { name: 'Intelligence catalog', exact: true });
             await openCatalog.waitFor({ state: 'visible', timeout: 10000 });
+            if (await openCatalog.count() !== 1) throw new Error('Expected exactly one Intelligence catalog control, found ' + await openCatalog.count());
             await openCatalog.click();
             await page.locator('[data-provider-view="catalog"]').waitFor({ state: 'visible', timeout: 10000 });
           } else if (state === 'constellation') {

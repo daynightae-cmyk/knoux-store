@@ -453,7 +453,7 @@ export function ProviderHero({
               </svg>
             </span>
             <div>
-              <h1>Provider Constellation</h1>
+              <h1>Provider <em>Constellation</em></h1>
               <p className={s.lede}>Connect, orchestrate, and route AI and compute providers across your workspace.</p>
             </div>
           </div>
