@@ -4,11 +4,13 @@
    One cinematic frame on desktop:
      • painted nebula banks and a deterministic starfield,
      • two seeded star clusters and a pointer lens,
-     • the live particle KNOUX wordmark on a glossy floor,
-     • a rack of five glass destinations at the foot.
+     • the official geometric signature on a glossy floor,
+     • five real destinations on the orbit around it,
+     • a luminous planetary limb at the foot.
 
-   The wordmark itself is painted by KnouxWordmark (canvas). Everything
-   here is light, glass and layout; nothing is a raster screenshot.
+   The signature itself is painted by KnouxLivingSignature (canvas over the
+   canonical SVG geometry). Everything here is light, glass and layout;
+   nothing is a raster screenshot.
    ============================================================ */
 
 .page {
@@ -287,36 +289,6 @@
   .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
 }
 
-/* ------------------------------------------------------------- planet ---- */
-/* A far dark planet whose lit edge crosses the upper left of the sky. It
-   gives the frame a horizon without becoming a second subject. */
-.limb {
-  position: absolute;
-  z-index: -1;
-  left: -62vw;
-  top: calc(24vh - 140vw);
-  width: 140vw;
-  height: 140vw;
-  border-radius: 50%;
-  pointer-events: none;
-  border: 1px solid rgba(196, 132, 252, .12);
-  background: radial-gradient(circle at 50% 74%, rgba(24, 13, 42, .92), rgba(6, 3, 13, .99) 64%);
-  box-shadow:
-    0 0 2px rgba(224, 196, 255, .16),
-    0 0 120px 20px rgba(76, 29, 149, .12),
-    inset 0 1px 0 rgba(224, 196, 255, .16);
-  opacity: .62;
-}
-@media (max-width: 900px) {
-  .limb {
-    left: -90vw;
-    width: 200vw;
-    height: 200vw;
-    top: calc(12vh - 200vw);
-    opacity: .5;
-  }
-}
-
 /* -------------------------------------------------------------- header ---- */
 .header {
   position: relative;
@@ -402,20 +374,8 @@
 }
 .platformLinks a:hover::after, .platformLinks a:focus-visible::after { opacity: 1; }
 
-/* ------------------------------------------------------------ wordmark ---- */
-/* The stage owns the centre of the frame. The canvas draws the letterform,
-   its bloom and the floor reflection; CSS only supplies the glossy plane,
-   the orbs and the type around it. */
-.wordStage {
-  position: relative;
-  z-index: 3;
-  flex: 1 1 auto;
-  width: 100%;
-  max-width: 1680px;
-  min-height: clamp(250px, 42vh, 640px);
-  margin: 0 auto;
-  isolation: isolate;
-}
+/* ---------------------------------------------------------------- floor ---- */
+/* The glossy plane under the signature and the orbs that drift across it. */
 .floor {
   position: absolute;
   left: -8%;
@@ -456,12 +416,6 @@
   translate: calc(var(--px) * 9px) calc(var(--py) * 7px);
   animation: orbFloat ease-in-out infinite;
   will-change: transform;
-}
-.canvasMount {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: block;
 }
 .heading {
   position: absolute;
@@ -527,14 +481,16 @@
   min-height: 44px;
   padding: 7px clamp(14px, 1.35vw, 20px) 7px clamp(11px, 1vw, 15px);
   border-radius: 999px;
-  border: 1px solid rgba(212, 176, 255, .26);
+  border: 1px solid rgba(222, 194, 255, .44);
   background-color: #160c28;
   background-image:
     linear-gradient(160deg, rgba(58, 34, 92, .6), rgba(14, 8, 26, .9) 68%),
     radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .14), transparent 66%);
   box-shadow:
-    inset 0 1px 0 rgba(250, 240, 255, .16),
-    0 10px 26px rgba(2, 1, 8, .42);
+    inset 0 1px 0 rgba(250, 240, 255, .28),
+    inset 0 0 18px rgba(168, 85, 247, .12),
+    0 10px 26px rgba(2, 1, 8, .42),
+    0 0 26px rgba(147, 81, 220, .16);
   backdrop-filter: blur(10px);
   color: #f7f0ff;
   font-family: Verdana, Geneva, sans-serif;
@@ -623,7 +579,7 @@
 .surface:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 3px; }
 /* Build is the primary way in. */
 .surface.build {
-  border-color: rgba(238, 218, 255, .44);
+  border-color: rgba(238, 218, 255, .6);
   background-image:
     linear-gradient(160deg, rgba(80, 47, 124, .68), rgba(19, 10, 36, .92) 68%),
     radial-gradient(ellipse 70% 90% at 26% 0%, rgba(216, 180, 254, .2), transparent 66%);
@@ -632,7 +588,6 @@
 
 /* ------------------------------------------------------ small screens ---- */
 @media (max-width: 1100px) {
-  .wordStage { min-height: clamp(260px, 46vh, 560px); }
   .surface { min-height: 42px; }
 }
 
@@ -640,19 +595,12 @@
   .topline { justify-content: center; }
   .brand { display: none; }
   .platformLinks { order: 2; }
-  .wordStage { min-height: clamp(250px, 44vh, 480px); }
 }
 
 @media (max-width: 700px) {
   .scene {
     padding-inline: 14px;
     padding-bottom: clamp(112px, 15vh, 148px);
-  }
-  .wordStage {
-    flex: none;
-    height: min(46vh, 340px);
-    min-height: 268px;
-    margin-top: 4px;
   }
   .kicker { font-size: 8px; letter-spacing: .4em; }
   .tagline { font-size: 11.5px; letter-spacing: .06em; }
@@ -685,8 +633,6 @@
 
 @media (max-height: 760px) and (min-width: 701px) {
   .scene { padding-top: 12px; padding-bottom: 104px; }
-  .wordStage { min-height: 240px; }
-  .kicker { top: 2px; }
   .rack { margin-top: 6px; }
   .tagline { margin-top: 2px; }
 }
@@ -749,4 +695,212 @@
   .starCluster { opacity: .85; }
   .pointerLight { opacity: .6; filter: none; }
   .orb { opacity: .5 !important; }
+}
+
+/* ---------------------------------------------------- orbital welcome ---- */
+/* NSIS 82231: the official geometric signature is the subject. The title owns
+   the upper band, five real destinations occupy the orbit, and the supporting
+   atmosphere never becomes a second focal centre. */
+.titleBand {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  margin-top: clamp(30px, 5.5vh, 58px);
+  text-align: center;
+}
+.titleBand .kicker {
+  position: relative;
+  top: auto;
+  left: auto;
+  translate: none;
+  display: block;
+  margin-bottom: 9px;
+  padding: 0;
+}
+.titleBand .kicker::before,
+.titleBand .kicker::after { display: none; }
+.titleBand .heading {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  color: #f8f3ff;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: clamp(34px, 4.1vw, 58px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(178, 116, 244, .16);
+}
+.titleBand .heading span {
+  display: inline-block;
+  margin-inline-start: .28em;
+  color: #cdb6e6;
+  font-size: .42em;
+  font-weight: 500;
+  letter-spacing: .3em;
+  vertical-align: .32em;
+}
+.titleBand .tagline { margin-top: 12px; font-size: clamp(11px, .9vw, 14px); }
+
+.orbitStage {
+  position: absolute;
+  z-index: 3;
+  inset: 24% 4% 11%;
+  min-height: 340px;
+}
+.orbitRings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #cfa4ff;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(178, 116, 244, .55));
+}
+.signature {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 44px rgba(168, 99, 240, .34));
+}
+/* The glossy plane under the signature and the orbs that drift across it.
+   It fades back to nothing before the limb, because an opaque floor here
+   paints the frame's only strong light source out of the composition. */
+.orbitStage .floor {
+  top: 62%;
+  bottom: auto;
+  height: 24%;
+  background:
+    radial-gradient(ellipse 44% 9% at 50% 0%, rgba(216, 180, 254, .18), transparent 72%),
+    linear-gradient(180deg, rgba(6, 3, 12, 0) 0%, rgba(6, 3, 12, .34) 42%, rgba(4, 2, 9, 0) 100%);
+}
+.orbitStage .rack {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.orbitStage .surface { position: absolute; opacity: 1; }
+.orbitStage .surface.build { left: 50%; top: 5%; translate: -50% 0; }
+.orbitStage .surface.providers { left: 5%; top: 32%; }
+.orbitStage .surface.models { right: 5%; top: 32%; }
+.orbitStage .surface.terminal { left: 13%; bottom: 20%; }
+.orbitStage .surface.deployments { right: 13%; bottom: 20%; }
+
+/* The bottom limb is deliberately visible in the 82–90% frame band: a lit
+   horizon with a sunrise at its centre, which is the only strong light source
+   the reference puts at the foot of the frame. */
+.limb {
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  right: -12%;
+  top: auto;
+  bottom: -27%;
+  width: auto;
+  height: 43%;
+  pointer-events: none;
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+  border: 1px solid rgba(214, 180, 255, .34);
+  background:
+    radial-gradient(ellipse 58% 62% at 50% 0%, rgba(126, 72, 208, .42), transparent 72%),
+    radial-gradient(ellipse at 50% 0%, rgba(71, 34, 121, .42), rgba(7, 3, 15, .98) 58%);
+  box-shadow:
+    0 -18px 90px rgba(140, 82, 224, .34),
+    inset 0 2px 0 rgba(240, 222, 255, .3);
+  opacity: .96;
+}
+/* The lit rim: a thin luminous band that follows the horizon arc. */
+.limb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse 64% 34% at 50% 0%, rgba(232, 213, 255, .3), transparent 68%);
+  filter: blur(1px);
+}
+/* The sunrise at the horizon centre. */
+.limb::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(260px, 36vw, 560px);
+  height: clamp(64px, 10vh, 128px);
+  translate: -50% -46%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, .72), rgba(233, 213, 255, .38) 28%, rgba(168, 85, 247, .18) 56%, transparent 74%);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .orbitStage { inset-inline: 1%; }
+  .orbitStage .surface.providers { left: 2%; }
+  .orbitStage .surface.models { right: 2%; }
+  .orbitStage .surface.terminal { left: 6%; }
+  .orbitStage .surface.deployments { right: 6%; }
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .titleBand { margin-top: 12px; }
+  .titleBand .tagline { margin-top: 8px; }
+  .orbitStage { inset-block: 23% 10%; }
+  .signature { transform: scale(.82); }
+}
+
+@media (max-width: 700px) {
+  .scene { height: auto; min-height: 100svh; }
+  .titleBand { margin-top: 30px; }
+  .titleBand .heading { font-size: clamp(32px, 10vw, 44px); }
+  .titleBand .heading span { display: block; margin: 12px 0 0; font-size: .32em; vertical-align: initial; }
+  .titleBand .tagline { margin-top: 12px; }
+  .orbitStage {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    margin-top: 22px;
+  }
+  .orbitRings, .orbitStage .floor { display: none; }
+  .signature { position: relative; left: auto; top: auto; translate: none; margin: -14px 0 -4px; transform: scale(.78); }
+  .orbitStage .rack {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    width: min(100%, 440px);
+    margin-top: 4px;
+  }
+  .orbitStage .surface,
+  .orbitStage .surface.build,
+  .orbitStage .surface.providers,
+  .orbitStage .surface.models,
+  .orbitStage .surface.terminal,
+  .orbitStage .surface.deployments {
+    position: relative;
+    inset: auto;
+    translate: none;
+    justify-content: center;
+    min-height: 48px;
+    padding: 9px 10px;
+    white-space: normal;
+  }
+  .orbitStage .surface.build { grid-column: 1 / -1; }
+  .limb { left: -45%; right: -45%; bottom: -18%; height: 34%; opacity: .7; }
+}
+
+@media (max-width: 420px) {
+  .titleBand { margin-top: 24px; }
+  .signature { transform: scale(.7); margin-block: -24px -12px; }
+  .orbitStage .surface { font-size: 11px; }
 }
