@@ -216,6 +216,8 @@ present, which is evidence it does not break the mobile status strip.
 Rebase `wip/providers-catalog-hero` onto `origin/main` and open its PR; ask the
 owner whether local `main` may be moved to `8cf7fa3`.
 
+---
+
 ## Run 6 — 2026-12-10 (sixth run)
 
 ### Verified SHAs
@@ -294,3 +296,135 @@ Read PR #194's browser and visual-matrix checks when they finish; if green,
 squash-merge, verify `origin/main` moved and its tree carries the catalog, then
 close #191 and delete `feat/build-living-k-parity`, `recover/catalog-on-main` and
 `wip/providers-catalog-hero`.
+
+## Run 4 — 2026-12-10 (fourth run)
+
+### Verified SHAs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` (start of run) | `8cf7fa3` | PR #189 merged |
+| `origin/main` (end of run) | `95873ee` | PR #190 merged this run (squash) |
+| local `main` | `cdad541` | **not** identical to `origin/main` — see blocker 1 |
+| `main` tree | `3480e05` | differs from `origin/main` tree `ae2932c` in 35 paths |
+
+### Failures found
+
+1. **PR #190's CI run `48524778990` was still in progress at the end of run 3.**
+   It finished **green on every job** this run: Lint/types/build/tests/coverage/audit,
+   Browser (desktop), Browser (tablet), Browser (mobile), V4 exact-build visual
+   matrix, CodeQL. `mergeStateStatus` was `BLOCKED` with no failing check.
+2. **PR #187 (`fix/rail-seam-overflow`) is BEHIND and its browser jobs are red**
+   (`Browser (tablet)`, `Browser (mobile)` failed on run `48201946163`, 2026-12-09).
+   Its change is a **single CSS value**: `.dev-cinematic .dev-sidebar::before`
+   `inset-inline-end: -1px` → `0`.
+3. **`wip/providers-catalog-hero` (PR #191, draft) is `CONFLICTING`.** It was
+   branched from `df48ec9`, and PR #189's squash reimplemented the same living
+   hero from a different base. The branch's diff against `origin/main` is
+   39 files / +10625 −1188 — a rewrite of the hero, not a delta.
+
+### What was repaired
+
+- **PR #190 merged into main — MERGED INTO MAIN — VERIFIED.** The mobile
+  status-strip fix (`overflow: clip` + shrinkable grid tracks) plus the
+  `qa/statusbar-a11y/` measurement and the run-3 ledger. `origin/main` is now
+  `95873ee`; the merge commit's tree is `ae2932c`.
+- **Failure 2 is already fixed in `origin/main`, and PR #187 is a regression.**
+  `origin/main:src/components/build/dev/build-signature.css:41` already reads
+  `inset-inline-end: 0`; the PR would put back the `-1px` that let the seam sit
+  outside its own box. It was landed through PR #188 and its browser jobs are
+  green on `main`. **It must be closed, not merged.** Not closed this run: that
+  is an owner action (see blocker 2).
+
+### Verification actually run on the merged tree (exit codes)
+
+The run started on `fix/statusbar-scroll-region-main` at `f02bff1`, whose tree is
+`origin/main` + this PR's five paths, i.e. the tree that is now `origin/main`.
+
+| Gate | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | **0** — 0 errors, 1 pre-existing warning (`BuildBootSequence.tsx` exhaustive-deps) |
+| Types | `npm run typecheck` | **0** |
+| Unit + integration | `npm test` | **0** — 1389 tests, 1389 pass, 0 fail |
+| Production build | `npm run build` | **0** |
+| Stylesheet integrity | `npm run audit:css-integrity` | **0** — 68 documents, 26 byte-matched stylesheets, 15 route families, head `f02bff1` |
+| Mobile a11y | `playwright test e2e/accessibility.spec.ts --project=mobile` | **0** — 45/45 |
+| Mobile Build reference | `playwright test e2e/build-platform-reference.spec.ts e2e/build-cinematic.spec.ts --project=mobile` | **0** — 20/20 on the second run |
+
+One **flaky** result, recorded rather than hidden:
+`build-platform-reference.spec.ts:42 "shows honest NOT MEASURED state"` failed
+once inside the 20-test run and passed on an immediate isolated re-run and on the
+full 20-test re-run. It reads `[data-card-detail]` from eight provider doors, so
+the suspect is a fetch settling between the count and the text read. No source
+change was made on one observation; if it fails again it is a real fix in that
+spec (wait on the settled state, not on a fixed read).
+
+### Work recovered and reconciled
+
+- **`origin/integration/dependency-closure` holds no unique work.** Every file it
+  differs from `main` in is either byte-identical on `main`
+  (`gateway/pyproject.toml`, `gateway/requirements.lock`, `gateway/uv.lock`,
+  `requirements-signal.txt`, both `package-lock.json`, `bridge/package.json`,
+  `package.json`, `src/lib/build/generated-project-executor.ts`,
+  `qa/production-smoke.mjs`) or is a **regression** on `main`'s version
+  (`next.config.mjs` drops `127.0.0.1`/`localhost` from `allowedDevOrigins`;
+  `package.json` downgrades `@vercel/connect`, `@electric-sql/pglite`,
+  `@types/react`). Its Polars/PyMuPDF pins are already in `main`'s
+  `requirements-signal.txt`. Run 3's blocker 3 is therefore **cleared**: nothing
+  needs merging from it.
+- **`origin/fix/e2e-transport-binding-and-closure` holds no unique work either.**
+  Its `playwright.config.ts` literal-IPv4 fix, `.github/workflows/ci.yml` Signal
+  dependency gate, `scripts/signal/dependency_probe.py` and the `qa/overflow/*`
+  evidence are all **byte-identical on `main`**. Its `package.json` and
+  `.gitignore` differences are older states.
+- **`origin/integration/knoux-store-unique-work-recovery` holds no unique work.**
+  Its `BuildWorkspaceHeader.tsx` and `DevWorkspaceShell.tsx` refactors are
+  byte-identical on `main`.
+- **`origin/docs/closure-*`** differ only in the closure report, which `main`
+  carries in a **later** state (it cites #163–#171; the branches stop at #164).
+  Nothing to integrate.
+- **`origin/recovery/software-universe-bafc4ba`** is self-declared
+  `NOT READY`. Untouched, as before.
+- **`fix/rail-seam-overflow` (`563300e`) is `ee5b3d6`'s original fix**, landed via
+  #188. Nothing unique.
+
+### Preserved, not deleted
+
+- `qa/build-parity/` (177.8 MB, 27 untracked paths: 26 scratch probe/capture
+  scripts and two screenshot directories `77d22b5/`, `ee5b3d6/`) is still
+  **untracked on disk and ignored by no rule**. Run 3 flagged it as scratch.
+  Deleting 177 MB of another agent's evidence is not this routine's call, so it
+  is listed for the owner rather than removed. It is not product source.
+- Two stashes (`stash@{0}`, `stash@{1}`) on `wip/providers-catalog-hero`,
+  authored by an unknown run. Left intact.
+
+### Commits created
+
+- `95873ee` — the squash merge of PR #190 (via the approved PR mechanism).
+- this ledger commit on `docs/ops-ledger-run4`, off `95873ee`.
+
+### Remaining blockers
+
+1. **BLOCKED — OWNER ACTION REQUIRED: local `main` vs `origin/main`.**
+   `main` = `cdad541`, tree `3480e05`; `origin/main` = `95873ee`, tree
+   `ae2932c`; 35 paths differ. `main` carries a real merge commit `4090bf5`
+   ("merge: living KNOUX arrival hero", parents `df48ec9` + `5000dd8`) and the
+   pre-squash copies of #188/#189; `origin/main` carries their squashed versions
+   plus 22 files `main` does not have (`docs/visual-parity/`, `qa/visual-parity/`,
+   the two parity prompts). Pointing `main` at `origin/main` discards commits
+   whose *changes* are already upstream, which is the owner's call and no
+   `reset --hard` was run. This run moved the checkout to a recovery branch
+   `recovery/local-main-tree` at `cdad541` (identical tree, nothing lost) so the
+   worktree is no longer sitting on a branch named `main` that lies about where
+   `main` is.
+2. **BLOCKED — OWNER ACTION REQUIRED: close PR #187.** Merging it would put back
+   the rail-seam regression that `main` already fixed.
+3. **`wip/providers-catalog-hero` / PR #191 — UNIQUE WORK, NOT YET INTEGRATED.**
+   A conflicting rewrite of the hero that #189 superseded. It needs a
+   decision (rebase the catalog-only part, or close), not an automatic merge.
+
+### Next concrete action
+
+Ask the owner for (a) the local-`main` decision and (b) the close of PR #187;
+then extract the catalog-only change from `wip/providers-catalog-hero` as a small
+PR on top of `95873ee`.
