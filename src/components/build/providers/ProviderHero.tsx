@@ -246,7 +246,6 @@ export function ProviderHero({
   search,
   busy,
   writable,
-  mode,
   onSelect,
   onSearch,
   onGetApi,
@@ -254,7 +253,6 @@ export function ProviderHero({
   onInspect,
   onDetailTab,
   onTest,
-  onMode,
 }: {
   definitions: readonly ProviderDefinition[];
   selected: string;
@@ -268,7 +266,6 @@ export function ProviderHero({
   search: string;
   busy: boolean;
   writable: boolean;
-  mode: 'constellation' | 'catalog';
   onSelect: (definition: ProviderDefinition) => void;
   onSearch: (value: string) => void;
   onGetApi: () => void;
@@ -276,7 +273,6 @@ export function ProviderHero({
   onInspect: () => void;
   onDetailTab: (tab: string) => void;
   onTest: () => void;
-  onMode: (mode: 'constellation' | 'catalog') => void;
 }) {
   const hero = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
@@ -438,9 +434,6 @@ export function ProviderHero({
         ))}
       </div>
 
-      <button type="button" className={s.motionControl} aria-pressed={paused} onClick={() => setPaused(value => !value)}>
-        {paused ? 'Resume orbit' : 'Pause orbit'}
-      </button>
 
       <header className={s.header}>
         <div className={s.headerMain}>
@@ -453,7 +446,7 @@ export function ProviderHero({
               </svg>
             </span>
             <div>
-              <h1>Provider Constellation</h1>
+              <h1>Provider <em>Constellation</em></h1>
               <p className={s.lede}>Connect, orchestrate, and route AI and compute providers across your workspace.</p>
             </div>
           </div>
@@ -490,10 +483,6 @@ export function ProviderHero({
           ))}
         </nav>
         <div className={s.tools}>
-          <div className={s.modeSwitch} role="group" aria-label="Provider view mode">
-            <button type="button" aria-pressed={mode === 'constellation'} onClick={() => onMode('constellation')}>Constellation</button>
-            <button type="button" aria-pressed={mode === 'catalog'} onClick={() => onMode('catalog')}>Intelligence catalog</button>
-          </div>
           <label className={s.searchField}>
             <span className="visually-hidden">Filter the provider constellation</span>
             <span className={s.searchIcon} aria-hidden="true">
@@ -517,6 +506,9 @@ export function ProviderHero({
           </button>
           <button type="button" className={s.tool} onClick={onInspect} aria-label="Add a provider profile">
             <Glyph shape="spark" />
+          </button>
+          <button type="button" className={s.motionControl} aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+            {paused ? 'Resume orbit' : 'Pause orbit'}
           </button>
         </div>
       </div>
