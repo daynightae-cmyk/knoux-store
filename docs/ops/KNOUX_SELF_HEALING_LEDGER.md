@@ -218,6 +218,85 @@ owner whether local `main` may be moved to `8cf7fa3`.
 
 ---
 
+## Run 6 — 2026-12-10 (sixth run)
+
+### Verified SHAs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` | `95873ee` | unchanged this run |
+| local `main` | `cdad541` | untouched, still squash-diverged (owner decision) |
+| `feat/build-living-k-parity` (this run's head) | `1f9767e` | PR #194 |
+| parent of the above | `8c4bbdd` | catalog surface, verified in run 5 |
+
+### Failures found
+
+1. **Run 5's two typecheck errors are gone — cause identified.** The untracked
+   `src/components/build/dev/SignatureBoot.tsx` now compiles: it reads
+   `state.terminal.sessions.length`, and `git`, `adapter`, `projectRef` and
+   `terminal` all exist on `BuildWorkspaceState`. Nothing references the file
+   yet (it is a self-declared "not wired to a route"), so it is stranded work,
+   not a defect. `npm run typecheck` exits 0 with it present.
+2. **Run 5's unfinished repair is complete in the tree** — no `measuring` or
+   `state.session` reference remains. No further edit was needed.
+3. **`next-env.d.ts` was rewritten by the parity tooling** to point at
+   `.next-parity/types/...`; `tsconfig.json` keeps `.next-parity/**` includes.
+   `npm run build` rewrites `next-env.d.ts` back to `.next/types/...`, so the
+   file is generated, not source. `tsconfig.json`'s two extra include lines are
+   a local capture-tooling accommodation and were **not** committed.
+
+### Recovered unique work — MERGED INTO MAIN: NOT YET
+
+`wip/providers-catalog-hero` (PR #191) carried exactly three things `main` did
+not have: the catalog surface (`8c4bbdd`, verified run 5), `tests/server.mjs`,
+and the `BuildBootSequence` `replay` ref. #191 itself rewrites the pre-#189 hero
+and cannot be merged. The two missing pieces were taken from that branch onto
+`8c4bbdd` and committed as `1f9767e`:
+
+- `tests/server.mjs` — a child's output goes to a temp log so an exit quotes
+  what `next start` printed; a busy port is waited out instead of failing every
+  test in the file.
+- `BuildBootSequence.tsx` — `replay` read through a ref, keeping the effect
+  mount-keyed. This is the same behaviour run 2's note described; the branch's
+  version is now on this PR.
+
+### Tests on `1f9767e`
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | exit 0 |
+| `npm run lint` | 0 errors, 1 known `BuildBootSequence` warning |
+| `npm test` | **1389/1389 pass**, 0 fail (58.9s) |
+| `npm run build` | exit 0 |
+| `npm run audit:css-integrity` | PASS — 68 documents, 26 stylesheets, 15 route families |
+
+### GitHub
+
+- **PR #194 opened** (`feat/build-living-k-parity` → `main`), two commits.
+- Checks at end of run: SonarCloud, Gitar, both Vercel deployments **pass**;
+  Lint/types/build/tests, CodeQL, Browser (desktop/tablet/mobile) and the V4
+  exact-build visual matrix still **pending**. `mergeStateStatus: BLOCKED`
+  because those are not green yet — not a policy block.
+
+### Remaining blockers (unchanged, owner decisions)
+
+1. Local `main` (`cdad541`) vs `origin/main` (`95873ee`) — squash divergence.
+2. PR #187 — close (merging it would regress the rail seam).
+3. PR #191 — close once #194 lands; it is now fully superseded.
+4. Untracked `SignatureBoot.tsx` + `signature-boot.module.css` — finish and wire
+   it, or drop it. Do not delete without the owner's word.
+5. `docs/visual-parity/BUILD_VISUAL_AUDIT_AND_AGENT_PROMPT.md` — untracked.
+6. `qa/visual-parity/8c4bbdd…/` — 153 untracked capture files from run 5's
+   before-baseline probes; `qa/build-parity/` scratch; both listed, not deleted.
+7. `recovery/software-universe-bafc4ba` (WIP) and Dependabot #178/#181/#182/#183.
+
+### Next concrete action
+
+Read PR #194's browser and visual-matrix checks when they finish; if green,
+squash-merge, verify `origin/main` moved and its tree carries the catalog, then
+close #191 and delete `feat/build-living-k-parity`, `recover/catalog-on-main` and
+`wip/providers-catalog-hero`.
+
 ## Run 4 — 2026-12-10 (fourth run)
 
 ### Verified SHAs
@@ -349,3 +428,75 @@ spec (wait on the settled state, not on a fixed read).
 Ask the owner for (a) the local-`main` decision and (b) the close of PR #187;
 then extract the catalog-only change from `wip/providers-catalog-hero` as a small
 PR on top of `95873ee`.
+
+---
+
+## Run 7 — 2026-12-10 (seventh run)
+
+### Verified SHAs at start
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` (start) | `95873ee` | run 6's #194 still open, CI green |
+| local `main` | `cdad541` | untouched — still the owner's squash-divergence decision |
+| `feat/build-living-k-parity` (start) | `87c5e0e` | PR #194 |
+
+### Failures found and repaired
+
+1. **PR #193 (`docs/ops-ledger-run4`) was green but unmerged — MERGED INTO MAIN
+   — VERIFIED.** Squash-merged as `ee0caf5`; `origin/main` moved `95873ee` →
+   `ee0caf5`. Its branch `docs/ops-ledger-run4` is deleted on the remote.
+2. **PR #194 became `CONFLICTING` the moment #193 landed.** Both edited
+   `docs/ops/KNOUX_SELF_HEALING_LEDGER.md`, and run 6 had appended its section
+   in the middle of the file rather than at the end. **FIXED:** `origin/main`
+   was merged into the branch (`9d14c2a`); the conflict was resolved by keeping
+   run 4's section whole and re-seating run 6's section above it with its own
+   heading and SHA table. No product file was touched by the resolution.
+3. **The two untracked parity documents were stranded work.** They define the
+   live Build reference-parity mission and survived only in the working tree.
+   **Committed** (`85957db`) on the branch, after checking nothing references
+   them at runtime.
+4. **`npm run lint` exit 0** (no problems), **`npm run typecheck` exit 0**,
+   **`npm test` 1389/1389 pass, 0 fail** on the merged branch (`9d14c2a`).
+5. **`npm run build` could not run — BLOCKED, not a code failure.** `.next/lock`
+   is held by **another agent's live run**: `npx playwright test
+   e2e/build-living-signature.spec.ts e2e/build-visual-power.spec.ts …` (pid
+   15628 / 21384) with `next start -p 3311` and `next start -p 4469` under it,
+   all started 18:10–18:11 while this run was working. Nothing was killed and
+   nothing was restarted. `.next` is therefore shared and the production build
+   is **not** verified locally this run; CI's "Lint, types, build, tests,
+   coverage, audit" job builds it independently.
+
+### GitHub
+
+- PR #194 head is now `85957db`; CI run `48564600538` is queued, and **auto-merge
+  (squash) is armed**, so it merges itself once the seven required checks pass.
+  Branch protection is the repo ruleset `protect-main` (linear history, strict
+  required checks, 0 required approvals) — never bypassed.
+
+### Preserved, not deleted
+
+- `qa/visual-parity/<sha>/` — 460 untracked capture files, 138.2 MB, produced by
+  the **tracked** `qa/visual-parity/capture.mjs` harness, which writes exactly
+  this path. Evidence, not scratch. Left on disk.
+- `qa/build-parity/` (~178 MB, gitignored), the two worktrees, the stashes, the
+  Dependabot PRs and the stranded branches from run 4's inventory: unchanged.
+
+### Remaining blockers (all owner decisions, unchanged)
+
+1. Local `main` (`cdad541`) vs `origin/main` — squash divergence; needs the
+   owner's yes to move `main`.
+2. PR #187 — close it; merging would regress the rail seam.
+3. PR #191 — superseded by #194; close after #194 lands.
+4. Untracked `SignatureBoot.tsx` / `signature-boot.module.css` (a self-declared
+   unwired boot page) and `KnouxLivingSignature` — another agent is actively
+   editing these (17:40–18:02 timestamps). Not committed, not deleted.
+5. `recovery/software-universe-bafc4ba` (WIP), `integration/knoux-main-linear`
+   worktree (3 modified Store files), Dependabot #178/#181/#182/#183.
+
+### Next concrete action
+
+When CI run `48564600538` finishes, confirm auto-merge put the catalog on
+`origin/main`, verify its tree carries `providers.module.css`, then close #191
+and delete `feat/build-living-k-parity`, `recover/catalog-on-main` and
+`wip/providers-catalog-hero`. Ask the owner for the `main` decision in parallel.

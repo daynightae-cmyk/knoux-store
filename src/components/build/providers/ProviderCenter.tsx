@@ -308,13 +308,39 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
                 if (name)
                     void command({ action: 'WORKSPACE_CREATE', name });
             }}>Add workspace +</button> : null}</div>
-    const controls = <>
-    {embedded || !isConstellation ? heading : <h2>Providers</h2>}
+    const registryNotices = <>
     {message ? <p role="status" className={styles.notice}>{message}</p> : null}
     {data?.persistence !== 'AVAILABLE' ? <p className={styles.notice}>{data?.persistence === 'AUTH_REQUIRED' ? <><Link href="/login">Sign in</Link> to manage your provider profiles. Operator environment providers remain available through the canonical runtime.</> : data?.blocker ?? 'Reading the authenticated provider registry…'}</p> : null}
-    <div className={styles.filters} role="group" aria-label="Provider class">{classes.map(([id, label]) => <button key={id} type="button" aria-pressed={category === id} onClick={() => { setCategory(id); setSelected(''); setTab('Overview'); if (wizard) closeWizard(); if (providerBrowse.current)
-        providerBrowse.current.open = true; }}>{label}</button>)}</div>
     </>;
+    const filters = <div className={styles.filters} role="group" aria-label="Provider class">{classes.map(([id, label]) => <button key={id} type="button" aria-pressed={category === id} onClick={() => { setCategory(id); setSelected(''); setTab('Overview'); if (wizard) closeWizard(); if (providerBrowse.current)
+        providerBrowse.current.open = true; }}>{label}</button>)}</div>;
+    const controls = <>
+    {embedded || !isConstellation ? heading : <h2>Providers</h2>}
+    {registryNotices}
+    {filters}
+    </>;
+    /**
+     * The Intelligence Catalog reference is a registry surface, not an article:
+     * compact identity band, measured summary tiles, one chip row, then the
+     * catalog grid beside the selected provider's rail. Every number below is
+     * read from the snapshot — nothing is a target or a marketing figure.
+     */
+    const catalogConnected = definitions.filter(item => (data?.profiles ?? []).some(candidate => candidate.providerId === item.id && candidate.active && providerConnectionLabel(candidate) === 'VERIFIED')).length;
+    const catalogModels = (data?.profiles ?? []).reduce((sum, candidate) => sum + candidate.models.length, 0);
+    const updates = [...(data?.audit ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const catalogHero = <header className={styles.catalogHero}>
+      <div className={styles.catalogIdentity}>
+        <span className={styles.catalogCrumb}>KNOUX / BUILD / Providers</span>
+        <h1>Provider Intelligence Engine</h1>
+        <p>Discover, connect, and manage AI providers, models, and integrations — all in one place for your KNOUX Build projects.</p>
+      </div>
+      <ul className={styles.catalogStats} aria-label="Provider registry summary">
+        <li><strong>{definitions.length}</strong><span>Providers</span></li>
+        <li><strong>{catalogModels}</strong><span>Models</span></li>
+        <li data-tone="connected"><strong>{catalogConnected}</strong><span>Connected</span></li>
+        <li data-tone="live"><strong>{updates.length ? 'Live' : 'Idle'}</strong><span>{updates.length} Updates</span></li>
+      </ul>
+    </header>;
     return <>
     {/* The constellation is its own first screen. It renders beside the
         management surface instead of inside it so the shared `.center` button
@@ -333,7 +359,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       search={search}
       busy={busy}
       writable={writable}
-      mode={mode}
       onSelect={choose}
       onSearch={setSearch}
       onBrowse={() => setMode('catalog')}
@@ -345,7 +370,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       }}
       onDetailTab={focusDetail}
       onTest={testConnection}
-      onMode={setMode}
     /> : null}
     <div className={`${styles.center} ${isConstellation ? styles.standalone : ''} dev-route`} data-provider-view={embedded ? undefined : mode}>
     {!embedded ? <nav className={styles.workspaceViews} aria-label="Build workspace views">
@@ -353,17 +377,14 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
         <Link href="/build" key={surface} onClick={() => dispatch({ type: 'surface/active', surface })}>{label}</Link>
       ))}
     </nav> : null}
-    {!embedded && !isConstellation ? <div className={styles.modeSwitch} role="group" aria-label="Provider view mode">
-      <button type="button" aria-pressed={isConstellation} onClick={() => setMode('constellation')}>Constellation</button>
-      <button type="button" aria-pressed={!isConstellation} onClick={() => setMode('catalog')}>Intelligence catalog</button>
-    </div> : null}
     <ProviderAuthFeedback celebration={celebration} />
-    {embedded ? <>{controls}{toolbar}<PlatformFacts /></> : !isConstellation ? <div className={styles.catalogHeader}>{controls}{toolbar}</div> : null}
+    {embedded ? <>{controls}{toolbar}<PlatformFacts /></> : !isConstellation ? <div className={styles.catalogHeader}>{catalogHero}{registryNotices}<div className={styles.catalogBar}>{filters}{toolbar}</div></div> : null}
     <div className={`${styles.composition} ${isConstellation && orbitProviders.length ? styles.withOrbit : ''}`}>
       <div className={styles.registryRail}>
       {embedded || !isConstellation ? null : controls}
-      <details ref={providerBrowse} className={styles.providerBrowse} open><summary>Browse providers &#8599;</summary><nav className={styles.providerList} aria-label="Provider registry">{filtered.map(item => { const own = data?.profiles.filter(profile => profile.providerId === item.id) ?? [], active = own.find(profile => profile.active); return <button key={item.id} type="button" aria-current={selected === item.id ? 'true' : undefined} onClick={() => choose(item)}><ProviderMark definition={item} /><span><strong>{item.name}</strong><small>{item.gateway ? 'GATEWAY · ' : ''}{item.class.replace('_', ' ')} · {active ? active.enabled ? 'PROFILE ACTIVE' : 'PROVIDER DISABLED' : own.length ? 'PROFILE INACTIVE' : 'UNCONFIGURED'}</small></span><span aria-hidden="true">↗</span></button>; })}{!filtered.length ? <p>{data ? 'No provider matches this search. Coding agents appear only from a paired trusted bridge.' : 'Provider registry is unavailable until its status has been read.'}</p> : null}</nav></details>
-      {embedded ? null : <details className={styles.registryUtilities}><summary>{isConstellation ? 'Search & workspace' : 'Platform facts'}</summary>{isConstellation ? toolbar : null}<PlatformFacts /></details>}
+      {!embedded && !isConstellation ? <header className={styles.catalogSheetHead}><h2>Provider Catalog <span>{filtered.length}</span></h2><div className={styles.catalogSheetMeta}><p>Registry measured from this deployment</p><button type="button" onClick={() => setMode('constellation')}>Constellation view ↗</button></div></header> : null}
+      <details ref={providerBrowse} className={styles.providerBrowse} open><summary>Browse providers &#8599;</summary><nav className={styles.providerList} aria-label="Provider registry">{filtered.map(item => { const own = data?.profiles.filter(profile => profile.providerId === item.id) ?? [], active = own.find(profile => profile.active), measured = own.flatMap(profile => profile.models); return <button key={item.id} type="button" className={styles.catalogCard} data-state={active && providerConnectionLabel(active) === 'VERIFIED' ? 'connected' : 'idle'} aria-current={selected === item.id ? 'true' : undefined} onClick={() => choose(item)}><ProviderMark definition={item} /><span className={styles.catalogCardBody}><strong>{item.name}</strong><small>{active ? providerConnectionLabel(active).replaceAll('_', ' ') : own.length ? 'PROFILE INACTIVE' : 'NOT CONFIGURED'}</small><span className={styles.catalogCardChips}>{measured.length ? <><em>{measured.length} model{measured.length === 1 ? '' : 's'}</em><em>{item.transport}</em></> : <><em>{item.transport}</em><em>{item.class.replace('_', ' ')}</em></>}</span></span><span className={styles.catalogCardArrow} aria-hidden="true">↗</span></button>; })}{!filtered.length ? <p>{data ? 'No provider matches this search. Coding agents appear only from a paired trusted bridge.' : 'Provider registry is unavailable until its status has been read.'}</p> : null}</nav></details>
+      {!embedded && isConstellation ? <details className={styles.registryUtilities}><summary>Search &amp; workspace</summary>{toolbar}<PlatformFacts /></details> : null}
       </div>
       {isConstellation && orbitProviders.length > 0 ? (
         <aside className={styles.providerOrbit} aria-label="Provider shortcuts">
@@ -445,6 +466,21 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
         {tab === 'Health' || tab === 'Diagnostics' ? <><h3>Measured diagnostics</h3><p>{profile?.connection.blocker ?? 'No measured refusal.'}</p><p>Last test: {profile?.connection.lastTestedAt ?? 'UNTESTED'} · last success: {profile?.connection.lastSuccessAt ?? 'UNTESTED'} · category: {profile?.connection.lastErrorCategory ?? 'NONE'}</p><h4>Last explicit live test</h4>{profile?.lastLiveTest ? <dl className={styles.facts}>{Object.entries(profile.lastLiveTest).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value ?? "UNKNOWN"}</dd></div>)}</dl> : <p>UNTESTED — no acknowledged live generation test.</p>}<h4>Safe audit</h4>{data?.audit.filter(event => event.profileId === profile?.id || credentials.some(item => item.id === event.credentialId)).map(event => <p key={event.id}>{event.event} · {event.createdAt}</p>)}{profile && !definition.detectionOnly ? <><label className={styles.check}><input type="checkbox" checked={billing} onChange={event => setBilling(event.target.checked)}/>I acknowledge that a live generation test may incur provider charges.</label><label className={styles.check}><input type="checkbox" checked={streamBilling} onChange={event => setStreamBilling(event.target.checked)}/>Also run a separate tiny streaming request (may incur additional charges).</label><button type="button" disabled={!writable || busy || !billing} onClick={() => void command({ action: 'RUN_LIVE_GENERATION_TEST', id: profile.id, version: profile.version, billingAcknowledged: true, streamingAcknowledged: streamBilling })}>RUN LIVE GENERATION TEST</button><p>This separate action never runs during connection testing.</p></> : null}</> : null}
         </section>
       </>}</section>
+      {!embedded && !isConstellation ? <article className={`${styles.catalogPanel} ${styles.feedPanel}`} aria-label="Provider updates feed">
+        <header className={styles.panelHead}><h2>Provider Updates Feed</h2><span className={styles.panelTag}>ALL</span><button type="button" disabled={busy} onClick={() => void load().catch(() => setMessage('Provider refresh failed.'))}>Refresh</button></header>
+        {updates.length ? <ol className={styles.feedList}>{updates.slice(0, 4).map(event => <li key={event.id}><i aria-hidden="true" /><div><strong>{event.event.replaceAll('_', ' ')}</strong><span>{event.profileId ? 'PROFILE' : event.credentialId ? 'CREDENTIAL' : 'REGISTRY'}</span></div><time dateTime={event.createdAt}>{new Date(event.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</time></li>)}</ol> : <p className={styles.panelEmpty}>No provider update has been recorded in this workspace yet. Registry changes appear here as they are audited.</p>}
+      </article> : null}
+      {!embedded && !isConstellation ? <article className={`${styles.catalogPanel} ${styles.routingPanel}`}>
+        <header className={styles.panelHead}><h2>{definition ? `${definition.name} routing` : 'Model comparison & routing'}</h2><span className={styles.panelTag} data-tone={profile?.routing.automatic ? 'live' : undefined}>Auto route: {profile ? profile.routing.automatic ? 'ON' : 'OFF' : 'NO PROFILE'}</span></header>
+        {profile ? <dl className={styles.routingFacts}>
+          <div><dt>Selected model</dt><dd>{profile.routing.modelAllowlist[0] ?? profile.models[0]?.displayName ?? 'AUTOMATIC'}</dd></div>
+          <div><dt>Eligible models</dt><dd>{profile.models.length}</dd></div>
+          <div><dt>Fallback</dt><dd>{profile.routing.automatic ? 'ROUTER V2' : 'MANUAL ONLY'}</dd></div>
+          <div><dt>Monthly ceiling</dt><dd>{profile.routing.monthlySpendLimit == null ? 'UNSET' : `$${profile.routing.monthlySpendLimit}`}</dd></div>
+          <div><dt>Connection</dt><dd>{providerConnectionLabel(profile)}</dd></div>
+        </dl> : <p className={styles.panelEmpty}>Select a provider to compare its measured models and routing policy. No model is compared until it has been discovered.</p>}
+        <button type="button" className={styles.panelAction} onClick={() => focusDetail('Routing')}>Open routing policy</button>
+      </article> : null}
     </div>
     <dialog className={styles.dialog} ref={dialog} onCancel={event => { event.preventDefault(); closeWizard(); }} onClose={() => { setWizard(false); setSecret(''); setEditProfile(null); }} aria-labelledby="provider-profile-title"><form className={styles.form} onSubmit={event => void createProfile(event)}><div className={styles.actions}><h2 id="provider-profile-title">{definition ? editProfile ? `Edit ${definition.name} authentication` : `Add ${definition.name} profile` : 'Provider profile'}</h2><button type="button" onClick={closeWizard}>Close</button></div><label>Profile name<input autoFocus required maxLength={80} value={profileName} onChange={event => setProfileName(event.target.value)}/></label><label>Authentication source<select value={authMode} onChange={event => { setAuthMode(event.target.value as AuthSource['mode']); setReference(event.target.value === 'ENV_REFERENCE' ? definition?.environmentNames[0] ?? '' : ''); }}>{definition?.authModes.map(mode => <option key={mode} disabled={mode === 'ENV_REFERENCE' && !data?.operator}>{mode}</option>)}</select></label>{authMode === 'ENV_REFERENCE' ? <label>Declared environment name<select value={reference} onChange={event => setReference(event.target.value)}>{definition?.environmentNames.map(variable => <option key={variable}>{variable}</option>)}</select></label> : authMode === 'CLI_PROFILE' ? <label>CLI profile reference<input required maxLength={80} value={reference} onChange={event => setReference(event.target.value)}/></label> : <>{authMode === 'LOCAL_ENDPOINT' || authMode === 'CUSTOM_ENDPOINT' ? <label>Endpoint URL<input required type="url" value={reference} onChange={event => setReference(event.target.value)} placeholder={authMode === 'LOCAL_ENDPOINT' ? 'http://127.0.0.1:11434/v1' : 'https://approved-host.example/v1'}/></label> : null}<label>Stored credential<select value={credentialId} onChange={event => setCredentialId(event.target.value)}><option value="">Unconfigured / no credential</option>{credentials.filter(item => item.configured).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><p>Add a write-only credential in Credentials first. No key is exposed by this selector.</p></>}<button type="submit" disabled={!writable || busy}>{editProfile ? "Save authentication" : "Create profile"}</button><p>New profiles are inactive until explicitly selected. Authentication and execution remain UNTESTED.</p></form></dialog>
     </div>
