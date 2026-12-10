@@ -193,6 +193,13 @@ export function KNOUXParticleWordmark({
   const revealReference = useRef(revealAt);
   useEffect(() => {
     revealReference.current = revealAt;
+    // A throttled or suspended paint loop (hidden tab, slow compositor
+    // readback) must not leave the semantic phase behind the real state.
+    // Once the destination is ready the identity is dissolving, whether or
+    // not the next animation frame has been produced yet.
+    if (revealAt !== null && host.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      host.current.dataset.motionPhase = 'dissolution';
+    }
   }, [revealAt]);
 
   useEffect(() => {

@@ -183,9 +183,13 @@ test('a failed navigation recovers without a stuck overlay', async ({ page }, in
     await route.continue();
   });
   await clickWithoutIntent(page, '/products');
-  await expect(overlay(page)).toHaveCount(0, { timeout: 15_000 });
-  expect(aborted).toBe(true);
-  await expect(page.locator('body')).toBeVisible();
+  // The abort is observed by the route handler, not by a UI timer. Wait for
+  // the real failed request before judging recovery, otherwise a fast check
+  // can run before the controller has even revealed the veil.
+  await expect.poll(() => aborted, { timeout: 10_000 }).toBe(true);
+  await expect(page).toHaveURL(/\/products$/, { timeout: 15_000 });
+  await expect(overlay(page)).toHaveCount(0);
+  await expect(page.locator('main#main-content h1')).toBeVisible();
 });
 
 test('converted internal links keep the application shell instead of full-page reloading', async ({ page }, info) => {
