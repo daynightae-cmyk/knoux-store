@@ -30,6 +30,26 @@
   transition: opacity .3s ease;
 }
 
+/* The retired wordmark's glossy-floor mirror, kept as a static SVG copy:
+   no canvas, no frame, and it mutes with the held surface like the mark. */
+.reflection {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  inset-block-start: 97%;
+  inline-size: 100%;
+  block-size: 58%;
+  transform: scaleY(-0.82);
+  opacity: .2;
+  filter: blur(3px);
+  /* The flip maps local bottom to visual top, so the fade runs upward in
+     local space: strongest beside the mark, gone before the floor band. */
+  mask-image: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent 76%);
+  pointer-events: none;
+}
+
+.signature[data-state='held'] .reflection { opacity: .1; filter: blur(3px) grayscale(.7); }
+
 .signature[data-state='held'] .mark { opacity: .24; filter: grayscale(.7); }
 .signature[data-state='still'] .mark { opacity: .46; }
 .signature[data-state='living'] .mark { opacity: .26; }

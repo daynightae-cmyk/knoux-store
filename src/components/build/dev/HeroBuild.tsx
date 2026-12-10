@@ -266,7 +266,7 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
             </g>
           </svg>
           <div className={s.signature}>
-            <KnouxLivingSignature variant="hero" state="living" />
+            <KnouxLivingSignature variant="hero" state="living" reflect />
           </div>
           <nav className={s.rack} aria-label="Build destinations">
             {surfaces.map((id) => (
