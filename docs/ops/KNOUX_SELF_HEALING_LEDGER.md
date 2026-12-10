@@ -96,7 +96,7 @@ change is already present regardless of SHA:
 | `9bcd64f` / `7b8d1f5` Build sky | `5e474af` | **integrated** |
 | `38eace7` / `e9d489c` release center contracts | `9fe6533` | **integrated** |
 | `4dfa8da` wordpress focus + launch contracts | `3da5d29` | **integrated** — `backButton` ref and focus effect are in `WordPressStudio.tsx:138,199,283`; sentinel rail zone is in `visual-v3.css:76,84` |
-| `e67c3d3` remove superseded Build projections | `8c73a36` | **NOT integrated** — `build-command-facts.ts` is still the 144-line version, `knip.json` unchanged |
+| `e67c3d3` remove superseded Build projections | `8c73a36` | **integrated — correction (run 9):** measured `git rev-parse <ref>:<path>` for all 7 files it touches; 6 are **byte-identical** to `origin/main` (`knip.json`, `build-command-facts.ts` = 38 lines on main, `BuildCommandRails.tsx`, `verification-results.ts`, `tests/build-command-facts.test.mjs`, `tests/verification-results.test.mjs`). `WordPressStudio.tsx` differs only because main has **more** (the `backButton` focus effect from `4dfa8da`). The earlier "NOT integrated" line was a stale reading. |
 | `bafc4ba` `recovery/software-universe-bafc4ba` | — | **NOT integrated** — commit message itself says "WIP … NOT READY" |
 
 No branch was deleted this run. Every temporary branch named above is fully
@@ -110,6 +110,8 @@ deleting a branch that holds work is an owner decision.
    an unfixed defect.
 2. **`e67c3d3`** needs a decision: either cherry-pick it (it removes 331 lines of
    superseded Build projections and its tests) or record why it is abandoned.
+   *(Resolved in run 9: nothing to cherry-pick — its content is already on main,
+   byte-identical. See the correction in the table above.)*
 3. **`recovery/software-universe-bafc4ba`** is self-declared WIP. It is preserved
    untouched and needs an owner decision on whether the Creative/Software Universe
    redesign is still wanted.
@@ -609,3 +611,129 @@ this run only proved they are safe to delete, it did not delete them.
 When the living-signature agent finishes, gate their tree (lint, typecheck,
 test, build), open a PR, and merge it — that is the only outstanding unique work
 in the repository.
+
+---
+
+## Run 9 — 2026-12-10 (19:06 Dubai / 15:06Z)
+
+### Verified SHAs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` | `62be43781bfd758559d780b172b40ffc172f8817` | PR #194 squash-merge, 14:48Z |
+| local `main` | `cdad541113ae81d2e496b0f65cb80ca1e2a7404c` | untouched — owner decision, unchanged since run 7 |
+| `feat/build-living-k-parity` | `cb166b7` = `origin/feat/build-living-k-parity` | ahead of main by 6 (pre-squash originals) |
+| working tree HEAD after this run | `8b2de51` | run-8 ledger commit + this section |
+
+`git fetch origin --prune` ran clean. `origin/main` did **not** move during run 9.
+
+### CI
+
+- **PR #194 run `48564859315` on `cb166b7` — SUCCESS, every check.** Browser
+  desktop 36m12s, mobile 35m48s, tablet 18m46s, Lint/types/build/tests 3m11s,
+  CodeQL 1m47s, V4 matrix 7m49s, SonarCloud pass, both Vercel deployments pass.
+  Run `48564600538` (`85957db`) was cancelled *because* `cb166b7` superseded it —
+  a superseded SHA, not a failure.
+- **Main verification run `48572308096` on `62be437` — in progress at run end.**
+  Lint/types/build/tests, CodeQL and the V4 matrix passed; **Browser (tablet)
+  passed; Browser (desktop) and Browser (mobile) still running.** Main is not
+  yet fully green on its own SHA. This is CI time, not a defect. Check it first
+  next run.
+
+### Correction — `e67c3d3` is INTEGRATED, not pending
+
+The run-1 ledger entry (line 99, repeated by every run since) claimed
+`e67c3d3` was "NOT integrated — `build-command-facts.ts` is still the 144-line
+version". That is false on today's main. Measured with
+`git rev-parse <ref>:<path>` across `origin/main` and `e67c3d3`:
+
+| File | Verdict |
+|---|---|
+| `knip.json` | byte-identical |
+| `src/components/build/dev/build-command-facts.ts` | byte-identical — **38 lines on main**, not 144 |
+| `src/components/build/dev/BuildCommandRails.tsx` | byte-identical |
+| `src/components/build/dev/verification-results.ts` | byte-identical |
+| `tests/build-command-facts.test.mjs` | byte-identical |
+| `tests/verification-results.test.mjs` | byte-identical |
+| `src/components/wordpress/WordPressStudio.tsx` | main has **more** (the `backButton` focus effect from `4dfa8da`) |
+
+Nothing to cherry-pick and nothing to abandon: the projection removal already
+landed. Both stale lines in this ledger are corrected above.
+
+### Unique work — `feat/knoux-signature-transition-performance` (`0c7449e`)
+
+Re-measured after run 8 called it "no unique work". Only three files differ from
+main, and in each one **main is ahead**:
+
+| File | Direction |
+|---|---|
+| `src/components/navigation/KNOUXParticleWordmark.tsx` | main adds 7 lines: the reduced-motion-safe `motionPhase = 'dissolution'` effect that keeps the semantic phase honest when the paint loop is throttled |
+| `src/components/wordpress/WordPressStudio.tsx` | main adds the `backButton` focus effect and imports `STUDIO_JOURNEY_COUNT`/`StudioJourney` from `WordPressJourneys` directly |
+| `e2e/signature-transition.spec.ts` | main's version is the stricter one — it polls the real aborted request, asserts the URL and a visible `h1`; the branch asserts `aborted` synchronously and only checks `body` is visible |
+
+Verdict unchanged and now evidenced: **no unique work.** Do not cherry-pick it —
+doing so would regress the wordmark phase contract and weaken the e2e.
+
+### Working tree — live, owned by another agent
+
+`git status` = 14 modified + 6 untracked source/evidence files, unchanged in
+membership since run 8 (re-hashed this run):
+
+| File | blob |
+|---|---|
+| `src/components/build/dev/KnouxLivingSignature.tsx` | `2fbdd33` |
+| `src/components/build/dev/SignatureBoot.tsx` | `6035dc7` |
+| `src/components/build/dev/knoux-living-signature.module.css` | `897e5c3` |
+| `src/components/build/dev/signature-boot.module.css` | `081c178` |
+| `e2e/build-living-signature.spec.ts` | `a871ceb` |
+| `BuildCommandRails.module.css` (modified) | `ccd59f9` |
+| `SiteHeader.tsx` (modified) | `30952e5` |
+
+Notes: `SiteHeader` now returns `null` on `/build*`; `KnouxLivingSignature` is
+imported by `BuildBootSequence`, `BuildRouteTransition`, `EngineeringConsole`,
+`HeroBuild` and `RuntimeHero`; **`SignatureBoot.tsx` is imported by nothing**
+(still unwired, its own header says so). The 2 untracked `qa/visual-parity/<sha>/`
+directories (19.6 MB + 113.1 MB) are reproducible harness evidence, not
+deliverables. Nothing in this set was committed, reverted or deleted by run 9.
+
+### Validation — run on the current working tree, this run
+
+| Command | Result |
+|---|---|
+| `npm run lint` | exit 0, 0 errors |
+| `npm run typecheck` | exit 0, no diagnostics |
+| `npm run build` | exit 0, full route table emitted |
+| `npm test` | **1389 tests, 1389 pass, 0 fail** (92.4 s) |
+| `npm run audit:css-integrity` | **PASS** — 68 documents, 27 byte-matched stylesheets, 15 route families, head `8b2de519`, owned PID 18060 on port 4469 |
+
+This is the first run in which the integrity audit passes *without*
+`NEXT_DIST_DIR=.next-parity`: `Base/.next` now has a real `BUILD_ID` from the
+production build above, so the run-8 workaround is no longer needed. No stale
+`.next/lock` this run. No process was stopped or restarted.
+
+Caveat, stated plainly: this gate covers **main's code plus the other agent's
+uncommitted edits**. It proves their tree is not broken; it does not prove their
+feature, which has no CI run and no PR yet.
+
+### Not done, deliberately
+
+No branch deleted, no PR closed, no file reverted, no process stopped, no
+history rewritten. Local `main` untouched.
+
+### Remaining blockers (owner decisions, unchanged)
+
+1. Local `main` `cdad541` vs `origin/main` `62be437` — 6 unique / 4 behind; not
+   fast-forwardable. Needs `git branch backup/local-main-cdad541 && git reset --hard origin/main` **with the owner's yes**.
+2. PR #187 and #191 — proven to hold no unique work; safe to close.
+3. The fully-integrated branches from the run-8 table — proven safe to delete.
+4. The living-signature working tree — must be committed and PR'd by its own
+   agent, or it becomes the next run's stranded work.
+5. `recovery/software-universe-bafc4ba` (WIP), Dependabot #178/#181/#182/#183
+   (all BEHIND, need a branch update + CI before merge).
+
+### Next concrete action
+
+Confirm run `48572308096` finished green on `62be437` (desktop + mobile were the
+last two jobs), then gate the living-signature tree the moment its agent commits
+it: lint, typecheck, build, test, the new `e2e/build-living-signature.spec.ts`,
+then PR and merge.
