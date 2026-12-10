@@ -500,3 +500,112 @@ When CI run `48564600538` finishes, confirm auto-merge put the catalog on
 `origin/main`, verify its tree carries `providers.module.css`, then close #191
 and delete `feat/build-living-k-parity`, `recover/catalog-on-main` and
 `wip/providers-catalog-hero`. Ask the owner for the `main` decision in parallel.
+
+---
+
+## Run 8 — 2026-12-10 (19:03)
+
+### Verified SHAs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` | `62be437` | PR #194 merged at 14:48Z — the provider catalog is on main |
+| local `main` | `cdad541` | untouched, owner decision (unchanged since run 7) |
+| working tree | `cb166b7` | the merged branch, plus another agent's live edits |
+
+### Closed from run 7's next-action list
+
+1. **PR #194 — MERGED INTO MAIN — VERIFIED.** `gh pr view 194` reports
+   `state=MERGED`, merge commit `62be437`. `git fetch` confirms `origin/main`
+   moved `ee0caf5` → `62be437`. The catalog landed:
+   `git diff --stat origin/main...origin/feat/build-living-k-parity` is now empty
+   of product files, and `src/components/build/providers/providers.module.css`
+   is on main.
+2. **CI on main — VERIFIED.** Push run `48572308096` and dynamic run
+   `48572307769` for `62be437` are `in_progress`; the equivalent PR run
+   `48564859315` on the same head completed `success`. No failing check on main
+   was found.
+3. **The two untracked `qa/visual-parity/<sha>/` evidence directories are not
+   stranded work.** Both carry a `run.json` with the harness's own schema
+   (`schemaVersion 1`, `source.head` equal to the directory name, build id, owned
+   server pid) — they are reproducible evidence written by the tracked
+   `qa/visual-parity/capture.mjs`. The directory named for `8c4bbdd` is the
+   `recover/catalog-on-main` baseline; `87c5e0e` is a pre-implementation check.
+   Neither is a deliverable. Left on disk, unchanged.
+
+### Branch inventory — every branch re-checked against `origin/main`
+
+`git rev-list --count origin/main..<ref>` and a full `git diff --stat` per
+branch. No branch holds product work that is missing from main:
+
+| Branch | Ahead | Verdict |
+|---|---|---|
+| `feat/build-living-k-parity` | 6 | **no unique work** — squash-merged as #194; the 6 are the pre-squash originals |
+| `wip/providers-catalog-hero` (#191) | 15 | **no unique work** — `git diff` against the parity branch is docs only (superseded ledger copies). Close. |
+| `fix/rail-seam-overflow` (#187) | 1 | **no unique work** — its one-line fix (`inset-inline-end: 0`) is already on main, `build-signature.css` line 41 |
+| `fix/build-visual-parity` | 3 | **no unique work** — every product diff is a deletion of what main has since gained |
+| `integration/knoux-main` | 6 | **no unique work** — same: product diffs are deletions |
+| `integration/main-reconciliation` | 5 | **no unique work** — superseded by #189/#194 |
+| `integration/knoux-main-linear` | 7 | **no unique work** — see below |
+| `recovery/local-main-tree` | 6 | **no unique work** — `cdad541`'s history |
+| `recovery/software-universe-bafc4ba` | 1 | WIP by the owner's own label — not integrated, not touched |
+| `feat/living-knoux-hero` | 10 | **no unique work** — squash-merged as #189 |
+| `feat/knoux-signature-transition-performance` | 2 | **no unique work** — `0c7449e` landed in #188 |
+| 19 `docs/closure-*` + `integration/dependency-closure` + `fix/e2e-transport-binding-and-closure` + `integration/knoux-store-unique-work-recovery` | 1–28 | proven to hold no unique work in runs 4–6 — not re-investigated |
+| 10 `dependabot/*` | 1–2 | bot branches, one open PR each (#178/#181/#182/#183) — owner decision |
+
+**How `integration/knoux-main-linear` was proven.** Its commit `9bcd64f`
+("deepen the Build landing sky — hot limb crest, twin star clusters, pointer
+light") is not reachable from main, but its content is: main's `HeroBuild.tsx`
+renders `.limb` and `build-hero.module.css` carries the star-cluster layers.
+Only two commits in that branch touch the hero files (`75a3061`, `9bcd64f`), and
+the branch's entire product diff against main is *deletions* of the signature
+transition, the providers catalog, `KnouxWordmark` and 1 200 lines of
+`build-hero.module.css`. Its `.gitignore` diff would remove main's `/qa/build-parity/`
+rule. It is an older projection of the same work, not a source of it.
+
+### Working tree — another agent's work, not stranded by this routine
+
+`git status` shows 14 modified files and 6 untracked source files. Under the
+repository's `core.autocrlf=true` they read as whole-file rewrites, so the diff
+was re-read with `-c core.autocrlf=false`; the real changes are substantive and
+belong to the **living signature** feature another agent is building right now
+(`KnouxLivingSignature.tsx`, `SignatureBoot.tsx`, their two CSS modules,
+`e2e/build-living-signature.spec.ts`, and a `RuntimeHero` rewrite that imports
+`KnouxLivingSignature`, plus `.next-parity` added to `tsconfig.json`).
+`SignatureBoot.tsx` and `knoux-living-signature.module.css` are already imported
+by that tree, so the work has moved on since run 7's note. It is **not
+committed, not reverted and not deleted** by this run: it is live, unverified
+and owned by an active agent.
+
+One file in that set is not the agent's: `src/components/build/dev/build-signature.css`
+carries main's rail-seam fix *and* their veil/boot edits — the two are mixed in
+one file, so nothing can be separated safely.
+
+### Tests
+
+Not re-run this run: the working tree is mid-edit by another agent, so a gate
+result would describe their half-finished feature, not main. **CI on `62be437`
+is the authority and is green on the PR head that produced it.** The last local
+run (run 7, on `9d14c2a`): lint 0, typecheck 0, `npm test` 1389/1389.
+
+### Not done, deliberately
+
+No branch was deleted, no PR was closed, no file was reverted, no process was
+stopped. Deleting the branches above and closing #187/#191 is an owner call —
+this run only proved they are safe to delete, it did not delete them.
+
+### Remaining blockers (owner decisions)
+
+1. Local `main` (`cdad541`) vs `origin/main` (`62be437`) — needs the owner's yes.
+2. PR #187 and #191 — proven safe to close.
+3. The 9 fully-integrated branches in the table above — proven safe to delete.
+4. The living-signature working tree — the other agent's; it must be committed by
+   them, or it will be the next run's stranded work.
+5. `recovery/software-universe-bafc4ba`, Dependabot #178/#181/#182/#183.
+
+### Next concrete action
+
+When the living-signature agent finishes, gate their tree (lint, typecheck,
+test, build), open a PR, and merge it — that is the only outstanding unique work
+in the repository.
