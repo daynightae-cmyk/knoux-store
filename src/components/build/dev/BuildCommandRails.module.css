@@ -251,7 +251,11 @@
     gap: 0;
     padding: 8px 12px;
     min-width: 0;
-    overflow: visible;
+    /* `clip` cannot scroll, so the strip can never become a scroll container.
+       With the desktop `overflow: visible`, a fact whose grid column could not
+       shrink overflowed the bar, and axe reported the strip as a scrollable
+       region with no keyboard access (scrollable-region-focusable, serious). */
+    overflow: clip;
   }
   .statusBarBrand { display: none; }
   .statusBarList {
@@ -263,12 +267,18 @@
   }
   .statusBarItem { flex: none; min-width: 0; gap: 3px; flex-wrap: wrap; }
   .statusBarItem + .statusBarItem::before { display: none; }
+  /* The two grid tracks must be free to shrink, or a long value overflows the
+     strip instead of wrapping inside its own cell. */
   .statusBarLabel {
     font-size: 8px;
     letter-spacing: .1em;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .statusBarValue {
     font-size: 9.5px;
+    min-width: 0;
     white-space: normal;
     overflow-wrap: anywhere;
   }

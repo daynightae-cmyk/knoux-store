@@ -122,3 +122,96 @@ When run `48496977351` finishes green, fast-forward `main` to the PR head (it is
 an ancestor check, so no merge commit is needed) and push, then verify
 `local main == origin/main`. If it is red, read the failing job and fix that
 specific failure before anything else.
+
+## Run 3 — 2026-12-10 (third run)
+
+### Verified SHAs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` | `8cf7fa3` | PR #189 (squash). Verification run `48504628215` **success**. |
+| local `main` | `cdad541` | ahead 6 / behind 1 — squash divergence, not lost work |
+| worktree `Base` at run start | `229eeb9` | `integration/main-reconciliation`, 23 files dirty and uncommitted |
+
+### Failures found
+
+1. **Run 2 left the tree uncommitted.** `Base` sat on
+   `integration/main-reconciliation` at `229eeb9` with 23 staged-but-uncommitted
+   files, and three working-tree-only edits in `src/components/build/providers/`.
+   `HEAD` (`229eeb9`) was itself *older* code than `origin/main`: it predated PR
+   #189's squash, so its tree lacked `:has([data-scene="build-hero"])`, the
+   `KnouxWordmark` coalescing and the provider catalog header move.
+2. **The run-2 recovery commit would have regressed `main`.** Two of the
+   restored provider edits were genuine fixes the squash lost (`mode`/`onMode`
+   dropped from `ProviderHero`, orbit pause moved into the hero toolbar with
+   `position: static`); but the third — `{!embedded && !isConstellation ? toolbar
+   : null}` — re-rendered the catalog toolbar while the header already rendered
+   it, which is the duplicate `search` box the diff removed elsewhere. That is
+   the **duplicate mode switch** run 2 flagged.
+
+### Root causes and what was done
+
+- Compared `HEAD`, the working tree and `origin/main` by **md5 per file** rather
+  than trusting the checkout. `ProviderCenter.tsx` differed from both.
+- `git checkout origin/main -- .` restored **all 20** paths PR #189 had dropped
+  from the pre-squash tree (`docs/visual-parity/*`, `qa/visual-parity/*`, the two
+  `references/task-prompts` parity prompts, `docs/ops/KNOUX_SELF_HEALING_LEDGER.md`,
+  the five Build shell files and the four e2e specs). With that, the tree is
+  `origin/main` plus exactly one path.
+- The providers work is **not lost and not needed**: it is still on
+  `origin/wip/providers-catalog-hero` (`05a57f0`). See the open item below — it
+  needs a rebase before it can be merged, because its tree predates #189.
+
+### Verification actually run (exit codes)
+
+| Gate | Command | Result |
+|---|---|---|
+| Lint | `npm run lint` | **0** — 0 errors, 1 pre-existing warning (`BuildBootSequence.tsx`) |
+| Types | `npm run typecheck` | **0** |
+| Build | `npm run build` | **0** |
+| CSS | `npm run audit:css-integrity` | **0** — PASS, 68 documents, 26 stylesheets, 15 route families |
+| Unit | `npm test` | **0** — 1389 tests, 1389 pass, 0 fail, 0 skipped |
+| E2E | `playwright test e2e/build-platform-reference.spec.ts` (desktop, tablet) | **0** — 16/16 passed |
+| E2E | `playwright test e2e/build-hub.spec.ts` (desktop) | **0** — 4/4 passed |
+
+The e2e runs reused the `next start -p 3311` server the build/audit left
+listening (PID 6464, started 14:14). It was **not** stopped.
+
+### Unattributed edit — preserved, not committed
+
+`src/components/build/dev/BuildCommandRails.module.css` gained a mobile
+`overflow: clip` + shrinkable status-bar grid tracks at **14:09:55**, while this
+run was reading git state and before it wrote anything (its first write was
+`git checkout origin/main -- .`). It is not from any branch, stash or worktree,
+so it is a concurrent edit by another agent or the owner.
+
+It was left **in the working tree, uncommitted, and is not part of this run's
+commit**. It is real work and it is unverified as a unit: the e2e file that
+covers `[data-build-status-bar]` at 390px and 1280–1440px passed 16/16 with it
+present, which is evidence it does not break the mobile status strip.
+
+### Commits created
+
+- one docs commit on `fix/statusbar-scroll-region-main` carrying this ledger
+  entry, and the provider-catalog row below.
+
+### Remaining blockers
+
+1. **Local `main` vs `origin/main`.** `main` = `cdad541`, `origin/main` =
+   `8cf7fa3`. The difference is squash-vs-unsquashed history only. Reconciling
+   it needs `main` to be pointed at `8cf7fa3`, which discards 6 local commits
+   whose *changes* are all already in `origin/main`. That is an owner decision;
+   no `reset --hard` was run.
+2. **`wip/providers-catalog-hero`** holds the only unique product work left
+   (`05a57f0` catalog surface, `0adca62` harness). It needs a rebase onto
+   `8cf7fa3` and a green run before a PR.
+3. **`integration/dependency-closure`** (28 ahead) carries
+   `requirements-signal.txt` Polars/PyMuPDF pins that `fix/e2e-transport-binding-and-closure`
+   and the Dependabot pip PRs depend on. Stranded, not abandoned.
+4. **`recovery/software-universe-bafc4ba`** — self-declared WIP. Untouched.
+5. **Open Dependabot PRs** #178, #181, #182, #183 — untouched.
+
+### Next concrete action
+
+Rebase `wip/providers-catalog-hero` onto `origin/main` and open its PR; ask the
+owner whether local `main` may be moved to `8cf7fa3`.
