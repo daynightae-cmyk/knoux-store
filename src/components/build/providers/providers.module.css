@@ -287,8 +287,8 @@
 
 .catalogHeader {
   display: grid;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .catalogHero {
@@ -296,7 +296,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 18px clamp(18px, 3vw, 48px);
-  padding-bottom: 12px;
+  padding-bottom: 6px;
 }
 
 .catalogIdentity { min-width: 0; }
@@ -400,7 +400,7 @@
   box-shadow: 0 0 16px #a855f766, inset 0 1px 0 #ffffff40;
 }
 .catalogBar .toolbar { margin: 0; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-.catalogBar .toolbar .search { max-width: 320px; }
+.catalogBar .toolbar .search { max-width: 320px; display: block; font-size: 0; }
 .catalogBar .toolbar .search input { min-height: 34px; font-size: 12px; }
 .catalogBar .toolbar > button { min-height: 34px; font-size: 11px; }
 
@@ -457,9 +457,9 @@
 
 /* Two columns: catalog + feed on the left, dossier + routing on the right. */
 .center[data-provider-view='catalog'] .composition {
-  grid-template-columns: minmax(0, 1fr) minmax(380px, 34%);
-  grid-template-areas: 'catalog rail' 'feed routing';
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 35%);
+  grid-template-areas: 'catalog rail' 'feed rail' 'routing rail';
+  grid-template-rows: auto auto auto;
   gap: 18px;
   align-items: start;
 }
@@ -480,8 +480,8 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   gap: 9px;
-  min-height: 88px;
-  padding: 11px 11px 10px;
+  min-height: 84px;
+  padding: 10px 11px 9px;
   border: 1px solid #a585d342;
   border-radius: 12px;
   background: linear-gradient(152deg, #251839d9, #120c20eb);
@@ -516,7 +516,9 @@
   line-height: 1.25;
   font-weight: 600;
   color: #fff;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .catalogCardBody small {
   display: block;
@@ -525,7 +527,9 @@
   letter-spacing: .06em;
   text-transform: uppercase;
   color: #ab9dc0;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .center[data-provider-view='catalog'] .catalogCard[data-state='connected'] small::before {
   content: '';
@@ -540,9 +544,10 @@
 }
 .catalogCardChips {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px;
   margin-top: 7px;
+  overflow: hidden;
 }
 .catalogCardChips em {
   padding: 1.5px 6px;
@@ -553,6 +558,8 @@
   font: 8.5px/1.5 var(--font-mono, ui-monospace, monospace);
   font-style: normal;
   letter-spacing: .02em;
+  flex: 0 1 auto;
+  min-width: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -584,6 +591,7 @@
 .center[data-provider-view='catalog'] .tabs button { font-size: 10px; padding: 7px 8px; }
 .center[data-provider-view='catalog'] .tabContent h3 { font-size: 16px; margin-bottom: 8px; }
 .center[data-provider-view='catalog'] .facts { gap: 7px; margin: 8px 0; }
+.center[data-provider-view='catalog'] .detail .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .center[data-provider-view='catalog'] .facts > div { padding-bottom: 6px; gap: 10px; }
 .center[data-provider-view='catalog'] .facts dd { font-size: 11px; }
 .center[data-provider-view='catalog'] p { font-size: 11.5px; line-height: 1.55; }

@@ -1389,17 +1389,15 @@
 /* ── motion control ─────────────────────────────────────────────────────── */
 
 .motionControl {
-  position: absolute;
-  z-index: 4;
-  top: 4px;
-  right: 10px;
-  min-height: 24px;
-  padding: 3px 10px;
+  position: static;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(192, 132, 252, .3);
   background: rgba(20, 11, 38, .72);
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -1720,8 +1718,8 @@
     padding-right: .04em;
   }
   .lede {
-    font-size: 12.5px;
-    max-width: 66ch;
+    font-size: 12px;
+    max-width: min(100%, 760px);
   }
   .engineCard {
     padding: 10px 14px;
@@ -1769,8 +1767,8 @@
     gap: 16px clamp(12px, 1.5vw, 30px);
   }
   .rail { gap: 13px; }
-  .stage > :nth-child(1) .node:first-child { width: 86%; margin-left: 14%; }
-  .stage > :nth-child(3) .node:first-child { width: 72%; margin-right: 28%; }
+  .coreColumn { gap: 24px; }
+  .core { margin-bottom: 6px; }
   .node {
     min-height: 74px;
     padding: 11px 16px 11px 11px;

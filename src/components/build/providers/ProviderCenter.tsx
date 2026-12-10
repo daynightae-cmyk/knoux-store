@@ -359,7 +359,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       search={search}
       busy={busy}
       writable={writable}
-      mode={mode}
       onSelect={choose}
       onSearch={setSearch}
       onBrowse={() => setMode('catalog')}
@@ -371,7 +370,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       }}
       onDetailTab={focusDetail}
       onTest={testConnection}
-      onMode={setMode}
     /> : null}
     <div className={`${styles.center} ${isConstellation ? styles.standalone : ''} dev-route`} data-provider-view={embedded ? undefined : mode}>
     {!embedded ? <nav className={styles.workspaceViews} aria-label="Build workspace views">
@@ -385,8 +383,8 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       <div className={styles.registryRail}>
       {embedded || !isConstellation ? null : controls}
       {!embedded && !isConstellation ? <header className={styles.catalogSheetHead}><h2>Provider Catalog <span>{filtered.length}</span></h2><div className={styles.catalogSheetMeta}><p>Registry measured from this deployment</p><button type="button" onClick={() => setMode('constellation')}>Constellation view ↗</button></div></header> : null}
-      <details ref={providerBrowse} className={styles.providerBrowse} open><summary>Browse providers &#8599;</summary><nav className={styles.providerList} aria-label="Provider registry">{filtered.map(item => { const own = data?.profiles.filter(profile => profile.providerId === item.id) ?? [], active = own.find(profile => profile.active), measured = own.flatMap(profile => profile.models); return <button key={item.id} type="button" className={styles.catalogCard} data-state={active && providerConnectionLabel(active) === 'VERIFIED' ? 'connected' : 'idle'} aria-current={selected === item.id ? 'true' : undefined} onClick={() => choose(item)}><ProviderMark definition={item} /><span className={styles.catalogCardBody}><strong>{item.name}</strong><small>{item.gateway ? 'GATEWAY · ' : ''}{item.class.replace('_', ' ')} · {active ? active.enabled ? 'PROFILE ACTIVE' : 'PROVIDER DISABLED' : own.length ? 'PROFILE INACTIVE' : 'UNCONFIGURED'}</small><span className={styles.catalogCardChips}>{measured.slice(0, 2).map(model => <em key={model.modelId}>{model.displayName}</em>)}{!measured.length ? <><em>{item.transport}</em><em>{item.class.replace('_', ' ')}</em></> : null}</span></span><span className={styles.catalogCardArrow} aria-hidden="true">↗</span></button>; })}{!filtered.length ? <p>{data ? 'No provider matches this search. Coding agents appear only from a paired trusted bridge.' : 'Provider registry is unavailable until its status has been read.'}</p> : null}</nav></details>
-      {embedded ? null : <details className={styles.registryUtilities}><summary>{isConstellation ? 'Search & workspace' : 'Platform facts'}</summary>{isConstellation ? toolbar : null}<PlatformFacts /></details>}
+      <details ref={providerBrowse} className={styles.providerBrowse} open><summary>Browse providers &#8599;</summary><nav className={styles.providerList} aria-label="Provider registry">{filtered.map(item => { const own = data?.profiles.filter(profile => profile.providerId === item.id) ?? [], active = own.find(profile => profile.active), measured = own.flatMap(profile => profile.models); return <button key={item.id} type="button" className={styles.catalogCard} data-state={active && providerConnectionLabel(active) === 'VERIFIED' ? 'connected' : 'idle'} aria-current={selected === item.id ? 'true' : undefined} onClick={() => choose(item)}><ProviderMark definition={item} /><span className={styles.catalogCardBody}><strong>{item.name}</strong><small>{active ? providerConnectionLabel(active).replaceAll('_', ' ') : own.length ? 'PROFILE INACTIVE' : 'NOT CONFIGURED'}</small><span className={styles.catalogCardChips}>{measured.length ? <><em>{measured.length} model{measured.length === 1 ? '' : 's'}</em><em>{item.transport}</em></> : <><em>{item.transport}</em><em>{item.class.replace('_', ' ')}</em></>}</span></span><span className={styles.catalogCardArrow} aria-hidden="true">↗</span></button>; })}{!filtered.length ? <p>{data ? 'No provider matches this search. Coding agents appear only from a paired trusted bridge.' : 'Provider registry is unavailable until its status has been read.'}</p> : null}</nav></details>
+      {!embedded && isConstellation ? <details className={styles.registryUtilities}><summary>Search &amp; workspace</summary>{toolbar}<PlatformFacts /></details> : null}
       </div>
       {isConstellation && orbitProviders.length > 0 ? (
         <aside className={styles.providerOrbit} aria-label="Provider shortcuts">
