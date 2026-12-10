@@ -151,7 +151,7 @@ export function AppsPage() {
       <details ref={toolsDrawer} className={styles.toolsDrawer} open>
       <summary>Application hub</summary>
       <nav className={styles.orbitStage} aria-label="Workspace tools">
-        <svg className={styles.connectors} viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <svg className={styles.connectors} data-connectors="" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
           <ellipse cx="500" cy="312" rx="330" ry="128" stroke="#bb8ef2" strokeOpacity=".28" strokeWidth="1" strokeDasharray="3 5" transform="rotate(-7 500 312)" />
           <ellipse cx="500" cy="312" rx="430" ry="188" stroke="#c9a2ff" strokeOpacity=".18" strokeWidth="1" strokeDasharray="2 6" transform="rotate(5 500 312)" />
           {HUB_TOOLS.map((tool) => {
@@ -167,23 +167,25 @@ export function AppsPage() {
             );
           })}
         </svg>
-        <div className={styles.core}>
+        <div className={styles.core} data-core="">
           <ParticleMark patternId="application-hub-mark" className={styles.coreMark} dense />
           <strong>KNOUX APPS</strong>
           <small>BUILD · RUN · OPERATE</small>
         </div>
         {HUB_TOOLS.map((tool, index) => (
-          <Link key={tool.href} href={tool.href} className={styles.station} style={{ insetInlineStart: `${tool.x}%`, top: `${tool.y}%`, animationDelay: `${index * 70}ms` }}>
+          <Link key={tool.href} href={tool.href} className={styles.station} data-station={tool.label.toLowerCase()} style={{ insetInlineStart: `${tool.x}%`, top: `${tool.y}%`, animationDelay: `${index * 70}ms` }}>
             <span className={styles.stationIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={tool.icon} /></svg>
             </span>
-            <span className={styles.stationText}>
-              <strong>{tool.label}</strong>
-              <small>{tool.description}</small>
-            </span>
+            <span className={styles.stationText}><strong>{tool.label}</strong><small>{tool.description}</small></span>
             <span className={styles.stationOpen}>{tool.action} <span aria-hidden="true">{tool.action === 'Launch' ? '▸' : '↗'}</span></span>
           </Link>
         ))}
+        <div className={styles.vapor} aria-hidden="true">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <span key={i} className={styles.wisp} data-wisp="" style={{ left: `${20 + i * 13}%`, top: `${30 + i * 11}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+          ))}
+        </div>
       </nav>
       </details>
 
@@ -217,6 +219,11 @@ export function AppsPage() {
       )}
       {inspector}
       </div>
+
+      <section className={styles.createBand} aria-label="Create application">
+        <div><span className="dev-mini-label">NEW WORKSPACE</span><h2>Create a new application</h2><p>Start in the existing engineering workspace. Runtime and project facts appear after the workspace reports them.</p></div>
+        <Link href="/build#workspace">Open Build workspace <span aria-hidden="true">→</span></Link>
+      </section>
 
       <DevPanel title="Local workspace projects">
         <p className="dev-note">Separate from the published KNOuX product registry. Local projects require their paired bridge.</p>

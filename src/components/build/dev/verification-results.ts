@@ -16,3 +16,22 @@ export function verificationChecksAtHead(snapshot: VerificationSnapshot | null, 
 export function currentWorkspaceVerificationChecks(state: Pick<BuildWorkspaceState, 'verification' | 'git' | 'projectRef'>) {
   return state.git?.available ? verificationChecksAtHead(state.verification, state.git.headSha, state.projectRef, state.git.dirty) : [];
 }
+
+const RELEASE_CHECKS = ['build', 'lint', 'typecheck', 'test'] as const;
+type MeasuredCheck = { id: string; status: string; exitCode?: number | null; ranAt?: string | null };
+
+function hasFreshReceipt(check: MeasuredCheck | undefined, capturedAt: string | undefined): check is MeasuredCheck {
+  if (!check || !['pass', 'fail'].includes(check.status) || check.exitCode === null || check.exitCode === undefined || !check.ranAt || !capturedAt) return false;
+  const ranAt = Date.parse(check.ranAt);
+  const captured = Date.parse(capturedAt);
+  return Number.isFinite(ranAt) && Number.isFinite(captured) && ranAt <= captured;
+}
+
+/** Release readiness is complete only when all four current-source receipts exist. */
+export function releaseReadiness(checks: readonly MeasuredCheck[], capturedAt?: string) {
+  const byId = new Map(checks.map((check) => [check.id, check]));
+  const complete = RELEASE_CHECKS.every((id) => hasFreshReceipt(byId.get(id), capturedAt));
+  const build = byId.get('build');
+  if (!complete) return { label: 'Build', status: hasFreshReceipt(build, capturedAt) ? build.status.toUpperCase() : 'NOT RUN' };
+  return { label: 'Release Readiness', status: RELEASE_CHECKS.some((id) => byId.get(id)?.status !== 'pass') ? 'FAIL' : 'PASS' };
+}

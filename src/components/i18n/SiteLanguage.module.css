@@ -69,6 +69,11 @@
 @media (max-width: 650px) {
   .picker select {
     max-width: 68px;
+    /* The uppercase label plus .12em tracking overflows a 68px select and the
+       native control clips it. Tighten only at the width where the cap bites. */
+    padding-inline: 2px;
+    font-size: 9px;
+    letter-spacing: .04em;
   }
 }
 

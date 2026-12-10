@@ -987,6 +987,88 @@
   white-space: nowrap;
 }
 
+/* ---------------------------------------------------------- pillar band ---- */
+/* The reference Hub's three pillars, set beneath the hero CTA. Sites names the
+   Live Responsive Canvas journey; Themes and Plugins show how many items this
+   preview actually loaded. The Themes pillar is emphasised visually only — it
+   asserts no active state and no invented directory total. */
+.pillars {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 14px);
+  width: min(940px, 92vw);
+  margin: clamp(16px, 2.8vh, 28px) 0 0;
+}
+.pillar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1vw, 14px);
+  min-width: 0;
+  padding: clamp(10px, 1.4vh, 16px) clamp(11px, 1.4vw, 18px);
+  border-radius: 15px;
+  border: 1px solid rgba(200, 165, 255, .28);
+  background: linear-gradient(180deg, rgba(40, 24, 68, .6), rgba(14, 8, 26, .74));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .16);
+  color: #efe7fa;
+  text-align: start;
+  transition: background 180ms ease, translate 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.pillar:hover,
+.pillar:focus-visible {
+  background: rgba(168, 85, 247, .16);
+  border-color: rgba(226, 196, 255, .5);
+  translate: 0 -2px;
+}
+.pillar:focus-visible {
+  outline: 2px solid #f0e2ff;
+  outline-offset: 3px;
+}
+.pillars svg {
+  flex: none;
+  width: clamp(22px, 1.8vw, 28px);
+  height: auto;
+  color: #dcc6fa;
+  filter: drop-shadow(0 0 7px rgba(190, 130, 255, .55));
+}
+.pillarBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pillarTitle {
+  font-size: clamp(12px, .95vw, 14px);
+  font-weight: 500;
+  color: #f4ecff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pillarMeta {
+  font-size: clamp(9px, .72vw, 11px);
+  color: #b7a3cf;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Visual emphasis only: the centre pillar mirrors the reference's highlighted
+   column. */
+.pillar[data-pillar='themes'] {
+  border-color: rgba(216, 170, 255, .6);
+  background: linear-gradient(180deg, rgba(122, 64, 200, .52), rgba(30, 12, 56, .8));
+  box-shadow: 0 0 0 1px rgba(226, 196, 255, .35), 0 18px 48px rgba(126, 58, 242, .42), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.pillar[data-pillar='themes']:hover,
+.pillar[data-pillar='themes']:focus-visible {
+  background: linear-gradient(180deg, rgba(142, 80, 222, .6), rgba(38, 16, 66, .82));
+}
+.pillar[data-pillar='themes'] svg { color: #f2e6ff; filter: drop-shadow(0 0 10px rgba(210, 150, 255, .8)); }
+
 /* --------------------------------------------------------------- limb ---- */
 .limb {
   position: absolute;
@@ -1036,6 +1118,7 @@
   .header { order: 0; padding-bottom: clamp(6px, 1.6vh, 14px); }
   .gateway { position: relative; order: 2; left: auto; bottom: auto; translate: none; width: min(80vw, 460px); height: auto; margin: clamp(4px, 1vh, 12px) auto 0; }
   .enter { order: 3; width: min(430px, 100%); }
+  .pillars { order: 3; width: min(680px, 100%); margin-top: clamp(10px, 1.6vh, 16px); }
   .features { order: 4; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(680px, 100%); margin-top: clamp(10px, 1.6vh, 16px); }
   .features a:nth-child(3) { border-inline-start: 0; border-top: 1px solid rgba(196, 164, 255, .14); }
   .features a:nth-child(4) { border-top: 1px solid rgba(196, 164, 255, .14); }
@@ -1064,6 +1147,10 @@
   .gateway { width: min(88vw, 360px); height: auto; aspect-ratio: 1; }
   .libraryNav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryNav small { white-space: normal; }
+  .pillars { width: 100%; gap: 7px; }
+  .pillar { padding: 9px 10px; gap: 7px; border-radius: 12px; }
+  .pillarTitle { font-size: 11px; white-space: normal; line-height: 1.2; }
+  .pillarMeta { font-size: 9px; }
   .features { width: 100%; }
   .features a { gap: 9px; padding: 11px 12px; }
   .features b { font-size: 12px; }
@@ -1079,6 +1166,7 @@
   .arabic { margin-top: 2px; font-size: 15px; }
   .edition { margin-top: 1px; font-size: 9px; }
   .gateway { width: min(56vh, 400px); height: auto; }
+  .pillars { margin-top: 6px; }
   .library { display: none; }
   .features { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(900px, 92vw); margin-top: 8px; }
   .features a:nth-child(3) { border-inline-start: 1px solid rgba(196, 164, 255, .14); border-top: 0; }
@@ -1088,5 +1176,5 @@
 @media (prefers-reduced-motion: reduce) {
   .nebula, .dust { translate: none !important; }
   .nebula::before, .nebula::after, .equalizer i { animation: none !important; }
-  .enter, .enter i, .libraryNav a, .features a { transition: none !important; }
+  .enter, .enter i, .libraryNav a, .features a, .pillar { transition: none !important; }
 }
