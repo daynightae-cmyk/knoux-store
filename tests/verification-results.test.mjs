@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadTypeScript } from './load.mjs';
 import { readFile } from 'node:fs/promises';
 const { modelPriceLabel } = await loadTypeScript('../src/lib/build/model-search.ts');
-const { mergeVerificationResults, verificationChecksAtHead, currentWorkspaceVerificationChecks, currentBuildReceipt, releaseReadiness } = await loadTypeScript('../src/components/build/dev/verification-results.ts');
+const { mergeVerificationResults, verificationChecksAtHead, currentWorkspaceVerificationChecks, releaseReadiness } = await loadTypeScript('../src/components/build/dev/verification-results.ts');
 const { workspaceFacts } = await loadTypeScript('../src/components/build/dev/workspace-facts.ts');
 const { initialBuildState } = await loadTypeScript('../src/lib/build/workspace-state.ts');
 const check = (id) => ({ id, status: 'pass' });
@@ -50,13 +50,6 @@ test('release readiness requires fresh Build, Lint, Typecheck and Test receipts'
   assert.deepEqual(releaseReadiness([receipt('build'), receipt('lint'), receipt('typecheck'), receipt('test', 'fail')], capturedAt), { label: 'Release Readiness', status: 'FAIL' });
   assert.deepEqual(releaseReadiness(['build', 'lint', 'typecheck', 'test'].map((id) => receipt(id)), capturedAt), { label: 'Release Readiness', status: 'PASS' });
   assert.deepEqual(releaseReadiness(['build', 'lint', 'typecheck', 'test'].map((id) => receipt(id, 'pass', '2026-12-08T10:02:00.000Z')), capturedAt), { label: 'Build', status: 'NOT RUN' });
-});
-
-test('One Platform only measures a current Build receipt, never unrelated checks', () => {
-  for (const id of ['lint', 'typecheck', 'test']) assert.equal(currentBuildReceipt([receipt(id)], capturedAt), null);
-  assert.equal(currentBuildReceipt([receipt('build')], capturedAt).status, 'pass');
-  assert.equal(currentBuildReceipt([receipt('build', 'fail')], capturedAt).status, 'fail');
-  assert.equal(currentBuildReceipt([receipt('build', 'pass', '2026-12-08T10:02:00.000Z')], capturedAt), null);
 });
 
 test('Package & Sign has no Preview or runtime evidence mapping', async () => {

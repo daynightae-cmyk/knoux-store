@@ -29,24 +29,35 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, type CSSProperties, type MouseEvent } from 'react';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
-import { BuildCommandRail, BuildStatusBar } from './BuildCommandRails';
+import { BuildStatusBar } from './BuildCommandRails';
 import { BuildStarfield } from './BuildStarfield';
 import s from './build-hero.module.css';
 
-type SurfaceId = 'build' | 'providers' | 'models' | 'deployments';
+type SurfaceId = 'build' | 'providers' | 'models' | 'terminal' | 'deployments';
 
-const SURFACE_LABELS: Record<SurfaceId, { label: string; hint: string }> = {
-  build: { label: 'Build', hint: 'Engineering workspace' },
-  providers: { label: 'Providers', hint: 'AI & model providers' },
-  models: { label: 'Models', hint: 'Model catalogue' },
-  deployments: { label: 'Deployments', hint: 'Release pipeline' },
+/* The five destinations of reference 82231, in their orbital reading. */
+const SURFACE_LABELS: Record<SurfaceId, string> = {
+  build: 'Build',
+  providers: 'Providers',
+  models: 'Models',
+  terminal: 'Terminal',
+  deployments: 'Deployments',
+};
+
+const SURFACE_HREF: Record<SurfaceId, string> = {
+  build: '#workspace',
+  providers: '/build/providers',
+  models: '/build/ai/models',
+  terminal: '/build/terminal',
+  deployments: '/build/deployments',
 };
 
 const SURFACE_ICONS: Record<SurfaceId, string> = {
   build: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
   providers: 'M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0ZM12 16v5',
-  models: 'm12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5',
-  deployments: 'M12 2l4 2.2v4.4L12 10.8 8 8.6V4.2ZM7.5 11l4 2.2v4.4l-4 2.2-4-2.2v-4.4Zm9 0 4 2.2v4.4l-4 2.2-4-2.2v-4.4Z',
+  models: 'm12 3 8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9',
+  terminal: 'M4 6l5 6-5 6M12 18h8',
+  deployments: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5',
 };
 
 /* A deterministic sky. No randomness, so the server and the client
@@ -182,11 +193,11 @@ function Mark({ uid }: Readonly<{ uid: string }>) {
         ))}
       </g>
       <g className={s.star}>
-        <circle cx="212" cy="300" r="58" fill={`url(#${coreId})`} />
-        <path d="M212 172v256M84 300h256" stroke="#e9d5ff" strokeWidth="0.9" strokeOpacity="0.5" />
-        <path d="M212 232v136M144 300h136" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeOpacity="0.92" />
-        <circle cx="212" cy="300" r="5" fill="#ffffff" />
-        <circle cx="212" cy="300" r="2" fill="#ffffff" />
+        <circle cx="212" cy="300" r="46" fill={`url(#${coreId})`} />
+        <path d="M212 194v212M106 300h212" stroke="#e9d5ff" strokeWidth="0.9" strokeOpacity="0.5" />
+        <path d="M212 240v120M152 300h120" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.92" />
+        <circle cx="212" cy="300" r="4.4" fill="#ffffff" />
+        <circle cx="212" cy="300" r="1.8" fill="#ffffff" />
       </g>
     </svg>
   );
@@ -224,15 +235,15 @@ function OrbitalNode({ angle, radius, size, delay }: Readonly<{ angle: number; r
 }
 
 function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void }>) {
-  const { label, hint } = SURFACE_LABELS[id];
-  const href = id === 'build' ? '#workspace' : id === 'models' ? '/build/ai/models' : `/build/${id}`;
+  const label = SURFACE_LABELS[id];
+  const href = SURFACE_HREF[id];
   const iconPath = SURFACE_ICONS[id];
 
   return (
     <Link
       href={href}
       className={`${s.surface} ${s[id]}`}
-      data-surface=""
+      data-surface={id}
       onClick={(event) => {
         if (id !== 'build' || !onEnter || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -241,14 +252,11 @@ function Surface({ id, onEnter }: Readonly<{ id: SurfaceId; onEnter?: () => void
     >
       <span className={s.surfacePad} aria-hidden="true" />
       <span className={s.surfaceIcon} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="clamp(24px, 2vw, 36px)" height="clamp(24px, 2vw, 36px)" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 24 24" width="clamp(20px, 1.7vw, 26px)" height="clamp(20px, 1.7vw, 26px)" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           <path d={iconPath} />
         </svg>
       </span>
-      <span className={s.surfaceText}>
-        <span className={s.surfaceLabel}>{label}</span>
-        <span className={s.surfaceHint} aria-hidden="true">{hint}</span>
-      </span>
+      <span className={s.surfaceLabel}>{label}</span>
       <span className={s.surfaceGlow} aria-hidden="true" />
     </Link>
   );
@@ -274,6 +282,13 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
         const y = Math.max(-1, Math.min(1, (event.clientY / window.innerHeight - 0.5) * 2));
         element.style.setProperty('--px', x.toFixed(3));
         element.style.setProperty('--py', y.toFixed(3));
+        // The lens is positioned inside the scene, so viewport coordinates
+        // are rebased onto the scene origin. This is read per frame on
+        // purpose: the shell sets its rail width after mount and moves the
+        // scene by that amount, so a cached origin would be stale.
+        const rect = element.getBoundingClientRect();
+        element.style.setProperty('--lx', `${event.clientX - rect.left}px`);
+        element.style.setProperty('--ly', `${event.clientY - rect.top}px`);
       });
     };
     window.addEventListener('pointermove', move, { passive: true });
@@ -289,7 +304,7 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
     onEnter();
   }
 
-  const surfaces: SurfaceId[] = ['build', 'providers', 'models', 'deployments'];
+  const surfaces: SurfaceId[] = ['build', 'providers', 'models', 'terminal', 'deployments'];
 
   return (
     <div className={s.page}>
@@ -297,14 +312,22 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
         <div className={`${s.atmosphere} ${atmosphere ? s.atmosphereIn : ''}`} aria-hidden="true">
           <div className={s.nebula} />
           <div className={s.nebulaBank} />
-          <span className={s.planetA} />
-          <span className={s.planetB} />
           <div className={s.limb} data-limb="">
+            <span className={s.limbCrest} />
             <span className={s.limbRim} />
             <span className={s.limbSurface} />
             <span className={s.limbCities} />
           </div>
         </div>
+
+        {/* Two deep star clusters seated in the nebula banks. Deterministic
+            focal points only: they add photographic grain to the sky and
+            never carry meaning. */}
+        <div className={s.starCluster} aria-hidden="true" />
+
+        {/* A soft lens that follows the pointer across the scene. Pure light,
+            painted under every control and never a pointer target. */}
+        <div className={s.pointerLight} aria-hidden="true" />
 
         {/* Drawn starfield: two parallax layers plus a twinkle set. */}
         <BuildStarfield stars={STARS} className={s.stars} starClassName={s.starPoint} brightClassName={s.starBright} />
@@ -371,20 +394,38 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
             <span className="visually-hidden">KNOuX home</span>
           </Link>
           <h1 id="build-hero-title" className={s.title}>Welcome to KNOUX STORE</h1>
+          <p className={s.lede}>A cinematic engineering platform.</p>
           <nav className={s.platformLinks} aria-label="Build platform">
             <Link href="/build/pipeline" className={s.link}>Verification pipeline</Link>
             <Link href="/build/platform" className={s.link}>One Platform</Link>
           </nav>
         </header>
 
-        <div className={s.commandLayout}>
+        <div className={s.orbitStage}>
+          {/* Reference 82231: one orbit, five lit nodes. The arcs are drawn, so
+              they scale with the composition rather than shipping as artwork. */}
+          <svg className={s.orbitLinks} viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none">
+              <ellipse cx="600" cy="320" rx="455" ry="255" stroke="#bd93f0" strokeOpacity=".28" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+              <ellipse cx="600" cy="320" rx="340" ry="150" stroke="#a855f7" strokeOpacity=".16" strokeWidth="1" vectorEffect="non-scaling-stroke" transform="rotate(-7 600 320)" />
+            </g>
+            <g fill="#f3e8ff">
+              {[[600, 68], [148, 320], [1052, 320], [600, 572], [312, 128], [888, 128], [248, 500], [952, 500]].map(([cx, cy]) => (
+                <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.2" />
+              ))}
+            </g>
+            <g stroke="#c9a2ff" strokeOpacity=".45" strokeWidth="1" fill="none">
+              <path d="M600 74v120" strokeDasharray="2 6" />
+              <path d="M176 330c92 34 192 54 306 62" />
+              <path d="M1024 330c-92 34-192 54-306 62" />
+            </g>
+          </svg>
+
           <nav className={s.destinations} aria-label="Build destinations">
             {surfaces.map((id) => (
               <Surface key={id} id={id} onEnter={onEnter} />
             ))}
           </nav>
-
-          <BuildCommandRail side="left" registryCount={registryCount} />
 
           <div className={s.field}>
             <div className={s.coreWrap}>
@@ -420,12 +461,10 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
                 <span className={s.coreHalo} aria-hidden="true" />
                 <span className={s.coreRipple} aria-hidden="true" />
                 <Mark uid={uid} />
-                <span className={s.coreHint} aria-hidden="true">Enter engineering workspace</span>
               </Link>
             </div>
           </div>
 
-          <BuildCommandRail side="right" registryCount={registryCount} />
         </div>
 
         <BuildStatusBar registryCount={registryCount} />

@@ -10,6 +10,7 @@ import { SiteLanguageDocument } from '@/components/i18n/SiteLanguage';
 import { StoreStarfield } from '@/components/identity/StoreStarfield';
 import { StoreStarfieldProvider } from '@/components/identity/StoreStarfieldProvider';
 import { AmbientDirector } from '@/components/identity/AmbientDirector';
+import { KNOUXSignatureTransition } from '@/components/navigation/KNOUXSignatureTransition';
 import { motionTokens } from '@/lib/motion';
 import './globals.css';
 import './visual-system-v2.css';
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         {children}
         <SiteFooter />
+        <KNOUXSignatureTransition />
         <CommandPalette />
         <SentinelGuideLauncher registry={sentinelRegistry()} />
         {process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production' && <Analytics />}

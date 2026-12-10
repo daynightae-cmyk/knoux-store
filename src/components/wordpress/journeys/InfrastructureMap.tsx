@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { HostingRack } from '../HostingRack';
 import studioStyles from '../WordPressStudio.module.css';
@@ -244,9 +245,9 @@ export function InfrastructureMap() {
           </dl>
           <div className={s.actions}>
             <button type="button" className={s.ghostAction} onClick={() => rack.current?.showModal()}>{t("Explore infrastructure services", "استكشف خدمات البنية التحتية")}</button>
-            <a className={s.primaryAction} href="/contact?intent=infrastructure" onClick={() => cueAtmosphere('success')}>
+            <Link className={s.primaryAction} href="/contact?intent=infrastructure" onClick={() => cueAtmosphere('success')}>
               {t('Discuss infrastructure', 'ناقش البنية التحتية')} →
-            </a>
+            </Link>
           </div>
         </div>
       </div>

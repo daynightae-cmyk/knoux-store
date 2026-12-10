@@ -14,7 +14,9 @@ test('WordPress build scope carries the selected target without creating a relea
 
   await stage.getByRole('link', { name: /Real deployment receipts/ }).click();
   await expect(page).toHaveURL(/\/build\/deployments$/);
-  await expect(page.getByRole('heading', { name: 'Deployments', exact: true })).toBeVisible();
+  // The surface intentionally became the Live Release Center in the reference
+  // scale pass; the honest release-progression contract is asserted below.
+  await expect(page.getByRole('heading', { name: 'Live Release Center', exact: true })).toBeVisible();
   const build = page.getByRole('list', { name: 'Release progression' }).getByRole('listitem').filter({ has: page.getByText('Build', { exact: true }) });
   await expect(build).toHaveAttribute('data-state', 'unknown');
   await expect(build.getByText('NOT RUN', { exact: true })).toBeVisible();

@@ -27,12 +27,6 @@ function hasFreshReceipt(check: MeasuredCheck | undefined, capturedAt: string | 
   return Number.isFinite(ranAt) && Number.isFinite(captured) && ranAt <= captured;
 }
 
-/** Build measurement requires the current checkout's own completed Build receipt. */
-export function currentBuildReceipt(checks: readonly MeasuredCheck[], capturedAt?: string) {
-  const build = checks.find((check) => check.id === 'build');
-  return hasFreshReceipt(build, capturedAt) ? build : null;
-}
-
 /** Release readiness is complete only when all four current-source receipts exist. */
 export function releaseReadiness(checks: readonly MeasuredCheck[], capturedAt?: string) {
   const byId = new Map(checks.map((check) => [check.id, check]));

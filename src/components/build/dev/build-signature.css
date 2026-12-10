@@ -38,7 +38,7 @@
   content: '';
   position: absolute;
   inset-block: 4%;
-  inset-inline-end: -1px;
+  inset-inline-end: 0;
   width: 1px;
   pointer-events: none;
   background: linear-gradient(180deg, transparent, rgba(216, 180, 254, .42) 22%, rgba(168, 85, 247, .2) 58%, transparent);

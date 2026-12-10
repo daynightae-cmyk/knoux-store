@@ -50,7 +50,8 @@ test.describe('Build & Deployment reference fidelity', () => {
 
   test('deployments page shows UNVERIFIED not LIVE', async ({ page }) => {
     await page.goto('/build/deployments');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Deployments');
+    // The surface is the Release Center: the heading is honest about being one.
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Release Center');
     await expect(page.getByText('UNVERIFIED').first()).toBeVisible();
     await expect(page.getByText('NO DEPLOYMENT RECORD IN THIS WORKSPACE')).toBeVisible();
   });

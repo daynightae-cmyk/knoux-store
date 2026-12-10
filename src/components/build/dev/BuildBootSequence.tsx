@@ -89,7 +89,12 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
       document.removeEventListener('keydown', onKey);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); release(); }
+      // A modal workspace dialog owns Escape while it is open: swallowing the
+      // key here would leave a native <dialog open> un-closeable, and its
+      // backdrop would then intercept every subsequent click. The boot only
+      // dismisses itself when it is the topmost surface.
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      release();
     };
     document.addEventListener('keydown', onKey);
     later(release, HOLD_MS);
