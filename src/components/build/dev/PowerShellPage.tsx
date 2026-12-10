@@ -382,7 +382,7 @@ export function PowerShellPage() {
   }
 
   return (
-    <div className="dev-route dev-route--wide">
+    <div className="dev-route dev-route--wide dev-route--runtime">
       <RuntimeHero
         compact
         active="powershell"
@@ -394,8 +394,6 @@ export function PowerShellPage() {
           : { text: 'bridge unavailable — pair a trusted bridge', tone: 'warn' }
         }
       />
-      <p className="dev-note">Windows PowerShell requires a trusted machine bridge. The web deployment has no access to your local shell. · {bridgeStatus}</p>
-      
       <div className="dev-route__grid dev-route__grid--session">
         <DevPanel title="PowerShell session">
           <div className={`dev-console dev-console--terminal ${live ? '' : 'dev-console--blocked'}`}>
