@@ -116,8 +116,21 @@ async function measure(page: import('@playwright/test').Page, route: string): Pr
    * full total stays recorded so the prefetch is still visible in the log.
    */
   const renderWindowEnd = Date.now();
-  // Give LCP a chance to settle before it is read.
+  /**
+   * LCP is a buffered entry delivered on a later task, and a route whose
+   * opening sequence defers its first candidate can report it later than one
+   * fixed settle. The 1.2s wait still gives a larger candidate a chance to
+   * land; the bounded wait after it only synchronises the read with the
+   * measurement. A page that never emits a candidate still fails the
+   * assertion below — this wait cannot turn a missing metric into a passing
+   * one, and the 8s bound on the value is unchanged.
+   */
   await page.waitForTimeout(1200);
+  await page
+    .waitForFunction(() => (window as unknown as { __knouxLcp: number | null }).__knouxLcp !== null, undefined, {
+      timeout: 8000,
+    })
+    .catch(() => undefined);
 
   /**
    * Wait for the 3D surface to present, then record what it is.

@@ -358,11 +358,10 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       <button type="button" aria-pressed={!isConstellation} onClick={() => setMode('catalog')}>Intelligence catalog</button>
     </div> : null}
     <ProviderAuthFeedback celebration={celebration} />
-    {embedded ? <>{controls}{toolbar}<PlatformFacts /></> : null}
+    {embedded ? <>{controls}{toolbar}<PlatformFacts /></> : !isConstellation ? <div className={styles.catalogHeader}>{controls}{toolbar}</div> : null}
     <div className={`${styles.composition} ${isConstellation && orbitProviders.length ? styles.withOrbit : ''}`}>
       <div className={styles.registryRail}>
-      {embedded ? null : controls}
-      {!embedded && !isConstellation ? toolbar : null}
+      {embedded || !isConstellation ? null : controls}
       <details ref={providerBrowse} className={styles.providerBrowse} open><summary>Browse providers &#8599;</summary><nav className={styles.providerList} aria-label="Provider registry">{filtered.map(item => { const own = data?.profiles.filter(profile => profile.providerId === item.id) ?? [], active = own.find(profile => profile.active); return <button key={item.id} type="button" aria-current={selected === item.id ? 'true' : undefined} onClick={() => choose(item)}><ProviderMark definition={item} /><span><strong>{item.name}</strong><small>{item.gateway ? 'GATEWAY · ' : ''}{item.class.replace('_', ' ')} · {active ? active.enabled ? 'PROFILE ACTIVE' : 'PROVIDER DISABLED' : own.length ? 'PROFILE INACTIVE' : 'UNCONFIGURED'}</small></span><span aria-hidden="true">↗</span></button>; })}{!filtered.length ? <p>{data ? 'No provider matches this search. Coding agents appear only from a paired trusted bridge.' : 'Provider registry is unavailable until its status has been read.'}</p> : null}</nav></details>
       {embedded ? null : <details className={styles.registryUtilities}><summary>{isConstellation ? 'Search & workspace' : 'Platform facts'}</summary>{isConstellation ? toolbar : null}<PlatformFacts /></details>}
       </div>

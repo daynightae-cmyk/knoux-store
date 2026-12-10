@@ -17,28 +17,47 @@
 
 /* While the constellation is the entry, the page is one full-bleed reference
    card: no workspace sidebar, no top bar, no status rail, no second particle
-   mark. The scene draws its own nebula, orbits and horizon as code. */
-html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__stage {
+   mark. The scene draws its own nebula, orbits and horizon as code.
+ * `data-build-constellation` is written after hydration, so styling the entry
+   only from it painted the workspace chrome first and then collapsed it: a
+   238px reflow that resized the wordmark host and pushed first paint out by
+   seconds. The hero carries `data-scene="build-hero"`, which the server
+   renders, so `:has()` reaches the same composition on the first frame. Both
+   selectors stay: the attribute still governs the platform entry. */
+html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__stage,
+.dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-shell__stage {
   background-image:
     radial-gradient(ellipse 60% 44% at 50% 116%, rgba(76, 52, 168, .28), transparent 64%);
 }
-html[data-build-constellation] .dev-shell--landing .dev-living-mark { display: none; }
+html[data-build-constellation] .dev-shell--landing .dev-living-mark,
+.dev-shell--landing:has([data-scene="build-hero"]) .dev-living-mark { display: none; }
 /* The status rail is workspace chrome; the entry card never carries it, phone included. */
-html[data-build-constellation] .dev-shell--landing .dev-status-rail { display: none; }
+html[data-build-constellation] .dev-shell--landing .dev-status-rail,
+.dev-shell--landing:has([data-scene="build-hero"]) .dev-status-rail { display: none; }
 /* The constellation draws its own sky and limb inside the scene. */
-html[data-build-constellation] .dev-drawn-sky, html[data-build-constellation] .dev-drawn-limb { display: none; }
-html[data-build-constellation] .dev-cinematic .dev-cosmic-field { opacity: .95; }
-html[data-build-constellation] .dev-cinematic .dev-shell__content { padding: 0; --dev-content-pad: 0px; }
+html[data-build-constellation] .dev-drawn-sky, html[data-build-constellation] .dev-drawn-limb,
+.dev-shell--landing:has([data-scene="build-hero"]) .dev-drawn-sky, .dev-shell--landing:has([data-scene="build-hero"]) .dev-drawn-limb { display: none; }
+html[data-build-constellation] .dev-cinematic .dev-cosmic-field,
+.dev-shell--landing:has([data-scene="build-hero"]) .dev-cosmic-field { opacity: .95; }
+html[data-build-constellation] .dev-cinematic .dev-shell__content,
+.dev-shell--landing:has([data-scene="build-hero"]) .dev-shell__content { padding: 0; --dev-content-pad: 0px; }
 /* The reference carries no floating companion; it rests while the constellation
    is the entry and returns the moment the engineering workspace opens. */
-html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel] { display: none !important; }
+html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
+.dev-shell--landing:has([data-scene="build-hero"]) .knoux-sentinel[data-knoux-sentinel] { display: none !important; }
 @media (min-width: 1025px) {
-  html[data-build-constellation] .dev-cinematic.dev-shell--landing { padding: 0; }
-  html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__grid { display: block; max-width: none; }
+  html[data-build-constellation] .dev-cinematic.dev-shell--landing,
+  .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) { padding: 0; }
+  html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__grid,
+  .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-shell__grid { display: block; max-width: none; }
   html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-sidebar,
   html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__top,
-  html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-status-rail { display: none; }
-  html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__stage { border: 0; border-radius: 0; box-shadow: none; }
+  html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-status-rail,
+  .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-sidebar,
+  .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-shell__top,
+  .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-status-rail { display: none; }
+  html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__stage,
+  .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-shell__stage { border: 0; border-radius: 0; box-shadow: none; }
 }
 
 .dev-cinematic.dev-shell--landing .dev-stage-head { min-height: 44px; }

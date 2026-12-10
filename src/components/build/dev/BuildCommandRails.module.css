@@ -132,6 +132,12 @@
    ============================================================ */
 .statusBar {
   position: fixed;
+  /* A floor, not a ceiling: the pending adapter prints the longer
+     "ADAPTER STATE UNKNOWN" and the settled one prints a shorter label. Both
+     states must own the same box so the facts never move, but a wrapped row at
+     a narrow desktop width must still grow instead of clipping a value. */
+  min-height: 64px;
+  box-sizing: border-box;
   z-index: 6;
   left: 50%;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
@@ -194,11 +200,16 @@
   min-width: 0;
 }
 
+/* One line per fact. Before hydration the adapter is `pending` and prints its
+   longer "ADAPTER STATE UNKNOWN"; wrapped mid-phrase it doubled the item's
+   height, so the bottom-anchored bar grew a row and every fact moved. Both
+   truthful states now occupy the same box. */
 .statusBarItem {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
   min-width: 0;
+  white-space: nowrap;
 }
 
 /* A dot separator reads cleaner on a translucent bar than item borders. */
