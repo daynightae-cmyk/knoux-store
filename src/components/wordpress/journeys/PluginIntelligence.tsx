@@ -8,6 +8,7 @@
  * required PHP, version, rating). Selection composes a real request; nothing
  * is installed from the studio.
  */
+import Link from 'next/link';
 import { useMemo, useRef, useState } from 'react';
 import type { ExternalItem } from '@/lib/wordpress/external';
 import { cueAtmosphere } from '@/components/build/dev/living-atmosphere';
@@ -116,7 +117,7 @@ export function PluginIntelligence({ plugins, directory = false, selectedSlug, s
       <section className={s.panel}>
         <h3 className={s.panelTitle}>{t('Plugin Intelligence')}</h3>
         <p className={s.empty} role="status">{t('The official plugin directory is unavailable this visit. Browse the full catalogue or compose a request without a plugin.', 'دليل الإضافات الرسمي غير متاح هذه الزيارة. تصفح الفهرس الكامل أو اكتب طلباً بدون إضافة.')}</p>
-        <a className={s.ghostAction} href="/wordpress/plugins">{t('Open the plugin catalogue', 'افتح فهرس الإضافات')} →</a>
+        <Link className={s.ghostAction} href="/wordpress/plugins" prefetch={false}>{t('Open the plugin catalogue', 'افتح فهرس الإضافات')} →</Link>
       </section>
     );
   }
@@ -267,7 +268,7 @@ export function PluginIntelligence({ plugins, directory = false, selectedSlug, s
           <p className={s.empty} role="status">
             {t('No plugin is selected. The official directory returned no entries this visit, so there are no registry facts to show. Open the full catalogue to browse the live directory.', 'لا توجد إضافة مختارة. لم يُرجع الدليل الرسمي أي نتائج هذه الزيارة، لذا لا توجد بيانات لعرضها. افتح الفهرس الكامل لتصفح الدليل المباشر.')}
           </p>
-          <a className={s.ghostAction} href="/wordpress/plugins">{t('Open the plugin catalogue', 'افتح دليل الإضافات')} →</a>
+          <Link className={s.ghostAction} href="/wordpress/plugins" prefetch={false}>{t('Open the plugin catalogue', 'افتح دليل الإضافات')} →</Link>
         </aside>
       )}
     </div>

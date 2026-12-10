@@ -3,7 +3,9 @@ import { test, expect } from '@playwright/test';
 test.describe('Engineering workspace reference fidelity', () => {
   test('enters the workspace and renders the build surface composition', async ({ page }) => {
     await page.goto('/build');
-    await page.getByRole('link', { name: /enter the engineering workspace/ }).click();
+    // The living arrival hero exposes the workspace through its Build
+    // destination card; the old central call-to-action was replaced by it.
+    await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' }).click();
     await expect(page).toHaveURL(/\/build#workspace$/);
 
     const workspace = page.getByRole('region', { name: 'Build workspace' });
@@ -30,7 +32,7 @@ test.describe('Engineering workspace reference fidelity', () => {
   test('workspace is fully static under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/build');
-    await page.getByRole('link', { name: /enter the engineering workspace/ }).click();
+    await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' }).click();
     await expect(page.getByRole('region', { name: 'Build workspace' })).toBeVisible();
   });
 

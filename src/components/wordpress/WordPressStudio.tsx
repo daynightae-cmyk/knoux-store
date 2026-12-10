@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ExternalItem } from '@/lib/wordpress/external';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
@@ -22,6 +23,7 @@ import { OperationsCenter } from './journeys/OperationsCenter';
 import { VisualComposer } from './journeys/VisualComposer';
 import { BuildPipeline } from './journeys/BuildPipeline';
 import { PluginIntelligence } from './journeys/PluginIntelligence';
+import { JOURNEYS, type StudioJourney } from './WordPressJourneys';
 import styles from './WordPressStudio.module.css';
 
 /**
@@ -41,22 +43,6 @@ function useRouteCopy() {
   const language = useSiteLanguage();
   return (english: string, arabic?: string) => resolveRouteCopy(language, english, arabic);
 }
-
-const JOURNEYS = [
-  { id: 'arrival', code: '01', label: 'Arrival', ar: 'بوابة الوصول' },
-  { id: 'domain', code: '02', label: 'Domain Intelligence', ar: 'ذكاء النطاقات' },
-  { id: 'theme', code: '03', label: 'Theme Explorer', ar: 'مستكشف القوالب' },
-  { id: 'identity', code: '04', label: 'Site Identity', ar: 'هوية الموقع' },
-  { id: 'plugins', code: '05', label: 'Plugin Intelligence', ar: 'ذكاء الإضافات' },
-  { id: 'canvas', code: '06', label: 'Live Responsive Canvas', ar: 'لوحة الاستجابة الحية' },
-  { id: 'composer', code: '07', label: 'Visual Composer', ar: 'المحرر المرئي' },
-  { id: 'hosting', code: '08', label: 'Hosting & Infrastructure', ar: 'الاستضافة والبنية التحتية' },
-  { id: 'build', code: '09', label: 'Build & Deployment', ar: 'البناء والنشر' },
-  { id: 'operations', code: '10', label: 'Operations Command Center', ar: 'مركز عمليات القيادة' },
-] as const;
-
-export type StudioJourney = (typeof JOURNEYS)[number]['id'];
-export const STUDIO_JOURNEY_COUNT = JOURNEYS.length;
 
 /**
  * The reference shell closes with a horizontal command dock under the stage.
@@ -149,6 +135,7 @@ export function WordPressStudio({
   const restoreLookup = useRef<AbortController | null>(null);
   const journeyHeading = useRef<HTMLHeadingElement>(null);
   const journeyTrigger = useRef<HTMLButtonElement>(null);
+  const backButton = useRef<HTMLButtonElement>(null);
   const [primary, setPrimary] = useState<'draft' | 'starter'>('draft');
   const [slug, setSlug] = useState<string>(themes[0]?.slug ?? '');
   const [pluginSlug, setPluginSlug] = useState<string>(plugins[0]?.slug ?? '');
@@ -201,6 +188,17 @@ export function WordPressStudio({
   }, [themes, plugins]);
 
   useEffect(() => () => restoreLookup.current?.abort(), []);
+
+  /**
+   * The Studio is dynamically imported. The parent opens the dialog and asks
+   * for this button in the same commit, before this child exists, so that
+   * focus attempt is necessarily a no-op on first entry. Focus here, after the
+   * real button has mounted, and keep the keyboard journey inside the modal.
+   */
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => backButton.current?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   function snapshot(): WordPressDraftDocument {
     const selectedPlugins = pluginSlug && previewKind === 'plugin' && !pluginSlugs.includes(pluginSlug)
@@ -282,7 +280,7 @@ export function WordPressStudio({
   return (
     <section className={styles.studio} aria-label="WordPress Studio" data-preview-home={active === 'arrival'}>
       <header className={styles.header}>
-        <button id="wordpress-studio-back" type="button" className={styles.back} onClick={onBack}>
+        <button ref={backButton} id="wordpress-studio-back" type="button" className={styles.back} onClick={onBack}>
           <span aria-hidden="true">←</span> {t('Exit to arrival', 'العودة إلى بوابة الدخول')}
         </button>
         <SiteLanguagePicker />
@@ -444,8 +442,8 @@ export function WordPressStudio({
           <LiveCanvas key={restoreVersion} themes={theme ? [theme, ...themeCatalog.items.filter((item) => item.slug !== theme.slug)] : []} selectedSlug={slug} onSelect={selectTheme} onEdit={() => changeJourney('composer')} />
         )}
 
-        <a className={styles.request} href={`/contact?${requestParams.toString()}`}>{t('Compose a site request')} ↗</a>
-        <a className={styles.browse} href="/wordpress/themes">{t('Search the full catalogue')} →</a>
+        <Link className={styles.request} href={`/contact?${requestParams.toString()}`}>{t('Compose a site request')} ↗</Link>
+        <Link className={styles.browse} href="/wordpress/themes" prefetch={false}>{t('Search the full catalogue')} →</Link>
         </div>
 
         <aside className={styles.studioAside} aria-label={t('Studio status', 'حالة الاستوديو')} data-studio-aside>

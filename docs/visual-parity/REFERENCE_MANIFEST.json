@@ -1,0 +1,3760 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T03:56:55.277Z",
+  "repository": {
+    "root": "K:\\Knoux Projects\\KNOuX Store\\Base",
+    "branch": "feat/living-knoux-hero",
+    "head": "c30fb943122f06fb34788d4b53d1647f1ed94ef2",
+    "originMain": "df48ec9ba75396a8d85a00c4484d2a2198b9384a",
+    "headAheadOfOriginMain": 8,
+    "headBehindOriginMain": 0,
+    "uncommittedPathCount": 56
+  },
+  "router": {
+    "source": "src/app/**/page.tsx",
+    "routeCount": 80,
+    "routes": [
+      {
+        "route": "/about",
+        "pageFile": "src/app/about/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/08-origin-room-cinematic.png",
+            "exists": true,
+            "sha256": "9bf3c7b0c20458dbd0d46b21a009f5bd1ce54e9b5d2ebe9caa7b0cb1bcf19744",
+            "bytes": 2100309,
+            "role": "PRIMARY",
+            "note": "Origin Room/Lamp and authentic founder portrait are protected."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/04-eight-wings-constellation.png",
+            "exists": true,
+            "sha256": "f697728a1d019fe4bdd70109282fb7a37d4eae51ad33ec2ed688b3ae50c2c397",
+            "bytes": 1842742,
+            "role": "SUPPORTING",
+            "note": "Origin Room/Lamp and authentic founder portrait are protected."
+          },
+          {
+            "path": "references/owner-cosmic-expansion-20261124/07-founder-signature-experience.png",
+            "exists": true,
+            "sha256": "4f62d90a746c720868a496d17da9edefbc95e805eaf3d0f11e8831aa0108c693",
+            "bytes": 1837838,
+            "role": "SUPPORTING",
+            "note": "Origin Room/Lamp and authentic founder portrait are protected."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Origin Room/Lamp and authentic founder portrait are protected.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/account",
+        "pageFile": "src/app/account/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/arena",
+        "pageFile": "src/app/build/ai/arena/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "No primary; do not invent rankings or live sessions.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/control",
+        "pageFile": "src/app/build/ai/control/page.tsx",
+        "status": "BLOCKED_REFERENCE_MISSING",
+        "configuredStatus": "BLOCKED_REFERENCE_MISSING",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/build V3/Agent Intelligence Control Dashboard-8.png",
+            "exists": true,
+            "sha256": "702442f08ced643a2553cf400ce78e7a12c0cf130f0576b775dde53ac30f7e28",
+            "bytes": 1753980,
+            "role": "SUPPORTING",
+            "note": "Agent Intelligence image is for the Agents subview only; no invented telemetry."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Agent Intelligence image is for the Agents subview only; no invented telemetry.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/models",
+        "pageFile": "src/app/build/ai/models/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_25 PM-5.png",
+            "exists": true,
+            "sha256": "107465e84adc7eb8d6da0faaf4ab43626348bba56841f8056961fc40f77c4cab",
+            "bytes": 1889884,
+            "role": "PRIMARY",
+            "note": "Model availability and counts must come from the real catalog."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Cosmic Provider Router-16.png",
+            "exists": true,
+            "sha256": "a22306ce535eb06c96d584cfa91062e92ca2f1393d5b7aa478ac79761aef61e2",
+            "bytes": 2051992,
+            "role": "SUPPORTING",
+            "note": "Model availability and counts must come from the real catalog."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:04",
+          "supporting:03_Model_Discovery_Real_UI.png"
+        ],
+        "note": "Model availability and counts must come from the real catalog.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai",
+        "pageFile": "src/app/build/ai/page.tsx",
+        "status": "REDIRECT",
+        "configuredStatus": "REDIRECT",
+        "redirectTo": "/build/ai/providers",
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Redirect-only route.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/providers",
+        "pageFile": "src/app/build/ai/providers/page.tsx",
+        "status": "REDIRECT",
+        "configuredStatus": "REDIRECT",
+        "redirectTo": "/build/providers",
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Redirect-only route; do not duplicate Provider Center.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/router",
+        "pageFile": "src/app/build/ai/router/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Cosmic Provider Router-16.png",
+            "exists": true,
+            "sha256": "a22306ce535eb06c96d584cfa91062e92ca2f1393d5b7aa478ac79761aef61e2",
+            "bytes": 2051992,
+            "role": "PRIMARY",
+            "note": "No silent model auto-selection; real policy and manual controls only."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_25 PM-5.png",
+            "exists": true,
+            "sha256": "107465e84adc7eb8d6da0faaf4ab43626348bba56841f8056961fc40f77c4cab",
+            "bytes": 1889884,
+            "role": "SUPPORTING",
+            "note": "No silent model auto-selection; real policy and manual controls only."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:05",
+          "supporting:04_Model_Router.png"
+        ],
+        "note": "No silent model auto-selection; real policy and manual controls only.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/senshial",
+        "pageFile": "src/app/build/ai/senshial/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "No primary; do not invent capability scores.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/ai/usage",
+        "pageFile": "src/app/build/ai/usage/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "No primary; do not invent usage/cost telemetry.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/apps",
+        "pageFile": "src/app/build/apps/page.tsx",
+        "status": "BLOCKED_REFERENCE_MISSING",
+        "configuredStatus": "BLOCKED_REFERENCE_MISSING",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX One Platform Command Hub-7.png",
+            "exists": true,
+            "sha256": "cc7e252387eb221cffdd689ceb389e7262a41d1a2b156129b97f949cf279e3ec",
+            "bytes": 2298550,
+            "role": "SUPPORTING",
+            "note": "Restrained extension only; no invented apps or build history."
+          },
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Build Command Stage-13.png",
+            "exists": true,
+            "sha256": "80f865920fd0bb8936c9976a5227a8738071267a7d8998e55a87b7b003685057",
+            "bytes": 2270797,
+            "role": "SUPPORTING",
+            "note": "Restrained extension only; no invented apps or build history."
+          },
+          {
+            "path": "references/nsis/originals/82227.png",
+            "exists": true,
+            "sha256": "22d928d01c960389f0231ffe8d1584dfe7c9f69ac373a66c4b5c1215d925e585",
+            "bytes": 263079,
+            "role": "SUPPORTING",
+            "note": "Restrained extension only; no invented apps or build history."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:08",
+          "owner-curation:86354"
+        ],
+        "note": "Restrained extension only; no invented apps or build history.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/deployments",
+        "pageFile": "src/app/build/deployments/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/approved/store-20261123/09-build-deployment.png",
+            "exists": true,
+            "sha256": "79076ff1232d724a89e2b5833cccc5e249463746d424f01c6b672b52a7d9b434",
+            "bytes": 3102845,
+            "role": "PRIMARY",
+            "note": "Owner control-plane composition is missing; use real OBSERVED/UNVERIFIED states."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82232.png",
+            "exists": true,
+            "sha256": "c0e0b3c60aa754525387e3fc52a30827bb0c4a8238dc4400c9a3ab02751aa6e7",
+            "bytes": 176145,
+            "role": "SUPPORTING",
+            "note": "Owner control-plane composition is missing; use real OBSERVED/UNVERIFIED states."
+          },
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_22 PM-3.png",
+            "exists": true,
+            "sha256": "64ab72d87b635329eb9d65f98f027a905a5ae37f18bf861183f080059c584340",
+            "bytes": 1877653,
+            "role": "SUPPORTING",
+            "note": "Owner control-plane composition is missing; use real OBSERVED/UNVERIFIED states."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:10",
+          "owner-curation:86353",
+          "supporting:02_Live_Release_Center.png",
+          "supporting:04_Deployments_Real_UI.png"
+        ],
+        "note": "Owner control-plane composition is missing; use real OBSERVED/UNVERIFIED states.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/docs",
+        "pageFile": "src/app/build/docs/page.tsx",
+        "status": "BLOCKED_REFERENCE_MISSING",
+        "configuredStatus": "BLOCKED_REFERENCE_MISSING",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [
+          "build-v3:06",
+          "owner-curation:86357"
+        ],
+        "note": "No fake articles, counts or authors.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/engineering",
+        "pageFile": "src/app/build/engineering/page.tsx",
+        "status": "BLOCKED_REFERENCE_MISSING",
+        "configuredStatus": "BLOCKED_REFERENCE_MISSING",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82230.png",
+            "exists": true,
+            "sha256": "fac946643d87ede492fffbefe5da9b2ddf626ab21160fa4011b4f690686edd88",
+            "bytes": 82205,
+            "role": "SUPPORTING",
+            "note": "Banner/Agents subview are supporting only; full overview composition is missing."
+          },
+          {
+            "path": "references/build V3/Agent Intelligence Control Dashboard-8.png",
+            "exists": true,
+            "sha256": "702442f08ced643a2553cf400ce78e7a12c0cf130f0576b775dde53ac30f7e28",
+            "bytes": 1753980,
+            "role": "SUPPORTING",
+            "note": "Banner/Agents subview are supporting only; full overview composition is missing."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:02",
+          "supporting:02_Operations_Real_UI.png"
+        ],
+        "note": "Banner/Agents subview are supporting only; full overview composition is missing.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build",
+        "pageFile": "src/app/build/page.tsx",
+        "status": "PROTECTED",
+        "configuredStatus": "PROTECTED",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Build Command Stage-13.png",
+            "exists": true,
+            "sha256": "80f865920fd0bb8936c9976a5227a8738071267a7d8998e55a87b7b003685057",
+            "bytes": 2270797,
+            "role": "SUPPORTING",
+            "note": "Preserve living KNOUX arrival/wordmark, rails, status and entry behavior."
+          },
+          {
+            "path": "references/approved/store-20261123/13-build-hub.png",
+            "exists": true,
+            "sha256": "ac47afc82545484f30b9e6766f67231c18e5db7502253764107c6794261068e8",
+            "bytes": 2051367,
+            "role": "SUPPORTING",
+            "note": "Preserve living KNOUX arrival/wordmark, rails, status and entry behavior."
+          },
+          {
+            "path": "references/nsis/originals/82231.png",
+            "exists": true,
+            "sha256": "b3f2df52736f09bedba0777d63fd8fc8ba74d2dcd661b3e11a0c957278678e21",
+            "bytes": 207590,
+            "role": "SUPPORTING",
+            "note": "Preserve living KNOUX arrival/wordmark, rails, status and entry behavior."
+          },
+          {
+            "path": "references/nsis/originals/82227.png",
+            "exists": true,
+            "sha256": "22d928d01c960389f0231ffe8d1584dfe7c9f69ac373a66c4b5c1215d925e585",
+            "bytes": 263079,
+            "role": "SUPPORTING",
+            "note": "Preserve living KNOUX arrival/wordmark, rails, status and entry behavior."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:01"
+        ],
+        "note": "Preserve living KNOUX arrival/wordmark, rails, status and entry behavior.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/pipeline",
+        "pageFile": "src/app/build/pipeline/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/build V3/KNOUX Live Build Orchestration-10.png",
+            "exists": true,
+            "sha256": "a88dcf0be7ecf5bedfe286b3ed10a7fe098a9665c1f0ec6885b3fe0e1a1aa136",
+            "bytes": 1878329,
+            "role": "PRIMARY",
+            "note": "Only real stages/checkpoints; no fabricated progress."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Build Command Stage-13.png",
+            "exists": true,
+            "sha256": "80f865920fd0bb8936c9976a5227a8738071267a7d8998e55a87b7b003685057",
+            "bytes": 2270797,
+            "role": "SUPPORTING",
+            "note": "Only real stages/checkpoints; no fabricated progress."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Only real stages/checkpoints; no fabricated progress.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/platform",
+        "pageFile": "src/app/build/platform/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX One Platform Command Hub-7.png",
+            "exists": true,
+            "sha256": "cc7e252387eb221cffdd689ceb389e7262a41d1a2b156129b97f949cf279e3ec",
+            "bytes": 2298550,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82227.png",
+            "exists": true,
+            "sha256": "22d928d01c960389f0231ffe8d1584dfe7c9f69ac373a66c4b5c1215d925e585",
+            "bytes": 263079,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/nsis/originals/82236.png",
+            "exists": true,
+            "sha256": "899b12c1c26eb5af58324d7e218795c8f395c5164639103cb15c2c34cfa7b058",
+            "bytes": 203435,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:01"
+        ],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/powershell",
+        "pageFile": "src/app/build/powershell/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_26 PM-6.png",
+            "exists": true,
+            "sha256": "d14221a4007694d9cf82f44e4573baad22ca3824622855ff5824812abc219073",
+            "bytes": 1945676,
+            "role": "PRIMARY",
+            "note": "Same canonical local runtime as /build/terminal."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82234.png",
+            "exists": true,
+            "sha256": "6dd2600c4e45dc8123ed12b1ceac1981ac9bf9ec4d00cdcbc50b11e9a6ba4726",
+            "bytes": 267626,
+            "role": "SUPPORTING",
+            "note": "Same canonical local runtime as /build/terminal."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Same canonical local runtime as /build/terminal.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/providers",
+        "pageFile": "src/app/build/providers/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/knoux_provider_constellation_dashboard.png",
+            "exists": true,
+            "sha256": "40f92e09b1f176c5a732b32e690d663262272f5f6747a1829af11b2b6a89ff38",
+            "bytes": 2105549,
+            "role": "PRIMARY",
+            "note": "One Provider Center. Constellation is the primary state; Intelligence Catalog is a named state variant. No fake health or credential state."
+          }
+        ],
+        "variants": [
+          {
+            "path": "references/owner-curation-20261124/originals/knoux_provider_intelligence_dashboard.png",
+            "exists": true,
+            "sha256": "c970c41d0b459147bc6f6947144f36dcabdb8ae81d7433020d0c91a4aa5d081d",
+            "bytes": 2195677,
+            "role": "VARIANT",
+            "note": "One Provider Center. Constellation is the primary state; Intelligence Catalog is a named state variant. No fake health or credential state."
+          }
+        ],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82228.png",
+            "exists": true,
+            "sha256": "a898ac414f24af96258326a1f070bbf16e5bdbbaeb9e4c31ab26afaa5127b946",
+            "bytes": 241967,
+            "role": "SUPPORTING",
+            "note": "One Provider Center. Constellation is the primary state; Intelligence Catalog is a named state variant. No fake health or credential state."
+          },
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_23 PM-4.png",
+            "exists": true,
+            "sha256": "9289aef85e101c87d14e1a3895df4f06687243133222f62ed3efc5f0198627e0",
+            "bytes": 1952906,
+            "role": "SUPPORTING",
+            "note": "One Provider Center. Constellation is the primary state; Intelligence Catalog is a named state variant. No fake health or credential state."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:03"
+        ],
+        "note": "One Provider Center. Constellation is the primary state; Intelligence Catalog is a named state variant. No fake health or credential state.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/services",
+        "pageFile": "src/app/build/services/page.tsx",
+        "status": "BLOCKED_REFERENCE_MISSING",
+        "configuredStatus": "BLOCKED_REFERENCE_MISSING",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [
+          "build-v3:09",
+          "owner-curation:86355",
+          "supporting:03_Control_And_Services.png"
+        ],
+        "note": "No fake running services or execution logs.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/settings",
+        "pageFile": "src/app/build/settings/page.tsx",
+        "status": "BLOCKED_REFERENCE_MISSING",
+        "configuredStatus": "BLOCKED_REFERENCE_MISSING",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82235.png",
+            "exists": true,
+            "sha256": "24b57752ce2abbe3c5aa7c903cd43f307d60899b0180ee31e9ec13671afe2140",
+            "bytes": 119914,
+            "role": "SUPPORTING",
+            "note": "NSIS art covers Manage/Device Link zones only; full workspace missing."
+          },
+          {
+            "path": "references/nsis/originals/82226.png",
+            "exists": true,
+            "sha256": "0c73fbc106682d29e4584826e70d5c397e7269b92e4a5c0fa8818a4843c67f52",
+            "bytes": 235008,
+            "role": "SUPPORTING",
+            "note": "NSIS art covers Manage/Device Link zones only; full workspace missing."
+          }
+        ],
+        "blockedReferenceIds": [
+          "build-v3:07",
+          "owner-curation:86352",
+          "supporting:05_Provider_Setup_Real_UI.png"
+        ],
+        "note": "NSIS art covers Manage/Device Link zones only; full workspace missing.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/build/terminal",
+        "pageFile": "src/app/build/terminal/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_26 PM-6.png",
+            "exists": true,
+            "sha256": "d14221a4007694d9cf82f44e4573baad22ca3824622855ff5824812abc219073",
+            "bytes": 1945676,
+            "role": "PRIMARY",
+            "note": "No simulated commands or unrestricted execution."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/nsis/originals/82234.png",
+            "exists": true,
+            "sha256": "6dd2600c4e45dc8123ed12b1ceac1981ac9bf9ec4d00cdcbc50b11e9a6ba4726",
+            "bytes": 267626,
+            "role": "SUPPORTING",
+            "note": "No simulated commands or unrestricted execution."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "No simulated commands or unrestricted execution.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/analytics",
+        "pageFile": "src/app/command/analytics/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/automations",
+        "pageFile": "src/app/command/automations/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/campaigns",
+        "pageFile": "src/app/command/campaigns/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-12.png",
+            "exists": true,
+            "sha256": "98c6d5b40d87bbb107338cb7c1439789d542de2eeb32012053838ffc161a0022",
+            "bytes": 2007663,
+            "role": "PRIMARY",
+            "note": "English/Arabic variants are one surface."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-14.png",
+            "exists": true,
+            "sha256": "4ed5a3d352e47d7a29c90b58d50a14927e08e6dafa0e3a61d5d8430f8723b65c",
+            "bytes": 1915760,
+            "role": "SUPPORTING",
+            "note": "English/Arabic variants are one surface."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "English/Arabic variants are one surface.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/clients",
+        "pageFile": "src/app/command/clients/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Growth Client Studio Dashboard.png",
+            "exists": true,
+            "sha256": "1fa023d63d34be41aef9c00b84ee808e3f9316d61978c01f077d17b8da13641d",
+            "bytes": 1864210,
+            "role": "PRIMARY",
+            "note": "No invented clients."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_28 PM-8.png",
+            "exists": true,
+            "sha256": "e50a3934ca5eea92165a1608522b56fc0e02a694edf89eeab02e9256971ea2d1",
+            "bytes": 1892600,
+            "role": "SUPPORTING",
+            "note": "No invented clients."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "No invented clients.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/communities",
+        "pageFile": "src/app/command/communities/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/connections",
+        "pageFile": "src/app/command/connections/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/creative",
+        "pageFile": "src/app/command/creative/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/google",
+        "pageFile": "src/app/command/google/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/intelligence",
+        "pageFile": "src/app/command/intelligence/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/leads",
+        "pageFile": "src/app/command/leads/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command",
+        "pageFile": "src/app/command/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/approved/store-20261123/10-operations-command-center.png",
+            "exists": true,
+            "sha256": "5e16cc7b1b13a96425c2c0351748145b68b0a8ec0dd13d190cc132ce26eff12f",
+            "bytes": 3427277,
+            "role": "SUPPORTING",
+            "note": "Shell/grammar support only; no fake analytics."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Shell/grammar support only; no fake analytics.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/reports",
+        "pageFile": "src/app/command/reports/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/settings",
+        "pageFile": "src/app/command/settings/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/command/social",
+        "pageFile": "src/app/command/social/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/contact",
+        "pageFile": "src/app/contact/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Preserve real form semantics; no fake submission success.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/creative/[slug]",
+        "pageFile": "src/app/creative/[slug]/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Parent composition only; no fake case study data.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/creative",
+        "pageFile": "src/app/creative/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/visual-library/originals/01-vanta-digital-atelier/index.html",
+            "exists": true,
+            "sha256": "b040c7a7622ec6bd0eab3f060ca640220d51a5087e8d57f44f7ff4b6e3da2ea3",
+            "bytes": 39388,
+            "role": "PRIMARY",
+            "note": "Render interactive mechanics first; do not copy its branding or copy."
+          }
+        ],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Render interactive mechanics first; do not copy its branding or copy.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/docs/kx-private-vpn",
+        "pageFile": "src/app/docs/kx-private-vpn/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/engineering",
+        "pageFile": "src/app/engineering/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/visual-library/originals/10-golden-mind-lattice/index.html",
+            "exists": true,
+            "sha256": "e41019c08eeb35b38541277d39cf8bce8c3df2084d7107f4cf45ea4cb000d95e",
+            "bytes": 564,
+            "role": "PRIMARY",
+            "note": "Render mechanics first; no fake architecture nodes."
+          }
+        ],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Render mechanics first; no fake architecture nodes.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/forgot-password",
+        "pageFile": "src/app/forgot-password/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/growth/[slug]",
+        "pageFile": "src/app/growth/[slug]/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Parent composition only.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/growth",
+        "pageFile": "src/app/growth/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_27 PM-7.png",
+            "exists": true,
+            "sha256": "c113f23b316abc0cc81a1331fa39352aa8109822b546b3b412630ff993ec42b6",
+            "bytes": 1915076,
+            "role": "PRIMARY",
+            "note": "Keep demo/fixture labels; no invented campaigns."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_28 PM-8.png",
+            "exists": true,
+            "sha256": "e50a3934ca5eea92165a1608522b56fc0e02a694edf89eeab02e9256971ea2d1",
+            "bytes": 1892600,
+            "role": "SUPPORTING",
+            "note": "Keep demo/fixture labels; no invented campaigns."
+          },
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-12.png",
+            "exists": true,
+            "sha256": "98c6d5b40d87bbb107338cb7c1439789d542de2eeb32012053838ffc161a0022",
+            "bytes": 2007663,
+            "role": "SUPPORTING",
+            "note": "Keep demo/fixture labels; no invented campaigns."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Keep demo/fixture labels; no invented campaigns.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/labs",
+        "pageFile": "src/app/labs/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/visual-library/originals/02-science-lab-sdf-dot-matrix/index.html",
+            "exists": true,
+            "sha256": "096de1faefe5f088aa75264607143a43244039386091b73689ad0abf14dc1d9f",
+            "bytes": 52585,
+            "role": "PRIMARY",
+            "note": "05 is code-only, not a visual baseline."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/visual-library/originals/05-neural-bloom/main.js",
+            "exists": true,
+            "sha256": "e7c7b1550a1d7c545e75ead7d8e581114162654b27537cb0cad46d4c7ed3e77f",
+            "bytes": 31460,
+            "role": "SUPPORTING",
+            "note": "05 is code-only, not a visual baseline."
+          }
+        ],
+        "blockedReferenceIds": [
+          "visual-library:05-no-index"
+        ],
+        "note": "05 is code-only, not a visual baseline.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/legal/kx-private-vpn/privacy",
+        "pageFile": "src/app/legal/kx-private-vpn/privacy/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/login",
+        "pageFile": "src/app/login/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/10-authentication-arrival-chamber.png",
+            "exists": true,
+            "sha256": "ad991df47d00b7259b1129643b916266f79ff0fc4e09ea34b9663ef49e2cf5e6",
+            "bytes": 2141798,
+            "role": "PRIMARY",
+            "note": "No fake session or provider availability."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/auth/embacy-signin-reference.html",
+            "exists": true,
+            "sha256": "b12e9d7a60340ef5f87d732271989dd440db32dbea0908b0353501cd9eec3ab2",
+            "bytes": 24652,
+            "role": "SUPPORTING",
+            "note": "No fake session or provider availability."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "No fake session or provider availability.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/",
+        "pageFile": "src/app/page.tsx",
+        "status": "PROTECTED",
+        "configuredStatus": "PROTECTED",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/03-awaken-cinematic-experience.png",
+            "exists": true,
+            "sha256": "a480328da6e054a00eeba0434b5de940f89db541ebe8c302a51974bcdfcf3a09",
+            "bytes": 1885213,
+            "role": "SUPPORTING",
+            "note": "Preserve the current Home arrival and particle hero; owner reference is scoped to Awaken overlay."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Preserve the current Home arrival and particle hero; owner reference is scoped to Awaken overlay.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/products/[slug]",
+        "pageFile": "src/app/products/[slug]/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/06-product-explorer-live-experience.png",
+            "exists": true,
+            "sha256": "7846f948981c96b157e32e6ad90da493b71649f51f5e0d58d81e08ad08109f0d",
+            "bytes": 1707036,
+            "role": "PRIMARY",
+            "note": "No fake specs, prices or ratings."
+          }
+        ],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "No fake specs, prices or ratings.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/products",
+        "pageFile": "src/app/products/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/02-software-product-universe.png",
+            "exists": true,
+            "sha256": "bda8de2129bc9abd6773563435c87069e5a4cafec6e33316201de02f77870273",
+            "bytes": 1934264,
+            "role": "PRIMARY",
+            "note": "Product Cinematic V2 is protected."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/visual-library/originals/08-detailed-solar-system/index.html",
+            "exists": true,
+            "sha256": "4ab6a35f00aae17a4c1761856ccd8cc4b66815ded1d3b1b11e103204eef72a66",
+            "bytes": 511,
+            "role": "SUPPORTING",
+            "note": "Product Cinematic V2 is protected."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Product Cinematic V2 is protected.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/register",
+        "pageFile": "src/app/register/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/10-authentication-arrival-chamber.png",
+            "exists": true,
+            "sha256": "ad991df47d00b7259b1129643b916266f79ff0fc4e09ea34b9663ef49e2cf5e6",
+            "bytes": 2141798,
+            "role": "SUPPORTING",
+            "note": "Shared arrival chamber only; no dedicated registration composition."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Shared arrival chamber only; no dedicated registration composition.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/business",
+        "pageFile": "src/app/signal/business/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/claim",
+        "pageFile": "src/app/signal/claim/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/lookup",
+        "pageFile": "src/app/signal/lookup/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/my-number/activity",
+        "pageFile": "src/app/signal/my-number/activity/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/my-number/labels",
+        "pageFile": "src/app/signal/my-number/labels/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/my-number",
+        "pageFile": "src/app/signal/my-number/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/my-number/privacy",
+        "pageFile": "src/app/signal/my-number/privacy/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/my-number/reputation",
+        "pageFile": "src/app/signal/my-number/reputation/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal",
+        "pageFile": "src/app/signal/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/settings",
+        "pageFile": "src/app/signal/settings/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/signal/watchlist",
+        "pageFile": "src/app/signal/watchlist/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/software/kx-private-vpn",
+        "pageFile": "src/app/software/kx-private-vpn/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/software/kx-private-vpn/releases",
+        "pageFile": "src/app/software/kx-private-vpn/releases/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/solutions/[slug]",
+        "pageFile": "src/app/solutions/[slug]/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Parent composition only.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/solutions",
+        "pageFile": "src/app/solutions/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/05-solutions-mission-control.png",
+            "exists": true,
+            "sha256": "551d36cbaa3bbb09767de8f18e184d3b26c90cdb0bd2ad2ff74ad2e41e34e82e",
+            "bytes": 1663582,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/visual-library/originals/06-cinematic-organizational-handoff/index.html",
+            "exists": true,
+            "sha256": "ed4094ee6c648483f93268a887e94352c65edf36da3f8b8711db11e38f893941",
+            "bytes": 2684,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/visual-library/originals/09-landscape-editorial-process/index.html",
+            "exists": true,
+            "sha256": "935fff59caca3f191b2b1ba9d1bbe388fc475aed4bdeda589e752274c8f3eef7",
+            "bytes": 33345,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/store/admin",
+        "pageFile": "src/app/store/admin/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "No fake orders, payments or inventory.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/store",
+        "pageFile": "src/app/store/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "No fake products, prices, orders, payments or stock.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/support/kx-private-vpn",
+        "pageFile": "src/app/support/kx-private-vpn/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/update-password",
+        "pageFile": "src/app/update-password/page.tsx",
+        "status": "NO_REFERENCE",
+        "configuredStatus": "NO_REFERENCE",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/web/[slug]",
+        "pageFile": "src/app/web/[slug]/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": "Parent composition only.",
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/web",
+        "pageFile": "src/app/web/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-cosmic-expansion-20261124/01-web-systems-universe.png",
+            "exists": true,
+            "sha256": "d21dcec7b44bcb7495e22243a3341c0c74cb0cb78cd62e31969a4c6e0e759999",
+            "bytes": 1826059,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/visual-library/originals/09-landscape-editorial-process/index.html",
+            "exists": true,
+            "sha256": "935fff59caca3f191b2b1ba9d1bbe388fc475aed4bdeda589e752274c8f3eef7",
+            "bytes": 33345,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress/blocks",
+        "pageFile": "src/app/wordpress/blocks/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/approved/store-20261123/04-starter-sites-blocks.png",
+            "exists": true,
+            "sha256": "861dd3993694eec967fc08b1a00bd12d91ef74fd9cae97b48913055bcc7898d1",
+            "bytes": 2150363,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress",
+        "pageFile": "src/app/wordpress/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/approved/store-20261123/01-arrival-experience.png",
+            "exists": true,
+            "sha256": "44465e769c495818838c35a3c159e6bc0f2783224c2cc51d2f8356d9a51fa0ff",
+            "bytes": 2341224,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio Dashboard-9.png",
+            "exists": true,
+            "sha256": "d4c9d12c8bd49d4469630e034c47a19e6c143d2d0002f697a8a19677f3b26bc2",
+            "bytes": 1917255,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/approved/store-20261123/11-wordpress-studio.png",
+            "exists": true,
+            "sha256": "a59912d59f394a8d2a6a0182da80639feb7cce62197d5fd660793f8ea3297a33",
+            "bytes": 2058337,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/approved/store-20261123/02-site-identity-setup.png",
+            "exists": true,
+            "sha256": "49431c1545a18306abb7a2727cfe5e858dd1fa6bcb6bbcda1239f5e7f37696ea",
+            "bytes": 2056598,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress/patterns",
+        "pageFile": "src/app/wordpress/patterns/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_21 PM-2.png",
+            "exists": true,
+            "sha256": "e93bda0d7b66f06755c3df9389a67260f6d5d8d02333833d3544659eb0cc0d17",
+            "bytes": 1894180,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/approved/store-20261123/07-visual-website-composer.png",
+            "exists": true,
+            "sha256": "4b54c8c9281faaebc0717301aadf0acbbeffd9bbbecdbf9fe1ce7f4c70b6a89b",
+            "bytes": 1962297,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress/plugins",
+        "pageFile": "src/app/wordpress/plugins/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX WordPress Plugin Hub-10.png",
+            "exists": true,
+            "sha256": "d07cb7af352581f7fa112ed84023922fb91015dca8175dc1725450192312785d",
+            "bytes": 2006527,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/approved/store-20261123/05-plugin-intelligence.png",
+            "exists": true,
+            "sha256": "5c63132be1fc1ef99eca707c3cace284ce825ac9cea1fc33047035ae9018e74d",
+            "bytes": 2170865,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress/solutions",
+        "pageFile": "src/app/wordpress/solutions/page.tsx",
+        "status": "SUPPORTING_ONLY",
+        "configuredStatus": "SUPPORTING_ONLY",
+        "redirectTo": null,
+        "primary": [],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/approved/store-20261123/08-hosting-infrastructure.png",
+            "exists": true,
+            "sha256": "07a90c0e5a3752ea33dfbd972c3aaaf2087b835b61d6b68a8f96583ef4a2f0e4",
+            "bytes": 2151053,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/approved/store-20261123/10-operations-command-center.png",
+            "exists": true,
+            "sha256": "5e16cc7b1b13a96425c2c0351748145b68b0a8ec0dd13d190cc132ce26eff12f",
+            "bytes": 3427277,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress/starter-sites",
+        "pageFile": "src/app/wordpress/starter-sites/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/approved/store-20261123/04-starter-sites-blocks.png",
+            "exists": true,
+            "sha256": "861dd3993694eec967fc08b1a00bd12d91ef74fd9cae97b48913055bcc7898d1",
+            "bytes": 2150363,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/wordpress/themes",
+        "pageFile": "src/app/wordpress/themes/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Neon WordPress Marketplace-5.png",
+            "exists": true,
+            "sha256": "cb2322702345a07ccefad7a685c6d32ffbd8640e9dfa02bc1aca6ef12df5bb94",
+            "bytes": 2073807,
+            "role": "PRIMARY",
+            "note": null
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/owner-curation-20261124/originals/KNOUX Neon WordPress Marketplace-6.png",
+            "exists": true,
+            "sha256": "a7331aad9285392749a6f49427340206c50a243d2283cae770744be417777c5b",
+            "bytes": 2118481,
+            "role": "SUPPORTING",
+            "note": null
+          },
+          {
+            "path": "references/approved/store-20261123/03-theme-explorer.png",
+            "exists": true,
+            "sha256": "ab75034f315c3d316b62a1cc709b496e9f3811b968fbb6653e4571e8cb1d0031",
+            "bytes": 3037554,
+            "role": "SUPPORTING",
+            "note": null
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": null,
+        "implementationParity": "NOT_ASSESSED"
+      },
+      {
+        "route": "/work",
+        "pageFile": "src/app/work/page.tsx",
+        "status": "REFERENCE_BACKED",
+        "configuredStatus": "REFERENCE_BACKED",
+        "redirectTo": null,
+        "primary": [
+          {
+            "path": "references/visual-library/originals/03-marlow-vance-digital-marketer/index.html",
+            "exists": true,
+            "sha256": "1c42c8b2f8370278770d90ff21428e9d0a19c7da4bda8892eca9a0502d7ef703",
+            "bytes": 26730,
+            "role": "PRIMARY",
+            "note": "Render interactive mechanics; no fake clients or metrics."
+          }
+        ],
+        "variants": [],
+        "supporting": [
+          {
+            "path": "references/visual-library/originals/16-cinematic-3d-scroll-experience/index.html",
+            "exists": true,
+            "sha256": "e320ce739382b96d8c13ae3e7aba1f1f05698f38674a56da82e0f79121a0c8cf",
+            "bytes": 32441,
+            "role": "SUPPORTING",
+            "note": "Render interactive mechanics; no fake clients or metrics."
+          }
+        ],
+        "blockedReferenceIds": [],
+        "note": "Render interactive mechanics; no fake clients or metrics.",
+        "implementationParity": "NOT_ASSESSED"
+      }
+    ]
+  },
+  "routeStatusCounts": {
+    "REFERENCE_BACKED": 25,
+    "SUPPORTING_ONLY": 8,
+    "NO_REFERENCE": 37,
+    "PROTECTED": 2,
+    "BLOCKED_REFERENCE_MISSING": 6,
+    "REDIRECT": 2
+  },
+  "referencePacks": [
+    {
+      "name": "approved-store-20261123",
+      "manifestPath": "references/approved/store-20261123/manifest.json",
+      "declared": 13,
+      "hashMatches": 13,
+      "missing": 0,
+      "mismatches": 0,
+      "files": [
+        {
+          "path": "references/approved/store-20261123/01-arrival-experience.png",
+          "exists": true,
+          "sha256": "44465e769c495818838c35a3c159e6bc0f2783224c2cc51d2f8356d9a51fa0ff",
+          "bytes": 2341224,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "44465e769c495818838c35a3c159e6bc0f2783224c2cc51d2f8356d9a51fa0ff",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/02-site-identity-setup.png",
+          "exists": true,
+          "sha256": "49431c1545a18306abb7a2727cfe5e858dd1fa6bcb6bbcda1239f5e7f37696ea",
+          "bytes": 2056598,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "49431c1545a18306abb7a2727cfe5e858dd1fa6bcb6bbcda1239f5e7f37696ea",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/03-theme-explorer.png",
+          "exists": true,
+          "sha256": "ab75034f315c3d316b62a1cc709b496e9f3811b968fbb6653e4571e8cb1d0031",
+          "bytes": 3037554,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "ab75034f315c3d316b62a1cc709b496e9f3811b968fbb6653e4571e8cb1d0031",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/04-starter-sites-blocks.png",
+          "exists": true,
+          "sha256": "861dd3993694eec967fc08b1a00bd12d91ef74fd9cae97b48913055bcc7898d1",
+          "bytes": 2150363,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "861dd3993694eec967fc08b1a00bd12d91ef74fd9cae97b48913055bcc7898d1",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/05-plugin-intelligence.png",
+          "exists": true,
+          "sha256": "5c63132be1fc1ef99eca707c3cace284ce825ac9cea1fc33047035ae9018e74d",
+          "bytes": 2170865,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "5c63132be1fc1ef99eca707c3cace284ce825ac9cea1fc33047035ae9018e74d",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/06-domain-intelligence.png",
+          "exists": true,
+          "sha256": "f137fbad0e5d3c19baca64d5b77a1a27661cae6c7ebe55c5f31ae112f1ec4d23",
+          "bytes": 2059412,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "f137fbad0e5d3c19baca64d5b77a1a27661cae6c7ebe55c5f31ae112f1ec4d23",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/07-visual-website-composer.png",
+          "exists": true,
+          "sha256": "4b54c8c9281faaebc0717301aadf0acbbeffd9bbbecdbf9fe1ce7f4c70b6a89b",
+          "bytes": 1962297,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "4b54c8c9281faaebc0717301aadf0acbbeffd9bbbecdbf9fe1ce7f4c70b6a89b",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/08-hosting-infrastructure.png",
+          "exists": true,
+          "sha256": "07a90c0e5a3752ea33dfbd972c3aaaf2087b835b61d6b68a8f96583ef4a2f0e4",
+          "bytes": 2151053,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "07a90c0e5a3752ea33dfbd972c3aaaf2087b835b61d6b68a8f96583ef4a2f0e4",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/09-build-deployment.png",
+          "exists": true,
+          "sha256": "79076ff1232d724a89e2b5833cccc5e249463746d424f01c6b672b52a7d9b434",
+          "bytes": 3102845,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "79076ff1232d724a89e2b5833cccc5e249463746d424f01c6b672b52a7d9b434",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/10-operations-command-center.png",
+          "exists": true,
+          "sha256": "5e16cc7b1b13a96425c2c0351748145b68b0a8ec0dd13d190cc132ce26eff12f",
+          "bytes": 3427277,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "5e16cc7b1b13a96425c2c0351748145b68b0a8ec0dd13d190cc132ce26eff12f",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/11-wordpress-studio.png",
+          "exists": true,
+          "sha256": "a59912d59f394a8d2a6a0182da80639feb7cce62197d5fd660793f8ea3297a33",
+          "bytes": 2058337,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "a59912d59f394a8d2a6a0182da80639feb7cce62197d5fd660793f8ea3297a33",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/12-live-responsive-canvas.png",
+          "exists": true,
+          "sha256": "91d5d36294bffcd61e11ff4e5c7686e96d4db6e1e4a6fd75b5e3217b3fff01ce",
+          "bytes": 1966976,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "91d5d36294bffcd61e11ff4e5c7686e96d4db6e1e4a6fd75b5e3217b3fff01ce",
+          "hashMatches": true
+        },
+        {
+          "path": "references/approved/store-20261123/13-build-hub.png",
+          "exists": true,
+          "sha256": "ac47afc82545484f30b9e6766f67231c18e5db7502253764107c6794261068e8",
+          "bytes": 2051367,
+          "role": "PACK_REFERENCE",
+          "note": "approved-store-20261123",
+          "expectedSha256": "ac47afc82545484f30b9e6766f67231c18e5db7502253764107c6794261068e8",
+          "hashMatches": true
+        }
+      ]
+    },
+    {
+      "name": "owner-cosmic-expansion-20261124",
+      "manifestPath": "references/owner-cosmic-expansion-20261124/manifest.json",
+      "declared": 10,
+      "hashMatches": 10,
+      "missing": 0,
+      "mismatches": 0,
+      "files": [
+        {
+          "path": "references/owner-cosmic-expansion-20261124/01-web-systems-universe.png",
+          "exists": true,
+          "sha256": "d21dcec7b44bcb7495e22243a3341c0c74cb0cb78cd62e31969a4c6e0e759999",
+          "bytes": 1826059,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "d21dcec7b44bcb7495e22243a3341c0c74cb0cb78cd62e31969a4c6e0e759999",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/02-software-product-universe.png",
+          "exists": true,
+          "sha256": "bda8de2129bc9abd6773563435c87069e5a4cafec6e33316201de02f77870273",
+          "bytes": 1934264,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "bda8de2129bc9abd6773563435c87069e5a4cafec6e33316201de02f77870273",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/03-awaken-cinematic-experience.png",
+          "exists": true,
+          "sha256": "a480328da6e054a00eeba0434b5de940f89db541ebe8c302a51974bcdfcf3a09",
+          "bytes": 1885213,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "a480328da6e054a00eeba0434b5de940f89db541ebe8c302a51974bcdfcf3a09",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/04-eight-wings-constellation.png",
+          "exists": true,
+          "sha256": "f697728a1d019fe4bdd70109282fb7a37d4eae51ad33ec2ed688b3ae50c2c397",
+          "bytes": 1842742,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "f697728a1d019fe4bdd70109282fb7a37d4eae51ad33ec2ed688b3ae50c2c397",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/05-solutions-mission-control.png",
+          "exists": true,
+          "sha256": "551d36cbaa3bbb09767de8f18e184d3b26c90cdb0bd2ad2ff74ad2e41e34e82e",
+          "bytes": 1663582,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "551d36cbaa3bbb09767de8f18e184d3b26c90cdb0bd2ad2ff74ad2e41e34e82e",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/06-product-explorer-live-experience.png",
+          "exists": true,
+          "sha256": "7846f948981c96b157e32e6ad90da493b71649f51f5e0d58d81e08ad08109f0d",
+          "bytes": 1707036,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "7846f948981c96b157e32e6ad90da493b71649f51f5e0d58d81e08ad08109f0d",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/07-founder-signature-experience.png",
+          "exists": true,
+          "sha256": "4f62d90a746c720868a496d17da9edefbc95e805eaf3d0f11e8831aa0108c693",
+          "bytes": 1837838,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "4f62d90a746c720868a496d17da9edefbc95e805eaf3d0f11e8831aa0108c693",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/08-origin-room-cinematic.png",
+          "exists": true,
+          "sha256": "9bf3c7b0c20458dbd0d46b21a009f5bd1ce54e9b5d2ebe9caa7b0cb1bcf19744",
+          "bytes": 2100309,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "9bf3c7b0c20458dbd0d46b21a009f5bd1ce54e9b5d2ebe9caa7b0cb1bcf19744",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/09-origin-room-inspection-active.png",
+          "exists": true,
+          "sha256": "28319699b859c2f1aa5209a04e3848b7dc43cd595149b0bb1dd2e98949928484",
+          "bytes": 1766233,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "28319699b859c2f1aa5209a04e3848b7dc43cd595149b0bb1dd2e98949928484",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-cosmic-expansion-20261124/10-authentication-arrival-chamber.png",
+          "exists": true,
+          "sha256": "ad991df47d00b7259b1129643b916266f79ff0fc4e09ea34b9663ef49e2cf5e6",
+          "bytes": 2141798,
+          "role": "PACK_REFERENCE",
+          "note": "owner-cosmic-expansion-20261124",
+          "expectedSha256": "ad991df47d00b7259b1129643b916266f79ff0fc4e09ea34b9663ef49e2cf5e6",
+          "hashMatches": true
+        }
+      ]
+    },
+    {
+      "name": "nsis",
+      "manifestPath": "references/nsis/manifest.json",
+      "declared": 10,
+      "hashMatches": 10,
+      "missing": 0,
+      "mismatches": 0,
+      "files": [
+        {
+          "path": "references/nsis/originals/82226.png",
+          "exists": true,
+          "sha256": "0c73fbc106682d29e4584826e70d5c397e7269b92e4a5c0fa8818a4843c67f52",
+          "bytes": 235008,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "0c73fbc106682d29e4584826e70d5c397e7269b92e4a5c0fa8818a4843c67f52",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82231.png",
+          "exists": true,
+          "sha256": "b3f2df52736f09bedba0777d63fd8fc8ba74d2dcd661b3e11a0c957278678e21",
+          "bytes": 207590,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "b3f2df52736f09bedba0777d63fd8fc8ba74d2dcd661b3e11a0c957278678e21",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82230.png",
+          "exists": true,
+          "sha256": "fac946643d87ede492fffbefe5da9b2ddf626ab21160fa4011b4f690686edd88",
+          "bytes": 82205,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "fac946643d87ede492fffbefe5da9b2ddf626ab21160fa4011b4f690686edd88",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82229.png",
+          "exists": true,
+          "sha256": "fa311b0de585947cfd0c40d452bc7f04a8a96cc6bc96eb2224de68f060a7a1c8",
+          "bytes": 133328,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "fa311b0de585947cfd0c40d452bc7f04a8a96cc6bc96eb2224de68f060a7a1c8",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82228.png",
+          "exists": true,
+          "sha256": "a898ac414f24af96258326a1f070bbf16e5bdbbaeb9e4c31ab26afaa5127b946",
+          "bytes": 241967,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "a898ac414f24af96258326a1f070bbf16e5bdbbaeb9e4c31ab26afaa5127b946",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82227.png",
+          "exists": true,
+          "sha256": "22d928d01c960389f0231ffe8d1584dfe7c9f69ac373a66c4b5c1215d925e585",
+          "bytes": 263079,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "22d928d01c960389f0231ffe8d1584dfe7c9f69ac373a66c4b5c1215d925e585",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82234.png",
+          "exists": true,
+          "sha256": "6dd2600c4e45dc8123ed12b1ceac1981ac9bf9ec4d00cdcbc50b11e9a6ba4726",
+          "bytes": 267626,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "6dd2600c4e45dc8123ed12b1ceac1981ac9bf9ec4d00cdcbc50b11e9a6ba4726",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82235.png",
+          "exists": true,
+          "sha256": "24b57752ce2abbe3c5aa7c903cd43f307d60899b0180ee31e9ec13671afe2140",
+          "bytes": 119914,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "24b57752ce2abbe3c5aa7c903cd43f307d60899b0180ee31e9ec13671afe2140",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82236.png",
+          "exists": true,
+          "sha256": "899b12c1c26eb5af58324d7e218795c8f395c5164639103cb15c2c34cfa7b058",
+          "bytes": 203435,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "899b12c1c26eb5af58324d7e218795c8f395c5164639103cb15c2c34cfa7b058",
+          "hashMatches": true
+        },
+        {
+          "path": "references/nsis/originals/82232.png",
+          "exists": true,
+          "sha256": "c0e0b3c60aa754525387e3fc52a30827bb0c4a8238dc4400c9a3ab02751aa6e7",
+          "bytes": 176145,
+          "role": "PACK_REFERENCE",
+          "note": "nsis",
+          "expectedSha256": "c0e0b3c60aa754525387e3fc52a30827bb0c4a8238dc4400c9a3ab02751aa6e7",
+          "hashMatches": true
+        }
+      ]
+    },
+    {
+      "name": "owner-curation-20261124",
+      "manifestPath": "references/owner-curation-20261124/originals/import-manifest.json",
+      "declared": 29,
+      "hashMatches": 29,
+      "missing": 0,
+      "mismatches": 0,
+      "files": [
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_20 PM-1.png",
+          "exists": true,
+          "sha256": "f41c7ddf404bcb85a13efc3b6d82f0860b2e992b04ac2b93525540cf48bfb98c",
+          "bytes": 1835288,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "f41c7ddf404bcb85a13efc3b6d82f0860b2e992b04ac2b93525540cf48bfb98c",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_21 PM-2.png",
+          "exists": true,
+          "sha256": "e93bda0d7b66f06755c3df9389a67260f6d5d8d02333833d3544659eb0cc0d17",
+          "bytes": 1894180,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "e93bda0d7b66f06755c3df9389a67260f6d5d8d02333833d3544659eb0cc0d17",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_22 PM-3.png",
+          "exists": true,
+          "sha256": "64ab72d87b635329eb9d65f98f027a905a5ae37f18bf861183f080059c584340",
+          "bytes": 1877653,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "64ab72d87b635329eb9d65f98f027a905a5ae37f18bf861183f080059c584340",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_23 PM-4.png",
+          "exists": true,
+          "sha256": "9289aef85e101c87d14e1a3895df4f06687243133222f62ed3efc5f0198627e0",
+          "bytes": 1952906,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "9289aef85e101c87d14e1a3895df4f06687243133222f62ed3efc5f0198627e0",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_25 PM-5.png",
+          "exists": true,
+          "sha256": "107465e84adc7eb8d6da0faaf4ab43626348bba56841f8056961fc40f77c4cab",
+          "bytes": 1889884,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "107465e84adc7eb8d6da0faaf4ab43626348bba56841f8056961fc40f77c4cab",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_26 PM-6.png",
+          "exists": true,
+          "sha256": "d14221a4007694d9cf82f44e4573baad22ca3824622855ff5824812abc219073",
+          "bytes": 1945676,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "d14221a4007694d9cf82f44e4573baad22ca3824622855ff5824812abc219073",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_27 PM-7.png",
+          "exists": true,
+          "sha256": "c113f23b316abc0cc81a1331fa39352aa8109822b546b3b412630ff993ec42b6",
+          "bytes": 1915076,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "c113f23b316abc0cc81a1331fa39352aa8109822b546b3b412630ff993ec42b6",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_28 PM-8.png",
+          "exists": true,
+          "sha256": "e50a3934ca5eea92165a1608522b56fc0e02a694edf89eeab02e9256971ea2d1",
+          "bytes": 1892600,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "e50a3934ca5eea92165a1608522b56fc0e02a694edf89eeab02e9256971ea2d1",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_29 PM-9.png",
+          "exists": true,
+          "sha256": "7ef9c26731284a0fe034dcc7ca9ac474965dd5eab597a88d89f9916d91e29c1d",
+          "bytes": 1909821,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "7ef9c26731284a0fe034dcc7ca9ac474965dd5eab597a88d89f9916d91e29c1d",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_31 PM-10.png",
+          "exists": true,
+          "sha256": "02fb8195ef04ef2385ded329b961ebc108e9985b472903bf34386de6bd7064dd",
+          "bytes": 2107339,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "02fb8195ef04ef2385ded329b961ebc108e9985b472903bf34386de6bd7064dd",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Build Command Stage-13.png",
+          "exists": true,
+          "sha256": "80f865920fd0bb8936c9976a5227a8738071267a7d8998e55a87b7b003685057",
+          "bytes": 2270797,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "80f865920fd0bb8936c9976a5227a8738071267a7d8998e55a87b7b003685057",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Build Cosmic AI Workspace-15.png",
+          "exists": true,
+          "sha256": "1316be77894657b4140f8503824a98fba05c7c806d549082ef38d7c09966d660",
+          "bytes": 2104726,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "1316be77894657b4140f8503824a98fba05c7c806d549082ef38d7c09966d660",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Build Neon AI Workspace-8.png",
+          "exists": true,
+          "sha256": "2913abe3c8abe22b76ca35e9244a7216e19e17e884f07a0db3043a68f74859eb",
+          "bytes": 2029318,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "2913abe3c8abe22b76ca35e9244a7216e19e17e884f07a0db3043a68f74859eb",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Cosmic Provider Router-16.png",
+          "exists": true,
+          "sha256": "a22306ce535eb06c96d584cfa91062e92ca2f1393d5b7aa478ac79761aef61e2",
+          "bytes": 2051992,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "a22306ce535eb06c96d584cfa91062e92ca2f1393d5b7aa478ac79761aef61e2",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Growth Arabic Campaign Dashboard-11.png",
+          "exists": true,
+          "sha256": "0f713ff4499647a552c53300590534548c5a7a547a16db7eb531fcadaa4c1fa5",
+          "bytes": 1975203,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "0f713ff4499647a552c53300590534548c5a7a547a16db7eb531fcadaa4c1fa5",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-12.png",
+          "exists": true,
+          "sha256": "98c6d5b40d87bbb107338cb7c1439789d542de2eeb32012053838ffc161a0022",
+          "bytes": 2007663,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "98c6d5b40d87bbb107338cb7c1439789d542de2eeb32012053838ffc161a0022",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-14.png",
+          "exists": true,
+          "sha256": "4ed5a3d352e47d7a29c90b58d50a14927e08e6dafa0e3a61d5d8430f8723b65c",
+          "bytes": 1915760,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "4ed5a3d352e47d7a29c90b58d50a14927e08e6dafa0e3a61d5d8430f8723b65c",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Growth Client Studio Dashboard.png",
+          "exists": true,
+          "sha256": "1fa023d63d34be41aef9c00b84ee808e3f9316d61978c01f077d17b8da13641d",
+          "bytes": 1864210,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "1fa023d63d34be41aef9c00b84ee808e3f9316d61978c01f077d17b8da13641d",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Neon WordPress Marketplace-5.png",
+          "exists": true,
+          "sha256": "cb2322702345a07ccefad7a685c6d32ffbd8640e9dfa02bc1aca6ef12df5bb94",
+          "bytes": 2073807,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "cb2322702345a07ccefad7a685c6d32ffbd8640e9dfa02bc1aca6ef12df5bb94",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX Neon WordPress Marketplace-6.png",
+          "exists": true,
+          "sha256": "a7331aad9285392749a6f49427340206c50a243d2283cae770744be417777c5b",
+          "bytes": 2118481,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "a7331aad9285392749a6f49427340206c50a243d2283cae770744be417777c5b",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX One Platform Command Hub-7.png",
+          "exists": true,
+          "sha256": "cc7e252387eb221cffdd689ceb389e7262a41d1a2b156129b97f949cf279e3ec",
+          "bytes": 2298550,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "cc7e252387eb221cffdd689ceb389e7262a41d1a2b156129b97f949cf279e3ec",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX WordPress Plugin Hub-10.png",
+          "exists": true,
+          "sha256": "d07cb7af352581f7fa112ed84023922fb91015dca8175dc1725450192312785d",
+          "bytes": 2006527,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "d07cb7af352581f7fa112ed84023922fb91015dca8175dc1725450192312785d",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio Dashboard-9.png",
+          "exists": true,
+          "sha256": "d4c9d12c8bd49d4469630e034c47a19e6c143d2d0002f697a8a19677f3b26bc2",
+          "bytes": 1917255,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "d4c9d12c8bd49d4469630e034c47a19e6c143d2d0002f697a8a19677f3b26bc2",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio in Cosmic UI-4.png",
+          "exists": true,
+          "sha256": "0a8d2c5f172532189d43ae5eb141b6ecd9304c605ad528d33b2e24e247495df3",
+          "bytes": 2084494,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "0a8d2c5f172532189d43ae5eb141b6ecd9304c605ad528d33b2e24e247495df3",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio in Space-2.png",
+          "exists": true,
+          "sha256": "2fec2ebdad58918f76761f80bfdd4b863f0f0e3951573ae8179c4890289b1b13",
+          "bytes": 2296669,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "2fec2ebdad58918f76761f80bfdd4b863f0f0e3951573ae8179c4890289b1b13",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio_ Neon Arabic Workspace-1.png",
+          "exists": true,
+          "sha256": "e3a245e427ba2ec83250edfbaef842f66ded63a980be22c8bb476d7325c08457",
+          "bytes": 2335956,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "e3a245e427ba2ec83250edfbaef842f66ded63a980be22c8bb476d7325c08457",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio_ Neon Cosmic UI-3.png",
+          "exists": true,
+          "sha256": "d47032d2be124ec6fbcae73bf4d6868803345cf892a5a25593347fc8a142c781",
+          "bytes": 2327435,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "d47032d2be124ec6fbcae73bf4d6868803345cf892a5a25593347fc8a142c781",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/knoux_provider_constellation_dashboard.png",
+          "exists": true,
+          "sha256": "40f92e09b1f176c5a732b32e690d663262272f5f6747a1829af11b2b6a89ff38",
+          "bytes": 2105549,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "40f92e09b1f176c5a732b32e690d663262272f5f6747a1829af11b2b6a89ff38",
+          "hashMatches": true
+        },
+        {
+          "path": "references/owner-curation-20261124/originals/knoux_provider_intelligence_dashboard.png",
+          "exists": true,
+          "sha256": "c970c41d0b459147bc6f6947144f36dcabdb8ae81d7433020d0c91a4aa5d081d",
+          "bytes": 2195677,
+          "role": "PACK_REFERENCE",
+          "note": "owner-curation-20261124",
+          "expectedSha256": "c970c41d0b459147bc6f6947144f36dcabdb8ae81d7433020d0c91a4aa5d081d",
+          "hashMatches": true
+        }
+      ]
+    }
+  ],
+  "buildV3": {
+    "indexedImageCount": 32,
+    "actualPngCount": 22,
+    "actualFiles": [
+      {
+        "path": "references/build V3/Agent Intelligence Control Dashboard-8.png",
+        "exists": true,
+        "sha256": "702442f08ced643a2553cf400ce78e7a12c0cf130f0576b775dde53ac30f7e28",
+        "bytes": 1753980,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX AI App Generation Dashboard-5.png",
+        "exists": true,
+        "sha256": "ad955cb6db718f27ae4ee3430f5c16dcff42235f6f0bff0e80494e7577aae043",
+        "bytes": 2041960,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX AI Application Build Workspace-1.png",
+        "exists": true,
+        "sha256": "85b8bab0b4715cc2ec0b90276fe08043d14a30ed0138bafec0a6126dc24e81d6",
+        "bytes": 1764799,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX AI Build Generation Dashboard-6.png",
+        "exists": true,
+        "sha256": "6ffdaf9e46cddeab7edbeff8f77bb4bfd7defa9a2b3b1b5a3a4c13b9b481a102",
+        "bytes": 1855947,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX AI Cosmic Build Dashboard-2.png",
+        "exists": true,
+        "sha256": "281daf6d8f4e54da4691b2deef5c52a5a7598c454429ea4e0c96c128bb0db442",
+        "bytes": 1859426,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Build Agent Intelligence Control-7.png",
+        "exists": true,
+        "sha256": "d69a21e64f56f401bb4a9880c8584f97653bad66a5797954e9ee7ffd75df6765",
+        "bytes": 1769366,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Build Deep Generation Profile-9.png",
+        "exists": true,
+        "sha256": "ddbfae3f80f19dfe56b9351ac07ef7b8cbd7bf1f77d8c1ba0217b2ec20f46713",
+        "bytes": 1748668,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Build Model Orbit Selector-6.png",
+        "exists": true,
+        "sha256": "a1767d1570f015f3ca0bd20e5fb510af02e4cb55c16e0bc09b18d8afb91db66f",
+        "bytes": 1672648,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Build_ Cosmic Model Orbit-5.png",
+        "exists": true,
+        "sha256": "3c4410884eb8bfc7410ef78bd6c740d7230fb9c1ad3f167fe2e235453ca8cead",
+        "bytes": 1803241,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Code Constellation Dashboard-4.png",
+        "exists": true,
+        "sha256": "c78c6ba09402f000c51f8bb3e2c0466c968f6050551580bbeca88dbe97bc4bd5",
+        "bytes": 1800826,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Code Constellation Workspace-3.png",
+        "exists": true,
+        "sha256": "a0aa9c7fa5bda20f0529fa5e52426ab94c4438862e496cca9f40c9ad5ec0a468",
+        "bytes": 1713531,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Dual-Universe Generation Dashboard-1.png",
+        "exists": true,
+        "sha256": "7bf743b6af074355920d229e6f1ea3b6246d0d1430b60e99a06ed6efe5f3cbdb",
+        "bytes": 1888169,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Dual-Universe Generation Dashboard-2.png",
+        "exists": true,
+        "sha256": "80d5a317d8da84fb6e2b740a04ecdcbc62dec079342bcd85f00b75c07bb224a2",
+        "bytes": 1876779,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Generation Workspace-4.png",
+        "exists": true,
+        "sha256": "46c1235f1d8714ec59f7d8048331893213ff2727c7708369a04f5dfab5eafabd",
+        "bytes": 1864328,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOUX Live Build Orchestration-10.png",
+        "exists": true,
+        "sha256": "a88dcf0be7ecf5bedfe286b3ed10a7fe098a9665c1f0ec6885b3fe0e1a1aa136",
+        "bytes": 1878329,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOuX AI App Generation Workspace-10.png",
+        "exists": true,
+        "sha256": "58a77ba9434bbcb7313aa185c2a45d9a4ecea192e92834fc1928aa5e3c4aba9e",
+        "bytes": 1811188,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOuX AI App Generation Workspace.png",
+        "exists": true,
+        "sha256": "58a77ba9434bbcb7313aa185c2a45d9a4ecea192e92834fc1928aa5e3c4aba9e",
+        "bytes": 1811188,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOuX AI Build & Generate Dashboard-7.png",
+        "exists": true,
+        "sha256": "188b52b1ebe4e0e38ec0e91a484ae9747d5c85c1130744731cf675cbca2bbf14",
+        "bytes": 1836794,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOuX AI Build Workspace-8.png",
+        "exists": true,
+        "sha256": "b27a0b4d408e3d7be15923ec32a30285058083b265bffa7aad4c3db96c03b983",
+        "bytes": 1771197,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOuX AI Build Workspace-9.png",
+        "exists": true,
+        "sha256": "2d21b07092ea16cb65e31a1e7f171ca59d7c44284a52e160e5ec9d50fe7b00ff",
+        "bytes": 1799949,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/KNOuX AI Build Workspace.png",
+        "exists": true,
+        "sha256": "b27a0b4d408e3d7be15923ec32a30285058083b265bffa7aad4c3db96c03b983",
+        "bytes": 1771197,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      },
+      {
+        "path": "references/build V3/Neon KNOUX App Generation Dashboard-3.png",
+        "exists": true,
+        "sha256": "577a2e6783f5fedd1a00cf9a38085e31b026785b36df6715c5d3f89121a453f8",
+        "bytes": 1795389,
+        "role": "BUILD_V3_REFERENCE",
+        "note": null
+      }
+    ],
+    "missingIndexedEntries": [
+      {
+        "id": "01",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_02 م-1.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "02",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_07 م-2.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "03",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_09 م-3.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "04",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_13 م-4.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "05",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_16 م-5.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "06",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_18 م-6.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "07",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_21 م-7.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "08",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_24 م-8.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "09",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_26 م-9.png",
+        "exactFilePresent": false
+      },
+      {
+        "id": "10",
+        "indexedFilename": "صورة ChatGPT 17 نوفمبر 2026، 11_43_28 م-10.png",
+        "exactFilePresent": false
+      }
+    ]
+  },
+  "buildSupportingPack": {
+    "declared": 30,
+    "presentBySha256": 7,
+    "missingBySha256": 23,
+    "entries": [
+      {
+        "original": "REFERENCES/01_CORE/01_One_Platform.png",
+        "expectedSha256": "a5b926ca81cdc0e22106efa670a6b0bc64935aacaf5f564f11c33b79d3b1e1cf",
+        "target": "/build/platform",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/01_CORE/02_Universal_Provider_Engine.png",
+        "expectedSha256": "464d37225c56a7d2e9031088d426c49402dcdd38be3e0a14c70dbcd07240473a",
+        "target": "/build/providers",
+        "decision": "MERGE",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/01_CORE/03_Arrival_Experience.png",
+        "expectedSha256": "44465e769c495818838c35a3c159e6bc0f2783224c2cc51d2f8356d9a51fa0ff",
+        "target": "/wordpress",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/approved/store-20261123/01-arrival-experience.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/01_CORE/04_Code_Build_Preview.png",
+        "expectedSha256": "a7e5cd616abdb028bc6440768d0930a4a095afc94a235b8cf0b824997da3f195",
+        "target": "/build#workspace",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/02_BUILD_WORKSPACE/01_Build_Workspace_Real_UI.png",
+        "expectedSha256": "de7d18d895e7bf0645ac2555df7756bdfd08ba8498a064de8305ad5a7ecd3cf3",
+        "target": "/build#workspace",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/02_BUILD_WORKSPACE/02_Build_With_Knoux.png",
+        "expectedSha256": "3c4410884eb8bfc7410ef78bd6c740d7230fb9c1ad3f167fe2e235453ca8cead",
+        "target": "/build#workspace",
+        "decision": "MERGE",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/build V3/KNOUX Build_ Cosmic Model Orbit-5.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/02_BUILD_WORKSPACE/03_Code_Constellation.png",
+        "expectedSha256": "c78c6ba09402f000c51f8bb3e2c0466c968f6050551580bbeca88dbe97bc4bd5",
+        "target": "/build#workspace (Code)",
+        "decision": "KEEP",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/build V3/KNOUX Code Constellation Dashboard-4.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/02_BUILD_WORKSPACE/04_AI_Command_Center.png",
+        "expectedSha256": "ee4a616df5c3e6fc7d086516a5f68a780202ebd32e5de0b2bfae60402d47a90e",
+        "target": "/build/ai/router",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/02_BUILD_WORKSPACE/05_Generate_Application.png",
+        "expectedSha256": "85b8bab0b4715cc2ec0b90276fe08043d14a30ed0138bafec0a6126dc24e81d6",
+        "target": "/build#workspace (Preview)",
+        "decision": "KEEP",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/build V3/KNOUX AI Application Build Workspace-1.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/02_BUILD_WORKSPACE/06_Code_Constellation_Alternate.png",
+        "expectedSha256": "a0aa9c7fa5bda20f0529fa5e52426ab94c4438862e496cca9f40c9ad5ec0a468",
+        "target": "/build#workspace (Code)",
+        "decision": "MERGE",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/build V3/KNOUX Code Constellation Workspace-3.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/03_PROVIDERS_MODELS/01_Provider_Engine.png",
+        "expectedSha256": "5254d439512adb2ac2b19273d61a38c271d896702467cc0eef88c9a5f70ba8e0",
+        "target": "/build/providers",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/03_PROVIDERS_MODELS/02_Provider_Management_Real_UI.png",
+        "expectedSha256": "fbeaa16a09af0d871c4b9d994bbb9c4e6d92d39fff6601cacdc81a795ff8634b",
+        "target": "/build/providers (Credentials)",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/03_PROVIDERS_MODELS/03_Model_Discovery_Real_UI.png",
+        "expectedSha256": "6cf53d3c531ce238ef9047812943b18e9fdcb962ea02bc6f15a914dc5c3b1736",
+        "target": "/build/ai/models",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/03_PROVIDERS_MODELS/04_Model_Router.png",
+        "expectedSha256": "ee4a616df5c3e6fc7d086516a5f68a780202ebd32e5de0b2bfae60402d47a90e",
+        "target": "/build/ai/router",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/03_PROVIDERS_MODELS/05_Provider_Setup_Real_UI.png",
+        "expectedSha256": "729048faf3c2185e30d810ea1fba65a8e7e511cda205f3ca58a3e8a5301f7167",
+        "target": "/build/settings",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/04_DESIGN_PREVIEW/01_Theme_Explorer.png",
+        "expectedSha256": "69f759b6ebab9b461314e8186bf0c181db0eff103db288da4dd6243d1026d9c5",
+        "target": "/wordpress/themes",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/04_DESIGN_PREVIEW/02_Live_Responsive_Canvas.png",
+        "expectedSha256": "2fe13cc08378149a0577cd7f5253ad8f30323dcee0232ff56dc5e5e67e74486a",
+        "target": "/wordpress#canvas",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/04_DESIGN_PREVIEW/03_Visual_Website_Composer.png",
+        "expectedSha256": "15db5f5c173b3719c5cbcbff9091f85508d846b8894a4b87ca603b0092bcf978",
+        "target": "/wordpress#operate",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/04_DESIGN_PREVIEW/04_Visual_Composer_Real_UI.png",
+        "expectedSha256": "4b54c8c9281faaebc0717301aadf0acbbeffd9bbbecdbf9fe1ce7f4c70b6a89b",
+        "target": "/wordpress#launch",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/approved/store-20261123/07-visual-website-composer.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/05_RELEASE_RUNTIME/01_Build_Deployment_Experience.png",
+        "expectedSha256": "ac47afc82545484f30b9e6766f67231c18e5db7502253764107c6794261068e8",
+        "target": "/build",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": true,
+        "existingCopies": [
+          "references/approved/store-20261123/13-build-hub.png"
+        ]
+      },
+      {
+        "original": "REFERENCES/05_RELEASE_RUNTIME/02_Live_Release_Center.png",
+        "expectedSha256": "cdd2515b51f4f9217dfa6715ad1e36361b4f693fd93eb54e42079f2767397bc9",
+        "target": "/build/deployments",
+        "decision": "MERGE",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/05_RELEASE_RUNTIME/03_Local_Engineering_Runtime.png",
+        "expectedSha256": "6b35fc447328e7b623171a970fd09866c25dec7cc70a599f57ad9ce5a2553c90",
+        "target": "/build/terminal + /build/powershell",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/05_RELEASE_RUNTIME/04_Deployments_Real_UI.png",
+        "expectedSha256": "02d0e18e2cca816efaf2442a4cbe208ab5502e3859ce0c239c0c1cab37cd95bb",
+        "target": "/build/deployments",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/05_RELEASE_RUNTIME/05_Build_Deployment_Real_UI.png",
+        "expectedSha256": "3c778e5bc5488d35421eb7f533b805374cb6c4ae2bdfe0d4e988e0e18d468917",
+        "target": "/wordpress#build",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/06_OPERATIONS/01_Operations_Command_Center.png",
+        "expectedSha256": "15db5f5c173b3719c5cbcbff9091f85508d846b8894a4b87ca603b0092bcf978",
+        "target": "/wordpress#operate",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/06_OPERATIONS/02_Operations_Real_UI.png",
+        "expectedSha256": "4bd612c94a4e2c7f970178ad637608b2cec088850c50f3971255b36b7f57e2d6",
+        "target": "/build/engineering",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/06_OPERATIONS/03_Control_And_Services.png",
+        "expectedSha256": "e69a7e399ee994f6600fa603ecb8d48419e9d72f607f326537d00afa674f06df",
+        "target": "/build/services",
+        "decision": "KEEP",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/06_OPERATIONS/04_Device_Link.png",
+        "expectedSha256": "c012bfe2767f908056016b55a0032eee08b76081f01bbdfcba95518e4072a8db",
+        "target": "/build/settings (Bridge)",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/07_IDENTITY/01_Brand_Reveal.png",
+        "expectedSha256": "0456ed66898cee60491b38cc8e13cee785f3d9989db8eb8ce6fa914a0bd61431",
+        "target": "Shared Build/Store atmosphere",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      },
+      {
+        "original": "REFERENCES/07_IDENTITY/02_Identity.png",
+        "expectedSha256": "bc53bda7af1e6a13256f9c7cbef13f7f2eafc0625b2f86bc44c6d8a686d7a9c7",
+        "target": "Shared Build/Store brand identity",
+        "decision": "REFERENCE-ONLY",
+        "presentByHash": false,
+        "existingCopies": []
+      }
+    ]
+  },
+  "visualLibrary": [
+    {
+      "name": "01-vanta-digital-atelier",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/01-vanta-digital-atelier/index.html",
+        "exists": true,
+        "sha256": "b040c7a7622ec6bd0eab3f060ca640220d51a5087e8d57f44f7ff4b6e3da2ea3",
+        "bytes": 39388,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "02-science-lab-sdf-dot-matrix",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/02-science-lab-sdf-dot-matrix/index.html",
+        "exists": true,
+        "sha256": "096de1faefe5f088aa75264607143a43244039386091b73689ad0abf14dc1d9f",
+        "bytes": 52585,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "03-marlow-vance-digital-marketer",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/03-marlow-vance-digital-marketer/index.html",
+        "exists": true,
+        "sha256": "1c42c8b2f8370278770d90ff21428e9d0a19c7da4bda8892eca9a0502d7ef703",
+        "bytes": 26730,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "04-3d-mind-map",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/04-3d-mind-map/index.html",
+        "exists": true,
+        "sha256": "f3126fc90f5302b721f54f12dc76e0149721588eb3e0af4aeb6db7e320d73849",
+        "bytes": 69069,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "05-neural-bloom",
+      "renderableHtml": false,
+      "indexHtml": null,
+      "mainJs": {
+        "path": "references/visual-library/originals/05-neural-bloom/main.js",
+        "exists": true,
+        "sha256": "e7c7b1550a1d7c545e75ead7d8e581114162654b27537cb0cad46d4c7ed3e77f",
+        "bytes": 31460,
+        "role": "INTERACTIVE_REFERENCE_CODE",
+        "note": null
+      },
+      "status": "BLOCKED_REFERENCE_MISSING"
+    },
+    {
+      "name": "06-cinematic-organizational-handoff",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/06-cinematic-organizational-handoff/index.html",
+        "exists": true,
+        "sha256": "ed4094ee6c648483f93268a887e94352c65edf36da3f8b8711db11e38f893941",
+        "bytes": 2684,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": {
+        "path": "references/visual-library/originals/06-cinematic-organizational-handoff/main.js",
+        "exists": true,
+        "sha256": "1f8baf8f51e0e10d0f77e364995b061146cbc2901c5c02e28cac1d2ad8d1ce17",
+        "bytes": 1258,
+        "role": "INTERACTIVE_REFERENCE_CODE",
+        "note": null
+      },
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "07-futuristic-3d-portfolio",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/07-futuristic-3d-portfolio/index.html",
+        "exists": true,
+        "sha256": "89d4cd59fbbfddbba2f2d6ce23b7b2dd7c145d7794821c954fd472319d8c37f8",
+        "bytes": 51179,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "08-detailed-solar-system",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/08-detailed-solar-system/index.html",
+        "exists": true,
+        "sha256": "4ab6a35f00aae17a4c1761856ccd8cc4b66815ded1d3b1b11e103204eef72a66",
+        "bytes": 511,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "09-landscape-editorial-process",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/09-landscape-editorial-process/index.html",
+        "exists": true,
+        "sha256": "935fff59caca3f191b2b1ba9d1bbe388fc475aed4bdeda589e752274c8f3eef7",
+        "bytes": 33345,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "10-golden-mind-lattice",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/10-golden-mind-lattice/index.html",
+        "exists": true,
+        "sha256": "e41019c08eeb35b38541277d39cf8bce8c3df2084d7107f4cf45ea4cb000d95e",
+        "bytes": 564,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "11-pale-blue-dot",
+      "renderableHtml": false,
+      "indexHtml": null,
+      "mainJs": null,
+      "status": "BLOCKED_REFERENCE_MISSING"
+    },
+    {
+      "name": "12-ours-cosmic-scale",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/12-ours-cosmic-scale/index.html",
+        "exists": true,
+        "sha256": "5fcc69d6ac23f06f6e5255aab0c990221123ffe600b8c0e6c75069231a36d33d",
+        "bytes": 53299,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "13-stunning-3d-interactive-portfolio",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/13-stunning-3d-interactive-portfolio/index.html",
+        "exists": true,
+        "sha256": "85b98a0b886209f0979bd928553eea23fdb2da4ad6d7968e1f01e3b9cb29406a",
+        "bytes": 40216,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "14-atul-verma-3d-profile",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/14-atul-verma-3d-profile/index.html",
+        "exists": true,
+        "sha256": "031129d50a0838d630f9a83ebee80cc930e4d7dd41f86c51a51cf4fa2378da0e",
+        "bytes": 508,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "15-ushop-product-cinematic",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/15-ushop-product-cinematic/index.html",
+        "exists": true,
+        "sha256": "11a785d3ed64c0b89ee83e980a83c9ad22cdbb97fa0249037668fbb949a357c6",
+        "bytes": 72557,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "16-cinematic-3d-scroll-experience",
+      "renderableHtml": true,
+      "indexHtml": {
+        "path": "references/visual-library/originals/16-cinematic-3d-scroll-experience/index.html",
+        "exists": true,
+        "sha256": "e320ce739382b96d8c13ae3e7aba1f1f05698f38674a56da82e0f79121a0c8cf",
+        "bytes": 32441,
+        "role": "INTERACTIVE_REFERENCE",
+        "note": null
+      },
+      "mainJs": null,
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    }
+  ],
+  "referenceFiles": [
+    {
+      "path": "references/approved/store-20261123/01-arrival-experience.png",
+      "exists": true,
+      "sha256": "44465e769c495818838c35a3c159e6bc0f2783224c2cc51d2f8356d9a51fa0ff",
+      "bytes": 2341224
+    },
+    {
+      "path": "references/approved/store-20261123/02-site-identity-setup.png",
+      "exists": true,
+      "sha256": "49431c1545a18306abb7a2727cfe5e858dd1fa6bcb6bbcda1239f5e7f37696ea",
+      "bytes": 2056598
+    },
+    {
+      "path": "references/approved/store-20261123/03-theme-explorer.png",
+      "exists": true,
+      "sha256": "ab75034f315c3d316b62a1cc709b496e9f3811b968fbb6653e4571e8cb1d0031",
+      "bytes": 3037554
+    },
+    {
+      "path": "references/approved/store-20261123/04-starter-sites-blocks.png",
+      "exists": true,
+      "sha256": "861dd3993694eec967fc08b1a00bd12d91ef74fd9cae97b48913055bcc7898d1",
+      "bytes": 2150363
+    },
+    {
+      "path": "references/approved/store-20261123/05-plugin-intelligence.png",
+      "exists": true,
+      "sha256": "5c63132be1fc1ef99eca707c3cace284ce825ac9cea1fc33047035ae9018e74d",
+      "bytes": 2170865
+    },
+    {
+      "path": "references/approved/store-20261123/06-domain-intelligence.png",
+      "exists": true,
+      "sha256": "f137fbad0e5d3c19baca64d5b77a1a27661cae6c7ebe55c5f31ae112f1ec4d23",
+      "bytes": 2059412
+    },
+    {
+      "path": "references/approved/store-20261123/07-visual-website-composer.png",
+      "exists": true,
+      "sha256": "4b54c8c9281faaebc0717301aadf0acbbeffd9bbbecdbf9fe1ce7f4c70b6a89b",
+      "bytes": 1962297
+    },
+    {
+      "path": "references/approved/store-20261123/08-hosting-infrastructure.png",
+      "exists": true,
+      "sha256": "07a90c0e5a3752ea33dfbd972c3aaaf2087b835b61d6b68a8f96583ef4a2f0e4",
+      "bytes": 2151053
+    },
+    {
+      "path": "references/approved/store-20261123/09-build-deployment.png",
+      "exists": true,
+      "sha256": "79076ff1232d724a89e2b5833cccc5e249463746d424f01c6b672b52a7d9b434",
+      "bytes": 3102845
+    },
+    {
+      "path": "references/approved/store-20261123/10-operations-command-center.png",
+      "exists": true,
+      "sha256": "5e16cc7b1b13a96425c2c0351748145b68b0a8ec0dd13d190cc132ce26eff12f",
+      "bytes": 3427277
+    },
+    {
+      "path": "references/approved/store-20261123/11-wordpress-studio.png",
+      "exists": true,
+      "sha256": "a59912d59f394a8d2a6a0182da80639feb7cce62197d5fd660793f8ea3297a33",
+      "bytes": 2058337
+    },
+    {
+      "path": "references/approved/store-20261123/12-live-responsive-canvas.png",
+      "exists": true,
+      "sha256": "91d5d36294bffcd61e11ff4e5c7686e96d4db6e1e4a6fd75b5e3217b3fff01ce",
+      "bytes": 1966976
+    },
+    {
+      "path": "references/approved/store-20261123/13-build-hub.png",
+      "exists": true,
+      "sha256": "ac47afc82545484f30b9e6766f67231c18e5db7502253764107c6794261068e8",
+      "bytes": 2051367
+    },
+    {
+      "path": "references/auth/embacy-signin-reference.html",
+      "exists": true,
+      "sha256": "b12e9d7a60340ef5f87d732271989dd440db32dbea0908b0353501cd9eec3ab2",
+      "bytes": 24652
+    },
+    {
+      "path": "references/build V3/Agent Intelligence Control Dashboard-8.png",
+      "exists": true,
+      "sha256": "702442f08ced643a2553cf400ce78e7a12c0cf130f0576b775dde53ac30f7e28",
+      "bytes": 1753980
+    },
+    {
+      "path": "references/build V3/KNOUX AI App Generation Dashboard-5.png",
+      "exists": true,
+      "sha256": "ad955cb6db718f27ae4ee3430f5c16dcff42235f6f0bff0e80494e7577aae043",
+      "bytes": 2041960
+    },
+    {
+      "path": "references/build V3/KNOuX AI App Generation Workspace-10.png",
+      "exists": true,
+      "sha256": "58a77ba9434bbcb7313aa185c2a45d9a4ecea192e92834fc1928aa5e3c4aba9e",
+      "bytes": 1811188
+    },
+    {
+      "path": "references/build V3/KNOuX AI App Generation Workspace.png",
+      "exists": true,
+      "sha256": "58a77ba9434bbcb7313aa185c2a45d9a4ecea192e92834fc1928aa5e3c4aba9e",
+      "bytes": 1811188
+    },
+    {
+      "path": "references/build V3/KNOUX AI Application Build Workspace-1.png",
+      "exists": true,
+      "sha256": "85b8bab0b4715cc2ec0b90276fe08043d14a30ed0138bafec0a6126dc24e81d6",
+      "bytes": 1764799
+    },
+    {
+      "path": "references/build V3/KNOuX AI Build & Generate Dashboard-7.png",
+      "exists": true,
+      "sha256": "188b52b1ebe4e0e38ec0e91a484ae9747d5c85c1130744731cf675cbca2bbf14",
+      "bytes": 1836794
+    },
+    {
+      "path": "references/build V3/KNOUX AI Build Generation Dashboard-6.png",
+      "exists": true,
+      "sha256": "6ffdaf9e46cddeab7edbeff8f77bb4bfd7defa9a2b3b1b5a3a4c13b9b481a102",
+      "bytes": 1855947
+    },
+    {
+      "path": "references/build V3/KNOuX AI Build Workspace-8.png",
+      "exists": true,
+      "sha256": "b27a0b4d408e3d7be15923ec32a30285058083b265bffa7aad4c3db96c03b983",
+      "bytes": 1771197
+    },
+    {
+      "path": "references/build V3/KNOuX AI Build Workspace-9.png",
+      "exists": true,
+      "sha256": "2d21b07092ea16cb65e31a1e7f171ca59d7c44284a52e160e5ec9d50fe7b00ff",
+      "bytes": 1799949
+    },
+    {
+      "path": "references/build V3/KNOuX AI Build Workspace.png",
+      "exists": true,
+      "sha256": "b27a0b4d408e3d7be15923ec32a30285058083b265bffa7aad4c3db96c03b983",
+      "bytes": 1771197
+    },
+    {
+      "path": "references/build V3/KNOUX AI Cosmic Build Dashboard-2.png",
+      "exists": true,
+      "sha256": "281daf6d8f4e54da4691b2deef5c52a5a7598c454429ea4e0c96c128bb0db442",
+      "bytes": 1859426
+    },
+    {
+      "path": "references/build V3/KNOUX Build Agent Intelligence Control-7.png",
+      "exists": true,
+      "sha256": "d69a21e64f56f401bb4a9880c8584f97653bad66a5797954e9ee7ffd75df6765",
+      "bytes": 1769366
+    },
+    {
+      "path": "references/build V3/KNOUX Build Deep Generation Profile-9.png",
+      "exists": true,
+      "sha256": "ddbfae3f80f19dfe56b9351ac07ef7b8cbd7bf1f77d8c1ba0217b2ec20f46713",
+      "bytes": 1748668
+    },
+    {
+      "path": "references/build V3/KNOUX Build Model Orbit Selector-6.png",
+      "exists": true,
+      "sha256": "a1767d1570f015f3ca0bd20e5fb510af02e4cb55c16e0bc09b18d8afb91db66f",
+      "bytes": 1672648
+    },
+    {
+      "path": "references/build V3/KNOUX Build_ Cosmic Model Orbit-5.png",
+      "exists": true,
+      "sha256": "3c4410884eb8bfc7410ef78bd6c740d7230fb9c1ad3f167fe2e235453ca8cead",
+      "bytes": 1803241
+    },
+    {
+      "path": "references/build V3/KNOUX Code Constellation Dashboard-4.png",
+      "exists": true,
+      "sha256": "c78c6ba09402f000c51f8bb3e2c0466c968f6050551580bbeca88dbe97bc4bd5",
+      "bytes": 1800826
+    },
+    {
+      "path": "references/build V3/KNOUX Code Constellation Workspace-3.png",
+      "exists": true,
+      "sha256": "a0aa9c7fa5bda20f0529fa5e52426ab94c4438862e496cca9f40c9ad5ec0a468",
+      "bytes": 1713531
+    },
+    {
+      "path": "references/build V3/KNOUX Dual-Universe Generation Dashboard-1.png",
+      "exists": true,
+      "sha256": "7bf743b6af074355920d229e6f1ea3b6246d0d1430b60e99a06ed6efe5f3cbdb",
+      "bytes": 1888169
+    },
+    {
+      "path": "references/build V3/KNOUX Dual-Universe Generation Dashboard-2.png",
+      "exists": true,
+      "sha256": "80d5a317d8da84fb6e2b740a04ecdcbc62dec079342bcd85f00b75c07bb224a2",
+      "bytes": 1876779
+    },
+    {
+      "path": "references/build V3/KNOUX Generation Workspace-4.png",
+      "exists": true,
+      "sha256": "46c1235f1d8714ec59f7d8048331893213ff2727c7708369a04f5dfab5eafabd",
+      "bytes": 1864328
+    },
+    {
+      "path": "references/build V3/KNOUX Live Build Orchestration-10.png",
+      "exists": true,
+      "sha256": "a88dcf0be7ecf5bedfe286b3ed10a7fe098a9665c1f0ec6885b3fe0e1a1aa136",
+      "bytes": 1878329
+    },
+    {
+      "path": "references/build V3/Neon KNOUX App Generation Dashboard-3.png",
+      "exists": true,
+      "sha256": "577a2e6783f5fedd1a00cf9a38085e31b026785b36df6715c5d3f89121a453f8",
+      "bytes": 1795389
+    },
+    {
+      "path": "references/nsis/originals/82226.png",
+      "exists": true,
+      "sha256": "0c73fbc106682d29e4584826e70d5c397e7269b92e4a5c0fa8818a4843c67f52",
+      "bytes": 235008
+    },
+    {
+      "path": "references/nsis/originals/82227.png",
+      "exists": true,
+      "sha256": "22d928d01c960389f0231ffe8d1584dfe7c9f69ac373a66c4b5c1215d925e585",
+      "bytes": 263079
+    },
+    {
+      "path": "references/nsis/originals/82228.png",
+      "exists": true,
+      "sha256": "a898ac414f24af96258326a1f070bbf16e5bdbbaeb9e4c31ab26afaa5127b946",
+      "bytes": 241967
+    },
+    {
+      "path": "references/nsis/originals/82229.png",
+      "exists": true,
+      "sha256": "fa311b0de585947cfd0c40d452bc7f04a8a96cc6bc96eb2224de68f060a7a1c8",
+      "bytes": 133328
+    },
+    {
+      "path": "references/nsis/originals/82230.png",
+      "exists": true,
+      "sha256": "fac946643d87ede492fffbefe5da9b2ddf626ab21160fa4011b4f690686edd88",
+      "bytes": 82205
+    },
+    {
+      "path": "references/nsis/originals/82231.png",
+      "exists": true,
+      "sha256": "b3f2df52736f09bedba0777d63fd8fc8ba74d2dcd661b3e11a0c957278678e21",
+      "bytes": 207590
+    },
+    {
+      "path": "references/nsis/originals/82232.png",
+      "exists": true,
+      "sha256": "c0e0b3c60aa754525387e3fc52a30827bb0c4a8238dc4400c9a3ab02751aa6e7",
+      "bytes": 176145
+    },
+    {
+      "path": "references/nsis/originals/82234.png",
+      "exists": true,
+      "sha256": "6dd2600c4e45dc8123ed12b1ceac1981ac9bf9ec4d00cdcbc50b11e9a6ba4726",
+      "bytes": 267626
+    },
+    {
+      "path": "references/nsis/originals/82235.png",
+      "exists": true,
+      "sha256": "24b57752ce2abbe3c5aa7c903cd43f307d60899b0180ee31e9ec13671afe2140",
+      "bytes": 119914
+    },
+    {
+      "path": "references/nsis/originals/82236.png",
+      "exists": true,
+      "sha256": "899b12c1c26eb5af58324d7e218795c8f395c5164639103cb15c2c34cfa7b058",
+      "bytes": 203435
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/01-web-systems-universe.png",
+      "exists": true,
+      "sha256": "d21dcec7b44bcb7495e22243a3341c0c74cb0cb78cd62e31969a4c6e0e759999",
+      "bytes": 1826059
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/02-software-product-universe.png",
+      "exists": true,
+      "sha256": "bda8de2129bc9abd6773563435c87069e5a4cafec6e33316201de02f77870273",
+      "bytes": 1934264
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/03-awaken-cinematic-experience.png",
+      "exists": true,
+      "sha256": "a480328da6e054a00eeba0434b5de940f89db541ebe8c302a51974bcdfcf3a09",
+      "bytes": 1885213
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/04-eight-wings-constellation.png",
+      "exists": true,
+      "sha256": "f697728a1d019fe4bdd70109282fb7a37d4eae51ad33ec2ed688b3ae50c2c397",
+      "bytes": 1842742
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/05-solutions-mission-control.png",
+      "exists": true,
+      "sha256": "551d36cbaa3bbb09767de8f18e184d3b26c90cdb0bd2ad2ff74ad2e41e34e82e",
+      "bytes": 1663582
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/06-product-explorer-live-experience.png",
+      "exists": true,
+      "sha256": "7846f948981c96b157e32e6ad90da493b71649f51f5e0d58d81e08ad08109f0d",
+      "bytes": 1707036
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/07-founder-signature-experience.png",
+      "exists": true,
+      "sha256": "4f62d90a746c720868a496d17da9edefbc95e805eaf3d0f11e8831aa0108c693",
+      "bytes": 1837838
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/08-origin-room-cinematic.png",
+      "exists": true,
+      "sha256": "9bf3c7b0c20458dbd0d46b21a009f5bd1ce54e9b5d2ebe9caa7b0cb1bcf19744",
+      "bytes": 2100309
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/09-origin-room-inspection-active.png",
+      "exists": true,
+      "sha256": "28319699b859c2f1aa5209a04e3848b7dc43cd595149b0bb1dd2e98949928484",
+      "bytes": 1766233
+    },
+    {
+      "path": "references/owner-cosmic-expansion-20261124/10-authentication-arrival-chamber.png",
+      "exists": true,
+      "sha256": "ad991df47d00b7259b1129643b916266f79ff0fc4e09ea34b9663ef49e2cf5e6",
+      "bytes": 2141798
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_20 PM-1.png",
+      "exists": true,
+      "sha256": "f41c7ddf404bcb85a13efc3b6d82f0860b2e992b04ac2b93525540cf48bfb98c",
+      "bytes": 1835288
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_21 PM-2.png",
+      "exists": true,
+      "sha256": "e93bda0d7b66f06755c3df9389a67260f6d5d8d02333833d3544659eb0cc0d17",
+      "bytes": 1894180
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_22 PM-3.png",
+      "exists": true,
+      "sha256": "64ab72d87b635329eb9d65f98f027a905a5ae37f18bf861183f080059c584340",
+      "bytes": 1877653
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_23 PM-4.png",
+      "exists": true,
+      "sha256": "9289aef85e101c87d14e1a3895df4f06687243133222f62ed3efc5f0198627e0",
+      "bytes": 1952906
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_25 PM-5.png",
+      "exists": true,
+      "sha256": "107465e84adc7eb8d6da0faaf4ab43626348bba56841f8056961fc40f77c4cab",
+      "bytes": 1889884
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_26 PM-6.png",
+      "exists": true,
+      "sha256": "d14221a4007694d9cf82f44e4573baad22ca3824622855ff5824812abc219073",
+      "bytes": 1945676
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_27 PM-7.png",
+      "exists": true,
+      "sha256": "c113f23b316abc0cc81a1331fa39352aa8109822b546b3b412630ff993ec42b6",
+      "bytes": 1915076
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_28 PM-8.png",
+      "exists": true,
+      "sha256": "e50a3934ca5eea92165a1608522b56fc0e02a694edf89eeab02e9256971ea2d1",
+      "bytes": 1892600
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_29 PM-9.png",
+      "exists": true,
+      "sha256": "7ef9c26731284a0fe034dcc7ca9ac474965dd5eab597a88d89f9916d91e29c1d",
+      "bytes": 1909821
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/ChatGPT Image Nov 23, 2026, 11_56_31 PM-10.png",
+      "exists": true,
+      "sha256": "02fb8195ef04ef2385ded329b961ebc108e9985b472903bf34386de6bd7064dd",
+      "bytes": 2107339
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Build Command Stage-13.png",
+      "exists": true,
+      "sha256": "80f865920fd0bb8936c9976a5227a8738071267a7d8998e55a87b7b003685057",
+      "bytes": 2270797
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Build Cosmic AI Workspace-15.png",
+      "exists": true,
+      "sha256": "1316be77894657b4140f8503824a98fba05c7c806d549082ef38d7c09966d660",
+      "bytes": 2104726
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Build Neon AI Workspace-8.png",
+      "exists": true,
+      "sha256": "2913abe3c8abe22b76ca35e9244a7216e19e17e884f07a0db3043a68f74859eb",
+      "bytes": 2029318
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Cosmic Provider Router-16.png",
+      "exists": true,
+      "sha256": "a22306ce535eb06c96d584cfa91062e92ca2f1393d5b7aa478ac79761aef61e2",
+      "bytes": 2051992
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Growth Arabic Campaign Dashboard-11.png",
+      "exists": true,
+      "sha256": "0f713ff4499647a552c53300590534548c5a7a547a16db7eb531fcadaa4c1fa5",
+      "bytes": 1975203
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-12.png",
+      "exists": true,
+      "sha256": "98c6d5b40d87bbb107338cb7c1439789d542de2eeb32012053838ffc161a0022",
+      "bytes": 2007663
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Growth Campaign Studio-14.png",
+      "exists": true,
+      "sha256": "4ed5a3d352e47d7a29c90b58d50a14927e08e6dafa0e3a61d5d8430f8723b65c",
+      "bytes": 1915760
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Growth Client Studio Dashboard.png",
+      "exists": true,
+      "sha256": "1fa023d63d34be41aef9c00b84ee808e3f9316d61978c01f077d17b8da13641d",
+      "bytes": 1864210
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Neon WordPress Marketplace-5.png",
+      "exists": true,
+      "sha256": "cb2322702345a07ccefad7a685c6d32ffbd8640e9dfa02bc1aca6ef12df5bb94",
+      "bytes": 2073807
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX Neon WordPress Marketplace-6.png",
+      "exists": true,
+      "sha256": "a7331aad9285392749a6f49427340206c50a243d2283cae770744be417777c5b",
+      "bytes": 2118481
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX One Platform Command Hub-7.png",
+      "exists": true,
+      "sha256": "cc7e252387eb221cffdd689ceb389e7262a41d1a2b156129b97f949cf279e3ec",
+      "bytes": 2298550
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX WordPress Plugin Hub-10.png",
+      "exists": true,
+      "sha256": "d07cb7af352581f7fa112ed84023922fb91015dca8175dc1725450192312785d",
+      "bytes": 2006527
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio Dashboard-9.png",
+      "exists": true,
+      "sha256": "d4c9d12c8bd49d4469630e034c47a19e6c143d2d0002f697a8a19677f3b26bc2",
+      "bytes": 1917255
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio in Cosmic UI-4.png",
+      "exists": true,
+      "sha256": "0a8d2c5f172532189d43ae5eb141b6ecd9304c605ad528d33b2e24e247495df3",
+      "bytes": 2084494
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio in Space-2.png",
+      "exists": true,
+      "sha256": "2fec2ebdad58918f76761f80bfdd4b863f0f0e3951573ae8179c4890289b1b13",
+      "bytes": 2296669
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio_ Neon Arabic Workspace-1.png",
+      "exists": true,
+      "sha256": "e3a245e427ba2ec83250edfbaef842f66ded63a980be22c8bb476d7325c08457",
+      "bytes": 2335956
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/KNOUX WordPress Studio_ Neon Cosmic UI-3.png",
+      "exists": true,
+      "sha256": "d47032d2be124ec6fbcae73bf4d6868803345cf892a5a25593347fc8a142c781",
+      "bytes": 2327435
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/knoux_provider_constellation_dashboard.png",
+      "exists": true,
+      "sha256": "40f92e09b1f176c5a732b32e690d663262272f5f6747a1829af11b2b6a89ff38",
+      "bytes": 2105549
+    },
+    {
+      "path": "references/owner-curation-20261124/originals/knoux_provider_intelligence_dashboard.png",
+      "exists": true,
+      "sha256": "c970c41d0b459147bc6f6947144f36dcabdb8ae81d7433020d0c91a4aa5d081d",
+      "bytes": 2195677
+    },
+    {
+      "path": "references/visual-library/originals/01-vanta-digital-atelier/index.html",
+      "exists": true,
+      "sha256": "b040c7a7622ec6bd0eab3f060ca640220d51a5087e8d57f44f7ff4b6e3da2ea3",
+      "bytes": 39388
+    },
+    {
+      "path": "references/visual-library/originals/02-science-lab-sdf-dot-matrix/index.html",
+      "exists": true,
+      "sha256": "096de1faefe5f088aa75264607143a43244039386091b73689ad0abf14dc1d9f",
+      "bytes": 52585
+    },
+    {
+      "path": "references/visual-library/originals/03-marlow-vance-digital-marketer/index.html",
+      "exists": true,
+      "sha256": "1c42c8b2f8370278770d90ff21428e9d0a19c7da4bda8892eca9a0502d7ef703",
+      "bytes": 26730
+    },
+    {
+      "path": "references/visual-library/originals/04-3d-mind-map/index.html",
+      "exists": true,
+      "sha256": "f3126fc90f5302b721f54f12dc76e0149721588eb3e0af4aeb6db7e320d73849",
+      "bytes": 69069
+    },
+    {
+      "path": "references/visual-library/originals/05-neural-bloom/main.js",
+      "exists": true,
+      "sha256": "e7c7b1550a1d7c545e75ead7d8e581114162654b27537cb0cad46d4c7ed3e77f",
+      "bytes": 31460
+    },
+    {
+      "path": "references/visual-library/originals/06-cinematic-organizational-handoff/index.html",
+      "exists": true,
+      "sha256": "ed4094ee6c648483f93268a887e94352c65edf36da3f8b8711db11e38f893941",
+      "bytes": 2684
+    },
+    {
+      "path": "references/visual-library/originals/06-cinematic-organizational-handoff/main.js",
+      "exists": true,
+      "sha256": "1f8baf8f51e0e10d0f77e364995b061146cbc2901c5c02e28cac1d2ad8d1ce17",
+      "bytes": 1258
+    },
+    {
+      "path": "references/visual-library/originals/07-futuristic-3d-portfolio/index.html",
+      "exists": true,
+      "sha256": "89d4cd59fbbfddbba2f2d6ce23b7b2dd7c145d7794821c954fd472319d8c37f8",
+      "bytes": 51179
+    },
+    {
+      "path": "references/visual-library/originals/08-detailed-solar-system/index.html",
+      "exists": true,
+      "sha256": "4ab6a35f00aae17a4c1761856ccd8cc4b66815ded1d3b1b11e103204eef72a66",
+      "bytes": 511
+    },
+    {
+      "path": "references/visual-library/originals/09-landscape-editorial-process/index.html",
+      "exists": true,
+      "sha256": "935fff59caca3f191b2b1ba9d1bbe388fc475aed4bdeda589e752274c8f3eef7",
+      "bytes": 33345
+    },
+    {
+      "path": "references/visual-library/originals/10-golden-mind-lattice/index.html",
+      "exists": true,
+      "sha256": "e41019c08eeb35b38541277d39cf8bce8c3df2084d7107f4cf45ea4cb000d95e",
+      "bytes": 564
+    },
+    {
+      "path": "references/visual-library/originals/12-ours-cosmic-scale/index.html",
+      "exists": true,
+      "sha256": "5fcc69d6ac23f06f6e5255aab0c990221123ffe600b8c0e6c75069231a36d33d",
+      "bytes": 53299
+    },
+    {
+      "path": "references/visual-library/originals/13-stunning-3d-interactive-portfolio/index.html",
+      "exists": true,
+      "sha256": "85b98a0b886209f0979bd928553eea23fdb2da4ad6d7968e1f01e3b9cb29406a",
+      "bytes": 40216
+    },
+    {
+      "path": "references/visual-library/originals/14-atul-verma-3d-profile/index.html",
+      "exists": true,
+      "sha256": "031129d50a0838d630f9a83ebee80cc930e4d7dd41f86c51a51cf4fa2378da0e",
+      "bytes": 508
+    },
+    {
+      "path": "references/visual-library/originals/15-ushop-product-cinematic/index.html",
+      "exists": true,
+      "sha256": "11a785d3ed64c0b89ee83e980a83c9ad22cdbb97fa0249037668fbb949a357c6",
+      "bytes": 72557
+    },
+    {
+      "path": "references/visual-library/originals/16-cinematic-3d-scroll-experience/index.html",
+      "exists": true,
+      "sha256": "e320ce739382b96d8c13ae3e7aba1f1f05698f38674a56da82e0f79121a0c8cf",
+      "bytes": 32441
+    }
+  ]
+}

@@ -31,7 +31,7 @@ import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 
 const TRANSITION_MS = 720;
 
-export function BuildRouteTransition({ label }: Readonly<{ label?: string }>) {
+export function BuildRouteTransition({ label, code }: Readonly<{ label?: string; code?: string }>) {
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -52,10 +52,20 @@ export function BuildRouteTransition({ label }: Readonly<{ label?: string }>) {
     count.current += 1;
     element.dataset.routeCount = String(count.current);
     element.classList.add('is-active');
+    // The destination surface takes one breath as the gate dissolves. The class
+    // is re-armed from a forced reflow because the same element is reused on
+    // every route; remounting <main> would throw away the visitor's state.
+    const content = document.getElementById('main-content');
+    content?.classList.remove('dev-content--arriving');
+    if (content) void content.offsetWidth;
+    content?.classList.add('dev-content--arriving');
     const timer = window.setTimeout(() => element.classList.remove('is-active'), TRANSITION_MS);
+    const settle = window.setTimeout(() => content?.classList.remove('dev-content--arriving'), TRANSITION_MS + 120);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(settle);
       element.classList.remove('is-active');
+      content?.classList.remove('dev-content--arriving');
     };
   }, [pathname]);
 
@@ -77,6 +87,7 @@ export function BuildRouteTransition({ label }: Readonly<{ label?: string }>) {
             ))}
           </svg>
         </span>
+        {code ? <span className="dev-route-transition__code">{`SECTION ${code}`}</span> : null}
         <span className="dev-route-transition__word">KNOuX</span>
         <span className="dev-route-transition__bar"><i /></span>
         <span className="dev-route-transition__label">{label ? `BUILD · ${label}` : 'BUILD ENGINE'}</span>

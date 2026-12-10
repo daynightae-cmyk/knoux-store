@@ -11,6 +11,7 @@
  * row states the truth (nothing queued here) and routes to the Build division
  * where real operations and receipts live.
  */
+import Link from 'next/link';
 import { useState } from 'react';
 import { cueAtmosphere } from '@/components/build/dev/living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
@@ -141,7 +142,7 @@ export function BuildPipeline() {
             <div><dt>{t('Execution')}</dt><dd>{t('No execution requested from this studio.')}</dd></div>
           </dl>
           <div className={s.actions}>
-            <a className={s.ghostAction} href="/build/deployments">{t('Real deployment receipts', 'إيصالات النشر الحقيقية')} ↗</a>
+            <Link className={s.ghostAction} href="/build/deployments" prefetch={false}>{t('Real deployment receipts', 'إيصالات النشر الحقيقية')} ↗</Link>
             <a className={s.primaryAction} onClick={() => cueAtmosphere('success')}
               href={`/contact?${request}`}>
               {t('Request a build', 'اطلب بناءً')} →

@@ -34,18 +34,72 @@
 .dev-cinematic .dev-compiler-note,.dev-cinematic .dev-intent-reading{font-size:12px;text-align:left;margin:14px 0}
 .dev-cinematic .dev-universe__caption{font-size:10px}
 .dev-cinematic .dev-access-note{font-size:13px;flex-wrap:wrap}
-.dev-cinematic .dev-status-rail{font-size:11px;border:0;background:rgba(7,5,14,.93);gap:14px;padding:14px 20px}
-/* The Sentinel launcher floats over the bottom-right corner of every page. The
-   status rail runs along that same edge, so the rail reserves the launcher's
-   footprint on its right rather than letting a status value sit underneath it.
-   Measured: 161x54 at x=1255 on desktop, 157x54 at x=217 on a 390 viewport. */
-.dev-cinematic .dev-status-rail{padding-right:190px}
-@media(max-width:600px){
-  /* Reserving the width alone wrapped every status value onto its own line.
-     A two-column grid keeps the rail to three readable rows and still leaves
-     the launcher's corner clear. */
-  .dev-cinematic .dev-status-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px;padding:14px 15px 16px;padding-right:192px}
-  .dev-cinematic .dev-status-rail .dev-utility-actions{grid-column:1 / -1}
+.dev-cinematic .dev-status-rail{font-size:10px;border:0;background:rgba(7,5,14,.93);gap:10px 18px;padding:10px 20px;line-height:1.35;color:#cdc8da}
+/* The rail is an instrument, not a shelf for the companion. It spans the
+   stage evenly; the floating Sentinel is lifted above it instead of the rail
+   reserving a 190px hole that forced three rows on phones. */
+.dev-cinematic .dev-status-rail__facts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-width:0}
+.dev-cinematic .dev-status-rail__facts>span{display:flex;align-items:center;gap:8px;min-width:0}
+.dev-cinematic .dev-status-rail__facts a{color:#d6d1e2}
+.dev-cinematic .dev-status-rail__facts a:hover{color:#fff}
+.dev-cinematic .dev-utility-actions{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0}
+/* The rail's legacy `span{display:flex}` was meant for a fact dot; inside a
+   button it promoted the arrow to a block and made ARRIVAL 13px taller than
+   its neighbours. Buttons keep inline spans. */
+.dev-cinematic .dev-utility-actions span{display:inline}
+.dev-cinematic.dev-shell--operational .dev-shell__content{padding-bottom:40px}
+/* A short fade above the rail; content keeps its own bottom padding, so this
+   reads as depth rather than as a lid over clipped controls. */
+.dev-cinematic .dev-scroll-scrim{position:sticky;bottom:-1px;display:block;height:26px;margin-top:-26px;pointer-events:none;z-index:6;background:linear-gradient(180deg,rgba(7,5,14,0),rgba(7,5,14,.82) 68%,#07050e)}
+@media(max-width:1024px){
+  /* Two rows on every narrow host: utilities, then one horizontally
+     scrollable facts line. No fact is removed and nothing is clipped
+     vertically. */
+  .dev-cinematic .dev-status-rail{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 20px;font-size:10px}
+  .dev-cinematic .dev-status-rail__facts{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:16px;padding:1px 0 2px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 94%,transparent 100%)}
+  .dev-cinematic .dev-status-rail__facts::-webkit-scrollbar{display:none}
+  .dev-cinematic .dev-status-rail__facts>*{flex:none}
+}
+@media(max-width:640px){
+  /* Every fact stays on screen: two columns wrap instead of a sideways
+     scroller, so no link begins outside the viewport. The whole rail still
+     fits inside 72px. */
+  .dev-cinematic .dev-status-rail{gap:4px;padding:4px 15px;font-size:9px}
+  .dev-cinematic .dev-utility-actions{gap:6px}
+  .dev-cinematic .dev-utility-actions button{font-size:9px;padding:2px 4px;min-height:26px}
+  .dev-cinematic .dev-status-rail__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;overflow:visible;padding:0;-webkit-mask-image:none;mask-image:none}
+  .dev-cinematic .dev-status-rail__facts>*{min-width:0;white-space:nowrap}
+}
+/* The companion rests inside the status rail's reserved end zone. Lifting it
+   above the rail put its SVG over the generation-profile radios at 390px;
+   keeping it in the rail preserves both hit targets without hiding either. */
+.dev-cinematic .dev-status-rail{padding-inline-end:88px}
+body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){
+  left:auto;top:auto;right:18px;bottom:max(12px,env(safe-area-inset-bottom));transform:none!important;
+}
+@media(max-width:1024px){
+  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+  .dev-cinematic .dev-status-rail{padding-inline-end:78px}
+  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){right:8px;bottom:max(6px,env(safe-area-inset-bottom));width:48px;height:60px}
+}
+/* Nav labels wrap at 200-218px (Docs & Knowledge is two lines). The index
+   belongs to the first line, not the middle of the wrapped block. */
+.dev-cinematic .dev-nav-link small{align-self:flex-start;margin-top:1px}
+@media(min-width:1025px) and (max-height:1040px){
+  /* 13 destinations plus brand and action must fit without hunting. The
+     project list and the fact sheet are secondary chrome: on a short host
+     they yield their height to the navigation instead of pushing the last
+     destination under the fold (or into a scroll the visitor never sees). */
+  .dev-cinematic{padding-block:8px 10px}
+  .dev-cinematic .dev-sidebar{gap:12px}
+  .dev-cinematic .dev-sidebar__projects,
+  .dev-sidebar__facts{display:none}
+  .dev-cinematic .dev-sidebar nav{gap:4px}
+  .dev-cinematic .dev-nav-link{min-height:42px;padding:6px 10px}
+  .dev-cinematic .dev-sidebar__brand{padding-block:3px 8px}
+  .dev-cinematic .dev-sidebar__action{padding:8px 11px}
 }
 .dev-cinematic .dev-panel{background:transparent;border:0;border-radius:0;padding:24px 0;box-shadow:none}
 .dev-cinematic .dev-card{background:transparent;border:0;border-radius:0;box-shadow:none}
@@ -83,7 +137,7 @@
 .dev-cinematic button:active:not(.dev-machine__node){transform:translateY(1px)}
 .dev-cinematic button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:1024px){.dev-cinematic{padding:0}.dev-cinematic .dev-shell__content{--dev-content-pad:28px;padding:0 var(--dev-content-pad) 30px}.dev-context-rail>summary{gap:8px 12px}.dev-cinematic .dev-universe{min-height:600px}.dev-cinematic .dev-shell__top{background:#07050e}}
-@media(max-width:600px){.dev-cinematic .dev-shell__content{--dev-content-pad:20px;padding:0 var(--dev-content-pad) 32px}.dev-stage-head{gap:8px}.dev-stage-views button{padding:8px;font-size:10px}.dev-stage-head>.dev-mini-label{max-width:13ch}.dev-context-rail>summary{font-size:11px;gap:9px}.dev-context-rail>summary span:nth-child(2),.dev-context-rail>summary span:nth-child(3),.dev-context-rail>summary span:nth-child(4){display:none}.dev-context-rail>summary span+span:before{margin-right:9px}.dev-context-rail b{margin-left:0}.dev-context-rail .dev-home-context{grid-template-columns:1fr}.dev-cinematic .dev-universe{padding:12px 0 60px;min-height:0}.dev-cinematic .dev-build-center h1{font-size:42px;max-width:13ch;margin:0}.dev-engine{height:150px}.dev-cinematic .dev-floating-compose{padding:16px}.dev-cinematic .dev-floating-compose textarea{font-size:16px}.dev-cinematic .dev-status-rail{position:static;font-size:10px;gap:10px;flex-wrap:wrap}.dev-plan-sections summary{gap:12px}.dev-plan-sections ul{padding-left:24px}.dev-cinematic .dev-plan-context{grid-template-columns:1fr}}
+@media(max-width:600px){.dev-cinematic .dev-shell__content{--dev-content-pad:20px;padding:0 var(--dev-content-pad) 32px}.dev-stage-head{gap:8px}.dev-stage-views button{padding:8px;font-size:10px}.dev-stage-head>.dev-mini-label{max-width:13ch}.dev-context-rail>summary{font-size:11px;gap:9px}.dev-context-rail>summary span:nth-child(2),.dev-context-rail>summary span:nth-child(3),.dev-context-rail>summary span:nth-child(4){display:none}.dev-context-rail>summary span+span:before{margin-right:9px}.dev-context-rail b{margin-left:0}.dev-context-rail .dev-home-context{grid-template-columns:1fr}.dev-cinematic .dev-universe{padding:12px 0 60px;min-height:0}.dev-cinematic .dev-build-center h1{font-size:42px;max-width:13ch;margin:0}.dev-engine{height:150px}.dev-cinematic .dev-floating-compose{padding:16px}.dev-cinematic .dev-floating-compose textarea{font-size:16px}.dev-cinematic .dev-status-rail{position:static}.dev-plan-sections summary{gap:12px}.dev-plan-sections ul{padding-left:24px}.dev-cinematic .dev-plan-context{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dev-cinematic *, .dev-cinematic *::before,.dev-cinematic *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .dev-cinematic .dev-console--blocked{min-height:0;border:0;background:none;border-radius:0;padding-bottom:24px}
 .dev-cinematic .dev-universe__orbit{width:100%;left:0;top:85%;height:15%;border:0;border-radius:50% 50% 0 0;box-shadow:none}

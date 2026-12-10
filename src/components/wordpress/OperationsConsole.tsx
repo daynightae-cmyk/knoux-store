@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import {
   WORDPRESS_ACTIONS,
@@ -113,7 +114,7 @@ export function OperationsConsole() {
         <p role="status" data-operation-config={config?.state ?? 'READING'}>
           {config?.message ?? 'Reading executor configuration…'}
         </p>
-        {config?.state === 'AUTH_REQUIRED' && <a href="/login?next=%2Fwordpress%23operate">Sign in</a>}
+        {config?.state === 'AUTH_REQUIRED' && <Link href="/login?next=%2Fwordpress%23operate">Sign in</Link>}
       </header>
       {config?.configured && (
         <>
