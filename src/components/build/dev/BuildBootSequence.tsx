@@ -25,7 +25,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { KnouxLivingSignature } from './KnouxLivingSignature';
 
 const SESSION_KEY = 'knoux-build-boot';
 const HOLD_MS = 1650;
@@ -48,7 +48,9 @@ function remember() {
 
 export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
   const overlay = useRef<HTMLDivElement>(null);
+  const finishGate = useRef<(() => void) | null>(null);
   const [phase, setPhase] = useState<string>(PHASES[0].label);
+  const [gate, setGate] = useState(false);
   /*
    * `replay` is mount-only by contract: the shell remounts this overlay with a
    * fresh key to replay the arrival, so the value an instance starts with is the
@@ -74,10 +76,18 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
     if (!element || root.dataset.buildBoot !== 'armed') return;
 
     let cancelled = false;
+    let finished = false;
     const timers: number[] = [];
     const later = (fn: () => void, ms: number) => {
       const id = window.setTimeout(() => { if (!cancelled) fn(); }, ms);
       timers.push(id);
+    };
+
+    finishGate.current = () => {
+      if (finished) return;
+      finished = true;
+      delete root.dataset.buildBoot;
+      element.classList.remove('is-leaving');
     };
 
     for (const step of PHASES) later(() => setPhase(step.label), step.at);
@@ -87,13 +97,12 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
       cancelled = true;
       for (const id of timers) window.clearTimeout(id);
       remember();
+      setGate(true);
       element.classList.add('is-leaving');
-      // The attribute is removed after the iris has closed, so the release is
-      // seen rather than the overlay simply blinking out of the layout.
-      window.setTimeout(() => {
-        delete root.dataset.buildBoot;
-        element.classList.remove('is-leaving');
-      }, RELEASE_MS);
+      // The signature owns the aperture callback. This matching fallback keeps
+      // Escape/navigation recovery independent of canvas availability; both
+      // paths converge on the same idempotent finish above.
+      window.setTimeout(() => finishGate.current?.(), RELEASE_MS);
       document.removeEventListener('keydown', onKey);
     };
     const onKey = (event: KeyboardEvent) => {
@@ -109,6 +118,7 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
 
     return () => {
       cancelled = true;
+      finishGate.current = null;
       for (const id of timers) window.clearTimeout(id);
       document.removeEventListener('keydown', onKey);
       // Navigating away mid-boot must not leave the attribute armed for the
@@ -132,18 +142,7 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
         <div className="dev-boot__orbit">
           <span className="dev-boot__satellite"><i /></span>
           <span className="dev-boot__mark">
-            <svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false">
-              <defs>
-                <linearGradient id="knoux-boot-mark" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#ffffff" />
-                  <stop offset="0.5" stopColor="#ddc9ff" />
-                  <stop offset="1" stopColor="#a855f7" />
-                </linearGradient>
-              </defs>
-              {MARK_PATHS.map((path) => (
-                <path key={path.id} d={path.d} fill="url(#knoux-boot-mark)" />
-              ))}
-            </svg>
+            <KnouxLivingSignature variant="boot" state={gate ? 'gate' : 'forming'} onGateEnd={() => finishGate.current?.()} />
           </span>
         </div>
         <span className="dev-boot__word">KNOuX</span>
