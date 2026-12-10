@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { formatMoney } from '@/lib/commerce/money';
 import type {
@@ -282,7 +283,7 @@ function CatalogView({ catalog, state, onOpen, onAdd }: {
       <div className={styles.stack}>
         <h1 className={styles.heading}>The store is being stocked.</h1>
         <p className={styles.notice}>No product is published yet. Real products, prices and stock are entered by an operator in the back office; this store never invents a product or a price.</p>
-        <p><a className={styles.button} href="/store/admin">Open the back office</a></p>
+        <p><Link className={styles.button} href="/store/admin">Open the back office</Link></p>
       </div>
     );
   }

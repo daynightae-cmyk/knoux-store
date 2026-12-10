@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useId, useRef, type MouseEvent } from 'react';
 import { cueAtmosphere } from '@/components/build/dev/living-atmosphere';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { WordPressCosmicMark } from './WordPressCosmicMark';
 import type { ExternalQueryState } from '@/lib/wordpress/external';
 import { StudioDirectoryStatus, WpIcon } from './EcosystemHero';
@@ -23,11 +24,28 @@ const FEATURES = [
   { icon: 'diamond' as const, title: 'Go Premium', subtitle: 'Studio-Grade Solutions', ar: 'ارتقِ إلى الاحتراف', href: '/products' },
 ];
 
-export function WordPressWelcome({ active, themesLoaded, directoryState, journeyCount, onEnter }: Readonly<{ active: boolean; themesLoaded: number; directoryState: ExternalQueryState; journeyCount: number; onEnter: () => void }>) {
+/**
+ * The reference Hub's three-pillar band. Each pillar links to an existing
+ * studio journey by hash: Sites opens the Live Responsive Canvas, Themes and
+ * Plugins open their own journeys. Those two carry the number of items this
+ * preview actually loaded — never an invented directory total — and fall back
+ * to an honest unavailable state when WordPress.org could not be reached.
+ *
+ * A featured-theme card is deliberately absent: this gate receives counts, not
+ * items, and widening its props is out of contract, so no theme is invented.
+ */
+const PILLARS = [
+  { id: 'canvas', icon: 'cube' as const, href: '#canvas', title: ['WordPress Sites', 'مواقع ووردبريس'], caption: ['Live Responsive Canvas', 'لوحة الاستجابة الحية'] },
+  { id: 'themes', icon: 'layers' as const, href: '#themes', title: ['Themes', 'القوالب'], caption: ['Official theme directory', 'دليل القوالب الرسمي'] },
+  { id: 'plugins', icon: 'plugin' as const, href: '#plugins', title: ['Plugins', 'الإضافات'], caption: ['Official plugin directory', 'دليل الإضافات الرسمي'] },
+] as const;
+
+export function WordPressWelcome({ active, themesLoaded, pluginsLoaded, directoryState, journeyCount, onEnter }: Readonly<{ active: boolean; themesLoaded: number; pluginsLoaded: number; directoryState: ExternalQueryState; journeyCount: number; onEnter: () => void }>) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const scene = useRef<HTMLElement>(null);
   const language = useSiteLanguage();
   const ar = language === 'ar';
+  const t = (english: string, arabic?: string) => resolveRouteCopy(language, english, arabic);
   const dustId = `wp-arrival-dust-${uid}`;
 
   useEffect(() => {
@@ -99,6 +117,28 @@ export function WordPressWelcome({ active, themesLoaded, directoryState, journey
       <div className={`${s.clouds} ${s.cloudsLeft}`} aria-hidden="true" /><div className={`${s.clouds} ${s.cloudsRight}`} aria-hidden="true" />
 
       <a href="#studio" className={s.enter} onClick={enterStudio} data-enter-studio><span><b>Enter WordPress Studio</b><small lang="ar">دخول إلى استوديو ووردبريس</small></span><i aria-hidden="true">→</i></a>
+      <nav className={s.pillars} aria-label={t('WordPress pillars', 'ركائز ووردبريس')}>
+        {PILLARS.map((pillar) => {
+          const count = pillar.id === 'themes' ? themesLoaded : pillar.id === 'plugins' ? pluginsLoaded : null;
+          const unavailable = count !== null && directoryState === 'unavailable';
+          const title = t(pillar.title[0], pillar.title[1]);
+          const caption = t(pillar.caption[0], pillar.caption[1]);
+          const meta = count === null
+            ? caption
+            : unavailable
+              ? t('Unavailable', 'غير متاح')
+              : `${count} ${t('loaded', 'محمّل')}`;
+          return (
+            <a key={pillar.id} href={pillar.href} data-pillar={pillar.id} className={s.pillar} title={`${title} — ${meta}`}>
+              <WpIcon name={pillar.icon} />
+              <span className={s.pillarBody}>
+                <b className={s.pillarTitle}>{title}</b>
+                <small className={s.pillarMeta}>{meta}</small>
+              </span>
+            </a>
+          );
+        })}
+      </nav>
       <nav className={s.features} aria-label={ar ? 'اختصارات الاستوديو' : 'Studio shortcuts'}>
         {FEATURES.map((item) => {
           const content = (

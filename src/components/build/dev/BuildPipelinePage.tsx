@@ -19,7 +19,7 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
 import { useWorkspaceVerification } from './useWorkspaceVerification';
 import { workspaceFacts } from './workspace-facts';
-import { currentWorkspaceVerificationChecks } from './verification-results';
+import { currentWorkspaceVerificationChecks, releaseReadiness } from './verification-results';
 import styles from './build-orchestration.module.css';
 import operational from './operational-v3.module.css';
 
@@ -67,6 +67,7 @@ export function BuildPipelinePage() {
   const verification = useWorkspaceVerification();
   const [runner, setRunner] = useState<RunnerState | null>(null);
   const [inspected, setInspected] = useState(0);
+  const [deploymentPath, setDeploymentPath] = useState('development');
   const { running, run } = verification;
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -98,8 +99,9 @@ export function BuildPipelinePage() {
   const facts = workspaceFacts(state);
   const engineering = state.engineering;
   const currentChecks = currentWorkspaceVerificationChecks(state);
-  const measuredChecks = !state.projectRef && state.git?.headSha && state.verification?.headSha === state.git.headSha ? state.verification.checks : [];
+  const measuredChecks = currentChecks;
   const byId = new Map(currentChecks.map((check) => [check.id, check]));
+  const readiness = releaseReadiness(currentChecks, state.verification?.capturedAt);
   const reduced = state.preferences.motion === 'reduced';
 
   const checkState = (id: string): StationState => running === id ? 'running' : byId.get(id)?.status === 'pass' ? 'pass' : byId.get(id)?.status === 'fail' || byId.get(id)?.status === 'blocked' ? 'blocked' : 'pending';
@@ -137,11 +139,55 @@ export function BuildPipelinePage() {
         </div>
       </div>
 
+      <div className={styles.vapor} aria-hidden="true">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <span key={i} className={styles.wisp} data-wisp="" style={{ left: `${15 + i * 10}%`, top: `${25 + i * 9}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+        ))}
+      </div>
+
       <header className={styles.masthead}>
-        <span className="dev-mini-label">BUILD / ORCHESTRATION</span>
+        <span className="dev-mini-label">09 · BUILD / DEPLOYMENT EXPERIENCE</span>
         <h1>Live Build Orchestration</h1>
         <p>End-to-end build pipeline for your application. Track real progress, view activity, and resolve issues — every station below reports only what this session has measured.</p>
+        <p lang="ar" dir="rtl">منظومة البناء والتحقق والإصدار — كل حالة معروضة مبنية على قياس فعلي.</p>
       </header>
+
+      <section className={styles.orchestrationFrame} aria-label="Build orchestration overview">
+        <aside className={styles.stageRail} aria-label="Build stages">
+          <h2>Build Stages</h2>
+          <ol>
+            {[
+              ['Prepare & Resolve', 'Request'],
+              ['Build & Compile', 'Build'],
+              ['Test & Validate', 'Test'],
+              ['Package & Sign', null],
+              ['Deploy & Release', 'Deploy'],
+            ].map(([label, station]) => {
+              const item = station ? stations.find((candidate) => candidate.label === station) : undefined;
+              return <li key={label} data-state={item?.state ?? 'pending'}><strong>{label}</strong><span>{item?.evidence ?? 'NOT MEASURED'}</span></li>;
+            })}
+          </ol>
+          <div className={styles.gauge} aria-label="Progress NOT MEASURED"><strong>NOT MEASURED</strong><span>Progress orchestration</span></div>
+        </aside>
+        <div className={styles.orchestrationCore}>
+          <span className={styles.coreOrb} aria-hidden="true"><Icon d="M12 2 4 7v10l8 5 8-5V7Z M12 7v10M7 9l5 3 5-3" /></span>
+          <strong>KNOuX BUILD ENGINE</strong>
+          <small>HOST VERIFICATION · {running ? running.toUpperCase() : 'IDLE'}</small>
+        </div>
+        <aside className={styles.checkpointRail} aria-label="Validation checkpoints">
+          <h2>Validation Checkpoints</h2>
+          {[
+            { label: 'Code Quality', status: byId.get('lint')?.status.toUpperCase() ?? 'NOT RUN' },
+            { label: 'Tests & Coverage', status: byId.get('test')?.status.toUpperCase() ?? 'NOT RUN' },
+            { label: 'Security Scan', status: 'NOT RUN' },
+            { label: 'Dependency Integrity', status: 'NOT RUN' },
+            { label: readiness.label, status: readiness.status },
+          ].map(({ label, status }) => <div key={label}><strong>{label}</strong><span>{status}</span></div>)}
+          <h2>Deployment Paths</h2>
+          {['Production', 'Staging', 'Development'].map((path) => <label key={path}><input type="radio" name="deployment-path" value={path.toLowerCase()} checked={deploymentPath === path.toLowerCase()} onChange={() => setDeploymentPath(path.toLowerCase())} />{path}<span>UNVERIFIED</span></label>)}
+          <small className={styles.pathNote}>Selection only · deployment is not connected.</small>
+        </aside>
+      </section>
 
       <ol className={styles.stations} aria-label="Build orchestration stations">
         {stations.map((station, index) => (
@@ -159,13 +205,26 @@ export function BuildPipelinePage() {
         <Link href={inspectedDestination.href}>{inspectedDestination.label} <span aria-hidden="true">↗</span></Link>
       </section>
 
+      <section className={styles.releaseBand} aria-label="Release status">
+        <div className={styles.stageHexes} aria-label="Release stages">
+          {['BUILD', 'TEST', 'VALIDATE', 'DEPLOY', 'RELEASE'].map((label) => <div key={label}><strong>{label}</strong><span>NOT MEASURED</span></div>)}
+        </div>
+        <div className={styles.releaseFacts}>
+          <span><strong>Build</strong>{byId.get('build')?.status.toUpperCase() ?? 'NOT RUN'}</span>
+          <span><strong>Validation</strong>{currentChecks.length ? 'MEASURED' : 'NOT RUN'}</span>
+          <span><strong>Deployment</strong>UNVERIFIED</span>
+          <span><strong>Release</strong>NOT RELEASED</span>
+          <span><strong>Target release</strong>UNVERIFIED</span>
+        </div>
+      </section>
+
       <div className={styles.progressPanel} role="status">
         <span className={styles.progressPulse}><Icon d="M2 12h4l3-8 4 16 3-8h6" /></span>
         <span className={styles.progressText}>
           <strong>{activeLabel ? `Running ${activeLabel}…` : failed ? `${failed.id.toUpperCase()} needs attention` : engineering.stage === 'GENERATING' ? 'Planning in progress…' : 'No task running'}</strong>
           <small>{activeLabel ? 'Allowlisted host verification · progress is not fabricated.' : failed ? 'The last measured run reported a failure. Review the output console.' : 'Run an allowlisted check below. Percentage progress is never invented.'}</small>
         </span>
-        <span className={styles.progressTrack} data-indeterminate={Boolean(activeLabel) || undefined} aria-hidden="true">{activeLabel ? <i /> : null}</span>
+        <span className={styles.progressTrack} data-progress-track="" data-indeterminate={Boolean(activeLabel) || undefined} aria-hidden="true">{activeLabel ? <i /> : null}</span>
         <span className={styles.progressActions}>
           <button type="button" disabled title="Host verification tasks cannot be paused from this workspace.">❚❚ Pause</button>
           <button type="button" disabled title="No cancellation channel exists for a host task; aborting the response would not stop it.">◻ Cancel</button>

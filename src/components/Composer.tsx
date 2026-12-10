@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -250,9 +251,9 @@ export function Composer() {
               <p>{selectedOrbNode.summary}</p>
               {selectedOrbNode.reason ? <p className="mono">MATCH: {selectedOrbNode.reason}</p> : null}
               {selectedOrbNode.route ? (
-                <a className="action action--ghost" href={selectedOrbNode.route}>
+                <Link className="action action--ghost" href={selectedOrbNode.route} prefetch={false}>
                   Open verified route <span className="action-arrow" aria-hidden="true">↗</span>
-                </a>
+                </Link>
               ) : null}
               <button type="button" className="icon-button" onClick={() => setSelectedOrbId(null)}>
                 CLEAR SELECTION
@@ -333,7 +334,7 @@ export function Composer() {
                             <div>
                               <p className="assembly__item-name">
                                 {entry.entity.route ? (
-                                  <a href={entry.entity.route}>{entry.entity.name}</a>
+                                  <Link href={entry.entity.route} prefetch={false}>{entry.entity.name}</Link>
                                 ) : (
                                   entry.entity.name
                                 )}
@@ -430,15 +431,15 @@ export function Composer() {
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24, alignItems: 'center' }}>
-            <a className="action" href={divisionRoute('solutions')}>
+            <Link className="action" href={divisionRoute('solutions')} prefetch={false}>
               Browse solutions instead
-            </a>
-            <a className="action action--ghost" href="/contact">
+            </Link>
+            <Link className="action action--ghost" href="/contact">
               Skip to contact
               <span className="action-arrow" aria-hidden="true">
                 ↗
               </span>
-            </a>
+            </Link>
           </div>
         </>
       )}

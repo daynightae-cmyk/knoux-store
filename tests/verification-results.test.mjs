@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { loadTypeScript } from './load.mjs';
 import { readFile } from 'node:fs/promises';
 const { modelPriceLabel } = await loadTypeScript('../src/lib/build/model-search.ts');
-const { mergeVerificationResults, verificationChecksAtHead, currentWorkspaceVerificationChecks } = await loadTypeScript('../src/components/build/dev/verification-results.ts');
+const { mergeVerificationResults, verificationChecksAtHead, currentWorkspaceVerificationChecks, releaseReadiness } = await loadTypeScript('../src/components/build/dev/verification-results.ts');
 const { workspaceFacts } = await loadTypeScript('../src/components/build/dev/workspace-facts.ts');
 const { initialBuildState } = await loadTypeScript('../src/lib/build/workspace-state.ts');
 const check = (id) => ({ id, status: 'pass' });
 const snapshot = (headSha, checks, sourceState = 'clean') => ({ headSha, checks, sourceState, capturedAt: 'test' });
+const receipt = (id, status = 'pass', ranAt = '2026-12-08T10:00:00.000Z', exitCode = status === 'pass' ? 0 : 1) => ({ id, status, ranAt, exitCode });
+const capturedAt = '2026-12-08T10:01:00.000Z';
 test('unknown or partially unknown model prices never become a paid or free claim', () => {
   const label = (inputPerMillion, outputPerMillion) => modelPriceLabel({ pricing: { inputPerMillion, outputPerMillion } });
   assert.equal(label(0, 0), 'FREE'); assert.equal(label(1, 2), 'PLAN');
@@ -38,6 +40,22 @@ test('same HEAD never pools results across WIP, unknown or legacy snapshots', ()
         priorSource === 'clean' && incomingSource === 'clean' ? ['build', 'test'] : ['test']);
     }
   }
+});
+
+test('release readiness requires fresh Build, Lint, Typecheck and Test receipts', () => {
+  const buildOnly = [receipt('build')];
+  assert.deepEqual(releaseReadiness(buildOnly, capturedAt), { label: 'Build', status: 'PASS' });
+  assert.deepEqual(releaseReadiness([receipt('build'), receipt('lint', 'fail'), receipt('typecheck'), receipt('test')], capturedAt), { label: 'Release Readiness', status: 'FAIL' });
+  assert.deepEqual(releaseReadiness([receipt('build'), receipt('lint'), receipt('test')], capturedAt), { label: 'Build', status: 'PASS' });
+  assert.deepEqual(releaseReadiness([receipt('build'), receipt('lint'), receipt('typecheck'), receipt('test', 'fail')], capturedAt), { label: 'Release Readiness', status: 'FAIL' });
+  assert.deepEqual(releaseReadiness(['build', 'lint', 'typecheck', 'test'].map((id) => receipt(id)), capturedAt), { label: 'Release Readiness', status: 'PASS' });
+  assert.deepEqual(releaseReadiness(['build', 'lint', 'typecheck', 'test'].map((id) => receipt(id, 'pass', '2026-12-08T10:02:00.000Z')), capturedAt), { label: 'Build', status: 'NOT RUN' });
+});
+
+test('Package & Sign has no Preview or runtime evidence mapping', async () => {
+  const pipeline = await readFile(new URL('../src/components/build/dev/BuildPipelinePage.tsx', import.meta.url), 'utf8');
+  assert.match(pipeline, /\['Package & Sign', null\]/);
+  assert.match(pipeline, /item\?\.evidence \?\? 'NOT MEASURED'/);
 });
 
 function currentState() {

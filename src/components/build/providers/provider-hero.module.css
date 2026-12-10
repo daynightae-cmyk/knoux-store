@@ -97,6 +97,59 @@
   border-color: rgba(216, 180, 254, .15);
 }
 
+/* The reference orbit rotates continuously and slowly. It pauses on hover of a
+   node or the dossier, and stops entirely under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-paused='true']) .orbitField {
+    animation: providerOrbitRotate 72s linear infinite;
+  }
+  .hero:not([data-paused='true']) .orbitField::before {
+    animation: providerOrbitRotate 96s linear infinite reverse;
+  }
+  .hero:not([data-paused='true']) .orbitField::after {
+    animation: providerOrbitRotate 120s linear infinite;
+  }
+  .hero:hover .orbitField,
+  .hero:focus-within .orbitField {
+    animation-play-state: paused;
+  }
+}
+@keyframes providerOrbitRotate {
+  to { rotate: 360deg; }
+}
+
+/* ── vapor / steam wisps ──────────────────────────────────────────────────
+   Soft translucent wisps rising around planet edges and along screen edges.
+   Slow drift + fade + slight scale; opacity stays low so text is never
+   obscured. Paused on hover and under reduced motion. ───────────────────── */
+
+.vapor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.wisp {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(10px);
+  animation: providerWispRise linear infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not([data-paused='true']) .wisp { animation-play-state: running; }
+  .hero:hover .wisp, .hero:focus-within .wisp { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp { animation: none !important; opacity: .06 !important; }
+}
+@keyframes providerWispRise {
+  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
+  40% { opacity: .14; }
+  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+}
+
 /* ── title band ─────────────────────────────────────────────────────────── */
 
 .header {
@@ -1336,17 +1389,15 @@
 /* ── motion control ─────────────────────────────────────────────────────── */
 
 .motionControl {
-  position: absolute;
-  z-index: 4;
-  top: 4px;
-  right: 10px;
-  min-height: 24px;
-  padding: 3px 10px;
+  position: static;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(192, 132, 252, .3);
   background: rgba(20, 11, 38, .72);
   color: var(--muted);
-  font-size: 9.5px;
+  font-size: 10px;
   cursor: pointer;
 }
 
@@ -1620,3 +1671,354 @@
 
 :global([data-cosmic-reduced]) .authFeedback > svg { display: none; }
 :global([data-cosmic-reduced]) .authReceipt { animation: none; }
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Reference scale (desktop)
+   The owner reference is a 1672 × 941 frame: a 34px title, a 40px section
+   strip, 70–80px orbital nodes, a 130px core and a 22px dossier title. Below
+   those values the frame reads as a miniature of the reference rather than
+   the reference itself, so the desktop step is set explicitly. Narrow layouts
+   keep their own tested scale.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 1001px) {
+  .header {
+    padding: 24px clamp(14px, 2vw, 34px) 10px;
+    gap: 12px clamp(16px, 2vw, 34px);
+  }
+  .titleMark {
+    width: 54px;
+    height: 54px;
+  }
+  .titleMark svg {
+    width: 24px;
+    height: 38px;
+  }
+  .crumb {
+    margin-bottom: 7px;
+    font-size: 10.5px;
+  }
+  .hero h1 {
+    font-family: var(--sans, Arial, Helvetica, sans-serif);
+    font-style: normal;
+    font-weight: 600;
+    font-size: clamp(28px, 2.5vw, 38px);
+    letter-spacing: -.035em;
+  }
+  .hero h1 em {
+    font-family: var(--serif, Georgia, 'Times New Roman', serif);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: #dcb8ff;
+    background: linear-gradient(100deg, #f8eeff 4%, #d8b4fe 46%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: .04em;
+  }
+  .lede {
+    font-size: 12px;
+    max-width: min(100%, 760px);
+  }
+  .engineCard {
+    padding: 10px 14px;
+  }
+  .engineCard strong { font-size: 12.5px; }
+  .engineCard small { font-size: 10px; }
+  .chips {
+    gap: 10px 20px;
+  }
+  .chips li {
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .chips li .glyph {
+    width: 18px;
+    height: 18px;
+  }
+  .chips li small { font-size: 9.5px; }
+
+  .controls { padding-bottom: 12px; }
+  .sections { gap: 6px; }
+  .sections button {
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 11.5px;
+  }
+  .sections button .glyph {
+    width: 15px;
+    height: 15px;
+  }
+  .searchField input {
+    min-height: 38px;
+    width: clamp(190px, 18vw, 320px);
+    font-size: 12px;
+    padding-left: 32px;
+  }
+  .searchIcon svg { width: 15px; height: 15px; }
+  .tool { width: 38px; height: 38px; }
+  .tool .glyph { width: 17px; height: 17px; }
+  .modeSwitch button { min-height: 32px; font-size: 10.5px; }
+
+  .stage {
+    padding-top: 12px;
+    gap: 16px clamp(12px, 1.5vw, 30px);
+  }
+  .rail { gap: 13px; }
+  .coreColumn { gap: 24px; }
+  .core { margin-bottom: 6px; }
+  .node {
+    min-height: 74px;
+    padding: 11px 16px 11px 11px;
+    gap: 13px;
+    border-radius: 18px;
+    border-color: rgba(203, 168, 255, .44);
+    background: linear-gradient(115deg, rgba(55, 30, 94, .9), rgba(19, 10, 36, .92));
+    box-shadow: 0 0 22px rgba(124, 58, 237, .26), inset 0 0 20px rgba(192, 132, 252, .09);
+  }
+  .nodeBadge {
+    width: 46px;
+    height: 46px;
+  }
+  .nodeLogo { width: 28px; height: 28px; }
+  .nodeBody strong { font-size: 15px; }
+  .nodeBody small { font-size: 10.5px; }
+  .nodeState { font-size: 10.5px; margin-top: 3px; }
+  .more { padding: 12px 16px; font-size: 12px; border-radius: 14px; }
+
+  .core { width: 120px; height: 120px; }
+  .coreOrb {
+    width: 94px;
+    height: 94px;
+    box-shadow: 0 0 40px rgba(237, 233, 254, .95), 0 0 80px rgba(192, 132, 252, .75), 0 0 140px rgba(168, 85, 247, .5), inset 0 0 20px rgba(255, 255, 255, .8);
+  }
+  .coreOrb svg { width: 30px; height: 50px; }
+  .coreLabel { bottom: -15px; font-size: 8.5px; letter-spacing: .22em; }
+
+  .dossier {
+    padding: 13px 15px 14px;
+    border-radius: 18px;
+    border-color: rgba(203, 168, 255, .5);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .55), 0 0 54px rgba(147, 51, 234, .3), inset 0 0 46px rgba(192, 132, 252, .08);
+  }
+  .dossierBadge { width: 44px; height: 44px; }
+  .dossierLogo { width: 27px; height: 27px; }
+  .dossierIdentity h2 { font-size: 22px; }
+  .dossierIdentity small { font-size: 10px; }
+  .dossierState { font-size: 11px; padding: 5px 12px; }
+  .dossierGetApi { min-height: 33px; font-size: 11.5px; padding: 6px 14px; }
+  .dossierTabs { padding-bottom: 7px; }
+  .dossierTabs button {
+    min-height: 30px;
+    padding: 4px 11px;
+    font-size: 11px;
+  }
+  .dossierTabs button .glyph { width: 14px; height: 14px; }
+  .card { padding: 10px 12px 11px; border-radius: 12px; }
+  .card h3 { font-size: 12px; }
+  .facts > div { grid-template-columns: 98px minmax(0, 1fr); gap: 10px; }
+  .facts dt { font-size: 9.5px; }
+  .facts dd { font-size: 10.5px; }
+  .rows strong { font-size: 12px; }
+  .rows small, .rowMeta { font-size: 10px; }
+  .note { font-size: 9.5px; }
+  .dossierStats strong { font-size: 17px; }
+  .dossierStats small { font-size: 9.5px; }
+  .dossierStats span { font-size: 9px; }
+  .dossierActions button { min-height: 32px; padding: 6px 11px; font-size: 11px; }
+  .engineRail { padding-top: 11px; padding-bottom: 11px; }
+  .engineRailTitle strong { font-size: 13px; }
+  .engineRailTitle small { font-size: 10px; }
+  .engineStat { font-size: 12px; }
+  .engineStat small { font-size: 9.5px; }
+  .engineStat i { width: 9px; height: 9px; }
+}
+
+/* A little more light behind the core and dossier: the reference is lit from
+   the centre, and the constellation sits on a violet horizon rather than a
+   flat field. */
+@media (min-width: 1001px) {
+  .nebula {
+    background:
+      radial-gradient(ellipse 30% 24% at 50% 34%, rgba(192, 132, 252, .34), transparent 70%),
+      radial-gradient(ellipse 34% 26% at 24% 66%, rgba(168, 85, 247, .28), transparent 72%),
+      radial-gradient(ellipse 30% 24% at 80% 44%, rgba(192, 132, 252, .24), transparent 74%),
+      radial-gradient(ellipse 52% 30% at 50% 100%, rgba(147, 51, 234, .38), transparent 70%);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Reference scale (desktop)
+   The owner reference is a 1672 × 941 frame: a 34px title, a 38px section
+   strip, 70–80px orbital nodes, a ~120px core and a 22px dossier title. Below
+   those values the frame reads as a miniature of the reference rather than
+   the reference itself, so the desktop step is set explicitly. Narrow layouts
+   keep their own tested scale.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 1001px) {
+  .header {
+    padding: 24px clamp(14px, 2vw, 34px) 10px;
+    gap: 12px clamp(16px, 2vw, 34px);
+  }
+  .titleMark {
+    width: 54px;
+    height: 54px;
+  }
+  .titleMark svg {
+    width: 24px;
+    height: 38px;
+  }
+  .crumb {
+    margin-bottom: 7px;
+    font-size: 10.5px;
+  }
+  .hero h1 {
+    font-family: var(--sans, Arial, Helvetica, sans-serif);
+    font-style: normal;
+    font-weight: 600;
+    font-size: clamp(28px, 2.5vw, 38px);
+    letter-spacing: -.035em;
+  }
+  .hero h1 em {
+    font-family: var(--serif, Georgia, 'Times New Roman', serif);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: #dcb8ff;
+    background: linear-gradient(100deg, #f8eeff 4%, #d8b4fe 46%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding-right: .04em;
+  }
+  .lede {
+    font-size: 12.5px;
+    max-width: 66ch;
+  }
+  .engineCard {
+    padding: 10px 14px;
+  }
+  .engineCard strong { font-size: 12.5px; }
+  .engineCard small { font-size: 10px; }
+  .chips {
+    gap: 10px 20px;
+  }
+  .chips li {
+    gap: 8px;
+    font-size: 11.5px;
+  }
+  .chips li .glyph {
+    width: 18px;
+    height: 18px;
+  }
+  .chips li small { font-size: 9.5px; }
+
+  .controls { padding-bottom: 12px; }
+  .sections { gap: 6px; }
+  .sections button {
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 11.5px;
+  }
+  .sections button .glyph {
+    width: 15px;
+    height: 15px;
+  }
+  .searchField input {
+    min-height: 38px;
+    width: clamp(190px, 18vw, 320px);
+    font-size: 12px;
+    padding-left: 32px;
+  }
+  .searchIcon svg { width: 15px; height: 15px; }
+  .tool { width: 38px; height: 38px; }
+  .tool .glyph { width: 17px; height: 17px; }
+  .modeSwitch button { min-height: 32px; font-size: 10.5px; }
+
+  .stage {
+    padding-top: 12px;
+    gap: 16px clamp(12px, 1.5vw, 30px);
+  }
+  .rail { gap: 13px; }
+  .stage > :nth-child(1) .node:first-child { width: 86%; margin-left: 14%; }
+  .stage > :nth-child(3) .node:first-child { width: 72%; margin-right: 28%; }
+  .node {
+    min-height: 74px;
+    padding: 11px 16px 11px 11px;
+    gap: 13px;
+    border-radius: 18px;
+    border-color: rgba(203, 168, 255, .44);
+    background: linear-gradient(115deg, rgba(55, 30, 94, .9), rgba(19, 10, 36, .92));
+    box-shadow: 0 0 22px rgba(124, 58, 237, .26), inset 0 0 20px rgba(192, 132, 252, .09);
+  }
+  .nodeBadge {
+    width: 46px;
+    height: 46px;
+  }
+  .nodeLogo { width: 28px; height: 28px; }
+  .nodeBody strong { font-size: 15px; }
+  .nodeBody small { font-size: 10.5px; }
+  .nodeState { font-size: 10.5px; margin-top: 3px; }
+  .more { padding: 12px 16px; font-size: 12px; border-radius: 14px; }
+
+  .core { width: 120px; height: 120px; }
+  .coreOrb {
+    width: 94px;
+    height: 94px;
+    box-shadow: 0 0 40px rgba(237, 233, 254, .95), 0 0 80px rgba(192, 132, 252, .75), 0 0 140px rgba(168, 85, 247, .5), inset 0 0 20px rgba(255, 255, 255, .8);
+  }
+  .coreOrb svg { width: 30px; height: 50px; }
+  .coreLabel { bottom: -15px; font-size: 8.5px; letter-spacing: .22em; }
+
+  .dossier {
+    padding: 13px 15px 14px;
+    border-radius: 18px;
+    border-color: rgba(203, 168, 255, .5);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, .55), 0 0 54px rgba(147, 51, 234, .3), inset 0 0 46px rgba(192, 132, 252, .08);
+  }
+  .dossierBadge { width: 44px; height: 44px; }
+  .dossierLogo { width: 27px; height: 27px; }
+  .dossierIdentity h2 { font-size: 22px; }
+  .dossierIdentity small { font-size: 10px; }
+  .dossierState { font-size: 11px; padding: 5px 12px; }
+  .dossierGetApi { min-height: 33px; font-size: 11.5px; padding: 6px 14px; }
+  .dossierTabs { padding-bottom: 7px; }
+  .dossierTabs button {
+    min-height: 30px;
+    padding: 4px 11px;
+    font-size: 11px;
+  }
+  .dossierTabs button .glyph { width: 14px; height: 14px; }
+  .card { padding: 10px 12px 11px; border-radius: 12px; }
+  .card h3 { font-size: 12px; }
+  .facts > div { grid-template-columns: 98px minmax(0, 1fr); gap: 10px; }
+  .facts dt { font-size: 9.5px; }
+  .facts dd { font-size: 10.5px; }
+  .rows strong { font-size: 12px; }
+  .rows small, .rowMeta { font-size: 10px; }
+  .note { font-size: 9.5px; }
+  .dossierStats strong { font-size: 17px; }
+  .dossierStats small { font-size: 9.5px; }
+  .dossierStats span { font-size: 9px; }
+  .dossierActions button { min-height: 32px; padding: 6px 11px; font-size: 11px; }
+  .engineRail { padding-top: 11px; padding-bottom: 11px; }
+  .engineRailTitle strong { font-size: 13px; }
+  .engineRailTitle small { font-size: 10px; }
+  .engineStat { font-size: 12px; }
+  .engineStat small { font-size: 9.5px; }
+  .engineStat i { width: 9px; height: 9px; }
+
+  /* The reference is lit from the centre: a violet halo behind the core and a
+     horizon under the constellation rather than a flat field. */
+  .nebula {
+    background:
+      radial-gradient(ellipse 30% 24% at 50% 34%, rgba(192, 132, 252, .34), transparent 70%),
+      radial-gradient(ellipse 34% 26% at 24% 66%, rgba(168, 85, 247, .28), transparent 72%),
+      radial-gradient(ellipse 30% 24% at 80% 44%, rgba(192, 132, 252, .24), transparent 74%),
+      radial-gradient(ellipse 52% 30% at 50% 100%, rgba(147, 51, 234, .38), transparent 70%);
+  }
+}
