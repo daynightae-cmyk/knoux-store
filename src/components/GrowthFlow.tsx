@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import {
   bandForAmount,
@@ -209,13 +210,13 @@ export function GrowthFlow() {
               })}
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 26 }}>
-              <a className="action" href="/contact?requestType=growth&target=growth">
+              <Link className="action" href="/contact?requestType=growth&target=growth">
                 Send this as an enquiry
                 <span className="action-arrow" aria-hidden="true">
                   ↗
                 </span>
-              </a>
-              <a className="action" href="/build">Compose the full stack</a>
+              </Link>
+              <Link className="action" href="/build" prefetch={false}>Compose the full stack</Link>
             </div>
             <p className="meta-row" style={{ marginTop: 20 }}>
               <span>Step {step} of 3</span>

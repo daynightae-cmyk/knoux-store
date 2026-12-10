@@ -13,14 +13,76 @@
 .dev-plan-review a{display:inline-block;margin:18px;color:#d3c2f1;text-decoration:underline}
 .dev-plan-error{padding:18px 24px;border:1px solid #c3acc54d;border-radius:10px;background:#281b2980;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
 .dev-plan-error a{color:#ddccef;text-decoration:underline}
-/* Reference 02 — the page opens as the environment itself: eyebrow, the
-   active area as a large quiet heading, one line of scope, the measurement
-   stamp. The particle figure lives in the shell sky behind the right field;
-   no artwork banner is stacked on top of it. */
-.dev-engineering-head{max-width:970px;margin:26px 0 8px;position:relative;z-index:2}
-.dev-engineering-head h1{margin:10px 0 12px;color:#f7f2fd;font-size:clamp(40px,4.6vw,64px);font-weight:450;letter-spacing:-.035em;line-height:1.02}
-.dev-engineering-head p{margin:0;max-width:62ch;color:#d3c2ec;font-size:clamp(13px,1.3vw,16px);line-height:1.6}
-.dev-engineering-head__detail{display:inline-block;margin-top:12px;color:#c4a6e6;font:10px var(--font-mono,monospace);letter-spacing:.14em}
+/* Reference 82230 — a wide cinematic title field. The quiet left side carries
+   the environment title; canonical geometry sits above the planetary glow at
+   the right. The measured Engineering Console remains immediately below. */
+.dev-engineering-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2.64 / 1;
+  min-height: 360px;
+  margin: -8px calc(-1 * var(--dev-content-pad, 28px)) 0;
+  padding: clamp(28px, 3.8vw, 56px) clamp(24px, 4vw, 58px);
+  border-bottom: 1px solid rgba(196, 164, 255, .14);
+  background:
+    radial-gradient(ellipse 48% 112% at 88% 116%, rgba(124, 58, 237, .34), transparent 66%),
+    radial-gradient(ellipse 38% 84% at 4% -18%, rgba(88, 28, 135, .24), transparent 72%),
+    linear-gradient(180deg, #08050f, #05030b);
+}
+.dev-engineering-banner::before {
+  /* Deterministic sky: a seeded grain set and one nebula bank on the right, so
+     the title field keeps its depth without a second subject. */
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 62% 18%, rgba(255, 255, 255, .9) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 71% 32%, rgba(245, 235, 255, .8) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 78% 12%, rgba(255, 255, 255, .72) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 84% 26%, rgba(232, 213, 255, .84) 0 .8px, transparent 2px),
+    radial-gradient(circle at 91% 16%, rgba(255, 255, 255, .62) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 74% 58%, rgba(240, 226, 255, .6) 0 .5px, transparent 1.5px),
+    radial-gradient(ellipse 42% 58% at 82% 6%, rgba(147, 51, 234, .22), transparent 70%);
+}
+.dev-engineering-banner__vignette { position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, rgba(5,3,11,.9) 0%, rgba(5,3,11,.62) 46%, rgba(5,3,11,.08) 100%); pointer-events: none; }
+.dev-engineering-banner__orbit { position: absolute; z-index: 0; left: 34%; right: -18%; top: 48%; height: 74%; border: 1px solid rgba(216, 180, 254, .2); border-radius: 50%; transform: rotate(-9deg); box-shadow: 0 0 22px rgba(168, 85, 247, .12); pointer-events: none; }
+/* The planet is a wide circle whose apex sits in the lower-right quadrant, so
+   the lit rim crosses the banner at 58–67% of its height the way 82230 does. */
+.dev-engineering-banner__limb { position: absolute; z-index: 0; left: 20%; top: 63%; width: 120%; aspect-ratio: 1; border-radius: 50%; border-top: 2px solid rgba(232, 213, 255, .78); background: radial-gradient(ellipse 60% 30% at 50% 0%, rgba(168, 85, 247, .38), rgba(8, 5, 16, .96) 58%); box-shadow: 0 -22px 90px rgba(150, 92, 235, .45), inset 0 2px 0 rgba(240, 222, 255, .34); pointer-events: none; }
+/* The sunrise on the planet's shoulder: the reference's one strong light. */
+.dev-engineering-banner__limb::after { content: ''; position: absolute; left: 50%; top: 0; width: 34%; height: 16%; translate: -50% -50%; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, .7), rgba(226, 200, 255, .36) 30%, rgba(168, 85, 247, .18) 58%, transparent 76%); filter: blur(10px); mix-blend-mode: screen; }
+.dev-engineering-banner__signature { position: absolute; z-index: 1; inset-block-start: 5%; inset-inline-end: 9%; opacity: .44; transform: scale(.72); transform-origin: top right; }
+.dev-engineering-banner__brand { position: relative; z-index: 2; margin: 0; display: flex; align-items: center; gap: 12px; color: #fff; font-size: clamp(18px, 2vw, 28px); font-weight: 650; letter-spacing: -.02em; }
+.dev-engineering-banner__brand i { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 5px #b57aff; }
+.dev-engineering-banner__brand span { padding-inline-start: 6px; color: #cfc2e0; font-size: .44em; font-weight: 400; letter-spacing: .36em; }
+.dev-engineering-banner__title { position: absolute; z-index: 2; inset-inline-start: clamp(24px, 4vw, 58px); top: 45%; transform: translateY(-38%); max-width: min(560px, 54%); text-align: start; }
+.dev-engineering-banner__title h1 { margin: 8px 0 12px; color: #f1e9fa; font-size: clamp(32px, 3.6vw, 54px); font-weight: 300; letter-spacing: -.02em; line-height: 1.04; }
+.dev-engineering-banner__title p { margin: 0; max-width: 54ch; color: #c4b6d4; font-size: clamp(12px, 1.15vw, 14px); line-height: 1.6; }
+.dev-engineering-banner__stamp { display: inline-block; margin-top: 16px; color: #b9a0d4; font: 9px var(--font-mono, monospace); letter-spacing: .14em; }
+@media (max-width: 900px) {
+  .dev-engineering-banner { aspect-ratio: auto; min-height: 390px; }
+  .dev-engineering-banner__title { max-width: 70%; }
+  .dev-engineering-banner__signature { inset-inline-end: 3%; opacity: .25; }
+  .dev-engineering-banner__orbit { left: 40%; }
+}
+@media (max-width: 600px) {
+  .dev-engineering-banner { min-height: 370px; padding-block: 24px; }
+  .dev-engineering-banner__title { max-width: 88%; top: 55%; }
+  .dev-engineering-banner__title h1 { font-size: clamp(30px, 9vw, 42px); }
+  .dev-engineering-banner__title p { font-size: 12px; }
+  .dev-engineering-banner__signature { inset-block-start: 12%; transform: scale(.56); opacity: .2; }
+  .dev-engineering-banner__limb { left: 8%; top: 68%; width: 170%; }
+}
+/* An unread host is an alert, not a red slab: amber boundary, plain title,
+   the measured message and the rule that keeps every other reading honest. */
+.dev-engineering-alert { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 13px; margin: 16px 0 0; padding: 15px 18px; border: 1px solid #e9c46a40; border-inline-start: 2px solid #e9c46a; border-radius: 12px; background: linear-gradient(100deg, rgba(42, 33, 25, .5), rgba(21, 16, 32, .82)); }
+.dev-engineering-alert__icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid #e9c46a80; color: #f3d9a4; background: #e9c46a14; font: 600 12px/1 var(--mono, monospace); }
+.dev-engineering-alert strong { color: #f6e7c8; font-size: 13px; letter-spacing: .02em; }
+.dev-engineering-alert p { margin: 5px 0 0; color: #d9c9ae; font-size: 12.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.dev-engineering-alert .dev-engineering-alert__hint { color: #a99b85; font-size: 11.5px; }
 .dev-engineering-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
 .dev-home-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:20px 0;margin:0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;position:relative;z-index:2}
 .dev-home-context dt{font:10px var(--mono,monospace);color:#b4a4ca;margin-bottom:7px}
@@ -29,6 +91,14 @@
 .dev-engineering-tabs a{padding:10px 14px;border:1px solid #c8bfd329;border-radius:6px;font-size:13px;text-transform:capitalize}
 .dev-engineering-tabs a[aria-current=page]{background:#b9a0df22;color:#f1e7ff;border-color:#b9a0df66}
 .dev-engineering-console .dev-panel{margin:24px 0;background:#0f1017dc}
+/* Measurement summary: four honest readings, never a score. Each cell mirrors
+   a value the console actually measured, and says so in its caption. */
+.dev-evidence-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 4px;position:relative;z-index:2}
+.dev-evidence-strip>div{padding:12px 14px;border:1px solid #d8b4fe2e;border-radius:12px;background:linear-gradient(150deg,#261b454d,#0d0a1938)}
+.dev-evidence-strip span{display:block;color:#b8a6d4;font:9px var(--font-mono,monospace);letter-spacing:.14em}
+.dev-evidence-strip strong{display:block;margin-top:6px;color:#f4ecfd;font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.dev-evidence-strip small{display:block;margin-top:4px;color:#a795c2;font-size:10px;line-height:1.5}
+@media(max-width:900px){.dev-evidence-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dev-engineering-console .dev-panel__body{padding:clamp(18px,2.5vw,32px)}
 .dev-engineering-console .dev-kv{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 .dev-engineering-console .dev-list small,.dev-engineering-console .dev-note{font-size:12px;line-height:1.6}

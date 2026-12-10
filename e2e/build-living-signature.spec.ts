@@ -1,0 +1,183 @@
+import { test, expect } from '@playwright/test';
+
+/** Focused contracts for the visual recovery; every check uses production HTML. */
+test.beforeEach(async ({}, info) => {
+  test.skip(info.project.name !== 'desktop', 'Explicit viewport and motion probes are supplied here.');
+});
+
+test('landing places the canonical signature in an orbital composition and freezes reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/build');
+
+  const signature = page.locator('[data-living-signature][data-variant="hero"]');
+  await expect(signature).toBeVisible();
+  // The state is only trustworthy once the canvas has painted: the server
+  // markup carries the requested state, the first paint the effective one.
+  await expect(signature).toHaveAttribute('data-paints', /^[1-9]\d*$/);
+  await expect(signature).toHaveAttribute('data-state', 'still');
+  await expect(signature).toHaveAttribute('data-loop', 'stable');
+  await expect(signature).toHaveAttribute('data-motion', 'stable');
+  await expect.poll(async () => {
+    const before = Number(await signature.getAttribute('data-paints'));
+    await page.waitForTimeout(150);
+    return Number(await signature.getAttribute('data-paints')) - before;
+  }, { timeout: 5000 }).toBe(0);
+
+  const box = await signature.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x + box!.width / 2).toBeGreaterThan(1440 * .43);
+  expect(box!.x + box!.width / 2).toBeLessThan(1440 * .57);
+  expect(box!.y + box!.height / 2).toBeGreaterThan(900 * .43);
+  expect(box!.y + box!.height / 2).toBeLessThan(900 * .68);
+  await expect(page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link')).toHaveCount(5);
+  await expect(page.locator('[data-limb]')).toBeVisible();
+});
+
+test('Engineering uses the wide left-title banner and a static held signature', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const banner = page.locator('.dev-engineering-banner');
+  const title = page.getByRole('heading', { name: 'Engineering Environment', level: 1 });
+  const signature = banner.locator('[data-living-signature]');
+
+  // `held` is a state signal, so the unmeasured environment stays muted with or
+  // without reduced motion, and neither state may own an animation frame.
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/build/engineering');
+    await expect(signature).toHaveAttribute('data-paints', /^[1-9]\d*$/);
+    await expect(signature).toHaveAttribute('data-state', 'held');
+    await expect(signature).toHaveAttribute('data-motion', 'stable');
+    await expect(signature).toHaveAttribute('data-loop', 'stable');
+    await expect.poll(async () => {
+      const before = Number(await signature.getAttribute('data-paints'));
+      await page.waitForTimeout(150);
+      return Number(await signature.getAttribute('data-paints')) - before;
+    }, { timeout: 5000 }).toBe(0);
+  }
+
+  const bannerBox = await banner.boundingBox();
+  const titleBox = await title.boundingBox();
+  expect(bannerBox).not.toBeNull();
+  expect(titleBox).not.toBeNull();
+  expect(bannerBox!.width / bannerBox!.height).toBeCloseTo(2.64, 1);
+  expect(titleBox!.x).toBeLessThan(bannerBox!.x + 100);
+  const tabs = await page.locator('.dev-engineering-tabs').boundingBox();
+  expect(tabs!.y).toBeGreaterThanOrEqual(bannerBox!.y + bannerBox!.height);
+});
+
+test('Terminal and PowerShell keep their real session panel near the compact runtime identity', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const surface of ['terminal', 'powershell'] as const) {
+    await page.goto(`/build/${surface}`);
+    const runtime = page.locator(`header[data-surface="${surface}"]`);
+    const panel = page.locator('.dev-console').first();
+    await expect(runtime).toBeVisible();
+    await expect(panel).toBeVisible();
+    const runtimeBox = await runtime.boundingBox();
+    const panelBox = await panel.boundingBox();
+    expect(runtimeBox!.height).toBeLessThanOrEqual(160);
+    expect(panelBox!.y).toBeLessThanOrEqual(240);
+    await expect(runtime.getByRole('navigation', { name: 'Runtime surfaces' }).getByRole('link')).toHaveCount(3);
+    await expect(runtime.locator('[aria-current="page"]')).toHaveCount(1);
+    const signature = runtime.locator('[data-living-signature]');
+    await expect(signature).toHaveAttribute('data-paints', /^[1-9]\d*$/);
+    await expect(signature).toHaveAttribute('data-state', 'held');
+    await expect(signature).toHaveAttribute('data-motion', 'stable');
+    await expect(signature).toHaveAttribute('data-loop', 'stable');
+    await expect.poll(async () => {
+      const before = Number(await signature.getAttribute('data-paints'));
+      await page.waitForTimeout(150);
+      return Number(await signature.getAttribute('data-paints')) - before;
+    }, { timeout: 5000 }).toBe(0);
+    await expect(panel).toContainText(/SIGN IN REQUIRED|BRIDGE UNAVAILABLE|MEASURING|CHECKING BRIDGE/);
+  }
+});
+
+test('mobile status and runtime controls remain bounded in LTR and RTL', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const direction of ['ltr', 'rtl']) {
+    await page.goto('/build');
+    await page.evaluate((dir) => { document.documentElement.dir = dir; }, direction);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    const geometry = await page.locator('[data-build-status-bar]').evaluate((bar) => {
+      const outer = bar.getBoundingClientRect();
+      const items = Array.from(bar.querySelectorAll('li')).map((item) => {
+        const rect = item.getBoundingClientRect();
+        return { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left };
+      });
+      return {
+        rows: new Set(items.map((item) => Math.round(item.top))).size,
+        height: outer.height,
+        contained: items.every((item) => item.left >= outer.left - 1 && item.right <= outer.right + 1 && item.bottom <= outer.bottom + 1),
+      };
+    });
+    expect(geometry.rows).toBeLessThanOrEqual(2);
+    expect(geometry.height).toBeLessThanOrEqual(88);
+    expect(geometry.contained).toBe(true);
+    const targets = await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link').evaluateAll((links) => links.map((link) => {
+      const rect = link.getBoundingClientRect();
+      return { width: rect.width, height: rect.height };
+    }));
+    for (const target of targets) expect(target.height).toBeGreaterThanOrEqual(44);
+  }
+
+  await page.goto('/build/terminal');
+  await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('Build removes hidden global header links without affecting other product routes', async ({ page }) => {
+  await page.goto('/build/terminal');
+  await expect(page.locator('.site-header')).toHaveCount(0);
+  const zeroSizeFocus: string[] = [];
+  for (let index = 0; index < 36; index += 1) {
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(() => {
+      const element = document.activeElement;
+      if (!(element instanceof HTMLAnchorElement)) return null;
+      const rect = element.getBoundingClientRect();
+      return rect.width === 0 && rect.height === 0 ? element.getAttribute('href') : null;
+    });
+    if (focused) zeroSizeFocus.push(focused);
+  }
+  expect(zeroSizeFocus).toEqual([]);
+  await page.goto('/products');
+  await expect(page.locator('.site-header')).toBeVisible();
+  await expect(page.locator('.site-header .brand')).toBeVisible();
+});
+
+test('fast navigation stays clean while slow intent reveals one compact contextual signature', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Navigation verification'));
+  await page.goto('/build');
+  const overlay = page.locator('[data-route-transition]');
+  await expect(overlay).toHaveAttribute('data-route-count', '0');
+  await page.locator('.dev-nav-link[href="/build/apps"]').click();
+  await expect(page).toHaveURL(/\/build\/apps$/);
+  await expect(overlay).toHaveAttribute('data-route-count', '1');
+  await expect(overlay).not.toHaveClass(/is-active/);
+
+  await page.route('**/build/services*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 650));
+    await route.continue();
+  });
+  await page.locator('.dev-nav-link[href="/build/services"]').click();
+  await expect(overlay).toHaveClass(/is-active/, { timeout: 2500 });
+  await expect(overlay).toHaveCSS('pointer-events', 'none');
+  await expect(page).toHaveURL(/\/build\/services$/);
+  await expect(overlay).toHaveAttribute('data-route-count', '2');
+  await expect(overlay).not.toHaveClass(/is-active/);
+  await expect(overlay.locator('a, button, input, [tabindex]')).toHaveCount(0);
+});
+
+test('arrival gateway completes once and never depends on a terminal session', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/build?boot=1');
+  const signature = page.locator('[data-living-signature][data-variant="boot"]');
+  await expect(signature).toHaveAttribute('data-gate-completions', '1', { timeout: 6000 });
+  await expect(page.locator('html')).not.toHaveAttribute('data-build-boot', 'armed');
+  await expect(signature).toHaveAttribute('data-gate-completions', '1');
+  await expect(page.locator('.dev-boot')).toBeHidden();
+});

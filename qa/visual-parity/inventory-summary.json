@@ -1,0 +1,123 @@
+{
+  "head": "c30fb943122f06fb34788d4b53d1647f1ed94ef2",
+  "branch": "feat/living-knoux-hero",
+  "originMain": "df48ec9ba75396a8d85a00c4484d2a2198b9384a",
+  "ahead": 8,
+  "behind": 0,
+  "uncommittedPathCount": 56,
+  "routeCount": 80,
+  "routeStatusCounts": {
+    "REFERENCE_BACKED": 25,
+    "SUPPORTING_ONLY": 8,
+    "NO_REFERENCE": 37,
+    "PROTECTED": 2,
+    "BLOCKED_REFERENCE_MISSING": 6,
+    "REDIRECT": 2
+  },
+  "referencePacks": [
+    {
+      "name": "approved-store-20261123",
+      "declared": 13,
+      "hashMatches": 13,
+      "missing": 0,
+      "mismatches": 0
+    },
+    {
+      "name": "owner-cosmic-expansion-20261124",
+      "declared": 10,
+      "hashMatches": 10,
+      "missing": 0,
+      "mismatches": 0
+    },
+    {
+      "name": "nsis",
+      "declared": 10,
+      "hashMatches": 10,
+      "missing": 0,
+      "mismatches": 0
+    },
+    {
+      "name": "owner-curation-20261124",
+      "declared": 29,
+      "hashMatches": 29,
+      "missing": 0,
+      "mismatches": 0
+    }
+  ],
+  "buildV3": {
+    "indexed": 32,
+    "actualPngs": 22,
+    "missingIndexed": 10
+  },
+  "buildSupportingPack": {
+    "declared": 30,
+    "presentByHash": 7,
+    "missingByHash": 23
+  },
+  "visualLibrary": [
+    {
+      "name": "01-vanta-digital-atelier",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "02-science-lab-sdf-dot-matrix",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "03-marlow-vance-digital-marketer",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "04-3d-mind-map",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "05-neural-bloom",
+      "status": "BLOCKED_REFERENCE_MISSING"
+    },
+    {
+      "name": "06-cinematic-organizational-handoff",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "07-futuristic-3d-portfolio",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "08-detailed-solar-system",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "09-landscape-editorial-process",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "10-golden-mind-lattice",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "11-pale-blue-dot",
+      "status": "BLOCKED_REFERENCE_MISSING"
+    },
+    {
+      "name": "12-ours-cosmic-scale",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "13-stunning-3d-interactive-portfolio",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "14-atul-verma-3d-profile",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "15-ushop-product-cinematic",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    },
+    {
+      "name": "16-cinematic-3d-scroll-experience",
+      "status": "RENDERABLE_INTERACTIVE_SOURCE"
+    }
+  ]
+}

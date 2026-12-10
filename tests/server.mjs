@@ -1,4 +1,7 @@
 import { spawn } from 'node:child_process';
+import { closeSync, mkdtempSync, openSync, readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -32,22 +35,93 @@ export function serverEnv(overrides = {}) {
 }
 
 export function startServer({ port, env = {} }) {
+  /*
+   * The child's output goes to a temporary log, not to `ignore`.
+   *
+   * This harness used to discard it, and a run that lost the race for a port
+   * (or for the build directory) reported only "Production server exited with
+   * 1" with nothing about why -- indistinguishable, from the outside, from a
+   * real defect in the page under test. The log is unlinked as soon as the
+   * process exits, so it never becomes a file the suite leaves behind; when the
+   * server does exit, the last lines it wrote are quoted in the failure.
+   */
+  const logDirectory = mkdtempSync(join(tmpdir(), 'knoux-next-start-'));
+  const logPath = join(logDirectory, 'server.log');
+  const logHandle = openSync(logPath, 'w');
   const child = spawn(
     process.execPath,
     ['node_modules/next/dist/bin/next', 'start', '-p', String(port), '-H', '127.0.0.1'],
-    { env: serverEnv(env), stdio: 'ignore', cwd: join(here, '..') },
+    { env: serverEnv(env), stdio: ['ignore', logHandle, logHandle], cwd: join(here, '..') },
   );
+  closeSync(logHandle);
+  child.serverLog = logPath;
+  /* Kept until this process ends: `waitForServer` reads it when the child
+     exits, and the `exit` event fires before a later `.then` on that promise,
+     so deleting it there would remove the reason before it could be quoted. */
+  process.once('exit', () => {
+    try { rmSync(logDirectory, { recursive: true, force: true }); } catch { /* already gone */ }
+  });
   return child;
 }
 
+/** The last lines a server wrote before it exited, or an empty string. */
+function exitReason(child) {
+  try {
+    const text = readFileSync(child.serverLog, 'utf8').trim();
+    if (!text) return '';
+    return `\n  next start said:\n    ${text.split(/\r?\n/).slice(-8).join('\n    ')}`;
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Is something already listening on the port?
+ *
+ * `next start` binds a fixed port. Two test files that both ask for one server
+ * and start it at the same moment race for the same socket, and the loser exits
+ * immediately -- so every test in that file failed with an opaque exit code
+ * while the same file passed on its own. Asking first turns a race into a wait.
+ */
+async function isListening(port) {
+  return new Promise((done) => {
+    const socket = createServer();
+    socket.once('error', (error) => done(error?.code === 'EADDRINUSE'));
+    socket.once('listening', () => socket.close(() => done(false)));
+    socket.listen(port, '127.0.0.1');
+  });
+}
+
+/**
+ * Wait until the server answers.
+ *
+ * Two properties are load-bearing:
+ *
+ *   - a port that is merely busy is not a failure. If the child exited but the
+ *     address answers, another instance of this build won the socket and is
+ *     serving exactly what the tests assert on;
+ *   - a child that exited for its own reason fails loudly, with the reason it
+ *     printed. It is never reported as "did not start in time".
+ */
 export async function waitForServer(child, origin, { attempts = 200, delayMs = 150 } = {}) {
+  const { port } = new URL(origin);
+  let exited = false;
   for (let attempt = 0; attempt < attempts; attempt += 1) {
-    if (child.exitCode !== null) throw new Error(`Production server exited with ${child.exitCode}`);
+    if (child.exitCode !== null) {
+      exited = true;
+      const serving = await fetch(origin).then((response) => response.ok, () => false);
+      if (serving) return;
+      throw new Error(`Production server exited with ${child.exitCode}${exitReason(child)}`);
+    }
     try {
       const response = await fetch(origin);
       if (response.ok) return;
     } catch {
       /* still starting */
+    }
+    if (!exited && (await isListening(port))) {
+      const serving = await fetch(origin).then((response) => response.ok, () => false);
+      if (serving) return;
     }
     await new Promise((done) => setTimeout(done, delayMs));
   }

@@ -1,0 +1,379 @@
+{
+  "route": "/build/providers",
+  "template": null,
+  "referenceStatus": "REFERENCE_BACKED",
+  "pageFile": "src/app/build/providers/page.tsx",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "motion": "reduced",
+  "requestedAt": "2026-12-10T03:39:56.815Z",
+  "capturedAt": "2026-12-10T03:40:01.176Z",
+  "head": "c30fb943122f06fb34788d4b53d1647f1ed94ef2",
+  "buildId": "o4SKs72DKpRtNagFfJSRp",
+  "serverPid": 16612,
+  "port": 64285,
+  "httpStatus": 200,
+  "finalUrl": "http://127.0.0.1:64285/build/providers",
+  "navigationError": null,
+  "metrics": {
+    "url": "http://127.0.0.1:64285/build/providers",
+    "title": "KNOuX — Engineering Digital Systems",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "document": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "clientHeight": 900,
+      "scrollHeight": 900,
+      "overflowX": 0
+    },
+    "body": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "scrollHeight": 900
+    },
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "main": {
+      "x": 218,
+      "y": 0,
+      "width": 1222,
+      "height": 856.5,
+      "top": 0,
+      "right": 1440,
+      "bottom": 856.5,
+      "left": 218
+    },
+    "anchors": [],
+    "sections": [],
+    "imageElements": [
+      {
+        "src": "http://127.0.0.1:64285/providers/gemini.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/anthropic.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/ollama.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openai.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openai.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openrouter.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/mistral.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/deepseek.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/opencode.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openai.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/anthropic.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/gemini.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openrouter.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/mistral.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/deepseek.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/qwen.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/opencode.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/ollama.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openai.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openai.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/anthropic.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/gemini.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      },
+      {
+        "src": "http://127.0.0.1:64285/providers/openai.svg",
+        "complete": true,
+        "naturalWidth": 150,
+        "naturalHeight": 150
+      }
+    ]
+  },
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:64285/api/build/provider-os",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:64285/api/build/project",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:64285/api/build/environment",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:64285/api/build/git",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:64285/api/build/integrations",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/api/build/provider-os"
+      },
+      "status": 401
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/api/build/project"
+      },
+      "status": 401
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/api/build/environment"
+      },
+      "status": 401
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/api/build/git"
+      },
+      "status": 401
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/api/build/integrations"
+      },
+      "status": 401
+    }
+  ],
+  "imageAssets": [
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/opencode.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 159,
+      "sha256": "b9eb6e4549c83bff39c03c68ef1c6aca2eab15b740a3dcce825a46b08e120d98"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/openai.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 1572,
+      "sha256": "2cb5a3958c26f5a11d7e744ed444d535a06b1499de0863084f16234054c48d03"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/anthropic.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 296,
+      "sha256": "3cc1d8e2ee5c6e32595de75d0d917f1186b4a13e25d755f9f98fb98cb6e44361"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/gemini.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 416,
+      "sha256": "404eba6940a54e63d40edcce2d2e7cb2b3dbfec765e7a1d523662b6f4e0d6747"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/openrouter.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 699,
+      "sha256": "c34ab396f6c4940a7bc2a4a5e3cc64c280cd2ea6c3301ec7659ff95fab4d373a"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/mistral.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 305,
+      "sha256": "5d6abe5c18446f7971139b2f472b1b1d8cf29db04af332091023d018800cfbd1"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/deepseek.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 2101,
+      "sha256": "b0b2c0dfb3acb314c57df573fd87605e567da1b7fa8b95cba9984f187463a5a3"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/qwen.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 807,
+      "sha256": "41beee3fa9757295fe6b756ce083b516106a4c8f6869554676ecd2bf54951a66"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:64285",
+        "pathname": "/providers/ollama.svg"
+      },
+      "contentType": "image/svg+xml",
+      "bytes": 4784,
+      "sha256": "8d113044ac7b6a4bea46c335f8410a04976c2e6ae5beaf9fc6b823d90f8b05a0"
+    }
+  ],
+  "imageAssetCountPending": 9,
+  "sectionCrops": [
+    {
+      "name": "main",
+      "file": "sections/main.png",
+      "fallback": true
+    }
+  ]
+}

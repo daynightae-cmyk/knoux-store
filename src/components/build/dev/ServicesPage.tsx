@@ -91,7 +91,7 @@ export function ServicesPage() {
             ))}
           </div>
         </div>
-        <div className={styles.mastheadScene} aria-hidden="true">
+        <div className={styles.mastheadScene} data-masthead-scene="" aria-hidden="true">
           <svg className={styles.orbit} viewBox="0 0 420 240" fill="none">
             <ellipse cx="210" cy="120" rx="190" ry="74" stroke="#bb8ef2" strokeOpacity=".45" strokeWidth="1" transform="rotate(-8 210 120)" />
             <ellipse cx="210" cy="120" rx="120" ry="44" stroke="#c9a2ff" strokeOpacity=".35" strokeWidth="1" transform="rotate(6 210 120)" />
@@ -100,6 +100,11 @@ export function ServicesPage() {
             ))}
           </svg>
           <ParticleMark patternId="services-platform-mark" className={styles.mark} dense />
+          <div className={styles.vapor} aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span key={i} className={styles.wisp} data-vapor="" style={{ left: `${20 + i * 13}%`, top: `${25 + i * 11}%`, animationDelay: `${i * 700}ms`, width: `${14 + i * 3}px`, height: `${14 + i * 3}px` }} />
+            ))}
+          </div>
         </div>
         <aside className={styles.registry} aria-label="Service registry">
           <header><span className={styles.registryPulse} aria-hidden="true" />Service registry</header>
@@ -107,6 +112,19 @@ export function ServicesPage() {
           <p className={styles.registryRuntime}>{runtimeOnline ? 'Workspace runtime reports RUNNING' : 'Runtime health NOT MEASURED'}</p>
         </aside>
       </div>
+
+      <section className={styles.operationsDeck} aria-label="Operations command center">
+        <header><span className="dev-mini-label">10 · OPERATIONS COMMAND CENTER</span><h2>Service Operations</h2><p>مركز تشغيل الخدمات — بيانات الحالة تعرض ما تم قياسه فقط.</p></header>
+        <div className={styles.operationsMetrics}>
+          <article><span>Registry count</span><strong>{webSystems.length}</strong><small>Published records</small></article>
+          <article><span>Runtime health</span><strong>{runtimeOnline ? 'RUNNING' : 'NOT MEASURED'}</strong><small>{runtimeOnline ? 'Workspace runtime reports active' : 'No live health reading'}</small></article>
+          <article><span>Incidents</span><strong>NO INCIDENT DATA</strong><small>Incident feed is not connected</small></article>
+          <article><span>Automation</span><strong>UNAVAILABLE</strong><small>No automation controls are connected</small></article>
+        </div>
+        <div className={styles.operationsModules} aria-label="Operational modules">
+          {['Security monitoring', 'Performance analytics', 'Maintenance controls', 'Operational modules', 'Alert stream', 'Service status'].map((module) => <article key={module}><strong>{module}</strong><span>{module === 'Service status' ? `${webSystems.length} published records` : 'NOT MEASURED'}</span></article>)}
+        </div>
+      </section>
 
       <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${view}`}>
         {view === 'overview' || view === 'catalog' ? (

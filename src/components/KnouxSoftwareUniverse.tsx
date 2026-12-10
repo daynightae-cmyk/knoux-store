@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { softwareUniverseProductById, softwareUniverseProducts } from '@/data/software-universe';
@@ -74,7 +75,7 @@ export function KnouxSoftwareUniverse() {
           <button className="ksu-info-link" type="button">Open record</button>
         </article>
 
-        <ol className="ksu-rail" aria-label="KNOuX software universe products">{softwareUniverseProducts.map((product) => <li key={product.id}><a href={product.route}><Image src={product.image} alt="" width={112} height={112} /><span>{product.name}</span></a></li>)}</ol>
+        <ol className="ksu-rail" aria-label="KNOuX software universe products">{softwareUniverseProducts.map((product) => <li key={product.id}><Link href={product.route} prefetch={false}><Image src={product.image} alt="" width={112} height={112} /><span>{product.name}</span></Link></li>)}</ol>
       </div>
 
       <div className="ksu-content">

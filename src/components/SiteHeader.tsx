@@ -31,19 +31,34 @@ export function SiteHeader() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const buildRoute = pathname === '/build' || pathname.startsWith('/build/');
+  const menuOpen = menu && !buildRoute;
   const authRoute = pathname.startsWith('/login') || pathname.startsWith('/register') || pathname.startsWith('/forgot-password') || pathname.startsWith('/update-password');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const next = window.scrollY > 24;
+      setScrolled((current) => current === next ? current : next);
+    };
+    const onScroll = () => {
+      // One read and at most one React update per painted frame. The persistent
+      // header must not turn scroll traffic into navigation-wide render work.
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   // The mobile panel closes through its own links and on Escape, so it does not
   // need to be synchronised to the pathname from an effect.
   useEffect(() => {
-    if (!menu) return;
+    if (!menuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (event: KeyboardEvent) => {
@@ -54,7 +69,7 @@ export function SiteHeader() {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onKey);
     };
-  }, [menu]);
+  }, [menuOpen]);
 
   // Rotating or resizing past the switchover hides the trigger that closes the
   // panel, which would otherwise leave an opaque full-viewport panel over the
@@ -68,6 +83,8 @@ export function SiteHeader() {
     panel.addEventListener('change', onChange);
     return () => panel.removeEventListener('change', onChange);
   }, []);
+
+  if (buildRoute) return null;
 
   return (
     <>
@@ -118,18 +135,18 @@ export function SiteHeader() {
           <button
             className="mobile-toggle"
             type="button"
-            aria-expanded={menu}
-            aria-label={`${t(menu ? 'CLOSE' : 'MENU')} — ${t(menu ? 'Close navigation' : 'Open navigation')}`}
+            aria-expanded={menuOpen}
+            aria-label={`${t(menuOpen ? 'CLOSE' : 'MENU')} — ${t(menuOpen ? 'Close navigation' : 'Open navigation')}`}
             onClick={() => setMenu((value) => !value)}
           >
-            {t(menu ? 'CLOSE' : 'MENU')}
-            <span aria-hidden="true">{menu ? '×' : '+'}</span>{' '}
-            <span className="visually-hidden">{t(menu ? 'Close navigation' : 'Open navigation')}</span>
+            {t(menuOpen ? 'CLOSE' : 'MENU')}
+            <span aria-hidden="true">{menuOpen ? '×' : '+'}</span>{' '}
+            <span className="visually-hidden">{t(menuOpen ? 'Close navigation' : 'Open navigation')}</span>
           </button>
         </div>
       </header>
 
-      {menu ? (
+      {menuOpen ? (
         <nav lang={language} dir={siteDirection(language)} className="mobile-panel" aria-label={t('Site navigation')}>
           <button type="button" className="mobile-panel__search" onClick={() => {
             setMenu(false);

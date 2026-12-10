@@ -534,3 +534,17 @@ body:has(.dev-cinematic) { overflow: hidden; }
   .dev-route-transition__word { font-size: 11px; }
 }
 
+/* One Platform's wide constellation needs a real vertical scroll path on
+   short displays. Scope the shell relaxation to that route only. The
+   breakpoint is measured: the CTA ends at 905px, so any viewport shorter
+   than 956px would let the fixed status rail cross it. 960px keeps a 4px
+   clearance plus the rail's own 10px inset before the shell starts scrolling. */
+@media (min-width:1121px) and (max-height:960px) {
+  html:has(.dev-shell--platform) { height:auto; overflow-x:hidden; overflow-y:auto; }
+  body:has(.dev-cinematic.dev-shell--platform) { height:auto; min-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+  .dev-cinematic.dev-shell--platform { height:auto; min-height:100dvh; overflow:visible; }
+  .dev-cinematic.dev-shell--platform .dev-shell__grid { height:auto; min-height:0; }
+  .dev-cinematic.dev-shell--platform .dev-shell__stage { height:auto; min-height:100dvh; overflow:visible; }
+  .dev-cinematic.dev-shell--platform .dev-shell__content { height:auto; flex:initial; overflow:visible; }
+}
+

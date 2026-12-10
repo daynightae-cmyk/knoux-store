@@ -26,7 +26,7 @@
  * slowly once must not be able to delete the sky with a single reading.
  */
 import { useEffect, useRef } from 'react';
-import { mixColor, paintPlanet, rgba } from './planet';
+import { CosmicColor, mixColor, paintPlanet, rgba } from './planet';
 import {
   ACTIVATION_DURATION_MS, activationPhase, cueAtmosphere, lightningBranches, listenAtmosphere,
   seededRandom, type ActivationPhase, type AtmosphereCue, type LightningPoint,
@@ -36,12 +36,13 @@ import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/am
 type Star = { x: number; y: number; depth: number; phase: number; cadence: number; spectrum: number };
 type Planet = { x: number; y: number; depth: number; radius: number; tone: [number, number, number]; ring: boolean; drift: number; phase: number };
 type Pulse = { at: number; kind: 'success' | 'error' | 'confirm'; x: number; y: number };
+type Vapor = { x: number; y: number; radius: number; opacity: number; drift: number; phase: number; edge: 'top' | 'right' | 'bottom' | 'left' | 'planet' };
 type PhaseTone = { sky: [number, number, number]; nebula: [number, number, number]; star: [number, number, number]; glow: number };
 type Sky = {
   width: number; height: number; time: number; storm: number; nextStorm: number;
   pendingWake: boolean; cloudX: number; cloudY: number; branches: LightningPoint[][];
   trail: number; nextTrail: number; trailX: number; trailY: number; offsetX: number; offsetY: number;
-  pulses: Pulse[]; phase: PhaseTone; phaseAt: number;
+  pulses: Pulse[]; vapor: Vapor[]; lastVaporSpawn: number; phase: PhaseTone; phaseAt: number;
 };
 
 /** Device-clock phase of day, 0..1 from local hours. */
@@ -85,15 +86,15 @@ export function dayLabel(fraction: number): 'night' | 'dawn' | 'day' | 'dusk' {
 function nebula(ctx: CanvasRenderingContext2D, sky: Sky, energy: number) {
   const { width, height, time, phase } = sky;
   const banks = [
-    { x: width * (.82 + Math.sin(time * .09) * .055), y: height * (.23 + Math.cos(time * .077) * .075), radius: Math.min(width * .47, 550), tone: phase.nebula, density: .31 },
-    { x: width * (.14 + Math.cos(time * .062) * .045), y: height * (.75 + Math.sin(time * .084) * .06), radius: Math.min(width * .34, 420), tone: mixColor(phase.nebula, [252, 48, 182], .64), density: .24 },
-    { x: width * (.63 + Math.cos(time * .051) * .04), y: height * (.91 + Math.sin(time * .065) * .055), radius: Math.min(width * .38, 430), tone: mixColor(phase.nebula, [40, 210, 255], .76), density: .19 },
+    { x: width * (.82 + Math.sin(time * .09) * .055), y: height * (.23 + Math.cos(time * .077) * .075), radius: Math.min(width * .5, 590), tone: phase.nebula, density: .42 },
+    { x: width * (.14 + Math.cos(time * .062) * .045), y: height * (.75 + Math.sin(time * .084) * .06), radius: Math.min(width * .36, 450), tone: mixColor(phase.nebula, [252, 48, 182], .64), density: .34 },
+    { x: width * (.63 + Math.cos(time * .051) * .04), y: height * (.91 + Math.sin(time * .065) * .055), radius: Math.min(width * .4, 460), tone: mixColor(phase.nebula, [40, 210, 255], .76), density: .26 },
   ];
   for (const { x, y, radius, tone, density } of banks) {
     const haze = ctx.createRadialGradient(x, y, 0, x, y, Math.max(1, radius));
-    haze.addColorStop(0, rgba(tone, (density + energy * .08) * phase.glow));
-    haze.addColorStop(.24, rgba(tone, density * .73 * phase.glow));
-    haze.addColorStop(.59, rgba(tone, density * .27 * phase.glow));
+    haze.addColorStop(0, rgba(tone, (density + energy * .1) * phase.glow));
+    haze.addColorStop(.24, rgba(tone, density * .8 * phase.glow));
+    haze.addColorStop(.59, rgba(tone, density * .34 * phase.glow));
     haze.addColorStop(1, rgba(tone, 0));
     ctx.fillStyle = haze;
     ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
@@ -214,6 +215,57 @@ function activation(ctx: CanvasRenderingContext2D, sky: Sky, phase: ActivationPh
   ctx.beginPath(); ctx.ellipse(x, y, radius, radius * .18, -.12, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 }
 
+function newVapor(index: number, random: () => number): Vapor {
+  const edge = ['top', 'right', 'bottom', 'left'][index % 4] as Vapor['edge'];
+  return {
+    x: random(), y: random(),
+    radius: 18 + random() * 26,
+    opacity: .07 + random() * .16,
+    drift: .12 + random() * .26,
+    phase: random() * Math.PI * 2,
+    edge,
+  };
+}
+
+/** Soft steam/vapor wisps rising around planet edges and along screen edges.
+    Slow drift + fade + slight scale; never opaque enough to obscure text. */
+function paintVapor(ctx: CanvasRenderingContext2D, sky: Sky, still: boolean) {
+  const { width, height, time } = sky;
+  // Tick vapor positions upward and inject fresh wisps at the edges so the
+  // wisp field never empties, but only when motion is allowed.
+  if (!still) {
+    for (const w of sky.vapor) {
+      w.y -= w.drift * .004;
+      w.phase += .012;
+      w.opacity += (Math.sin(w.phase) * .02 - w.opacity) * .05;
+      if (w.y < -0.08 || w.opacity < .01) Object.assign(w, newVapor(sky.vapor.indexOf(w), () => Math.random()));
+    }
+    // Occasionally spawn a fresh edge wisp.
+    if (time - sky.lastVaporSpawn >= 700 + Math.random() * 900) {
+      sky.lastVaporSpawn = time;
+      sky.vapor.push(newVapor(sky.vapor.length, Math.random));
+      if (sky.vapor.length > 22) sky.vapor.shift();
+    }
+  }
+  for (const w of sky.vapor) {
+    const sx = w.x * width, sy = w.y * height;
+    const r = w.radius * (1 + Math.sin(w.phase) * .08);
+    const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 1.6);
+    const tone: CosmicColor = w.edge === 'planet' ? [224, 91, 162] : [196, 132, 252];
+    glow.addColorStop(0, rgba(tone, Math.max(0, w.opacity * .5)));
+    glow.addColorStop(.45, rgba(tone, Math.max(0, w.opacity * .16)));
+    glow.addColorStop(1, rgba(tone, 0));
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
+    // A faint rising tail beneath the wisp head.
+    const tail = ctx.createLinearGradient(sx, sy + r * .4, sx, sy - r * .4);
+    tail.addColorStop(0, rgba(tone, Math.max(0, w.opacity * .16)));
+    tail.addColorStop(1, rgba(tone, 0));
+    ctx.fillStyle = tail;
+    ctx.beginPath(); ctx.moveTo(sx - r * .3, sy + r * .4); ctx.lineTo(sx + r * .3, sy + r * .4); ctx.lineTo(sx, sy - r * .4); ctx.closePath(); ctx.fill();
+  }
+}
+
 function advanceEvents(sky: Sky, random: () => number, visibleSeconds: number, wakeElapsed: number) {
   const activationStrike = sky.pendingWake && wakeElapsed >= 700 && wakeElapsed < ACTIVATION_DURATION_MS;
   if (activationStrike || (!sky.pendingWake && visibleSeconds >= sky.nextStorm)) {
@@ -245,9 +297,13 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       { x: .96, y: .13, depth: .6, radius: 32, tone: [89, 128, 244], ring: false, drift: .53, phase: random() * 6 },
       { x: .74, y: .64, depth: .4, radius: 8, tone: [224, 91, 162], ring: false, drift: .74, phase: random() * 6 },
     ];
+    /** Soft steam/vapor wisps rising around planet edges and along screen edges. */
+    const vapor: Vapor[] = [];
+    const vaporCount = stage.clientWidth < 700 ? 6 : 14;
+    for (let i = 0; i < vaporCount; i++) vapor.push(newVapor(i, random));
     const sky: Sky = { width: 0, height: 0, time: 0, storm: -100, nextStorm: 12 + random() * 8,
       pendingWake: false, cloudX: .83, cloudY: .22, branches: [], trail: -100, nextTrail: 6 + random() * 5,
-      trailX: .7, trailY: .13, offsetX: 0, offsetY: 0, pulses: [], phase: NIGHT, phaseAt: 0 };
+      trailX: .7, trailY: .13, offsetX: 0, offsetY: 0, pulses: [], vapor, lastVaporSpawn: 0, phase: NIGHT, phaseAt: 0 };
     let frame = 0, previous = 0, pointerX = 0, pointerY = 0, decay: number | undefined;
     let pulseOrigin: LightningPoint | null = null;
     let wakeStarted = -Infinity, paints = 0, paintTotal = 0;
@@ -333,6 +389,7 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       }
       ctx!.drawImage(haze!, 0, 0, sky.width, sky.height);
       starfield(ctx!, sky, stars, energy, still); planets(ctx!, sky, worlds, still);
+      paintVapor(ctx!, sky, still);
       if (!still) { shootingStar(ctx!, sky); lightning(ctx!, sky, visibleSeconds); pulses(ctx!, sky); activation(ctx!, sky, phase, energy); }
       paintTotal += performance.now() - renderStarted; paints++;
       surface!.dataset.motion = still ? 'stable' : 'animated';

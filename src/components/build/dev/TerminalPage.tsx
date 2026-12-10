@@ -341,7 +341,7 @@ export function TerminalPage() {
   const busy = stage === 'requesting-ticket' || stage === 'connecting' || stage === 'reconnecting';
 
   return (
-    <div className="dev-route dev-route--wide">
+    <div className="dev-route dev-route--wide dev-route--runtime">
       <RuntimeHero
         compact
         active="terminal"
@@ -353,7 +353,6 @@ export function TerminalPage() {
           : { text: 'bridge unavailable — pair a trusted bridge', tone: 'warn' }
         }
       />
-      <p className="dev-note">A real shell on the paired machine, or an honest statement that there is none. This page never presents a simulated shell.{live && session ? ` LIVE · PID ${session.pid}` : ` · ${stage.toUpperCase()}`}</p>
       <div className="dev-route__grid dev-route__grid--session">
         <DevPanel title="Session">
           <div className={`dev-console dev-console--terminal ${live ? '' : 'dev-console--blocked'}`}>

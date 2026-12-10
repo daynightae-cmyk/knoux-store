@@ -23,24 +23,51 @@
 }
 
 .card {
-  border-radius: 16px;
-  border: 1px solid rgba(196, 158, 245, .3);
+  position: relative;
+  border-radius: 18px;
+  border: 1px solid rgba(206, 170, 250, .36);
   background-color: #170d2d;
-  background-image: linear-gradient(180deg, rgba(58, 32, 92, .55), rgba(14, 8, 28, .82));
+  background-image:
+    linear-gradient(118deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, .015) 32%, transparent 56%),
+    linear-gradient(180deg, rgba(58, 32, 92, .6), rgba(14, 8, 28, .86));
   box-shadow:
-    inset 0 1px 0 rgba(248, 240, 255, .18),
-    0 14px 34px rgba(2, 1, 8, .42);
+    inset 0 1px 0 rgba(248, 240, 255, .22),
+    inset 0 0 26px rgba(168, 85, 247, .1),
+    0 0 24px rgba(139, 79, 217, .18),
+    0 16px 36px rgba(2, 1, 8, .48);
   padding: clamp(12px, 1.1vw, 16px);
+  overflow: hidden;
 }
-
+/* A violet edge-light on the rail cards, like the reference glass. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 213, 255, .6), transparent);
+  pointer-events: none;
+}
 .cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0 0 10px;
-  color: #d9c9f2;
+  color: #e3d6f8;
   font-family: Verdana, Geneva, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
+}
+.cardTitle::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  rotate: 45deg;
+  background: linear-gradient(135deg, #fff, #c9a2ff);
+  box-shadow: 0 0 8px rgba(216, 180, 254, .8);
 }
 
 .rows {
@@ -105,6 +132,12 @@
    ============================================================ */
 .statusBar {
   position: fixed;
+  /* A floor, not a ceiling: the pending adapter prints the longer
+     "ADAPTER STATE UNKNOWN" and the settled one prints a shorter label. Both
+     states must own the same box so the facts never move, but a wrapped row at
+     a narrow desktop width must still grow instead of clipping a value. */
+  min-height: 64px;
+  box-sizing: border-box;
   z-index: 6;
   left: 50%;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
@@ -167,11 +200,16 @@
   min-width: 0;
 }
 
+/* One line per fact. Before hydration the adapter is `pending` and prints its
+   longer "ADAPTER STATE UNKNOWN"; wrapped mid-phrase it doubled the item's
+   height, so the bottom-anchored bar grew a row and every fact moved. Both
+   truthful states now occupy the same box. */
 .statusBarItem {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
   min-width: 0;
+  white-space: nowrap;
 }
 
 /* A dot separator reads cleaner on a translucent bar than item borders. */
@@ -205,17 +243,46 @@
 }
 
 @media (max-width: 640px) {
+  /* Two columns of facts, no sideways scroller: every value is on screen
+     without a gesture, and the brand is already in the header above. */
   .statusBar {
-    gap: 8px;
-    padding: 7px 12px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0;
+    padding: 8px 12px;
+    min-width: 0;
+    /* `clip` cannot scroll, so the strip can never become a scroll container.
+       With the desktop `overflow: visible`, a fact whose grid column could not
+       shrink overflowed the bar, and axe reported the strip as a scrollable
+       region with no keyboard access (scrollable-region-focusable, serious). */
+    overflow: clip;
   }
+  .statusBarBrand { display: none; }
   .statusBarList {
-    gap: 7px 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    align-items: start;
+    gap: 5px 8px;
+    width: 100%;
   }
+  .statusBarItem { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; gap: 1px; white-space: normal; }
+  .statusBarItem + .statusBarItem::before { display: none; }
+  /* Five honest readings fit two rows: three columns, compact type, and values
+     that wrap inside their own tracks instead of escaping the containing box. */
   .statusBarLabel {
-    font-size: 8.5px;
+    font-size: 7px;
+    line-height: 1.15;
+    letter-spacing: .07em;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .statusBarValue {
-    font-size: 10px;
+    font-size: 8.5px;
+    line-height: 1.2;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
