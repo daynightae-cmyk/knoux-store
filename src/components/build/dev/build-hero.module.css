@@ -1,10 +1,14 @@
 /* ============================================================
-   HeroBuild - /build landing.
-   Full-page cosmic glass scene: a huge Earth limb along the foot,
-   painted nebula banks and a drawn starfield, a wide orbital arc
-   behind the destination row, and the canonical particle mark at
-   centre stage inside a local ring system. Vapor wisps drift
-   around the limb, the core and the screen edges.
+   HeroBuild — the /build arrival.
+
+   One cinematic frame on desktop:
+     • painted nebula banks and a deterministic starfield,
+     • two seeded star clusters and a pointer lens,
+     • the live particle KNOUX wordmark on a glossy floor,
+     • a rack of five glass destinations at the foot.
+
+   The wordmark itself is painted by KnouxWordmark (canvas). Everything
+   here is light, glass and layout; nothing is a raster screenshot.
    ============================================================ */
 
 .page {
@@ -13,10 +17,14 @@
   flex-direction: column;
 }
 
-/* The scene is one non-scrolling frame on desktop. */
 .scene {
   --px: 0;
   --py: 0;
+  /* Pointer lens origin in viewport pixels; JS overwrites these on move.
+     The viewport-relative fallbacks keep the lens parked centre-stage
+     before the first pointer event and under reduced motion. */
+  --lx: 50vw;
+  --ly: 44vh;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -27,11 +35,12 @@
   min-height: 100dvh;
   height: 100dvh;
   margin-inline: calc(-1 * var(--dev-content-pad, 0px));
-  padding: clamp(18px, 4vh, 38px) clamp(16px, 3.4vw, 52px) clamp(76px, 9vh, 96px);
+  padding: clamp(14px, 2.4vh, 26px) clamp(16px, 3.4vw, 54px) clamp(104px, 11vh, 130px);
   text-align: center;
   background:
-    radial-gradient(ellipse 72% 54% at 50% 48%, rgba(28, 14, 52, .3), transparent 72%),
-    radial-gradient(ellipse 48% 34% at 50% 102%, rgba(76, 29, 149, .26), transparent 74%);
+    radial-gradient(ellipse 72% 54% at 50% 46%, rgba(28, 14, 52, .34), transparent 72%),
+    radial-gradient(ellipse 46% 30% at 50% 102%, rgba(76, 29, 149, .24), transparent 74%),
+    #040209;
 }
 /* Below the desktop rail breakpoint the constellation still lives under
    the shell's compact header, so the scene gives that header its height. */
@@ -61,10 +70,9 @@
   pointer-events: none;
   translate: calc(var(--px) * -12px) calc(var(--py) * -8px);
   background: url('/textures/welcome-nebula.webp') 0 0 / 100% 100% no-repeat;
-  opacity: .74;
+  opacity: .72;
 }
-/* Streaked banks, drawn as layered gradients over the bitmap nebula.
-   Violets on the left, magenta-violet on the right, like the reference. */
+/* Streaked banks, drawn as layered gradients over the bitmap nebula. */
 .nebulaBank {
   position: absolute;
   z-index: -2;
@@ -72,18 +80,14 @@
   pointer-events: none;
   translate: calc(var(--px) * -16px) calc(var(--py) * -11px);
   background:
-    radial-gradient(ellipse 34% 9% at 18% 24%, rgba(216, 180, 254, .26), transparent 70%),
-    radial-gradient(ellipse 26% 7% at 9% 33%, rgba(168, 85, 247, .3), transparent 72%),
-    radial-gradient(ellipse 22% 6% at 27% 16%, rgba(232, 121, 249, .16), transparent 72%),
-    radial-gradient(ellipse 30% 8% at 84% 20%, rgba(196, 132, 252, .24), transparent 70%),
-    radial-gradient(ellipse 22% 7% at 93% 31%, rgba(217, 70, 239, .16), transparent 72%),
-    radial-gradient(ellipse 18% 5% at 74% 33%, rgba(147, 51, 234, .22), transparent 72%);
+    radial-gradient(ellipse 34% 9% at 18% 24%, rgba(216, 180, 254, .22), transparent 70%),
+    radial-gradient(ellipse 26% 7% at 9% 33%, rgba(168, 85, 247, .26), transparent 72%),
+    radial-gradient(ellipse 22% 6% at 27% 16%, rgba(232, 121, 249, .13), transparent 72%),
+    radial-gradient(ellipse 30% 8% at 84% 20%, rgba(196, 132, 252, .2), transparent 70%),
+    radial-gradient(ellipse 22% 7% at 93% 31%, rgba(217, 70, 239, .13), transparent 72%),
+    radial-gradient(ellipse 18% 5% at 74% 33%, rgba(147, 51, 234, .18), transparent 72%);
   transform: rotate(-8deg);
 }
-/* Two hot cores inside the banks: the bitmap nebula gives the shape, these
-   give it the lit heart and the strand contrast the reference paints. They
-   are pure light, so they sit on the decoration layer and never take a
-   pointer event. */
 .nebulaBank::before,
 .nebulaBank::after {
   content: '';
@@ -93,118 +97,93 @@
   pointer-events: none;
   filter: blur(16px);
   mix-blend-mode: screen;
-  opacity: .55;
+  opacity: .48;
 }
 .nebulaBank::before {
   left: 3%;
   top: 4%;
   background:
-    radial-gradient(ellipse 26% 7% at 44% 48%, rgba(240, 222, 255, .62), transparent 74%),
-    radial-gradient(ellipse 52% 10% at 38% 58%, rgba(192, 132, 252, .34), transparent 76%);
+    radial-gradient(ellipse 26% 7% at 44% 48%, rgba(240, 222, 255, .56), transparent 74%),
+    radial-gradient(ellipse 52% 10% at 38% 58%, rgba(192, 132, 252, .3), transparent 76%);
   transform: rotate(-27deg);
 }
 .nebulaBank::after {
   right: 2%;
   top: 1%;
   background:
-    radial-gradient(ellipse 22% 6% at 58% 46%, rgba(244, 214, 255, .5), transparent 74%),
-    radial-gradient(ellipse 46% 9% at 52% 56%, rgba(217, 70, 239, .3), transparent 76%);
+    radial-gradient(ellipse 22% 6% at 58% 46%, rgba(244, 214, 255, .44), transparent 74%),
+    radial-gradient(ellipse 46% 9% at 52% 56%, rgba(217, 70, 239, .26), transparent 76%);
   transform: rotate(19deg);
 }
-/* --------------------------------------------------------------- limb ---- */
-/* The Earth limb: a huge arc along the foot of the frame, lit along its
-   rim, dark below with city lights. Percentage-sized so it scales with
-   the viewport rather than any content rail. */
-.limb {
+
+/* ------------------------------------------------------ star clusters ---- */
+/* Two deep clusters seeded into the nebula banks: a faint lilac haze with
+   pin-sharp grains on top. Every position is deterministic, so the server
+   and the client paint the same sky. They carry no meaning and never take
+   a pointer event. */
+.starCluster {
   position: absolute;
   z-index: -2;
-  left: -22%;
-  right: -22%;
-  /* Wide, shallow arc at the foot, matching the reference horizon line. */
-  bottom: -4vh;
-  height: 26vh;
-  min-height: 200px;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  border-top: 2px solid rgba(250, 240, 255, .98);
+  inset: -2%;
+  pointer-events: none;
+  translate: calc(var(--px) * -7px) calc(var(--py) * -5px);
+  opacity: .92;
   background:
-    radial-gradient(ellipse 44% 20% at 50% 0%, rgba(224, 196, 255, .82), transparent 72%),
-    radial-gradient(ellipse 100% 92% at 50% -20%, rgba(61, 31, 122, .62), rgba(7, 5, 14, .99) 62%),
-    #05030c;
-  box-shadow:
-    0 -18px 58px rgba(217, 184, 255, .5),
-    0 -2px 16px rgba(255, 255, 255, .38),
-    inset 0 18px 54px rgba(168, 85, 247, .24);
-  pointer-events: none;
+    radial-gradient(ellipse 18% 11% at 16% 19%, rgba(216, 180, 254, .13), transparent 72%),
+    radial-gradient(ellipse 15% 10% at 84% 16%, rgba(232, 121, 249, .1), transparent 74%),
+    radial-gradient(circle at 11.6% 14.2%, rgba(255, 255, 255, .92) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 14.1% 21.8%, rgba(245, 235, 255, .8) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 16.8% 12.4%, rgba(255, 255, 255, .72) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 18.9% 23.6%, rgba(232, 213, 255, .84) 0 .8px, transparent 2px),
+    radial-gradient(circle at 12.4% 26.1%, rgba(255, 255, 255, .62) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 20.2% 17.2%, rgba(255, 255, 255, .9) 0 .6px, transparent 1.7px),
+    radial-gradient(circle at 15.6% 30.4%, rgba(219, 190, 255, .58) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 23.4% 13.8%, rgba(255, 255, 255, .76) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 9.8% 20.6%, rgba(240, 226, 255, .66) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 21.7% 27.9%, rgba(255, 255, 255, .54) 0 .4px, transparent 1.3px),
+    radial-gradient(circle at 17.2% 7.6%, rgba(255, 255, 255, .82) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 25.9% 19.4%, rgba(226, 205, 255, .5) 0 .4px, transparent 1.3px),
+    radial-gradient(circle at 82.3% 11.6%, rgba(255, 255, 255, .88) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 86.4% 18.9%, rgba(246, 232, 255, .74) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 89.2% 12.8%, rgba(255, 255, 255, .78) 0 .6px, transparent 1.7px),
+    radial-gradient(circle at 84.1% 23.2%, rgba(234, 205, 255, .62) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 91.6% 20.4%, rgba(255, 255, 255, .9) 0 .8px, transparent 2px),
+    radial-gradient(circle at 79.8% 17.1%, rgba(255, 255, 255, .58) 0 .4px, transparent 1.3px),
+    radial-gradient(circle at 87.9% 27.6%, rgba(255, 255, 255, .5) 0 .4px, transparent 1.3px),
+    radial-gradient(circle at 93.4% 8.8%, rgba(255, 236, 251, .8) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 81.2% 7.2%, rgba(255, 255, 255, .64) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 90.8% 25.1%, rgba(218, 189, 255, .5) 0 .4px, transparent 1.2px),
+    radial-gradient(circle at 77.4% 12.2%, rgba(255, 255, 255, .7) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 88.6% 5.4%, rgba(255, 255, 255, .56) 0 .4px, transparent 1.3px);
+  animation: starClusterGlow 13s ease-in-out infinite;
+  animation-play-state: var(--ambient-play, running);
 }
-.limbRim {
-  position: absolute;
-  left: 2%;
-  right: 2%;
-  top: -1px;
-  height: 30px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(ellipse 46% 100% at 50% 0%, rgba(255, 255, 255, .92), rgba(224, 196, 255, .5) 42%, transparent 76%);
-  filter: blur(2px);
-}
-.limbSurface {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle 2.4px at 22% 8%, rgba(255, 196, 150, .95), transparent 100%),
-    radial-gradient(circle 1.8px at 30% 16%, rgba(255, 176, 128, .88), transparent 100%),
-    radial-gradient(circle 2.8px at 44% 5%, rgba(255, 210, 160, .96), transparent 100%),
-    radial-gradient(circle 1.6px at 53% 14%, rgba(255, 186, 138, .8), transparent 100%),
-    radial-gradient(circle 2.2px at 64% 7%, rgba(255, 196, 150, .92), transparent 100%),
-    radial-gradient(circle 1.8px at 73% 17%, rgba(255, 176, 128, .78), transparent 100%),
-    radial-gradient(circle 1.4px at 39% 21%, rgba(255, 210, 160, .68), transparent 100%),
-    radial-gradient(circle 1.6px at 58% 24%, rgba(255, 186, 138, .66), transparent 100%),
-    radial-gradient(circle 2px at 84% 6%, rgba(255, 200, 150, .86), transparent 100%),
-    radial-gradient(circle 1.3px at 12% 13%, rgba(255, 190, 140, .72), transparent 100%),
-    radial-gradient(circle 1.7px at 8% 19%, rgba(255, 196, 150, .6), transparent 100%),
-    radial-gradient(circle 1.5px at 91% 20%, rgba(255, 188, 138, .58), transparent 100%),
-    radial-gradient(circle 1.2px at 26% 25%, rgba(255, 210, 160, .58), transparent 100%),
-    radial-gradient(circle 1.2px at 68% 28%, rgba(255, 196, 150, .55), transparent 100%),
-    radial-gradient(ellipse 58% 16% at 50% 2%, rgba(255, 196, 150, .2), transparent 74%),
-    radial-gradient(ellipse 62% 30% at 50% 8%, rgba(139, 92, 246, .26), transparent 72%);
-  opacity: .95;
-}
-.limbCities {
+
+/* ------------------------------------------------------- pointer lens ---- */
+/* A soft lens that trails the pointer across the sky. It is pure light on
+   its own compositor layer (translate only, static gradient), so the frame
+   stays cheap even while the pointer moves; it sits under the wordmark, the
+   vapour and the copy, and is removed on touch screens. */
+.pointerLight {
   position: absolute;
   left: 0;
-  right: 0;
   top: 0;
-  height: 120px;
+  z-index: 0;
+  width: clamp(420px, 62vmax, 920px);
+  aspect-ratio: 1;
   pointer-events: none;
+  translate: calc(var(--lx, 50vw) - 50%) calc(var(--ly, 44vh) - 50%);
   background:
-    radial-gradient(ellipse 16% 22% at 50% 4%, rgba(232, 121, 249, .28), transparent 70%),
-    radial-gradient(ellipse 9% 16% at 34% 8%, rgba(196, 132, 252, .22), transparent 72%),
-    radial-gradient(ellipse 11% 18% at 66% 7%, rgba(192, 132, 252, .2), transparent 72%);
-  filter: blur(1px);
-}
-/* Dense warm city lights: a repeated mote texture masked to the crest, so
-   the limb reads as a lit planet rather than a smooth gradient. */
-.limbSurface::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 38%;
-  background-image:
-    radial-gradient(circle at 12% 24%, rgba(255, 198, 152, .92) 0 1.1px, transparent 1.6px),
-    radial-gradient(circle at 47% 62%, rgba(255, 178, 126, .82) 0 .9px, transparent 1.4px),
-    radial-gradient(circle at 78% 35%, rgba(255, 214, 172, .88) 0 1.2px, transparent 1.7px),
-    radial-gradient(circle at 32% 84%, rgba(255, 190, 140, .7) 0 .8px, transparent 1.2px);
-  background-size: 122px 62px, 84px 46px, 158px 74px, 66px 38px;
-  background-repeat: repeat;
+    radial-gradient(circle at 50% 50%, rgba(250, 244, 255, .12), rgba(216, 180, 254, .07) 24%, rgba(139, 92, 246, .04) 46%, transparent 70%);
   mix-blend-mode: screen;
-  opacity: .72;
-  -webkit-mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0, rgba(0, 0, 0, .55) 42%, transparent 80%);
-  mask-image: radial-gradient(ellipse 62% 100% at 50% 0%, #000 0, rgba(0, 0, 0, .55) 42%, transparent 80%);
+  opacity: .9;
+  filter: blur(2px);
+  animation: pointerBreathe 9.5s ease-in-out infinite;
+  animation-play-state: var(--ambient-play, running);
+  will-change: translate;
+}
+@media (hover: none) {
+  .pointerLight { display: none; }
 }
 
 /* -------------------------------------------------------------- stars ---- */
@@ -258,462 +237,10 @@
   animation: dustDrift linear infinite;
 }
 
-/* ------------------------------------------------------ wide sky orbit ---- */
-.orbitSky {
-  position: absolute;
-  z-index: -1;
-  left: -6%;
-  right: -6%;
-  top: 6%;
-  height: 74%;
-  pointer-events: none;
-  opacity: .9;
-  translate: calc(var(--px) * 6px) calc(var(--py) * 4px);
-}
-.orbitSky svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* -------------------------------------------------------------- header ---- */
-.header {
-  position: relative;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(9px, .8vw, 13px);
-  margin: 0;
-  color: #fff;
-  font-size: clamp(19px, 1.9vw, 30px);
-  font-weight: 700;
-  letter-spacing: -.025em;
-  line-height: 1;
-}
-.brand i {
-  width: clamp(7px, .62vw, 10px);
-  height: clamp(7px, .62vw, 10px);
-  flex: none;
-  border-radius: 50%;
-  background: #fbf5ff;
-  box-shadow: 0 0 10px 3px rgba(196, 132, 252, .9), 0 0 22px 8px rgba(139, 92, 246, .5);
-  animation: welcomeTwinkle 6.4s ease-in-out infinite;
-}
-.brand span {
-  font-size: .55em;
-  font-weight: 500;
-  letter-spacing: .4em;
-  color: #cbb9e6;
-  transform: translateX(.18em);
-}
-.brand:hover i, .brand:focus-visible i {
-  background: #fff;
-  box-shadow: 0 0 14px 4px rgba(216, 180, 254, 1), 0 0 30px 12px rgba(139, 92, 246, .65);
-}
-.title {
-  max-width: none;
-  margin: clamp(16px, 3vh, 32px) 0 0;
-  color: #f8f4ff;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(34px, 4.9vw, 74px);
-  font-weight: 300;
-  letter-spacing: -.028em;
-  line-height: .96;
-  text-shadow: 0 0 48px rgba(196, 132, 252, .28);
-}
-.lede {
-  margin: clamp(10px, 1.6vh, 16px) 0 0;
-  color: #cbb9e6;
-  font-size: clamp(16px, 1.9vw, 27px);
-  font-weight: 400;
-  letter-spacing: .02em;
-  text-shadow: 0 0 22px rgba(124, 58, 237, .4);
-}
-/* The two real secondary routes stay reachable, but as a quiet caption
-   rather than a second headline under the reference composition. */
-.platformLinks {
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 2.2vw, 32px);
-  margin-top: clamp(7px, 1vh, 11px);
-}
-.platformLinks a {
-  position: relative;
-  color: #a996c4;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-size: clamp(7.5px, .58vw, 8.5px);
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  opacity: .55;
-  transition: opacity .2s, color .2s;
-}
-.platformLinks a + a::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * clamp(11px, 1.3vw, 20px));
-  top: 50%;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #c9a2ff;
-  box-shadow: 0 0 6px rgba(201, 162, 255, .8);
-  transform: translate(-50%, -50%);
-}
-.platformLinks a:hover, .platformLinks a:focus-visible {
-  opacity: 1;
-  color: #fff;
-}
-
-/* Wide desktops move the two secondary routes out of the reference's centre
-   column and up beside the wordmark, so the subtitle keeps its clean gap. */
-@media (min-width: 1280px) {
-  .platformLinks {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin: 0;
-    gap: 12px;
-  }
-  .platformLinks a + a::before { display: none; }
-}
-
-/* ------------------------------------------------------ command layout ---- */
-/* Reference 82231: one orbit carries the five destinations around the mark.
-   The stage is the measured box; the pills are placed against its edges so
-   the composition holds together from 1024 up. */
-.orbitStage {
-  position: relative;
-  z-index: 4;
-  width: 100%;
-  max-width: 1560px;
-  flex: 1;
-  min-height: 0;
-  margin-top: clamp(10px, 1.8vh, 22px);
-}
-.orbitLinks {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-  opacity: .9;
-}
-
-/* --------------------------------------------------- destinations row ---- */
-.destinations {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-}
-.surface {
-  position: absolute;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 1vw, 16px);
-  min-width: clamp(196px, 16.5vw, 238px);
-  min-height: clamp(68px, 8.6vh, 86px);
-  padding: clamp(10px, 1.1vw, 14px) clamp(22px, 2.1vw, 32px);
-  border-radius: 999px;
-  border: 1px solid rgba(212, 176, 255, .5);
-  background:
-    linear-gradient(160deg, rgba(72, 44, 112, .82), rgba(20, 11, 38, .96) 62%),
-    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .2), transparent 66%);
-  /* Opaque base for contrast tooling and translucent fallbacks. */
-  background-color: #1d102f;
-  box-shadow:
-    inset 0 1px 0 rgba(250, 240, 255, .32),
-    inset 0 -18px 26px rgba(8, 3, 18, .46),
-    inset 0 0 24px rgba(168, 85, 247, .14),
-    0 0 28px rgba(139, 79, 217, .34),
-    0 18px 42px rgba(2, 1, 8, .52);
-  backdrop-filter: blur(10px);
-  transition:
-    transform .28s cubic-bezier(.16, 1, .3, 1),
-    border-color .28s,
-    box-shadow .28s,
-    background .28s;
-  pointer-events: auto;
-  text-align: left;
-  color: #fbf7ff !important;
-  font-family: Verdana, Geneva, sans-serif;
-  font-size: clamp(16px, 1.8vw, 25px);
-  font-weight: 500;
-  letter-spacing: -.005em;
-  text-decoration: none !important;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: surfaceRise .5s cubic-bezier(.16, 1, .3, 1) forwards;
-}
-.build { left: 50%; top: 3%; translate: -50% 0; min-width: clamp(190px, 15.6vw, 224px); }
-.providers { left: 12%; top: 24%; }
-.models { right: 12%; top: 24%; }
-.terminal { left: 13.5%; top: 64%; }
-.deployments { right: 11.5%; top: 64%; }
-/* The lit pedestal under each raised card. */
-.surfacePad {
-  position: absolute;
-  z-index: -1;
-  left: 6%;
-  right: 6%;
-  bottom: -15px;
-  height: 26px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(ellipse 50% 100% at 50% 40%, rgba(196, 132, 252, .45), rgba(139, 92, 246, .16) 52%, transparent 78%);
-  filter: blur(4px);
-}
-/* Reference 82231 draws bare line icons, not icon tiles. */
-.surfaceIcon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: clamp(30px, 2.4vw, 38px);
-  aspect-ratio: 1;
-  color: #f3e8ff;
-  filter: drop-shadow(0 0 7px rgba(192, 132, 252, .55));
-  transition: color .28s ease, filter .28s ease;
-}
-.surfaceIcon svg {
-  width: 56%;
-  height: 56%;
-  filter: drop-shadow(0 0 6px rgba(192, 132, 252, .6));
-}
-.surfaceText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  min-width: 0;
-}
-.surfaceLabel {
-  display: block;
-  font-size: clamp(15px, 1.3vw, 19px);
-  font-weight: 600;
-  line-height: 1.1;
-}
-.surfaceHint {
-  display: block;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-size: clamp(9px, .82vw, 11px);
-  font-weight: 400;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: #d3c3ec;
-  opacity: .92;
-}
-.surfaceGlow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 30% 24%, rgba(235, 214, 255, .32), transparent 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 46%);
-  opacity: 0;
-  transition: opacity .28s ease;
-}
-.surface:hover,
-.surface:focus-visible {
-  transform: translateY(-4px);
-  border-color: rgba(240, 222, 255, .9);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .38),
-    inset 0 -18px 26px rgba(8, 3, 18, .42),
-    inset 0 0 28px rgba(182, 120, 248, .22),
-    0 0 40px rgba(164, 101, 237, .55),
-    0 22px 46px rgba(2, 1, 8, .5);
-}
-.surface:hover .surfaceIcon,
-.surface:focus-visible .surfaceIcon {
-  color: #fff;
-  filter: drop-shadow(0 0 10px rgba(216, 180, 254, .9));
-}
-.surface:hover .surfaceIcon svg,
-.surface:focus-visible .surfaceIcon svg {
-  filter: drop-shadow(0 0 8px rgba(216, 180, 254, .85));
-}
-.surface:hover .surfaceGlow,
-.surface:focus-visible .surfaceGlow {
-  opacity: 1;
-}
-.surface:focus-visible {
-  outline: 2px solid #e9d5ff;
-  outline-offset: 4px;
-}
-/* Build is the primary way in; it carries the brighter rim like the
-   reference's leading destination. */
-.surface.build {
-  border-color: rgba(238, 218, 255, .66);
-  background:
-    linear-gradient(160deg, rgba(92, 56, 140, .84), rgba(24, 13, 44, .96) 62%),
-    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(216, 180, 254, .24), transparent 66%);
-}
-
-/* Staggered entrance per surface index. */
-.surface:nth-child(1) { animation-delay: 120ms; }
-.surface:nth-child(2) { animation-delay: 200ms; }
-.surface:nth-child(3) { animation-delay: 280ms; }
-.surface:nth-child(4) { animation-delay: 360ms; }
-.surface:nth-child(5) { animation-delay: 440ms; }
-
-/* ------------------------------------------------------- mark core ---- */
-.field {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.coreWrap {
-  position: relative;
-  width: clamp(300px, 46vh, 440px);
-  height: clamp(300px, 46vh, 440px);
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.rings {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  filter: drop-shadow(0 0 6px rgba(168, 85, 247, .4));
-  opacity: 0;
-  animation: ringsFadeIn 1.2s cubic-bezier(.16, 1, .3, 1) 1.4s forwards;
-}
-.travelA {
-  animation: welcomeTravel 13s linear infinite;
-  animation-play-state: var(--ambient-heavy, running);
-}
-.travelB {
-  animation: welcomeTravel 9s linear infinite reverse;
-  animation-play-state: var(--ambient-heavy, running);
-}
-.core {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  padding: clamp(8px, 1vw, 18px);
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  pointer-events: auto;
-  opacity: 0;
-  animation: markEntrance 1s cubic-bezier(.16, 1, .3, 1) 0.3s forwards;
-}
-.core:active {
-  transform: translate(-50%, -50%) scale(0.96);
-}
-.coreHalo {
-  position: absolute;
-  inset: -10%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(168, 85, 247, .4), rgba(124, 58, 237, .17) 40%, transparent 68%);
-  opacity: 0;
-  animation: welcomeHalo 7s ease-in-out infinite;
-  animation-play-state: var(--ambient-play, running);
-}
-.mark {
-  position: relative;
-  display: block;
-  width: auto;
-  height: clamp(196px, 26vh, 288px);
-  aspect-ratio: 312 / 532;
-  overflow: visible;
-  filter:
-    drop-shadow(0 0 5px rgba(255, 255, 255, .62))
-    drop-shadow(0 0 22px rgba(192, 132, 252, .56))
-    drop-shadow(0 0 62px rgba(124, 58, 237, .46));
-  animation: welcomeFloat 9s ease-in-out infinite;
-  animation-play-state: var(--ambient-heavy, running);
-}
-.core:hover .mark, .core:focus-visible .mark {
-  filter:
-    drop-shadow(0 0 5px rgba(255, 255, 255, .8))
-    drop-shadow(0 0 24px rgba(216, 180, 254, .62))
-    drop-shadow(0 0 62px rgba(139, 92, 246, .5));
-}
-.coreHint {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + clamp(128px, 17vh, 176px));
-  transform: translateX(-50%);
-  padding: 0 0 0 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-  color: #cbb9e6;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-size: clamp(8px, .72vw, 10px);
-  font-weight: 500;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  opacity: .92;
-  transition: color .25s;
-}
-.coreHint b { font-weight: 400; margin-left: 10px; color: #f3e8ff; }
-.core:hover .coreHint, .core:focus-visible .coreHint {
-  color: #fff;
-}
-.core:focus-visible {
-  outline: 2px solid #e9d5ff;
-  outline-offset: 6px;
-}
-/* Press ripple — expands outward from the mark on click. */
-.coreRipple {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, .35);
-  transform: scale(1);
-  opacity: 0;
-  transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .5s ease;
-}
-.core:active .coreRipple {
-  transform: scale(2.2);
-  opacity: 1;
-}
-.star {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: welcomeStar 5.2s ease-in-out infinite;
-  animation-play-state: var(--ambient-play, running);
-}
-.orbitNode {
-  fill: #fbf5ff;
-  opacity: 0;
-  transform-origin: 600px 368px;
-  animation: orbitDrift 18s linear infinite, orbitFade 1.2s ease forwards;
-}
-
-/* ------------------------------------------------------------- vapor ---- */
-/* Many small steam wisps around the limb, the core and the screen edges.
-   Slow, soft, translucent; paused on hover and under reduced motion.
-   Never obscures text or controls. */
+/* -------------------------------------------------------------- vapor ---- */
+/* Many small steam wisps along the floor and the screen edges. Slow, soft,
+   translucent; paused on hover and under reduced motion. Never obscures
+   text or controls. */
 .vapor {
   position: absolute;
   inset: 0;
@@ -726,7 +253,7 @@
   border-radius: 50%;
   pointer-events: none;
   filter: blur(18px);
-  background: radial-gradient(circle at 50% 50%, rgba(233, 213, 255, .34), rgba(168, 85, 247, .15) 40%, rgba(124, 58, 237, 0) 72%);
+  background: radial-gradient(circle at 50% 50%, rgba(233, 213, 255, .32), rgba(168, 85, 247, .14) 40%, rgba(124, 58, 237, 0) 72%);
   opacity: 0;
   animation: heroWispRise ease-in-out infinite;
   will-change: transform, opacity;
@@ -735,42 +262,422 @@
   .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
 }
 
+/* ------------------------------------------------------------- planet ---- */
+/* A far dark planet whose lit edge crosses the upper left of the sky. It
+   gives the frame a horizon without becoming a second subject. */
+.limb {
+  position: absolute;
+  z-index: -1;
+  left: -62vw;
+  top: calc(24vh - 140vw);
+  width: 140vw;
+  height: 140vw;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(196, 132, 252, .12);
+  background: radial-gradient(circle at 50% 74%, rgba(24, 13, 42, .92), rgba(6, 3, 13, .99) 64%);
+  box-shadow:
+    0 0 2px rgba(224, 196, 255, .16),
+    0 0 120px 20px rgba(76, 29, 149, .12),
+    inset 0 1px 0 rgba(224, 196, 255, .16);
+  opacity: .62;
+}
+@media (max-width: 900px) {
+  .limb {
+    left: -90vw;
+    width: 200vw;
+    height: 200vw;
+    top: calc(12vh - 200vw);
+    opacity: .5;
+  }
+}
+
+/* -------------------------------------------------------------- header ---- */
+.header {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  width: 100%;
+}
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  text-align: left;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, .7vw, 12px);
+  margin: 0;
+  color: #fff;
+  font-size: clamp(16px, 1.35vw, 21px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand i {
+  width: clamp(6px, .5vw, 8px);
+  height: clamp(6px, .5vw, 8px);
+  border-radius: 50%;
+  background: #fbf5ff;
+  box-shadow: 0 0 10px 2px rgba(196, 132, 252, .9);
+}
+.brand span {
+  font-size: .78em;
+  font-weight: 500;
+  letter-spacing: .3em;
+  color: #cbb9e6;
+  translate: .18em 0;
+}
+.brand:hover span, .brand:focus-visible span { color: #f3e8ff; }
+
+.platformLinks {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+}
+.platformLinks a {
+  position: relative;
+  color: #c9b7e6;
+  font-size: clamp(9px, .72vw, 11px);
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding-block: 6px;
+  transition: color .22s ease;
+  white-space: nowrap;
+}
+.platformLinks a + a::before {
+  content: '';
+  position: absolute;
+  left: calc(clamp(14px, 2vw, 30px) / -2 - 1px);
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(216, 180, 254, .5);
+}
+.platformLinks a:hover, .platformLinks a:focus-visible { color: #f3e8ff; }
+.platformLinks a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(233, 213, 255, .8), transparent);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.platformLinks a:hover::after, .platformLinks a:focus-visible::after { opacity: 1; }
+
+/* ------------------------------------------------------------ wordmark ---- */
+/* The stage owns the centre of the frame. The canvas draws the letterform,
+   its bloom and the floor reflection; CSS only supplies the glossy plane,
+   the orbs and the type around it. */
+.wordStage {
+  position: relative;
+  z-index: 3;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1680px;
+  min-height: clamp(250px, 42vh, 640px);
+  margin: 0 auto;
+  isolation: isolate;
+}
+.floor {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: 55%;
+  bottom: -60px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 44% 9% at 50% 0%, rgba(216, 180, 254, .18), transparent 72%),
+    linear-gradient(180deg, rgba(6, 3, 12, 0) 0%, rgba(6, 3, 12, .5) 16%, rgba(4, 2, 9, .93) 44%, #030108 100%);
+}
+.floor::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .35) 22%, rgba(251, 245, 255, .62) 52%, rgba(168, 85, 247, .3) 78%, transparent);
+  filter: blur(.4px);
+}
+.orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95), rgba(244, 232, 255, .62) 16%, rgba(192, 132, 252, .5) 42%, rgba(91, 33, 182, .3) 66%, rgba(24, 10, 44, .08) 78%);
+  box-shadow:
+    inset -3px -5px 10px rgba(16, 6, 34, .55),
+    0 0 22px rgba(168, 85, 247, .35);
+  translate: calc(var(--px) * 9px) calc(var(--py) * 7px);
+  animation: orbFloat ease-in-out infinite;
+  will-change: transform;
+}
+.canvasMount {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+}
+.heading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  pointer-events: none;
+}
+.kicker {
+  position: absolute;
+  top: clamp(4px, 2.2vh, 22px);
+  left: 50%;
+  translate: -50% 0;
+  padding-inline: clamp(30px, 3.4vw, 54px);
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: clamp(8.5px, .7vw, 10.5px);
+  font-weight: 600;
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  color: #cbb9e6;
+  white-space: nowrap;
+}
+.kicker::before,
+.kicker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: clamp(22px, 3.4vw, 58px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .45));
+}
+.kicker::before { right: 100%; }
+.kicker::after { left: 100%; transform: scaleX(-1); }
+
+.tagline {
+  position: relative;
+  z-index: 4;
+  margin: clamp(2px, .8vh, 8px) 0 0;
+  color: #cbb9e6;
+  font-size: clamp(11px, .95vw, 14px);
+  letter-spacing: .08em;
+  text-shadow: 0 2px 18px rgba(2, 1, 8, .8);
+}
+
+/* ---------------------------------------------------------------- rack ---- */
+.rack {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(6px, .65vw, 10px);
+  width: 100%;
+  max-width: 1340px;
+  margin: clamp(8px, 1.4vh, 18px) auto 0;
+}
+.surface {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, .75vw, 12px);
+  min-height: 44px;
+  padding: 7px clamp(14px, 1.35vw, 20px) 7px clamp(11px, 1vw, 15px);
+  border-radius: 999px;
+  border: 1px solid rgba(212, 176, 255, .26);
+  background-color: #160c28;
+  background-image:
+    linear-gradient(160deg, rgba(58, 34, 92, .6), rgba(14, 8, 26, .9) 68%),
+    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .14), transparent 66%);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 240, 255, .16),
+    0 10px 26px rgba(2, 1, 8, .42);
+  backdrop-filter: blur(10px);
+  color: #f7f0ff;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: clamp(12.5px, 1vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: left;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: surfaceRise .55s cubic-bezier(.16, 1, .3, 1) forwards;
+  transition:
+    transform .26s cubic-bezier(.16, 1, .3, 1),
+    border-color .26s,
+    box-shadow .26s,
+    background .26s;
+}
+.surface:nth-child(1) { animation-delay: 160ms; }
+.surface:nth-child(2) { animation-delay: 230ms; }
+.surface:nth-child(3) { animation-delay: 300ms; }
+.surface:nth-child(4) { animation-delay: 370ms; }
+.surface:nth-child(5) { animation-delay: 440ms; }
+
+.surfaceIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(25px, 1.8vw, 30px);
+  aspect-ratio: 1;
+  color: #e9d5ff;
+  filter: drop-shadow(0 0 7px rgba(192, 132, 252, .5));
+  transition: color .26s ease, filter .26s ease;
+}
+.surfaceIcon svg { width: 62%; height: 62%; }
+.surfaceText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+}
+.surfaceLabel {
+  display: block;
+  font-size: clamp(12.5px, .95vw, 14.5px);
+  font-weight: 600;
+}
+.surfaceHint {
+  display: block;
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: clamp(7.5px, .58vw, 8.5px);
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #bfa8de;
+}
+.surfaceGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(235, 214, 255, .26), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 46%);
+  opacity: 0;
+  transition: opacity .26s ease;
+}
+.surface:hover,
+.surface:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(240, 222, 255, .72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 0 22px rgba(182, 120, 248, .16),
+    0 0 32px rgba(164, 101, 237, .42),
+    0 16px 34px rgba(2, 1, 8, .48);
+}
+.surface:hover .surfaceGlow,
+.surface:focus-visible .surfaceGlow { opacity: 1; }
+.surface:hover .surfaceIcon,
+.surface:focus-visible .surfaceIcon {
+  color: #fff;
+  filter: drop-shadow(0 0 10px rgba(216, 180, 254, .85));
+}
+.surface:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 3px; }
+/* Build is the primary way in. */
+.surface.build {
+  border-color: rgba(238, 218, 255, .44);
+  background-image:
+    linear-gradient(160deg, rgba(80, 47, 124, .68), rgba(19, 10, 36, .92) 68%),
+    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(216, 180, 254, .2), transparent 66%);
+  padding-right: clamp(17px, 1.55vw, 24px);
+}
+
+/* ------------------------------------------------------ small screens ---- */
+@media (max-width: 1100px) {
+  .wordStage { min-height: clamp(260px, 46vh, 560px); }
+  .surface { min-height: 42px; }
+}
+
+@media (max-width: 900px) {
+  .topline { justify-content: center; }
+  .brand { display: none; }
+  .platformLinks { order: 2; }
+  .wordStage { min-height: clamp(250px, 44vh, 480px); }
+}
+
+@media (max-width: 700px) {
+  .scene {
+    padding-inline: 14px;
+    padding-bottom: clamp(112px, 15vh, 148px);
+  }
+  .wordStage {
+    flex: none;
+    height: min(46vh, 340px);
+    min-height: 268px;
+    margin-top: 4px;
+  }
+  .kicker { font-size: 8px; letter-spacing: .4em; }
+  .tagline { font-size: 11.5px; letter-spacing: .06em; }
+  .rack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 430px;
+    margin-top: 10px;
+  }
+  .surface {
+    justify-content: center;
+    padding: 9px 10px;
+    border-radius: 13px;
+    white-space: normal;
+    text-align: center;
+  }
+  .surfaceText { align-items: center; }
+  .surface.build { grid-column: 1 / -1; }
+  .platformLinks { gap: 14px; }
+  .platformLinks a { font-size: 8.5px; letter-spacing: .14em; }
+  .platformLinks a + a::before { left: -8px; }
+}
+
+@media (max-width: 420px) {
+  .surfaceLabel { font-size: 12px; }
+  .surfaceIcon { width: 22px; }
+  .surfaceHint { font-size: 7px; }
+}
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .scene { padding-top: 12px; padding-bottom: 104px; }
+  .wordStage { min-height: 240px; }
+  .kicker { top: 2px; }
+  .rack { margin-top: 6px; }
+  .tagline { margin-top: 2px; }
+}
+
 /* -------------------------------------------------------------- motions ---- */
-@keyframes welcomeFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
+@keyframes starTwinkle {
+  0%, 100% { opacity: .22; transform: scale(.82); }
+  50% { opacity: .9; transform: scale(1.12); }
 }
-@keyframes welcomeHalo {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.12); opacity: 0.85; }
+@keyframes starClusterGlow {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
 }
-@keyframes welcomeStar {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.03); }
-}
-@keyframes welcomeTwinkle {
-  0%, 100% { box-shadow: 0 0 10px 3px rgba(196, 132, 252, .9), 0 0 22px 8px rgba(139, 92, 246, .5); transform: scale(1); }
-  50% { box-shadow: 0 0 16px 6px rgba(216, 180, 254, 1), 0 0 34px 14px rgba(139, 92, 246, .7); transform: scale(1.12); }
-}
-@keyframes welcomeTravel {
-  to { stroke-dashoffset: -1000; }
-}
-@keyframes surfaceRise {
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes ringsFadeIn {
-  to { opacity: 1; }
-}
-@keyframes markEntrance {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-}
-@keyframes orbitDrift {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes orbitFade {
-  to { opacity: 0.85; }
+@keyframes pointerBreathe {
+  0%, 100% { opacity: .72; }
+  50% { opacity: .95; }
 }
 @keyframes dustDrift {
   0% { transform: translate(0, 0) scale(1); opacity: 0; }
@@ -778,195 +685,32 @@
   90% { opacity: 0.55; }
   100% { transform: translate(calc(var(--px, 0) * 40px), calc(var(--py, 0) * -40px - 200px)) scale(0.8); opacity: 0; }
 }
-@keyframes starTwinkle {
-  0%, 100% { opacity: .22; transform: scale(.82); }
-  50% { opacity: .9; transform: scale(1.12); }
-}
 @keyframes heroWispRise {
   0% { transform: translate3d(0, 26px, 0) scale(.7); opacity: 0; }
   28% { opacity: .5; }
   62% { opacity: .3; }
   100% { transform: translate3d(18px, -110px, 0) scale(1.18); opacity: 0; }
 }
-
-/* --------------------------------------------------------- responsive ---- */
-@media (max-width: 1100px) {
-  .surface {
-    min-height: 52px;
-    padding: 8px 20px;
-    gap: 10px;
-    font-size: 15px;
-    border-radius: 999px;
-  }
-  .surfaceIcon {
-    width: 30px;
-    border-radius: 9px;
-  }
+@keyframes orbFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  38% { transform: translate3d(9px, -16px, 0) scale(1.05); }
+  68% { transform: translate3d(-7px, -26px, 0) scale(.97); }
 }
-
-@media (max-width: 900px) {
-  .surface {
-    padding: 7px 16px;
-    gap: 8px;
-    font-size: 14px;
-    border-radius: 999px;
-  }
-  .surfaceIcon {
-    width: 27px;
-  }
-  .terminal { left: 0; }
-  .deployments { right: 0; }
-}
-
-@media (max-width: 700px) {
-  .scene {
-    padding-inline: 14px;
-    padding-bottom: clamp(64px, 8vh, 80px);
-  }
-  .header { padding-inline: 2px; }
-  .title {
-    font-size: clamp(31px, 8.4vw, 42px);
-    margin-top: 12px;
-  }
-  .lede {
-    margin-top: 7px;
-    font-size: 14px;
-  }
-  .platformLinks {
-    gap: 22px;
-    margin-top: 9px;
-  }
-  .platformLinks a { font-size: 9px; }
-  .orbitStage {
-    display: flex;
-    flex-direction: column;
-    margin-top: 8px;
-  }
-  .orbitLinks { display: none; }
-  .field {
-    position: relative;
-    inset: auto;
-    order: 1;
-    min-height: 232px;
-    pointer-events: auto;
-  }
-  .coreWrap {
-    width: 232px;
-    height: 232px;
-  }
-  .mark { height: 152px; }
-  .coreHint {
-    top: calc(50% + 92px);
-    font-size: 8px;
-    letter-spacing: .18em;
-  }
-  .destinations {
-    position: static;
-    order: 2;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-    width: 100%;
-    pointer-events: auto;
-  }
-  .surface {
-    position: static;
-    width: 100%;
-    min-width: 0;
-    min-height: 46px;
-    padding: 8px 10px;
-    justify-content: center;
-    text-align: center;
-    white-space: normal;
-    translate: none;
-    border-radius: 13px;
-  }
-  .surfaceIcon {
-    width: 26px;
-    border-radius: 8px;
-  }
-  .build { grid-column: 1 / -1; }
-  .limb {
-    left: -34%;
-    right: -34%;
-    bottom: -10%;
-    height: clamp(210px, 30vh, 300px);
-  }
-  .orbitSky {
-    top: 3%;
-    height: 62%;
-    opacity: .7;
-  }
-}
-
-@media (max-width: 480px) {
-  .scene {
-    padding-inline: 12px;
-  }
-  .surface {
-    font-size: 12.5px;
-    min-height: 44px;
-  }
-  .surfaceIcon { width: 24px; }
-  .coreWrap {
-    width: 216px;
-    height: 216px;
-  }
-  .mark { height: 142px; }
-  .coreHint {
-    top: calc(50% + 86px);
-    font-size: 7.5px;
-    letter-spacing: .16em;
-  }
-}
-
-@media (max-height: 840px) and (min-width: 701px) {
-  .scene {
-    padding-top: 14px;
-  }
-  .title {
-    margin-top: 12px;
-    font-size: clamp(32px, 4.4vw, 62px);
-  }
-  .lede {
-    margin-top: 6px;
-  }
-  .platformLinks {
-    margin-top: 8px;
-  }
-  .orbitStage {
-    margin-top: 6px;
-  }
-  .coreWrap {
-    width: clamp(280px, 42vh, 380px);
-    height: clamp(280px, 42vh, 380px);
-  }
-  .mark {
-    height: clamp(170px, 23vh, 240px);
-  }
-  .coreHint {
-    top: calc(50% + clamp(112px, 15vh, 148px));
-  }
+@keyframes surfaceRise {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Reduced motion keeps the approved composition, but removes every ambient,
    entrance and interaction animation instead of leaving a partial fallback. */
 @media (prefers-reduced-motion: reduce) {
   .atmosphere,
-  .brand i,
   .surface,
-  .rings,
-  .core,
-  .coreHalo,
-  .mark,
-  .star,
-  .travelA,
-  .travelB,
-  .orbitNode,
   .dustMote,
   .wisp,
   .starPoint,
-  .coreRipple {
+  .orb,
+  .starCluster,
+  .pointerLight {
     animation: none !important;
     transition: none !important;
   }
@@ -974,12 +718,10 @@
   .atmosphere { opacity: 1; }
   .surface { opacity: 1; transform: none; }
   .surface:hover { transform: none; }
-  .rings, .core { opacity: 1; }
-  .core { transform: translate(-50%, -50%); }
-  .core:active { transform: translate(-50%, -50%); }
-  .coreHalo { opacity: 0.6; }
-  .orbitNode { opacity: 0.4; }
   .dustMote { opacity: 0.3; }
   .starPoint { opacity: .5; }
   .wisp { opacity: .1; }
+  .starCluster { opacity: .85; }
+  .pointerLight { opacity: .6; filter: none; }
+  .orb { opacity: .5 !important; }
 }
