@@ -52,13 +52,8 @@ the accessible button… not simulated by DOM mutation"; it still is.
 | Same suites in isolation | `node --test tests/auth.test.mjs` / `tests/site.test.mjs` | **0 — 10/10 and 7/7 pass** |
 | Focused E2E | `playwright test e2e/build-providers-reference.spec.ts --project=desktop` | **0 — 5/5 pass** |
 
-**On the 29 failures:** they are a test-harness defect, not a product failure.
-`tests/server.mjs` gives each `next start` child `stdio: 'ignore'`, and
-`auth.test.mjs` / `site.test.mjs` each spawn their own server; the runner's
-`--test` default concurrency starts them together. Under that load one child
-exits (the port probe or the boot loses the race) and every test in that file
-reports `Production server exited with 1`. Both files pass when run alone. Not
-fixed this run — recorded below as the next repair.
+**On the 29 failures:** they were a test-harness defect, not a product failure,
+and they are now **FIXED — VERIFIED** (see the harness repair below).
 
 ## Local `main` vs `origin/main` — MAIN NOT SYNCHRONIZED — BLOCKED—OWNER ACTION REQUIRED
 
@@ -103,11 +98,39 @@ git rev-parse main origin/main   # must print the same SHA twice
 `git reset --hard` on `main` is on the run's never-list, which is why it is
 proposed as an owner command rather than executed.
 
+### 2. `tests/server.mjs` reported phantom failures — FIXED — VERIFIED
+
+`auth.test.mjs` and `site.test.mjs` each start their own `next start`, and the
+harness treated **any** exited child as a failure while discarding its output
+(`stdio: 'ignore'`). A child that lost the socket to the instance already
+serving the same build produced one opaque line — `Production server exited with
+1` — for every test in that file, which is why a full `npm test` showed 29
+failures that vanished when either file ran alone.
+
+The harness now:
+
+- writes the child's output to a temporary log (`os.tmpdir()`), kept until the
+  test process ends and quoted in the failure, so a real crash names its cause;
+- probes the port: an address that already answers is waited for, not failed on;
+- still fails loudly, with the reason, when the server exits for its own reason.
+
+| Case | Result |
+|---|---|
+| healthy server answers | OK |
+| second child loses the port to a serving instance | OK — waited, no failure |
+| child dies with a real reason | fails with the server's own last lines quoted (`Could not find a production build in the 'does-not-exist' directory…`) |
+| `auth.test.mjs` + `site.test.mjs` together | **17/17 pass** |
+| full suite `tests/*.test.mjs` | **1389 tests, 1389 pass, 0 fail** |
+| `npx eslint tests/server.mjs` / `npx tsc --noEmit` | 0 / 0 |
+
+Committed and pushed as `0adca62` on `wip/providers-catalog-hero`.
+
 ## Unique work — status
 
 | Work | Location | Status |
 |---|---|---|
 | Provider catalog + hero CSS (866 insertions, 6 files) | `wip/providers-catalog-hero` @ `05a57f0`, pushed | **NOT INTEGRATED — no PR** |
+| Test harness port-race + exit-reason repair | `wip/providers-catalog-hero` @ `0adca62`, pushed | **NOT INTEGRATED — no PR** |
 | Two provider CSS edits on `main` (padding, ellipsis, chip wrap) | `stash@{0}` | preserved, author unknown, not dropped |
 | `e67c3d3` "remove superseded Build projections" | `integration/knoux-main-linear` | **NOT integrated**; targets (`buildCommandCards`, `BuildCommandRail`, `currentBuildReceipt`, the `BuildWelcomePage` knip entry, the re-export) are already absent from `origin/main`, so re-applying it is now redundant — decision: record as superseded, no cherry-pick |
 | `recovery/software-universe-bafc4ba` | branch | unchanged, self-declared WIP |
@@ -133,9 +156,8 @@ the fix above, and the capture harness refuses to reuse a stale build.
 ## Blockers and next action
 
 1. **Owner decision:** sync local `main` to `origin/main` (Option A above).
-2. **Next repair (chosen):** make `tests/server.mjs` serialise the production
-   server so `npm test` stops reporting 29 phantom failures — a per-file server
-   lock or one shared server with a reference count.
+2. ~~Make `tests/server.mjs` stop reporting phantom failures~~ — **done**, see
+   the harness repair section.
 3. Then: re-run `node qa/visual-parity/capture.mjs --routes /build/providers
    --viewports 1672x941 --motion reduced` from the PR head of the catalog work,
    and open the PR for `wip/providers-catalog-hero`.
