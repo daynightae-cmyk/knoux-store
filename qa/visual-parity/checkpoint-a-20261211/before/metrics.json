@@ -1,0 +1,1715 @@
+[
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\1920x1080.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": []
+  },
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\1440x900.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1440,
+      900
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": []
+  },
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\1366x768.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1366,
+      768
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1366,
+      "h": 768,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 0,
+      "w": 1366,
+      "h": 768,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": []
+  },
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\1024x768.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1024,
+      768
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 1024,
+      "h": 710,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 1024,
+      "h": 710,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": []
+  },
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\768x1024.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      768,
+      1024
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 768,
+      "h": 966,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 768,
+      "h": 966,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": []
+  },
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\390x844.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 390,
+      "h": 786,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 390,
+      "h": 786,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=58"
+    ]
+  },
+  {
+    "route": "/build",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build\\360x800.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      360,
+      800
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 360,
+      "h": 742,
+      "bg": "rgb(9, 8, 16)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 360,
+      "h": 742,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=58"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\1920x1080.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 16,
+      "w": 218,
+      "h": 1048,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 218,
+      "y": 16,
+      "w": 1682,
+      "h": 1048,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 218,
+      "y": 16,
+      "w": 1682,
+      "h": 1005,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 218,
+      "y": 1021,
+      "w": 1682,
+      "h": 44,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x18 y170 w186 h48 13px/16.25px 400]",
+      "◈02Engineering [x18 y225 w186 h48 13px/16.25px 400]",
+      "⌁03Build [x18 y280 w186 h48 13px/16.25px 400]",
+      "⬡04Apps [x18 y335 w186 h48 13px/16.25px 400]",
+      "⌘05Services [x18 y390 w186 h48 13px/16.25px 400]",
+      "◉06Deployments [x18 y445 w186 h48 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x18 y500 w186 h53 13px/16.25px 400]",
+      "▸08Terminal [x18 y560 w186 h48 13px/16.25px 400]",
+      "▷09PowerShell [x18 y615 w186 h48 13px/16.25px 400]",
+      "✣10Providers [x18 y670 w186 h48 13px/16.25px 400]",
+      "◈11Models [x18 y725 w186 h48 13px/16.25px 400]",
+      "⧉12Model Routing [x18 y780 w186 h48 13px/16.25px 400]",
+      "⚙13Settings [x18 y835 w186 h48 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "aside.dev-sidebar overflow=233",
+      "main.dev-shell__content overflow=50",
+      "div.knoux-stage__hud overflow=534"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\1440x900.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1440,
+      900
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 8,
+      "w": 218,
+      "h": 882,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 218,
+      "y": 8,
+      "w": 1202,
+      "h": 882,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 218,
+      "y": 8,
+      "w": 1202,
+      "h": 839,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 218,
+      "y": 847,
+      "w": 1202,
+      "h": 44,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x18 y144 w186 h42 13px/16.25px 400]",
+      "◈02Engineering [x18 y190 w186 h42 13px/16.25px 400]",
+      "⌁03Build [x18 y236 w186 h42 13px/16.25px 400]",
+      "⬡04Apps [x18 y282 w186 h42 13px/16.25px 400]",
+      "⌘05Services [x18 y328 w186 h42 13px/16.25px 400]",
+      "◉06Deployments [x18 y374 w186 h42 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x18 y420 w186 h47 13px/16.25px 400]",
+      "▸08Terminal [x18 y471 w186 h42 13px/16.25px 400]",
+      "▷09PowerShell [x18 y517 w186 h42 13px/16.25px 400]",
+      "✣10Providers [x18 y563 w186 h42 13px/16.25px 400]",
+      "◈11Models [x18 y609 w186 h42 13px/16.25px 400]",
+      "⧉12Model Routing [x18 y655 w186 h42 13px/16.25px 400]",
+      "⚙13Settings [x18 y701 w186 h42 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=50",
+      "div.knoux-stage__hud overflow=676"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\1366x768.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1366,
+      768
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 8,
+      "w": 218,
+      "h": 750,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 218,
+      "y": 8,
+      "w": 1128,
+      "h": 750,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 218,
+      "y": 8,
+      "w": 1128,
+      "h": 707,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 218,
+      "y": 715,
+      "w": 1128,
+      "h": 44,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x18 y144 w186 h42 13px/16.25px 400]",
+      "◈02Engineering [x18 y190 w186 h42 13px/16.25px 400]",
+      "⌁03Build [x18 y236 w186 h42 13px/16.25px 400]",
+      "⬡04Apps [x18 y282 w186 h42 13px/16.25px 400]",
+      "⌘05Services [x18 y328 w186 h42 13px/16.25px 400]",
+      "◉06Deployments [x18 y374 w186 h42 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x18 y420 w186 h47 13px/16.25px 400]",
+      "▸08Terminal [x18 y471 w186 h42 13px/16.25px 400]",
+      "▷09PowerShell [x18 y517 w186 h42 13px/16.25px 400]",
+      "✣10Providers [x18 y563 w186 h42 13px/16.25px 400]",
+      "◈11Models [x18 y609 w186 h42 13px/16.25px 400]",
+      "⧉12Model Routing [x18 y655 w186 h42 13px/16.25px 400]",
+      "⚙13Settings [x18 y701 w186 h42 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=50",
+      "div.knoux-stage__hud overflow=795"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\1024x768.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      1024,
+      768
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 1024,
+      "h": 710,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 1024,
+      "h": 648,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 706,
+      "w": 1024,
+      "h": 62,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=50",
+      "div.knoux-stage__hud overflow=835"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\768x1024.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      768,
+      1024
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 768,
+      "h": 966,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 768,
+      "h": 904,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 962,
+      "w": 768,
+      "h": 62,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=941"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\390x844.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      390,
+      844
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 390,
+      "h": 786,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 390,
+      "h": 721,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 779,
+      "w": 390,
+      "h": 65,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=1748"
+    ]
+  },
+  {
+    "route": "/build/engineering",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_engineering\\360x800.png",
+    "pageErrors": [],
+    "consoleErrors": [],
+    "viewport": [
+      360,
+      800
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 360,
+      "h": 742,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 360,
+      "h": 677,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 735,
+      "w": 360,
+      "h": 65,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=2480"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\1920x1080.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 1080,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 218,
+      "y": 0,
+      "w": 1702,
+      "h": 1080,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 218,
+      "y": 0,
+      "w": 1702,
+      "h": 1037,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 218,
+      "y": 1037,
+      "w": 1702,
+      "h": 44,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x18 y154 w186 h46 13px/16.25px 400]",
+      "◈02Engineering [x18 y202 w186 h46 13px/16.25px 400]",
+      "⌁03Build [x18 y250 w186 h46 13px/16.25px 400]",
+      "⬡04Apps [x18 y298 w186 h46 13px/16.25px 400]",
+      "⌘05Services [x18 y346 w186 h46 13px/16.25px 400]",
+      "◉06Deployments [x18 y394 w186 h46 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x18 y442 w186 h53 13px/16.25px 400]",
+      "▸08Terminal [x18 y497 w186 h46 13px/16.25px 400]",
+      "▷09PowerShell [x18 y545 w186 h46 13px/16.25px 400]",
+      "✣10Providers [x18 y593 w186 h46 13px/16.25px 400]",
+      "◈11Models [x18 y641 w186 h46 13px/16.25px 400]",
+      "⧉12Model Routing [x18 y689 w186 h46 13px/16.25px 400]",
+      "⚙13Settings [x18 y737 w186 h46 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "aside.dev-sidebar overflow=117",
+      "main.dev-shell__content overflow=1329"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\1440x900.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 900,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 218,
+      "y": 0,
+      "w": 1222,
+      "h": 900,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 218,
+      "y": 0,
+      "w": 1222,
+      "h": 857,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 218,
+      "y": 857,
+      "w": 1222,
+      "h": 44,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x18 y136 w186 h44 13px/16.25px 400]",
+      "◈02Engineering [x18 y182 w186 h44 13px/16.25px 400]",
+      "⌁03Build [x18 y228 w186 h44 13px/16.25px 400]",
+      "⬡04Apps [x18 y274 w186 h44 13px/16.25px 400]",
+      "⌘05Services [x18 y320 w186 h44 13px/16.25px 400]",
+      "◉06Deployments [x18 y366 w186 h44 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x18 y412 w186 h47 13px/16.25px 400]",
+      "▸08Terminal [x18 y461 w186 h44 13px/16.25px 400]",
+      "▷09PowerShell [x18 y507 w186 h44 13px/16.25px 400]",
+      "✣10Providers [x18 y553 w186 h44 13px/16.25px 400]",
+      "◈11Models [x18 y599 w186 h44 13px/16.25px 400]",
+      "⧉12Model Routing [x18 y645 w186 h44 13px/16.25px 400]",
+      "⚙13Settings [x18 y691 w186 h44 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=1577"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\1366x768.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      1366,
+      768
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 768,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(8, 9, 10)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 218,
+      "y": 0,
+      "w": 1148,
+      "h": 768,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 218,
+      "y": 0,
+      "w": 1148,
+      "h": 725,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 218,
+      "y": 725,
+      "w": 1148,
+      "h": 44,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x18 y136 w186 h44 13px/16.25px 400]",
+      "◈02Engineering [x18 y182 w186 h44 13px/16.25px 400]",
+      "⌁03Build [x18 y228 w186 h44 13px/16.25px 400]",
+      "⬡04Apps [x18 y274 w186 h44 13px/16.25px 400]",
+      "⌘05Services [x18 y320 w186 h44 13px/16.25px 400]",
+      "◉06Deployments [x18 y366 w186 h44 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x18 y412 w186 h47 13px/16.25px 400]",
+      "▸08Terminal [x18 y461 w186 h44 13px/16.25px 400]",
+      "▷09PowerShell [x18 y507 w186 h44 13px/16.25px 400]",
+      "✣10Providers [x18 y553 w186 h44 13px/16.25px 400]",
+      "◈11Models [x18 y599 w186 h44 13px/16.25px 400]",
+      "⧉12Model Routing [x18 y645 w186 h44 13px/16.25px 400]",
+      "⚙13Settings [x18 y691 w186 h44 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=1781"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\1024x768.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      1024,
+      768
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 1024,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 1024,
+      "h": 710,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 1024,
+      "h": 648,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 706,
+      "w": 1024,
+      "h": 62,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=1927"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\768x1024.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      768,
+      1024
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 768,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 768,
+      "h": 966,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 768,
+      "h": 904,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 962,
+      "w": 768,
+      "h": 62,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=2448"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\390x844.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 390,
+      "h": 786,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 390,
+      "h": 721,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 779,
+      "w": 390,
+      "h": 65,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=2982",
+      "nav.providers-module__YMVlbG__providerList overflow=778"
+    ]
+  },
+  {
+    "route": "/build/providers",
+    "file": "qa\\visual-parity\\checkpoint-a-20261211\\before\\_build_providers\\360x800.png",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "viewport": [
+      360,
+      800
+    ],
+    "docScroll": [
+      0,
+      0
+    ],
+    "bodyScroll": [
+      0,
+      0
+    ],
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "bg": "rgb(14, 17, 26)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "top": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 58,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "stage": {
+      "x": 0,
+      "y": 58,
+      "w": 360,
+      "h": 742,
+      "bg": "rgb(7, 5, 14)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "content": {
+      "x": 0,
+      "y": 58,
+      "w": 360,
+      "h": 677,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(240, 236, 249)",
+      "radius": "0px"
+    },
+    "statusRail": {
+      "x": 0,
+      "y": 735,
+      "w": 360,
+      "h": 65,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "rgb(205, 200, 218)",
+      "radius": "0px"
+    },
+    "navLinks": [
+      "▣01Getting Started [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈02Engineering [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌁03Build [x0 y0 w0 h0 13px/16.25px 400]",
+      "⬡04Apps [x0 y0 w0 h0 13px/16.25px 400]",
+      "⌘05Services [x0 y0 w0 h0 13px/16.25px 400]",
+      "◉06Deployments [x0 y0 w0 h0 13px/16.25px 400]",
+      "▤07Docs & Knowledge [x0 y0 w0 h0 13px/16.25px 400]",
+      "▸08Terminal [x0 y0 w0 h0 13px/16.25px 400]",
+      "▷09PowerShell [x0 y0 w0 h0 13px/16.25px 400]",
+      "✣10Providers [x0 y0 w0 h0 13px/16.25px 400]",
+      "◈11Models [x0 y0 w0 h0 13px/16.25px 400]",
+      "⧉12Model Routing [x0 y0 w0 h0 13px/16.25px 400]",
+      "⚙13Settings [x0 y0 w0 h0 13px/16.25px 400]"
+    ],
+    "scrollers": [
+      "main.dev-shell__content overflow=3122",
+      "nav.providers-module__YMVlbG__providerList overflow=778"
+    ]
+  }
+]
