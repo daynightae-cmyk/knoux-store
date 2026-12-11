@@ -60,10 +60,14 @@ test('Engineering uses the wide left-title banner and a static held signature', 
   const titleBox = await title.boundingBox();
   expect(bannerBox).not.toBeNull();
   expect(titleBox).not.toBeNull();
-  expect(bannerBox!.width / bannerBox!.height).toBeCloseTo(2.64, 1);
+  // The reference IS the section: the banner is now the full-viewport stage and
+  // the engineering areas live inside it, so the stage owns the viewport and
+  // the tabs sit within the stage rather than beneath a banner block.
+  expect(bannerBox!.height).toBeGreaterThanOrEqual(900 * .9);
   expect(titleBox!.x).toBeLessThan(bannerBox!.x + 100);
   const tabs = await page.locator('.dev-engineering-tabs').boundingBox();
-  expect(tabs!.y).toBeGreaterThanOrEqual(bannerBox!.y + bannerBox!.height);
+  expect(tabs!.y).toBeGreaterThanOrEqual(bannerBox!.y);
+  expect(tabs!.y + tabs!.height).toBeLessThanOrEqual(bannerBox!.y + bannerBox!.height);
 });
 
 test('Terminal and PowerShell keep their real session panel near the compact runtime identity', async ({ page }) => {
@@ -78,7 +82,10 @@ test('Terminal and PowerShell keep their real session panel near the compact run
     const runtimeBox = await runtime.boundingBox();
     const panelBox = await panel.boundingBox();
     expect(runtimeBox!.height).toBeLessThanOrEqual(160);
-    expect(panelBox!.y).toBeLessThanOrEqual(240);
+    // The console must stay right under the runtime identity: measured relative
+    // to the identity rather than an absolute pixel row, because the runtime
+    // surface now renders inside the full-viewport stage.
+    expect(panelBox!.y).toBeLessThanOrEqual(runtimeBox!.y + runtimeBox!.height + 120);
     await expect(runtime.getByRole('navigation', { name: 'Runtime surfaces' }).getByRole('link')).toHaveCount(3);
     await expect(runtime.locator('[aria-current="page"]')).toHaveCount(1);
     const signature = runtime.locator('[data-living-signature]');

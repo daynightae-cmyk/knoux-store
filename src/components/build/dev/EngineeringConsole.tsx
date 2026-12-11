@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
+import { BuildStage } from './BuildStage';
 import { KnouxLivingSignature } from './KnouxLivingSignature';
 import styles from './operational-v3.module.css';
 
@@ -45,19 +46,20 @@ export function EngineeringConsole({ area }: { area: string }) {
   }, [request]);
   const host = context?.host;
   return <div className="dev-route dev-engineering-console">
-    <header className="dev-engineering-banner">
-      <span className="dev-engineering-banner__orbit" aria-hidden="true" />
-      <span className="dev-engineering-banner__limb" aria-hidden="true" />
-      <span className="dev-engineering-banner__vignette" aria-hidden="true" />
-      <KnouxLivingSignature variant="boot" state="held" className="dev-engineering-banner__signature" />
-      <p className="dev-engineering-banner__brand"><i aria-hidden="true" />KNOuX <span>STORE</span></p>
-      <div className="dev-engineering-banner__title">
-        <span className="dev-mini-label">ENGINEERING / ACTIVE ENVIRONMENT</span>
-        <h1>Engineering Environment</h1>
-        <p>Measured host and project facts, resolved capabilities, and explicit operating boundaries.</p>
-        <span className="dev-engineering-banner__stamp">{context ? `Last checked ${context.measuredAt}` : busy ? 'MEASURING HOST' : 'HOST UNMEASURED'}</span>
-      </div>
-    </header>
+    <BuildStage
+      variant="engineering"
+      className="dev-engineering-banner"
+      kicker="ENGINEERING / ACTIVE ENVIRONMENT"
+      title="Engineering Environment"
+      lede="Measured host and project facts, resolved capabilities, and explicit operating boundaries."
+      stamp={context ? `Last checked ${context.measuredAt}` : busy ? 'MEASURING HOST' : 'HOST UNMEASURED'}
+      decor={
+        <>
+          <KnouxLivingSignature variant="boot" state="held" className="dev-engineering-banner__signature" />
+          <p className="dev-engineering-banner__brand"><i aria-hidden="true" />KNOuX <span>STORE</span></p>
+        </>
+      }
+    >
     <nav className="dev-engineering-tabs" aria-label="Engineering areas">{AREAS.map((item) => <Link key={item} aria-current={active === item ? 'page' : undefined} href={`/build/engineering?area=${item}`}>{item}</Link>)}</nav>
     <div className="dev-actions"><button type="button" disabled={busy} onClick={() => { setBusy(true); setError(null); retry((current) => current + 1); }}><span aria-hidden="true">⟳</span>{busy ? 'Measuring…' : 'Refresh host facts'}</button></div>
     {error ? <div role="alert" className="dev-engineering-alert">
@@ -107,5 +109,6 @@ export function EngineeringConsole({ area }: { area: string }) {
     {active === 'sessions' ? <DevPanel title="Current workspace session"><p>No durable agent session store is connected. Only events measured in this browser session appear below.</p><ol className="dev-activity">{state.activity.map((event) => <li key={event.id}><time dateTime={event.at}>{event.at}</time><span>{event.message}</span></li>)}</ol>{!state.activity.length ? <DevEmpty title="NO RECORDED ACTIVITY" body="No agent or project operation has been recorded in this browser session." /> : null}<Link href="/build/ai/usage">Actual runtime usage ↗</Link></DevPanel> : null}
     {active === 'permissions' ? <DevPanel title="Permission boundary"><dl className="dev-kv"><dt>Planning</dt><dd>Read-only proposal and provider generation</dd><dt>File / Git / shell / install / deployment</dt><dd>Trusted executor capability and explicit approval</dd><dt>Recovery deletion / reset / prune / force</dt><dd>No automatic actions; no destructive control exposed</dd><dt>Public deployment source</dt><dd>Never writable through a planning request</dd></dl>{state.permissions.decisions.map((decision) => <p key={decision.actionId}>{decision.at} · {decision.approved ? 'Approved' : 'Refused'} · {decision.reason}</p>)}</DevPanel> : null}
     {active === 'diagnostics' ? <DevPanel title="Measured diagnostics">{state.diagnostics.length ? state.diagnostics.map((item) => <p key={item.id}>{item.message}</p>) : <DevEmpty title="NOT RUN" body="No lint, typecheck or test diagnostics have been collected in this session." />}<Link href="/build/pipeline">Run available verification ↗</Link></DevPanel> : null}
+    </BuildStage>
   </div>;
 }

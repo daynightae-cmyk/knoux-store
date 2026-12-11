@@ -3,7 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { DevEmpty, DevPageHeading, DevPanel } from './DevUI';
+import { DevEmpty, DevPanel } from './DevUI';
+import { BuildStage } from './BuildStage';
 import { DocsMarkdown } from './DocsMarkdown';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import styles from './operational-v3.module.css';
@@ -76,7 +77,13 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
   }, [selected.path, state.projectRef]);
   return (
     <div className={`dev-route dev-docs-route ${styles.page} ${styles.docs} ${reader.page}`} data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
-      <DevPageHeading eyebrow="DOCS / KNOWLEDGE" title="Documentation" description="Read the current project's Markdown files through the read-only adapter." detail={`${docs.length} indexed documents · ${indexSource.label}`} />
+      <BuildStage
+        variant="docs"
+        kicker="DOCS / KNOWLEDGE"
+        title="Documentation"
+        lede="Read the current project's Markdown files through the read-only adapter."
+        stamp={`${docs.length} indexed documents · ${indexSource.label}`}
+      >
       <div className={reader.desk}>
         <DevPanel title="Document index">
           <label className="dev-search-label" htmlFor="dev-doc-search">Search index</label>
@@ -123,6 +130,7 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
           <p className="dev-note">{indexSource.detail}</p>
         </DevPanel>
       </div>
+      </BuildStage>
     </div>
   );
 }

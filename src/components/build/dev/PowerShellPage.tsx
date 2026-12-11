@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { DevEmpty, DevPanel } from './DevUI';
+import { BuildStage } from './BuildStage';
 import { RuntimeHero } from './RuntimeHero';
 import { bridgeStatus as readBridgeStatus } from './bridge-status';
 import {
@@ -383,6 +384,7 @@ export function PowerShellPage() {
 
   return (
     <div className="dev-route dev-route--wide dev-route--runtime">
+      <BuildStage variant="runtime" className="knoux-stage--runtime">
       <RuntimeHero
         compact
         active="powershell"
@@ -572,6 +574,7 @@ export function PowerShellPage() {
           )}
         </DevPanel>
       </div>
+      </BuildStage>
     </div>
   );
 }
