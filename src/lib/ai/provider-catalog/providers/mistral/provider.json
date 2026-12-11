@@ -1,0 +1,19 @@
+{
+  "id": "mistral",
+  "name": "Mistral",
+  "slug": "mistral",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Vendor API that serves Mistral models and publishes per-model capabilities in its models listing.",
+  "officialUrl": null,
+  "docsUrl": "https://console.mistral.ai/api-keys",
+  "keysUrl": "https://console.mistral.ai/api-keys",
+  "apiEndpoint": "https://api.mistral.ai/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "MISTRAL_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

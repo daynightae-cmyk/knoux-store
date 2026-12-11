@@ -1,0 +1,19 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "slug": "openai",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Vendor API that serves OpenAI models; KNOUX calls its chat completions and models endpoints.",
+  "officialUrl": null,
+  "docsUrl": "https://platform.openai.com/api-keys",
+  "keysUrl": "https://platform.openai.com/api-keys",
+  "apiEndpoint": "https://api.openai.com/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "OPENAI_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

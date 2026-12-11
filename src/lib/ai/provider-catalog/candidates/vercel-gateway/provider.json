@@ -1,0 +1,19 @@
+{
+  "id": "vercel-gateway",
+  "name": "Vercel AI Gateway",
+  "slug": "vercel-gateway",
+  "category": "GATEWAY",
+  "providerType": "Gateway",
+  "description": "Vercel AI Gateway endpoint declared in the repository as an OpenAI-compatible vendor config; no adapter is registered.",
+  "officialUrl": null,
+  "docsUrl": "https://vercel.com/account/tokens",
+  "keysUrl": "https://vercel.com/account/tokens",
+  "apiEndpoint": "https://ai-gateway.vercel.sh/v1",
+  "hosting": "GATEWAY",
+  "authType": "API_KEY",
+  "envVars": [
+    "AI_GATEWAY_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": null
+}

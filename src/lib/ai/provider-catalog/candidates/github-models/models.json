@@ -1,0 +1,19 @@
+{
+  "providerId": "github-models",
+  "source": "PUBLISHED_STATIC",
+  "verifiedAt": null,
+  "models": [
+    {
+      "modelId": "openai/gpt-4.1",
+      "displayName": "openai/gpt-4.1"
+    },
+    {
+      "modelId": "openai/gpt-4.1-mini",
+      "displayName": "openai/gpt-4.1-mini"
+    },
+    {
+      "modelId": "meta/Llama-4-Scout-17B-16E-Instruct",
+      "displayName": "meta/Llama-4-Scout-17B-16E-Instruct"
+    }
+  ]
+}

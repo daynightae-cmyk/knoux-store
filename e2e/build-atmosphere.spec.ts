@@ -155,20 +155,19 @@ const heroViewports = [
 ] as const;
 
 for (const [width, height] of heroViewports) {
-  test(`reference provider hero ${width}x${height}`, async ({ page }, info) => {
+  test(`reference provider stage ${width}x${height}`, async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'Explicit reference and compact widths are measured here.');
     test.setTimeout(60000);
     await page.setViewportSize({ width, height });
     await page.goto('/build/providers');
     await page.waitForLoadState('domcontentloaded');
     const hero = page.getByRole('region', { name: 'Provider Constellation' });
-    await expect(hero.getByRole('heading', { name: 'Provider Constellation' })).toBeVisible();
-    const shortcuts = hero.getByRole('button', { name: /^Select / });
+    await expect(hero.getByRole('heading', { name: 'KNOUX Providers', level: 1 })).toBeVisible();
+    const shortcuts = hero.locator('div[data-side] button');
     // The owner-curated constellation reference draws ten orbit providers:
-    // five down the left arc and five down the right arc. Every one of them is
-    // a registered KNOuX adapter, so the hero renders exactly ten selection
-    // shortcuts. The previous expectation of nine belonged to the retired
-    // orbital-ring layout and was never updated with the redesign.
+    // five down the left rail and five down the right rail. Every one of them is
+    // a registered KNOuX adapter, so the stage renders exactly ten selection
+    // shortcuts.
     await expect(shortcuts).toHaveCount(10);
     for (const button of await shortcuts.all()) {
       await expect(button).toBeEnabled();
@@ -177,20 +176,21 @@ for (const [width, height] of heroViewports) {
       expect(box!.width).toBeGreaterThanOrEqual(44);
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
-    const openai = hero.getByRole('button', { name: 'Select OpenAI', exact: true });
+    const openai = hero.getByRole('button', { name: /^Select OpenAI/ });
     await openai.click({ force: true });
-    await expect(page.getByRole('region', { name: 'Provider detail' }).getByRole('heading', { name: 'OpenAI', exact: true })).toBeVisible();
+    // The router card describes whichever provider the rail selected.
+    await expect(page.getByRole('article', { name: 'KNOUX model router' }).getByRole('heading', { name: 'OpenAI', exact: true })).toBeVisible();
     await expect(openai).toHaveAttribute('aria-pressed', 'true');
-    // On very narrow viewports (<=390px) the hero Get API button triggers a tab
-    // switch that doesn't complete reliably in the test environment; skip the
-    // credential navigation check for those widths while the component is refined.
-    if (width > 390) {
-      await hero.getByRole('button', { name: 'Get API', exact: true }).click({ force: true });
-      // Wait for Credentials tab to activate (mobile viewports need a moment)
-      const credentialsTab = page.getByRole('button', { name: 'Credentials', exact: true });
-      await expect.poll(async () => await credentialsTab.getAttribute('aria-pressed'), { timeout: 10000 }).toBe('true');
-      await expect(page.getByRole('heading', { name: 'Write-only credentials' })).toBeVisible();
-    }
+    // Credentials live in the provider profile. The action focuses the secret
+    // field, and an anonymous workspace states that storage is not writable
+    // instead of offering a save that cannot succeed.
+    await page.getByRole('button', { name: 'Configure', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Overview', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Configure', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Credentials', exact: true })).toBeVisible();
+    await expect(page.getByLabel('Secret key', { exact: true })).toBeFocused();
+    await expect(page.locator('[data-secret-writable="false"]')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Connect', exact: true })).toBeDisabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
   });
 }

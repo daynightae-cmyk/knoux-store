@@ -33,7 +33,8 @@ for (const width of widths) {
         await expect(page.locator('.bo-head__strip')).toBeAttached();
         await expect(page.getByRole('group', { name: 'Workspace view' })).toBeVisible();
       } else if (route === '/build/providers') {
-        // ProviderCenter adds .standalone which intentionally hides the crumb via CSS
+        // The Providers stage fills the shell content area, so the shared crumb
+        // is intentionally hidden via CSS on that route.
         await expect(page.locator('.dev-crumb')).toBeHidden();
       } else {
         await expect(page.locator('.dev-crumb')).toBeVisible();

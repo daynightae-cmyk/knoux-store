@@ -178,7 +178,7 @@ try {
           await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
           await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
           if (state === 'catalog') {
-            const openCatalog = page.getByRole('button', { name: 'Open the provider catalog' });
+            const openCatalog = page.getByRole('button', { name: 'Add Provider', exact: true }).first();
             await openCatalog.waitFor({ state: 'visible', timeout: 10000 });
             await openCatalog.click();
             await page.locator('[data-provider-view="catalog"]').waitFor({ state: 'visible', timeout: 10000 });

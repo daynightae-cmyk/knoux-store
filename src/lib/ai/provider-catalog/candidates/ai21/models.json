@@ -1,0 +1,15 @@
+{
+  "providerId": "ai21",
+  "source": "PUBLISHED_STATIC",
+  "verifiedAt": null,
+  "models": [
+    {
+      "modelId": "jamba-large-1.7",
+      "displayName": "jamba-large-1.7"
+    },
+    {
+      "modelId": "jamba-mini-1.7",
+      "displayName": "jamba-mini-1.7"
+    }
+  ]
+}

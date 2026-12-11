@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openProviderRegistry, providerFixture } from './fixtures/provider-os';
+import { openProviderCatalog, providerFixture } from './fixtures/provider-os';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Provider recovery QA'));
@@ -15,9 +15,10 @@ test('a failed credential save keeps the unsaved value and synchronous duplicate
     await route.fulfill({ status: 503, json: { message: 'CONTRACT FIXTURE refusal: no credential stored.' } });
   });
   await page.goto('/build/providers');
-  await (await openProviderRegistry(page)).getByRole('button', { name: /^Groq\b/ }).click();
+  const catalog = await openProviderCatalog(page);
+  await catalog.getByRole('button', { name: /^Open Groq/ }).click();
   await expect(page.locator('[data-provider-connection]')).toContainText('VERIFIED');
-  await page.getByRole('navigation', { name: 'Groq sections' }).getByRole('button', { name: 'Credentials', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Groq profile sections' }).getByRole('button', { name: 'Credentials', exact: true }).click();
   await page.getByLabel('Credential name', { exact: true }).fill('CONTRACT FIXTURE only');
   const secret = page.getByLabel('Secret key', { exact: true });
   await secret.fill('TEST_ONLY_UNSAVED_CREDENTIAL');
@@ -31,11 +32,12 @@ test('a failed credential save keeps the unsaved value and synchronous duplicate
   await expect(secret).toHaveValue('TEST_ONLY_UNSAVED_CREDENTIAL');
   expect(await page.locator('body').innerText()).not.toContain('TEST_ONLY_UNSAVED_CREDENTIAL');
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain('TEST_ONLY_UNSAVED_CREDENTIAL');
-  const registry = page.getByRole('navigation', { name: 'Provider registry' });
-  if (!await registry.isVisible()) await page.locator('summary').filter({ hasText: 'Browse providers' }).click();
-  await registry.getByRole('button', { name: /^OpenAI\b/ }).click();
-  if (!await registry.isVisible()) await page.locator('summary').filter({ hasText: 'Browse providers' }).click();
-  await registry.getByRole('button', { name: /^Groq\b/ }).click();
-  await page.getByRole('navigation', { name: 'Groq sections' }).getByRole('button', { name: 'Credentials', exact: true }).click();
+  // Switching provider profile discards the unsaved value: the secret field is
+  // bound to one provider profile and never survives a switch.
+  await page.getByRole('button', { name: 'Back to catalog', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Provider catalog' }).getByRole('button', { name: /^Open OpenAI/ }).click();
+  await page.getByRole('button', { name: 'Back to catalog', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Provider catalog' }).getByRole('button', { name: /^Open Groq/ }).click();
+  await page.getByRole('navigation', { name: 'Groq profile sections' }).getByRole('button', { name: 'Credentials', exact: true }).click();
   await expect(secret).toHaveValue('');
 });

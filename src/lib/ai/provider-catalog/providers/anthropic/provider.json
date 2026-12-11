@@ -1,0 +1,19 @@
+{
+  "id": "anthropic",
+  "name": "Anthropic",
+  "slug": "anthropic",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Vendor API that serves Anthropic Claude models through the Messages API and a models listing endpoint.",
+  "officialUrl": null,
+  "docsUrl": "https://console.anthropic.com/settings/keys",
+  "keysUrl": "https://console.anthropic.com/settings/keys",
+  "apiEndpoint": "https://api.anthropic.com/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "ANTHROPIC_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

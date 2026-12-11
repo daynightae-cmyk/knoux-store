@@ -1,5 +1,5 @@
 import "server-only";
-import { providerAutomatic, providerModelAllowed } from "./provider-os/runtime-context";
+import { providerAutomatic, providerDefaultModel, providerModelAllowed } from "./provider-os/runtime-context";
 import type {
   CapabilityState,
   RouterInput,
@@ -379,6 +379,16 @@ export function routeV2(
     .filter((c) => c.accepted)
     .sort((a, b) => b.score - a.score);
 
+  // An owner-selected default model is an explicit routing decision: when it
+  // is accepted for this request it leads the chain instead of the top score.
+  const preferredDefault = accepted.find(
+    (candidate) => providerDefaultModel(candidate.providerId) === candidate.modelId,
+  );
+  if (preferredDefault) {
+    accepted.splice(accepted.indexOf(preferredDefault), 1);
+    accepted.unshift(preferredDefault);
+  }
+
   if (accepted.length === 0) {
     const rejected = candidates.filter((c) => !c.accepted);
     return {
@@ -402,6 +412,7 @@ export function routeV2(
   }
 
   const selected = accepted[0];
+  if (preferredDefault && selected === preferredDefault) reasons.push(`Owner default model ${selected.providerId}/${selected.modelId} preferred over score order.`);
   if (input.generationProfile) reasons.push(`Generation profile ${input.generationProfile}: real output/temperature controls; preferences use known model capabilities, context, pricing and measured provider latency. Hidden reasoning is not adjusted.`);
   reasons.push(
     `Selected ${selected.providerId}/${selected.modelId} (score: ${selected.score.toFixed(1)}).`,

@@ -106,6 +106,10 @@ export type ProviderProfile = {
         automatic: boolean;
         modelAllowlist: string[];
         monthlySpendLimit: number | null;
+        /** Owner-selected default model for this provider. Must be a discovered or declared model of this profile. */
+        defaultModel?: string | null;
+        /** Owner-declared model ids for providers without automatic discovery. Never presented as discovered. */
+        manualModels?: string[];
     };
     connection: ProviderConnection;
     models: NormalizedModel[];

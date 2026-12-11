@@ -1,0 +1,19 @@
+{
+  "id": "groq",
+  "name": "Groq",
+  "slug": "groq",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Vendor API that serves models on Groq's inference endpoint, addressed through an OpenAI-compatible adapter.",
+  "officialUrl": null,
+  "docsUrl": "https://console.groq.com/docs/models",
+  "keysUrl": "https://console.groq.com/keys",
+  "apiEndpoint": "https://api.groq.com/openai/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "GROQ_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

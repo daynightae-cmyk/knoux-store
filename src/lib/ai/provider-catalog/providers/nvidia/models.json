@@ -1,0 +1,131 @@
+{
+  "providerId": "nvidia",
+  "source": "PUBLISHED_STATIC",
+  "verifiedAt": "2026-12-12",
+  "models": [
+    {
+      "modelId": "bigcode/starcoder2-15b",
+      "displayName": "bigcode/starcoder2-15b"
+    },
+    {
+      "modelId": "fastino/gliner2-pii",
+      "displayName": "fastino/gliner2-pii"
+    },
+    {
+      "modelId": "google/gemma-3-12b-it",
+      "displayName": "google/gemma-3-12b-it"
+    },
+    {
+      "modelId": "google/gemma-3-4b-it",
+      "displayName": "google/gemma-3-4b-it"
+    },
+    {
+      "modelId": "minimaxai/minimax-m3.1-flash",
+      "displayName": "minimaxai/minimax-m3.1-flash"
+    },
+    {
+      "modelId": "mistralai/mistral-large-4-1t-a52b",
+      "displayName": "mistralai/mistral-large-4-1t-a52b"
+    },
+    {
+      "modelId": "moonshotai/kimi-k3.1-pro",
+      "displayName": "moonshotai/kimi-k3.1-pro"
+    },
+    {
+      "modelId": "nvidia/ai-synthetic-video-detector",
+      "displayName": "nvidia/ai-synthetic-video-detector"
+    },
+    {
+      "modelId": "nvidia/cosmos-reason2-8b",
+      "displayName": "nvidia/cosmos-reason2-8b"
+    },
+    {
+      "modelId": "nvidia/embed-qa-4",
+      "displayName": "nvidia/embed-qa-4"
+    },
+    {
+      "modelId": "nvidia/ising-calibration-1.5-31b",
+      "displayName": "nvidia/ising-calibration-1.5-31b"
+    },
+    {
+      "modelId": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+      "displayName": "nvidia/llama-3.1-nemoguard-8b-topic-control"
+    },
+    {
+      "modelId": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+      "displayName": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3"
+    },
+    {
+      "modelId": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+      "displayName": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1"
+    },
+    {
+      "modelId": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+      "displayName": "nvidia/llama-3.2-nv-embedqa-1b-v1"
+    },
+    {
+      "modelId": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "displayName": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    },
+    {
+      "modelId": "nvidia/nemotron-3-ultra-550b-a55b",
+      "displayName": "nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    {
+      "modelId": "nvidia/nemotron-3.5-bolt-e4b",
+      "displayName": "nvidia/nemotron-3.5-bolt-e4b"
+    },
+    {
+      "modelId": "nvidia/nemotron-3.5-content-safety",
+      "displayName": "nvidia/nemotron-3.5-content-safety"
+    },
+    {
+      "modelId": "nvidia/nemotron-3.5-embed-1b",
+      "displayName": "nvidia/nemotron-3.5-embed-1b"
+    },
+    {
+      "modelId": "nvidia/nemotron-3.5-embed-8b",
+      "displayName": "nvidia/nemotron-3.5-embed-8b"
+    },
+    {
+      "modelId": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "displayName": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    },
+    {
+      "modelId": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "displayName": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    },
+    {
+      "modelId": "nvidia/nv-embedqa-mistral-7b-v2",
+      "displayName": "nvidia/nv-embedqa-mistral-7b-v2"
+    },
+    {
+      "modelId": "nvidia/nvclip",
+      "displayName": "nvidia/nvclip"
+    },
+    {
+      "modelId": "nvidia/riva-translate-4b-instruct-v2",
+      "displayName": "nvidia/riva-translate-4b-instruct-v2"
+    },
+    {
+      "modelId": "poolside/laguna-xs-2.1",
+      "displayName": "poolside/laguna-xs-2.1"
+    },
+    {
+      "modelId": "snowflake/arctic-embed-l",
+      "displayName": "snowflake/arctic-embed-l"
+    },
+    {
+      "modelId": "stepfun-ai/step-5-preview",
+      "displayName": "stepfun-ai/step-5-preview"
+    },
+    {
+      "modelId": "thinkingmachines/inkling-2-small",
+      "displayName": "thinkingmachines/inkling-2-small"
+    },
+    {
+      "modelId": "z-ai/glm-5.3-flash",
+      "displayName": "z-ai/glm-5.3-flash"
+    }
+  ]
+}

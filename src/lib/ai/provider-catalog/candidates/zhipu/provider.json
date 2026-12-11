@@ -1,0 +1,20 @@
+{
+  "id": "zhipu",
+  "name": "Zhipu GLM",
+  "slug": "zhipu",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Zhipu GLM endpoint declared in the repository as an OpenAI-compatible vendor config; no adapter is registered.",
+  "officialUrl": "https://open.bigmodel.cn/",
+  "docsUrl": "https://open.bigmodel.cn/",
+  "keysUrl": null,
+  "apiEndpoint": "https://open.bigmodel.cn/api/paas/v4",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "ZHIPU_API_KEY",
+    "ZHIPUAI_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": null
+}

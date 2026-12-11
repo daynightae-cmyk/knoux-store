@@ -1,25 +1,26 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Provider Constellation reference fidelity', () => {
-  test('renders the orbital provider field with dossier and honest measured state', async ({ page }) => {
+  test('renders the orbital provider field with the router card and honest measured state', async ({ page }) => {
     await page.goto('/build/providers');
     const hero = page.locator('[data-hero]');
     await expect(hero).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Provider Constellation');
+    await expect(hero).toHaveAttribute('aria-label', 'Provider Constellation');
+    await expect(hero.locator('h1')).toHaveText('KNOUX Providers');
 
-    // 10 provider nodes on left/right arcs
-    const nodes = page.getByRole('button', { name: /^Select / });
-    await expect(nodes).toHaveCount(10);
+    // 10 provider nodes on the two rails: five per column.
+    await expect(page.locator('div[data-side="left"] button')).toHaveCount(5);
+    await expect(page.locator('div[data-side="right"] button')).toHaveCount(5);
+    await expect(page.locator('div[data-side] button')).toHaveCount(10);
 
-    // Central KNOuX PROVIDERS core
-    await expect(page.locator('[data-core]')).toBeVisible();
-    await expect(page.locator('[data-core]')).toHaveText(/KNOuX/);
-
-    // Four stat chips with real counts
-    await expect(page.getByText('Verified Sources')).toBeVisible();
-    await expect(page.getByText('Free-Tier Offers')).toBeVisible();
-    await expect(page.getByText('Model Catalog').first()).toBeVisible();
-    await expect(page.getByText('Updates Feed')).toBeVisible();
+    // Five measured status facts instead of the reference's marketing chips.
+    const summary = page.locator('ul[aria-label="Provider status summary"] li');
+    await expect(summary).toHaveCount(5);
+    await expect(summary.nth(0)).toContainText('Providers');
+    await expect(summary.nth(1)).toContainText('Connected');
+    await expect(summary.nth(2)).toContainText('Needs key');
+    await expect(summary.nth(3)).toContainText('Verification');
+    await expect(summary.nth(4)).toContainText('Unavailable');
 
     // Orbit rotates (animation present under normal motion)
     await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -28,11 +29,14 @@ test.describe('Provider Constellation reference fidelity', () => {
     // No canvas inside #main-content (constellation lives outside)
     await expect(page.locator('#main-content canvas')).toHaveCount(0);
 
-    // A provider is selected by default, so its dossier is shown
-    await expect(page.getByRole('heading', { level: 3, name: 'Provider details' })).toBeVisible();
+    // A provider is selected by default, so its router card is shown and
+    // reports the canonical connection label rather than a claim.
+    await expect(page.getByRole('article', { name: 'KNOUX model router' })).toBeVisible();
+    await expect(page.locator('[data-provider-connection]')).toHaveText('NOT_CONFIGURED');
+    await expect(page.getByRole('button', { name: 'Add Provider', exact: true }).first()).toBeVisible();
   });
 
-  test('pauses orbit rotation on hover of a node or the dossier', async ({ page }) => {
+  test('pauses orbit rotation on hover of the stage', async ({ page }) => {
     await page.goto('/build/providers');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await expect(page.locator('[data-orbit-field]')).toHaveCSS('animation-play-state', 'running');
@@ -46,10 +50,11 @@ test.describe('Provider Constellation reference fidelity', () => {
     await expect(page.locator('[data-orbit-field]')).toHaveCSS('animation-name', 'none');
   });
 
-  test('tab switching changes the dossier panel', async ({ page }) => {
+  test('tab switching changes the router panel', async ({ page }) => {
     await page.goto('/build/providers');
-    await page.getByRole('navigation', { name: 'Constellation dossier sections' }).getByRole('button', { name: 'Models' }).click();
-    await expect(page.getByRole('heading', { level: 3, name: 'Measured catalog' })).toBeVisible();
+    await page.locator('nav[aria-label$="router sections"]').getByRole('button', { name: 'Models', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Models', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: 'Discovered catalog' })).toBeVisible();
   });
 
   test('no horizontal overflow at 390px', async ({ page }) => {

@@ -1,0 +1,20 @@
+{
+  "id": "github-models",
+  "name": "GitHub Models",
+  "slug": "github-models",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "GitHub Models endpoint declared in the repository as an OpenAI-compatible vendor config with published model identities; no adapter is registered.",
+  "officialUrl": null,
+  "docsUrl": "https://github.com/settings/tokens",
+  "keysUrl": "https://github.com/settings/tokens",
+  "apiEndpoint": "https://models.github.ai/inference",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "GITHUB_MODELS_TOKEN",
+    "GITHUB_TOKEN"
+  ],
+  "discoveryStrategy": "STATIC_CATALOG",
+  "verifiedAt": null
+}

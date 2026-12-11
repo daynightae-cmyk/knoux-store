@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "featured": [
+    "openai",
+    "anthropic",
+    "gemini",
+    "openrouter",
+    "nvidia",
+    "deepseek",
+    "groq",
+    "qwen",
+    "mistral",
+    "grok"
+  ]
+}

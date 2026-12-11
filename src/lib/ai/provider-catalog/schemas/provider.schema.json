@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provider-catalog/provider.schema.json",
+  "title": "KNOUX provider catalog — curated provider metadata",
+  "description": "Validates providers/<slug>/provider.json and candidates/<slug>/provider.json. Static metadata only: no secrets, no runtime-derived fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "slug",
+    "category",
+    "providerType",
+    "description",
+    "officialUrl",
+    "docsUrl",
+    "keysUrl",
+    "apiEndpoint",
+    "hosting",
+    "authType",
+    "envVars",
+    "discoveryStrategy",
+    "verifiedAt"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "category": {
+      "enum": ["INTELLIGENCE", "GATEWAY", "LOCAL_RUNTIME", "CODING_AGENT", "CUSTOM"]
+    },
+    "providerType": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "officialUrl": { "type": ["string", "null"], "format": "uri" },
+    "docsUrl": { "type": ["string", "null"], "format": "uri" },
+    "keysUrl": { "type": ["string", "null"], "format": "uri" },
+    "apiEndpoint": { "type": ["string", "null"], "format": "uri" },
+    "hosting": { "enum": ["CLOUD", "GATEWAY", "LOCAL", "SELF_HOSTED"] },
+    "authType": {
+      "enum": ["API_KEY", "LOCAL_ENDPOINT", "CLI_PROFILE", "CUSTOM_ENDPOINT"]
+    },
+    "envVars": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
+    },
+    "discoveryStrategy": {
+      "enum": ["MODELS_ENDPOINT", "COMPLETION_PROBE", "STATIC_CATALOG", "MANUAL", "NONE"]
+    },
+    "verifiedAt": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "providerId": "perplexity",
+  "source": "PUBLISHED_STATIC",
+  "verifiedAt": null,
+  "models": [
+    {
+      "modelId": "sonar",
+      "displayName": "sonar"
+    },
+    {
+      "modelId": "sonar-pro",
+      "displayName": "sonar-pro"
+    },
+    {
+      "modelId": "sonar-reasoning",
+      "displayName": "sonar-reasoning"
+    }
+  ]
+}

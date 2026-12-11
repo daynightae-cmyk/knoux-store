@@ -1,0 +1,19 @@
+{
+  "id": "opencode-console-v2",
+  "name": "OpenCode Console V2",
+  "slug": "opencode-console-v2",
+  "category": "GATEWAY",
+  "providerType": "Gateway",
+  "description": "OpenCode Console V2 inference endpoint whose live catalogue and workspace access map gate every request.",
+  "officialUrl": "https://opencode.ai/console",
+  "docsUrl": "https://dev.opencode.ai/v2/docs/console/api",
+  "keysUrl": null,
+  "apiEndpoint": "https://opencode.ai/inference/openai/v1",
+  "hosting": "GATEWAY",
+  "authType": "API_KEY",
+  "envVars": [
+    "OPENCODE_CONSOLE_TOKEN"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}
