@@ -118,32 +118,6 @@ export function AppsPage() {
         title="Application Hub"
         lede="Discover, launch, and manage KNOuX applications. Build, analyse, and operate across your engineering environment."
       >
-      <div className={styles.toolbar}>
-        <div className={styles.tabs} role="group" aria-label="Product families">
-          <button type="button" aria-pressed={family === 'all'} onClick={() => setFamily('all')}>All apps</button>
-          {families.map((item) => (
-            <button key={item} type="button" aria-pressed={family === item} onClick={() => setFamily(item)}>
-              <span aria-hidden="true">{FAMILY_ICONS[item] ?? '◇'}</span>{item}
-            </button>
-          ))}
-        </div>
-        <div className={styles.toolbarRight}>
-          <div className={styles.search}>
-            <span aria-hidden="true">⌕</span>
-            <label className="dev-visually-hidden" htmlFor="dev-app-search">Search apps, capabilities, or keywords</label>
-            <input id="dev-app-search" className={styles.searchInput} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search apps, capabilities, or keywords…" />
-          </div>
-          <div className={styles.viewToggle} role="group" aria-label="Registry layout">
-            <button type="button" aria-pressed={layout === 'grid'} aria-label="Grid view" onClick={() => setLayout('grid')}>
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1" /><rect x="9" y="1" width="6" height="6" rx="1" /><rect x="1" y="9" width="6" height="6" rx="1" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>
-            </button>
-            <button type="button" aria-pressed={layout === 'list'} aria-label="List view" onClick={() => setLayout('list')}>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
 {/* Reference 08 presents the orbital hub as the primary Application Hub
           view, not a collapsed drawer. It opens by default; the orbit carries
           the eight real build-tool stations around the particle core. The
@@ -190,6 +164,32 @@ export function AppsPage() {
       </nav>
       </details>
 
+      <div className={styles.registryPane}>
+      <div className={styles.toolbar}>
+        <div className={styles.tabs} role="group" aria-label="Product families">
+          <button type="button" aria-pressed={family === 'all'} onClick={() => setFamily('all')}>All apps</button>
+          {families.map((item) => (
+            <button key={item} type="button" aria-pressed={family === item} onClick={() => setFamily(item)}>
+              <span aria-hidden="true">{FAMILY_ICONS[item] ?? '◇'}</span>{item}
+            </button>
+          ))}
+        </div>
+        <div className={styles.toolbarRight}>
+          <div className={styles.search}>
+            <span aria-hidden="true">⌕</span>
+            <label className="dev-visually-hidden" htmlFor="dev-app-search">Search apps, capabilities, or keywords</label>
+            <input id="dev-app-search" className={styles.searchInput} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search apps, capabilities, or keywords…" />
+          </div>
+          <div className={styles.viewToggle} role="group" aria-label="Registry layout">
+            <button type="button" aria-pressed={layout === 'grid'} aria-label="Grid view" onClick={() => setLayout('grid')}>
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1" /><rect x="9" y="1" width="6" height="6" rx="1" /><rect x="1" y="9" width="6" height="6" rx="1" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>
+            </button>
+            <button type="button" aria-pressed={layout === 'list'} aria-label="List view" onClick={() => setLayout('list')}>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
       <div className={styles.registryHead}>
         <h2>Product registry</h2>
         <span>{visible.length} OF {softwareProducts.length} REGISTRY ENTRIES · RUNTIME STATE NOT MEASURED</span>
@@ -235,6 +235,7 @@ export function AppsPage() {
         </div>
         <div className="dev-actions"><Link href="/build/pipeline">Inspect build activity ↗</Link><Link href="/build/deployments">Inspect deployments ↗</Link></div>
       </DevPanel>
+      </div>
       </BuildStage>
     </div>
   );

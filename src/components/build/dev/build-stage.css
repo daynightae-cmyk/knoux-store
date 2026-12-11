@@ -275,3 +275,75 @@
 /* One Platform: decorative vapor wisps extend past the frame; clip them so the
    section owns the viewport exactly like every other stage. */
 .knoux-platform-stage { overflow: hidden; }
+
+/* ---- the stage owns exactly one screen ------------------------------------ */
+/* The reference IS the section, so at desktop widths the stage fills the
+   shell's content area exactly: never taller than the screen (the cinematic
+   shell clips anything below the status bar) and never shorter. Whatever a
+   route still carries beyond that belongs to the glass HUD and its own panes —
+   never to the page and never to a clipped stage. */
+@media (min-width: 981px) {
+  .dev-shell__content:has(> .dev-route > .knoux-stage) { padding-bottom: 0; }
+  .dev-route:has(> .knoux-stage) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .dev-route:has(> .knoux-stage) > .knoux-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+  }
+  .knoux-stage__hud { overflow: auto; grid-auto-rows: max-content; }
+}
+
+/* ---- dense routes: the hero owns the field, the rest becomes panes -------- */
+/* Every stage is one screen, so a route that carries more than one screen of
+   real content keeps its hero in the open field and turns the remainder into
+   glass panes that scroll inside themselves — never the page, never the stage. */
+@media (min-width: 981px) {
+  /* Docs — the index and the reader are two panes of one desk that fills the stage. */
+  .knoux-stage[data-stage='docs'] .knoux-stage__hud { grid-template-rows: minmax(0, 1fr); }
+  .knoux-stage[data-stage='docs'] .knoux-stage__hud > [class*='__desk'] { height: 100%; min-height: 0; align-items: stretch; }
+  .knoux-stage[data-stage='docs'] .knoux-stage__hud > [class*='__desk'] > .dev-panel { height: 100%; min-height: 0; }
+
+  /* Settings — two columns fill the stage and each column scrolls inside itself. */
+  .knoux-stage[data-stage='settings'] .knoux-stage__hud { grid-template-rows: minmax(0, 1fr) auto; }
+  .knoux-stage[data-stage='settings'] .knoux-stage__hud > [class*='__columns'] { height: 100%; min-height: 0; align-items: stretch; margin-bottom: 0; }
+  .knoux-stage[data-stage='settings'] [class*='__columns'] > section { min-height: 0; display: flex; flex-direction: column; }
+  .knoux-stage[data-stage='settings'] [class*='__prefList'] { flex: 0 1 auto; min-height: 0; overflow: auto; }
+  .knoux-stage[data-stage='settings'] [class*='__bridgePanel'] { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .knoux-stage[data-stage='settings'] [class*='__projectPanel'] { padding-top: 12px; }
+  .knoux-stage[data-stage='settings'] [class*='__projectPanel'] .dev-kv {
+    display: grid; grid-template-columns: repeat(4, auto minmax(0, 1fr)); gap: 4px 14px; align-items: baseline;
+  }
+
+  /* Apps — the orbital hub owns the left field; the registry becomes the right pane. */
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
+    grid-template-rows: minmax(0, 1fr);
+    align-content: stretch;
+  }
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud > [class*='__toolsDrawer'] {
+    grid-column: 1; grid-row: 1; min-height: 0;
+    display: grid; grid-template-rows: auto minmax(0, 1fr);
+  }
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud > [class*='__toolsDrawer'] > [class*='__orbitStage'] { height: 100%; min-height: 0; margin: 0; }
+  /* The field is narrower than the reference here, so the stations and the core
+     keep a readable size instead of shrinking with the percentage rules. */
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud [data-station] { width: 150px; padding: 9px 11px; }
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud [class*='__core'] { width: 180px; }
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud > [class*='__registryPane'] { grid-column: 2; grid-row: 1; min-height: 0; overflow: auto; }
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud [class*='__registryLayout'] { grid-template-columns: minmax(0, 1fr); }
+
+  /* Services — the masthead and the operations deck keep the reference width and
+     stack, and the registry rows continue inside the HUD's own scroll. */
+
+  /* AI model discovery — the catalog pane takes whatever the stage leaves it. */
+  .knoux-stage[data-stage='ai'] .knoux-stage__hud { grid-template-rows: minmax(0, 1fr); }
+  .knoux-stage[data-stage='ai'] .knoux-stage__hud > [class*='__content'] { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+  .knoux-stage[data-stage='ai'] .knoux-stage__hud [class*='__results'] { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .knoux-stage[data-stage='ai'] .knoux-stage__hud .knoux-table-frame { flex: 1 1 auto; min-height: 0; max-height: none; }
+}
