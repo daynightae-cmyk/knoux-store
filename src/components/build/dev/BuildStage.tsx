@@ -47,11 +47,15 @@ export function BuildStage({
 }) {
   return (
     <section className={`knoux-stage ${className ?? ''}`} data-stage={variant}>
-      <div className="knoux-stage__sky" aria-hidden="true" />
-      <div className="knoux-stage__nebula" aria-hidden="true" />
-      <div className="knoux-stage__stars" aria-hidden="true" />
-      <OrbitRings className="knoux-stage__orbit" />
-      <div className="knoux-stage__limb" aria-hidden="true" />
+      {/* The atmosphere bleeds past the stage on purpose (limb, nebula, orbit);
+          it is clipped by its own layer so no viewport ever scrolls sideways. */}
+      <div className="knoux-stage__atmosphere" aria-hidden="true">
+        <div className="knoux-stage__sky" />
+        <div className="knoux-stage__nebula" />
+        <div className="knoux-stage__stars" />
+        <OrbitRings className="knoux-stage__orbit" />
+        <div className="knoux-stage__limb" />
+      </div>
       {decor}
       {title ? (
         <header className="knoux-stage__title">

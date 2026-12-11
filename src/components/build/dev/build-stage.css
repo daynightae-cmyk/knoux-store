@@ -21,6 +21,13 @@
 }
 
 /* ---- atmosphere ---------------------------------------------------------- */
+/* The decorative field is its own clipping layer: the limb, nebula and orbit
+   intentionally bleed past the stage, and this layer keeps that bleed inside
+   the stage box at every width — the stage itself stays `overflow: visible` on
+   narrow viewports so real content can flow. */
+.knoux-stage__atmosphere {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+}
 .knoux-stage__sky {
   position: absolute; inset: 0; z-index: -4; pointer-events: none;
   background:
