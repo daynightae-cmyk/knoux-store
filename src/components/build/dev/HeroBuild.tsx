@@ -21,6 +21,7 @@ import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import { BuildStatusBar } from './BuildCommandRails';
 import { BuildStarfield } from './BuildStarfield';
 import { KnouxLivingSignature } from './KnouxLivingSignature';
+import { OrbitRings } from './OrbitRings';
 import s from './build-hero.module.css';
 
 type SurfaceId = 'build' | 'providers' | 'models' | 'terminal' | 'deployments';
@@ -254,19 +255,9 @@ export function HeroBuild({ onEnter, registryCount }: Readonly<{ onEnter?: () =>
               />
             ))}
           </div>
-          <svg className={s.orbitRings} viewBox="0 0 1200 540" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1.3">
-              <ellipse cx="600" cy="270" rx="520" ry="178" opacity=".5" />
-              <ellipse cx="600" cy="270" rx="380" ry="122" opacity=".32" transform="rotate(-7 600 270)" />
-              <path d="M142 193 420 110 600 270 790 112 1058 193M238 412 430 430 600 270 820 428 962 412" opacity=".26" />
-            </g>
-            <g fill="#f3e8ff">
-              <circle cx="170" cy="178" r="3" /><circle cx="1030" cy="190" r="3" />
-              <circle cx="190" cy="390" r="2.5" /><circle cx="1010" cy="382" r="2.5" />
-            </g>
-          </svg>
+          <OrbitRings className={s.orbitRings} />
           <div className={s.signature}>
-            <KnouxLivingSignature variant="hero" state="living" />
+            <KnouxLivingSignature variant="hero" state="living" reflect />
           </div>
           <nav className={s.rack} aria-label="Build destinations">
             {surfaces.map((id) => (

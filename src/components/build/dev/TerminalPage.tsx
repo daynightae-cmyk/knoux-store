@@ -203,7 +203,7 @@ export function TerminalPage() {
           cursorBlink: true,
           fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace',
           fontSize: 13,
-          theme: { background: '#0a0a0f', foreground: '#d8d8e0', cursor: '#bdb0d6' },
+          theme: { background: '#0a0a12', foreground: '#d6d3e2', cursor: '#c3b2e2' },
         });
         const fit = new FitAddon();
         const links = new WebLinksAddon();

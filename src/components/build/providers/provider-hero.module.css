@@ -79,8 +79,8 @@
   width: min(1280px, 97%);
   aspect-ratio: 2.4 / 1;
   border-radius: 50%;
-  border: 1px solid rgba(216, 180, 254, .34);
-  box-shadow: 0 0 80px rgba(147, 51, 234, .28), inset 0 0 90px rgba(168, 85, 247, .12);
+  border: 1px solid rgba(216, 180, 254, .42);
+  box-shadow: 0 0 80px rgba(147, 51, 234, .34), inset 0 0 90px rgba(168, 85, 247, .16), 0 0 18px rgba(192, 132, 252, .2);
 }
 
 .orbitField::before,

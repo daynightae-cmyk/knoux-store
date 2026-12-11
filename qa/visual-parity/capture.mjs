@@ -8,7 +8,7 @@ import { inspectBuild, startOwnedServer, stopOwnedServer } from '../../scripts/c
 
 const root = process.cwd();
 const git = process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git';
-const anonymousEndpoints = new Set(['/api/build/ai/models','/api/build/ai/providers','/api/build/bridge/status','/api/build/context','/api/build/environment','/api/build/git','/api/build/integrations','/api/build/project','/api/build/provider-os','/api/wordpress/operations']);
+const anonymousEndpoints = new Set(['/api/build/ai/models','/api/build/ai/providers','/api/build/bridge/status','/api/build/context','/api/build/environment','/api/build/git','/api/build/integrations','/api/build/project','/api/build/provider-os','/api/build/verify','/api/wordpress/operations']);
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const value = name => {

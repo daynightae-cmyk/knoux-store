@@ -181,3 +181,56 @@ test('arrival gateway completes once and never depends on a terminal session', a
   await expect(signature).toHaveAttribute('data-gate-completions', '1');
   await expect(page.locator('.dev-boot')).toBeHidden();
 });
+
+test('the living hero answers the pointer, lifts bounded sparks and mirrors onto the floor', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/build');
+  const signature = page.locator('[data-living-signature][data-variant="hero"]');
+  await expect(signature).toHaveAttribute('data-state', 'living');
+  await expect(signature).toHaveAttribute('data-pointer', 'reactive');
+  const embers = Number(await signature.getAttribute('data-embers'));
+  expect(embers).toBeGreaterThan(0);
+  expect(embers).toBeLessThanOrEqual(24);
+
+  // The pointer yield must not strand the loop: paints keep advancing while
+  // the cursor sits on the mark.
+  const box = await signature.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await expect.poll(async () => {
+    const before = Number(await signature.getAttribute('data-paints'));
+    await page.waitForTimeout(200);
+    return Number(await signature.getAttribute('data-paints')) - before;
+  }, { timeout: 5000 }).toBeGreaterThan(0);
+
+  // The floor mirror is a static copy below the mark, never a second engine.
+  const reflection = signature.locator('[data-signature-reflection]');
+  await expect(reflection).toHaveCount(1);
+  await expect(reflection).toHaveAttribute('aria-hidden', 'true');
+  const reflectionBox = await reflection.boundingBox();
+  expect(reflectionBox!.y).toBeGreaterThanOrEqual(box!.y + box!.height - 10);
+  expect(await signature.locator('canvas').count()).toBe(1);
+
+  // Reduced motion retires both interactions and freezes the frame.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(signature).toHaveAttribute('data-state', 'still');
+  await expect(signature).toHaveAttribute('data-pointer', 'off');
+  await expect(signature).toHaveAttribute('data-embers', '0');
+  await expect.poll(async () => {
+    const before = Number(await signature.getAttribute('data-paints'));
+    await page.waitForTimeout(150);
+    return Number(await signature.getAttribute('data-paints')) - before;
+  }, { timeout: 5000 }).toBe(0);
+});
+
+test('held runtime surfaces carry no sparks and no pointer contract', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/build/terminal');
+  const signature = page.locator('header[data-surface="terminal"] [data-living-signature]');
+  await expect(signature).toHaveAttribute('data-state', 'held');
+  await expect(signature).toHaveAttribute('data-pointer', 'off');
+  await expect(signature).toHaveAttribute('data-embers', '0');
+  await expect(signature.locator('[data-signature-reflection]')).toHaveCount(0);
+});

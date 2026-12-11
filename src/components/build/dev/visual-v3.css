@@ -140,6 +140,43 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
 @media(max-width:600px){.dev-cinematic .dev-shell__content{--dev-content-pad:20px;padding:0 var(--dev-content-pad) 32px}.dev-stage-head{gap:8px}.dev-stage-views button{padding:8px;font-size:10px}.dev-stage-head>.dev-mini-label{max-width:13ch}.dev-context-rail>summary{font-size:11px;gap:9px}.dev-context-rail>summary span:nth-child(2),.dev-context-rail>summary span:nth-child(3),.dev-context-rail>summary span:nth-child(4){display:none}.dev-context-rail>summary span+span:before{margin-right:9px}.dev-context-rail b{margin-left:0}.dev-context-rail .dev-home-context{grid-template-columns:1fr}.dev-cinematic .dev-universe{padding:12px 0 60px;min-height:0}.dev-cinematic .dev-build-center h1{font-size:42px;max-width:13ch;margin:0}.dev-engine{height:150px}.dev-cinematic .dev-floating-compose{padding:16px}.dev-cinematic .dev-floating-compose textarea{font-size:16px}.dev-cinematic .dev-status-rail{position:static}.dev-plan-sections summary{gap:12px}.dev-plan-sections ul{padding-left:24px}.dev-cinematic .dev-plan-context{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dev-cinematic *, .dev-cinematic *::before,.dev-cinematic *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .dev-cinematic .dev-console--blocked{min-height:0;border:0;background:none;border-radius:0;padding-bottom:24px}
+/* A blocked runtime console still reads as a terminal instrument: the frame
+   keeps the dim scanline/lock treatment while the blocker message stays the
+   only text on the glass — no fabricated session or output is ever drawn. */
+.dev-cinematic .dev-route--runtime .dev-console--blocked{
+  position:relative;
+  min-height:340px;
+  padding-bottom:24px;
+  border:1px dashed rgba(185,160,223,.26);
+  border-radius:7px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(168,85,247,.05) 23px 24px),
+    radial-gradient(ellipse 62% 52% at 50% 40%, rgba(88,28,135,.13), transparent 72%),
+    #080b11;
+  box-shadow: inset 0 0 40px rgba(2,1,8,.5);
+}
+.dev-cinematic .dev-route--runtime .dev-console--blocked::before{
+  content:'>_';
+  position:absolute;
+  inset-inline-end:22px;
+  inset-block-end:12px;
+  color:#8f7fb0;
+  font:600 clamp(30px,3.4vw,44px)/1 var(--mono,monospace);
+  letter-spacing:.06em;
+  opacity:.14;
+  pointer-events:none;
+}
+.dev-cinematic .dev-route--runtime .dev-console--blocked::after{
+  content:'SESSION LOCKED';
+  position:absolute;
+  inset-block-start:10px;
+  inset-inline-start:14px;
+  color:#9d8cb8;
+  font:8.5px var(--mono,monospace);
+  letter-spacing:.22em;
+  opacity:.55;
+  pointer-events:none;
+}
 .dev-cinematic .dev-universe__orbit{width:100%;left:0;top:85%;height:15%;border:0;border-radius:50% 50% 0 0;box-shadow:none}
 .dev-machine__ring{pointer-events:none}
 .dev-cinematic .dev-panel__head{border:0;padding:18px 0}
@@ -369,3 +406,25 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
   .dev-context-rail>summary{gap:7px 9px;font-size:10.5px}
   .dev-context-rail>summary span+span:before{margin-right:8px}
 }
+
+/* Docs & Knowledge rejoin the same luminous instrument system. The generic
+   cinematic .dev-panel reset (transparent, borderless) outranks the reader's
+   own .desk > * glass, so it is re-declared here with the reader's palette
+   plus the shared violet depth — the reference (لوحة وثائق KNOUX الكونية
+   البنفسجية) reads the index and reader as two glass panes of one desk. */
+.dev-cinematic .dev-docs-route .dev-panel {
+  border: 1px solid #64488a;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at top, #2a1b41, #161124 62%);
+  box-shadow: inset 0 1px #c79bf24a, 0 14px 38px #0403086e, inset 0 0 22px #9f70c315;
+}
+.dev-cinematic .dev-docs-route .dev-panel__head {
+  padding: 13px 17px;
+  border-bottom: 1px solid #bea1db30;
+  border-radius: 15px 15px 0 0;
+  background: #2b1a3a8c;
+}
+.dev-cinematic .dev-docs-route .dev-panel__body { padding: 16px 12px 12px; }
+.dev-cinematic .dev-docs-route .dev-panel:first-child { align-self: start; position: sticky; top: 16px; }
+@media (max-width: 980px) { .dev-cinematic .dev-docs-route .dev-panel:first-child { position: static; } }
