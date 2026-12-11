@@ -337,3 +337,7 @@
 }
 .toolsDrawer summary:focus-visible { outline: 2px solid #d898ff; outline-offset: 3px; }
 .registryLayout > * { min-width: 0; }
+
+/* Everything that is not the orbital field lives in one pane, so the hub keeps
+   the stage and the registry scrolls inside its own glass pane. */
+.registryPane { display: grid; gap: 14px; align-content: start; min-height: 0; }

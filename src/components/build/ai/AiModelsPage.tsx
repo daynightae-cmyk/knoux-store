@@ -8,6 +8,7 @@ import { cueAtmosphere } from "../dev/living-atmosphere";
 import { useBuildWorkspace } from "../workspace/KnouxBuildWorkspace";
 import { AiCenterNav } from "./AiCenterLayout";
 import styles from "./model-discovery.module.css";
+import { BuildStage } from "../dev/BuildStage";
 
 type ModelEntry = {
   providerId: string;
@@ -124,16 +125,15 @@ export function AiModelsPage() {
 
   return (
     <div className={`dev-route ${styles.discovery}`} data-discovering={pending} data-reduced={state.preferences.motion === "reduced" ? "" : undefined}>
-      <div className={styles.sky} aria-hidden="true">
-        <div className={styles.orbit}><span /><span /><span /><i /><i /><i /></div>
-      </div>
+      <BuildStage
+        variant="ai"
+        kicker="AI RUNTIME / MODELS"
+        title="Model Discovery"
+        lede="Search the canonical model catalog and inspect capabilities, context limits, discovery source, and timestamp."
+      >
       <div className={styles.content}>
         <AiCenterNav />
-        <header className={styles.heading}>
-          <span>AI RUNTIME / MODELS</span>
-          <h1>Model Discovery</h1>
-          <p>Search the canonical model catalog and inspect capabilities, context limits, discovery source, and timestamp.</p>
-          <p className={styles.metrics} aria-live="polite">
+        <p className={styles.metrics} aria-live="polite">
             <span aria-hidden="true">✦ </span>
             {pending && !models.length
               ? "Reading model catalog…"
@@ -141,7 +141,6 @@ export function AiModelsPage() {
                 ? "Catalog unavailable"
                 : `${models.length.toLocaleString()} models · ${liveProviders} live providers${cachedProviders ? ` (${cachedProviders} from cache)` : ""}${refusals.length ? ` · ${refusals.length} refused` : ""} · ${buildableCount.toLocaleString()} buildable`}
           </p>
-        </header>
 
         <button type="button" className={styles.refresh} onClick={refreshCatalog} disabled={pending}>
           <span aria-hidden="true">⟳</span> {pending ? "Discovering…" : "Refresh discovery"}
@@ -186,7 +185,7 @@ export function AiModelsPage() {
         <section className={styles.results} aria-labelledby="model-results-heading" aria-busy={pending}>
           <h2 id="model-results-heading"><span aria-hidden="true">✦</span> Model Table ({filtered.length.toLocaleString()})</h2>
           {filtered.length ? (
-            <div className={styles.tableFrame} tabIndex={0} role="region" aria-label="Scrollable model table">
+            <div className={`${styles.tableFrame} knoux-table-frame`} tabIndex={0} role="region" aria-label="Scrollable model table">
               <table>
                 <thead><tr>
                   <th scope="col" aria-sort={descending ? "descending" : "ascending"}>
@@ -234,6 +233,7 @@ export function AiModelsPage() {
           )}
         </section>
       </div>
+      </BuildStage>
     </div>
   );
 }

@@ -23,6 +23,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { DevEmpty, DevPanel } from './DevUI';
+import { BuildStage } from './BuildStage';
 import { RuntimeHero } from './RuntimeHero';
 import { bridgeStatus } from './bridge-status';
 import {
@@ -203,7 +204,7 @@ export function TerminalPage() {
           cursorBlink: true,
           fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace',
           fontSize: 13,
-          theme: { background: '#0a0a0f', foreground: '#d8d8e0', cursor: '#bdb0d6' },
+          theme: { background: '#0a0a12', foreground: '#d6d3e2', cursor: '#c3b2e2' },
         });
         const fit = new FitAddon();
         const links = new WebLinksAddon();
@@ -341,7 +342,8 @@ export function TerminalPage() {
   const busy = stage === 'requesting-ticket' || stage === 'connecting' || stage === 'reconnecting';
 
   return (
-    <div className="dev-route dev-route--wide">
+    <div className="dev-route dev-route--wide dev-route--runtime">
+      <BuildStage variant="runtime" className="knoux-stage--runtime">
       <RuntimeHero
         compact
         active="terminal"
@@ -353,7 +355,6 @@ export function TerminalPage() {
           : { text: 'bridge unavailable — pair a trusted bridge', tone: 'warn' }
         }
       />
-      <p className="dev-note">A real shell on the paired machine, or an honest statement that there is none. This page never presents a simulated shell.{live && session ? ` LIVE · PID ${session.pid}` : ` · ${stage.toUpperCase()}`}</p>
       <div className="dev-route__grid dev-route__grid--session">
         <DevPanel title="Session">
           <div className={`dev-console dev-console--terminal ${live ? '' : 'dev-console--blocked'}`}>
@@ -543,6 +544,7 @@ export function TerminalPage() {
           )}
         </DevPanel>
       </div>
+      </BuildStage>
     </div>
   );
 }

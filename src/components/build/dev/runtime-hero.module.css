@@ -1,135 +1,108 @@
-/* NSIS 82234 — Local Engineering Runtime. A tilted glass terminal window over
-   orbital rings, with the three runtime doors below. The window shows the
-   measured bridge state, never a simulated session. */
 .scene {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  margin: -8px -32px 24px;
-  padding: 26px 32px 60px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse 42% 34% at 10% 8%, #7c3aed2e, transparent 68%),
-    radial-gradient(ellipse 40% 30% at 92% 10%, #a855f724, transparent 70%),
-    radial-gradient(ellipse 72% 42% at 50% 118%, #6d28d950, transparent 62%);
-}
-.brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; color: #fff; font-size: 19px; font-weight: 600; }
-.brand i { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px #b57aff; }
-.brand span { font-size: 11px; letter-spacing: .22em; color: #e9d5ff; border: 1px solid #c9a2ff66; border-radius: 999px; padding: 3px 12px; }
-.title { margin: 10px 0 0; color: #f7f2fd; font-size: clamp(34px, 4.4vw, 60px); font-weight: 450; letter-spacing: -.03em; line-height: 1.05; }
-.lede { margin: 6px 0 0; color: #d3c2ec; font-size: clamp(14px, 1.5vw, 20px); letter-spacing: .05em; }
-.lede b { color: #b58ae6; padding: 0 9px; font-weight: 400; }
-.window {
-  position: relative;
-  z-index: 2;
-  max-width: 760px;
-  margin: 28px auto 0;
-  border: 1.5px solid #d8b4fe8c;
-  border-radius: 18px;
-  background: linear-gradient(160deg, #241536f2, #0e0818f7 70%);
-  box-shadow: inset 0 1px 0 #f3e8ff30, inset 0 0 34px #a855f726, 0 0 30px #8b4fd94d, 0 24px 60px #02010890;
-  transform: perspective(1200px) rotateX(4deg);
-  text-align: left;
-}
-.windowBar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(190px, .72fr) minmax(280px, 1.25fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border-bottom: 1px solid #c9a2ff33;
-  color: #f0e8fa;
-  font-size: 14px;
-  font-weight: 600;
+  gap: clamp(16px, 2vw, 28px);
+  min-height: 120px;
+  box-sizing: border-box;
+  margin: -8px -32px 14px;
+  padding: 14px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(206, 173, 255, .28);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 46% 160% at 4% 50%, rgba(124, 58, 237, .14), transparent 70%),
+    radial-gradient(ellipse 38% 130% at 96% 40%, rgba(74, 182, 214, .07), transparent 72%),
+    linear-gradient(135deg, rgba(24, 15, 40, .88), rgba(8, 8, 17, .94));
+  box-shadow: inset 0 1px 0 rgba(248, 239, 255, .08), 0 12px 36px rgba(2, 1, 8, .24), 0 0 34px rgba(124, 58, 237, .12);
 }
-.windowBar em { font-style: normal; color: #b58ae6; }
-.windowBar small { font-weight: 400; color: #cbb9e6; letter-spacing: .04em; }
-.windowDots { margin-left: auto; display: flex; gap: 6px; }
-.windowDots i { width: 8px; height: 8px; border-radius: 50%; background: #b9a8d2; opacity: .8; }
-.windowBody { display: grid; grid-template-columns: 58px 1fr; min-height: 190px; }
-.rail { display: grid; align-content: start; justify-items: center; gap: 10px; padding: 14px 0; border-right: 1px solid #c9a2ff26; }
-.rail a {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  color: #cbb9e6 !important;
-  text-decoration: none !important;
-  font-size: 16px;
-}
-.rail a[aria-current='page'] { border-color: #c9a2ff80; background: linear-gradient(150deg, #5b3a8f80, #241338e6); box-shadow: inset 0 0 10px #b678f833; color: #f0e8fa !important; }
-.code { padding: 16px 20px; font: 13px/2 var(--font-mono, monospace); color: #d9c8f2; overflow-wrap: anywhere; }
-.code ol { list-style: none; margin: 0; padding: 0; counter-reset: line; }
-.code li { counter-increment: line; display: flex; gap: 18px; }
-.code li::before { content: counter(line, decimal-leading-zero); color: #7d6f95; flex: none; }
-.code .comment { color: #a78bda; }
-.code .ok { color: #6ee7b7; }
-.code .warn { color: #e2c7ff; }
-.cursor { display: inline-block; width: 8px; height: 15px; background: #c084fc; vertical-align: -2px; box-shadow: 0 0 8px #a465ed; }
-.doors { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: -26px auto 0; padding: 0 12px; }
-.door {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  padding: 20px 14px;
-  border: 1.5px solid #d8b4fe80;
-  border-radius: 18px;
-  background: linear-gradient(150deg, #3b2260cc, #130b23eb 70%);
-  box-shadow: inset 0 1px 0 #f3e8ff30, inset 0 0 22px #a855f72b, 0 0 22px #8b4fd94d, 0 16px 36px #02010890;
-  color: #f4edfc !important;
-  text-decoration: none !important;
-  font-size: clamp(15px, 1.6vw, 19px);
-  font-weight: 550;
-  transition: border-color .25s, box-shadow .25s;
-}
-.door:hover, .door:focus-visible { border-color: #e6ccff; box-shadow: inset 0 1px 0 #f3e8ff40, inset 0 0 28px #b678f83d, 0 0 30px #a465ed73, 0 16px 36px #02010890; }
-.door svg { width: 34px; height: 34px; color: #e9d5ff; filter: drop-shadow(0 0 6px #b678f8); }
-.door[aria-current='page'] { border-color: #e6ccff; }
-.rings { position: absolute; z-index: 0; left: 0; right: 0; bottom: 4%; width: 100%; height: 40%; pointer-events: none; filter: drop-shadow(0 0 3px #9d68e6); }
-.limb {
+
+.scene::after {
+  content: '';
   position: absolute;
-  z-index: 0;
-  left: -14%;
-  right: -14%;
-  bottom: -50%;
-  height: 60%;
-  border-radius: 50%;
-  border-top: 1px solid #c084fc59;
-  background: radial-gradient(ellipse at 50% 0%, #7c3aed3a, #0a0714 58%), #0a0714;
-  box-shadow: 0 -18px 70px #8b4fd94d;
-  pointer-events: none;
+  z-index: -1;
+  inset-inline: 18px;
+  inset-block-end: 0;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192, 132, 252, .45), rgba(126, 211, 233, .18), transparent);
 }
-/* Workspace routes (Terminal, PowerShell): the runtime identity stays, but the
-   hero yields the viewport to the live session. Only block spacing and the
-   window scale change; the responsive inline padding above is preserved. */
-.scene[data-compact] {
-  margin-block: -8px 14px;
-  padding-block: 14px 24px;
+
+.identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand { margin: 0; color: #f8f2ff; font-size: 15px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+.brand span { margin-inline-start: 5px; color: #bda9d6; font: 8px var(--font-mono, monospace); letter-spacing: .2em; }
+.signal { display: flex; align-items: center; gap: 7px; margin-block-start: 7px; color: #a99abb; font: 8px/1.4 var(--font-mono, monospace); letter-spacing: .12em; white-space: nowrap; }
+.signal i { inline-size: 5px; block-size: 5px; flex: none; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px currentColor; }
+.signal[data-tone='ok'] { color: #8edcc5; }
+.signal[data-tone='warn'] { color: #d6b6de; }
+.signal[data-tone='comment'] { color: #b8a4d5; }
+
+.copy { min-width: 0; text-align: center; }
+.copy h1 { margin: 0; color: #f4eefc; font-size: clamp(17px, 1.6vw, 22px); font-weight: 480; letter-spacing: -.025em; line-height: 1.2; }
+.copy h1 span { color: #a971e4; padding-inline: 4px; }
+.copy p { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 8px 0 0; color: #a99dbb; font-size: 10.5px; line-height: 1.45; }
+.copy .ok { color: #9bd9c8; }
+.copy .warn { color: #d2b6da; }
+.copy .comment { color: #b7a5d0; }
+.separator { color: #635672; }
+
+.doors { display: flex; align-items: stretch; padding: 3px; border: 1px solid rgba(198, 163, 241, .16); border-radius: 11px; background: rgba(7, 5, 14, .56); }
+.door {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-block-size: 44px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #ab9cbd !important;
+  font-size: 10px;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
-.scene[data-compact] .title { margin-top: 4px; font-size: clamp(26px, 3vw, 40px); }
-.scene[data-compact] .lede { margin-top: 4px; font-size: clamp(12px, 1.1vw, 15px); }
-.scene[data-compact] .window { max-width: 700px; margin-top: 14px; }
-.scene[data-compact] .windowBar { padding: 9px 16px; font-size: 12px; }
-.scene[data-compact] .windowBody { grid-template-columns: 48px 1fr; min-height: 128px; }
-.scene[data-compact] .rail { gap: 6px; padding: 10px 0; }
-.scene[data-compact] .rail a { width: 32px; height: 32px; }
-.scene[data-compact] .code { padding: 10px 16px; font: 11.5px/1.55 var(--font-mono, monospace); }
-.scene[data-compact] .doors { max-width: 780px; margin-top: -18px; gap: 12px; }
-.scene[data-compact] .door { padding: 12px 10px; gap: 6px; border-radius: 14px; font-size: clamp(13px, 1.2vw, 16px); }
-.scene[data-compact] .door svg { width: 24px; height: 24px; }
-.scene[data-compact] .rings { bottom: 0; height: 30%; }
+.door:hover { color: #f5edff !important; }
+.door:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 2px; }
+.door[aria-current='page'] {
+  border-color: rgba(218, 186, 255, .38);
+  color: #f8f2ff !important;
+  background: linear-gradient(145deg, rgba(105, 63, 159, .52), rgba(37, 22, 62, .76));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 18px rgba(145, 82, 208, .18);
+}
+.door[aria-current='page']::after { content: ''; position: absolute; inset-inline: 12px; inset-block-end: 2px; block-size: 1px; background: #d9b8ff; box-shadow: 0 0 8px #b469ff; }
+.scene[data-surface='powershell'] .door[aria-current='page'] { border-color: rgba(136, 198, 226, .34); background: linear-gradient(145deg, rgba(56, 91, 137, .42), rgba(40, 28, 71, .74)); }
+.scene[data-surface='powershell'] .door[aria-current='page']::after { background: #a9d8ef; box-shadow: 0 0 8px #75b9dd; }
+
+@media (max-width: 1100px) {
+  .scene { grid-template-columns: minmax(170px, .7fr) minmax(220px, 1fr); margin-inline: -28px; }
+  .doors { grid-column: 1 / -1; justify-content: center; }
+  .door { flex: 1 1 0; }
+}
+
 @media (max-width: 600px) {
-  .scene[data-compact] .doors { margin-top: 16px; }
+  .scene { grid-template-columns: 1fr; gap: 12px; margin-inline: -20px; padding: 14px; }
+  .identity { justify-content: center; }
+  .copy { text-align: start; }
+  .copy p { justify-content: flex-start; }
+  .doors { width: 100%; }
+  .door { flex-direction: column; gap: 4px; min-inline-size: 0; padding-inline: 5px; font-size: 9px; white-space: normal; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .cursor { animation: runtimeCursor 1.2s steps(2) infinite; }
+
+/* The live console, not the surrounding instrument chrome, owns the viewport.
+   Tighten only wrapper spacing; xterm's measured rows and minimum height stay
+   unchanged. */
+@media (min-width: 1025px) {
+  :global(.dev-cinematic .dev-shell__content:has(.dev-route--runtime) .dev-crumb) { height: 42px; }
+  :global(.dev-cinematic .dev-route--runtime) { padding-top: 8px; }
+  :global(.dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child) { padding-top: 4px; }
+  :global(.dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child > .dev-panel__head) { min-height: 32px; padding-block: 4px; }
+  :global(.dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child > .dev-panel__body) { padding-top: 6px; }
 }
-@keyframes runtimeCursor { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
-@media (max-width: 1024px) { .scene { margin-inline: -28px; padding-inline: 28px; } }
-@media (max-width: 600px) {
-  .scene { margin-inline: -20px; padding-inline: 20px; }
-  .doors { grid-template-columns: 1fr; margin-top: 18px; }
-  .window { transform: none; }
-  .windowBody { grid-template-columns: 46px 1fr; }
+
+@media (prefers-reduced-motion: reduce) {
+  .door { transition: none; }
 }

@@ -96,7 +96,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
     </>
   );
   return (
-    <div className={s.page}>
+    <div className={`${s.page} knoux-platform-stage`}>
       <div className={s.scene} data-scene="one-platform">
         <div className={s.nebula} aria-hidden="true" />
         <BuildStarfield stars={STARS} className={s.stars} starClassName={s.starPoint} brightClassName={s.starBright} />
