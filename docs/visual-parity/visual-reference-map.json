@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "mission": "KNOUX_STORE_MASTER_VISUAL_EXECUTION_PROMPT_V4",
+  "testedHead": "4f6918dd603633cb5886a043914bc442610a3fa5",
+  "date": "2026-12-11",
+  "referencePack": {
+    "zip": "C:\\Users\\day night\\Downloads\\KNOUX_BUILD_VISUAL_REFERENCES_20261211_V2.zip",
+    "images": 38,
+    "sha256Verified": true,
+    "manifest": "MANIFEST.sha256 (49 entries, 0 mismatches)",
+    "originalsUnmodified": true
+  },
+  "evidence": {
+    "baseline": "qa/visual-parity/4f6918dd603633cb5886a043914bc442610a3fa5-visual-execution-20261211/baseline/",
+    "after": "qa/visual-parity/4f6918dd603633cb5886a043914bc442610a3fa5-visual-execution-20261211/after-final/",
+    "viewports": ["1440x900", "390x844"],
+    "routesCaptured": 20
+  },
+  "entries": [
+    {
+      "referenceId": "landing-5orbit",
+      "sourcePath": "references/ChatGPT Image Dec 11, 2026, 02_23_23 AM-5.png",
+      "sourceOrigin": "Downloads.rar",
+      "targetRoute": "/build",
+      "targetComponent": "src/components/build/dev/HeroBuild.tsx",
+      "vectorOutputs": ["src/components/build/dev/OrbitRings.tsx (extracted reusable SVG: perspective rings + constellation connectors + node stars)"],
+      "uiOutputs": ["Visual-verified equal to baseline; Living K signature, five real destinations and status bar preserved"],
+      "runtimeEvidence": ["after-final/build/1440x900/page-viewport.png", "baseline/build/1440x900/page-viewport.png"],
+      "tests": ["npm run typecheck", "visual before/after comparison"],
+      "status": "VISUALLY VERIFIED",
+      "score": 90
+    },
+    {
+      "referenceId": "engineering-banner-82230",
+      "sourcePath": "references/ChatGPT Image Dec 11, 2026, 02_23_19 AM-3.png",
+      "sourceOrigin": "Downloads.rar",
+      "targetRoute": "/build/engineering",
+      "targetComponent": "src/components/build/dev/engineering-os.css (banner), src/components/build/dev/EngineeringConsole.tsx",
+      "vectorOutputs": ["banner orbit with two lit node stars (::before/::after)"],
+      "uiOutputs": ["h1 scale/weight/glow raised", "nebula depth restored", "limb glow strengthened", "tabs glow + radius", "evidence strip glow + hover"],
+      "runtimeEvidence": ["after-r2/build__engineering/1440x900/page-viewport.png", "after-final/build__engineering/1440x900/page-viewport.png"],
+      "tests": ["npm run typecheck"],
+      "status": "VISUALLY VERIFIED",
+      "score": 85
+    },
+    {
+      "referenceId": "terminal-violet-runtime",
+      "sourcePath": "references/واجهة طرفية كونية باللون البنفسجي الداكن.png; references/ChatGPT Image Dec 11, 2026, 02_23_26 AM-7.png",
+      "sourceOrigin": "Downloads root; Downloads.rar",
+      "targetRoute": "/build/terminal; /build/powershell",
+      "targetComponent": "src/components/build/dev/TerminalPage.tsx, visual-v3.css (.dev-console--blocked runtime lock frame)",
+      "vectorOutputs": ["locked-console scanline frame + SESSION LOCKED tag (CSS geometry, no fabricated output)"],
+      "uiOutputs": ["blocked state reads as a terminal instrument (340px scanline frame, >_ watermark)", "xterm theme tinted violet"],
+      "runtimeEvidence": ["after-r3/build__terminal/1440x900/page-viewport.png", "after-final/build__powershell/1440x900/page-viewport.png"],
+      "tests": ["npm run typecheck"],
+      "status": "VISUALLY VERIFIED",
+      "score": 88
+    },
+    {
+      "referenceId": "provider-router-orbit",
+      "sourcePath": "references/KNOUX Cosmic Provider Router.png",
+      "sourceOrigin": "Downloads root",
+      "targetRoute": "/build/providers; /build/ai/router",
+      "targetComponent": "src/components/build/providers/provider-hero.module.css (.orbitField)",
+      "vectorOutputs": ["existing 3-ring orbit field (unchanged geometry, strengthened luminosity)"],
+      "uiOutputs": ["orbit ring border/glow raised to match reference luminosity"],
+      "runtimeEvidence": ["after-final/build__providers/1440x900/page-viewport.png"],
+      "tests": ["npm run typecheck"],
+      "status": "VISUALLY VERIFIED",
+      "score": 78
+    },
+    {
+      "referenceId": "settings-orbital-desk",
+      "sourcePath": "references/لوحة إعدادات KNOuX الكونية.png",
+      "sourceOrigin": "Downloads root",
+      "targetRoute": "/build/settings",
+      "targetComponent": "src/components/build/dev/settings-orbit.module.css",
+      "vectorOutputs": ["glowing pill toggle switches (pure CSS on real checkboxes)"],
+      "uiOutputs": ["preferences rows converted to glass cards with hover glow", "focus-visible retained on input and label"],
+      "runtimeEvidence": ["after-r4/build__settings/1440x900/page-viewport.png"],
+      "tests": ["npm run typecheck"],
+      "status": "VISUALLY VERIFIED",
+      "score": 88
+    },
+    {
+      "referenceId": "docs-violet-board",
+      "sourcePath": "references/لوحة وثائق KNOUX الكونية البنفسجية.png",
+      "sourceOrigin": "Downloads root",
+      "targetRoute": "/build/docs",
+      "targetComponent": "src/components/build/dev/DocsPage.tsx (+ dev-docs-route class), visual-v3.css (docs glass)",
+      "vectorOutputs": [],
+      "uiOutputs": ["index + reader restored to glass panes with reader palette + shared violet depth", "panel head/body padding restored"],
+      "runtimeEvidence": ["after-r4/build__docs/1440x900/page-viewport.png"],
+      "tests": ["npm run typecheck"],
+      "status": "VISUALLY VERIFIED",
+      "score": 85
+    }
+  ],
+  "routeInventory": [
+    "/build", "/build/platform", "/build/engineering", "/build/deployments", "/build/providers",
+    "/build/terminal", "/build/powershell", "/build/settings", "/build/apps", "/build/services",
+    "/build/docs", "/build/pipeline", "/build/ai", "/build/ai/models", "/build/ai/router",
+    "/build/ai/arena", "/build/ai/usage", "/build/ai/senshial", "/build/ai/control", "/build/ai/providers"
+  ],
+  "knownGaps": [
+    "apps/services/pipeline: minor low-contrast secondary text flagged (awaiting intent, Arabic subtitle) — recorded, not yet fixed",
+    "deployment history/logs/metrics density limited by truthful measured data in anonymous state (no invented data permitted)",
+    "platform/apps/providers hub 'holographic stag' style re-architecture intentionally not taken (risk to interaction anchors; cross-product artwork excluded)"
+  ]
+}

@@ -75,7 +75,7 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
     return () => request.abort();
   }, [selected.path, state.projectRef]);
   return (
-    <div className={`dev-route ${styles.page} ${styles.docs} ${reader.page}`} data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
+    <div className={`dev-route dev-docs-route ${styles.page} ${styles.docs} ${reader.page}`} data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
       <DevPageHeading eyebrow="DOCS / KNOWLEDGE" title="Documentation" description="Read the current project's Markdown files through the read-only adapter." detail={`${docs.length} indexed documents · ${indexSource.label}`} />
       <div className={reader.desk}>
         <DevPanel title="Document index">
