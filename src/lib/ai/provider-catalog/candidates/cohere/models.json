@@ -1,0 +1,19 @@
+{
+  "providerId": "cohere",
+  "source": "PUBLISHED_STATIC",
+  "verifiedAt": null,
+  "models": [
+    {
+      "modelId": "command-a-03-2025",
+      "displayName": "command-a-03-2025"
+    },
+    {
+      "modelId": "command-r-plus-08-2024",
+      "displayName": "command-r-plus-08-2024"
+    },
+    {
+      "modelId": "command-r-08-2024",
+      "displayName": "command-r-08-2024"
+    }
+  ]
+}

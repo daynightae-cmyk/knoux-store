@@ -5,6 +5,7 @@ import { ScopedProviderSecretStore } from './secret-store';
 import { providerDefinitions, credentialVariable } from './definitions';
 import { agentInventory } from './agent-inventory';
 import { AGENT_PERMISSIONS, type AuthSource, type Binding, type ProviderDefinition, type ProviderProfile, type ProviderWorkspaceSnapshot } from './types';
+import type { NormalizedModel } from '../types';
 import { EMPTY_CONNECTION, defaultPermissions, validIdentifier, validName, validSecret } from './policy';
 import { endpointSyntax } from './endpoint';
 import { scopedRuntime, environmentContext } from './request-runtime';
@@ -42,6 +43,20 @@ function boolean(value: unknown): boolean {
     if (typeof value !== 'boolean')
         throw new ProviderInputError('A boolean setting is required.');
     return value;
+}
+const MANUAL_MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}$/;
+/**
+ * An owner-declared model identity. It is never presented as discovered:
+ * source STATIC, unknown capabilities, unknown pricing, and a `manual`
+ * category. It becomes routable only because the owner declared it, and a
+ * live test is still required to prove generation.
+ */
+function manualModelEntry(providerId: string, modelId: string): NormalizedModel {
+    return { providerId, modelId, displayName: modelId, discoveredAt: null, contextWindow: null, maxOutputTokens: null, modalities: { text: true, imageInput: false, audioInput: false, audioOutput: false }, capabilities: { streaming: 'UNKNOWN', tools: 'UNKNOWN', structuredOutput: 'UNKNOWN', reasoning: 'UNKNOWN', vision: 'UNKNOWN' }, controls: { temperature: true, topP: true, maxTokens: true, reasoningEffort: false, seed: false, stop: true, toolChoice: true }, pricing: { inputPerMillion: null, outputPerMillion: null, cachedInputPerMillion: null, currency: 'USD' }, lifecycle: 'unknown', source: 'STATIC', catalog: { categories: ['manual'], gateway: false, authorNamespace: null, supportedParameters: null, free: null, buildEligible: true, metadataSource: 'IDENTITY_HINT' } };
+}
+function withManualModels(models: NormalizedModel[], providerId: string, manual: string[]): NormalizedModel[] {
+    const known = new Set(models.map(model => model.modelId));
+    return [...models, ...manual.filter(id => !known.has(id)).map(id => manualModelEntry(providerId, id))];
 }
 /** Mutations accept explicit fields, never client-supplied connection facts, identity or capabilities. */
 export class ProviderService {
@@ -182,12 +197,20 @@ export class ProviderService {
         }
         if ('routing' in patch) {
             const routing = object(patch.routing), list = routing.modelAllowlist;
-            if (!Array.isArray(list) || list.length > 500 || list.some(id => typeof id !== 'string' || !profile.models.some(model => model.modelId === id)))
-                throw new ProviderInputError('Allowlist entries must come from this profile’s discovered catalog.');
+            const manualInput = routing.manualModels === undefined ? (profile.routing.manualModels ?? []) : routing.manualModels;
+            if (!Array.isArray(manualInput) || manualInput.length > 100 || manualInput.some(id => typeof id !== 'string' || !MANUAL_MODEL_ID.test(id)))
+                throw new ProviderInputError('Manual model ids must be 1–200 safe characters.');
+            const manualModels = [...new Set(manualInput as string[])];
+            next.models = withManualModels(next.models, profile.providerId, manualModels);
+            if (!Array.isArray(list) || list.length > 500 || list.some(id => typeof id !== 'string' || !next.models.some(model => model.modelId === id)))
+                throw new ProviderInputError('Allowlist entries must come from this profile’s discovered or declared catalog.');
             const limit = routing.monthlySpendLimit;
             if (limit !== null && (typeof limit !== 'number' || !Number.isFinite(limit) || limit < 0 || limit > 1e6))
                 throw new ProviderInputError('Invalid monthly spending limit.');
-            next.routing = { automatic: boolean(routing.automatic), modelAllowlist: [...new Set(list as string[])], monthlySpendLimit: limit as number | null };
+            const defaultInput = routing.defaultModel === undefined ? (profile.routing.defaultModel ?? null) : routing.defaultModel;
+            if (defaultInput !== null && (typeof defaultInput !== 'string' || !next.models.some(model => model.modelId === defaultInput)))
+                throw new ProviderInputError('The default model must be a discovered or declared model of this profile.');
+            next.routing = { automatic: boolean(routing.automatic), modelAllowlist: [...new Set(list as string[])], monthlySpendLimit: limit as number | null, defaultModel: defaultInput as string | null, manualModels };
         }
         if ('permissions' in patch) {
             if (definition.class !== 'CODING_AGENT')
@@ -349,7 +372,7 @@ export class ProviderService {
                 updateHealth(adapter.id, { auth: next.connection.auth, lastTestedAt: now, lastError: probe.error });
                 if (probe.authenticated) {
                     const discovery = await adapter.discoverModels(context.env);
-                    next.models = discovery.catalogModels ?? discovery.models;
+                    next.models = withManualModels(discovery.catalogModels ?? discovery.models, profile.providerId, profile.routing.manualModels ?? []);
                     next.discoveredAt = discovery.discoveredAt;
                     next.connection.discovery = discovery.error ? 'FAILED' : 'DISCOVERY_VERIFIED';
                     next.connection.lastSuccessAt = now;
@@ -381,8 +404,10 @@ export class ProviderService {
         if (!profile.enabled)
             throw new ProviderInputError('Disabled profiles cannot execute live tests.', 409);
         const context = await scopedRuntime(this.repository, [profile], this.operator, this.env, profile.id);
-        const model = profile.models.find(item => item.modalities.text && item.lifecycle !== 'deprecated' && item.catalog?.buildEligible !== false && providerModelAllowedForProfile(item.modelId));
+        const eligibleModel = (item: ProviderProfile['models'][number]) => item.modalities.text && item.lifecycle !== 'deprecated' && item.catalog?.buildEligible !== false && providerModelAllowedForProfile(item.modelId);
         function providerModelAllowedForProfile(id: string) { return !profile.routing.modelAllowlist.length || profile.routing.modelAllowlist.includes(id); }
+        const preferred = profile.routing.defaultModel ? profile.models.find(item => item.modelId === profile.routing.defaultModel && eligibleModel(item)) : undefined;
+        const model = preferred ?? profile.models.find(eligibleModel);
         if (!model)
             throw new ProviderInputError('Discover an eligible model before running a live test.', 409);
         await this.repository.command('LIVE_TEST_REQUESTED', { id: profile.id });

@@ -1,0 +1,19 @@
+{
+  "id": "ai21",
+  "name": "AI21 Labs",
+  "slug": "ai21",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "AI21 Labs endpoint declared in the repository as an OpenAI-compatible vendor config with published model identities; no adapter is registered.",
+  "officialUrl": "https://studio.ai21.com/",
+  "docsUrl": "https://studio.ai21.com/",
+  "keysUrl": null,
+  "apiEndpoint": "https://api.ai21.com/studio/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "AI21_API_KEY"
+  ],
+  "discoveryStrategy": "STATIC_CATALOG",
+  "verifiedAt": null
+}

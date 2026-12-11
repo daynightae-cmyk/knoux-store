@@ -1,0 +1,19 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "slug": "openrouter",
+  "category": "GATEWAY",
+  "providerType": "Gateway",
+  "description": "Routing gateway that exposes models from many vendors behind one OpenAI-compatible API.",
+  "officialUrl": null,
+  "docsUrl": "https://openrouter.ai/keys",
+  "keysUrl": "https://openrouter.ai/keys",
+  "apiEndpoint": "https://openrouter.ai/api/v1",
+  "hosting": "GATEWAY",
+  "authType": "API_KEY",
+  "envVars": [
+    "OPENROUTER_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

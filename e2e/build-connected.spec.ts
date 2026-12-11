@@ -15,7 +15,8 @@ test('all ten connected routes fit and produce fresh evidence at desktop, tablet
     for (const route of routes) {
       expect((await page.goto(route))?.status()).toBe(200); await expect(page.locator('#main-content h1')).toHaveCount(1);
       const mark = page.locator('.dev-living-mark canvas');
-      // The standalone Provider constellation intentionally suppresses the shared mark.
+      // The Providers stage paints its own cosmic field, so the shell rests the
+      // shared mark there.
       if (route === '/build/providers') await expect(mark).toHaveAttribute('data-loop', 'paused');
       else await expect(mark).toHaveAttribute('data-motion', 'stable');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -38,27 +39,35 @@ test('launcher, command palette and integration controls expose exact blockers w
   if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, 'launcher-github-1440.png') });
   await page.keyboard.press('Escape'); await expect(launcher).toHaveCount(0);
   await page.keyboard.press('Control+k'); const palette = page.getByRole('dialog', { name: 'Command palette' }); await expect(palette).toBeVisible();
-  await expect(palette.getByRole('button', { name: 'Open Preview', exact: true })).toBeDisabled();
+  await expect(palette.getByRole('button', { name: /^Open Preview/ })).toBeDisabled();
   await expect(palette.getByRole('button', { name: 'Run Tests', exact: true })).toBeDisabled();
   await palette.getByLabel('Search workspace commands').fill('Providers');
   await palette.getByRole('button', { name: 'Open Providers' }).click(); await expect(page).toHaveURL(/\/build\/providers/);
-  for (const category of ['All providers', 'Intelligence', 'Coding agents', 'Local models', 'Custom']) {
-    await page.getByRole('group', { name: 'Provider class' }).getByRole('button', { name: category, exact: true }).click();
-    await expect(page.getByRole('button',{name:'Add workspace +'})).toHaveCount(0);
-    await expect(page.locator('#main-content')).toContainText('Sign in to manage your provider profiles');
-    if(category==='Coding agents')await expect(page.getByRole('navigation',{name:'Provider registry'})).toContainText('Coding agents appear only from a paired trusted bridge');
-    if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, `integration-${category.toLowerCase().replaceAll(' ', '-').replace('&', 'and')}.png`) });
+  await page.getByRole('button', { name: 'Add Provider', exact: true }).first().click();
+  await expect(page.locator('[data-provider-view="catalog"]')).toBeVisible();
+  // Every facet is a projection of curated catalog data. An anonymous workspace
+  // never offers a control that could write a workspace, and a facet no
+  // provider implements is reported as an empty catalog, never invented.
+  for (const category of ['ALL', 'INTELLIGENCE', 'CODING_AGENT', 'LOCAL_RUNTIME', 'CUSTOM']) {
+    await page.getByLabel('Category').selectOption(category);
+    await expect(page.getByRole('button', { name: 'Add workspace +' })).toHaveCount(0);
+    if (category === 'CODING_AGENT') await expect(page.getByRole('navigation', { name: 'Provider catalog' })).toContainText('No catalog entry matches these filters.');
+    else await expect(page.getByRole('navigation', { name: 'Provider catalog' }).getByRole('button').first()).toBeVisible();
+    if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, `integration-${category.toLowerCase().replaceAll('_', '-')}.png`) });
   }
-  await page.getByRole('group',{name:'Provider class'}).getByRole('button',{name:'Intelligence',exact:true}).click();
-  await page.getByRole('navigation',{name:'Provider registry'}).getByRole('button',{name:/^OpenAI\b/}).click();
-  await page.getByRole('navigation',{name:'OpenAI sections'}).getByRole('button',{name:'Credentials',exact:true}).click();
+  await page.getByLabel('Category').selectOption('ALL');
+  await page.getByRole('navigation', { name: 'Provider catalog' }).getByRole('button', { name: /^Open OpenAI/ }).click();
+  await page.getByRole('navigation', { name: 'OpenAI profile sections' }).getByRole('button', { name: 'Credentials', exact: true }).click();
   // A key is one explicit action now, so the same control stays disabled until
   // there is something to connect, then submits the key itself.
-  await expect(page.getByRole('button',{name:'SAVE KEY & CONNECT'})).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'SAVE KEY & CONNECT', exact: true })).toBeDisabled();
   await page.getByLabel('Secret key').fill('TEST_ONLY_SENTINEL_NOT_SUBMITTED');
-  await expect(page.getByRole('button',{name:'SAVE KEY & CONNECT'})).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'SAVE KEY & CONNECT', exact: true })).toBeEnabled();
   await expect(page.getByLabel('Secret key')).toBeEnabled();
-  await expect(page.getByRole('button',{name:'Add profile +'})).toBeDisabled();
+  // Anonymous storage is not writable, so the profile states that exact blocker
+  // and refuses the connection instead of claiming one.
+  await expect(page.locator('[data-secret-writable="false"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Connect', exact: true })).toBeDisabled();
   const audit = await new AxeBuilder({ page }).include('.dev-cinematic').analyze(); expect(audit.violations).toEqual([]);
 });
 

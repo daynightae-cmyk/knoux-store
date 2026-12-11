@@ -1,0 +1,20 @@
+{
+  "id": "lm-studio",
+  "name": "LM Studio",
+  "slug": "lm-studio",
+  "category": "LOCAL_RUNTIME",
+  "providerType": "Local runtime",
+  "description": "Local OpenAI-compatible model server addressed at a configurable local base URL.",
+  "officialUrl": "https://lmstudio.ai/",
+  "docsUrl": "https://lmstudio.ai/",
+  "keysUrl": null,
+  "apiEndpoint": "http://localhost:1234/v1",
+  "hosting": "LOCAL",
+  "authType": "LOCAL_ENDPOINT",
+  "envVars": [
+    "LM_STUDIO_BASE_URL",
+    "LM_API_TOKEN"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

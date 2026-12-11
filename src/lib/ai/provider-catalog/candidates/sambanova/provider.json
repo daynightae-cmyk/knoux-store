@@ -1,0 +1,19 @@
+{
+  "id": "sambanova",
+  "name": "SambaNova",
+  "slug": "sambanova",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "SambaNova endpoint declared in the repository as an OpenAI-compatible vendor config; no adapter is registered.",
+  "officialUrl": "https://cloud.sambanova.ai/",
+  "docsUrl": "https://cloud.sambanova.ai/",
+  "keysUrl": null,
+  "apiEndpoint": "https://api.sambanova.ai/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "SAMBANOVA_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": null
+}

@@ -13,10 +13,14 @@ import { readFileSync } from 'node:fs';
 const source = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 
 test('provider secrets stay write-only and the vault gates persistence, not entry', () => {
-  const center = source('src/components/build/providers/ProviderCenter.tsx');
-  assert.match(center, /data\?\.persistence === 'AVAILABLE'/);
-  assert.match(center, /writable && data\?\.secretStore\.writable/);
+  // The Providers milestone migrated ProviderCenter into ProviderStage (vault
+  // gating) + ProviderProfileView (credential entry). Every original intent is
+  // pinned against the successor files.
+  const stage = source('src/components/build/providers/ProviderStage.tsx');
+  assert.match(stage, /snapshot\?\.persistence === 'AVAILABLE'/);
+  assert.match(stage, /writable && Boolean\(snapshot\?\.secretStore\.writable\)/);
 
+  const center = source('src/components/build/providers/ProviderProfileView.tsx');
   // Masked by default, revealable, and never autocompleted from a saved value.
   assert.match(center, /type=\{showSecret \? 'text' : 'password'\}/);
   assert.match(center, /autoComplete="new-password"/);
@@ -28,20 +32,21 @@ test('provider secrets stay write-only and the vault gates persistence, not entr
 
   // The field is gated only by an in-flight request, never by vault state:
   // a disabled input was the reported "locked field" and blocked paste.
-  assert.match(center, /id="provider-secret-key"[\s\S]{0,300}?disabled=\{busy\}/);
-  assert.doesNotMatch(center, /id="provider-secret-key"[\s\S]{0,300}?disabled=\{!vaultWritable\}/);
+  assert.match(center, /id="provider-secret-key"[\s\S]{0,500}?disabled=\{api\.busy\}/);
+  assert.doesNotMatch(center, /id="provider-secret-key"[\s\S]{0,500}?disabled=\{!api\.vaultWritable\}/);
 
   // Paste, show/hide and clear all exist; direct typing is the input itself.
   assert.match(center, /Paste from clipboard/);
   assert.match(center, /onClick=\{\(\) => setSecret\(''\)\}>Clear/);
 
   // Persistence is refused explicitly, and the entered value is retained.
-  assert.match(center, /if \(!vaultWritable\) \{/);
+  assert.match(center, /if \(!api\.vaultWritable\) \{/);
   assert.match(center, /the key was not saved/i);
 
   // A raw secret is never written to browser storage, and the read path never
   // decrypts: the server snapshot carries metadata only.
   assert.doesNotMatch(center, /localStorage|sessionStorage/);
+  assert.doesNotMatch(stage, /localStorage|sessionStorage/);
   assert.match(source('src/app/api/build/provider-os/route.ts'), /Secrets are write-only/);
   assert.doesNotMatch(source('src/lib/ai/provider-os/repository.ts'), /\.decrypt\(/);
 });

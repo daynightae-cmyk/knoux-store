@@ -1,0 +1,20 @@
+{
+  "id": "nvidia",
+  "name": "NVIDIA NIM",
+  "slug": "nvidia",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "NVIDIA NIM inference endpoint whose model listing does not authenticate, so KNOUX proves the credential with a real completion.",
+  "officialUrl": "https://integrate.api.nvidia.com/",
+  "docsUrl": "https://integrate.api.nvidia.com/",
+  "keysUrl": null,
+  "apiEndpoint": "https://integrate.api.nvidia.com/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "NVIDIA_API_KEY",
+    "NVIDIA_NIM_API_KEY"
+  ],
+  "discoveryStrategy": "COMPLETION_PROBE",
+  "verifiedAt": "2026-12-12"
+}

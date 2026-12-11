@@ -1,0 +1,20 @@
+{
+  "id": "qwen",
+  "name": "QwenCloud",
+  "slug": "qwen",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Alibaba Model Studio (DashScope) OpenAI-compatible endpoint used to address Qwen models.",
+  "officialUrl": "https://dashscope.aliyun.com/",
+  "docsUrl": "https://dashscope.aliyun.com/",
+  "keysUrl": null,
+  "apiEndpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "DASHSCOPE_API_KEY",
+    "DASHSCOPE_BASE_URL"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

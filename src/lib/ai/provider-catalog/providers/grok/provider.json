@@ -1,0 +1,19 @@
+{
+  "id": "grok",
+  "name": "Grok",
+  "slug": "grok",
+  "category": "GATEWAY",
+  "providerType": "Gateway",
+  "description": "Grok models addressed through OpenRouter with a dedicated OpenRouter credential; this is not direct xAI access.",
+  "officialUrl": "https://console.x.ai/",
+  "docsUrl": "https://console.x.ai/",
+  "keysUrl": "https://openrouter.ai/keys",
+  "apiEndpoint": "https://openrouter.ai/api/v1",
+  "hosting": "GATEWAY",
+  "authType": "API_KEY",
+  "envVars": [
+    "GROK_OPENROUTER_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

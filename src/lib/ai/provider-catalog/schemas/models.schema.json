@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provider-catalog/models.schema.json",
+  "title": "KNOUX provider catalog — published static model identities",
+  "description": "Validates models.json. Identities only: no pricing, no capability claims, no measured data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["providerId", "source", "verifiedAt", "models"],
+  "properties": {
+    "providerId": { "type": "string", "minLength": 1 },
+    "source": { "const": "PUBLISHED_STATIC" },
+    "verifiedAt": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["modelId", "displayName"],
+        "properties": {
+          "modelId": { "type": "string", "minLength": 1 },
+          "displayName": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

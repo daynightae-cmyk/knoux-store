@@ -1,0 +1,19 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity",
+  "slug": "perplexity",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Perplexity API declared in the repository as an OpenAI-compatible vendor config with published model identities; no adapter is registered.",
+  "officialUrl": null,
+  "docsUrl": "https://www.perplexity.ai/settings/api",
+  "keysUrl": "https://www.perplexity.ai/settings/api",
+  "apiEndpoint": "https://api.perplexity.ai",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "PERPLEXITY_API_KEY"
+  ],
+  "discoveryStrategy": "STATIC_CATALOG",
+  "verifiedAt": null
+}
