@@ -1,0 +1,270 @@
+/* BuildStage — the reference IS the section. Every Build route renders as one
+   full-viewport cosmic stage (reference atmosphere: nebula, starfield, orbit
+   geometry, lit planetary limb) and ALL of its content floats inside that
+   stage as glass HUD modules. No banner block with content stacked below it,
+   and no section scroll at desktop viewports.
+
+   References: ChatGPT Image Dec 11, 2026 02_23_19 AM-3 (engineering field),
+   02_23_26 AM-7 + واجهة طرفية كونية (runtime), لوحة إعدادات KNOuX الكونية,
+   لوحة وثائق KNOUX الكونية البنفسجية. */
+
+.knoux-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(10px, 1.5vh, 20px);
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(14px, 2.2vh, 26px) clamp(18px, 2.8vw, 44px) clamp(16px, 2.6vh, 30px);
+  overflow: hidden;
+}
+
+/* ---- atmosphere ---------------------------------------------------------- */
+.knoux-stage__sky {
+  position: absolute; inset: 0; z-index: -4; pointer-events: none;
+  background:
+    radial-gradient(ellipse 54% 46% at 50% 108%, rgba(124, 58, 237, .34), transparent 66%),
+    radial-gradient(ellipse 46% 40% at 6% -8%, rgba(109, 40, 217, .30), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 94% 4%, rgba(88, 28, 135, .34), transparent 70%),
+    linear-gradient(180deg, #07040f 0%, #05030b 48%, #090514 100%);
+}
+.knoux-stage__nebula {
+  position: absolute; inset: -12%; z-index: -3; pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 24% at 26% 58%, rgba(168, 85, 247, .28), transparent 72%),
+    radial-gradient(ellipse 26% 20% at 74% 36%, rgba(192, 132, 252, .22), transparent 74%),
+    radial-gradient(ellipse 40% 22% at 52% 96%, rgba(147, 51, 234, .26), transparent 74%);
+  filter: blur(22px);
+}
+.knoux-stage__stars {
+  position: absolute; inset: 0; z-index: -3; pointer-events: none; opacity: .6;
+  background-image:
+    radial-gradient(rgba(238, 225, 255, .72) .7px, transparent .8px),
+    radial-gradient(rgba(196, 164, 255, .5) .6px, transparent .7px);
+  background-size: 56px 56px, 33px 33px;
+  background-position: 0 0, 19px 27px;
+}
+.knoux-stage__orbit {
+  position: absolute; z-index: -2; pointer-events: none;
+  left: 50%; top: 44%; translate: -50% -50%;
+  width: min(1560px, 124%); aspect-ratio: 1200 / 540;
+  color: #cfa4ff; opacity: .5;
+  filter: drop-shadow(0 0 9px rgba(178, 116, 244, .55));
+}
+.knoux-stage__limb {
+  position: absolute; z-index: -2; pointer-events: none;
+  left: -14%; right: -14%; bottom: -34%; height: 56%;
+  border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+  border-top: 2px solid rgba(240, 226, 255, .86);
+  background:
+    radial-gradient(ellipse 58% 62% at 50% 0%, rgba(126, 72, 208, .42), transparent 72%),
+    radial-gradient(ellipse at 50% 0%, rgba(71, 34, 121, .42), rgba(7, 3, 15, .98) 58%);
+  box-shadow: 0 -24px 110px rgba(140, 82, 224, .46), inset 0 2px 0 rgba(240, 222, 255, .34);
+}
+.knoux-stage__limb::after {
+  content: ''; position: absolute; left: 50%; top: 0; pointer-events: none;
+  width: clamp(280px, 38vw, 620px); height: clamp(70px, 11vh, 140px);
+  translate: -50% -48%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, .74), rgba(233, 213, 255, .4) 28%, rgba(168, 85, 247, .18) 56%, transparent 74%);
+  filter: blur(9px); mix-blend-mode: screen;
+}
+
+/* ---- title block (reference field, never a separate band) ---------------- */
+.knoux-stage__title { position: relative; z-index: 2; min-width: 0; max-width: min(720px, 62%); text-align: start; }
+.knoux-stage__kicker {
+  display: block; color: #cbb9e6; font: 600 clamp(8.5px, .7vw, 10.5px) var(--font-mono, monospace);
+  letter-spacing: .34em; text-transform: uppercase;
+}
+.knoux-stage__title h1 {
+  margin: clamp(6px, 1vh, 12px) 0 clamp(6px, 1vh, 12px);
+  color: #f6f0ff; font-size: clamp(30px, 3.7vw, 56px); font-weight: 400;
+  letter-spacing: -.028em; line-height: 1.03;
+  text-shadow: 0 0 36px rgba(178, 116, 244, .32), 0 2px 22px rgba(2, 1, 8, .8);
+}
+.knoux-stage__title p {
+  margin: 0; max-width: 60ch; color: #cbb9e6;
+  font-size: clamp(12px, 1.02vw, 14.5px); line-height: 1.6;
+}
+.knoux-stage__stamp {
+  display: inline-block; margin-top: clamp(8px, 1.2vh, 14px);
+  color: #b9a0d4; font: 9px var(--font-mono, monospace); letter-spacing: .16em;
+}
+
+/* ---- HUD: every piece of section content lives inside the stage ---------- */
+.knoux-stage__hud {
+  position: relative; z-index: 2;
+  display: grid; gap: clamp(10px, 1.1vw, 18px);
+  align-content: start; min-height: 0; min-width: 0;
+}
+.knoux-stage__hud > * { min-width: 0; }
+
+/* Glass instrument modules — one system for every stage. */
+.knoux-stage .dev-panel {
+  margin: 0; padding: 0;
+  border: 1px solid rgba(186, 155, 211, .4);
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(30, 20, 48, .86), rgba(14, 11, 23, .95) 68%);
+  box-shadow: 0 14px 38px rgba(4, 3, 8, .5), inset 0 0 20px rgba(159, 112, 195, .11), inset 0 1px 0 rgba(243, 232, 255, .1);
+  backdrop-filter: blur(10px);
+  min-height: 0; overflow: hidden;
+}
+.knoux-stage .dev-panel__head {
+  padding: clamp(9px, 1.1vh, 13px) clamp(12px, 1.2vw, 17px);
+  border: 0; border-bottom: 1px solid rgba(190, 161, 219, .2);
+  border-radius: 14px 14px 0 0;
+  background: rgba(43, 26, 58, .55);
+  color: #efe6fb; font-size: 12.5px; letter-spacing: .06em;
+}
+.knoux-stage .dev-panel__body { padding: clamp(10px, 1.2vh, 14px) clamp(12px, 1.2vw, 17px); min-height: 0; }
+.knoux-stage .dev-evidence-strip { margin: 0; }
+.knoux-stage .dev-evidence-strip > div {
+  border-color: rgba(216, 180, 254, .2);
+  background: linear-gradient(150deg, rgba(38, 27, 69, .5), rgba(13, 10, 25, .6));
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .09), 0 8px 24px rgba(4, 3, 8, .34);
+}
+.knoux-stage .dev-engineering-tabs { margin: 0; }
+.knoux-stage .dev-engineering-tabs a {
+  border-radius: 9px; border-color: rgba(200, 191, 211, .2);
+  background: rgba(20, 12, 34, .6); color: #d7c8ec;
+  font-size: 11.5px; padding: 7px 11px; min-height: 34px; display: inline-flex; align-items: center;
+}
+.knoux-stage .dev-engineering-tabs a[aria-current='page'] {
+  background: rgba(185, 160, 223, .2); color: #f5edff; border-color: rgba(185, 160, 223, .5);
+  box-shadow: 0 0 18px rgba(168, 85, 247, .22), inset 0 1px 0 rgba(243, 232, 255, .12);
+}
+.knoux-stage .dev-actions { margin: 0; }
+.knoux-stage .dev-kv { font-size: 12.5px; }
+.knoux-stage .dev-kv dd { font-size: 13px; }
+.knoux-stage .dev-list { font-size: 12px; }
+.knoux-stage .dev-note { font-size: 11.5px; }
+.knoux-stage .dev-console { border-color: rgba(190, 161, 219, .28); border-radius: 12px; }
+.knoux-stage .dev-terminal-mount { border-radius: 12px; }
+
+@media (max-width: 980px) {
+  .knoux-stage { overflow: visible; min-height: 0; }
+  .knoux-stage__title { max-width: 100%; }
+  .knoux-stage__orbit { opacity: .3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knoux-stage *, .knoux-stage *::before, .knoux-stage *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- stage internals: panels shrink, long bodies scroll inside themselves -- */
+.knoux-stage .dev-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.knoux-stage .dev-panel__body { overflow: auto; }
+.knoux-stage[data-stage='engineering'] .knoux-stage__hud {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  min-height: 0;
+}
+.knoux-stage[data-stage='engineering'] .knoux-stage__hud > .dev-panel { min-height: 0; }
+@media (min-width: 1101px) {
+  .knoux-stage__hud { overflow: auto; }
+}
+
+/* ---- engineering: the banner IS the stage -------------------------------- */
+.knoux-stage.dev-engineering-banner {
+  aspect-ratio: auto;
+  min-height: 100svh;
+  margin: -8px calc(-1 * var(--dev-content-pad, 28px)) 0;
+  padding: clamp(14px, 2.2vh, 26px) clamp(18px, 2.8vw, 44px) clamp(16px, 2.6vh, 30px);
+  border-bottom: 0;
+  background: none;
+}
+.knoux-stage.dev-engineering-banner::before { display: none; }
+.knoux-stage .dev-engineering-banner__signature { position: absolute; z-index: 1; inset-block-start: 4%; inset-inline-end: 6%; opacity: .5; transform: scale(.8); transform-origin: top right; pointer-events: none; }
+.knoux-stage .dev-engineering-banner__brand { position: absolute; z-index: 2; inset-block-start: clamp(14px, 2.2vh, 26px); inset-inline-end: clamp(18px, 2.8vw, 44px); margin: 0; }
+@media (max-width: 900px) {
+  .knoux-stage .dev-engineering-banner__signature { opacity: .22; transform: scale(.56); }
+}
+
+/* ---- reference tuning: logo in the open upper-left field, brighter sky --- */
+.knoux-stage .dev-engineering-banner__brand {
+  position: static; margin: 0 0 clamp(8px, 1.2vh, 14px);
+  font-size: clamp(15px, 1.5vw, 21px);
+}
+.knoux-stage__title h1 { font-weight: 320; letter-spacing: -.012em; }
+.knoux-stage__nebula { opacity: 1; filter: blur(20px) saturate(1.25); }
+.knoux-stage__limb { border-top-color: rgba(246, 236, 255, .95); }
+.knoux-stage .dev-evidence-strip span { color: #d3c2ec; font-size: 9.5px; }
+.knoux-stage .dev-evidence-strip strong { color: #fbf6ff; font-size: 15px; }
+.knoux-stage .dev-evidence-strip small { color: #c2b1da; }
+
+/* ---- runtime: the console is the hero, facts become a compact side deck -- */
+.knoux-stage[data-stage='runtime'] .knoux-stage__hud {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+  min-height: 0;
+}
+.knoux-stage[data-stage='runtime'] .dev-route__grid--session {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(240px, .85fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(10px, 1vw, 16px);
+  min-height: 0;
+}
+.knoux-stage[data-stage='runtime'] .dev-route__grid--session > .dev-panel:first-child {
+  grid-row: 1 / span 2; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr);
+}
+.knoux-stage[data-stage='runtime'] .dev-route__grid--session > .dev-panel:first-child > .dev-panel__body { min-height: 0; display: grid; }
+.knoux-stage[data-stage='runtime'] .dev-console--terminal {
+  min-height: 100%; height: 100%;
+  border-radius: 12px;
+  background: #07060d;
+  border-color: rgba(190, 161, 219, .3);
+  box-shadow: inset 0 0 60px rgba(2, 1, 8, .7), 0 18px 44px rgba(2, 1, 8, .5);
+}
+.knoux-stage[data-stage='runtime'] .dev-console--blocked { min-height: 100%; }
+.knoux-stage[data-stage='runtime'] .dev-panel:not(:first-child) .dev-empty { padding: 10px 0; }
+.knoux-stage[data-stage='runtime'] .dev-panel:not(:first-child) { align-self: start; }
+.knoux-stage[data-stage='runtime'] .dev-facts { font-size: 11.5px; }
+@media (max-width: 1100px) {
+  .knoux-stage[data-stage='runtime'] .dev-route__grid--session {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .knoux-stage[data-stage='runtime'] .dev-route__grid--session > .dev-panel:first-child { grid-row: auto; min-height: 420px; }
+}
+
+/* ---- AI model discovery: the catalog is an instrument, not a database ---- */
+.knoux-stage[data-stage='ai'] .tableFrame {
+  max-height: min(46dvh, 420px);
+  border: 1px solid rgba(186, 155, 211, .34);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(28, 18, 46, .82), rgba(12, 9, 22, .92) 70%);
+  box-shadow: 0 14px 36px rgba(4, 3, 8, .46), inset 0 0 22px rgba(159, 112, 195, .1);
+  overflow: auto;
+}
+.knoux-stage[data-stage='ai'] .tableFrame thead th {
+  background: rgba(43, 26, 58, .92);
+  color: #ead9fb; border-bottom: 1px solid rgba(190, 161, 219, .28);
+}
+.knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 7px 8px; font-size: 11.5px; }
+.knoux-stage[data-stage='ai'] .tableFrame tbody tr:hover { background: rgba(126, 83, 173, .22); }
+
+.knoux-stage[data-stage='ai'] .content { min-width: 0; max-width: 100%; }
+.knoux-stage[data-stage='ai'] .tableFrame { max-width: 100%; overflow-x: auto; scrollbar-gutter: stable; }
+.knoux-stage[data-stage='ai'] .tableFrame table { width: 100%; min-width: 0; }
+.knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 6px 7px; font-size: 11px; }
+
+/* Stable global hook: the discovery table is a glass instrument pane that fits
+   the stage; wide catalogs scroll inside the pane, never past the viewport. */
+.knoux-stage .knoux-table-frame {
+  max-width: 100%;
+  max-height: min(46dvh, 420px);
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border: 1px solid rgba(186, 155, 211, .34);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(28, 18, 46, .82), rgba(12, 9, 22, .92) 70%);
+  box-shadow: 0 14px 36px rgba(4, 3, 8, .46), inset 0 0 22px rgba(159, 112, 195, .1);
+}
+.knoux-stage .knoux-table-frame table { width: 100%; }
+.knoux-stage .knoux-table-frame thead th { background: rgba(43, 26, 58, .94); color: #ead9fb; }
+.knoux-stage .knoux-table-frame :is(th, td) { padding: 6px 7px; font-size: 11px; }
+.knoux-stage .knoux-table-frame tbody tr:hover { background: rgba(126, 83, 173, .22); }
+
+/* One Platform: decorative vapor wisps extend past the frame; clip them so the
+   section owns the viewport exactly like every other stage. */
+.knoux-platform-stage { overflow: hidden; }

@@ -11,6 +11,7 @@ import { ParticleMark } from '@/components/brand/ParticleMark';
 import { DevEmpty, DevPanel } from './DevUI';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import styles from './application-hub.module.css';
+import { BuildStage } from './BuildStage';
 import operational from './operational-v3.module.css';
 
 type HubTool = { label: string; description: string; href: string; icon: string; action: string; x: number; y: number };
@@ -111,12 +112,12 @@ export function AppsPage() {
 
   return (
     <div className={`dev-route ${operational.page} ${styles.page}`} data-reduced={reduced ? '' : undefined}>
-      <header className={styles.masthead}>
-        <span className="dev-mini-label">APPS / APPLICATION HUB</span>
-        <h1>Application Hub</h1>
-        <p>Discover, launch, and manage KNOuX applications. Build, analyse, and operate across your engineering environment.</p>
-      </header>
-
+      <BuildStage
+        variant="apps"
+        kicker="APPS / APPLICATION HUB"
+        title="Application Hub"
+        lede="Discover, launch, and manage KNOuX applications. Build, analyse, and operate across your engineering environment."
+      >
       <div className={styles.toolbar}>
         <div className={styles.tabs} role="group" aria-label="Product families">
           <button type="button" aria-pressed={family === 'all'} onClick={() => setFamily('all')}>All apps</button>
@@ -234,6 +235,7 @@ export function AppsPage() {
         </div>
         <div className="dev-actions"><Link href="/build/pipeline">Inspect build activity ↗</Link><Link href="/build/deployments">Inspect deployments ↗</Link></div>
       </DevPanel>
+      </BuildStage>
     </div>
   );
 }

@@ -23,6 +23,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { DevEmpty, DevPanel } from './DevUI';
+import { BuildStage } from './BuildStage';
 import { RuntimeHero } from './RuntimeHero';
 import { bridgeStatus } from './bridge-status';
 import {
@@ -342,6 +343,7 @@ export function TerminalPage() {
 
   return (
     <div className="dev-route dev-route--wide dev-route--runtime">
+      <BuildStage variant="runtime" className="knoux-stage--runtime">
       <RuntimeHero
         compact
         active="terminal"
@@ -542,6 +544,7 @@ export function TerminalPage() {
           )}
         </DevPanel>
       </div>
+      </BuildStage>
     </div>
   );
 }

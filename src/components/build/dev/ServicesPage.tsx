@@ -16,6 +16,7 @@ import { webSystems, webSystemCategories, type WebSystem } from '@/data/services
 import { ParticleMark } from '@/components/brand/ParticleMark';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import styles from './services-platform.module.css';
+import { BuildStage } from './BuildStage';
 
 type View = 'overview' | 'catalog' | 'running' | 'policies';
 const VIEWS: readonly { id: View; label: string }[] = [
@@ -80,11 +81,10 @@ export function ServicesPage() {
 
   return (
     <div className={`dev-route dev-route--wide ${styles.page}`} data-reduced={reduced ? '' : undefined}>
+      <BuildStage variant="services" kicker="SERVICES / PLATFORM" title="Services" lede="Composable engineering services for sites, commerce, applications and platforms. Discover what KNOuX actually builds, open the published detail, and start a real request.">
       <div className={styles.masthead}>
         <div className={styles.mastheadText}>
           <span className="dev-mini-label">SERVICES / PLATFORM</span>
-          <h1>Services</h1>
-          <p>Composable engineering services for sites, commerce, applications and platforms. Discover what KNOuX actually builds, open the published detail, and start a real request.</p>
           <div className={styles.tabs} role="tablist" aria-label="Services views">
             {VIEWS.map((entry) => (
               <button key={entry.id} type="button" role="tab" id={`svc-tab-${entry.id}`} aria-selected={view === entry.id} aria-controls="svc-panel" onClick={() => setView(entry.id)}>{entry.label}</button>
@@ -204,6 +204,7 @@ export function ServicesPage() {
           </div>
         ) : null}
       </div>
+      </BuildStage>
     </div>
   );
 }

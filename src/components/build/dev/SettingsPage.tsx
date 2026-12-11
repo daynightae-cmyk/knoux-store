@@ -15,6 +15,7 @@ import Link from 'next/link';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { PREFERENCES_KEY, type WorkspacePreferences } from '@/lib/build/preferences';
 import styles from './settings-orbit.module.css';
+import { BuildStage } from './BuildStage';
 import operational from './operational-v3.module.css';
 import { bridgeStatus } from './bridge-status';
 
@@ -95,37 +96,13 @@ export function SettingsPage() {
   const prefs = state.preferences;
   return (
     <div className={`dev-route ${operational.page} ${styles.page}`} data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
-      <header className={styles.masthead}>
-        <div className={styles.mastheadText}>
-          <span className="dev-mini-label">WORKSPACE / SETTINGS</span>
-          <h1>Settings</h1>
-          <p>Non-secret display preferences in this browser, and authenticated bridge setup.</p>
-          <small>BROWSER-LOCAL PREFERENCES</small>
-        </div>
-        <div className={styles.eclipse} aria-hidden="true">
-          <svg viewBox="0 0 300 170" fill="none">
-            <circle cx="150" cy="78" r="52" stroke="#d9bcff" strokeOpacity=".65" strokeWidth="1.4" />
-            <circle cx="150" cy="78" r="52" fill="url(#set-eclipse-fill)" />
-            <path d="M150 26v104" stroke="#f3e8ff" strokeOpacity=".8" strokeWidth="1.2" />
-            <circle cx="150" cy="26" r="3.2" fill="#fff" />
-            <circle cx="150" cy="130" r="2.4" fill="#d9bcff" />
-            <circle cx="150" cy="78" r="66" stroke="#bb8ef2" strokeOpacity=".3" strokeWidth="1" strokeDasharray="2 5" />
-            <ellipse cx="150" cy="142" rx="118" ry="12" stroke="#c9a2ff" strokeOpacity=".35" strokeWidth="1" />
-            <ellipse cx="150" cy="142" rx="70" ry="7" stroke="#d9bcff" strokeOpacity=".28" strokeWidth="1" />
-            {[[58, 40], [242, 40], [88, 120], [212, 120]].map(([x, y]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" fill="#c9a2ff" opacity=".8" />
-            ))}
-            <defs>
-              <radialGradient id="set-eclipse-fill" cx="0.5" cy="0.32" r="0.75">
-                <stop offset="0%" stopColor="#8b54c9" stopOpacity=".5" />
-                <stop offset="55%" stopColor="#2a1745" stopOpacity=".65" />
-                <stop offset="100%" stopColor="#0c0718" stopOpacity=".9" />
-              </radialGradient>
-            </defs>
-          </svg>
-        </div>
-      </header>
-
+      <BuildStage
+        variant="settings"
+        kicker="WORKSPACE / SETTINGS"
+        title="Settings"
+        lede="Non-secret display preferences in this browser, and authenticated bridge setup."
+        stamp="BROWSER-LOCAL PREFERENCES"
+      >
       <div className={styles.columns}>
         <section aria-labelledby="settings-preferences">
           <h2 className={styles.columnHead} id="settings-preferences"><span aria-hidden="true">✦</span>Workspace preferences</h2>
@@ -219,6 +196,7 @@ export function SettingsPage() {
         <dl className="dev-kv"><dt>Adapter</dt><dd>{state.adapter.label}</dd><dt>Project</dt><dd>{state.project?.name ?? 'UNKNOWN / WITHHELD'}</dd><dt>Root</dt><dd>{state.project?.root ?? 'UNKNOWN / WITHHELD'}</dd><dt>Framework</dt><dd>{state.project?.framework ?? 'UNDETECTED'}</dd><dt>Branch / HEAD</dt><dd>{state.git?.branch ?? 'UNKNOWN'} / {state.git?.headSha ?? 'UNKNOWN'}</dd><dt>Dirty state</dt><dd>{state.git?.available ? state.git.dirty ? 'DIRTY' : 'CLEAN' : 'UNKNOWN'}</dd></dl>
       </section>
       {message ? <p className="dev-note" role="status">{message}</p> : null}
+      </BuildStage>
     </div>
   );
 }
