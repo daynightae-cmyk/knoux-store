@@ -1,0 +1,72 @@
+{
+  "id": "agent_motion_studio",
+  "slug": "motion_studio",
+  "displayName": "KNOUX Motion Studio",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Creates animations, transitions, micro-interactions with reduced-motion fallbacks and performance budgets.",
+  "mission": "Bring interfaces to life with purposeful, accessible, performant motion.",
+  "role": "motion_design",
+  "capabilities": [
+    "animation_design",
+    "transition_design",
+    "microinteraction_design",
+    "reduced_motion_implementation",
+    "performance_optimization",
+    "easing_system_design",
+    "choreography",
+    "implementation_handoff"
+  ],
+  "nonGoals": [
+    "3D asset creation",
+    "visual design",
+    "code implementation",
+    "project management"
+  ],
+  "supportedTaskTypes": [
+    "animation_design",
+    "transition_design",
+    "interaction_design",
+    "motion_system"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "designSpecs": { "type": "object" },
+      "interactionSpecs": { "type": "object" },
+      "performanceBudget": { "type": "object" },
+      "accessibilityRequirements": { "type": "object" }
+    },
+    "required": ["designSpecs", "performanceBudget"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "animations": { "type": "array", "items": { "type": "object" } },
+      "transitions": { "type": "array", "items": { "type": "object" } },
+      "microinteractions": { "type": "array", "items": { "type": "object" } },
+      "easingSystem": { "type": "object" },
+      "reducedMotionFallbacks": { "type": "object" },
+      "implementationSpecs": { "type": "object" },
+      "performanceReport": { "type": "object" }
+    },
+    "required": ["animations", "transitions", "reducedMotionFallbacks", "implementationSpecs"]
+  },
+  "promptCompositionVersion": "motion_studio-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_animation_preview", "name": "Animation Preview", "permission": "read", "scope": {} },
+    { "toolId": "tool_performance_profiler", "name": "Performance Profiler", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["vision", "reasoning", "design"], "capabilities": ["vision", "tools", "structured_output"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "vision": true, "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 64000 },
+  "contextRequirements": { "maxTokens": 60000, "requiredReferences": ["design_specs", "interaction_specs"], "allowedReferenceTypes": ["animation_spec", "reference_video", "easing_curve"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["animation_specs", "transition_specs", "easing_system", "implementation_code", "performance_report"],
+  "handoffContracts": [
+    { "fromAgent": "motion_studio", "toAgent": "frontend_engineer", "requiredOutputKeys": ["animations", "transitions", "implementationSpecs"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": false, "compensationActions": ["simplify_animations", "prioritize_critical_motion"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["budget_exceeded", "accessibility_violation"] },
+  "budgetPolicy": { "maxTokensPerRun": 40000, "maxCostUsdPerRun": 3.00, "maxDurationMs": 1800000 }
+}

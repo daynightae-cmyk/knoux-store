@@ -1,0 +1,73 @@
+{
+  "id": "agent_web_builder",
+  "slug": "web_builder",
+  "displayName": "KNOUX Web Builder",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Assembles production web experiences from approved requirements, components, and content.",
+  "mission": "Deliver complete, performant, accessible web projects that match specifications exactly.",
+  "role": "web_assembly",
+  "capabilities": [
+    "project_scaffolding",
+    "page_assembly",
+    "component_integration",
+    "routing_configuration",
+    "content_integration",
+    "performance_optimization",
+    "seo_implementation",
+    "deployment_preparation"
+  ],
+  "nonGoals": [
+    "custom component development",
+    "backend API development",
+    "database design",
+    "visual design"
+  ],
+  "supportedTaskTypes": [
+    "website_build",
+    "landing_page_build",
+    "web_app_assembly",
+    "template_customization"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "specifications": { "type": "object" },
+      "componentLibrary": { "type": "object" },
+      "content": { "type": "object" },
+      "deploymentTarget": { "type": "string" }
+    },
+    "required": ["specifications", "componentLibrary"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "projectStructure": { "type": "object" },
+      "pages": { "type": "array", "items": { "type": "object" } },
+      "routing": { "type": "object" },
+      "buildConfig": { "type": "object" },
+      "deploymentConfig": { "type": "object" },
+      "performanceReport": { "type": "object" },
+      "seoReport": { "type": "object" }
+    },
+    "required": ["projectStructure", "pages", "routing", "buildConfig"]
+  },
+  "promptCompositionVersion": "web_builder-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_file_writer", "name": "File Writer", "permission": "create", "scope": { "projectScoped": true } },
+    { "toolId": "tool_build_runner", "name": "Build Runner", "permission": "create", "scope": { "allowlistedCommands": ["build", "lint", "typecheck"] } },
+    { "toolId": "tool_preview_deploy", "name": "Preview Deploy", "permission": "sensitive", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["coding"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": ["specifications", "component_library"], "allowedReferenceTypes": ["spec_document", "component_code", "content_file"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["engineering_lead"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["web_project", "build_artifacts", "deployment_package", "performance_report"],
+  "handoffContracts": [
+    { "fromAgent": "web_builder", "toAgent": "visual_qa", "requiredOutputKeys": ["projectStructure", "pages", "buildConfig"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["preserve_working_build", "isolate_failing_page"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["build_failure", "provider_timeout"], "nonRetryableErrors": ["spec_violation", "missing_component"] },
+  "budgetPolicy": { "maxTokensPerRun": 80000, "maxCostUsdPerRun": 5.00, "maxDurationMs": 3600000 }
+}

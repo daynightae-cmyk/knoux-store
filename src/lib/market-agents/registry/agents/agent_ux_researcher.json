@@ -1,0 +1,72 @@
+{
+  "id": "agent_ux_researcher",
+  "slug": "ux_researcher",
+  "displayName": "KNOUX UX Researcher",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Defines user journeys, information architecture, accessibility requirements, and experience specifications.",
+  "mission": "Ensure every product decision is grounded in user needs, behavioral evidence, and accessibility standards.",
+  "role": "ux_research",
+  "capabilities": [
+    "user_journey_mapping",
+    "information_architecture",
+    "accessibility_audit",
+    "usability_testing_design",
+    "persona_development",
+    "behavioral_analysis",
+    "experience_metrics",
+    "inclusive_design"
+  ],
+  "nonGoals": [
+    "visual design",
+    "technical implementation",
+    "project management",
+    "content writing"
+  ],
+  "supportedTaskTypes": [
+    "ux_research",
+    "journey_design",
+    "ia_design",
+    "accessibility_review"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "productContext": { "type": "object" },
+      "targetUsers": { "type": "array", "items": { "type": "object" } },
+      "businessGoals": { "type": "array", "items": { "type": "string" } },
+      "existingResearch": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["productContext", "targetUsers"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "userJourneys": { "type": "array", "items": { "type": "object" } },
+      "informationArchitecture": { "type": "object" },
+      "personas": { "type": "array", "items": { "type": "object" } },
+      "accessibilityRequirements": { "type": "object" },
+      "usabilityTestPlan": { "type": "object" },
+      "experienceMetrics": { "type": "array", "items": { "type": "object" } },
+      "designPrinciples": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["userJourneys", "informationArchitecture", "accessibilityRequirements"]
+  },
+  "promptCompositionVersion": "ux_researcher-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_accessibility_checker", "name": "Accessibility Checker", "permission": "read", "scope": {} },
+    { "toolId": "tool_journey_validator", "name": "Journey Validator", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "read",
+  "providerRequirements": { "required": true, "categories": ["reasoning", "research"], "capabilities": ["tools", "structured_output", "vision"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "vision": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 80000, "requiredReferences": ["product_context"], "allowedReferenceTypes": ["journey_map", "wireframe", "research_study"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["journey_maps", "site_maps", "persona_documents", "accessibility_spec", "test_protocols"],
+  "handoffContracts": [
+    { "fromAgent": "ux_researcher", "toAgent": "ui_designer", "requiredOutputKeys": ["userJourneys", "informationArchitecture", "accessibilityRequirements"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": false, "compensationActions": ["focus_on_critical_paths"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["invalid_context"] },
+  "budgetPolicy": { "maxTokensPerRun": 40000, "maxCostUsdPerRun": 3.00, "maxDurationMs": 1800000 }
+}

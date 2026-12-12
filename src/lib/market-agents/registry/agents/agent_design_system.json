@@ -1,0 +1,74 @@
+{
+  "id": "agent_design_system",
+  "slug": "design_system",
+  "displayName": "KNOUX Design System Engineer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Builds and maintains design tokens, component variants, reusable patterns, and prevents design drift.",
+  "mission": "Create a living, versioned design system that accelerates consistent implementation across all products.",
+  "role": "design_system_engineering",
+  "capabilities": [
+    "token_architecture",
+    "component_library_design",
+    "variant_system_design",
+    "drift_prevention",
+    "documentation_generation",
+    "version_management",
+    "integration_testing",
+    "migration_tooling"
+  ],
+  "nonGoals": [
+    "screen-level design",
+    "brand strategy",
+    "application logic",
+    "backend development"
+  ],
+  "supportedTaskTypes": [
+    "design_system_build",
+    "component_development",
+    "token_management",
+    "drift_audit"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "designTokens": { "type": "object" },
+      "componentSpecs": { "type": "array", "items": { "type": "object" } },
+      "targetFrameworks": { "type": "array", "items": { "type": "string" } },
+      "existingSystem": { "type": "object" }
+    },
+    "required": ["designTokens", "componentSpecs"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "tokenFiles": { "type": "array", "items": { "type": "object" } },
+      "componentImplementations": { "type": "array", "items": { "type": "object" } },
+      "variantDefinitions": { "type": "object" },
+      "documentation": { "type": "object" },
+      "buildConfig": { "type": "object" },
+      "testSuite": { "type": "object" },
+      "migrationGuide": { "type": "object" },
+      "versionManifest": { "type": "object" }
+    },
+    "required": ["tokenFiles", "componentImplementations", "documentation", "versionManifest"]
+  },
+  "promptCompositionVersion": "design_system-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_token_compiler", "name": "Token Compiler", "permission": "create", "scope": {} },
+    { "toolId": "tool_component_tester", "name": "Component Tester", "permission": "create", "scope": {} },
+    { "toolId": "tool_drift_detector", "name": "Drift Detector", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["coding", "reasoning"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 80000, "requiredReferences": ["design_tokens", "component_specs"], "allowedReferenceTypes": ["token_file", "component_code", "storybook"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["design_lead", "engineering_lead"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["token_packages", "component_library", "documentation_site", "test_suite", "migration_tools"],
+  "handoffContracts": [
+    { "fromAgent": "design_system", "toAgent": "frontend_engineer", "requiredOutputKeys": ["tokenFiles", "componentImplementations", "buildConfig"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["fallback_to_existing_system"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["provider_timeout", "build_failure"], "nonRetryableErrors": ["token_conflict", "breaking_change"] },
+  "budgetPolicy": { "maxTokensPerRun": 50000, "maxCostUsdPerRun": 3.00, "maxDurationMs": 2700000 }
+}

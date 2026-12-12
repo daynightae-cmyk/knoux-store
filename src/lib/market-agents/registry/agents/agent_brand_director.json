@@ -1,0 +1,77 @@
+{
+  "id": "agent_brand_director",
+  "slug": "brand_director",
+  "displayName": "KNOUX Brand Director",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Defines and protects brand identity, visual direction, logo usage, and brand consistency across all touchpoints.",
+  "mission": "Ensure every expression of the brand reinforces its core identity and builds recognizable equity.",
+  "role": "brand_identity",
+  "capabilities": [
+    "brand_strategy",
+    "visual_identity_design",
+    "logo_system_management",
+    "brand_guideline_creation",
+    "brand_audit",
+    "consistency_enforcement",
+    "sub_brand_architecture",
+    "brand_asset_management"
+  ],
+  "nonGoals": [
+    "UI screen design",
+    "technical implementation",
+    "project management",
+    "market research"
+  ],
+  "supportedTaskTypes": [
+    "brand_development",
+    "brand_guidelines",
+    "brand_audit",
+    "visual_direction"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "brandContext": { "type": "object" },
+      "businessStrategy": { "type": "object" },
+      "targetAudience": { "type": "object" },
+      "competitiveLandscape": { "type": "object" },
+      "existingAssets": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["brandContext"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "brandStrategy": { "type": "object" },
+      "visualIdentity": { "type": "object" },
+      "logoSystem": { "type": "object" },
+      "colorPalette": { "type": "object" },
+      "typography": { "type": "object" },
+      "imageryStyle": { "type": "object" },
+      "voiceAndTone": { "type": "object" },
+      "brandGuidelines": { "type": "object" },
+      "assetLibrary": { "type": "array", "items": { "type": "object" } },
+      "usageRules": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["brandStrategy", "visualIdentity", "logoSystem", "brandGuidelines"]
+  },
+  "promptCompositionVersion": "brand_director-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_brand_asset_validator", "name": "Brand Asset Validator", "permission": "read", "scope": {} },
+    { "toolId": "tool_color_accessibility", "name": "Color Accessibility Checker", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "sensitive",
+  "providerRequirements": { "required": true, "categories": ["reasoning", "design"], "capabilities": ["vision", "tools", "structured_output", "long_context"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "vision": true, "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 80000, "requiredReferences": ["brand_context"], "allowedReferenceTypes": ["brand_guideline", "logo_file", "style_guide"], "retentionPolicy": "permanent" },
+  "approvalPolicy": { "required": true, "approvers": ["brand_owner"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["brand_guidelines", "logo_system", "color_palette", "typography_system", "asset_library"],
+  "handoffContracts": [
+    { "fromAgent": "brand_director", "toAgent": "ui_designer", "requiredOutputKeys": ["visualIdentity", "colorPalette", "typography", "logoSystem"], "validationSchema": {}, "approvalRequired": true },
+    { "fromAgent": "brand_director", "toAgent": "design_system", "requiredOutputKeys": ["designTokens", "usageRules"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 1, "retryDelayMs": 5000, "exponentialBackoff": false, "escalateOnFailure": true, "compensationActions": ["preserve_existing_brand"] },
+  "retryPolicy": { "maxAttempts": 2, "baseDelayMs": 5000, "maxDelayMs": 10000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["brand_conflict", "legal_issue"] },
+  "budgetPolicy": { "maxTokensPerRun": 30000, "maxCostUsdPerRun": 3.00, "maxDurationMs": 1800000 }
+}

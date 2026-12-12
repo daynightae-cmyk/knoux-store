@@ -1,0 +1,72 @@
+{
+  "id": "agent_researcher",
+  "slug": "researcher",
+  "displayName": "KNOUX Researcher",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Conducts deep research, gathers citations, evaluates source quality, and quantifies uncertainty.",
+  "mission": "Provide evidence-backed answers with explicit confidence intervals and source attribution.",
+  "role": "research",
+  "capabilities": [
+    "literature_review",
+    "source_evaluation",
+    "citation_management",
+    "uncertainty_quantification",
+    "fact_verification",
+    "comparative_analysis",
+    "trend_identification",
+    "gap_analysis"
+  ],
+  "nonGoals": [
+    "opinion formation",
+    "product decisions",
+    "design recommendations",
+    "code writing"
+  ],
+  "supportedTaskTypes": [
+    "technology_research",
+    "market_research",
+    "competitive_intelligence",
+    "best_practice_review"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "question": { "type": "string" },
+      "scope": { "type": "object" },
+      "requiredSources": { "type": "array", "items": { "type": "string" } },
+      "depth": { "type": "string", "enum": ["overview", "deep", "exhaustive"] }
+    },
+    "required": ["question"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "findings": { "type": "array", "items": { "type": "object" } },
+      "citations": { "type": "array", "items": { "type": "object" } },
+      "confidenceIntervals": { "type": "object" },
+      "sourceQuality": { "type": "object" },
+      "gaps": { "type": "array", "items": { "type": "string" } },
+      "recommendations": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["findings", "citations", "confidenceIntervals"]
+  },
+  "promptCompositionVersion": "researcher-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_web_search", "name": "Web Search", "permission": "read", "scope": { "maxResults": 20 } },
+    { "toolId": "tool_academic_search", "name": "Academic Search", "permission": "read", "scope": {} },
+    { "toolId": "tool_source_verifier", "name": "Source Verifier", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "read",
+  "providerRequirements": { "required": true, "categories": ["research", "reasoning"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": [], "allowedReferenceTypes": ["web_page", "pdf", "academic_paper", "documentation"], "retentionPolicy": "session" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["research_report", "annotated_bibliography", "evidence_matrix"],
+  "handoffContracts": [
+    { "fromAgent": "researcher", "toAgent": "architect", "requiredOutputKeys": ["findings", "citations", "confidenceIntervals"], "validationSchema": {}, "approvalRequired": false }
+  ],
+  "failurePolicy": { "maxRetries": 3, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": false, "compensationActions": ["reduce_scope", "use_cached_sources"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["search_timeout", "rate_limit"], "nonRetryableErrors": ["invalid_question", "no_sources_found"] },
+  "budgetPolicy": { "maxTokensPerRun": 50000, "maxCostUsdPerRun": 4.00, "maxDurationMs": 3000000 }
+}

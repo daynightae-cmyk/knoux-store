@@ -1,0 +1,85 @@
+{
+  "id": "production_website",
+  "slug": "production-website",
+  "name": "PRODUCTION WEBSITE",
+  "version": "1.0.0",
+  "description": "Full production website from strategy to deployed, tested, secure delivery.",
+  "graph": {
+    "nodes": [
+      { "id": "strategist", "agentId": "agent_strategist", "agentVersion": "1.0.0", "name": "Product Strategy", "description": "Define product vision, audience, value proposition", "inputMapping": {}, "outputMapping": { "productVision": "productContext", "targetAudience": "targetUsers", "successMetrics": "businessGoals" }, "dependsOn": [], "approvalRequired": false },
+      { "id": "ux_researcher", "agentId": "agent_ux_researcher", "agentVersion": "1.0.0", "name": "UX Research", "description": "Define user journeys, IA, accessibility requirements", "inputMapping": { "productContext": "productVision", "targetUsers": "targetAudience", "businessGoals": "successMetrics" }, "outputMapping": { "userJourneys": "requirements", "informationArchitecture": "dataModels", "accessibilityRequirements": "securityModel" }, "dependsOn": ["strategist"], "approvalRequired": false },
+      { "id": "architect", "agentId": "agent_architect", "agentVersion": "1.0.0", "name": "Technical Architecture", "description": "Design system architecture, data models, APIs", "inputMapping": { "requirements": "userJourneys", "dataModels": "informationArchitecture", "securityModel": "accessibilityRequirements" }, "outputMapping": { "architecture": "architecture", "dataModels": "dataModels", "apiContracts": "apiContracts", "technologyStack": "technologyStack" }, "dependsOn": ["ux_researcher"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["lead_engineer"], "timeoutMs": 86400000 } },
+      { "id": "brand_director", "agentId": "agent_brand_director", "agentVersion": "1.0.0", "name": "Brand Identity", "description": "Define brand strategy, visual identity, logo system", "inputMapping": { "brandContext": "architecture", "technicalConstraints": "technologyStack", "integrationPoints": "apiContracts" }, "outputMapping": { "visualIdentity": "designSystem", "colorPalette": "tokens", "typography": "fontSystem", "logoSystem": "assets" }, "dependsOn": ["architect"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["brand_owner"], "timeoutMs": 86400000 } },
+      { "id": "frontend_engineer", "agentId": "agent_frontend_engineer", "agentVersion": "1.0.0", "name": "Frontend Implementation", "description": "Implement React/TS components, state, routing, accessibility", "inputMapping": { "designSystem": "visualIdentity", "tokens": "colorPalette", "fontSystem": "typography", "assets": "logoSystem" }, "outputMapping": { "components": "components", "types": "types", "tests": "tests" }, "dependsOn": ["brand_director", "architect"], "approvalRequired": false },
+      { "id": "fullstack_engineer", "agentId": "agent_fullstack_engineer", "agentVersion": "1.0.0", "name": "Backend Implementation", "description": "Build APIs, database, auth, integrations", "inputMapping": { "architecture": "architecture", "apiEndpoints": "apiContracts", "dataModels": "dataModels" }, "outputMapping": { "apiRoutes": "apiRoutes", "databaseMigrations": "migrations", "authImplementation": "auth", "integrations": "integrations" }, "dependsOn": ["brand_director", "architect"], "approvalRequired": false },
+      { "id": "security_reviewer", "agentId": "agent_security_reviewer", "agentVersion": "1.0.0", "name": "Security Review", "description": "Review for vulnerabilities, compliance, least privilege", "inputMapping": { "codeChanges": "components", "apiEndpoints": "apiRoutes", "authSystem": "authImplementation", "dataLayer": "databaseMigrations" }, "outputMapping": { "findings": "findings", "approval": "approval", "remediation": "remediation", "complianceReport": "complianceReport" }, "dependsOn": ["frontend_engineer", "fullstack_engineer"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["security_lead"], "timeoutMs": 86400000 } },
+      { "id": "test_engineer", "agentId": "agent_test_engineer", "agentVersion": "1.0.0", "name": "Test Engineering", "description": "Design and implement test suite, CI config", "inputMapping": { "riskAreas": "findings", "securityGate": "approval", "testFocus": "remediation" }, "outputMapping": { "testPlan": "testPlan", "unitTests": "unitTests", "integrationTests": "integrationTests", "e2eTests": "e2eTests", "ciConfig": "ciConfig" }, "dependsOn": ["security_reviewer"], "approvalRequired": false },
+      { "id": "director", "agentId": "agent_director", "agentVersion": "1.0.0", "name": "Workflow Coordination", "description": "Orchestrate execution, validate handoffs, certify completion", "inputMapping": { "validationCriteria": "testPlan", "completionMetrics": "coverageTargets", "deploymentReadiness": "ciConfig" }, "outputMapping": { "executionId": "execution_id", "status": "status", "nodeResults": "node_results", "artifacts": "artifacts", "certification": "certification" }, "dependsOn": ["test_engineer"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["project_owner"], "timeoutMs": 86400000 } }
+    ],
+    "edges": [
+      { "from": "strategist", "to": "ux_researcher", "handoffMapping": { "productVision": "productContext", "targetAudience": "targetUsers", "successMetrics": "businessGoals" } },
+      { "from": "ux_researcher", "to": "architect", "handoffMapping": { "userJourneys": "requirements", "informationArchitecture": "dataModels", "accessibilityRequirements": "securityModel" } },
+      { "from": "architect", "to": "brand_director", "handoffMapping": { "architecture": "brandContext", "technologyStack": "technicalConstraints", "apiContracts": "integrationPoints" } },
+      { "from": "brand_director", "to": "frontend_engineer", "handoffMapping": { "visualIdentity": "designSystem", "colorPalette": "tokens", "typography": "fontSystem", "logoSystem": "assets" } },
+      { "from": "brand_director", "to": "fullstack_engineer", "handoffMapping": { "architecture": "architecture", "apiContracts": "apiEndpoints", "dataModels": "dataModels" } },
+      { "from": "frontend_engineer", "to": "security_reviewer", "handoffMapping": { "components": "codeChanges", "apiRoutes": "apiEndpoints", "authImplementation": "authSystem", "databaseMigrations": "dataLayer" } },
+      { "from": "fullstack_engineer", "to": "security_reviewer", "handoffMapping": { "apiRoutes": "apiEndpoints", "authImplementation": "authSystem", "databaseMigrations": "dataLayer" } },
+      { "from": "security_reviewer", "to": "test_engineer", "handoffMapping": { "findings": "securityTests", "approval": "securityGate", "remediation": "testCases" } },
+      { "from": "test_engineer", "to": "director", "handoffMapping": { "testPlan": "validationCriteria", "coverageTargets": "completionMetrics", "ciConfig": "deploymentReadiness" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "idea": { "type": "string", "minLength": 10 },
+      "context": { "type": "object" },
+      "constraints": { "type": "object" },
+      "team": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["idea"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "strategy": { "type": "object" },
+      "uxSpecs": { "type": "object" },
+      "architecture": { "type": "object" },
+      "brandGuidelines": { "type": "object" },
+      "frontendCode": { "type": "object" },
+      "backendCode": { "type": "object" },
+      "securityReport": { "type": "object" },
+      "testSuite": { "type": "object" },
+      "certification": { "type": "object" }
+    },
+    "required": ["strategy", "uxSpecs", "architecture", "brandGuidelines", "frontendCode", "backendCode", "securityReport", "testSuite", "certification"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "idea": { "type": "string" },
+      "businessContext": { "type": "object" },
+      "constraints": { "type": "object" },
+      "teamComposition": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 2,
+  "timeoutMs": 5400000,
+  "completionCriteria": {
+    "requiredNodes": ["strategist", "ux_researcher", "architect", "brand_director", "frontend_engineer", "fullstack_engineer", "security_reviewer", "test_engineer", "director"],
+    "requiredArtifacts": ["strategy", "ux_specs", "architecture", "brand_guidelines", "frontend_code", "backend_code", "security_report", "test_suite", "certification"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "strategist", "artifactType": "product_strategy_document", "required": true },
+    { "nodeId": "ux_researcher", "artifactType": "ux_specs", "required": true },
+    { "nodeId": "architect", "artifactType": "architecture_spec", "required": true },
+    { "nodeId": "brand_director", "artifactType": "brand_guidelines", "required": true },
+    { "nodeId": "frontend_engineer", "artifactType": "component_code", "required": true },
+    { "nodeId": "fullstack_engineer", "artifactType": "api_code", "required": true },
+    { "nodeId": "security_reviewer", "artifactType": "security_report", "required": true },
+    { "nodeId": "test_engineer", "artifactType": "test_suite", "required": true },
+    { "nodeId": "director", "artifactType": "certification_report", "required": true }
+  ]
+}
