@@ -193,13 +193,13 @@ test('the OAuth callback routes every target through the shared resolver', () =>
   assert.match(callback, /authCallbackOrigin\(request, configuredOrigin\)/, 'the callback must resolve its public origin even when the proxy omits forwarded host');
   assert.equal(
     (callback.match(/authCallbackUrl\(request,/g) ?? []).length,
-    3,
-    'every callback exit must use the canonical public origin when building its redirect',
+    2,
+    'the success and error exits must use the canonical public origin when building their redirects',
   );
   assert.equal(
     (callback.match(/authCallbackUrl\(request, [^,]+, configuredOrigin\)/g) ?? []).length,
-    3,
-    'success and both error exits must use the resolved public origin',
+    2,
+    'success and error redirects must use the resolved public origin',
   );
   assert.doesNotMatch(callback, /new URL\([^,]+,\s*request\.url\)/, 'the callback must never redirect from the internal request URL');
   assert.doesNotMatch(

@@ -13,22 +13,23 @@ import { authCallbackOrigin, authCallbackUrl, configuredAuthOrigin } from '@/lib
  * forwarded-host headers or an internal proxy URL.
  */
 export async function GET(request: NextRequest) {
-  const code = request.nextUrl.searchParams.get('code');
+  const code = request.nextUrl.searchParams.get('code') ?? '';
   const configuredOrigin = configuredAuthOrigin();
   const origin = authCallbackOrigin(request, configuredOrigin);
   const decision = resolveRedirect(request.nextUrl.searchParams.get('next'), {
     origins: trustedOrigins(origin, process.env.NEXT_PUBLIC_SITE_URL),
   });
 
-  if (!code) {
-    return NextResponse.redirect(authCallbackUrl(request, '/login?error=missing_auth_code', configuredOrigin));
-  }
-
   const supabase = await createClient();
+  // Always send the callback through the PKCE exchange. An absent code is an
+  // invalid exchange, not a reason to bypass the authentication operation.
   const { error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
-    return NextResponse.redirect(authCallbackUrl(request, '/login?error=oauth_callback_failed', configuredOrigin));
+    const errorPath = code.length === 0
+      ? '/login?error=missing_auth_code'
+      : '/login?error=oauth_callback_failed';
+    return NextResponse.redirect(authCallbackUrl(request, errorPath, configuredOrigin));
   }
 
   return NextResponse.redirect(authCallbackUrl(request, decision.path, configuredOrigin));

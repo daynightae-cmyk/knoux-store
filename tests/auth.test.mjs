@@ -189,7 +189,13 @@ test('Supabase Auth is wired through SSR, PKCE callback and real server actions'
   assert.match(actions, /resetPasswordForEmail/, 'recovery must call Supabase Auth');
   assert.match(actions, /updateUser\(\{ password:/, 'password recovery must finish with updateUser');
   assert.match(actions, /\.auth\.signOut\(/, 'logout must revoke the local Supabase session');
-  assert.match(callback, /exchangeCodeForSession/, 'PKCE callback must exchange the authorization code');
+  assert.match(callback, /exchangeCodeForSession\(code\)/, 'PKCE callback must exchange the authorization code');
+  assert.match(callback, /get\('code'\) \?\? ''/, 'a missing authorization code must be represented as an invalid empty exchange');
+  assert.ok(
+    callback.indexOf('exchangeCodeForSession(code)') < callback.indexOf('if (error)'),
+    'the callback must attempt the PKCE exchange before choosing a missing-code or provider-error redirect',
+  );
+  assert.doesNotMatch(callback, /if \(!code\)/, 'user-controlled code presence must not bypass the PKCE exchange');
   // The redirect rule itself is proved by execution in
   // tests/security-redirect.test.mjs, which runs the resolver against the
   // bypass shapes. Asserting here that the source contains a particular
