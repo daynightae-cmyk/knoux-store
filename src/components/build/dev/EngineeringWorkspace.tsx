@@ -192,7 +192,7 @@ export function EngineeringWorkspace({
 
   const timeline = [
     { label: 'Environment', state: host ? 'done' : busy ? 'active' : 'pending', note: host ? `${host.name} · ${host.architecture}` : busy ? 'MEASURING' : 'UNMEASURED' },
-    { label: 'Dependencies', state: availableTools ? 'done' : context ? 'pending' : 'pending', note: context ? `${availableTools} / ${tools.length} tools in PATH` : 'UNKNOWN' },
+    { label: 'Dependencies', state: availableTools ? 'done' : 'pending', note: context ? `${availableTools} / ${tools.length} tools in PATH` : 'UNKNOWN' },
     { label: 'Code generation', state: plan ? 'done' : planning ? 'active' : 'pending', note: planning ? stage : plan ? 'PLANNED' : 'IDLE' },
     { label: 'Tests', state: check('test')?.status === 'pass' ? 'done' : running === 'test' ? 'active' : 'pending', note: check('test')?.status ? check('test')!.status.toUpperCase() : 'NOT RUN' },
     { label: 'Build', state: check('build')?.status === 'pass' ? 'done' : running === 'build' ? 'active' : 'pending', note: check('build')?.status ? check('build')!.status.toUpperCase() : 'NOT RUN' },
