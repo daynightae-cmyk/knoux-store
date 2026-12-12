@@ -3,7 +3,7 @@ import type { AssetManifest } from './types';
 
 export const assetManifest = {
   "version": "1.0.0",
-  "generatedAt": "2026-12-12T18:43:41.009Z",
+  "generatedAt": "2026-12-12T18:48:32.521Z",
   "assets": [
     {
       "id": "market-hero",
@@ -117,6 +117,62 @@ export const assetManifest = {
       "bytes": 43194,
       "sha256": "67a38f3d1887821d614f10d8f091ff985febf62347e80d0777a98604e4a99498",
       "source": "cat-first-party.png",
+      "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
+    },
+    {
+      "id": "template-saas-launch",
+      "path": "/images/market-agents/templates/saas-launch.webp",
+      "purpose": "Cover artwork for the KNOUX SaaS Launch template",
+      "format": "webp",
+      "usage": "template",
+      "alt": "Three stacked translucent hero panels over a violet pricing grid",
+      "width": 900,
+      "height": 900,
+      "bytes": 24852,
+      "sha256": "1990cb074a426aa11da720edb08808d4b368c502adc3439d34cb47f9b54e83cd",
+      "source": "tpl-saas-launch.png",
+      "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
+    },
+    {
+      "id": "template-developer-portfolio",
+      "path": "/images/market-agents/templates/developer-portfolio.webp",
+      "purpose": "Cover artwork for the KNOUX Developer Portfolio template",
+      "format": "webp",
+      "usage": "template",
+      "alt": "A dark glass code plane beside a vertical timeline of glowing project nodes",
+      "width": 900,
+      "height": 900,
+      "bytes": 18438,
+      "sha256": "16599828b9bab98761038e63ba5bf139b8d51f016a188a02315d6ad960a66752",
+      "source": "tpl-developer-portfolio.png",
+      "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
+    },
+    {
+      "id": "template-analytics-dashboard",
+      "path": "/images/market-agents/templates/analytics-dashboard.webp",
+      "purpose": "Cover artwork for the KNOUX Analytics Dashboard template",
+      "format": "webp",
+      "usage": "template",
+      "alt": "A floating dark console volume with empty luminous chart geometry",
+      "width": 900,
+      "height": 900,
+      "bytes": 20814,
+      "sha256": "455771efbb6d05fbdd1b6314f30f3c7100afaf553310f83ca7cae9c8b08e4feb",
+      "source": "tpl-analytics-dashboard.png",
+      "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
+    },
+    {
+      "id": "template-product-showcase-3d",
+      "path": "/images/market-agents/templates/product-showcase-3d.webp",
+      "purpose": "Cover artwork for the KNOUX Product Showcase 3D template",
+      "format": "webp",
+      "usage": "template",
+      "alt": "A glossy dark monolith rotating on a glass turntable under studio light",
+      "width": 900,
+      "height": 900,
+      "bytes": 23922,
+      "sha256": "951d0e835dd66127f519b3fae874cc0ee2a215fb16462235bc9d949a20d15c41",
+      "source": "tpl-product-showcase-3d.png",
       "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
     }
   ]
