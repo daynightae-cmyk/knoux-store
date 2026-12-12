@@ -7,13 +7,14 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
 import { BuildStage } from './BuildStage';
 import { KnouxLivingSignature } from './KnouxLivingSignature';
+import { EngineeringWorkspace } from './EngineeringWorkspace';
 import styles from './operational-v3.module.css';
 
-const AREAS = ['overview', 'agents', 'worktrees', 'projects', 'host', 'capabilities', 'sessions', 'permissions', 'diagnostics'] as const;
+const AREAS = ['workspace', 'overview', 'agents', 'worktrees', 'projects', 'host', 'capabilities', 'sessions', 'permissions', 'diagnostics'] as const;
 const AGENT_PROFILES = ['Architect', 'Builder', 'UI', 'Research', 'Release'] as const;
 export type EngineeringArea = (typeof AREAS)[number];
 export function EngineeringConsole({ area }: { area: string }) {
-  const active: EngineeringArea = AREAS.includes(area as EngineeringArea) ? area as EngineeringArea : 'overview';
+  const active: EngineeringArea = AREAS.includes(area as EngineeringArea) ? area as EngineeringArea : 'workspace';
   const { state } = useBuildWorkspace();
   const [inspectedAgent, setInspectedAgent] = useState<(typeof AGENT_PROFILES)[number]>('Architect');
   const planningAgent = inspectedAgent === 'Architect';
@@ -60,22 +61,16 @@ export function EngineeringConsole({ area }: { area: string }) {
         </>
       }
     >
-    <nav className="dev-engineering-tabs" aria-label="Engineering areas">{AREAS.map((item) => <Link key={item} aria-current={active === item ? 'page' : undefined} href={`/build/engineering?area=${item}`}>{item}</Link>)}</nav>
-    <div className="dev-actions"><button type="button" disabled={busy} onClick={() => { setBusy(true); setError(null); retry((current) => current + 1); }}><span aria-hidden="true">⟳</span>{busy ? 'Measuring…' : 'Refresh host facts'}</button></div>
-    {error ? <div role="alert" className="dev-engineering-alert">
-      <span className="dev-engineering-alert__icon" aria-hidden="true">!</span>
-      <div>
-        <strong>Environment not measured</strong>
-        <p>{error}</p>
-        <p className="dev-engineering-alert__hint">The console below stays on its last measured facts. Nothing is promoted to a healthy state while the host is unread.</p>
-      </div>
-    </div> : null}
-    <section className="dev-evidence-strip" aria-label="Measurement summary">
-      <div><span>HOST</span><strong>{host ? 'MEASURED' : busy ? 'MEASURING' : 'UNMEASURED'}</strong><small>{context ? `Last checked ${context.measuredAt}` : 'No host response yet'}</small></div>
-      <div><span>WORKTREES</span><strong>{context?.worktreeCount ?? 'UNKNOWN'}</strong><small>{context?.worktreeBlocker ? 'Blocker reported' : 'Read-only inspection'}</small></div>
-      <div><span>TOOLING</span><strong>{context ? `${context.tools.filter((tool) => tool.state === 'available').length} / ${context.tools.length}` : 'UNKNOWN'}</strong><small>Available in PATH</small></div>
-      <div><span>SESSION ACTIVITY</span><strong>{state.activity.length}</strong><small>This browser session</small></div>
-    </section>
+    <EngineeringWorkspace
+      area={active}
+      context={context}
+      busy={busy}
+      error={error}
+      onRefresh={() => { setBusy(true); setError(null); retry((current) => current + 1); }}
+      tabs={
+        <nav className="dev-engineering-tabs" aria-label="Engineering areas">{AREAS.map((item) => <Link key={item} aria-current={active === item ? 'page' : undefined} href={`/build/engineering?area=${item}`}>{item}</Link>)}</nav>
+      }
+    >
     {active === 'overview' || active === 'host' ? <DevPanel title="Viewing — Active Host"><dl className="dev-kv"><dt>Identity</dt><dd>{host?.name ?? 'UNKNOWN'} · {host?.kind ?? 'UNTESTED'}</dd><dt>OS / architecture</dt><dd>{host?.os ?? 'UNKNOWN'} / {host?.architecture ?? 'UNKNOWN'}</dd><dt>CPU</dt><dd>{host?.cpu ?? 'UNKNOWN'} · {host?.cores ?? 'UNKNOWN'} cores</dd><dt>RAM</dt><dd>{host ? `${(host.ramBytes / 2 ** 30).toFixed(1)} GiB total / ${(host.freeRamBytes / 2 ** 30).toFixed(1)} GiB free` : 'UNKNOWN'}</dd><dt>Disk</dt><dd>{host?.disk ? `${(host.disk.totalBytes / 2 ** 30).toFixed(1)} GiB total / ${(host.disk.freeBytes / 2 ** 30).toFixed(1)} GiB free` : 'UNKNOWN'}</dd><dt>Node</dt><dd>{host?.node ?? 'UNKNOWN'}</dd><dt>Project root</dt><dd>{host?.root ?? 'UNKNOWN'}</dd></dl><div className="dev-list">{context?.tools.filter((tool) => tool.category === 'runtime').map((tool) => <div key={tool.id}><span><strong>{tool.label}</strong><small>{tool.binary ?? 'No executable detected in PATH'}</small></span><span>{tool.state} · {tool.version ?? 'VERSION UNKNOWN'}</span></div>)}</div><p className="dev-note">These facts describe the server handling this request. A local machine is a separate host and requires an authenticated paired Bridge.</p></DevPanel> : null}
     {active === 'agents' ? <>
       <DevPanel title="Logical agent profiles">
@@ -109,6 +104,7 @@ export function EngineeringConsole({ area }: { area: string }) {
     {active === 'sessions' ? <DevPanel title="Current workspace session"><p>No durable agent session store is connected. Only events measured in this browser session appear below.</p><ol className="dev-activity">{state.activity.map((event) => <li key={event.id}><time dateTime={event.at}>{event.at}</time><span>{event.message}</span></li>)}</ol>{!state.activity.length ? <DevEmpty title="NO RECORDED ACTIVITY" body="No agent or project operation has been recorded in this browser session." /> : null}<Link href="/build/ai/usage">Actual runtime usage ↗</Link></DevPanel> : null}
     {active === 'permissions' ? <DevPanel title="Permission boundary"><dl className="dev-kv"><dt>Planning</dt><dd>Read-only proposal and provider generation</dd><dt>File / Git / shell / install / deployment</dt><dd>Trusted executor capability and explicit approval</dd><dt>Recovery deletion / reset / prune / force</dt><dd>No automatic actions; no destructive control exposed</dd><dt>Public deployment source</dt><dd>Never writable through a planning request</dd></dl>{state.permissions.decisions.map((decision) => <p key={decision.actionId}>{decision.at} · {decision.approved ? 'Approved' : 'Refused'} · {decision.reason}</p>)}</DevPanel> : null}
     {active === 'diagnostics' ? <DevPanel title="Measured diagnostics">{state.diagnostics.length ? state.diagnostics.map((item) => <p key={item.id}>{item.message}</p>) : <DevEmpty title="NOT RUN" body="No lint, typecheck or test diagnostics have been collected in this session." />}<Link href="/build/pipeline">Run available verification ↗</Link></DevPanel> : null}
+    </EngineeringWorkspace>
     </BuildStage>
   </div>;
 }
