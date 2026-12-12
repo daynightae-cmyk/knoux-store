@@ -88,18 +88,21 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
    belongs to the first line, not the middle of the wrapped block. */
 .dev-cinematic .dev-nav-link small{align-self:flex-start;margin-top:1px}
 @media(min-width:1025px) and (max-height:1040px){
-  /* 13 destinations plus brand and action must fit without hunting. The
-     project list and the fact sheet are secondary chrome: on a short host
-     they yield their height to the navigation instead of pushing the last
-     destination under the fold (or into a scroll the visitor never sees). */
+  /* All 14 destinations plus the brand and action fit on short desktop hosts.
+     Secondary project/fact chrome yields its height; link rows scale with the
+     viewport so the final destinations stay visible after a full-page OAuth return. */
   .dev-cinematic{padding-block:8px 10px}
-  .dev-cinematic .dev-sidebar{gap:12px}
+  .dev-cinematic .dev-sidebar{gap:8px;padding-block:8px}
   .dev-cinematic .dev-sidebar__projects,
   .dev-sidebar__facts{display:none}
-  .dev-cinematic .dev-sidebar nav{gap:4px}
-  .dev-cinematic .dev-nav-link{min-height:42px;padding:6px 10px}
-  .dev-cinematic .dev-sidebar__brand{padding-block:3px 8px}
-  .dev-cinematic .dev-sidebar__action{padding:8px 11px}
+  .dev-cinematic .dev-sidebar nav{gap:3px}
+  .dev-cinematic .dev-nav-link{
+    min-height:clamp(28px,calc((100dvh - 205px) / 14),42px);
+    padding:3px 9px;
+    line-height:1.15
+  }
+  .dev-cinematic .dev-sidebar__brand{padding-block:2px 5px}
+  .dev-cinematic .dev-sidebar__action{padding:6px 9px}
 }
 .dev-cinematic .dev-panel{background:transparent;border:0;border-radius:0;padding:24px 0;box-shadow:none}
 .dev-cinematic .dev-card{background:transparent;border:0;border-radius:0;box-shadow:none}
