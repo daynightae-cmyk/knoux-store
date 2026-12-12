@@ -37,7 +37,7 @@ test('landing places the canonical signature in an orbital composition and freez
 test('Engineering uses the wide left-title banner and a static held signature', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const banner = page.locator('.dev-engineering-banner');
-  const title = page.getByRole('heading', { name: 'Engineering Environment', level: 1 });
+  const title = page.getByRole('heading', { name: 'Engineering Workspace', level: 1 });
   const signature = banner.locator('[data-living-signature]');
 
   // `held` is a state signal, so the unmeasured environment stays muted with or
