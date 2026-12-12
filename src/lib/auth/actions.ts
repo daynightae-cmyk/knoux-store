@@ -6,6 +6,7 @@ import type { AuthError } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { getAuthCapabilities, type AuthProviderName } from '@/lib/auth/capabilities';
 import { resolveRedirect, trustedOrigins } from '@/lib/auth/redirect';
+import { authCallbackOrigin } from '@/lib/auth/callback-origin';
 import { type AuthFormState } from '@/lib/auth/state';
 import {
   hasErrors,
@@ -54,12 +55,10 @@ function friendlyAuthError(error: AuthError): string {
 
 async function requestOrigin(): Promise<string> {
   const requestHeaders = await headers();
-  const host = requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host');
-  if (!host) return 'https://knoux.store';
-  const proto =
-    requestHeaders.get('x-forwarded-proto') ??
-    (host.startsWith('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https');
-  return `${proto}://${host}`;
+  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'production' ? 'https://knoux.store' : undefined);
+  const fallback = configuredOrigin?.split(',')[0]?.trim() || 'http://localhost:3000';
+  const request = new Request(fallback, { headers: requestHeaders });
+  return authCallbackOrigin(request, configuredOrigin);
 }
 
 /**
