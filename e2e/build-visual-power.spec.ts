@@ -34,7 +34,9 @@ for (const [width, height] of viewports) {
     await expect(page.locator('.dev-sidebar')).toBeVisible();
 
     const links = page.locator('.dev-nav-link[href]');
-    await expect(links).toHaveCount(13);
+    // 14 numbered destinations: the 12 original Build surfaces, Proof Lab (13)
+    // and Settings (14).
+    await expect(links).toHaveCount(14);
     const heights = await links.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
     for (const value of heights) expect(value).toBeGreaterThanOrEqual(44);
 
@@ -58,7 +60,7 @@ test('providers keeps the same block geometry at 1366x768', async ({ page }, inf
   // The provider surface carries its own density overrides; the numbered
   // destinations must still be full-size blocks there, not shrunk chrome.
   const links = page.locator('.dev-nav-link[href]');
-  await expect(links).toHaveCount(13);
+  await expect(links).toHaveCount(14);
   const heights = await links.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
   for (const value of heights) expect(value).toBeGreaterThanOrEqual(44);
   expect(await page.locator('.dev-sidebar nav').evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
