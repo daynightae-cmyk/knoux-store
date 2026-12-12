@@ -1,38 +1,48 @@
 /**
  * Resolve the canonical browser-facing origin for this deployment.
  *
- * Vercel exposes a deployment-specific hostname for previews and a stable
- * custom-domain origin for production. Prefer those trusted platform values
- * over request headers, which are client-controlled and unsafe as redirect
- * authorities. Local development falls back to the actual request URL.
+ * Vercel exposes the branch URL and production URL as trusted platform
+ * metadata. Prefer the branch alias for previews (stable across deployments),
+ * then the per-deployment URL as a compatibility fallback. Production always
+ * uses the public custom domain. Request headers are never redirect authority.
  */
+function configuredHttpOrigin(value: string | undefined): string | undefined {
+  const candidate = value?.split(',')[0]?.trim();
+  if (!candidate) return undefined;
+
+  try {
+    const parsed = new URL(candidate.includes('://') ? candidate : `https://${candidate}`);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.origin : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function productionAuthOrigin(): string {
+  return (
+    configuredHttpOrigin(process.env.NEXT_PUBLIC_SITE_URL) ??
+    configuredHttpOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
+    'https://knoux.store'
+  );
+}
+
 export function configuredAuthOrigin(): string | undefined {
-  if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL) {
-    try {
-      return new URL(`https://${process.env.VERCEL_URL}`).origin;
-    } catch {
-      return undefined;
-    }
+  if (process.env.VERCEL_ENV === 'preview') {
+    return (
+      configuredHttpOrigin(process.env.VERCEL_BRANCH_URL) ??
+      configuredHttpOrigin(process.env.VERCEL_URL) ??
+      productionAuthOrigin()
+    );
   }
 
   if (process.env.VERCEL_ENV === 'production') {
-    const configured = process.env.NEXT_PUBLIC_SITE_URL?.split(',')[0]?.trim() || 'https://knoux.store';
-    try {
-      const parsed = new URL(configured);
-      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.origin : 'https://knoux.store';
-    } catch {
-      return 'https://knoux.store';
-    }
+    return productionAuthOrigin();
   }
 
-  const localSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.split(',')[0]?.trim();
-  if (localSiteUrl) {
-    try {
-      const parsed = new URL(localSiteUrl);
-      if (['localhost', '127.0.0.1', '::1'].includes(parsed.hostname.toLowerCase())) return parsed.origin;
-    } catch {
-      // Ignore malformed local development configuration.
-    }
+  const localSiteOrigin = configuredHttpOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+  if (localSiteOrigin) {
+    const hostname = new URL(localSiteOrigin).hostname.toLowerCase();
+    if (['localhost', '127.0.0.1', '::1'].includes(hostname)) return localSiteOrigin;
   }
 
   return undefined;
@@ -45,12 +55,8 @@ export function configuredAuthOrigin(): string | undefined {
  */
 export function authCallbackOrigin(request: Request, configuredOrigin?: string): string {
   if (configuredOrigin) {
-    try {
-      const parsed = new URL(configuredOrigin);
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.origin;
-    } catch {
-      // Fall through to the request's own origin if optional config is invalid.
-    }
+    const parsedOrigin = configuredHttpOrigin(configuredOrigin);
+    if (parsedOrigin) return parsedOrigin;
   }
 
   return new URL(request.url).origin;

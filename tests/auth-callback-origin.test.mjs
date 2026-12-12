@@ -20,10 +20,12 @@ function withEnv(values, run) {
   }
 }
 
-test('Vercel preview OAuth uses the deployment hostname, never forwarded request headers', () => {
+test('Vercel preview OAuth uses the stable branch hostname before the protected deployment hostname', () => {
   withEnv({
     VERCEL_ENV: 'preview',
-    VERCEL_URL: 'knoux-store-git-fix-auth.vercel.app',
+    VERCEL_BRANCH_URL: 'knoux-store-git-fix-auth-callback-public-origin-vv-f7a2799f.vercel.app',
+    VERCEL_URL: 'knoux-store-9iyz9ba55-vv-f7a2799f.vercel.app',
+    VERCEL_PROJECT_PRODUCTION_URL: 'knoux.store',
     NEXT_PUBLIC_SITE_URL: 'https://knoux.store',
   }, () => {
     const request = new Request('http://localhost:3000/auth/callback?code=proof', {
@@ -35,9 +37,33 @@ test('Vercel preview OAuth uses the deployment hostname, never forwarded request
     });
     const origin = configuredAuthOrigin();
 
-    assert.equal(origin, 'https://knoux-store-git-fix-auth.vercel.app');
+    assert.equal(origin, 'https://knoux-store-git-fix-auth-callback-public-origin-vv-f7a2799f.vercel.app');
     assert.equal(authCallbackOrigin(request, origin), origin);
     assert.equal(authCallbackUrl(request, '/build/proof-lab', origin).href, origin + '/build/proof-lab');
+  });
+});
+
+test('Vercel preview falls back to the deployment hostname when no branch alias is exposed', () => {
+  withEnv({
+    VERCEL_ENV: 'preview',
+    VERCEL_BRANCH_URL: undefined,
+    VERCEL_URL: 'knoux-store-preview.vercel.app',
+    VERCEL_PROJECT_PRODUCTION_URL: 'knoux.store',
+    NEXT_PUBLIC_SITE_URL: 'https://knoux.store',
+  }, () => {
+    assert.equal(configuredAuthOrigin(), 'https://knoux-store-preview.vercel.app');
+  });
+});
+
+test('Vercel preview falls back to the canonical production domain instead of localhost', () => {
+  withEnv({
+    VERCEL_ENV: 'preview',
+    VERCEL_BRANCH_URL: undefined,
+    VERCEL_URL: undefined,
+    VERCEL_PROJECT_PRODUCTION_URL: 'knoux.store',
+    NEXT_PUBLIC_SITE_URL: undefined,
+  }, () => {
+    assert.equal(configuredAuthOrigin(), 'https://knoux.store');
   });
 });
 
@@ -45,16 +71,32 @@ test('Vercel production OAuth uses the canonical custom domain', () => {
   withEnv({
     VERCEL_ENV: 'production',
     VERCEL_URL: 'knoux-store-deployment.vercel.app',
+    VERCEL_BRANCH_URL: 'knoux-store-git-main.vercel.app',
+    VERCEL_PROJECT_PRODUCTION_URL: 'knoux-store.vercel.app',
     NEXT_PUBLIC_SITE_URL: 'https://knoux.store',
   }, () => {
     assert.equal(configuredAuthOrigin(), 'https://knoux.store');
   });
 });
 
-test('Vercel production falls back to the canonical KNOUX domain when no site URL is configured', () => {
+test('Vercel production uses the Vercel production domain when no site URL is configured', () => {
   withEnv({
     VERCEL_ENV: 'production',
     VERCEL_URL: 'knoux-store-deployment.vercel.app',
+    VERCEL_BRANCH_URL: 'knoux-store-git-main.vercel.app',
+    VERCEL_PROJECT_PRODUCTION_URL: 'knoux.store',
+    NEXT_PUBLIC_SITE_URL: undefined,
+  }, () => {
+    assert.equal(configuredAuthOrigin(), 'https://knoux.store');
+  });
+});
+
+test('Vercel production falls back to the canonical KNOUX domain when no Vercel URL is configured', () => {
+  withEnv({
+    VERCEL_ENV: 'production',
+    VERCEL_URL: undefined,
+    VERCEL_BRANCH_URL: undefined,
+    VERCEL_PROJECT_PRODUCTION_URL: undefined,
     NEXT_PUBLIC_SITE_URL: undefined,
   }, () => {
     assert.equal(configuredAuthOrigin(), 'https://knoux.store');
@@ -62,7 +104,13 @@ test('Vercel production falls back to the canonical KNOUX domain when no site UR
 });
 
 test('local development uses the local request origin and ignores forwarded host headers', () => {
-  withEnv({ VERCEL_ENV: undefined, VERCEL_URL: undefined, NEXT_PUBLIC_SITE_URL: undefined }, () => {
+  withEnv({
+    VERCEL_ENV: undefined,
+    VERCEL_URL: undefined,
+    VERCEL_BRANCH_URL: undefined,
+    VERCEL_PROJECT_PRODUCTION_URL: undefined,
+    NEXT_PUBLIC_SITE_URL: undefined,
+  }, () => {
     const request = new Request('http://localhost:3001/auth/callback?code=proof', {
       headers: { 'x-forwarded-host': 'attacker.example', 'x-forwarded-proto': 'https' },
     });
@@ -74,7 +122,13 @@ test('local development uses the local request origin and ignores forwarded host
 });
 
 test('a configured local site URL is respected in local development', () => {
-  withEnv({ VERCEL_ENV: undefined, VERCEL_URL: undefined, NEXT_PUBLIC_SITE_URL: 'http://localhost:3001' }, () => {
+  withEnv({
+    VERCEL_ENV: undefined,
+    VERCEL_URL: undefined,
+    VERCEL_BRANCH_URL: undefined,
+    VERCEL_PROJECT_PRODUCTION_URL: undefined,
+    NEXT_PUBLIC_SITE_URL: 'http://localhost:3001',
+  }, () => {
     assert.equal(configuredAuthOrigin(), 'http://localhost:3001');
   });
 });
