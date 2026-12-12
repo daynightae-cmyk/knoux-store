@@ -106,7 +106,13 @@ export function ProviderProfileView({
     setAuthMode(existing?.auth.mode ?? definition?.authModes[0] ?? 'API_KEY');
     setCredentialId(existing && 'credentialId' in existing.auth ? existing.auth.credentialId ?? '' : '');
     setReference(existing ? ('variable' in existing.auth ? existing.auth.variable : 'profileName' in existing.auth ? existing.auth.profileName : 'endpoint' in existing.auth ? existing.auth.endpoint : '') : (definition?.authModes[0] === 'ENV_REFERENCE' ? definition.environmentNames[0] ?? '' : ''));
-    requestAnimationFrame(() => { dialog.current?.showModal(); profileNameInput.current?.focus(); });
+    restoreFocus.current = false;
+    // The dialog element is always mounted, so it opens on the click itself.
+    // Deferring showModal() to an animation frame let an immediate Escape land
+    // before the dialog existed, which left it open with the key unconsumed.
+    const el = dialog.current;
+    if (el && !el.open) el.showModal();
+    requestAnimationFrame(() => profileNameInput.current?.focus());
   }
 
   function closeWizard() {
@@ -585,13 +591,14 @@ export function ProviderProfileView({
         onClose={() => {
           setEditProfile(null);
           restoreFocus.current = true;
-          requestAnimationFrame(() => {
-            const el = opener.current;
-            if (el?.isConnected && !el.disabled) {
-              el.focus();
-              restoreFocus.current = false;
-            }
-          });
+          // Closing without a command (Escape, Close) never changes api.busy,
+          // so focus is restored here and the busy effect stays a fallback for
+          // closes that happen while a command is still settling.
+          const el = opener.current;
+          if (el?.isConnected && !el.disabled) {
+            el.focus();
+            restoreFocus.current = false;
+          }
         }}
         aria-labelledby="provider-profile-title"
       >

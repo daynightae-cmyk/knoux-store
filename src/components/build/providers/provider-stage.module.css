@@ -34,6 +34,15 @@
 :global(.dev-shell__stage):has(.root) {
   background: #07050e;
 }
+/* On a short host the platform shell compresses the numbered rail to 42px.
+   The providers surface keeps every destination a full-size 44px block by
+   reclaiming the gap instead, so the whole rail still fits without a scroll. */
+:global(.dev-cinematic):has(.root) :global(.dev-sidebar nav) {
+  gap: 2px;
+}
+:global(.dev-cinematic):has(.root) :global(.dev-nav-link) {
+  min-height: 44px;
+}
 
 .message {
   margin: 8px 0 0;
