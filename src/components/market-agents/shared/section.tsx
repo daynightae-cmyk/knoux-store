@@ -21,7 +21,7 @@ const AGENT_TABS: { href: string; label: string; icon: MgIconName; key: string }
  * right. Both Market and Agents are siblings inside the Build workspace, so the
  * workspace rail keeps its state and these tabs only move within the section.
  */
-export function SectionMasthead({ area, active }: { area: 'market' | 'agents'; active: string }) {
+export function SectionMasthead({ area, active }: Readonly<{ area: 'market' | 'agents'; active: string }>) {
   const tabs = area === 'market' ? MARKET_TABS : AGENT_TABS;
   return (
     <header className={styles.masthead}>

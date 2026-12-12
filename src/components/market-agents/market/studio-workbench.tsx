@@ -31,7 +31,7 @@ export type StudioTemplate = {
  * says why. The selection is local state, so keyboard users get the same
  * feedback as pointer users.
  */
-export function StudioWorkbench({ templates, mode }: { templates: StudioTemplate[]; mode: 'studio' | 'remix' }) {
+export function StudioWorkbench({ templates, mode }: Readonly<{ templates: StudioTemplate[]; mode: 'studio' | 'remix' }>) {
   const [selectedSlug, setSelectedSlug] = useState(templates[0]?.slug ?? '');
   const selected = useMemo(() => templates.find((template) => template.slug === selectedSlug) ?? templates[0], [templates, selectedSlug]);
 

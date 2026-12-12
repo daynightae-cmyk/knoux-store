@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
-import { Artwork, monogram } from '@/components/market-agents/shared/artwork';
+import { TemplateCard } from '@/components/market-agents/shared/cards';
+import { SectionHero } from '@/components/market-agents/shared/hero';
 import { MgIcon, type MgIconName } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
-import { asset, catalog, templateAsset } from '@/lib/market-agents/catalog';
+import { asset, catalog, categoryAsset, templateAsset } from '@/lib/market-agents/catalog';
 
 export const metadata: Metadata = {
   title: 'KNOUX Market — create, discover, build',
@@ -23,7 +24,6 @@ const CATEGORY_ICONS: Record<string, MgIconName> = {
 };
 
 export default function MarketHomePage() {
-  const hero = asset('market-hero');
   const featured = catalog.templates.slice(0, 4);
   const categories = catalog.categories.map((category) => ({
     ...category,
@@ -34,29 +34,25 @@ export default function MarketHomePage() {
     <div className={styles.route}>
       <SectionMasthead area="market" active="home" />
 
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <span className={styles.heroKicker}><i aria-hidden="true" />KNOUX MARKET</span>
-          <h1 className={styles.heroTitle}>Create. Discover.<br /><em>Build something extraordinary.</em></h1>
-          <p className={styles.heroLede}>
-            The first-party registry, opened as a working surface: eighteen real template records with their
-            technologies, licences, remix rights and customisation slots — the manifest, not a marketing page.
-          </p>
-          <ul className={styles.heroStats}>
-            <li><strong>{catalog.templates.length}</strong><span>templates</span></li>
-            <li><strong>{catalog.categories.length}</strong><span>categories</span></li>
-            <li><strong>{catalog.agents.length}</strong><span>agents</span></li>
-            <li><strong>{catalog.workflows.length}</strong><span>workflows</span></li>
-          </ul>
-          <div className={styles.heroActions}>
+      <SectionHero
+        kicker="KNOUX MARKET"
+        title={<>Create. Discover.<br /><em>Build something extraordinary.</em></>}
+        lede="The first-party registry, opened as a working surface: eighteen real template records with their technologies, licences, remix rights and customisation slots — the manifest, not a marketing page."
+        stats={[
+          { label: 'templates', value: catalog.templates.length },
+          { label: 'categories', value: catalog.categories.length },
+          { label: 'agents', value: catalog.agents.length },
+          { label: 'workflows', value: catalog.workflows.length },
+        ]}
+        actions={
+          <>
             <Link className={styles.button} href="/build/market/catalog"><MgIcon name="compass" size={16} /> Explore the catalogue</Link>
             <Link className={`${styles.button} ${styles.buttonGhost}`} href="/build/market/remix"><MgIcon name="move" size={16} /> Remix Lab</Link>
-          </div>
-        </div>
-        <div className={styles.heroArtWrap}>
-          {hero ? <Image src={hero.path} alt={hero.alt} width={hero.width} height={hero.height} priority sizes="(max-width: 980px) 92vw, 42vw" /> : null}
-        </div>
-      </section>
+          </>
+        }
+        art={asset('market-hero')}
+        alt="A crystalline marketplace of translucent glass structures orbiting inside a violet nebula"
+      />
 
       <section className={styles.sectionHead}>
         <div>
@@ -67,18 +63,22 @@ export default function MarketHomePage() {
       </section>
 
       <div className={styles.categoryRow}>
-        {categories.map((category) => (
+        {categories.map((category) => {
+          const art = categoryAsset(category.slug);
+          return (
           <Link
             key={category.id}
             href={`/build/market/catalog?category=${category.slug}`}
             className={styles.categoryTile}
             data-active={category.featured ? 'true' : undefined}
           >
+            {art ? <Image src={art.path} alt="" width={art.width ?? 800} height={art.height ?? 597} sizes="140px" /> : null}
             <i aria-hidden="true"><MgIcon name={CATEGORY_ICONS[category.slug] ?? 'shapes'} size={18} /></i>
             <strong>{category.name}</strong>
             <span>{category.count} packages</span>
           </Link>
-        ))}
+          );
+        })}
       </div>
 
       <section className={styles.sectionHead}>
@@ -90,30 +90,18 @@ export default function MarketHomePage() {
       </section>
 
       <div className={styles.row}>
-        {featured.map((template) => {
-          const art = templateAsset(template.slug);
-          return (
-            <article key={template.slug} className={styles.card}>
-              <div className={styles.cardArt}>
-                <Artwork asset={art} monogram={monogram(template.name)} label={template.category} icon="layout" />
-              </div>
-              <div className={styles.cardBody}>
-                <div className={styles.cardTop}>
-                  <span className={styles.cardKicker}>{template.category}</span>
-                  <span className={styles.tag}>v{template.version}</span>
-                </div>
-                <h3 className={styles.cardTitle}>{template.name}</h3>
-                <p className={styles.cardText}>{template.technologies.slice(0, 4).join(' · ') || 'No technology list recorded.'}</p>
-                <div className={styles.cardFoot}>
-                  <span className={styles.cardMeta}>{template.license}</span>
-                  <Link className={styles.cardLink} href={`/build/market/templates/${template.slug}`}>
-                    View details <MgIcon name="arrow" size={12} />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+        {featured.map((template) => (
+          <TemplateCard
+            key={template.slug}
+            slug={template.slug}
+            name={template.name}
+            category={template.category}
+            version={template.version}
+            technologies={template.technologies}
+            meta={template.license}
+            art={templateAsset(template.slug)}
+          />
+        ))}
       </div>
 
       <div className={styles.promos}>

@@ -191,7 +191,6 @@
   font-weight: 500;
   letter-spacing: .03em;
   cursor: pointer;
-  transition: border-color .18s ease, transform .18s ease, background .18s ease;
 }
 .button:hover { border-color: rgba(253, 230, 138, .85); transform: translateY(-1px); background: linear-gradient(180deg, rgba(104, 71, 10, .9), rgba(52, 33, 5, .9)); }
 .button:focus-visible { outline: 2px solid var(--mg-gold); outline-offset: 3px; }
@@ -235,6 +234,9 @@
   gap: 10px;
 }
 .categoryTile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -244,10 +246,10 @@
   border-radius: 14px;
   background: var(--mg-glass-soft);
   text-align: center;
-  transition: transform .18s ease, border-color .18s ease;
 }
 .categoryTile:hover { transform: translateY(-2px); border-color: rgba(251, 191, 36, .45); }
 .categoryTile:focus-visible { outline: 2px solid var(--mg-gold); outline-offset: 2px; }
+.categoryTile img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
 .categoryTile i {
   display: grid;
   place-items: center;
@@ -288,7 +290,6 @@
   border-radius: 16px;
   background: var(--mg-glass);
   overflow: hidden;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .card:hover { transform: translateY(-3px); border-color: rgba(196, 164, 255, .45); box-shadow: 0 20px 44px rgba(3, 2, 9, .5); }
 .card:focus-within { border-color: rgba(251, 191, 36, .55); }
@@ -645,4 +646,13 @@
 }
 @media (max-width: 700px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+
+/* Motion here is decorative: hover lift and colour blending run only when the
+   visitor has not asked the system to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .button, .card, .categoryTile, .sectionTabs a, .editorItem, .chip { transition: border-color .18s ease, transform .18s ease, background .18s ease; }
 }

@@ -3,9 +3,18 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { Artwork, monogram } from '@/components/market-agents/shared/artwork';
+import { TemplateCard } from '@/components/market-agents/shared/cards';
 import { MgIcon } from '@/components/market-agents/shared/icons';
 import { catalog, relatedTemplates, templateAsset, templateBySlug } from '@/lib/market-agents/catalog';
 import type { MarketAsset } from '@/lib/market-agents/types';
+
+function frameworkLabel(entry: { name: string; minVersion?: string }): string {
+  return entry.minVersion ? `${entry.name} ≥ ${entry.minVersion}` : entry.name;
+}
+
+function compatibilityLabel(template: NonNullable<ReturnType<typeof templateBySlug>>): string {
+  return (template.compatibility?.frameworks ?? []).map(frameworkLabel).join(', ');
+}
 
 const RIGHTS: { key: string; label: string }[] = [
   { key: 'personalUse', label: 'Personal use' },
@@ -20,7 +29,7 @@ const RIGHTS: { key: string; label: string }[] = [
   { key: 'aiAssistedModification', label: 'AI-assisted modification' },
 ];
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Readonly<{ params: Promise<{ slug: string }> }>): Promise<Metadata> {
   const { slug } = await params;
   const template = templateBySlug(slug);
   if (!template) return { title: 'Template not found — KNOUX Market' };
@@ -34,7 +43,7 @@ export function generateStaticParams() {
   return catalog.templates.map((template) => ({ slug: template.slug }));
 }
 
-export default async function TemplateDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function TemplateDetailPage({ params }: Readonly<{ params: Promise<{ slug: string }> }>) {
   const { slug } = await params;
   const template = templateBySlug(slug);
   if (!template) notFound();
@@ -82,7 +91,7 @@ export default async function TemplateDetailPage({ params }: { params: Promise<{
             </div>
             <div className={styles.specList}>
               <div><dt>Frameworks</dt><dd>{template.frameworks.join(', ') || 'Not declared'}</dd></div>
-              <div><dt>Compatibility</dt><dd>{template.compatibility?.frameworks.map((entry) => `${entry.name}${entry.minVersion ? ` ≥ ${entry.minVersion}` : ''}`).join(', ') || 'Not declared'}</dd></div>
+              <div><dt>Compatibility</dt><dd>{compatibilityLabel(template) || 'Not declared'}</dd></div>
               <div><dt>Entry point</dt><dd>{template.entryPoint ?? 'Not declared'}</dd></div>
               <div><dt>Runtime</dt><dd>{template.targetRuntime ?? 'Not declared'}</dd></div>
               <div><dt>Requirements</dt><dd>{Object.entries(template.requirements ?? {}).map(([key, value]) => `${key} ${value}`).join(' · ') || 'Not declared'}</dd></div>
@@ -156,19 +165,16 @@ export default async function TemplateDetailPage({ params }: { params: Promise<{
           </section>
           <div className={styles.rowThree}>
             {related.map((entry) => (
-              <article key={entry.slug} className={styles.card}>
-                <div className={styles.cardArt}>
-                  <Artwork asset={templateAsset(entry.slug)} monogram={monogram(entry.name)} label={entry.category} icon="layout" />
-                </div>
-                <div className={styles.cardBody}>
-                  <h3 className={styles.cardTitle}>{entry.name}</h3>
-                  <p className={styles.cardText}>{entry.technologies.slice(0, 3).join(' · ')}</p>
-                  <div className={styles.cardFoot}>
-                    <span className={styles.cardMeta}>v{entry.version}</span>
-                    <Link className={styles.cardLink} href={`/build/market/templates/${entry.slug}`}>Open <MgIcon name="arrow" size={12} /></Link>
-                  </div>
-                </div>
-              </article>
+              <TemplateCard
+                key={entry.slug}
+                slug={entry.slug}
+                name={entry.name}
+                category={entry.category}
+                version={entry.version}
+                technologies={entry.technologies}
+                meta={entry.license}
+                art={templateAsset(entry.slug)}
+              />
             ))}
           </div>
         </>

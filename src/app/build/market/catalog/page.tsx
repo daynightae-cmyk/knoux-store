@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: 'Search and filter the KNOUX first-party template registry by category, technology and framework.',
 };
 
-export default async function MarketCatalogPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+export default async function MarketCatalogPage({ searchParams }: Readonly<{ searchParams: Promise<{ category?: string }> }>) {
   const { category } = await searchParams;
 
   const cards: TemplateCardData[] = catalog.templates.map((template) => ({

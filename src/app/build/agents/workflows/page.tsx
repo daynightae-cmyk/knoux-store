@@ -45,7 +45,9 @@ export default function AgentWorkflowsPage() {
       </section>
 
       <div style={{ display: 'grid', gap: 'clamp(12px, 1.4vw, 18px)' }}>
-        {catalog.workflows.map((workflow) => (
+        {catalog.workflows.map((workflow) => {
+          const rows = levels(workflow);
+          return (
           <section key={workflow.slug} className={styles.panel}>
             <div className={styles.panelHead}>
               <MgIcon name="workflow" size={16} />
@@ -55,8 +57,8 @@ export default function AgentWorkflowsPage() {
             <p className={styles.note}>{workflow.description}</p>
 
             <div className={styles.graph}>
-              {levels(workflow).map((row, index) => (
-                <div key={index} className={styles.graphRow}>
+              {rows.map((row) => (
+                <div key={row.map((node) => node.id).join('-')} className={styles.graphRow}>
                   {row.map((node, position) => (
                     <span key={node.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       <span className={styles.node} data-gate={node.approvalRequired ? 'true' : undefined}>
@@ -66,7 +68,7 @@ export default function AgentWorkflowsPage() {
                       {position < row.length - 1 ? <span className={styles.arrow} aria-hidden="true">→</span> : null}
                     </span>
                   ))}
-                  {index < levels(workflow).length - 1 ? <span className={styles.arrow} aria-hidden="true">↓</span> : null}
+                  {row !== rows[rows.length - 1] ? <span className={styles.arrow} aria-hidden="true">↓</span> : null}
                 </div>
               ))}
             </div>
@@ -82,7 +84,8 @@ export default function AgentWorkflowsPage() {
               ))}
             </div>
           </section>
-        ))}
+          );
+        })}
       </div>
 
       <div className={styles.panel}>

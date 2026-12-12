@@ -6,7 +6,7 @@ import { Artwork, monogram } from '@/components/market-agents/shared/artwork';
 import { MgIcon } from '@/components/market-agents/shared/icons';
 import { agentAsset, agentBySlug, catalog, workflowsForAgent } from '@/lib/market-agents/catalog';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Readonly<{ params: Promise<{ slug: string }> }>): Promise<Metadata> {
   const { slug } = await params;
   const agent = agentBySlug(slug);
   if (!agent) return { title: 'Agent not found — KNOUX Agents' };
@@ -17,7 +17,7 @@ export function generateStaticParams() {
   return catalog.agents.map((agent) => ({ slug: agent.slug }));
 }
 
-export default async function AgentProfilePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function AgentProfilePage({ params }: Readonly<{ params: Promise<{ slug: string }> }>) {
   const { slug } = await params;
   const agent = agentBySlug(slug);
   if (!agent) notFound();

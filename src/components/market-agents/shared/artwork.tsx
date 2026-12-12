@@ -19,7 +19,7 @@ export function Artwork({
   className,
   sizes = '(max-width: 760px) 90vw, 320px',
   priority = false,
-}: {
+}: Readonly<{
   asset: MarketAsset | null;
   monogram: string;
   label: string;
@@ -27,7 +27,7 @@ export function Artwork({
   className?: string;
   sizes?: string;
   priority?: boolean;
-}) {
+}>) {
   if (asset) {
     return (
       <Image

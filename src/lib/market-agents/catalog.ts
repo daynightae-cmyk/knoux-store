@@ -151,13 +151,3 @@ export function templateAsset(slug: string): MarketAsset | null {
 export function agentAsset(slug: string): MarketAsset | null {
   return assetsById.get(`agent-${slug}`) ?? null;
 }
-
-export function assetCoverage() {
-  const templatesWithArt = templates.filter((template) => templateAsset(template.slug)).length;
-  const agentsWithArt = agents.filter((entry) => agentAsset(entry.slug)).length;
-  return {
-    templates: { withArt: templatesWithArt, total: templates.length },
-    agents: { withArt: agentsWithArt, total: agents.length },
-    categories: { withArt: categories.filter((entry) => categoryAsset(entry.slug)).length, total: categories.length },
-  };
-}

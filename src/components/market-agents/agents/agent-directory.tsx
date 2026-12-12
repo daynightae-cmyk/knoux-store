@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { MarketAsset } from '@/lib/market-agents/types';
 import styles from '../market-agents.module.css';
-import { Artwork, monogram } from '../shared/artwork';
+import { AgentCard } from '../shared/cards';
 import { MgIcon } from '../shared/icons';
 
 export type AgentCardData = {
@@ -21,7 +20,14 @@ export type AgentCardData = {
   art: MarketAsset | null;
 };
 
-export function AgentDirectory({ agents, roles }: { agents: AgentCardData[]; roles: { id: string; label: string; count: number }[] }) {
+export type AgentRoleOption = { readonly id: string; readonly label: string; readonly count: number };
+
+export type AgentDirectoryProps = {
+  readonly agents: readonly AgentCardData[];
+  readonly roles: readonly AgentRoleOption[];
+};
+
+export function AgentDirectory({ agents, roles }: AgentDirectoryProps) {
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('all');
 
@@ -49,7 +55,8 @@ export function AgentDirectory({ agents, roles }: { agents: AgentCardData[]; rol
         </label>
       </div>
 
-      <div className={styles.chips} role="group" aria-label="Filter by role">
+      <fieldset className={styles.chips} style={{ border: 0, margin: 0, padding: 0 }}>
+        <legend className={styles.visuallyHidden}>Filter by role</legend>
         <button type="button" className={styles.chip} aria-pressed={role === 'all'} onClick={() => setRole('all')}>
           All roles · {agents.length}
         </button>
@@ -58,7 +65,7 @@ export function AgentDirectory({ agents, roles }: { agents: AgentCardData[]; rol
             {entry.label} · {entry.count}
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <p className={styles.resultLine} aria-live="polite">
         <b>{visible.length}</b> of {agents.length} registered agents
@@ -67,31 +74,17 @@ export function AgentDirectory({ agents, roles }: { agents: AgentCardData[]; rol
       {visible.length ? (
         <div className={styles.grid}>
           {visible.map((agent) => (
-            <article key={agent.slug} className={`${styles.card} ${styles.agentCard}`}>
-              <div className={`${styles.cardArt} ${styles.agentArt}`}>
-                <Artwork asset={agent.art} monogram={monogram(agent.displayName)} label={agent.roleLabel} icon="bot" />
-              </div>
-              <div className={styles.cardBody}>
-                <div className={styles.cardTop}>
-                  <span className={styles.agentRole}>{agent.roleLabel}</span>
-                  <span className={styles.tag}>v{agent.version}</span>
-                </div>
-                <h3 className={styles.cardTitle}>{agent.displayName}</h3>
-                <p className={styles.cardText}>{agent.summary}</p>
-                <div className={styles.tags}>
-                  {agent.capabilities.slice(0, 3).map((capability) => (
-                    <span key={capability} className={styles.tag}>{capability.replaceAll('_', ' ')}</span>
-                  ))}
-                  {agent.capabilities.length > 3 ? <span className={styles.tag}>+{agent.capabilities.length - 3}</span> : null}
-                </div>
-                <div className={styles.cardFoot}>
-                  <span className={styles.cardMeta}>{agent.providerRequired ? 'Provider required' : 'No provider'}</span>
-                  <Link className={styles.cardLink} href={`/build/agents/${agent.slug}`}>
-                    Profile <MgIcon name="arrow" size={13} />
-                  </Link>
-                </div>
-              </div>
-            </article>
+            <AgentCard
+              key={agent.slug}
+              slug={agent.slug}
+              displayName={agent.displayName}
+              roleLabel={agent.roleLabel}
+              version={agent.version}
+              summary={agent.summary}
+              capabilities={agent.capabilities}
+              providerRequired={agent.providerRequired}
+              art={agent.art}
+            />
           ))}
         </div>
       ) : (

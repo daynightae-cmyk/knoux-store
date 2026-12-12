@@ -1,10 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { MarketAsset } from '@/lib/market-agents/types';
 import styles from '../market-agents.module.css';
-import { Artwork, monogram } from '../shared/artwork';
+import { TemplateCard } from '../shared/cards';
 import { MgIcon } from '../shared/icons';
 
 export type TemplateCardData = {
@@ -21,17 +20,24 @@ export type TemplateCardData = {
   art: MarketAsset | null;
 };
 
-export type CategoryOption = { slug: string; name: string; count: number };
+export type CategoryOption = { readonly slug: string; readonly name: string; readonly count: number };
+
+export type CatalogBrowserProps = {
+  readonly items: readonly TemplateCardData[];
+  readonly categories: readonly CategoryOption[];
+  readonly initialCategory?: string;
+};
 
 /**
  * Catalogue browser.
  *
  * Filtering runs on the already-validated registry that the server rendered, so
- * a search is instant and never invents a result. The URL stays on the catalogue
- * route: each card is a real link, and the toolbar is a plain form of buttons so
- * keyboard and screen-reader users get the same state a pointer user sees.
+ * a search is instant and never invents a result. The toolbar is a real form of
+ * pressed-states (a fieldset of buttons) rather than an ARIA `group`, and each
+ * card is a real link, so keyboard and screen-reader users get the same state a
+ * pointer user sees.
  */
-export function CatalogBrowser({ items, categories, initialCategory = 'all' }: { items: TemplateCardData[]; categories: CategoryOption[]; initialCategory?: string }) {
+export function CatalogBrowser({ items, categories, initialCategory = 'all' }: CatalogBrowserProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(initialCategory || 'all');
   const [sort, setSort] = useState('name');
@@ -65,7 +71,10 @@ export function CatalogBrowser({ items, categories, initialCategory = 'all' }: {
         </select>
       </div>
 
-      <div className={styles.chips} role="group" aria-label="Filter by category">
+      <fieldset className={styles.chips} style={{ border: 0, margin: 0, padding: 0 }}>
+        <legend className={styles.visuallyHidden}>
+          Filter by category
+        </legend>
         <button type="button" className={styles.chip} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
           All · {items.length}
         </button>
@@ -80,7 +89,7 @@ export function CatalogBrowser({ items, categories, initialCategory = 'all' }: {
             {entry.name} · {entry.count}
           </button>
         ))}
-      </div>
+      </fieldset>
 
       <p className={styles.resultLine} aria-live="polite">
         <b>{visible.length}</b> of {items.length} first-party templates
@@ -89,33 +98,16 @@ export function CatalogBrowser({ items, categories, initialCategory = 'all' }: {
       {visible.length ? (
         <div className={styles.grid}>
           {visible.map((item) => (
-            <article key={item.slug} className={styles.card}>
-              <div className={styles.cardArt}>
-                <Artwork asset={item.art} monogram={monogram(item.name)} label={item.category} icon="layout" />
-              </div>
-              <div className={styles.cardBody}>
-                <div className={styles.cardTop}>
-                  <span className={styles.cardKicker}>{item.category}</span>
-                  <span className={styles.tag}>v{item.version}</span>
-                </div>
-                <h3 className={styles.cardTitle}>{item.name}</h3>
-                <p className={styles.cardText}>
-                  {item.technologies.length ? item.technologies.join(' · ') : 'No technology list recorded in the manifest.'}
-                </p>
-                <div className={styles.tags}>
-                  {item.frameworks.map((framework) => (
-                    <span key={framework} className={styles.tag}>{framework}</span>
-                  ))}
-                  <span className={styles.tag}>{item.license}</span>
-                </div>
-                <div className={styles.cardFoot}>
-                  <span className={styles.cardMeta}>{item.registryStatus}</span>
-                  <Link className={styles.cardLink} href={`/build/market/templates/${item.slug}`}>
-                    Open <MgIcon name="arrow" size={13} />
-                  </Link>
-                </div>
-              </div>
-            </article>
+            <TemplateCard
+              key={item.slug}
+              slug={item.slug}
+              name={item.name}
+              category={item.category}
+              version={item.version}
+              technologies={item.technologies}
+              meta={item.license}
+              art={item.art}
+            />
           ))}
         </div>
       ) : (
