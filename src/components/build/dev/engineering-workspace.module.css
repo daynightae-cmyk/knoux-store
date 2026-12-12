@@ -4,8 +4,59 @@
  * rendered here comes from the existing Engineering engine.
  */
 
+/* The Engineering field fills the whole page column.
+ *
+ * Owner directive: the section is the page content, not an inset card, and it
+ * must not paint its own background. The shell already renders the approved
+ * lit sky (the engineering figure, its constellations and the glow) behind the
+ * content; a second opaque sky/nebula/star layer inside the stage hid exactly
+ * that. So: route and stage go full-bleed and transparent, the duplicate
+ * atmosphere layer is not displayed, and only the real content is painted.
+ */
+:global(.dev-cinematic) :global(.dev-route):has(.workspace) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+:global(.dev-cinematic) :global(.dev-shell__content):has(.workspace) {
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(10px, 1vw, 20px) 0;
+  overflow: auto;
+}
+
 :global(.knoux-stage[data-stage='engineering']):has(.workspace) {
   grid-template-rows: auto auto minmax(0, 1fr);
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(6px, 1vh, 14px) 0 clamp(6px, .9vh, 12px);
+  gap: clamp(6px, .9vh, 12px);
+  overflow: hidden;
+  border-bottom: 0;
+  aspect-ratio: auto;
+  background: none;
+}
+
+/* The removed layer: stage sky, nebula, star field, orbital rings and limb, plus
+   the banner's own star gradient. The shell's field stays visible instead. */
+:global(.knoux-stage[data-stage='engineering']):has(.workspace) :global(.knoux-stage__atmosphere),
+:global(.knoux-stage[data-stage='engineering']):has(.workspace)::before {
+  display: none;
+}
+
+@media (min-width: 1001px) {
+  :global(.dev-cinematic) :global(.dev-shell__content):has(.workspace) { overflow: hidden; }
 }
 
 :global(.knoux-stage[data-stage='engineering']):has(.workspace) :global(.knoux-stage__title) {
@@ -37,6 +88,7 @@
   grid-auto-rows: minmax(0, 1fr);
   align-content: stretch;
   min-height: 0;
+  overflow: hidden;
 }
 
 /* The global rail keeps its violet body; only the Engineering route wears the
@@ -62,10 +114,10 @@
   --muted: #b9a7d6;
   --dim: #9a8cb8;
   --line: rgba(196, 164, 255, .22);
-  --panel: linear-gradient(160deg, rgba(26, 16, 46, .92), rgba(10, 7, 20, .96) 72%);
+  --panel: linear-gradient(158deg, rgba(32, 21, 56, .66), rgba(11, 7, 22, .76) 74%);
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
-  gap: clamp(8px, 1vh, 12px);
+  gap: clamp(10px, 1.25vh, 16px);
   min-height: 0;
   height: 100%;
   color: var(--ink);
@@ -133,7 +185,7 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
   margin: 0;
-  padding: clamp(6px, .8vh, 10px) clamp(10px, 1.2vw, 18px);
+  padding: clamp(8px, 1vh, 12px) clamp(12px, 1.3vw, 20px);
   list-style: none;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -154,8 +206,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 1px solid rgba(196, 164, 255, .35);
   background: rgba(24, 15, 42, .8);
@@ -188,8 +240,8 @@
 /* ---- main grid ------------------------------------------------------------ */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(216px, .58fr);
-  gap: clamp(8px, .9vw, 12px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(232px, .62fr);
+  gap: clamp(10px, 1vw, 16px);
   min-height: 0;
 }
 
@@ -198,15 +250,17 @@
 .intelligence {
   min-height: 0;
   min-width: 0;
-  border: 1px solid rgba(168, 132, 255, .34);
+  border: 1px solid rgba(178, 142, 255, .30);
+  border-top-color: rgba(253, 230, 138, .20);
   border-radius: 16px;
   background: var(--panel);
   box-shadow: 0 16px 42px rgba(3, 2, 8, .55), inset 0 1px 0 rgba(243, 232, 255, .1), inset 0 0 26px rgba(159, 112, 195, .1);
+  backdrop-filter: blur(20px) saturate(1.08);
   overflow: hidden;
 }
 
-.preview { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
-.console { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+.preview { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+.console { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
 .intelligence { display: grid; grid-auto-rows: min-content; align-content: start; gap: 0; overflow: auto; }
 
 .panelTabs {
@@ -405,7 +459,7 @@
 .composer { display: grid; gap: 7px; padding: 9px 10px; border-bottom: 1px solid rgba(190, 161, 219, .14); }
 .composer textarea {
   width: 100%;
-  min-height: 56px;
+  min-height: 78px;
   resize: vertical;
   padding: 9px 11px;
   border: 1px solid rgba(200, 191, 211, .2);
@@ -460,8 +514,6 @@
   padding: 8px 10px;
   border-bottom: 1px solid rgba(190, 161, 219, .14);
   background: rgba(8, 6, 15, .55);
-  max-height: 132px;
-  overflow: auto;
 }
 .activity header { display: flex; align-items: center; gap: 8px; }
 .activity header i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
@@ -543,10 +595,10 @@
 .runnerAlert { margin: 0; padding: 5px 10px; color: var(--gold-soft); font-size: 11px; }
 
 /* ---- intelligence --------------------------------------------------------- */
-.intelligence section { padding: 10px 12px; border-bottom: 1px solid rgba(190, 161, 219, .14); }
+.intelligence section { padding: 12px 14px; border-bottom: 1px solid rgba(190, 161, 219, .14); }
 .intelligence section:last-child { border-bottom: 0; }
 .intelligence h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 7px; color: var(--violet-soft); font-size: 11px; font-weight: 600; letter-spacing: .06em; }
-.intelligence dl { margin: 0; display: grid; gap: 4px; }
+.intelligence dl { margin: 0; display: grid; gap: 7px; }
 .intelligence dl div { display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr); gap: 10px; align-items: baseline; }
 .intelligence dt { color: var(--dim); font-size: 10px; }
 .intelligence dd { margin: 0; color: var(--ink); font-size: 10.5px; text-align: end; overflow-wrap: anywhere; }
@@ -561,12 +613,13 @@
 .timeline {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.2vw, 18px);
-  padding: clamp(7px, .9vh, 11px) clamp(12px, 1.2vw, 18px);
+  gap: clamp(14px, 1.4vw, 22px);
+  padding: clamp(10px, 1.1vh, 14px) clamp(16px, 1.4vw, 22px);
   border: 1px solid rgba(251, 191, 36, .28);
   border-radius: 14px;
-  background: linear-gradient(150deg, rgba(34, 22, 52, .9), rgba(12, 8, 22, .95) 70%);
+  background: linear-gradient(150deg, rgba(34, 22, 52, .72), rgba(12, 8, 22, .82) 70%);
   box-shadow: 0 12px 32px rgba(3, 2, 8, .45), inset 0 1px 0 rgba(253, 230, 138, .1);
+  backdrop-filter: blur(20px) saturate(1.08);
 }
 .timeline header { display: flex; align-items: center; gap: 9px; color: var(--gold); flex: none; }
 .timeline header strong { display: block; color: var(--ink); font-size: 11.5px; }
@@ -615,6 +668,12 @@
 }
 
 @media (max-width: 1000px) {
+  /* Below the desktop split the section returns to natural document flow: the
+     page scrolls, the stage stops being a viewport box, and no panel may be
+     squeezed to a sliver by the height constraint. */
+  :global(.dev-cinematic) :global(.dev-route):has(.workspace) { flex: 0 0 auto; height: auto; }
+  :global(.knoux-stage[data-stage='engineering']):has(.workspace) { flex: 0 0 auto; height: auto; overflow: visible; overflow-x: clip; }
+  :global(.dev-cinematic) :global(.dev-shell__content):has(.workspace) { display: block; overflow: auto; }
   .workspace { height: auto; grid-template-rows: auto auto auto auto; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .preview, .console { min-height: 420px; }
@@ -649,4 +708,32 @@
 .panelTabs { box-shadow: inset 0 1px 0 rgba(253, 230, 138, .12); }
 .timeline { border-color: rgba(251, 191, 36, .4); }
 .timelineNode { width: 24px; height: 24px; }
-.activity { max-height: 112px; }
+
+/* ---- narrow devices ------------------------------------------------------
+   At phone widths every horizontal rail becomes a vertical list. Two columns
+   of trackers could not fit their own labels inside 320-390px, which pushed
+   the whole document 19-71px wide. One column keeps every label on screen and
+   the page exactly viewport-wide. */
+@media (max-width: 700px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .pipeline li { padding-inline-end: 0; }
+  .pipelineLink { display: none; }
+  .timeline { flex-direction: column; align-items: stretch; gap: 10px; }
+  .timeline ol { grid-template-columns: minmax(0, 1fr); }
+  .timeline li { padding-inline-end: 0; }
+  .timelineLink { display: none; }
+  .timeline header { justify-content: flex-start; }
+  .select { flex: 1 1 132px; min-width: 0; }
+  .select select { width: 100%; max-width: none; }
+  .modes { margin-inline-start: 0; }
+}
+/* ---- the page's own night sky, restored for this route -------------------
+   The Build shell replaces the store star field with its own canvas field on
+   every workspace route, which is why the owner saw the section sitting on a
+   flat plate instead of the original sky. On Engineering the section paints no
+   background at all, so the store's real star field is allowed to show through
+   exactly as it does outside the workspace. Scoped with :has(.workspace), so no
+   other Build route changes. */
+:global(body):has(.workspace) > :global(.store-starfield)[data-starfield-phase='ambient'] {
+  display: block;
+}
