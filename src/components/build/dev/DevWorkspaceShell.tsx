@@ -39,6 +39,8 @@ export const DEV_DESTINATIONS = [
   { label: 'Model Routing', ar: 'توجيه النماذج', href: '/build/ai/router', code: '12', icon: '⧉' },
   { label: 'Proof Lab', ar: 'مختبر الإثبات', href: '/build/proof-lab', code: '13', icon: '⚗' },
   { label: 'Settings', ar: 'الإعدادات', href: '/build/settings', code: '14', icon: '⚙' },
+  { label: 'Market', ar: 'السوق', href: '/build/market', code: '15', icon: '⚙' },
+  { label: 'Agents', ar: 'الوكلاء', href: '/build/agents', code: '16', icon: '⚙' },
 ] as const;
 
 /**
@@ -48,7 +50,10 @@ export const DEV_DESTINATIONS = [
  */
 export function isDestinationActive(pathname: string, href: string): boolean {
   if (pathname === href) return true;
-  return href === '/build/proof-lab' && pathname.startsWith('/build/proof-lab/');
+  if (href === '/build/proof-lab') return pathname.startsWith('/build/proof-lab/');
+  if (href === '/build/market') return pathname.startsWith('/build/market/');
+  if (href === '/build/agents') return pathname.startsWith('/build/agents/');
+  return false;
 }
 
 type UtilityKind = 'launcher' | 'palette' | 'activity' | null;

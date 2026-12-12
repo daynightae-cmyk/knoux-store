@@ -1,0 +1,72 @@
+{
+  "id": "market_creator_studio",
+  "slug": "market-creator-studio",
+  "name": "MARKET CREATOR STUDIO",
+  "version": "1.0.0",
+  "description": "Create a market-ready product listing with assets, copy, and technical validation.",
+  "graph": {
+    "nodes": [
+      { "id": "strategist", "agentId": "agent_strategist", "agentVersion": "1.0.0", "name": "Product Strategy", "description": "Define product positioning, target market, pricing strategy", "inputMapping": {}, "outputMapping": { "productVision": "productStrategy", "targetAudience": "targetMarket", "successMetrics": "pricingMetrics" }, "dependsOn": [], "approvalRequired": false },
+      { "id": "copy_studio", "agentId": "agent_copy_studio", "agentVersion": "1.0.0", "name": "Listing Copy", "description": "Write product description, features, FAQ, SEO metadata", "inputMapping": { "productStrategy": "productVision", "targetMarket": "targetAudience", "pricingMetrics": "successMetrics" }, "outputMapping": { "copyDeliverables": "listingCopy", "uiText": "featureList", "seoMetadata": "seoData" }, "dependsOn": ["strategist"], "approvalRequired": false },
+      { "id": "designer", "agentId": "agent_ui_designer", "agentVersion": "1.0.0", "name": "Design Assets", "description": "Create preview images, screenshots, hero visuals", "inputMapping": { "listingCopy": "copyDeliverables", "featureList": "uiText" }, "outputMapping": { "screens": "designAssets", "components": "uiComponents", "designTokens": "visualTokens" }, "dependsOn": ["copy_studio"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["design_lead"], "timeoutMs": 86400000 } },
+      { "id": "fullstack_engineer", "agentId": "agent_fullstack_engineer", "agentVersion": "1.0.0", "name": "Technical Validation", "description": "Validate package structure, dependencies, compatibility", "inputMapping": { "designAssets": "screens", "uiComponents": "components", "visualTokens": "designTokens" }, "outputMapping": { "apiRoutes": "validationApi", "databaseMigrations": "validationSchema", "authImplementation": "licenseCheck", "integrations": "compatibilityMatrix" }, "dependsOn": ["designer"], "approvalRequired": false },
+      { "id": "security_reviewer", "agentId": "agent_security_reviewer", "agentVersion": "1.0.0", "name": "Security Review", "description": "Review for vulnerabilities, license compliance, supply chain", "inputMapping": { "validationApi": "apiRoutes", "validationSchema": "databaseMigrations", "licenseCheck": "authImplementation", "compatibilityMatrix": "integrations" }, "outputMapping": { "findings": "securityFindings", "approval": "securityApproval", "remediation": "securityRemediation", "complianceReport": "licenseCompliance" }, "dependsOn": ["fullstack_engineer"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["security_lead"], "timeoutMs": 86400000 } },
+      { "id": "director", "agentId": "agent_director", "agentVersion": "1.0.0", "name": "Publication Coordination", "description": "Validate all requirements met, certify for publication", "inputMapping": { "securityFindings": "findings", "securityApproval": "approval", "licenseCompliance": "complianceReport" }, "outputMapping": { "executionId": "execution_id", "status": "status", "nodeResults": "node_results", "artifacts": "artifacts", "certification": "publicationCertification" }, "dependsOn": ["security_reviewer"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["product_owner"], "timeoutMs": 86400000 } }
+    ],
+    "edges": [
+      { "from": "strategist", "to": "copy_studio", "handoffMapping": { "productVision": "productStrategy", "targetAudience": "targetMarket", "successMetrics": "pricingMetrics" } },
+      { "from": "copy_studio", "to": "designer", "handoffMapping": { "copyDeliverables": "listingCopy", "uiText": "featureList" } },
+      { "from": "designer", "to": "fullstack_engineer", "handoffMapping": { "designAssets": "screens", "uiComponents": "components", "visualTokens": "designTokens" } },
+      { "from": "fullstack_engineer", "to": "security_reviewer", "handoffMapping": { "validationApi": "apiRoutes", "validationSchema": "databaseMigrations", "licenseCheck": "authImplementation", "compatibilityMatrix": "integrations" } },
+      { "from": "security_reviewer", "to": "director", "handoffMapping": { "findings": "securityFindings", "approval": "securityApproval", "complianceReport": "licenseCompliance" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "productIdea": { "type": "string", "minLength": 10 },
+      "targetMarket": { "type": "object" },
+      "pricingStrategy": { "type": "object" },
+      "existingAssets": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["productIdea", "targetMarket"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "productStrategy": { "type": "object" },
+      "listingCopy": { "type": "object" },
+      "designAssets": { "type": "object" },
+      "technicalValidation": { "type": "object" },
+      "securityReport": { "type": "object" },
+      "publicationCertification": { "type": "object" }
+    },
+    "required": ["productStrategy", "listingCopy", "designAssets", "technicalValidation", "securityReport", "publicationCertification"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "productIdea": { "type": "string" },
+      "targetMarket": { "type": "object" },
+      "pricingStrategy": { "type": "object" },
+      "existingAssets": { "type": "array", "items": { "type": "object" } }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 1,
+  "timeoutMs": 2400000,
+  "completionCriteria": {
+    "requiredNodes": ["strategist", "copy_studio", "designer", "fullstack_engineer", "security_reviewer", "director"],
+    "requiredArtifacts": ["product_strategy", "listing_copy", "design_assets", "technical_validation", "security_report", "publication_certification"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "strategist", "artifactType": "product_strategy_document", "required": true },
+    { "nodeId": "copy_studio", "artifactType": "copy_documents", "required": true },
+    { "nodeId": "designer", "artifactType": "design_assets", "required": true },
+    { "nodeId": "fullstack_engineer", "artifactType": "api_code", "required": true },
+    { "nodeId": "security_reviewer", "artifactType": "security_report", "required": true },
+    { "nodeId": "director", "artifactType": "certification_report", "required": true }
+  ]
+}

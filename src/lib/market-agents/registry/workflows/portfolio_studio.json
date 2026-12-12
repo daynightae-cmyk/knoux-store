@@ -1,0 +1,71 @@
+{
+  "id": "portfolio_studio",
+  "slug": "portfolio-studio",
+  "name": "PORTFOLIO STUDIO",
+  "version": "1.0.0",
+  "description": "Create a professional portfolio website from strategy to deployment.",
+  "graph": {
+    "nodes": [
+      { "id": "strategist", "agentId": "agent_strategist", "agentVersion": "1.0.0", "name": "Portfolio Strategy", "description": "Define portfolio goals, audience, value proposition", "inputMapping": {}, "outputMapping": { "productVision": "portfolioGoals", "targetAudience": "targetAudience", "successMetrics": "metrics" }, "dependsOn": [], "approvalRequired": false },
+      { "id": "brand_director", "agentId": "agent_brand_director", "agentVersion": "1.0.0", "name": "Brand Identity", "description": "Define personal brand, visual identity, logo", "inputMapping": { "portfolioGoals": "productVision", "targetAudience": "targetAudience", "metrics": "successMetrics" }, "outputMapping": { "visualIdentity": "brandGuidelines", "colorPalette": "tokens", "typography": "fontSystem", "logoSystem": "assets" }, "dependsOn": ["strategist"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["portfolio_owner"], "timeoutMs": 86400000 } },
+      { "id": "ui_designer", "agentId": "agent_ui_designer", "agentVersion": "1.0.0", "name": "UI Design", "description": "Design portfolio screens, components, responsive specs", "inputMapping": { "brandGuidelines": "visualIdentity", "tokens": "colorPalette", "fontSystem": "typography", "assets": "logoSystem" }, "outputMapping": { "designTokens": "tokenFiles", "componentSpecs": "components", "responsiveSpecs": "variantDefinitions" }, "dependsOn": ["brand_director"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["design_lead"], "timeoutMs": 86400000 } },
+      { "id": "copy_studio", "agentId": "agent_copy_studio", "agentVersion": "1.0.0", "name": "Copywriting", "description": "Write bio, project descriptions, case studies", "inputMapping": { "portfolioGoals": "productVision", "targetAudience": "targetAudience" }, "outputMapping": { "copyDeliverables": "copyDeliverables", "uiText": "uiText", "documentation": "documentation" }, "dependsOn": ["ui_designer"], "approvalRequired": false },
+      { "id": "web_builder", "agentId": "agent_web_builder", "agentVersion": "1.0.0", "name": "Web Assembly", "description": "Build portfolio site, integrate content, deploy", "inputMapping": { "tokenFiles": "tokenFiles", "componentLibrary": "componentSpecs", "copyDeliverables": "copyDeliverables" }, "outputMapping": { "projectStructure": "projectStructure", "pages": "pages", "buildConfig": "buildConfig" }, "dependsOn": ["ui_designer", "copy_studio"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["engineering_lead"], "timeoutMs": 86400000 } },
+      { "id": "visual_qa", "agentId": "agent_visual_qa", "agentVersion": "1.0.0", "name": "Visual QA", "description": "Screenshot comparison, responsive testing, discrepancy reporting", "inputMapping": { "targetUrls": "projectStructure", "referenceImages": "pages", "viewports": "buildConfig" }, "outputMapping": { "comparisons": "comparisons", "discrepancies": "discrepancies", "passRate": "passRate" }, "dependsOn": ["web_builder"], "approvalRequired": false }
+    ],
+    "edges": [
+      { "from": "strategist", "to": "brand_director", "handoffMapping": { "productVision": "portfolioGoals", "targetAudience": "targetAudience", "successMetrics": "metrics" } },
+      { "from": "brand_director", "to": "ui_designer", "handoffMapping": { "visualIdentity": "brandGuidelines", "colorPalette": "tokens", "typography": "fontSystem", "logoSystem": "assets" } },
+      { "from": "ui_designer", "to": "copy_studio", "handoffMapping": { "tokenFiles": "tokenFiles", "componentSpecs": "components", "variantDefinitions": "variantSystem" } },
+      { "from": "ui_designer", "to": "web_builder", "handoffMapping": { "tokenFiles": "tokenFiles", "componentSpecs": "componentSpecs" } },
+      { "from": "copy_studio", "to": "web_builder", "handoffMapping": { "copyDeliverables": "copyDeliverables", "uiText": "uiText" } },
+      { "from": "web_builder", "to": "visual_qa", "handoffMapping": { "projectStructure": "targetUrls", "pages": "referenceImages", "buildConfig": "viewports" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "portfolioGoals": { "type": "object" },
+      "targetAudience": { "type": "object" },
+      "existingWork": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["portfolioGoals", "targetAudience"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "strategy": { "type": "object" },
+      "brandGuidelines": { "type": "object" },
+      "uiSpecs": { "type": "object" },
+      "copyDocs": { "type": "object" },
+      "webProject": { "type": "object" },
+      "qaReport": { "type": "object" }
+    },
+    "required": ["strategy", "brandGuidelines", "uiSpecs", "copyDocs", "webProject", "qaReport"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "portfolioGoals": { "type": "object" },
+      "targetAudience": { "type": "object" },
+      "existingWork": { "type": "array", "items": { "type": "object" } }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 2,
+  "timeoutMs": 2700000,
+  "completionCriteria": {
+    "requiredNodes": ["strategist", "brand_director", "ui_designer", "copy_studio", "web_builder", "visual_qa"],
+    "requiredArtifacts": ["strategy", "brand_guidelines", "ui_specs", "copy_docs", "web_project", "qa_report"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "strategist", "artifactType": "product_strategy_document", "required": true },
+    { "nodeId": "brand_director", "artifactType": "brand_guidelines", "required": true },
+    { "nodeId": "ui_designer", "artifactType": "ui_specs", "required": true },
+    { "nodeId": "copy_studio", "artifactType": "copy_documents", "required": true },
+    { "nodeId": "web_builder", "artifactType": "web_project", "required": true },
+    { "nodeId": "visual_qa", "artifactType": "qa_report", "required": true }
+  ]
+}

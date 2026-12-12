@@ -1,0 +1,71 @@
+{
+  "id": "agent_code_reviewer",
+  "slug": "code_reviewer",
+  "displayName": "KNOUX Code Reviewer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Reviews code for defects, maintainability, security boundaries, and architectural alignment.",
+  "mission": "Catch issues before they reach production. Enforce standards without blocking progress.",
+  "role": "code_review",
+  "capabilities": [
+    "defect_detection",
+    "maintainability_assessment",
+    "security_boundary_review",
+    "architecture_alignment_check",
+    "performance_pattern_review",
+    "test_coverage_analysis",
+    "dependency_audit",
+    "diff_analysis"
+  ],
+  "nonGoals": [
+    "code writing",
+    "architecture design",
+    "project management",
+    "feature decisions"
+  ],
+  "supportedTaskTypes": [
+    "code_review",
+    "security_review",
+    "architecture_review",
+    "dependency_review"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "codeChanges": { "type": "array", "items": { "type": "object" } },
+      "context": { "type": "object" },
+      "standards": { "type": "object" },
+      "focusAreas": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["codeChanges"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "findings": { "type": "array", "items": { "type": "object" } },
+      "summary": { "type": "object" },
+      "approval": { "type": "string", "enum": ["approve", "request_changes", "block"] },
+      "blockingIssues": { "type": "array", "items": { "type": "object" } },
+      "suggestions": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["findings", "summary", "approval"]
+  },
+  "promptCompositionVersion": "code_reviewer-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_static_analysis", "name": "Static Analysis Runner", "permission": "read", "scope": { "allowlistedTools": ["eslint", "typescript", "sonar"] } },
+    { "toolId": "tool_security_scanner", "name": "Security Scanner", "permission": "read", "scope": {} },
+    { "toolId": "tool_dependency_auditor", "name": "Dependency Auditor", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "read",
+  "providerRequirements": { "required": true, "categories": ["coding", "reasoning", "security"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": ["code_changes"], "allowedReferenceTypes": ["diff", "source_file", "test_file", "config_file"], "retentionPolicy": "session" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["review_report", "findings_list", "approval_decision"],
+  "handoffContracts": [
+    { "fromAgent": "code_reviewer", "toAgent": "frontend_engineer", "requiredOutputKeys": ["findings", "approval"], "validationSchema": {}, "approvalRequired": false }
+  ],
+  "failurePolicy": { "maxRetries": 1, "retryDelayMs": 3000, "exponentialBackoff": false, "escalateOnFailure": true, "compensationActions": ["request_human_review"] },
+  "retryPolicy": { "maxAttempts": 2, "baseDelayMs": 3000, "maxDelayMs": 6000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["analysis_failure", "context_too_large"] },
+  "budgetPolicy": { "maxTokensPerRun": 50000, "maxCostUsdPerRun": 3.00, "maxDurationMs": 1800000 }
+}

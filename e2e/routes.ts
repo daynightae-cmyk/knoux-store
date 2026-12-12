@@ -16,6 +16,7 @@ import { softwareProducts } from '@/data/software';
 import { solutions } from '@/data/solutions';
 import { growthChannelsDetail } from '@/data/growth';
 import { creativeDisciplines, webSystems } from '@/data/services';
+import { agentRecords, templateRecords } from '@/lib/market-agents/registry.generated';
 
 export const APP_DIR = join(process.cwd(), 'src', 'app');
 
@@ -95,6 +96,18 @@ const SEGMENT_SAMPLES: Record<string, string> = {
 } as Record<string, string>;
 
 /**
+ * Dynamic routes whose family segment is shared with static siblings. A single
+ * sample per family cannot describe /build: it owns both static surfaces and
+ * /build/market/templates/[slug] and /build/agents/[slug]. The sample is
+ * therefore attached to the longest static prefix, and it comes from the same
+ * registry the pages render, so it is a real published route by construction.
+ */
+const PATH_SAMPLES: Record<string, string> = {
+  '/build/market/templates': templateRecords[0]?.slug,
+  '/build/agents': agentRecords[0]?.slug,
+} as Record<string, string>;
+
+/**
  * Every dynamic segment on this site is named `[slug]`, so the sample has to be
  * chosen by family rather than by segment name. A family with no sample is a
  * family this suite cannot honestly claim to cover, so it is a loud failure
@@ -105,7 +118,8 @@ function resolveDynamic(route: string): string {
   const family = segments.filter(Boolean)[0];
   if (!segments.some((segment) => segment.startsWith('['))) return route;
 
-  const sample = SEGMENT_SAMPLES[family];
+  const pathPrefix = Object.keys(PATH_SAMPLES).find((prefix) => route.startsWith(`${prefix}/[`));
+  const sample = pathPrefix ? PATH_SAMPLES[pathPrefix] : SEGMENT_SAMPLES[family];
   if (!sample) {
     throw new Error(
       `No real slug is registered for /${family}. Add its data module to SEGMENT_SAMPLES ` +

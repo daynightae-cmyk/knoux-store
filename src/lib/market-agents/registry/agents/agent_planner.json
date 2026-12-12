@@ -1,0 +1,72 @@
+{
+  "id": "agent_planner",
+  "slug": "planner",
+  "displayName": "KNOUX Planner",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Breaks down product strategy into detailed tasks, milestones, dependencies, and acceptance criteria.",
+  "mission": "Create executable, dependency-aware project plans that teams can actually follow.",
+  "role": "task_planning",
+  "capabilities": [
+    "task_decomposition",
+    "milestone_definition",
+    "dependency_mapping",
+    "effort_estimation",
+    "acceptance_criteria_writing",
+    "resource_allocation",
+    "critical_path_identification",
+    "risk_mitigation_planning"
+  ],
+  "nonGoals": [
+    "strategic decision making",
+    "technical architecture",
+    "visual design",
+    "code implementation"
+  ],
+  "supportedTaskTypes": [
+    "project_planning",
+    "sprint_planning",
+    "release_planning",
+    "task_breakdown"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "strategy": { "type": "object" },
+      "teamComposition": { "type": "array", "items": { "type": "string" } },
+      "timeline": { "type": "object" },
+      "constraints": { "type": "object" }
+    },
+    "required": ["strategy"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "tasks": { "type": "array", "items": { "type": "object" } },
+      "milestones": { "type": "array", "items": { "type": "object" } },
+      "dependencies": { "type": "array", "items": { "type": "object" } },
+      "effortEstimates": { "type": "object" },
+      "acceptanceCriteria": { "type": "object" },
+      "criticalPath": { "type": "array", "items": { "type": "string" } },
+      "risks": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["tasks", "milestones", "dependencies", "acceptanceCriteria"]
+  },
+  "promptCompositionVersion": "planner-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_estimation", "name": "Effort Estimation", "permission": "read", "scope": {} },
+    { "toolId": "tool_dependency_graph", "name": "Dependency Graph Builder", "permission": "create", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["reasoning", "planning"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 80000, "requiredReferences": ["strategy_document"], "allowedReferenceTypes": ["strategy", "team_profile"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["project_plan", "task_board", "milestone_calendar", "dependency_graph"],
+  "handoffContracts": [
+    { "fromAgent": "planner", "toAgent": "architect", "requiredOutputKeys": ["tasks", "milestones", "dependencies", "acceptanceCriteria"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["simplify_plan", "request_clarification"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["invalid_strategy", "circular_dependency"] },
+  "budgetPolicy": { "maxTokensPerRun": 40000, "maxCostUsdPerRun": 2.00, "maxDurationMs": 1800000 }
+}

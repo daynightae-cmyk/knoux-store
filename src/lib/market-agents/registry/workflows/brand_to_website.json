@@ -1,0 +1,72 @@
+{
+  "id": "brand_to_website",
+  "slug": "brand-to-website",
+  "name": "BRAND TO WEBSITE",
+  "version": "1.0.0",
+  "description": "From brand identity to deployed website through design, system, build, and QA.",
+  "graph": {
+    "nodes": [
+      { "id": "brand_director", "agentId": "agent_brand_director", "agentVersion": "1.0.0", "name": "Brand Identity", "description": "Define brand strategy, visual identity, logo system", "inputMapping": {}, "outputMapping": { "visualIdentity": "brandGuidelines", "voiceAndTone": "contentStrategy", "logoSystem": "assetLibrary" }, "dependsOn": [], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["brand_owner"], "timeoutMs": 86400000 } },
+      { "id": "ux_researcher", "agentId": "agent_ux_researcher", "agentVersion": "1.0.0", "name": "UX Research", "description": "Define user journeys, IA, accessibility requirements", "inputMapping": { "brandGuidelines": "visualIdentity", "contentStrategy": "voiceAndTone", "assetLibrary": "logoSystem" }, "outputMapping": { "screenFlows": "userJourneys", "navigation": "informationArchitecture", "a11ySpecs": "accessibilityRequirements" }, "dependsOn": ["brand_director"], "approvalRequired": false },
+      { "id": "ui_designer", "agentId": "agent_ui_designer", "agentVersion": "1.0.0", "name": "UI Design", "description": "Create screen layouts, components, design tokens", "inputMapping": { "screenFlows": "userJourneys", "navigation": "informationArchitecture", "a11ySpecs": "accessibilityRequirements" }, "outputMapping": { "designTokens": "tokenFiles", "componentSpecs": "components", "breakpointTokens": "responsiveSpecs" }, "dependsOn": ["ux_researcher"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["design_lead"], "timeoutMs": 86400000 } },
+      { "id": "design_system", "agentId": "agent_design_system", "agentVersion": "1.0.0", "name": "Design System Build", "description": "Build component library, token packages, documentation", "inputMapping": { "tokenFiles": "designTokens", "components": "componentSpecs", "responsiveSpecs": "variantDefinitions" }, "outputMapping": { "tokenFiles": "tokenFiles", "componentImplementations": "componentLibrary", "buildConfig": "buildConfig" }, "dependsOn": ["ui_designer"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["design_lead", "engineering_lead"], "timeoutMs": 86400000 } },
+      { "id": "web_builder", "agentId": "agent_web_builder", "agentVersion": "1.0.0", "name": "Web Assembly", "description": "Assemble pages, configure routing, integrate content", "inputMapping": { "tokenFiles": "tokenFiles", "componentLibrary": "componentImplementations", "buildConfig": "buildConfig" }, "outputMapping": { "projectStructure": "projectStructure", "pages": "pages", "routing": "routing", "buildConfig": "buildConfig" }, "dependsOn": ["design_system"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["engineering_lead"], "timeoutMs": 86400000 } },
+      { "id": "visual_qa", "agentId": "agent_visual_qa", "agentVersion": "1.0.0", "name": "Visual QA", "description": "Screenshot comparison, responsive testing, discrepancy reporting", "inputMapping": { "targetUrls": "projectStructure", "referenceImages": "pages", "viewports": "buildConfig" }, "outputMapping": { "comparisons": "comparisons", "discrepancies": "discrepancies", "passRate": "passRate" }, "dependsOn": ["web_builder"], "approvalRequired": false }
+    ],
+    "edges": [
+      { "from": "brand_director", "to": "ux_researcher", "handoffMapping": { "visualIdentity": "brandGuidelines", "voiceAndTone": "contentStrategy", "logoSystem": "assetLibrary" } },
+      { "from": "ux_researcher", "to": "ui_designer", "handoffMapping": { "userJourneys": "screenFlows", "informationArchitecture": "navigation", "accessibilityRequirements": "a11ySpecs" } },
+      { "from": "ui_designer", "to": "design_system", "handoffMapping": { "designTokens": "tokenFiles", "components": "componentSpecs", "variantDefinitions": "variantSystem" } },
+      { "from": "design_system", "to": "web_builder", "handoffMapping": { "tokenFiles": "tokenFiles", "componentImplementations": "componentLibrary", "buildConfig": "buildConfig" } },
+      { "from": "web_builder", "to": "visual_qa", "handoffMapping": { "projectStructure": "targetUrls", "pages": "referenceImages", "buildConfig": "viewports" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "brandContext": { "type": "object" },
+      "businessGoals": { "type": "array", "items": { "type": "string" } },
+      "targetAudience": { "type": "object" },
+      "deploymentTarget": { "type": "string" }
+    },
+    "required": ["brandContext"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "brandGuidelines": { "type": "object" },
+      "uxSpecs": { "type": "object" },
+      "uiSpecs": { "type": "object" },
+      "designSystem": { "type": "object" },
+      "webProject": { "type": "object" },
+      "qaReport": { "type": "object" }
+    },
+    "required": ["brandGuidelines", "uxSpecs", "uiSpecs", "designSystem", "webProject", "qaReport"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "brandContext": { "type": "object" },
+      "businessGoals": { "type": "array", "items": { "type": "string" } },
+      "targetAudience": { "type": "object" },
+      "deploymentTarget": { "type": "string" }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 1,
+  "timeoutMs": 2700000,
+  "completionCriteria": {
+    "requiredNodes": ["brand_director", "ux_researcher", "ui_designer", "design_system", "web_builder", "visual_qa"],
+    "requiredArtifacts": ["brand_guidelines", "ux_specs", "ui_specs", "design_system", "web_project", "qa_report"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "brand_director", "artifactType": "brand_guidelines", "required": true },
+    { "nodeId": "ux_researcher", "artifactType": "ux_specs", "required": true },
+    { "nodeId": "ui_designer", "artifactType": "ui_specs", "required": true },
+    { "nodeId": "design_system", "artifactType": "design_system", "required": true },
+    { "nodeId": "web_builder", "artifactType": "web_project", "required": true },
+    { "nodeId": "visual_qa", "artifactType": "qa_report", "required": true }
+  ]
+}
