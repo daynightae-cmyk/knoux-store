@@ -1,0 +1,19 @@
+{
+  "id": "together",
+  "name": "Together AI",
+  "slug": "together",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Together AI endpoint declared in the repository as an OpenAI-compatible vendor config; no adapter is registered.",
+  "officialUrl": null,
+  "docsUrl": "https://api.together.xyz/settings/api-keys",
+  "keysUrl": "https://api.together.xyz/settings/api-keys",
+  "apiEndpoint": "https://api.together.xyz/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "TOGETHER_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": null
+}

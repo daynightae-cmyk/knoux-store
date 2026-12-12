@@ -1,0 +1,20 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "slug": "ollama",
+  "category": "LOCAL_RUNTIME",
+  "providerType": "Local runtime",
+  "description": "Local model server that KNOUX addresses through its OpenAI-compatible endpoint.",
+  "officialUrl": "https://ollama.com/",
+  "docsUrl": "https://ollama.com/",
+  "keysUrl": null,
+  "apiEndpoint": "http://localhost:11434/v1",
+  "hosting": "LOCAL",
+  "authType": "LOCAL_ENDPOINT",
+  "envVars": [
+    "OLLAMA_BASE_URL",
+    "OLLAMA_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

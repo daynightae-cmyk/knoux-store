@@ -1,0 +1,19 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "slug": "deepseek",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Vendor API that serves DeepSeek models through an OpenAI-compatible endpoint.",
+  "officialUrl": null,
+  "docsUrl": "https://platform.deepseek.com/api_keys",
+  "keysUrl": "https://platform.deepseek.com/api_keys",
+  "apiEndpoint": "https://api.deepseek.com/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "DEEPSEEK_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}

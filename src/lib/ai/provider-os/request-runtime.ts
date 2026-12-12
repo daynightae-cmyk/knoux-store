@@ -15,7 +15,7 @@ import { checkRequestOrigin, publicRequestOrigin } from '../../contact/intake-gu
 import { persistRuntimeEvidence } from './runtime-evidence';
 import { hydrateNvidiaEnvironment } from './nvidia-connect';
 export function environmentContext(env: Record<string, string | undefined> = process.env): ProviderRuntimeContext {
-    return { namespace: 'legacy-environment', env: { ...env }, disabled: new Set(), manualOnly: new Set(), modelAllowlists: new Map(), seedModels: new Map(), seedHealth: new Map(), profileIds: new Map(), profileRevisions: new Map() };
+    return { namespace: 'legacy-environment', env: { ...env }, disabled: new Set(), manualOnly: new Set(), modelAllowlists: new Map(), defaultModels: new Map(), seedModels: new Map(), seedHealth: new Map(), profileIds: new Map(), profileRevisions: new Map() };
 }
 export async function scopedRuntime(repository: ProviderRepository, profiles: ProviderProfile[], operator: boolean, env: Record<string, string | undefined> = process.env, selectedProfileId?: string): Promise<ProviderRuntimeContext> {
     const context = environmentContext(env);
@@ -80,9 +80,14 @@ export async function scopedRuntime(repository: ProviderRepository, profiles: Pr
         if (!profile.routing.automatic || !profile.active)
             context.manualOnly.add(adapter.id);
         context.modelAllowlists.set(adapter.id, profile.routing.modelAllowlist);
+        if (profile.routing.defaultModel)
+            context.defaultModels!.set(adapter.id, profile.routing.defaultModel);
         context.profileRevisions.set(adapter.id, `${profile.id}:${profile.version}:${revision}`);
-        if (profile.discoveredAt && profile.models.length)
-            context.seedModels.set(adapter.id, { models: profile.models, discoveredAt: profile.discoveredAt });
+        // A profile catalog may be discovered, or owner-declared for providers
+        // without automatic discovery. Both are seeded so routing and live
+        // tests see exactly the models this profile owns.
+        if (profile.models.length)
+            context.seedModels.set(adapter.id, { models: profile.models, discoveredAt: profile.discoveredAt ?? profile.updatedAt });
         const measured = (state: ProviderProfile['connection']['auth']) => state === 'UNTESTED' ? 'CONFIGURED_UNTESTED' as const : state;
         context.seedHealth.set(adapter.id, { auth: measured(profile.connection.auth), discovery: measured(profile.connection.discovery), generation: measured(profile.connection.runtime), streaming: measured(profile.connection.streaming), lastTestedAt: profile.connection.lastTestedAt });
     }

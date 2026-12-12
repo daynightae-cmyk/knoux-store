@@ -1,0 +1,19 @@
+{
+  "id": "novita",
+  "name": "Novita AI",
+  "slug": "novita",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Novita AI endpoint declared in the repository as an OpenAI-compatible vendor config; no adapter is registered.",
+  "officialUrl": null,
+  "docsUrl": "https://novita.ai/account/api-keys",
+  "keysUrl": "https://novita.ai/account/api-keys",
+  "apiEndpoint": "https://api.novita.ai/v3/openai",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "NOVITA_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": null
+}

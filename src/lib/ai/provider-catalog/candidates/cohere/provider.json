@@ -1,0 +1,19 @@
+{
+  "id": "cohere",
+  "name": "Cohere",
+  "slug": "cohere",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Cohere endpoint declared in the repository as an OpenAI-compatible vendor config with published model identities; no adapter is registered.",
+  "officialUrl": null,
+  "docsUrl": "https://dashboard.cohere.ai/api-keys",
+  "keysUrl": "https://dashboard.cohere.ai/api-keys",
+  "apiEndpoint": "https://api.cohere.ai/compatibility/v1",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "COHERE_API_KEY"
+  ],
+  "discoveryStrategy": "STATIC_CATALOG",
+  "verifiedAt": null
+}

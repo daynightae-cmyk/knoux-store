@@ -1,0 +1,20 @@
+{
+  "id": "custom-openai",
+  "name": "Custom Endpoint",
+  "slug": "custom-openai",
+  "category": "CUSTOM",
+  "providerType": "Custom endpoint",
+  "description": "Operator-supplied OpenAI-compatible endpoint configured entirely through environment variables.",
+  "officialUrl": null,
+  "docsUrl": null,
+  "keysUrl": null,
+  "apiEndpoint": "http://localhost:8080/v1",
+  "hosting": "SELF_HOSTED",
+  "authType": "CUSTOM_ENDPOINT",
+  "envVars": [
+    "KNOUX_BUILD_LLM_ENDPOINT",
+    "KNOUX_BUILD_LLM_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": null
+}

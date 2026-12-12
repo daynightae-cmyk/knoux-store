@@ -71,20 +71,14 @@ export async function providerFixture(page: Page) {
     return { data, requests };
 }
 
-export async function openProviderRegistry(page: Page) {
-  // Wait for the constellation dossier heading inside the Provider
-  // Constellation hero. The dossier's provider name is the h2 of the region;
-  // the shared context panel renders an h3, so limit to h2 within the region to
-  // avoid a strict-mode violation. Which provider is selected on arrival is a
-  // design decision of the constellation, so the heading is matched by role.
-  await page
-    .getByRole('region', { name: 'Provider Constellation' })
-    .getByRole('heading', { level: 2 })
-    .first()
-    .waitFor();
-  const summary = page.locator('summary').filter({ hasText: 'Browse providers' });
-  if (await summary.isVisible() && !(await summary.locator('..').evaluate((details) => (details as HTMLDetailsElement).open))) {
-    await summary.click();
-  }
-  return page.getByRole('navigation', { name: 'Provider registry' });
+export async function openProviderCatalog(page: Page) {
+  // `/build/providers` is one surface with three full-screen views. The catalog
+  // is reached from the stage's own action, never from a disclosure, so wait
+  // for the stage to be the mounted view and then open the catalog from it.
+  // The header and the router footer both expose the same action, so the first
+  // match — the header one — is the control under test.
+  await page.locator('[data-provider-view="stage"]').waitFor();
+  await page.getByRole('button', { name: 'Add Provider', exact: true }).first().click();
+  await page.locator('[data-provider-view="catalog"]').waitFor();
+  return page.getByRole('navigation', { name: 'Provider catalog' });
 }

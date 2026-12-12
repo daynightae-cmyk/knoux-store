@@ -1,0 +1,20 @@
+{
+  "id": "gemini",
+  "name": "Google Gemini",
+  "slug": "gemini",
+  "category": "INTELLIGENCE",
+  "providerType": "Intelligence provider",
+  "description": "Google Generative Language API; KNOUX calls its generateContent and models endpoints.",
+  "officialUrl": null,
+  "docsUrl": "https://makersuite.google.com/app/apikey",
+  "keysUrl": "https://makersuite.google.com/app/apikey",
+  "apiEndpoint": "https://generativelanguage.googleapis.com/v1beta",
+  "hosting": "CLOUD",
+  "authType": "API_KEY",
+  "envVars": [
+    "GEMINI_API_KEY",
+    "GOOGLE_GENERATIVE_AI_API_KEY"
+  ],
+  "discoveryStrategy": "MODELS_ENDPOINT",
+  "verifiedAt": "2026-12-12"
+}
