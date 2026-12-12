@@ -55,12 +55,12 @@ export default function AgentStudioPage() {
 
           <section className={styles.panel}>
             <div className={styles.panelHead}><MgIcon name="shield" size={16} /><h3>Policies declared by the registry</h3></div>
-            <div className={styles.specList}>
+            <dl className={styles.specList}>
               <div><dt>Approval gates</dt><dd>{gates} agents require an approver before they execute</dd></div>
               <div><dt>Handoff contracts</dt><dd>{handoffs} typed handoffs between agents</dd></div>
               <div><dt>Tool allowlist</dt><dd>{tools} distinct tools declared across the roster</dd></div>
               <div><dt>Budgets</dt><dd>{catalog.agents.filter((agent) => agent.budgetPolicy?.maxCostUsdPerRun).length} agents declare a per-run cost ceiling</dd></div>
-            </div>
+            </dl>
           </section>
         </div>
 
@@ -80,11 +80,11 @@ export default function AgentStudioPage() {
 
           <section className={styles.panel}>
             <div className={styles.panelHead}><MgIcon name="plug" size={16} /><h3>Provider surface</h3></div>
-            <div className={styles.specList}>
+            <dl className={styles.specList}>
               <div><dt>Categories</dt><dd>{[...new Set(catalog.agents.flatMap((agent) => agent.providerRequirements?.categories ?? []))].join(' · ') || 'None declared'}</dd></div>
               <div><dt>Capabilities</dt><dd>{[...new Set(catalog.agents.flatMap((agent) => agent.providerRequirements?.capabilities ?? []))].join(' · ') || 'None declared'}</dd></div>
               <div><dt>Local runtime</dt><dd>{catalog.agents.some((agent) => agent.providerRequirements?.localRuntimeOk) ? 'Accepted by at least one agent' : 'Not accepted by the roster'}</dd></div>
-            </div>
+            </dl>
             <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/providers"><MgIcon name="cable" size={13} /> Open Providers</Link>
           </section>
 

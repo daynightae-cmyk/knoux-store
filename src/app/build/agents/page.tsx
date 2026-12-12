@@ -107,13 +107,13 @@ export default function AgentsDirectoryPage() {
               <strong style={{ fontSize: 15, fontWeight: 500 }}>{featured.displayName}</strong>
               <p className={styles.note}>{featured.summary}</p>
             </div>
-            <div className={styles.specList}>
+            <dl className={styles.specList}>
               <div><dt>Version</dt><dd>v{featured.version}</dd></div>
               <div><dt>Status</dt><dd>{featured.status}</dd></div>
               <div><dt>Permission level</dt><dd>{featured.permissionLevel}</dd></div>
               <div><dt>Provider</dt><dd>{featured.providerRequirements?.required ? 'Required' : 'Not required'}</dd></div>
               <div><dt>Approval</dt><dd>{featured.approvalPolicy?.required ? featured.approvalPolicy.approvers.join(', ') : 'Not required'}</dd></div>
-            </div>
+            </dl>
             <Link className={`${styles.button} ${styles.smallButton}`} href={`/build/agents/${featured.slug}`}>
               Open full profile <MgIcon name="arrow" size={12} />
             </Link>

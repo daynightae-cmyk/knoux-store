@@ -43,10 +43,10 @@ export default function CreatorStudioPage() {
       </section>
 
       <div className={styles.chips}>
-        <Link className={styles.chip} aria-pressed="true" href="/build/market/studio">Design editor</Link>
-        <Link className={styles.chip} aria-pressed="false" href="/build/market/remix">Remix Lab</Link>
-        <Link className={styles.chip} aria-pressed="false" href="/build/market/catalog">Templates</Link>
-        <Link className={styles.chip} aria-pressed="false" href="/build/market/library">My Library</Link>
+        <Link className={styles.chip} aria-current="page" href="/build/market/studio">Design editor</Link>
+        <Link className={styles.chip} href="/build/market/remix">Remix Lab</Link>
+        <Link className={styles.chip} href="/build/market/catalog">Templates</Link>
+        <Link className={styles.chip} href="/build/market/library">My Library</Link>
       </div>
 
       <StudioWorkbench templates={templates} mode="studio" />

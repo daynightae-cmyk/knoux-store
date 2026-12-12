@@ -408,7 +408,8 @@
   cursor: pointer;
   white-space: nowrap;
 }
-.chip[aria-pressed='true'] { border-color: rgba(251, 191, 36, .6); background: rgba(64, 42, 6, .5); color: var(--mg-gold-soft); }
+.chip[aria-pressed='true'],
+.chip[aria-current='page'] { border-color: rgba(251, 191, 36, .6); background: rgba(64, 42, 6, .5); color: var(--mg-gold-soft); }
 .chip:focus-visible { outline: 2px solid var(--mg-gold); outline-offset: 2px; }
 
 .sortSelect { min-height: 32px; padding: 6px 10px; border: 1px solid var(--mg-line); border-radius: 9px; background: rgba(6, 4, 12, .82); color: var(--mg-ink); font-size: 11px; }

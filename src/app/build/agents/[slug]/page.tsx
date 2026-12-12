@@ -125,7 +125,7 @@ export default async function AgentProfilePage({ params }: Readonly<{ params: Pr
         <div style={{ display: 'grid', gap: 'clamp(12px, 1.4vw, 18px)' }}>
           <aside className={styles.panel}>
             <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h3>Execution contract</h3></div>
-            <div className={styles.specList}>
+            <dl className={styles.specList}>
               <div><dt>Provider</dt><dd>{providers?.required ? providers.categories.join(' · ') : 'Not required'}</dd></div>
               <div><dt>Capabilities</dt><dd>{providers?.capabilities.join(' · ') ?? 'Not declared'}</dd></div>
               <div><dt>Context window</dt><dd>{agent.modelCapabilityRequirements?.minContextWindow ? `${agent.modelCapabilityRequirements.minContextWindow.toLocaleString('en-US')} tokens` : 'Not declared'}</dd></div>
@@ -133,7 +133,7 @@ export default async function AgentProfilePage({ params }: Readonly<{ params: Pr
               <div><dt>Budget / run</dt><dd>{agent.budgetPolicy?.maxCostUsdPerRun ? `$${agent.budgetPolicy.maxCostUsdPerRun.toFixed(2)}` : 'Not declared'}</dd></div>
               <div><dt>Token ceiling</dt><dd>{agent.budgetPolicy?.maxTokensPerRun ? agent.budgetPolicy.maxTokensPerRun.toLocaleString('en-US') : 'Not declared'}</dd></div>
               <div><dt>Artifacts</dt><dd>{agent.outputArtifactTypes.join(' · ') || 'Not declared'}</dd></div>
-            </div>
+            </dl>
           </aside>
 
           <aside className={styles.panel}>

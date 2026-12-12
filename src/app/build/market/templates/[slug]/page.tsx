@@ -89,13 +89,13 @@ export default async function TemplateDetailPage({ params }: Readonly<{ params: 
               {template.technologies.map((technology) => <span key={technology} className={styles.tag}>{technology}</span>)}
               {!template.technologies.length ? <span className={styles.note}>The manifest declares no technology list.</span> : null}
             </div>
-            <div className={styles.specList}>
+            <dl className={styles.specList}>
               <div><dt>Frameworks</dt><dd>{template.frameworks.join(', ') || 'Not declared'}</dd></div>
               <div><dt>Compatibility</dt><dd>{compatibilityLabel(template) || 'Not declared'}</dd></div>
               <div><dt>Entry point</dt><dd>{template.entryPoint ?? 'Not declared'}</dd></div>
               <div><dt>Runtime</dt><dd>{template.targetRuntime ?? 'Not declared'}</dd></div>
               <div><dt>Requirements</dt><dd>{Object.entries(template.requirements ?? {}).map(([key, value]) => `${key} ${value}`).join(' · ') || 'Not declared'}</dd></div>
-            </div>
+            </dl>
           </section>
 
           <section className={styles.panel}>
