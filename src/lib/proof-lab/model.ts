@@ -107,10 +107,6 @@ export function isFailedRun(state: string): boolean {
   return FAILED_TERMINAL.has(state);
 }
 
-export function isTerminalRun(state: string): boolean {
-  return state === 'COMPLETED' || FAILED_TERMINAL.has(state);
-}
-
 export function buildStages(
   run: RunSummary | null,
   verify: VerifyReport | null,
@@ -323,25 +319,11 @@ const DATE_TIME = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 });
 
-const DATE_ONLY = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
 export function formatDateTime(value: string | null | undefined): string {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
   return `${DATE_TIME.format(date)} UTC`;
-}
-
-export function formatDate(value: string | null | undefined): string {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  return DATE_ONLY.format(date);
 }
 
 export function numeric(value: Numeric | undefined): number | null {
