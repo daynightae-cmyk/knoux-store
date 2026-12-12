@@ -68,7 +68,7 @@ export default function AgentWorkflowsPage() {
                       {position < row.length - 1 ? <span className={styles.arrow} aria-hidden="true">→</span> : null}
                     </span>
                   ))}
-                  {row !== rows[rows.length - 1] ? <span className={styles.arrow} aria-hidden="true">↓</span> : null}
+                  {row !== rows.at(-1) ? <span className={styles.arrow} aria-hidden="true">↓</span> : null}
                 </div>
               ))}
             </div>

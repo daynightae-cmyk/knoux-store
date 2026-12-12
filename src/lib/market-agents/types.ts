@@ -154,8 +154,6 @@ export type TemplateView = TemplateRecord & {
   registryStatus: string;
 };
 
-export type AgentView = AgentRecord;
-
 export type WorkflowView = WorkflowRecord & {
   nodeCount: number;
   agentSlugs: string[];

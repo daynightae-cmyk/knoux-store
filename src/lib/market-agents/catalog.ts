@@ -5,7 +5,7 @@ import {
   seedManifestSchema,
   templateRecordSchema,
   workflowRecordSchema,
-  type AgentView,
+  type AgentRecord,
   type AssetManifest,
   type MarketAsset,
   type MarketCategory,
@@ -63,7 +63,7 @@ const templates: TemplateView[] = parsedTemplates.ok.map((record) => {
   };
 });
 
-const agents: AgentView[] = parsedAgents.ok.map((record) => ({ ...record }));
+const agents: AgentRecord[] = parsedAgents.ok.map((record) => ({ ...record }));
 
 const agentSlugById = new Map(agents.map((agent) => [agent.id, agent.slug]));
 
@@ -87,7 +87,7 @@ export function templateBySlug(slug: string): TemplateView | null {
   return templates.find((template) => template.slug === slug) ?? null;
 }
 
-export function agentBySlug(slug: string): AgentView | null {
+export function agentBySlug(slug: string): AgentRecord | null {
   return agents.find((agent) => agent.slug === slug) ?? null;
 }
 
@@ -95,7 +95,7 @@ export function workflowBySlug(slug: string): WorkflowView | null {
   return workflows.find((workflow) => workflow.slug === slug) ?? null;
 }
 
-export function workflowsForAgent(agent: AgentView): WorkflowView[] {
+export function workflowsForAgent(agent: AgentRecord): WorkflowView[] {
   return workflows.filter((workflow) => workflow.agentSlugs.includes(agent.slug));
 }
 
@@ -121,7 +121,7 @@ export function queryTemplates({ q, category, sort }: TemplateQuery): TemplateVi
   return result;
 }
 
-export function queryAgents({ q, role }: { q?: string; role?: string }): AgentView[] {
+export function queryAgents({ q, role }: { q?: string; role?: string }): AgentRecord[] {
   const needle = (q ?? '').trim().toLowerCase();
   return agents.filter((agent) => {
     if (role && role !== 'all' && agent.role !== role) return false;
@@ -131,7 +131,7 @@ export function queryAgents({ q, role }: { q?: string; role?: string }): AgentVi
 }
 
 export function agentRoles(): string[] {
-  return [...new Set(agents.map((agent) => agent.role))].sort();
+  return [...new Set(agents.map((agent) => agent.role))].sort((a, b) => a.localeCompare(b));
 }
 
 const assetsById = new Map(assetManifest.assets.map((asset) => [asset.id, asset]));
