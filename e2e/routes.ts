@@ -119,6 +119,11 @@ export function publicRoutes(): string[] {
   const found: string[] = [];
   walk(APP_DIR, found);
   return found
+    // Proof Lab is a gated surface: the gate is public but its sign-in form and
+    // the workspace behind it are not part of the anonymous marketing route
+    // inventory this suite renders and measures. The gate and its guards are
+    // covered by `proof-lab.test.mjs` and `metadata-routes.spec.ts` instead.
+    .filter((route) => !route.includes('/proof-lab'))
     .map((route) => resolveDynamic(route).replace(/\/\/$/, '/'))
     .filter((route) => {
       const base = '/' + route.split('/').filter(Boolean)[0];

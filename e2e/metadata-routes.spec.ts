@@ -14,6 +14,7 @@ const ROUTE_CASES = [
   { path: '/labs', expectedTitle: 'Labs — KNOuX' },
   { path: '/products', expectedTitle: 'Software Universe — KNOuX' },
   { path: '/products/knoux-one', expectedTitle: 'KNOUX ONE — KNOuX' },
+  { path: '/proof-lab', expectedTitle: 'Proof Lab Sign In — KNOuX' },
   { path: '/solutions', expectedTitle: 'Solutions — KNOuX' },
   { path: '/solutions/launch-a-new-product', expectedTitle: 'Launch a New Product — KNOuX' },
   { path: '/store', expectedTitle: 'Store — KNOuX' },
@@ -30,7 +31,7 @@ const ROUTE_CASES = [
   { path: '/work', expectedTitle: 'Work — KNOuX' },
 ] as const;
 
-test('all 27 pageMetadata routes render exact single-branded document titles, social cards, and canonicals', async ({ page }, info) => {
+test('all 28 pageMetadata routes render exact single-branded document titles, social cards, and canonicals', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'Metadata HTML head tags are viewport-independent.');
   test.setTimeout(180_000);
 
