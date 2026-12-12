@@ -29,6 +29,7 @@ test('the account boundary is still protected while the Proof Lab gate is public
 test('the gate resolves next through the shared same-origin resolver and falls back to the workspace', () => {
   const page = read('src/app/proof-lab/page.tsx');
   assert.match(page, /resolveRedirect\(candidate/);
+  assert.match(page, /const origin = configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/);
   assert.match(page, /trustedOrigins\(origin, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
   assert.match(page, /fallback: PROOF_LAB_ENTRY/);
   assert.match(page, /const PROOF_LAB_ENTRY = '\/build\/proof-lab'/);
@@ -41,7 +42,7 @@ test('the gate resolves next through the shared same-origin resolver and falls b
 test('OAuth sign-in carries the requested destination into the callback', () => {
   const actions = read('src/lib/auth/actions.ts');
   assert.match(actions, /const next = await resolveSignInDestination\(formData\)/);
-  assert.match(actions, /return authCallbackOrigin\(request, configuredOrigin\)/, 'OAuth initiation must use the same public-origin resolver as the callback');
+  assert.match(actions, /return configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/, 'OAuth initiation must use the trusted deployment origin');
   assert.match(actions, /redirectTo: `\$\{origin\}\/auth\/callback\?next=\$\{encodeURIComponent\(next\)\}`/);
   // An absent next still resolves to DEFAULT_REDIRECT rather than an open URL.
   assert.match(actions, /resolveRedirect\(read\(formData, 'next'\)/);

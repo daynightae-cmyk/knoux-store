@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { ProofGate } from '@/components/proof-lab/gate/ProofGate';
 import { getAuthCapabilities } from '@/lib/auth/capabilities';
 import { resolveRedirect, trustedOrigins } from '@/lib/auth/redirect';
-import { authCallbackOrigin } from '@/lib/auth/callback-origin';
+import { configuredAuthOrigin } from '@/lib/auth/callback-origin';
 import { pageMetadata } from '@/lib/metadata';
 import { createClient } from '@/lib/supabase/server';
 
@@ -23,11 +22,7 @@ export const metadata: Metadata = {
 const PROOF_LAB_ENTRY = '/build/proof-lab';
 
 async function requestedDestination(candidate: string | undefined): Promise<string> {
-  const requestHeaders = await headers();
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'production' ? 'https://knoux.store' : undefined);
-  const fallback = configuredOrigin?.split(',')[0]?.trim() || 'http://localhost:3000';
-  const request = new Request(fallback, { headers: requestHeaders });
-  const origin = authCallbackOrigin(request, configuredOrigin);
+  const origin = configuredAuthOrigin() ?? 'http://localhost:3000';
 
   return resolveRedirect(candidate, {
     origins: trustedOrigins(origin, process.env.NEXT_PUBLIC_SITE_URL),

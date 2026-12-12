@@ -1,12 +1,11 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { AuthError } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { getAuthCapabilities, type AuthProviderName } from '@/lib/auth/capabilities';
 import { resolveRedirect, trustedOrigins } from '@/lib/auth/redirect';
-import { authCallbackOrigin } from '@/lib/auth/callback-origin';
+import { configuredAuthOrigin } from '@/lib/auth/callback-origin';
 import { type AuthFormState } from '@/lib/auth/state';
 import {
   hasErrors,
@@ -53,12 +52,8 @@ function friendlyAuthError(error: AuthError): string {
   }
 }
 
-async function requestOrigin(): Promise<string> {
-  const requestHeaders = await headers();
-  const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === 'production' ? 'https://knoux.store' : undefined);
-  const fallback = configuredOrigin?.split(',')[0]?.trim() || 'http://localhost:3000';
-  const request = new Request(fallback, { headers: requestHeaders });
-  return authCallbackOrigin(request, configuredOrigin);
+function requestOrigin(): string {
+  return configuredAuthOrigin() ?? 'http://localhost:3000';
 }
 
 /**

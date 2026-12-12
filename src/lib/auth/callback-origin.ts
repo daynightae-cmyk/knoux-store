@@ -1,35 +1,59 @@
-import { publicRequestOrigin } from '../contact/intake-guard.ts';
-
 /**
- * Resolve the externally visible origin for an OAuth callback.
+ * Resolve the canonical browser-facing origin for this deployment.
  *
- * Next may see an internal request URL (for example http://localhost:3000)
- * behind the deployment proxy. The edge-forwarded host/protocol describe the
- * browser-facing origin and must be used for redirects back to the application.
+ * Vercel exposes a deployment-specific hostname for previews and a stable
+ * custom-domain origin for production. Prefer those trusted platform values
+ * over request headers, which are client-controlled and unsafe as redirect
+ * authorities. Local development falls back to the actual request URL.
  */
-export function authCallbackOrigin(request: Request, configuredOrigin?: string): string {
-  const requestOrigin = publicRequestOrigin(request);
-  const hostname = new URL(requestOrigin).hostname.toLowerCase();
-  const isLoopback = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
-
-  // A reverse proxy normally supplies x-forwarded-host. If it does not, a
-  // production server may expose only its internal localhost Host header.
-  // Never send a real user's OAuth round-trip to that private origin when a
-  // canonical public origin is configured for this deployment.
-  if (isLoopback && configuredOrigin) {
-    for (const candidate of configuredOrigin.split(',')) {
-      try {
-        const parsed = new URL(candidate.trim());
-        if ((parsed.protocol === 'https:' || parsed.protocol === 'http:') && !['localhost', '127.0.0.1', '::1'].includes(parsed.hostname.toLowerCase())) {
-          return parsed.origin;
-        }
-      } catch {
-        // Ignore malformed optional canonical origins; retain the request origin.
-      }
+export function configuredAuthOrigin(): string | undefined {
+  if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL) {
+    try {
+      return new URL(`https://${process.env.VERCEL_URL}`).origin;
+    } catch {
+      return undefined;
     }
   }
 
-  return requestOrigin;
+  if (process.env.VERCEL_ENV === 'production') {
+    const configured = process.env.NEXT_PUBLIC_SITE_URL?.split(',')[0]?.trim() || 'https://knoux.store';
+    try {
+      const parsed = new URL(configured);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.origin : 'https://knoux.store';
+    } catch {
+      return 'https://knoux.store';
+    }
+  }
+
+  const localSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.split(',')[0]?.trim();
+  if (localSiteUrl) {
+    try {
+      const parsed = new URL(localSiteUrl);
+      if (['localhost', '127.0.0.1', '::1'].includes(parsed.hostname.toLowerCase())) return parsed.origin;
+    } catch {
+      // Ignore malformed local development configuration.
+    }
+  }
+
+  return undefined;
+}
+
+/**
+ * Resolve the OAuth origin from trusted deployment configuration. Outside
+ * Vercel, local development uses the incoming request URL as its own origin;
+ * forwarded host headers are deliberately never used to construct redirects.
+ */
+export function authCallbackOrigin(request: Request, configuredOrigin?: string): string {
+  if (configuredOrigin) {
+    try {
+      const parsed = new URL(configuredOrigin);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.origin;
+    } catch {
+      // Fall through to the request's own origin if optional config is invalid.
+    }
+  }
+
+  return new URL(request.url).origin;
 }
 
 /**

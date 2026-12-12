@@ -2,86 +2,89 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadTypeScript } from './load.mjs';
 
-const { authCallbackOrigin, authCallbackUrl } = await loadTypeScript('../src/lib/auth/callback-origin.ts');
+const { authCallbackOrigin, authCallbackUrl, configuredAuthOrigin } = await loadTypeScript('../src/lib/auth/callback-origin.ts');
 
-test('OAuth callback uses the browser-facing origin when Next receives an internal localhost URL', () => {
-  const request = new Request('http://localhost:3000/auth/callback?code=proof', {
-    headers: {
-      host: 'localhost:3000',
-      'x-forwarded-host': 'knoux.store',
-      'x-forwarded-proto': 'https',
-    },
+function withEnv(values, run) {
+  const previous = Object.fromEntries(Object.keys(values).map((key) => [key, process.env[key]]));
+  for (const [key, value] of Object.entries(values)) {
+    if (value === undefined) delete process.env[key];
+    else process.env[key] = value;
+  }
+  try {
+    run();
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+}
+
+test('Vercel preview OAuth uses the deployment hostname, never forwarded request headers', () => {
+  withEnv({
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: 'knoux-store-git-fix-auth.vercel.app',
+    NEXT_PUBLIC_SITE_URL: 'https://knoux.store',
+  }, () => {
+    const request = new Request('http://localhost:3000/auth/callback?code=proof', {
+      headers: {
+        host: 'localhost:3000',
+        'x-forwarded-host': 'attacker.example',
+        'x-forwarded-proto': 'https',
+      },
+    });
+    const origin = configuredAuthOrigin();
+
+    assert.equal(origin, 'https://knoux-store-git-fix-auth.vercel.app');
+    assert.equal(authCallbackOrigin(request, origin), origin);
+    assert.equal(authCallbackUrl(request, '/build/proof-lab', origin).href, origin + '/build/proof-lab');
   });
-
-  assert.equal(authCallbackOrigin(request), 'https://knoux.store');
-  assert.equal(authCallbackUrl(request, '/build/proof-lab').href, 'https://knoux.store/build/proof-lab');
-  assert.equal(
-    authCallbackUrl(request, '/login?error=oauth_callback_failed').href,
-    'https://knoux.store/login?error=oauth_callback_failed',
-  );
 });
 
-test('OAuth callback falls back to the request origin when no proxy headers exist', () => {
-  const request = new Request('https://knoux.store/auth/callback?code=proof');
-
-  assert.equal(authCallbackOrigin(request), 'https://knoux.store');
-  assert.equal(authCallbackUrl(request, '/account').href, 'https://knoux.store/account');
+test('Vercel production OAuth uses the canonical custom domain', () => {
+  withEnv({
+    VERCEL_ENV: 'production',
+    VERCEL_URL: 'knoux-store-deployment.vercel.app',
+    NEXT_PUBLIC_SITE_URL: 'https://knoux.store',
+  }, () => {
+    assert.equal(configuredAuthOrigin(), 'https://knoux.store');
+  });
 });
 
-test('OAuth callback replaces an internal localhost host with the configured public origin', () => {
-  const request = new Request('http://localhost:3000/auth/callback?code=proof', {
-    headers: { host: 'localhost:3000' },
+test('Vercel production falls back to the canonical KNOUX domain when no site URL is configured', () => {
+  withEnv({
+    VERCEL_ENV: 'production',
+    VERCEL_URL: 'knoux-store-deployment.vercel.app',
+    NEXT_PUBLIC_SITE_URL: undefined,
+  }, () => {
+    assert.equal(configuredAuthOrigin(), 'https://knoux.store');
   });
-
-  assert.equal(authCallbackOrigin(request, 'https://knoux.store'), 'https://knoux.store');
-  assert.equal(
-    authCallbackUrl(request, '/build/proof-lab', 'https://knoux.store').href,
-    'https://knoux.store/build/proof-lab',
-  );
 });
 
-test('a trusted forwarded public host takes precedence over the configured canonical origin', () => {
-  const request = new Request('http://localhost:3000/auth/callback?code=proof', {
-    headers: { host: 'localhost:3000', 'x-forwarded-host': 'knoux.store', 'x-forwarded-proto': 'https' },
-  });
+test('local development uses the local request origin and ignores forwarded host headers', () => {
+  withEnv({ VERCEL_ENV: undefined, VERCEL_URL: undefined, NEXT_PUBLIC_SITE_URL: undefined }, () => {
+    const request = new Request('http://localhost:3001/auth/callback?code=proof', {
+      headers: { 'x-forwarded-host': 'attacker.example', 'x-forwarded-proto': 'https' },
+    });
 
-  assert.equal(authCallbackOrigin(request, 'https://preview.knoux.store'), 'https://knoux.store');
+    assert.equal(configuredAuthOrigin(), undefined);
+    assert.equal(authCallbackOrigin(request), 'http://localhost:3001');
+    assert.equal(authCallbackUrl(request, '/build/proof-lab').href, 'http://localhost:3001/build/proof-lab');
+  });
 });
 
-test('OAuth callback refuses an absolute off-origin destination', () => {
-  const request = new Request('http://localhost:3000/auth/callback', {
-    headers: {
-      'x-forwarded-host': 'knoux.store',
-      'x-forwarded-proto': 'https',
-    },
+test('a configured local site URL is respected in local development', () => {
+  withEnv({ VERCEL_ENV: undefined, VERCEL_URL: undefined, NEXT_PUBLIC_SITE_URL: 'http://localhost:3001' }, () => {
+    assert.equal(configuredAuthOrigin(), 'http://localhost:3001');
   });
+});
 
+test('callback URL refuses an absolute off-origin destination', () => {
+  const request = new Request('http://localhost:3000/auth/callback');
   assert.throws(() => authCallbackUrl(request, 'https://evil.example/path'), /public request origin/);
 });
 
-test('canonical deployment origin replaces an internal loopback origin when proxy headers are absent', () => {
-  const request = new Request('http://localhost:3000/auth/callback', {
-    headers: { host: 'localhost:3000' },
-  });
-
-  assert.equal(authCallbackOrigin(request, 'https://knoux.store'), 'https://knoux.store');
-  assert.equal(
-    authCallbackUrl(request, '/build/proof-lab', 'https://knoux.store').href,
-    'https://knoux.store/build/proof-lab',
-  );
-});
-
-test('a forwarded preview deployment wins over the canonical production fallback', () => {
-  const request = new Request('http://localhost:3000/auth/callback', {
-    headers: {
-      'x-forwarded-host': 'knoux-preview.vercel.app',
-      'x-forwarded-proto': 'https',
-    },
-  });
-
-  assert.equal(authCallbackOrigin(request, 'https://knoux.store'), 'https://knoux-preview.vercel.app');
-  assert.equal(
-    authCallbackUrl(request, '/build/proof-lab', 'https://knoux.store').href,
-    'https://knoux-preview.vercel.app/build/proof-lab',
-  );
+test('invalid configured origins fall back to the request origin', () => {
+  const request = new Request('http://localhost:3000/auth/callback');
+  assert.equal(authCallbackOrigin(request, 'javascript:alert(1)'), 'http://localhost:3000');
 });
