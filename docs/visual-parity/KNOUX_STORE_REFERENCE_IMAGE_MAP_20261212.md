@@ -47,3 +47,83 @@ holds only the seven files above, dated 10:04–10:12).
 Therefore the verified original inventory is **18 files** (11 + 7). The map treats the
 10 captures as evidence, never as authority — a captured screen cannot define its own
 target. No original was renamed, edited or deleted.
+## Generated artwork ledger (asset completion)
+
+Reference images above are targets. These are the real generated assets shipped with the build;
+every row was produced from an actual file on disk and hashed from its own bytes.
+
+| Usage | Count | Path root |
+|---|---:|---|
+| hero | 2 | /images/market-agents/hero/ |
+| category | 7 | /images/market-agents/categorys/ |
+| template | 18 | /images/market-agents/templates/ |
+| agent | 20 | /images/market-agents/agents/ |
+
+Total assets: **47**. Entries missing a SHA-256: **0**.
+
+### hero (2)
+
+| id | px | bytes | sha256 (first 12) |
+|---|---|---:|---|
+| market-hero | 2048x1143 | 186162 | e98691b0ae59 |
+| agents-hero | 2048x1143 | 164308 | 352cf61d33da |
+
+### category (7)
+
+| id | px | bytes | sha256 (first 12) |
+|---|---|---:|---|
+| category-ui-kits | 800x597 | 42062 | ecd3118b34eb |
+| category-portfolios | 800x597 | 16304 | 5577b438830e |
+| category-websites | 800x597 | 23252 | 4a5f9f5798e1 |
+| category-dashboards | 800x597 | 26066 | 6cbf6173d187 |
+| category-3d | 800x597 | 23572 | b6e028c5d7de |
+| category-motion | 800x597 | 35066 | 4a7c20b60ce9 |
+| category-knoux-first-party | 800x597 | 43194 | 67a38f3d1887 |
+
+### template (18)
+
+| id | px | bytes | sha256 (first 12) |
+|---|---|---:|---|
+| template-saas-launch | 900x900 | 24852 | 1990cb074a42 |
+| template-developer-portfolio | 900x900 | 18438 | 16599828b9ba |
+| template-analytics-dashboard | 900x900 | 20814 | 455771efbb6d |
+| template-product-showcase-3d | 900x900 | 23922 | 951d0e835dd6 |
+| template-3d-artist-portfolio | 900x900 | 62450 | 4ec04ade54fb |
+| template-agency-website | 900x900 | 47040 | 69eaf6921ce6 |
+| template-admin-console | 900x900 | 50414 | 06d6e7326f48 |
+| template-character-showcase | 900x900 | 54888 | 55a7bcaa980a |
+| template-creative-studio-portfolio | 900x900 | 67048 | 2320fac25f6d |
+| template-crm-workspace | 900x900 | 43346 | e0b27f7873a9 |
+| template-documentation-studio | 900x900 | 25404 | c60c2de28d7e |
+| template-ecommerce-starter | 900x900 | 30010 | 4d74987c0c89 |
+| template-launch-experience | 900x900 | 65896 | 2e0f8a95628d |
+| template-environment-studio | 900x900 | 67608 | e785ad43e4b7 |
+| template-interactive-hero | 900x900 | 34802 | 22731c51474e |
+| template-photographer-portfolio | 900x900 | 26834 | a4428171cb52 |
+| template-product-launch | 900x900 | 39750 | 053ff8163c5e |
+| template-saas-design-system | 900x900 | 70104 | 8e693b1ea546 |
+
+### agent (20)
+
+| id | px | bytes | sha256 (first 12) |
+|---|---|---:|---|
+| agent-3d_art_director | 900x900 | 29430 | 9fa9e8c42a20 |
+| agent-3d_creator | 900x900 | 30706 | 9dc2b66f3509 |
+| agent-architect | 900x900 | 55922 | f40d8493753c |
+| agent-brand_director | 900x900 | 38114 | 044e753c410c |
+| agent-code_reviewer | 900x900 | 33372 | ab961fce2622 |
+| agent-copy_studio | 900x900 | 22994 | 20d6c47e6aa7 |
+| agent-design_system | 900x900 | 56128 | c301e00f31f2 |
+| agent-director | 900x900 | 59550 | 29bc59718b7a |
+| agent-frontend_engineer | 900x900 | 41210 | d4ceed43a772 |
+| agent-fullstack_engineer | 900x900 | 27210 | 34aab0325099 |
+| agent-motion_studio | 900x900 | 51008 | 2e8957febd0b |
+| agent-planner | 900x900 | 45646 | fc668f32184d |
+| agent-researcher | 900x900 | 36414 | 52aeed7c7b1b |
+| agent-security_reviewer | 900x900 | 81310 | 7cb25be77a8c |
+| agent-strategist | 900x900 | 37508 | e2a58d96c856 |
+| agent-test_engineer | 900x900 | 31132 | b7a6b8c46a07 |
+| agent-ui_designer | 900x900 | 27428 | 53589ee5dd84 |
+| agent-ux_researcher | 900x900 | 30634 | 75b4e37ae8d9 |
+| agent-visual_qa | 900x900 | 12616 | 1d86c9c1a5b3 |
+| agent-web_builder | 900x900 | 54338 | 15d0531796f3 |

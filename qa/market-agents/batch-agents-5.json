@@ -1,0 +1,32 @@
+[
+  {
+    "id": "agent-strategist",
+    "slug": "strategist",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Strategist agent",
+    "alt": "A brushed-gold knight abstraction on a violet glass plate with amber trajectory arcs ahead",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-strategist.png"
+  },
+  {
+    "id": "agent-test_engineer",
+    "slug": "test_engineer",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Test Engineer agent",
+    "alt": "A grid of violet glass test cells with gold tick glyphs and two amber-ringed cells tilted out",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-test-engineer.png"
+  },
+  {
+    "id": "agent-ui_designer",
+    "slug": "ui_designer",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX UI Designer agent",
+    "alt": "A gold drafting compass drawing an arc on a violet glass canvas with frosted swatch discs",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-ui-designer.png"
+  }
+]

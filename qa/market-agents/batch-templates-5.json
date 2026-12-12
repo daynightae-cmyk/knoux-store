@@ -1,0 +1,32 @@
+[
+  {
+    "id": "template-environment-studio",
+    "slug": "environment-studio",
+    "group": "templates",
+    "purpose": "Template artwork for KNOUX Environment Studio in the Market catalog grid",
+    "alt": "Environment studio template artwork: a sculpted terrain island inside a gold wireframe cage with fog and light probes",
+    "usage": "template",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-environment-studio.png"
+  },
+  {
+    "id": "template-interactive-hero",
+    "slug": "interactive-hero",
+    "group": "templates",
+    "purpose": "Template artwork for KNOUX Interactive Hero in the Market catalog grid",
+    "alt": "Interactive hero template artwork: stacked translucent glass planes with gold geometry and an easing curve timeline",
+    "usage": "template",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-interactive-hero.png"
+  },
+  {
+    "id": "template-photographer-portfolio",
+    "slug": "photographer-portfolio",
+    "group": "templates",
+    "purpose": "Template artwork for KNOUX Photographer Portfolio in the Market catalog grid",
+    "alt": "Photographer portfolio template artwork: a curated cluster of framed duotone prints under a raking spotlight",
+    "usage": "template",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-photographer-portfolio.png"
+  }
+]
