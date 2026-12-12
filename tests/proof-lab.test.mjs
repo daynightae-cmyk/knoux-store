@@ -41,7 +41,7 @@ test('the gate resolves next through the shared same-origin resolver and falls b
 
 test('OAuth sign-in carries the requested destination into the callback', () => {
   const actions = read('src/lib/auth/actions.ts');
-  assert.match(actions, /const next = await resolveSignInDestination\(formData\)/);
+  assert.match(actions, /const next = resolveSignInDestination\(formData\)/);
   assert.match(actions, /return configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/, 'OAuth initiation must use the trusted deployment origin');
   assert.match(actions, /redirectTo: `\$\{origin\}\/auth\/callback\?next=\$\{encodeURIComponent\(next\)\}`/);
   // An absent next still resolves to DEFAULT_REDIRECT rather than an open URL.

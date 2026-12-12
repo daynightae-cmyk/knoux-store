@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 /** The workspace gate always leads here unless a safe in-app target is named. */
 const PROOF_LAB_ENTRY = '/build/proof-lab';
 
-async function requestedDestination(candidate: string | undefined): Promise<string> {
+function requestedDestination(candidate: string | undefined): string {
   const origin = configuredAuthOrigin() ?? 'http://localhost:3000';
 
   return resolveRedirect(candidate, {
@@ -44,7 +44,7 @@ export default async function ProofLabGatePage({
 }) {
   const params = await searchParams;
   const rawNext = Array.isArray(params.next) ? params.next[0] : params.next;
-  const next = await requestedDestination(rawNext);
+  const next = requestedDestination(rawNext);
 
   const supabase = await createClient();
   const [{ data }, capabilities] = await Promise.all([

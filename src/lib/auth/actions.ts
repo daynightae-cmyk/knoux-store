@@ -67,8 +67,8 @@ function requestOrigin(): string {
  * `DEFAULT_REDIRECT`, so the worst case is the behaviour that existed before a
  * return path was supported at all.
  */
-async function resolveSignInDestination(formData: FormData): Promise<string> {
-  const origin = await requestOrigin();
+function resolveSignInDestination(formData: FormData): string {
+  const origin = requestOrigin();
   return resolveRedirect(read(formData, 'next'), {
     origins: trustedOrigins(origin, process.env.NEXT_PUBLIC_SITE_URL),
   }).path;
@@ -98,7 +98,7 @@ export async function signInAction(
   });
   if (error) return failure(friendlyAuthError(error));
 
-  redirect(await resolveSignInDestination(formData));
+  redirect(resolveSignInDestination(formData));
 }
 
 export async function signUpAction(
@@ -121,7 +121,7 @@ export async function signUpAction(
   }
 
   const supabase = await createClient();
-  const origin = await requestOrigin();
+  const origin = requestOrigin();
   const { data, error } = await supabase.auth.signUp({
     email: normaliseEmail(input.email),
     password: input.password,
@@ -163,8 +163,8 @@ export async function oauthSignInAction(
   }
 
   const supabase = await createClient();
-  const origin = await requestOrigin();
-  const next = await resolveSignInDestination(formData);
+  const origin = requestOrigin();
+  const next = resolveSignInDestination(formData);
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {
@@ -191,7 +191,7 @@ export async function requestPasswordResetAction(
   }
 
   const supabase = await createClient();
-  const origin = await requestOrigin();
+  const origin = requestOrigin();
   const { error } = await supabase.auth.resetPasswordForEmail(normaliseEmail(input.email), {
     redirectTo: `${origin}/auth/callback?next=/update-password`,
   });
