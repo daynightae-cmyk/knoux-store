@@ -170,10 +170,11 @@ export async function oauthSignInAction(
 
   const supabase = await createClient();
   const origin = await requestOrigin();
+  const next = await resolveSignInDestination(formData);
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {
-      redirectTo: `${origin}/auth/callback?next=/account`,
+      redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
       skipBrowserRedirect: true,
     },
   });

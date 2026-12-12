@@ -20,8 +20,12 @@ const isDevelopment = process.env.NODE_ENV !== 'production';
  * Setting the option to the value Next.js would have chosen anyway silences
  * the warning without changing what it does: `next/dist/server/config.js` uses
  * this value as the tracing root and skips the boundary warning entirely.
+ *
+ * `KNOUX_WORKSPACE_ROOT` is a local-verification escape hatch for worktrees
+ * that borrow a parent checkout's `node_modules` through a junction. It is
+ * unset in CI and in production, where the inferred root is already correct.
  */
-const repoRoot = import.meta.dirname;
+const repoRoot = process.env.KNOUX_WORKSPACE_ROOT || import.meta.dirname;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -34,6 +38,17 @@ const nextConfig = {
   // Lets a local verification build run beside another checkout or a running
   // dev server without the two fighting over the same build directory.
   distDir: process.env.NEXT_DIST_DIR || '.next',
+
+  /**
+   * Worktrees created under a shared parent often reuse one installed
+   * `node_modules` through a junction. Turbopack refuses to resolve a package
+   * outside the directory it inferred as the workspace, and in that layout the
+   * package lives one level above the worktree. When the caller widens the
+   * workspace root explicitly, Turbopack must use the same directory the
+   * tracing root already uses; two different roots is a configuration error.
+   * The value is opt-in, so a normal checkout and CI keep the inferred root.
+   */
+  ...(process.env.KNOUX_WORKSPACE_ROOT ? { turbopack: { root: repoRoot } } : {}),
 
   // Base44 preview origin — Next.js gates dev assets/HMR by origin; without
   // this the preview's requests for dev modules are blocked.
