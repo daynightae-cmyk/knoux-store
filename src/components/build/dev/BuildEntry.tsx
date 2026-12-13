@@ -20,13 +20,14 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { BuildEntryGate } from './BuildEntryGate';
 import { HeroBuild } from './HeroBuild';
 import { cueAtmosphere } from './living-atmosphere';
+import type { DashboardTemplate } from './BuildDashboard';
 
 const Workspace = dynamic(
   () => import('./DevWorkspaceHome').then((module) => module.DevWorkspaceHome),
   { ssr: false, loading: () => null },
 );
 
-export function BuildEntry({ registryCount, introduction = false }: { registryCount?: number; introduction?: boolean }) {
+export function BuildEntry({ registryCount, templates, introduction = false }: { registryCount?: number; templates?: readonly DashboardTemplate[]; introduction?: boolean }) {
   const { dispatch } = useBuildWorkspace();
   const [previewMode, setPreviewMode] = useState(false);
   const focusWorkspace = useRef(false);
@@ -82,6 +83,6 @@ export function BuildEntry({ registryCount, introduction = false }: { registryCo
 
   return <>
     <BuildEntryGate />
-    {showWorkspace ? <Workspace registryCount={registryCount} /> : <HeroBuild onEnter={enterWorkspace} registryCount={registryCount} />}
+    {showWorkspace ? <Workspace registryCount={registryCount} templates={templates} /> : <HeroBuild onEnter={enterWorkspace} registryCount={registryCount} />}
   </>;
 }
