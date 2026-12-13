@@ -783,7 +783,35 @@
 }
 :global(.knoux-stage):has(.route) :global(.knoux-stage__hud) { height: 100%; align-content: stretch; }
 
-.homeFit { height: 100%; flex: none; grid-template-rows: auto minmax(0, 1.45fr) auto auto minmax(0, 1.05fr) minmax(0, .92fr); }
+/* Row ratios measured off the approved reference canvas
+   (hero 0-43, categories 44-54, header 56-60, cards 61-83, promos 85-100).
+   Normalised by the smallest band so the fractions survive any canvas height. */
+.homeFit { height: 100%; flex: none; grid-template-rows: auto minmax(0, 2.7fr) minmax(0, .7fr) minmax(0, .32fr) minmax(0, 1.44fr) minmax(0, 1fr); }
+.homeFit .categoryRow { min-height: 0; }
+.homeFit .categoryTile { padding: 7px 6px 9px; gap: 6px; }
+.homeFit .categoryTile i { width: 32px; height: 32px; }
+.homeFit .categoryTile strong { font-size: 11px; }
+.homeFit .card { grid-template-rows: minmax(0, 1fr) auto; }
+.homeFit .cardArt { aspect-ratio: auto; height: 100%; }
+.homeFit .promo { overflow: hidden; }
+
+/* Agents directory: the reference canvas is hero 0-44, filters 45-56, grid 58-100
+   with a right-hand detail column running the full height and no bottom band.
+   The hero therefore takes 37% of the canvas after the masthead, and the roster
+   (filters + grid) owns everything below it. */
+.agentFit {
+  height: 100%;
+  min-height: 0;
+  align-content: stretch;
+}
+.agentFit .hero,
+.agentFit .heroCompact { min-height: 0; }
+.agentFit .columns { min-height: 0; align-items: stretch; }
+.agentFit .columns > * { min-height: 0; }
+.agentFit .columns > aside > * { min-height: 0; }
+.asidePromo { align-content: start; }
+
+
 .homeFit .hero {
   background:
     radial-gradient(ellipse 52% 92% at 96% 50%, rgba(124, 58, 237, .2), transparent 66%),

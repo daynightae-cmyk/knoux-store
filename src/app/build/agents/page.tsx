@@ -60,7 +60,7 @@ export default function AgentsDirectoryPage() {
   const totalCapabilities = catalog.agents.reduce((total, agent) => total + agent.capabilities.length, 0);
 
   return (
-    <div className={styles.route}>
+    <div className={`${styles.route} ${styles.agentFit}`}>
       <SectionMasthead area="agents" active="directory" />
 
       <section className={`${styles.hero} ${styles.heroCompact}`}>
@@ -134,14 +134,14 @@ export default function AgentsDirectoryPage() {
               <MgIcon name="cable" size={13} /> Inspect providers
             </Link>
           </section>
+
+          <section className={`${styles.panel} ${styles.asidePromo}`}>
+            <strong className={styles.headTitle}><i aria-hidden="true" />Build your own roster</strong>
+            <p className={styles.note}>Workflows, approvals, handoffs and budgets are all declared in the registry — the studio shows the graph before anything claims to run.</p>
+            <Link className={`${styles.button} ${styles.smallButton}`} href="/build/agents/studio">Open Agent Studio <MgIcon name="arrow" size={12} /></Link>
+          </section>
         </aside>
       </div>
-
-      <section className={styles.promo} style={{ minHeight: 120 }}>
-        <strong>Build your own roster with Agent Studio</strong>
-        <p>Workflows, approvals, handoffs and budgets are all declared in the registry — the studio shows the graph before anything claims to run.</p>
-        <Link className={`${styles.button} ${styles.smallButton}`} href="/build/agents/studio">Open Agent Studio <MgIcon name="arrow" size={12} /></Link>
-      </section>
     </div>
   );
 }
