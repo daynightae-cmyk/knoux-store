@@ -33,6 +33,14 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
   const selectedRegion = regionFact ? (snapshot.regionRollup.find((row) => row.region === regionFact.region) ?? null) : null;
 
   return <div className={styles.stack}>
+    <header className={styles.hero}>
+      <div className={styles.heroCopy}>
+        <p className={styles.heroEyebrow}>KNOUX <span>FREE AI UNIVERSE</span></p>
+        <h1>Discover · Connect · <em>Explore the world of free AI</em></h1>
+        <p className={styles.heroSub}>Genuinely free providers, free hosted models, trials, credits and self-hosted runtimes — every claim verified from a real source.</p>
+      </div>
+      <div className={styles.heroMark} aria-hidden="true"><OrbitMark size={120} /></div>
+    </header>
     <div className={styles.statRow}>
       <StatTile label="Curated providers" value={snapshot.metrics.providers} hint="in the source-backed catalogue" accent />
       <StatTile label="Evidenced free providers" value={snapshot.metrics.knownFreeProviders} hint="positive claim + source" />
@@ -60,6 +68,14 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
             <label className={styles.checkRow}><input type="checkbox" checked={filters.classes.has('PROMOTIONAL_CREDITS')} onChange={() => filters.toggleClass('PROMOTIONAL_CREDITS')} /><span className={styles.dotViolet} aria-hidden="true" />Promotional credits</label>
             <label className={styles.checkRow}><input type="checkbox" checked={filters.classes.has('OPEN_SOURCE_SELF_HOSTED')} onChange={() => filters.toggleClass('OPEN_SOURCE_SELF_HOSTED')} /><span className={styles.dotViolet} aria-hidden="true" />Open source / self-hosted</label>
             <label className={styles.checkRow}><input type="checkbox" checked={filters.classes.has('PAID_ONLY')} onChange={() => filters.toggleClass('PAID_ONLY')} /><span className={styles.dotGrey} aria-hidden="true" />Paid only</label>
+          </div>
+        </section>
+
+        <section className={styles.runtimePanel} aria-labelledby="runtime-heading">
+          <header className={styles.cardHead}><div><p>Managed runtime</p><h2 id="runtime-heading">KNOUX Runtime</h2></div></header>
+          <div className={styles.runtimeBody}>
+            <span className={styles.runtimeDot} aria-hidden="true" />
+            <div><strong>Integration not verified</strong><small>The managed runtime identity was not found in this deployment. No shared credential or “24h” access is claimed until a real provider route is proven.</small></div>
           </div>
         </section>
       </div>

@@ -77,6 +77,10 @@ export function AgentsView({ providerOs }: { providerOs: AgentsSnapshot }) {
           <header className={styles.cardHead}><div><p>Bindings</p><h2 id="bindings">MCP · plugins · skills</h2></div></header>
           {inventory.length === 0 ? <div className={styles.empty}>No binding measured.</div> : <ul className={styles.agentList}>{inventory.map((item) => <li key={item.id}><div><strong>{item.name}</strong><small>{item.kind} · {item.state}</small></div></li>)}</ul>}
         </section>
+        <section className={styles.card} aria-labelledby="agent-templates">
+          <header className={styles.cardHead}><div><p>Starters</p><h2 id="agent-templates">Agent templates</h2></div></header>
+          <ul className={styles.agentList}>{TEMPLATES.map((template) => <li key={template}><div><strong>{template}</strong><small>Template · requires a connected executor</small></div><button type="button" className={styles.cardAction} disabled>Use</button></li>)}</ul>
+        </section>
       </div>
     </div>
     <p className={styles.detailNote}>Permissions default to deny. An agent is never shown as executable unless a trusted adapter and permission path exist.</p>

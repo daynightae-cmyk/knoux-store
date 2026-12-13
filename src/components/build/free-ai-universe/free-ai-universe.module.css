@@ -6,6 +6,22 @@
 .visuallyHiddenHeading{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stack{display:grid;gap:14px}
 
+/* Overview hero --------------------------------------------------------- */
+.hero{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border:1px solid #302d43;border-radius:18px;padding:24px 26px;overflow:hidden;
+  background:radial-gradient(ellipse 60% 120% at 88% 0%,rgba(124,58,237,.32),transparent 60%),radial-gradient(ellipse 40% 90% at 10% 100%,rgba(91,33,182,.24),transparent 65%),linear-gradient(150deg,rgba(28,16,56,.85),rgba(8,8,15,.95))}
+.heroCopy{position:relative;z-index:1;max-width:720px}
+.heroEyebrow{margin:0 0 12px;font:600 12px var(--mono);letter-spacing:.18em;color:#e9d5ff}
+.heroEyebrow span{color:#c084fc}
+.hero h1{margin:0;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.05em;line-height:1.02}
+.hero h1 em{font-style:normal;display:block;color:#d8b4fe;text-shadow:0 0 34px rgba(192,132,252,.5)}
+.heroSub{margin:14px 0 0;color:#b9b5c8;font-size:13px;line-height:1.6;max-width:600px}
+.heroMark{position:relative;z-index:1;flex:none;filter:drop-shadow(0 0 30px rgba(124,58,237,.6))}
+.runtimePanel{border:1px solid #302d43;border-radius:16px;background:linear-gradient(160deg,rgba(26,15,50,.72),rgba(9,9,16,.9))}
+.runtimeBody{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
+.runtimeDot{width:10px;height:10px;border-radius:50%;background:#fbbf24;box-shadow:0 0 12px #fbbf24;margin-top:4px;flex:none}
+.runtimeBody strong{display:block;font-size:12px;color:#fde68a}
+.runtimeBody small{display:block;color:#a9a5ba;font-size:11px;line-height:1.5;margin-top:4px}
+
 /* Top bar --------------------------------------------------------------- */
 .topBar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .topBarLeft{display:flex;align-items:center;gap:10px;font:600 12px var(--mono);letter-spacing:.16em;color:#c4b5fd}
