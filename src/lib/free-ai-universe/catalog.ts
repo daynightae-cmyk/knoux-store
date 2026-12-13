@@ -4,6 +4,7 @@ import type {
   EvidenceSourceType,
   Confidence,
   FreeOffer,
+  FreeOfferClass,
   ProviderGeoFact,
   VerificationState,
 } from './types';
@@ -38,6 +39,47 @@ function hq(providerId: string, label: string, countryCode: string | null, regio
 }
 
 /**
+ * An offer defaults to the honest "not substantiated" shape: no quota, no
+ * card claim, model access and unknown trial terms. Each call states only the
+ * fields its source actually supports, so a missing fact stays null instead of
+ * being copied from a neighbouring provider.
+ */
+function offer(
+  id: string,
+  providerId: string,
+  classification: FreeOfferClass,
+  summary: string,
+  evidenceRecords: EvidenceRecord[],
+  overrides: Partial<Omit<FreeOffer, 'id' | 'providerId' | 'classification' | 'summary' | 'evidence'>> = {},
+): FreeOffer {
+  const record: FreeOffer = {
+    id,
+    providerId,
+    classification,
+    summary,
+    evidence: evidenceRecords,
+    modelId: null,
+    accessScope: 'MODEL_ACCESS',
+    apiIncluded: true,
+    cardRequired: false,
+    billingActivationRequired: false,
+    requestsPerMinute: null,
+    requestsPerDay: null,
+    requestsPerMonth: null,
+    tokenQuota: null,
+    quotaResetWindow: null,
+    creditsGranted: null,
+    creditsCurrency: null,
+    maxContextTokens: null,
+    maxOutputTokens: null,
+    trialDurationDays: null,
+    trialStartSemantics: null,
+    eligibility: { regions: [], accountTypes: [] },
+  };
+  return Object.assign(record, overrides);
+}
+
+/**
  * The curated catalogue.
  *
  * Every positive free claim carries at least one official-source evidence
@@ -58,15 +100,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'openai-api', providerId: 'openai', modelId: null, classification: 'PAID_ONLY', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: true, billingActivationRequired: true,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Platform API usage is billed; free web chat is a separate consumer product, not an API free plan.',
-        evidence: [evidence('openai-pricing', 'API usage is paid; no API free tier published.', 'https://openai.com/api/pricing/', 'OFFICIAL_PRICING_PAGE', 'MEDIUM', 'CURATED_REVIEW_REQUIRED')],
-      },
+      offer('openai-api', 'openai', 'PAID_ONLY', 'Platform API usage is billed; free web chat is a separate consumer product, not an API free plan.', [evidence('openai-pricing', 'API usage is paid; no API free tier published.', 'https://openai.com/api/pricing/', 'OFFICIAL_PRICING_PAGE', 'MEDIUM', 'CURATED_REVIEW_REQUIRED')], { cardRequired: true, billingActivationRequired: true }),
     ],
     geo: [hq('openai', 'San Francisco, United States', 'US', 'North America', 37.7749, -122.4194, 'https://openai.com/about/')],
   },
@@ -82,15 +116,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'gemini-free', providerId: 'gemini', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: 'DAY',
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'The Gemini API publishes a free tier with daily request limits shared across Flash and Flash-Lite; exact limits change and are shown on the pricing page.',
-        evidence: [evidence('gemini-pricing', 'Free tier exists with daily (RPD) limits on Flash/Flash-Lite.', 'https://ai.google.dev/gemini-api/docs/pricing', 'OFFICIAL_PRICING_PAGE', 'HIGH')],
-      },
+      offer('gemini-free', 'gemini', 'FREE_TIER', 'The Gemini API publishes a free tier with daily request limits shared across Flash and Flash-Lite; exact limits change and are shown on the pricing page.', [evidence('gemini-pricing', 'Free tier exists with daily (RPD) limits on Flash/Flash-Lite.', 'https://ai.google.dev/gemini-api/docs/pricing', 'OFFICIAL_PRICING_PAGE', 'HIGH')], { quotaResetWindow: 'DAY' }),
     ],
     geo: [hq('gemini', 'Mountain View, United States', 'US', 'North America', 37.4220, -122.0841, 'https://about.google/')],
   },
@@ -106,15 +132,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'openrouter-free', providerId: 'openrouter', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: 'DAY',
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Free models are gated by a daily request ceiling that changes with the account tier; the exact ceiling is reported per key at runtime.',
-        evidence: [evidence('openrouter-limits', 'Free-model requests are gated by a daily ceiling reported by the key endpoint.', 'https://openrouter.ai/docs/api-reference/limits', 'OFFICIAL_DOCS', 'HIGH')],
-      },
+      offer('openrouter-free', 'openrouter', 'FREE_TIER', 'Free models are gated by a daily request ceiling that changes with the account tier; the exact ceiling is reported per key at runtime.', [evidence('openrouter-limits', 'Free-model requests are gated by a daily ceiling reported by the key endpoint.', 'https://openrouter.ai/docs/api-reference/limits', 'OFFICIAL_DOCS', 'HIGH')], { quotaResetWindow: 'DAY' }),
     ],
     geo: [hq('openrouter', 'San Francisco, United States', 'US', 'North America', 37.7749, -122.4194, 'https://openrouter.ai/')],
   },
@@ -130,15 +148,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'groq-free', providerId: 'groq', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Groq documents base rate limits for its free developer tier; exact per-model limits are shown per organisation in the console.',
-        evidence: [evidence('groq-limits', 'Base free/developer rate limits are published; exact values per model.', 'https://console.groq.com/docs/rate-limits', 'OFFICIAL_DOCS', 'HIGH')],
-      },
+      offer('groq-free', 'groq', 'FREE_TIER', 'Groq documents base rate limits for its free developer tier; exact per-model limits are shown per organisation in the console.', [evidence('groq-limits', 'Base free/developer rate limits are published; exact values per model.', 'https://console.groq.com/docs/rate-limits', 'OFFICIAL_DOCS', 'HIGH')]),
     ],
     geo: [hq('groq', 'Mountain View, United States', 'US', 'North America', 37.3861, -122.0839, 'https://groq.com/')],
   },
@@ -154,15 +164,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'mistral-tier', providerId: 'mistral', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: null, billingActivationRequired: null,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Mistral publishes an included-usage tier, but current docs describe pay-as-you-go gating for API usage; the free scope must be re-verified before it is shown as confirmed.',
-        evidence: [evidence('mistral-tier', 'Included monthly usage exists; API gating terms are documented.', 'https://docs.mistral.ai/deployment/laplateforme/tier/', 'OFFICIAL_DOCS', 'LOW', 'CURATED_REVIEW_REQUIRED')],
-      },
+      offer('mistral-tier', 'mistral', 'FREE_TIER', 'Mistral publishes an included-usage tier, but current docs describe pay-as-you-go gating for API usage; the free scope must be re-verified before it is shown as confirmed.', [evidence('mistral-tier', 'Included monthly usage exists; API gating terms are documented.', 'https://docs.mistral.ai/deployment/laplateforme/tier/', 'OFFICIAL_DOCS', 'LOW', 'CURATED_REVIEW_REQUIRED')], { cardRequired: null, billingActivationRequired: null }),
     ],
     geo: [hq('mistral', 'Paris, France', 'FR', 'Europe', 48.8566, 2.3522, 'https://mistral.ai/')],
   },
@@ -178,24 +180,8 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'deepseek-api', providerId: 'deepseek', modelId: null, classification: 'PAID_ONLY', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: true, billingActivationRequired: true,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'The DeepSeek API is billed per token. Its open weights may be self-hosted separately; that is not a free API plan.',
-        evidence: [evidence('deepseek-pricing', 'API is billed per token with peak/off-peak rates.', 'https://api-docs.deepseek.com/quick_start/pricing', 'OFFICIAL_PRICING_PAGE', 'HIGH')],
-      },
-      {
-        id: 'deepseek-open', providerId: 'deepseek', modelId: null, classification: 'OPEN_SOURCE_SELF_HOSTED', accessScope: 'SELF_HOSTED',
-        apiIncluded: false, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Open-weight releases can be self-hosted. Downloadable weights are distinct from free hosted inference.',
-        evidence: [evidence('deepseek-open', 'Open-weight model releases are published for self-hosting.', 'https://github.com/deepseek-ai', 'OFFICIAL_REPOSITORY', 'MEDIUM')],
-      },
+      offer('deepseek-api', 'deepseek', 'PAID_ONLY', 'The DeepSeek API is billed per token. Its open weights may be self-hosted separately; that is not a free API plan.', [evidence('deepseek-pricing', 'API is billed per token with peak/off-peak rates.', 'https://api-docs.deepseek.com/quick_start/pricing', 'OFFICIAL_PRICING_PAGE', 'HIGH')], { cardRequired: true, billingActivationRequired: true }),
+      offer('deepseek-open', 'deepseek', 'OPEN_SOURCE_SELF_HOSTED', 'Open-weight releases can be self-hosted. Downloadable weights are distinct from free hosted inference.', [evidence('deepseek-open', 'Open-weight model releases are published for self-hosting.', 'https://github.com/deepseek-ai', 'OFFICIAL_REPOSITORY', 'MEDIUM')], { accessScope: 'SELF_HOSTED', apiIncluded: false }),
     ],
     geo: [hq('deepseek', 'Hangzhou, China', 'CN', 'Asia', 30.2741, 120.1551, 'https://www.deepseek.com/')],
   },
@@ -211,15 +197,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'qwen-open', providerId: 'qwen', modelId: null, classification: 'OPEN_SOURCE_SELF_HOSTED', accessScope: 'SELF_HOSTED',
-        apiIncluded: false, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Qwen publishes open-weight models for self-hosting; managed API access is a separate paid service.',
-        evidence: [evidence('qwen-open', 'Open-weight Qwen releases are published for self-hosting.', 'https://github.com/QwenLM', 'OFFICIAL_REPOSITORY', 'MEDIUM')],
-      },
+      offer('qwen-open', 'qwen', 'OPEN_SOURCE_SELF_HOSTED', 'Qwen publishes open-weight models for self-hosting; managed API access is a separate paid service.', [evidence('qwen-open', 'Open-weight Qwen releases are published for self-hosting.', 'https://github.com/QwenLM', 'OFFICIAL_REPOSITORY', 'MEDIUM')], { accessScope: 'SELF_HOSTED', apiIncluded: false }),
     ],
     geo: [hq('qwen', 'Hangzhou, China', 'CN', 'Asia', 30.2741, 120.1551, 'https://www.alibabacloud.com/')],
   },
@@ -235,15 +213,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY', 'OAUTH'],
     registeredAdapter: false,
     offers: [
-      {
-        id: 'github-models-free', providerId: 'github-models', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: ['GITHUB_ACCOUNT'] },
-        summary: 'GitHub Models offers rate-limited free usage authenticated with a GitHub account; per-tier limits are documented.',
-        evidence: [evidence('github-models-docs', 'Free, rate-limited usage via GitHub account is documented.', 'https://docs.github.com/en/github-models/about-github-models', 'OFFICIAL_DOCS', 'MEDIUM')],
-      },
+      offer('github-models-free', 'github-models', 'FREE_TIER', 'GitHub Models offers rate-limited free usage authenticated with a GitHub account; per-tier limits are documented.', [evidence('github-models-docs', 'Free, rate-limited usage via GitHub account is documented.', 'https://docs.github.com/en/github-models/about-github-models', 'OFFICIAL_DOCS', 'MEDIUM')], { eligibility: { regions: [], accountTypes: ['GITHUB_ACCOUNT'] } }),
     ],
     geo: [hq('github-models', 'San Francisco, United States', 'US', 'North America', 37.7749, -122.4194, 'https://github.com/about')],
   },
@@ -259,15 +229,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: false,
     offers: [
-      {
-        id: 'cloudflare-free', providerId: 'cloudflare', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: 'DAY',
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Workers AI includes a daily free neuron allocation before paid usage begins; the exact allocation is published in the docs.',
-        evidence: [evidence('cloudflare-free', 'A daily free allocation before billing is documented.', 'https://developers.cloudflare.com/workers-ai/platform/pricing/', 'OFFICIAL_PRICING_PAGE', 'MEDIUM')],
-      },
+      offer('cloudflare-free', 'cloudflare', 'FREE_TIER', 'Workers AI includes a daily free neuron allocation before paid usage begins; the exact allocation is published in the docs.', [evidence('cloudflare-free', 'A daily free allocation before billing is documented.', 'https://developers.cloudflare.com/workers-ai/platform/pricing/', 'OFFICIAL_PRICING_PAGE', 'MEDIUM')], { quotaResetWindow: 'DAY' }),
     ],
     geo: [hq('cloudflare', 'San Francisco, United States', 'US', 'North America', 37.7749, -122.4194, 'https://www.cloudflare.com/')],
   },
@@ -283,15 +245,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: false,
     offers: [
-      {
-        id: 'hf-credits', providerId: 'huggingface', modelId: null, classification: 'PROMOTIONAL_CREDITS', accessScope: 'CREDITS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: 'MONTH',
-        creditsGranted: null, creditsCurrency: 'USD', maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: 'FIXED_DATE', eligibility: { regions: [], accountTypes: [] },
-        summary: 'A recurring monthly credit is granted for inference providers; the exact credit value is published and can change.',
-        evidence: [evidence('hf-credits', 'Monthly inference credits for signed-in users are documented.', 'https://huggingface.co/docs/inference-providers/pricing', 'OFFICIAL_PRICING_PAGE', 'MEDIUM')],
-      },
+      offer('hf-credits', 'huggingface', 'PROMOTIONAL_CREDITS', 'A recurring monthly credit is granted for inference providers; the exact credit value is published and can change.', [evidence('hf-credits', 'Monthly inference credits for signed-in users are documented.', 'https://huggingface.co/docs/inference-providers/pricing', 'OFFICIAL_PRICING_PAGE', 'MEDIUM')], { accessScope: 'CREDITS', quotaResetWindow: 'MONTH', creditsCurrency: 'USD', trialStartSemantics: 'FIXED_DATE' }),
     ],
     geo: [hq('huggingface', 'New York, United States', 'US', 'North America', 40.7128, -74.0060, 'https://huggingface.co/')],
   },
@@ -307,15 +261,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: false,
     offers: [
-      {
-        id: 'cerebras-free', providerId: 'cerebras', modelId: null, classification: 'FREE_TIER', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Cerebras advertises a free tier with documented rate limits; exact limits require console confirmation.',
-        evidence: [evidence('cerebras-free', 'Free tier with rate limits is advertised in the docs.', 'https://inference-docs.cerebras.ai/support/rate-limits', 'OFFICIAL_DOCS', 'LOW')],
-      },
+      offer('cerebras-free', 'cerebras', 'FREE_TIER', 'Cerebras advertises a free tier with documented rate limits; exact limits require console confirmation.', [evidence('cerebras-free', 'Free tier with rate limits is advertised in the docs.', 'https://inference-docs.cerebras.ai/support/rate-limits', 'OFFICIAL_DOCS', 'LOW')]),
     ],
     geo: [hq('cerebras', 'Sunnyvale, United States', 'US', 'North America', 37.3688, -122.0363, 'https://www.cerebras.ai/')],
   },
@@ -331,15 +277,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'together-credits', providerId: 'together', modelId: null, classification: 'PROMOTIONAL_CREDITS', accessScope: 'CREDITS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: 'USD', maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: 'REGISTRATION', eligibility: { regions: [], accountTypes: [] },
-        summary: 'New accounts receive a promotional credit; the exact amount is shown at sign-up and is not a permanent free tier.',
-        evidence: [evidence('together-credits', 'Sign-up promotional credit is offered.', 'https://www.together.ai/pricing', 'OFFICIAL_PRICING_PAGE', 'LOW')],
-      },
+      offer('together-credits', 'together', 'PROMOTIONAL_CREDITS', 'New accounts receive a promotional credit; the exact amount is shown at sign-up and is not a permanent free tier.', [evidence('together-credits', 'Sign-up promotional credit is offered.', 'https://www.together.ai/pricing', 'OFFICIAL_PRICING_PAGE', 'LOW')], { accessScope: 'CREDITS', creditsCurrency: 'USD', trialStartSemantics: 'REGISTRATION' }),
     ],
     geo: [hq('together', 'San Francisco, United States', 'US', 'North America', 37.7749, -122.4194, 'https://www.together.ai/')],
   },
@@ -355,15 +293,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: false,
     offers: [
-      {
-        id: 'cohere-trial', providerId: 'cohere', modelId: null, classification: 'TIME_LIMITED_TRIAL', accessScope: 'MODEL_ACCESS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: 'MONTH',
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: 'REGISTRATION', eligibility: { regions: [], accountTypes: [] },
-        summary: 'Trial keys are rate-limited, with production keys available on paid plans; trial duration terms must be confirmed on the pricing page.',
-        evidence: [evidence('cohere-trial', 'Trial keys with rate limits are documented.', 'https://docs.cohere.com/docs/rate-limits', 'OFFICIAL_DOCS', 'LOW')],
-      },
+      offer('cohere-trial', 'cohere', 'TIME_LIMITED_TRIAL', 'Trial keys are rate-limited, with production keys available on paid plans; trial duration terms must be confirmed on the pricing page.', [evidence('cohere-trial', 'Trial keys with rate limits are documented.', 'https://docs.cohere.com/docs/rate-limits', 'OFFICIAL_DOCS', 'LOW')], { quotaResetWindow: 'MONTH', trialStartSemantics: 'REGISTRATION' }),
     ],
     geo: [hq('cohere', 'Toronto, Canada', 'CA', 'North America', 43.6532, -79.3832, 'https://cohere.com/')],
   },
@@ -379,15 +309,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['API_KEY'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'nvidia-credits', providerId: 'nvidia', modelId: null, classification: 'PROMOTIONAL_CREDITS', accessScope: 'CREDITS',
-        apiIncluded: true, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: 'REGISTRATION', eligibility: { regions: [], accountTypes: [] },
-        summary: 'Developer credits are granted for hosted NIM endpoints; the exact credit balance is shown in the account.',
-        evidence: [evidence('nvidia-credits', 'Developer credit grant for hosted endpoints is documented.', 'https://docs.nvidia.com/nim/large-language-models/latest/introduction.html', 'OFFICIAL_DOCS', 'LOW')],
-      },
+      offer('nvidia-credits', 'nvidia', 'PROMOTIONAL_CREDITS', 'Developer credits are granted for hosted NIM endpoints; the exact credit balance is shown in the account.', [evidence('nvidia-credits', 'Developer credit grant for hosted endpoints is documented.', 'https://docs.nvidia.com/nim/large-language-models/latest/introduction.html', 'OFFICIAL_DOCS', 'LOW')], { accessScope: 'CREDITS', trialStartSemantics: 'REGISTRATION' }),
     ],
     geo: [hq('nvidia', 'Santa Clara, United States', 'US', 'North America', 37.3541, -121.9552, 'https://www.nvidia.com/')],
   },
@@ -403,15 +325,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['LOCAL_ENDPOINT'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'ollama-local', providerId: 'ollama', modelId: null, classification: 'OPEN_SOURCE_SELF_HOSTED', accessScope: 'SELF_HOSTED',
-        apiIncluded: false, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Runs locally with no API billing. Cost is your own hardware; there is no hosted free tier.',
-        evidence: [evidence('ollama-local', 'Local runtime that runs open-weight models without an API fee.', 'https://docs.ollama.com', 'OFFICIAL_DOCS', 'HIGH')],
-      },
+      offer('ollama-local', 'ollama', 'OPEN_SOURCE_SELF_HOSTED', 'Runs locally with no API billing. Cost is your own hardware; there is no hosted free tier.', [evidence('ollama-local', 'Local runtime that runs open-weight models without an API fee.', 'https://docs.ollama.com', 'OFFICIAL_DOCS', 'HIGH')], { accessScope: 'SELF_HOSTED', apiIncluded: false }),
     ],
     geo: [hq('ollama', 'Local runtime (no hosted region)', null, 'Other', null, null, 'https://ollama.com/')],
   },
@@ -427,15 +341,7 @@ export const curatedProviders: CatalogProvider[] = [
     authMethods: ['LOCAL_ENDPOINT'],
     registeredAdapter: true,
     offers: [
-      {
-        id: 'lmstudio-local', providerId: 'lm-studio', modelId: null, classification: 'OPEN_SOURCE_SELF_HOSTED', accessScope: 'SELF_HOSTED',
-        apiIncluded: false, cardRequired: false, billingActivationRequired: false,
-        requestsPerMinute: null, requestsPerDay: null, requestsPerMonth: null, tokenQuota: null, quotaResetWindow: null,
-        creditsGranted: null, creditsCurrency: null, maxContextTokens: null, maxOutputTokens: null,
-        trialDurationDays: null, trialStartSemantics: null, eligibility: { regions: [], accountTypes: [] },
-        summary: 'Local desktop runtime; no hosted billing and no provider-side free tier.',
-        evidence: [evidence('lmstudio-local', 'Local OpenAI-compatible runtime without provider billing.', 'https://lmstudio.ai/docs', 'OFFICIAL_DOCS', 'HIGH')],
-      },
+      offer('lmstudio-local', 'lm-studio', 'OPEN_SOURCE_SELF_HOSTED', 'Local desktop runtime; no hosted billing and no provider-side free tier.', [evidence('lmstudio-local', 'Local OpenAI-compatible runtime without provider billing.', 'https://lmstudio.ai/docs', 'OFFICIAL_DOCS', 'HIGH')], { accessScope: 'SELF_HOSTED', apiIncluded: false }),
     ],
     geo: [hq('lm-studio', 'Local runtime (no hosted region)', null, 'Other', null, null, 'https://lmstudio.ai/')],
   },
