@@ -68,26 +68,21 @@ export default function AgentsDirectoryPage() {
           <span className={styles.heroKicker}><i aria-hidden="true" />AI POWERED BY KNOUX</span>
           <h1 className={styles.heroTitle}>KNOUX Agents<br /><em>The next-gen agent ecosystem.</em></h1>
           <p className={styles.heroLede}>
-            {catalog.agents.length} registered agents with declared missions, capabilities, tool allowlists, approval policies
-            and provider requirements. A profile shows what its definition actually states — including where execution is blocked.
+            {catalog.agents.length} registered agents with declared missions, capabilities and approval policies — every profile
+            states what its definition allows, and where execution is blocked.
           </p>
-          <ul className={styles.heroStats}>
-            <li><strong>{catalog.agents.length}</strong><span>agents</span></li>
-            <li><strong>{catalog.workflows.length}</strong><span>workflows</span></li>
-            <li><strong>{totalCapabilities}</strong><span>capabilities</span></li>
-            <li><strong>{catalog.agents.filter((agent) => agent.approvalPolicy?.required).length}</strong><span>approval gates</span></li>
-          </ul>
           <div className={styles.heroActions}>
-            <a className={styles.button} href="#directory"><MgIcon name="compass" size={16} /> Explore all agents</a>
+            <a className={`${styles.button} ${styles.agentCta}`} href="#directory"><MgIcon name="compass" size={16} /> Explore all agents</a>
             <Link className={`${styles.button} ${styles.buttonGhost}`} href="/build/agents/studio"><MgIcon name="network" size={16} /> Agent Studio</Link>
           </div>
         </div>
         <div className={styles.heroArtWrap}>
+          <span className={styles.orbit} aria-hidden="true"><i /><i /></span>
           <Image
-            src="/images/market-agents/hero/agents-hero.webp"
-            alt="A constellation of connected intelligence nodes around a metallic core sphere"
+            src="/images/market-agents/hero/agents-agent.webp"
+            alt="A gold-trimmed humanoid AI agent reaching toward floating violet holographic panels"
             width={2048}
-            height={1143}
+            height={1024}
             priority
             sizes="(max-width: 980px) 92vw, 42vw"
           />
@@ -100,6 +95,15 @@ export default function AgentsDirectoryPage() {
         </div>
 
         <aside style={{ display: 'grid', gap: 'clamp(12px, 1.4vw, 18px)' }}>
+          <section className={styles.panel}>
+            <div className={styles.panelHead}><MgIcon name="activity" size={16} /><h3>Registry at a glance</h3></div>
+            <ul className={styles.heroStats}>
+            <li><strong>{catalog.agents.length}</strong><span>agents</span></li>
+            <li><strong>{catalog.workflows.length}</strong><span>workflows</span></li>
+            <li><strong>{totalCapabilities}</strong><span>capabilities</span></li>
+            <li><strong>{catalog.agents.filter((agent) => agent.approvalPolicy?.required).length}</strong><span>approval gates</span></li>
+          </ul>
+          </section>
           <section className={styles.panel}>
             <div className={styles.panelHead}><MgIcon name="bot" size={16} /><h3>Agent details</h3></div>
             <div style={{ display: 'grid', gap: 6 }}>

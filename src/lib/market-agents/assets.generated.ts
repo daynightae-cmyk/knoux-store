@@ -3,7 +3,7 @@ import type { AssetManifest } from './types';
 
 export const assetManifest = {
   "version": "1.0.0",
-  "generatedAt": "2026-12-13T03:46:24.892Z",
+  "generatedAt": "2026-12-13T04:53:31.546Z",
   "assets": [
     {
       "id": "market-hero",
@@ -20,16 +20,16 @@ export const assetManifest = {
     },
     {
       "id": "agents-hero",
-      "path": "/images/market-agents/hero/agents-hero.webp",
-      "purpose": "KNOUX Agents hero composition — intelligence constellation with a metallic core",
+      "path": "/images/market-agents/hero/agents-agent.webp",
+      "purpose": "KNOUX Agents hero - humanoid AI agent with gold-trimmed armour and a violet holographic orbit",
       "format": "webp",
       "usage": "hero",
-      "alt": "A constellation of connected intelligence nodes around a metallic core sphere",
+      "alt": "A gold-trimmed humanoid AI agent reaching toward floating violet holographic panels",
       "width": 2048,
-      "height": 1143,
-      "bytes": 164308,
-      "sha256": "352cf61d33dab661f76bf5f0306b55ffa6abdd9ca04609432fd934fd2b0b2bc6",
-      "repairNote": "hash and dimensions recomputed from the stored webp"
+      "height": 1024,
+      "bytes": 171332,
+      "sha256": "f4a09a0305b20f82a04bed66c1410523551a73d19d2d31ae10da5d54fac60df5",
+      "repairNote": "regenerated to match the approved reference art direction"
     },
     {
       "id": "category-ui-kits",

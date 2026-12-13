@@ -42,7 +42,12 @@ export type MgIconName =
   | 'award'
   | 'user'
   | 'cpu'
-  | 'shieldCheck';
+  | 'shieldCheck'
+  | 'code'
+  | 'briefcase'
+  | 'megaphone'
+  | 'bolt'
+  | 'gem';
 
 const paths: Record<MgIconName, React.ReactNode> = {
   store: <><path d="M4 9h16l-1.2 10.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4Z" /><path d="M4 9 5.6 4.6A1.6 1.6 0 0 1 7.1 3.5h9.8a1.6 1.6 0 0 1 1.5 1.1L20 9" /><path d="M9 13h6" /></>,
@@ -79,6 +84,11 @@ const paths: Record<MgIconName, React.ReactNode> = {
   user: <><circle cx="12" cy="8.4" r="3.8" /><path d="M4.8 20.2c.8-3.6 3.7-5.6 7.2-5.6s6.4 2 7.2 5.6" /></>,
   cpu: <><rect x="6.4" y="6.4" width="11.2" height="11.2" rx="2.2" /><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="1" /><path d="M9.6 3.4v3M14.4 3.4v3M9.6 17.6v3M14.4 17.6v3M3.4 9.6h3M3.4 14.4h3M17.6 9.6h3M17.6 14.4h3" /></>,
   shieldCheck: <><path d="M12 3.2 19 6v5.4c0 4.3-3 7-7 9.4-4-2.4-7-5.1-7-9.4V6Z" /><path d="m8.8 11.8 2.2 2.2 4.2-4.4" /></>,
+  code: <><path d="m8.6 8.4-4 3.6 4 3.6M15.4 8.4l4 3.6-4 3.6M13.6 5.6l-3.2 12.8" /></>,
+  briefcase: <><rect x="3.2" y="7.6" width="17.6" height="11.8" rx="2.4" /><path d="M9 7.6V6.2A1.8 1.8 0 0 1 10.8 4.4h2.4A1.8 1.8 0 0 1 15 6.2v1.4M3.2 12.6h17.6M10.6 12.6h2.8" /></>,
+  megaphone: <><path d="M4 10.4v3.2a1.6 1.6 0 0 0 1.6 1.6h1.8L15 19.4V4.6L7.4 8.8H5.6A1.6 1.6 0 0 0 4 10.4Z" /><path d="M18.2 9.2a4.6 4.6 0 0 1 0 5.6M8.6 15.4l1 4.2" /></>,
+  bolt: <path d="M13.6 3.4 6.2 13.2h4.6l-.8 7.4 7.6-9.9h-4.6Z" />,
+  gem: <><path d="M7.4 3.8h9.2L21 9l-9 11.4L3 9Z" /><path d="M3 9h18M9.4 3.8 8 9l4 11.4L16 9l-1.4-5.2" /></>,
 };
 
 export function MgIcon({ name, size = 18, ...rest }: { name: MgIconName; size?: number } & SVGProps<SVGSVGElement>) {
