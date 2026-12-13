@@ -99,7 +99,7 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
   }
 
   return <div className={styles.mapWrap}>
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} role="group" aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid meet">
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <radialGradient id="knouxUniverseGlow" cx="50%" cy="40%" r="70%">
           <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.34" />

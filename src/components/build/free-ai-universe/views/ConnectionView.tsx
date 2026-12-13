@@ -40,11 +40,16 @@ function ConnectHero({ provider, offer }: Readonly<{ provider: CatalogProvider; 
   </section>;
 }
 
+function cardRequirementLabel(cardRequired: boolean | null): string {
+  if (cardRequired == null) return 'Unknown';
+  return cardRequired ? 'Yes' : 'No';
+}
+
 function FreePlanCard({ provider }: Readonly<{ provider: CatalogProvider }>) {
   return <section className={styles.card} aria-labelledby="free-plan">
     <header className={styles.cardHead}><div><p>Terms</p><h2 id="free-plan">Free plan details</h2></div></header>
     {provider.offers.map((entry) => {
-      const cardRequirement = entry.cardRequired == null ? 'Unknown' : entry.cardRequired ? 'Yes' : 'No';
+      const cardRequirement = cardRequirementLabel(entry.cardRequired);
       return <div key={entry.id} className={styles.offerBlock}>
         <ChipRow><OfferChip classification={entry.classification} />{entry.evidence[0] ? <VerificationChip status={entry.evidence[0].status} /> : null}</ChipRow>
         <p>{entry.summary}</p>

@@ -70,7 +70,7 @@ export function latestCheckOf(snapshot: UniverseSnapshot | null): string | null 
   if (!snapshot) return null;
   const dates = snapshot.providers.flatMap((provider) => provider.offers.flatMap((offer) => offer.evidence.map((record) => record.checkedAt)));
   if (dates.length === 0) return null;
-  return dates.toSorted().at(-1) ?? null;
+  return dates.toSorted((a, b) => a.localeCompare(b)).at(-1) ?? null;
 }
 
 export function canonicalModelsOf(rows: ModelRow[]): CanonicalModel[] {
