@@ -1,0 +1,22 @@
+[
+  {
+    "id": "template-product-launch",
+    "slug": "product-launch",
+    "group": "templates",
+    "purpose": "Template artwork for KNOUX Product Launch in the Market catalog grid",
+    "alt": "Product launch template artwork: a monolithic device on a gold-lit turntable with expanding light rings and confetti",
+    "usage": "template",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-product-launch.png"
+  },
+  {
+    "id": "template-saas-design-system",
+    "slug": "saas-design-system",
+    "group": "templates",
+    "purpose": "Template artwork for KNOUX SaaS Design System in the Market catalog grid",
+    "alt": "SaaS design system template artwork: an exploded isometric specimen sheet of frosted glass component tiles and a type-scale ruler",
+    "usage": "template",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-saas-design-system.png"
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "id": "idea_to_product",
+  "slug": "idea-to-product",
+  "name": "IDEA TO PRODUCT",
+  "version": "1.0.0",
+  "description": "Transform a raw idea into a validated product strategy with technical architecture and execution plan.",
+  "graph": {
+    "nodes": [
+      { "id": "strategist", "agentId": "agent_strategist", "agentVersion": "1.0.0", "name": "Strategy Definition", "description": "Define product vision, audience, value proposition", "inputMapping": {}, "outputMapping": { "strategy": "productVision", "metrics": "successMetrics", "scope": "constraints" }, "dependsOn": [], "approvalRequired": false },
+      { "id": "planner", "agentId": "agent_planner", "agentVersion": "1.0.0", "name": "Project Planning", "description": "Break down strategy into tasks, milestones, dependencies", "inputMapping": { "strategy": "productVision", "metrics": "successMetrics", "scope": "constraints" }, "outputMapping": { "tasks": "tasks", "milestones": "milestones", "dependencies": "dependencies", "criteria": "acceptanceCriteria" }, "dependsOn": ["strategist"], "approvalRequired": false },
+      { "id": "researcher", "agentId": "agent_researcher", "agentVersion": "1.0.0", "name": "Technology Research", "description": "Research technical options, validate assumptions", "inputMapping": { "questions": "tasks", "scope": "milestones", "context": "dependencies" }, "outputMapping": { "findings": "findings", "citations": "citations", "confidence": "confidenceIntervals" }, "dependsOn": ["planner"], "approvalRequired": false },
+      { "id": "architect", "agentId": "agent_architect", "agentVersion": "1.0.0", "name": "Technical Architecture", "description": "Design system architecture, data models, APIs", "inputMapping": { "requirements": "findings", "evidence": "citations", "risks": "confidence" }, "outputMapping": { "architecture": "architecture", "dataModels": "dataModels", "apiContracts": "apiContracts", "techStack": "technologyStack" }, "dependsOn": ["researcher"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["lead_engineer"], "timeoutMs": 86400000 } },
+      { "id": "director", "agentId": "agent_director", "agentVersion": "1.0.0", "name": "Workflow Coordination", "description": "Orchestrate execution, validate handoffs, certify completion", "inputMapping": { "workflowGraph": "architecture", "integrationPoints": "apiContracts", "toolRequirements": "technologyStack" }, "outputMapping": { "executionId": "execution_id", "status": "status", "nodeResults": "node_results", "artifacts": "artifacts", "certification": "certification" }, "dependsOn": ["architect"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["project_owner"], "timeoutMs": 86400000 } }
+    ],
+    "edges": [
+      { "from": "strategist", "to": "planner", "handoffMapping": { "productVision": "strategy", "successMetrics": "metrics", "constraints": "scope" } },
+      { "from": "planner", "to": "researcher", "handoffMapping": { "tasks": "research_questions", "milestones": "scope", "dependencies": "context" } },
+      { "from": "researcher", "to": "architect", "handoffMapping": { "findings": "requirements", "citations": "evidence", "confidenceIntervals": "risk_assessment" } },
+      { "from": "architect", "to": "director", "handoffMapping": { "architecture": "workflow_graph", "apiContracts": "integration_points", "technologyStack": "tool_requirements" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "idea": { "type": "string", "minLength": 10 },
+      "context": { "type": "object" },
+      "constraints": { "type": "object" },
+      "team": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["idea"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "strategy": { "type": "object" },
+      "plan": { "type": "object" },
+      "research": { "type": "object" },
+      "architecture": { "type": "object" },
+      "certification": { "type": "object" },
+      "artifacts": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["strategy", "plan", "architecture", "certification"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "idea": { "type": "string" },
+      "businessContext": { "type": "object" },
+      "constraints": { "type": "object" },
+      "teamComposition": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 1,
+  "timeoutMs": 1800000,
+  "completionCriteria": {
+    "requiredNodes": ["strategist", "planner", "researcher", "architect", "director"],
+    "requiredArtifacts": ["strategy_doc", "project_plan", "research_report", "architecture_spec", "certification"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "strategist", "artifactType": "product_strategy_document", "required": true },
+    { "nodeId": "planner", "artifactType": "project_plan", "required": true },
+    { "nodeId": "researcher", "artifactType": "research_report", "required": true },
+    { "nodeId": "architect", "artifactType": "architecture_spec", "required": true },
+    { "nodeId": "director", "artifactType": "certification_report", "required": true }
+  ]
+}

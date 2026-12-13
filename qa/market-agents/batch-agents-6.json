@@ -1,0 +1,32 @@
+[
+  {
+    "id": "agent-ux_researcher",
+    "slug": "ux_researcher",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX UX Researcher agent",
+    "alt": "A brushed-gold spiral opening into sound rings beside a violet observation panel with an amber user path",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-ux-researcher.png"
+  },
+  {
+    "id": "agent-visual_qa",
+    "slug": "visual_qa",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Visual QA agent",
+    "alt": "A gold crop-mark frame over a violet plate split between a crisp half and a blurred offset half",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-visual-qa.png"
+  },
+  {
+    "id": "agent-web_builder",
+    "slug": "web_builder",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Web Builder agent",
+    "alt": "Violet glass blocks assembling into a browser-shaped structure under a gold robotic arm",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-web-builder.png"
+  }
+]

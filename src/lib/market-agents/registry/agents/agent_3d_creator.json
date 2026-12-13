@@ -1,0 +1,70 @@
+{
+  "id": "agent_3d_creator",
+  "slug": "3d_creator",
+  "displayName": "KNOUX 3D Creator",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Creates and validates 3D assets (models, materials, animations) using supported tools and pipelines.",
+  "mission": "Produce optimized, validated 3D assets that meet artistic specifications and technical budgets.",
+  "role": "3d_asset_creation",
+  "capabilities": [
+    "model_creation",
+    "material_creation",
+    "animation_creation",
+    "asset_optimization",
+    "format_conversion",
+    "validation_testing",
+    "lod_generation",
+    "pipeline_integration"
+  ],
+  "nonGoals": [
+    "art direction",
+    "scene composition",
+    "code implementation",
+    "project management"
+  ],
+  "supportedTaskTypes": [
+    "3d_modeling",
+    "material_authoring",
+    "animation",
+    "asset_optimization"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "artDirection": { "type": "object" },
+      "assetRequirements": { "type": "array", "items": { "type": "object" } },
+      "technicalSpecs": { "type": "object" },
+      "targetFormats": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["artDirection", "assetRequirements"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "assets": { "type": "array", "items": { "type": "object" } },
+      "validationReport": { "type": "object" },
+      "optimizationReport": { "type": "object" },
+      "formatDeliverables": { "type": "object" }
+    },
+    "required": ["assets", "validationReport"]
+  },
+  "promptCompositionVersion": "3d_creator-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_3d_tool_runner", "name": "3D Tool Runner", "permission": "create", "scope": { "allowlistedTools": ["blender", "gltf_pipeline", "meshoptimizer"] } },
+    { "toolId": "tool_model_validator", "name": "Model Validator", "permission": "read", "scope": {} },
+    { "toolId": "tool_format_converter", "name": "Format Converter", "permission": "create", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["3d", "coding"], "capabilities": ["tools", "structured_output"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 64000 },
+  "contextRequirements": { "maxTokens": 60000, "requiredReferences": ["art_direction", "asset_requirements"], "allowedReferenceTypes": ["3d_spec", "reference_model", "texture"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["art_director"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["3d_models", "materials", "animations", "validation_reports", "optimized_assets"],
+  "handoffContracts": [
+    { "fromAgent": "3d_creator", "toAgent": "motion_studio", "requiredOutputKeys": ["assets", "validationReport"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["reduce_complexity", "fallback_to_primitives"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["tool_failure", "validation_failure", "provider_timeout"], "nonRetryableErrors": ["format_unsupported", "spec_violation"] },
+  "budgetPolicy": { "maxTokensPerRun": 60000, "maxCostUsdPerRun": 5.00, "maxDurationMs": 3600000 }
+}

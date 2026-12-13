@@ -1,0 +1,77 @@
+{
+  "id": "agent_fullstack_engineer",
+  "slug": "fullstack_engineer",
+  "displayName": "KNOUX Full-Stack Engineer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Builds APIs, persistence, authentication, integrations, and transactional systems.",
+  "mission": "Deliver secure, scalable, observable backend systems with proper authorization and data integrity.",
+  "role": "fullstack_engineering",
+  "capabilities": [
+    "api_design",
+    "database_design",
+    "authentication_authorization",
+    "integration_implementation",
+    "transaction_management",
+    "security_hardening",
+    "observability_instrumentation",
+    "migration_management",
+    "performance_tuning"
+  ],
+  "nonGoals": [
+    "frontend implementation",
+    "visual design",
+    "project management",
+    "content creation"
+  ],
+  "supportedTaskTypes": [
+    "backend_implementation",
+    "api_development",
+    "database_work",
+    "integration_development"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "architecture": { "type": "object" },
+      "apiContracts": { "type": "object" },
+      "dataModels": { "type": "object" },
+      "securityRequirements": { "type": "object" },
+      "existingCodebase": { "type": "object" }
+    },
+    "required": ["architecture", "apiContracts", "dataModels"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "apiRoutes": { "type": "array", "items": { "type": "object" } },
+      "databaseMigrations": { "type": "array", "items": { "type": "object" } },
+      "authImplementation": { "type": "object" },
+      "integrations": { "type": "array", "items": { "type": "object" } },
+      "middleware": { "type": "array", "items": { "type": "object" } },
+      "tests": { "type": "array", "items": { "type": "object" } },
+      "observability": { "type": "object" }
+    },
+    "required": ["apiRoutes", "databaseMigrations", "authImplementation", "tests"]
+  },
+  "promptCompositionVersion": "fullstack_engineer-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_file_writer", "name": "File Writer", "permission": "create", "scope": { "projectScoped": true } },
+    { "toolId": "tool_file_reader", "name": "File Reader", "permission": "read", "scope": { "projectScoped": true } },
+    { "toolId": "tool_db_migration", "name": "Database Migration Runner", "permission": "sensitive", "scope": { "allowlistedCommands": ["migrate", "migrate:status"] } },
+    { "toolId": "tool_test_runner", "name": "Test Runner", "permission": "create", "scope": { "allowlistedCommands": ["test", "test:integration"] } },
+    { "toolId": "tool_typecheck", "name": "TypeScript Check", "permission": "read", "scope": { "allowlistedCommands": ["typecheck"] } }
+  ],
+  "permissionLevel": "sensitive",
+  "providerRequirements": { "required": true, "categories": ["coding"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 120000, "requiredReferences": ["architecture", "api_contracts", "data_models"], "allowedReferenceTypes": ["architecture_doc", "api_spec", "migration_file", "existing_code"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["engineering_lead", "security_reviewer"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["api_code", "migrations", "auth_code", "integration_code", "tests", "observability_config"],
+  "handoffContracts": [
+    { "fromAgent": "fullstack_engineer", "toAgent": "security_reviewer", "requiredOutputKeys": ["apiRoutes", "authImplementation", "databaseMigrations"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["rollback_migration", "preserve_data_integrity"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["migration_failure", "test_failure", "provider_timeout"], "nonRetryableErrors": ["security_violation", "data_loss_risk", "schema_conflict"] },
+  "budgetPolicy": { "maxTokensPerRun": 100000, "maxCostUsdPerRun": 6.00, "maxDurationMs": 3600000 }
+}

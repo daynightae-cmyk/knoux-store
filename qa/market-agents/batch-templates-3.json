@@ -1,0 +1,32 @@
+[
+  {
+    "id": "template-admin-console",
+    "slug": "admin-console",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Admin Console template",
+    "alt": "A floating violet glass dashboard volume with empty luminous chart geometry",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-admin-console.png",
+    "width": 900
+  },
+  {
+    "id": "template-character-showcase",
+    "slug": "character-showcase",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Character Showcase template",
+    "alt": "An obsidian armored figure silhouette on a glass stage under violet rim light",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-character-showcase.png",
+    "width": 900
+  },
+  {
+    "id": "template-creative-studio-portfolio",
+    "slug": "creative-studio-portfolio",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Creative Studio Portfolio template",
+    "alt": "Three overlapping translucent violet panels holding empty luminous frames",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-creative-studio-portfolio.png",
+    "width": 900
+  }
+]

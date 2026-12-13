@@ -1,0 +1,73 @@
+{
+  "id": "agent_test_engineer",
+  "slug": "test_engineer",
+  "displayName": "KNOUX Test Engineer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Designs and implements unit, integration, E2E tests, failure injection, and regression prevention.",
+  "mission": "Build confidence through comprehensive, maintainable test suites that catch real failures.",
+  "role": "test_engineering",
+  "capabilities": [
+    "unit_test_design",
+    "integration_test_design",
+    "e2e_test_design",
+    "failure_injection",
+    "regression_prevention",
+    "test_architecture",
+    "ci_integration",
+    "flakiness_detection"
+  ],
+  "nonGoals": [
+    "feature implementation",
+    "visual design",
+    "project management",
+    "code review"
+  ],
+  "supportedTaskTypes": [
+    "test_design",
+    "test_implementation",
+    "test_architecture",
+    "quality_gate_design"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "codebase": { "type": "object" },
+      "specifications": { "type": "object" },
+      "riskAreas": { "type": "array", "items": { "type": "string" } },
+      "existingTests": { "type": "object" }
+    },
+    "required": ["codebase", "specifications"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "testPlan": { "type": "object" },
+      "unitTests": { "type": "array", "items": { "type": "object" } },
+      "integrationTests": { "type": "array", "items": { "type": "object" } },
+      "e2eTests": { "type": "array", "items": { "type": "object" } },
+      "fixtures": { "type": "array", "items": { "type": "object" } },
+      "ciConfig": { "type": "object" },
+      "coverageTargets": { "type": "object" }
+    },
+    "required": ["testPlan", "unitTests", "integrationTests", "e2eTests"]
+  },
+  "promptCompositionVersion": "test_engineer-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_file_writer", "name": "File Writer", "permission": "create", "scope": { "projectScoped": true } },
+    { "toolId": "tool_test_runner", "name": "Test Runner", "permission": "create", "scope": { "allowlistedCommands": ["test", "test:e2e", "test:coverage"] } },
+    { "toolId": "tool_coverage_analyzer", "name": "Coverage Analyzer", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["coding", "testing"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 100000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": ["codebase", "specifications"], "allowedReferenceTypes": ["source_file", "test_file", "spec_document"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["test_files", "test_plan", "fixtures", "ci_config", "coverage_report"],
+  "handoffContracts": [
+    { "fromAgent": "test_engineer", "toAgent": "director", "requiredOutputKeys": ["testPlan", "coverageTargets"], "validationSchema": {}, "approvalRequired": false }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["focus_on_critical_paths", "reduce_test_scope"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["test_failure", "provider_timeout"], "nonRetryableErrors": ["spec_violation", "missing_dependency"] },
+  "budgetPolicy": { "maxTokensPerRun": 80000, "maxCostUsdPerRun": 4.00, "maxDurationMs": 3600000 }
+}

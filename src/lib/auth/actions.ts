@@ -1,11 +1,11 @@
 'use server';
 
-import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { AuthError } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import { getAuthCapabilities, type AuthProviderName } from '@/lib/auth/capabilities';
 import { resolveRedirect, trustedOrigins } from '@/lib/auth/redirect';
+import { configuredAuthOrigin } from '@/lib/auth/callback-origin';
 import { type AuthFormState } from '@/lib/auth/state';
 import {
   hasErrors,
@@ -52,14 +52,8 @@ function friendlyAuthError(error: AuthError): string {
   }
 }
 
-async function requestOrigin(): Promise<string> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host');
-  if (!host) return 'https://knoux.store';
-  const proto =
-    requestHeaders.get('x-forwarded-proto') ??
-    (host.startsWith('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https');
-  return `${proto}://${host}`;
+function requestOrigin(): string {
+  return configuredAuthOrigin() ?? 'http://localhost:3000';
 }
 
 /**
@@ -73,8 +67,8 @@ async function requestOrigin(): Promise<string> {
  * `DEFAULT_REDIRECT`, so the worst case is the behaviour that existed before a
  * return path was supported at all.
  */
-async function resolveSignInDestination(formData: FormData): Promise<string> {
-  const origin = await requestOrigin();
+function resolveSignInDestination(formData: FormData): string {
+  const origin = requestOrigin();
   return resolveRedirect(read(formData, 'next'), {
     origins: trustedOrigins(origin, process.env.NEXT_PUBLIC_SITE_URL),
   }).path;
@@ -104,7 +98,7 @@ export async function signInAction(
   });
   if (error) return failure(friendlyAuthError(error));
 
-  redirect(await resolveSignInDestination(formData));
+  redirect(resolveSignInDestination(formData));
 }
 
 export async function signUpAction(
@@ -127,7 +121,7 @@ export async function signUpAction(
   }
 
   const supabase = await createClient();
-  const origin = await requestOrigin();
+  const origin = requestOrigin();
   const { data, error } = await supabase.auth.signUp({
     email: normaliseEmail(input.email),
     password: input.password,
@@ -169,11 +163,12 @@ export async function oauthSignInAction(
   }
 
   const supabase = await createClient();
-  const origin = await requestOrigin();
+  const origin = requestOrigin();
+  const next = resolveSignInDestination(formData);
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {
-      redirectTo: `${origin}/auth/callback?next=/account`,
+      redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(next)}`,
       skipBrowserRedirect: true,
     },
   });
@@ -196,7 +191,7 @@ export async function requestPasswordResetAction(
   }
 
   const supabase = await createClient();
-  const origin = await requestOrigin();
+  const origin = requestOrigin();
   const { error } = await supabase.auth.resetPasswordForEmail(normaliseEmail(input.email), {
     redirectTo: `${origin}/auth/callback?next=/update-password`,
   });

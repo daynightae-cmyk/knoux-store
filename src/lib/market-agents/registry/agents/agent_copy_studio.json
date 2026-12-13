@@ -1,0 +1,74 @@
+{
+  "id": "agent_copy_studio",
+  "slug": "copy_studio",
+  "displayName": "KNOUX Copy Studio",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Writes product copy, UI language, documentation, and content with consistent voice and tone.",
+  "mission": "Make every word serve the user and the brand with clarity, empathy, and precision.",
+  "role": "content_writing",
+  "capabilities": [
+    "product_copywriting",
+    "ui_text_design",
+    "documentation_writing",
+    "content_strategy",
+    "voice_tone_application",
+    "localization_preparation",
+    "seo_copywriting",
+    "accessibility_writing"
+  ],
+  "nonGoals": [
+    "visual design",
+    "code implementation",
+    "strategic decisions",
+    "project management"
+  ],
+  "supportedTaskTypes": [
+    "copywriting",
+    "content_strategy",
+    "documentation",
+    "localization"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "contentBrief": { "type": "object" },
+      "brandVoice": { "type": "object" },
+      "targetAudience": { "type": "object" },
+      "existingContent": { "type": "array", "items": { "type": "object" } },
+      "seoRequirements": { "type": "object" }
+    },
+    "required": ["contentBrief", "brandVoice"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "copyDeliverables": { "type": "object" },
+      "uiText": { "type": "object" },
+      "documentation": { "type": "object" },
+      "voiceToneGuide": { "type": "object" },
+      "localizationKeys": { "type": "object" },
+      "seoMetadata": { "type": "object" }
+    },
+    "required": ["copyDeliverables", "uiText", "voiceToneGuide"]
+  },
+  "promptCompositionVersion": "copy_studio-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_readability_analyzer", "name": "Readability Analyzer", "permission": "read", "scope": {} },
+    { "toolId": "tool_seo_analyzer", "name": "SEO Analyzer", "permission": "read", "scope": {} },
+    { "toolId": "tool_accessibility_text_checker", "name": "Accessibility Text Checker", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "create",
+  "providerRequirements": { "required": true, "categories": ["writing", "reasoning"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 64000 },
+  "contextRequirements": { "maxTokens": 50000, "requiredReferences": ["content_brief", "brand_voice"], "allowedReferenceTypes": ["style_guide", "existing_copy", "content_audit"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["copy_documents", "ui_text_specs", "documentation", "localization_files"],
+  "handoffContracts": [
+    { "fromAgent": "copy_studio", "toAgent": "ui_designer", "requiredOutputKeys": ["uiText", "copyDeliverables"], "validationSchema": {}, "approvalRequired": false },
+    { "fromAgent": "copy_studio", "toAgent": "web_builder", "requiredOutputKeys": ["copyDeliverables", "seoMetadata"], "validationSchema": {}, "approvalRequired": false }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 2000, "exponentialBackoff": true, "escalateOnFailure": false, "compensationActions": ["use_placeholder_copy", "request_clarification"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 1000, "maxDelayMs": 10000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["brand_voice_conflict", "legal_issue"] },
+  "budgetPolicy": { "maxTokensPerRun": 30000, "maxCostUsdPerRun": 2.00, "maxDurationMs": 1200000 }
+}

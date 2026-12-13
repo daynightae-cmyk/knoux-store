@@ -81,11 +81,12 @@ test('bare KNOuX title uses absolute metadata so root template does not produce 
 test('every pageMetadata caller file in src/app/ is accounted for and avoids duplicate suffix', () => {
   const appFiles = collectFiles(join(root, 'src', 'app')).filter((file) => file.endsWith('page.tsx'));
   const callers = appFiles.filter((file) => readFileSync(file, 'utf8').includes('pageMetadata'));
-  // 27 routes name themselves through the shared helper — the 22 static pages
-  // plus the five `[slug]` routes that build their metadata from the record.
-  // The number is pinned so that adding a caller is a reviewed event rather
-  // than an accident.
-  assert.equal(callers.length, 27);
+  // 32 routes name themselves through the shared helper — the 22 static pages,
+  // the five `[slug]` routes that build their metadata from the record, and the
+  // five Proof Lab surfaces (the public gate at /proof-lab, the workspace and its
+  // new/run routes, and the run record). The number is pinned so that adding a
+  // caller is a reviewed event rather than an accident.
+  assert.equal(callers.length, 32);
   for (const file of callers) {
     const content = readFileSync(file, 'utf8');
     assert.doesNotMatch(content, /— KNOuX — KNOuX/, `${file} hard-codes a doubled brand`);

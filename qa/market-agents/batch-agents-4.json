@@ -1,0 +1,32 @@
+[
+  {
+    "id": "agent-planner",
+    "slug": "planner",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Planner agent",
+    "alt": "A gold gantt scaffold with violet glass blocks and amber dependency threads over a compass dial",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-planner.png"
+  },
+  {
+    "id": "agent-researcher",
+    "slug": "researcher",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Researcher agent",
+    "alt": "A gold magnifier over a fan of curling violet index cards linked by amber citation threads",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-researcher.png"
+  },
+  {
+    "id": "agent-security_reviewer",
+    "slug": "security_reviewer",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Security Reviewer agent",
+    "alt": "A gold shield frame before a cracked violet firewall panel sealed with molten amber light",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-security-reviewer.png"
+  }
+]

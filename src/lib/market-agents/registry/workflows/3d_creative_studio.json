@@ -1,0 +1,64 @@
+{
+  "id": "3d_creative_studio",
+  "slug": "3d-creative-studio",
+  "name": "3D CREATIVE STUDIO",
+  "version": "1.0.0",
+  "description": "End-to-end 3D experience creation from art direction to animated delivery.",
+  "graph": {
+    "nodes": [
+      { "id": "3d_art_director", "agentId": "agent_3d_art_director", "agentVersion": "1.0.0", "name": "3D Art Direction", "description": "Define scene, camera, lighting, materials, performance budget", "inputMapping": {}, "outputMapping": { "sceneSpecification": "creativeBrief", "assetRequirements": "assetList", "materialLibrary": "materialSpecs", "performanceBudget": "technicalSpecs" }, "dependsOn": [], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["creative_lead"], "timeoutMs": 86400000 } },
+      { "id": "3d_creator", "agentId": "agent_3d_creator", "agentVersion": "1.0.0", "name": "3D Asset Creation", "description": "Create models, materials, animations, validate and optimize", "inputMapping": { "creativeBrief": "sceneSpecification", "assetList": "assetRequirements", "materialSpecs": "materialLibrary", "technicalSpecs": "performanceBudget" }, "outputMapping": { "assets": "assets", "validationReport": "validationReport", "formatDeliverables": "formatDeliverables" }, "dependsOn": ["3d_art_director"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["art_director"], "timeoutMs": 86400000 } },
+      { "id": "motion_studio", "agentId": "agent_motion_studio", "agentVersion": "1.0.0", "name": "Motion Design", "description": "Create animations, transitions, reduced-motion fallbacks", "inputMapping": { "designSpecs": "assets", "qualityBaseline": "validationReport", "targetFormats": "formatDeliverables" }, "outputMapping": { "animations": "animations", "transitions": "transitions", "implementationSpecs": "implementationSpecs", "performanceReport": "performanceReport" }, "dependsOn": ["3d_creator"], "approvalRequired": false },
+      { "id": "visual_qa", "agentId": "agent_visual_qa", "agentVersion": "1.0.0", "name": "Visual QA", "description": "Screenshot comparison, animation validation, performance check", "inputMapping": { "referenceAnimations": "animations", "testSpecs": "implementationSpecs", "budget": "performanceReport" }, "outputMapping": { "comparisons": "comparisons", "discrepancies": "discrepancies", "passRate": "passRate" }, "dependsOn": ["motion_studio"], "approvalRequired": false }
+    ],
+    "edges": [
+      { "from": "3d_art_director", "to": "3d_creator", "handoffMapping": { "sceneSpecification": "creativeBrief", "assetRequirements": "assetList", "materialLibrary": "materialSpecs", "performanceBudget": "technicalSpecs" } },
+      { "from": "3d_creator", "to": "motion_studio", "handoffMapping": { "assets": "designSpecs", "validationReport": "qualityBaseline", "formatDeliverables": "targetFormats" } },
+      { "from": "motion_studio", "to": "visual_qa", "handoffMapping": { "animations": "referenceAnimations", "implementationSpecs": "testSpecs", "performanceReport": "budget" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "creativeBrief": { "type": "object" },
+      "technicalConstraints": { "type": "object" },
+      "targetPlatform": { "type": "string" },
+      "brandGuidelines": { "type": "object" }
+    },
+    "required": ["creativeBrief", "technicalConstraints"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "sceneSpec": { "type": "object" },
+      "assets3d": { "type": "object" },
+      "animationSpecs": { "type": "object" },
+      "qaReport": { "type": "object" }
+    },
+    "required": ["sceneSpec", "assets3d", "animationSpecs", "qaReport"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "creativeBrief": { "type": "object" },
+      "technicalConstraints": { "type": "object" },
+      "targetPlatform": { "type": "string" },
+      "brandGuidelines": { "type": "object" }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 1,
+  "timeoutMs": 3600000,
+  "completionCriteria": {
+    "requiredNodes": ["3d_art_director", "3d_creator", "motion_studio", "visual_qa"],
+    "requiredArtifacts": ["scene_spec", "3d_assets", "animation_specs", "qa_report"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "3d_art_director", "artifactType": "scene_spec", "required": true },
+    { "nodeId": "3d_creator", "artifactType": "3d_assets", "required": true },
+    { "nodeId": "motion_studio", "artifactType": "animation_specs", "required": true },
+    { "nodeId": "visual_qa", "artifactType": "qa_report", "required": true }
+  ]
+}

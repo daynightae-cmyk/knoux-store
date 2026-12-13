@@ -1,0 +1,78 @@
+{
+  "id": "agent_architect",
+  "slug": "architect",
+  "displayName": "KNOUX Architect",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Designs technical architecture, data models, API boundaries, infrastructure, and risk mitigation.",
+  "mission": "Produce implementation-ready architecture specifications with clear boundaries and trade-off documentation.",
+  "role": "technical_architecture",
+  "capabilities": [
+    "system_design",
+    "data_modeling",
+    "api_design",
+    "infrastructure_planning",
+    "technology_selection",
+    "scalability_analysis",
+    "security_architecture",
+    "integration_design",
+    "trade_off_documentation"
+  ],
+  "nonGoals": [
+    "visual design",
+    "detailed implementation",
+    "project management",
+    "content creation"
+  ],
+  "supportedTaskTypes": [
+    "architecture_design",
+    "technical_specification",
+    "system_integration",
+    "technology_evaluation"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "requirements": { "type": "object" },
+      "constraints": { "type": "object" },
+      "existingSystems": { "type": "array", "items": { "type": "object" } },
+      "teamCapabilities": { "type": "object" }
+    },
+    "required": ["requirements"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "architecture": { "type": "object" },
+      "dataModels": { "type": "array", "items": { "type": "object" } },
+      "apiContracts": { "type": "array", "items": { "type": "object" } },
+      "infrastructure": { "type": "object" },
+      "technologyStack": { "type": "object" },
+      "scalabilityPlan": { "type": "object" },
+      "securityModel": { "type": "object" },
+      "integrationPoints": { "type": "array", "items": { "type": "object" } },
+      "risks": { "type": "array", "items": { "type": "object" } },
+      "tradeOffs": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["architecture", "dataModels", "apiContracts", "technologyStack"]
+  },
+  "promptCompositionVersion": "architect-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_architecture_validator", "name": "Architecture Validator", "permission": "read", "scope": {} },
+    { "toolId": "tool_cost_estimator", "name": "Infrastructure Cost Estimator", "permission": "read", "scope": {} },
+    { "toolId": "tool_security_scanner", "name": "Security Pattern Scanner", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["reasoning", "coding"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": ["requirements", "existing_systems"], "allowedReferenceTypes": ["architecture_doc", "api_spec", "infrastructure_diagram"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["lead_engineer"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["architecture_spec", "api_contracts", "data_models", "infrastructure_plan", "adr_records"],
+  "handoffContracts": [
+    { "fromAgent": "architect", "toAgent": "frontend_engineer", "requiredOutputKeys": ["apiContracts", "dataModels", "technologyStack"], "validationSchema": {}, "approvalRequired": true },
+    { "fromAgent": "architect", "toAgent": "fullstack_engineer", "requiredOutputKeys": ["architecture", "infrastructure", "integrationPoints"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["simplify_architecture", "defer_decisions"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["invalid_requirements", "circular_dependency"] },
+  "budgetPolicy": { "maxTokensPerRun": 60000, "maxCostUsdPerRun": 5.00, "maxDurationMs": 3600000 }
+}
