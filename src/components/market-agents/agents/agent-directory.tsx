@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { MarketAsset } from '@/lib/market-agents/types';
 import styles from '../market-agents.module.css';
 import { AgentCard } from '../shared/cards';
-import { MgIcon } from '../shared/icons';
+import { MgIcon, type MgIconName } from '../shared/icons';
 
 export type AgentCardData = {
   slug: string;
@@ -21,6 +21,25 @@ export type AgentCardData = {
 };
 
 export type AgentRoleOption = { readonly id: string; readonly label: string; readonly count: number };
+
+/**
+ * The approved reference labels its filter tiles with glyphs rather than plain
+ * text. Each role is mapped to the glyph that describes the work it does; the
+ * mapping is by the role's own key so it cannot drift from the registry.
+ */
+function iconForRole(id: string): MgIconName {
+  const key = id.toLowerCase();
+  if (key.includes('3d') || key.includes('motion')) return 'cube';
+  if (key.includes('design') || key.includes('art') || key.includes('ui')) return 'palette';
+  if (key.includes('code') || key.includes('engineer') || key.includes('developer') || key.includes('backend') || key.includes('frontend') || key.includes('web')) return 'code';
+  if (key.includes('market') || key.includes('copy') || key.includes('brand') || key.includes('content')) return 'megaphone';
+  if (key.includes('business') || key.includes('strateg') || key.includes('product') || key.includes('planner')) return 'briefcase';
+  if (key.includes('test') || key.includes('qa') || key.includes('security') || key.includes('review')) return 'shieldCheck';
+  if (key.includes('research') || key.includes('ux') || key.includes('search')) return 'search';
+  if (key.includes('data') || key.includes('analytic')) return 'activity';
+  if (key.includes('architect')) return 'layers';
+  return 'bot';
+}
 
 export type AgentDirectoryProps = {
   readonly agents: readonly AgentCardData[];
@@ -58,11 +77,11 @@ export function AgentDirectory({ agents, roles }: AgentDirectoryProps) {
       <fieldset className={styles.chips} style={{ border: 0, margin: 0, padding: 0 }}>
         <legend className={styles.visuallyHidden}>Filter by role</legend>
         <button type="button" className={styles.chip} aria-pressed={role === 'all'} onClick={() => setRole('all')}>
-          All roles · {agents.length}
+          <MgIcon name="bot" size={12} /> All roles · {agents.length}
         </button>
         {roles.map((entry) => (
           <button key={entry.id} type="button" className={styles.chip} aria-pressed={role === entry.id} onClick={() => setRole(entry.id)}>
-            {entry.label} · {entry.count}
+            <MgIcon name={iconForRole(entry.id)} size={12} /> {entry.label} · {entry.count}
           </button>
         ))}
       </fieldset>

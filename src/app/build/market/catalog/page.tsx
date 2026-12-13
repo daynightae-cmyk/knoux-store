@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: 'Search and filter the KNOUX first-party template registry by category, technology and framework.',
 };
 
-export default async function MarketCatalogPage({ searchParams }: Readonly<{ searchParams: Promise<{ category?: string }> }>) {
-  const { category } = await searchParams;
+export default async function MarketCatalogPage({ searchParams }: Readonly<{ searchParams: Promise<{ category?: string; q?: string }> }>) {
+  const { category, q } = await searchParams;
 
   const cards: TemplateCardData[] = catalog.templates.map((template) => ({
     slug: template.slug,
@@ -36,7 +36,7 @@ export default async function MarketCatalogPage({ searchParams }: Readonly<{ sea
 
   return (
     <div className={styles.route}>
-      <SectionMasthead area="market" active="catalog" />
+      <SectionMasthead area="market" active="catalog" searchAction="/build/market/catalog" />
 
       <section className={styles.sectionHead}>
         <div>
@@ -49,7 +49,7 @@ export default async function MarketCatalogPage({ searchParams }: Readonly<{ sea
         <Link href="/build/market">Back to overview <MgIcon name="arrow" size={12} /></Link>
       </section>
 
-      <CatalogBrowser items={cards} categories={categories} initialCategory={category ?? 'all'} />
+      <CatalogBrowser items={cards} categories={categories} initialCategory={category ?? 'all'} initialQuery={q ?? ''} />
 
       <div className={styles.panel}>
         <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h3>Why there is no price, rating or download figure</h3></div>

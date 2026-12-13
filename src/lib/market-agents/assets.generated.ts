@@ -3,33 +3,33 @@ import type { AssetManifest } from './types';
 
 export const assetManifest = {
   "version": "1.0.0",
-  "generatedAt": "2026-12-12T23:24:50.848Z",
+  "generatedAt": "2026-12-13T04:53:31.546Z",
   "assets": [
     {
       "id": "market-hero",
       "path": "/images/market-agents/hero/market-hero.webp",
-      "purpose": "KNOUX Market hero composition — orbiting glass marketplace over a violet nebula",
+      "purpose": "KNOUX Market hero - isometric glass marketplace panels over a violet bloom",
       "format": "webp",
       "usage": "hero",
-      "alt": "A crystalline marketplace of translucent glass structures orbiting inside a violet nebula",
+      "alt": "Flat-lay of translucent glass interface panels floating in a violet light bloom",
       "width": 2048,
-      "height": 1143,
-      "bytes": 186162,
-      "sha256": "e98691b0ae59fd753477ead19687d1cf10b6ac9619a111d122d679f9520acb70",
-      "repairNote": "hash and dimensions recomputed from the stored webp"
+      "height": 1024,
+      "bytes": 85780,
+      "sha256": "d35cfd9dc14624b7c3789d8faa9bc30f2b163d3385e3711d7e8fba9dcc55c280",
+      "repairNote": "regenerated to match the approved reference art direction"
     },
     {
       "id": "agents-hero",
-      "path": "/images/market-agents/hero/agents-hero.webp",
-      "purpose": "KNOUX Agents hero composition — intelligence constellation with a metallic core",
+      "path": "/images/market-agents/hero/agents-agent.webp",
+      "purpose": "KNOUX Agents hero - humanoid AI agent with gold-trimmed armour and a violet holographic orbit",
       "format": "webp",
       "usage": "hero",
-      "alt": "A constellation of connected intelligence nodes around a metallic core sphere",
+      "alt": "A gold-trimmed humanoid AI agent reaching toward floating violet holographic panels",
       "width": 2048,
-      "height": 1143,
-      "bytes": 164308,
-      "sha256": "352cf61d33dab661f76bf5f0306b55ffa6abdd9ca04609432fd934fd2b0b2bc6",
-      "repairNote": "hash and dimensions recomputed from the stored webp"
+      "height": 1024,
+      "bytes": 171332,
+      "sha256": "f4a09a0305b20f82a04bed66c1410523551a73d19d2d31ae10da5d54fac60df5",
+      "repairNote": "regenerated to match the approved reference art direction"
     },
     {
       "id": "category-ui-kits",
