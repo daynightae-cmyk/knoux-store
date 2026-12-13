@@ -38,7 +38,6 @@ import { summariseIntent } from '@/lib/build/intent-summary';
 import type { RoutingDecision } from '@/lib/build/types';
 import { parsePreferences, PREFERENCES_KEY } from '@/lib/build/preferences';
 import './build-os.css';
-import styles from './workspace-layout.module.css';
 import panelStyles from './marketplace-panel.module.css';
 
 /**
@@ -71,15 +70,6 @@ const MarketplacePanelWrapper = ({ children }: { children: ReactNode }) => (
 
 // NEW: Marketplace-connected controls panel
 const MarketplaceControls = dynamic(() => import('./MarketplaceControls').then((module) => module.MarketplaceControls));
-
-// Marketplace panel for PREVIEW mode - always visible
-const MarketplacePanel = ({ children }: { children: ReactNode }) => (
-  <div className="marketplace-panel-wrapper">
-    <MarketplacePanelWrapper>
-      {children}
-    </MarketplacePanelWrapper>
-  </div>
-);
 
 const BuildWorkspaceHeader = dynamic(() => import('./BuildWorkspaceHeader').then((module) => module.BuildWorkspaceHeader));
 const WorkspaceCanvas = dynamic(() => import('./WorkspaceCanvas').then((module) => module.WorkspaceCanvas));
@@ -319,7 +309,7 @@ export function KnouxBuildWorkspace() {
           <div className="bo-canvas">
             {/* Marketplace panel - positioned in right workbench for PREVIEW mode */}
             {state.workspace.activeSurface === 'preview' && (
-              <div className={styles['marketplace-panel-wrapper']}>
+              <div className={panelStyles['marketplace-panel-wrapper']}>
                 <MarketplacePanelWrapper>
                   <MarketplaceControls />
                 </MarketplacePanelWrapper>
