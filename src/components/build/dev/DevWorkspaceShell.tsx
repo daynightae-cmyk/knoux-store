@@ -14,6 +14,7 @@ import { cueAtmosphere, engineeringCue } from './living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 
 const LivingMark = dynamic(() => import('./BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
@@ -25,22 +26,22 @@ const Activity = dynamic(() => import('./WorkspaceUtilities').then((mod) => mod.
 const EngineeringSky = dynamic(() => import('./EngineeringSky').then((mod) => mod.EngineeringSky), { ssr: false });
 
 export const DEV_DESTINATIONS = [
-  { label: 'Getting Started', ar: 'البداية', href: '/build', code: '01', icon: '▣' },
-  { label: 'Engineering', ar: 'الهندسة', href: '/build/engineering', code: '02', icon: '◈' },
-  { label: 'Build', ar: 'البناء', href: '/build/pipeline', code: '03', icon: '⌁' },
-  { label: 'Apps', ar: 'التطبيقات', href: '/build/apps', code: '04', icon: '⬡' },
-  { label: 'Services', ar: 'الخدمات', href: '/build/services', code: '05', icon: '⌘' },
-  { label: 'Deployments', ar: 'النشر', href: '/build/deployments', code: '06', icon: '◉' },
-  { label: 'Docs & Knowledge', ar: 'الوثائق والمعرفة', href: '/build/docs', code: '07', icon: '▤' },
-  { label: 'Terminal', ar: 'الطرفية', href: '/build/terminal', code: '08', icon: '▸' },
-  { label: 'PowerShell', ar: 'باورشل', href: '/build/powershell', code: '09', icon: '▷' },
-  { label: 'Providers', ar: 'المزودون', href: '/build/providers', code: '10', icon: '✣' },
-  { label: 'Models', ar: 'النماذج', href: '/build/ai/models', code: '11', icon: '◈' },
-  { label: 'Model Routing', ar: 'توجيه النماذج', href: '/build/ai/router', code: '12', icon: '⧉' },
-  { label: 'Proof Lab', ar: 'مختبر الإثبات', href: '/build/proof-lab', code: '13', icon: '⚗' },
-  { label: 'Settings', ar: 'الإعدادات', href: '/build/settings', code: '14', icon: '⚙' },
-  { label: 'Market', ar: 'السوق', href: '/build/market', code: '15', icon: '⚙' },
-  { label: 'Agents', ar: 'الوكلاء', href: '/build/agents', code: '16', icon: '⚙' },
+  { label: 'Getting Started', ar: 'البداية', href: BUILD_ROUTES.entry, code: '01', icon: '▣' },
+  { label: 'Engineering', ar: 'الهندسة', href: BUILD_ROUTES.engineering, code: '02', icon: '◈' },
+  { label: 'Pipeline', ar: 'البايبلاين', href: BUILD_ROUTES.pipeline, code: '03', icon: '⌁' },
+  { label: 'Apps', ar: 'التطبيقات', href: BUILD_ROUTES.apps, code: '04', icon: '⬡' },
+  { label: 'Services', ar: 'الخدمات', href: BUILD_ROUTES.services, code: '05', icon: '⌘' },
+  { label: 'Deployments', ar: 'النشر', href: BUILD_ROUTES.deployments, code: '06', icon: '◉' },
+  { label: 'Docs & Knowledge', ar: 'الوثائق والمعرفة', href: BUILD_ROUTES.docs, code: '07', icon: '▤' },
+  { label: 'Terminal', ar: 'الطرفية', href: BUILD_ROUTES.terminal, code: '08', icon: '▸' },
+  { label: 'PowerShell', ar: 'باورشل', href: BUILD_ROUTES.powershell, code: '09', icon: '▷' },
+  { label: 'Providers', ar: 'المزودون', href: BUILD_ROUTES.providers, code: '10', icon: '✣' },
+  { label: 'Models', ar: 'النماذج', href: BUILD_ROUTES.models, code: '11', icon: '◈' },
+  { label: 'Model Routing', ar: 'توجيه النماذج', href: BUILD_ROUTES.modelRouting, code: '12', icon: '⧉' },
+  { label: 'Proof Lab', ar: 'مختبر الإثبات', href: BUILD_ROUTES.proofLab, code: '13', icon: '⚗' },
+  { label: 'Settings', ar: 'الإعدادات', href: BUILD_ROUTES.settings, code: '14', icon: '⚙' },
+  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '15', icon: '⚙' },
+  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '16', icon: '⚙' },
 ] as const;
 
 /**
@@ -245,14 +246,15 @@ export function DevWorkspaceShell({
   // shared particle mark rests there. Rendering both put a second animated mark
   // behind the constellation. The mark stays mounted (its own loop reports the
   // pause) rather than being removed, so nothing else in the shell changes shape.
-  const constellation = pathname === '/build/providers';
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}`}>
+  const constellation = pathname === BUILD_ROUTES.providers;
+  const applicationHub = pathname === BUILD_ROUTES.apps;
+  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is
         unchanged, so the existing layout rules that target `.dev-shell__top`
         and its children still apply to it. */}
-    <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><span className="dev-mini-label">{surfaceLabel}</span><button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل') : copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">{copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}</span></button></header>
+    <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link>{applicationHub ? <nav className="dev-shell__trail" aria-label={copy('Workspace location', 'موقع مساحة العمل')}><span>KNOUX</span><span aria-hidden="true">/</span><span>ENGINEERING ENVIRONMENT</span><span aria-hidden="true">/</span><span>Apps</span><span aria-hidden="true">/</span><span className="dev-shell__trail-current">Application Hub</span></nav> : <span className="dev-mini-label">{surfaceLabel}</span>}{applicationHub ? <span className="dev-shell__status" role="status"><i aria-hidden="true" />{facts.environment} · {facts.runtime}</span> : null}<button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل') : copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">{copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}</span></button></header>
     <div className="dev-shell__grid">
       {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>

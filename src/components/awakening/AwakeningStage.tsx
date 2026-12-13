@@ -33,6 +33,7 @@ import { SHOUT_ORBS, SHOUT_SPARKS } from '@/lib/awakening/shout';
 import { AwakeningAudio } from '@/lib/awakening/audio';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 import { siteDirection, siteLanguageTag, speechLocale } from '@/lib/i18n/languages';
 import { ForgeSentinel, type ForgeExpression, type ForgeFacing, type ForgeStatus } from './ForgeSentinel';
 import type { RegistryRead } from '@/components/identity/sentinel-registry';
@@ -692,7 +693,7 @@ export function AwakeningStage({
               <Link href="/products" className="shout-action">
                 {t('Explore the Universe')} <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/build" className="shout-action shout-action--quiet">
+              <Link href={BUILD_ROUTES.entry} className="shout-action shout-action--quiet">
                 {t('Tell us what you need')} <span aria-hidden="true">↗</span>
               </Link>
               <button type="button" className="shout-action shout-action--quiet" onClick={replay}>

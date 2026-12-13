@@ -35,7 +35,9 @@ export function configuredAuthOrigin(): string | undefined {
     );
   }
 
-  if (process.env.VERCEL_ENV === 'production') {
+  // Production must never fall back to localhost, including non-Vercel hosts
+  // and production runners that do not expose VERCEL_ENV.
+  if (process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production') {
     return productionAuthOrigin();
   }
 

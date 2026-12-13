@@ -320,23 +320,18 @@
     display: grid; grid-template-columns: repeat(4, auto minmax(0, 1fr)); gap: 4px 14px; align-items: baseline;
   }
 
-  /* Apps — the orbital hub owns the left field; the registry becomes the right pane. */
+  /* Apps — one composed operating surface. The hub module owns its own split
+     (orbit field left, registry and inspector right, one bottom rail), so the
+     stage hands it exactly one screen and clips rather than scrolls: a long
+     registry scrolls inside the pane that owns it, never the page or the stage. */
   .knoux-stage[data-stage='apps'] .knoux-stage__hud {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
+    grid-auto-rows: minmax(0, 1fr);
     align-content: stretch;
+    overflow: hidden;
   }
-  .knoux-stage[data-stage='apps'] .knoux-stage__hud > [class*='__toolsDrawer'] {
-    grid-column: 1; grid-row: 1; min-height: 0;
-    display: grid; grid-template-rows: auto minmax(0, 1fr);
-  }
-  .knoux-stage[data-stage='apps'] .knoux-stage__hud > [class*='__toolsDrawer'] > [class*='__orbitStage'] { height: 100%; min-height: 0; margin: 0; }
-  /* The field is narrower than the reference here, so the stations and the core
-     keep a readable size instead of shrinking with the percentage rules. */
-  .knoux-stage[data-stage='apps'] .knoux-stage__hud [data-station] { width: 150px; padding: 9px 11px; }
-  .knoux-stage[data-stage='apps'] .knoux-stage__hud [class*='__core'] { width: 180px; }
-  .knoux-stage[data-stage='apps'] .knoux-stage__hud > [class*='__registryPane'] { grid-column: 2; grid-row: 1; min-height: 0; overflow: auto; }
-  .knoux-stage[data-stage='apps'] .knoux-stage__hud [class*='__registryLayout'] { grid-template-columns: minmax(0, 1fr); }
+  .knoux-stage[data-stage='apps'] .knoux-stage__hud > * { height: 100%; min-height: 0; }
 
   /* Services — the masthead and the operations deck keep the reference width and
      stack, and the registry rows continue inside the HUD's own scroll. */
