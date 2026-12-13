@@ -192,7 +192,7 @@ test('arrival gateway completes once and never depends on a terminal session', a
 test('the living hero answers the pointer, lifts bounded sparks and mirrors onto the floor', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/build');
+  await page.goto('/build?intro=1');
   const signature = page.locator('[data-living-signature][data-variant="hero"]');
   await expect(signature).toHaveAttribute('data-state', 'living');
   await expect(signature).toHaveAttribute('data-pointer', 'reactive');

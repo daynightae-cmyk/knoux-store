@@ -107,6 +107,7 @@ test('Entry gate compiles intent, contains keyboard focus and launches projects'
   expect(await page.evaluate(() => !!document.activeElement?.closest('.dev-entry'))).toBe(true);
   await page.getByRole('button', { name: 'Enter workspace' }).click();
   await expect(gate).toHaveCount(0);
+  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'BUILD' }).click();
   await expect(page.locator('.dev-intent-reading')).toContainText('WEB');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();

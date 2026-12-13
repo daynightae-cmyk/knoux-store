@@ -141,7 +141,8 @@ async function measure(page: import('@playwright/test').Page): Promise<Measureme
 }
 
 test.describe('KNOUX two-screen visual evidence', () => {
-  test('Router — provider orbital ring, measured state and real ROUTE decision', async ({ page }) => {
+  test('Router — provider orbital ring, measured state and real ROUTE decision', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'This capture supplies its own exact viewport matrix.');
     await mkdir(path.join(EVIDENCE_ROOT, 'router'), { recursive: true });
     const measurements: Record<string, Measurement> = {};
     const notes: Record<string, unknown> = {};
@@ -213,7 +214,8 @@ test.describe('KNOUX two-screen visual evidence', () => {
     );
   });
 
-  test('Build — dashboard composition, sidebar and workspace surfaces', async ({ page }) => {
+  test('Build — dashboard composition, sidebar and workspace surfaces', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'This capture supplies its own exact viewport matrix.');
     await mkdir(path.join(EVIDENCE_ROOT, 'build'), { recursive: true });
     const measurements: Record<string, Measurement> = {};
 

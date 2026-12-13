@@ -87,20 +87,22 @@ test.describe('One Platform reference fidelity', () => {
       await expect(control).toBeVisible();
       await create.scrollIntoViewIfNeeded();
       await expect(create).toBeVisible();
-      const geometry = await page.evaluate(() => {
+      const createBounds = await create.boundingBox();
+      if (!createBounds) throw new Error('Create New Application link has no layout box');
+      const geometry = await page.evaluate((createRect) => {
         const get = (selector: string) => {
           const rect = document.querySelector(selector)!.getBoundingClientRect();
           return { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, height: rect.height };
         };
         return {
           scene: get('[data-scene="one-platform"]'),
-          create: get('a[href="/build"]'),
+          create: { top: createRect.y + window.scrollY, bottom: createRect.y + createRect.height + window.scrollY, height: createRect.height },
           status: get('[data-build-status-bar]'),
           scrollHeight: document.documentElement.scrollHeight,
           viewportHeight: window.innerHeight,
           horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
-      });
+      }, createBounds);
       expect(geometry.create.height).toBeGreaterThan(0);
       expect(geometry.status.top).toBeGreaterThanOrEqual(geometry.create.bottom - 1);
       expect(geometry.scene.bottom).toBeGreaterThanOrEqual(geometry.status.bottom - 1);
