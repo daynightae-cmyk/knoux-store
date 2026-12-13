@@ -139,8 +139,9 @@
 .sectionTab span,.sectionTabActive span{font:9px var(--mono);color:#8f8c9d}
 .sectionTabActive{background:#2c1550;border-color:#a855f7;color:#fff}
 .providerCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}
-.providerCard,.providerCardSelected{border:1px solid #302d43;border-radius:14px;background:linear-gradient(150deg,rgba(30,18,55,.72),rgba(9,9,16,.9));padding:14px;display:grid;gap:8px;align-content:start}
+.providerCard,.providerCardSelected{border:1px solid #302d43;border-radius:14px;background:linear-gradient(150deg,rgba(30,18,55,.72),rgba(9,9,16,.9));padding:10px;display:grid;gap:5px;align-content:start}
 .providerCardSelected{border-color:#a855f7;box-shadow:0 0 26px rgba(124,58,237,.35)}
+.miniFacts li{font-size:9.5px}
 .providerCardTop{display:flex;gap:12px;align-items:center}
 .providerCardTop h3,.providerCard h3,.providerCardSelected h3{margin:0;font-size:15px}
 .providerCardTop p,.providerCard p,.providerCardSelected p{margin:2px 0 0;color:#a9a5ba;font-size:11px}
@@ -273,3 +274,166 @@
 .formField textarea{width:100%;box-sizing:border-box;border:1px solid #37334b;border-radius:12px;background:#0c0b13;color:#ece9f6;font:12px var(--sans);padding:10px 12px;resize:vertical}
 .formField textarea:focus-visible,.formField input:focus-visible{outline:2px solid #d8b4fe;outline-offset:2px}
 .formField textarea::placeholder{color:#6f6c80}
+
+/* =====================================================================
+   OWNER VISUAL UPGRADE — vivid reference palette, contained one-screen
+   shell, illuminated star map and interaction lighting.
+   Additive overrides only: every selector below already exists above.
+   ===================================================================== */
+
+.universe{
+  height:calc(100dvh - 175px);
+  min-height:0;
+  overflow:hidden;
+  padding:12px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 62% 46% at 82% -8%,rgba(147,51,234,.55),transparent 62%),
+    radial-gradient(ellipse 50% 40% at 4% 2%,rgba(56,189,248,.22),transparent 66%),
+    radial-gradient(ellipse 70% 50% at 50% 120%,rgba(91,33,182,.42),transparent 64%),
+    linear-gradient(180deg,#07040f,#05030b 60%,#06030d);
+  color:#ece7fb;
+}
+.universe::before{
+  content:'';
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%,rgba(255,255,255,.9),transparent 60%),
+    radial-gradient(1.2px 1.2px at 28% 62%,rgba(196,181,253,.85),transparent 60%),
+    radial-gradient(1.8px 1.8px at 44% 32%,rgba(255,255,255,.8),transparent 60%),
+    radial-gradient(1.2px 1.2px at 63% 74%,rgba(167,139,250,.8),transparent 60%),
+    radial-gradient(1.6px 1.6px at 79% 22%,rgba(255,255,255,.75),transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 58%,rgba(196,181,253,.8),transparent 60%),
+    radial-gradient(1px 1px at 8% 88%,rgba(255,255,255,.7),transparent 60%),
+    radial-gradient(1.4px 1.4px at 54% 8%,rgba(255,255,255,.7),transparent 60%);
+  opacity:.8;
+  animation:fau-drift 46s linear infinite;
+}
+.universe > *{position:relative;z-index:1}
+
+/* Contained rows: hero, stats, the working grid, then a bounded provider row. */
+.universe > .stack{
+  flex:1 1 auto;
+  min-height:0;
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) minmax(0,150px);
+  gap:10px;
+  overflow:hidden;
+  animation:fau-rise .45s cubic-bezier(.2,.7,.2,1) both;
+}
+
+/* Brighter surfaces and real edge light. */
+.card,.regionDetail,.mapCard,.detailAside,.chatPanel,.runtimePanel,.providerSection,.hero{
+  border-color:rgba(168,85,247,.42);
+  background:linear-gradient(160deg,rgba(46,24,86,.82),rgba(10,7,22,.94));
+  box-shadow:0 20px 52px rgba(2,0,10,.6),0 0 0 1px rgba(216,180,254,.05) inset,0 0 36px rgba(124,58,237,.16);
+}
+.hero{
+  padding:12px 18px;
+  border-radius:16px;
+  background:
+    radial-gradient(ellipse 60% 130% at 88% 0%,rgba(168,85,247,.45),transparent 60%),
+    radial-gradient(ellipse 44% 100% at 8% 100%,rgba(56,189,248,.18),transparent 64%),
+    linear-gradient(150deg,rgba(52,26,96,.9),rgba(9,6,20,.96));
+  box-shadow:0 0 46px rgba(147,51,234,.28),0 22px 56px rgba(2,0,10,.6),0 0 0 1px rgba(216,180,254,.08) inset;
+}
+.hero h1{font-size:clamp(20px,2.2vw,30px);letter-spacing:-.04em}
+.heroSub{margin-top:6px;font-size:11.5px;line-height:1.45;max-width:560px;color:#c9c0e6}
+.hero h1 em{color:#e0c3ff;text-shadow:0 0 30px rgba(192,132,252,.75)}
+.heroEyebrow{color:#e9d5ff;margin-bottom:6px}
+.heroSub{margin-top:8px;font-size:12px;line-height:1.5;max-width:560px;color:#c9c0e6}
+.heroMark{filter:drop-shadow(0 0 36px rgba(168,85,247,.9))}
+
+/* Headings and body contrast. */
+.cardHead h2,.regionDetail h2,.connectHeroBody h1,.viewTitle,.chatBody h2{color:#fbf7ff;text-shadow:0 0 24px rgba(168,85,247,.35)}
+.cardHead p,.sectionLabel{color:#b7a9d9}
+.detailNote,.empty,.bulletList,.heroSub,.viewSubtitle{color:#c3b8de}
+.topBarLeft{color:#d9c7ff}
+.topBarLeft b{color:#fff}
+.topBarStatus{color:#a89cc4}
+
+/* Stats: brighter figures, violet-lit tiles. */
+.statTile,.statTileAccent{
+  border-color:rgba(168,85,247,.38);
+  background:linear-gradient(155deg,rgba(48,25,88,.85),rgba(10,7,22,.92));
+  box-shadow:0 10px 26px rgba(2,0,10,.45),0 0 0 1px rgba(216,180,254,.05) inset;
+  padding:9px 12px;
+}
+.statTileAccent{border-color:rgba(192,132,252,.85);box-shadow:0 0 30px rgba(147,51,234,.4),0 0 0 1px rgba(216,180,254,.1) inset}
+.statTile span,.statTileAccent span{color:#c3b4e2;font-size:9.5px}
+.statTile strong,.statTileAccent strong{color:#fff;font-size:21px;text-shadow:0 0 20px rgba(192,132,252,.55)}
+.statTile small,.statTileAccent small{color:#a99dca;font-size:9px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Tabs / pills: vivid active state with a travelling glow. */
+.tab,.tabActive,.sectionTab,.sectionTabActive,.filterPill,.filterPillActive{
+  border-color:rgba(168,85,247,.42);color:#cdc2e8;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.tab:hover,.sectionTab:hover,.filterPill:hover{transform:translateY(-1px);border-color:rgba(216,180,254,.85);color:#fff}
+.tabActive,.sectionTabActive,.filterPillActive{
+  background:linear-gradient(135deg,#8b5cf6,#4c1d95 70%);
+  border-color:#e9d5ff;color:#fff;
+  box-shadow:0 0 26px rgba(168,85,247,.6),0 0 0 1px rgba(233,213,255,.35) inset;
+}
+
+/* Cards lift and light on interaction. */
+.providerCard,.modelCard,.modelPick,.connectGrid .card,.activityList li,.regionList button{
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.providerCard:hover,.modelCard:hover,.modelPick:hover{
+  transform:translateY(-2px);
+  border-color:rgba(216,180,254,.85);
+  box-shadow:0 22px 50px rgba(2,0,10,.6),0 0 30px rgba(168,85,247,.35);
+}
+
+/* Primary actions: reference violet with a bright rim. */
+.primaryAction,.cardAction,.syncButton,.state button,.stateError button{
+  background:linear-gradient(135deg,#8b5cf6,#5b21b6 65%);
+  border-color:rgba(233,213,255,.85);
+  box-shadow:0 0 22px rgba(168,85,247,.5),0 0 0 1px rgba(233,213,255,.25) inset;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.primaryAction:hover,.cardAction:hover:not(:disabled),.syncButton:hover:not(:disabled){
+  transform:translateY(-1px);
+  box-shadow:0 0 32px rgba(192,132,252,.7),0 0 0 1px rgba(233,213,255,.4) inset;
+}
+
+/* Map panel: brighter stage, room to breathe, internal fit. */
+.mapCard{display:flex;flex-direction:column;min-height:0}
+.mapWrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 8px 4px}
+.map{flex:1;min-height:0;width:100%;height:100%;filter:drop-shadow(0 0 24px rgba(124,58,237,.35))}
+.mapLegend{padding:2px 10px 8px;color:#a99dca}
+.mapEmpty{min-height:0;height:100%}
+
+/* Star dots: three phase groups so the field breathes instead of strobing. */
+.starA,.starB,.starC{animation:fau-twinkle 4.6s ease-in-out infinite}
+.starB{animation-duration:6.2s;animation-delay:1.4s}
+.starC{animation-duration:7.8s;animation-delay:2.9s}
+.markerHalo{transform-box:fill-box;transform-origin:center;animation:fau-halo 3.4s ease-in-out infinite}
+.markerHalo[data-active='true']{animation-duration:1.9s}
+
+/* Rails fit and scroll internally, never the page. */
+.overviewGrid{min-height:0;align-items:stretch}
+.overviewGrid > *{min-height:0;max-height:100%}
+.mapCard{height:100%}
+.railColumn{min-height:0;overflow:auto;scrollbar-width:thin}
+.overviewGrid > .mapCard{min-height:0}
+.providerSection{min-height:0;display:flex;flex-direction:column;overflow:hidden;height:100%}
+.providerCards{flex:1 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+
+/* Other views: fill the shell and scroll inside their own panes. */
+.universe > div[class*='Grid'],.universe > .stack > div[class*='Grid']{min-height:0}
+
+@keyframes fau-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fau-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14px,-26px,0)}}
+@keyframes fau-twinkle{0%,100%{opacity:.16}50%{opacity:.95}}
+@keyframes fau-halo{0%,100%{opacity:.18}50%{opacity:.75}}
+
+@media (prefers-reduced-motion: reduce){
+  .universe::before,.starA,.starB,.starC,.markerHalo,.universe > .stack{animation:none!important}
+  .tab,.providerCard,.modelCard,.modelPick,.primaryAction,.cardAction,.syncButton{transition:none!important}
+}
