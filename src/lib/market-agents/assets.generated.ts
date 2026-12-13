@@ -3,20 +3,20 @@ import type { AssetManifest } from './types';
 
 export const assetManifest = {
   "version": "1.0.0",
-  "generatedAt": "2026-12-12T23:24:50.848Z",
+  "generatedAt": "2026-12-13T03:46:24.892Z",
   "assets": [
     {
       "id": "market-hero",
       "path": "/images/market-agents/hero/market-hero.webp",
-      "purpose": "KNOUX Market hero composition — orbiting glass marketplace over a violet nebula",
+      "purpose": "KNOUX Market hero - isometric glass marketplace panels over a violet bloom",
       "format": "webp",
       "usage": "hero",
-      "alt": "A crystalline marketplace of translucent glass structures orbiting inside a violet nebula",
+      "alt": "Flat-lay of translucent glass interface panels floating in a violet light bloom",
       "width": 2048,
-      "height": 1143,
-      "bytes": 186162,
-      "sha256": "e98691b0ae59fd753477ead19687d1cf10b6ac9619a111d122d679f9520acb70",
-      "repairNote": "hash and dimensions recomputed from the stored webp"
+      "height": 1024,
+      "bytes": 85780,
+      "sha256": "d35cfd9dc14624b7c3789d8faa9bc30f2b163d3385e3711d7e8fba9dcc55c280",
+      "repairNote": "regenerated to match the approved reference art direction"
     },
     {
       "id": "agents-hero",

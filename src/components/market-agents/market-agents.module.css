@@ -142,18 +142,22 @@
 .heroArtWrap {
   position: relative;
   min-height: 190px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid rgba(196, 164, 255, .16);
-  background: rgba(6, 4, 13, .6);
+  border: 0;
+  background: transparent;
 }
-.heroArtWrap img { width: 100%; height: 100%; object-fit: cover; }
+.heroArtWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 82% 92% at 58% 50%, #000 54%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 92% at 58% 50%, #000 54%, transparent 100%);
+}
 .heroArtWrap::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(8, 5, 16, .72), rgba(8, 5, 16, .18) 34%, transparent 64%);
+  background: linear-gradient(90deg, rgba(8, 5, 16, .55), rgba(8, 5, 16, .12) 30%, transparent 52%);
 }
 
 .heroStats {
@@ -657,3 +661,143 @@
 @media (prefers-reduced-motion: no-preference) {
   .button, .card, .categoryTile, .sectionTabs a, .editorItem, .chip { transition: border-color .18s ease, transform .18s ease, background .18s ease; }
 }
+
+/* ---- reference grammar: one-viewport home, gold CTA, search, gold bars ---- */
+:global(.dev-cinematic) :global(.dev-shell__content):has(.homeFit) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: clamp(10px, 1.4vh, 18px);
+}
+.homeFit {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: stretch;
+  grid-template-rows: auto minmax(0, 1.32fr) auto auto minmax(0, 1.08fr) minmax(0, .82fr);
+  gap: clamp(9px, 1.3vh, 16px);
+}
+/* One-viewport home: the fractional grid rows above own the hero/card/promo
+   heights, so the hero must not impose its own tall min-height (that pushed the
+   promo banners below the fold). The featured card art flexes to fill its row so
+   the cards read as tall portraits like the reference. */
+.homeFit .hero { min-height: 0; }
+.homeFit .row { min-height: 0; }
+.homeFit .row > .card {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.homeFit .row > .card .cardArt { aspect-ratio: auto; height: 100%; min-height: 0; }
+.homeFit .hero { min-height: 0; }
+.homeFit .row, .homeFit .promos { min-height: 0; }
+.homeFit .card { grid-template-rows: minmax(0, 1fr) auto; }
+.homeFit .cardArt { aspect-ratio: auto; height: 100%; min-height: 0; }
+.homeFit .categoryRow { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.homeFit .categoryTile { padding: 10px 6px 12px; gap: 8px; }
+.homeFit .categoryTile i { width: 34px; height: 34px; }
+.homeFit .masthead { flex-wrap: nowrap; }
+@media (max-height: 780px), (max-width: 980px) {
+  :global(.dev-cinematic) :global(.dev-shell__content):has(.homeFit) { overflow: auto; }
+  .homeFit { flex: none; height: auto; grid-template-rows: none; }
+  .homeFit .card { grid-template-rows: auto 1fr; }
+  .homeFit .cardArt { aspect-ratio: 16 / 9; height: auto; }
+  .homeFit .categoryRow { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+}
+
+.buttonSolid {
+  border-color: transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+  color: #241a05;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, .28);
+}
+.buttonSolid:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); border-color: transparent; transform: translateY(-1px); }
+
+.mastheadSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  max-width: 560px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--mg-line);
+  border-radius: 999px;
+  background: rgba(26, 22, 46, .72);
+  color: var(--mg-dim);
+}
+.mastheadSearch:focus-within { border-color: rgba(251, 191, 36, .5); }
+.mastheadSearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mg-ink);
+  font: inherit;
+  font-size: 12px;
+  outline: none;
+}
+.mastheadSearch input::placeholder { color: var(--mg-dim); }
+
+.headRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.headTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--mg-ink);
+}
+.headTitle i {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--mg-gold-soft), var(--mg-gold-deep));
+  box-shadow: 0 0 12px rgba(251, 191, 36, .5);
+}
+.headLink { display: inline-flex; align-items: center; gap: 6px; color: var(--mg-gold-soft); font-size: 11.5px; }
+.headLink:hover { color: #fff; }
+
+.cardSub { color: var(--mg-dim); font-size: 11px; }
+
+.promo { align-content: start; }
+.promo img { object-position: 50% 100%; opacity: .7; }
+.promo::after { background: linear-gradient(180deg, rgba(6, 4, 14, .93), rgba(6, 4, 14, .6) 46%, rgba(6, 4, 14, .12) 80%); }
+
+/* ---- market/agents stage: the references sit on a flat near-black canvas ---
+ * The seven approved references show no starfield, no nebula and no stage title
+ * band above the section; they are marketplace screens on #0b0914 with a single
+ * violet glow. Scoping to :has(.route) keeps every other Build stage untouched.
+ */
+:global(.knoux-stage):has(.route) :global(.knoux-stage__atmosphere),
+:global(.knoux-stage):has(.route) :global(.knoux-stage__title) { display: none; }
+:global(.knoux-stage):has(.route) {
+  grid-template-rows: minmax(0, 1fr);
+  background:
+    radial-gradient(1100px 520px at 82% -12%, rgba(124, 58, 237, .13), transparent 62%),
+    #0b0914;
+}
+:global(.knoux-stage):has(.route) :global(.knoux-stage__hud) { height: 100%; align-content: stretch; }
+
+.homeFit { height: 100%; flex: none; grid-template-rows: auto minmax(0, 1.45fr) auto auto minmax(0, 1.05fr) minmax(0, .92fr); }
+.homeFit .hero {
+  background:
+    radial-gradient(ellipse 52% 92% at 96% 50%, rgba(124, 58, 237, .2), transparent 66%),
+    linear-gradient(158deg, rgba(22, 15, 40, .9), rgba(8, 5, 16, .94) 78%);
+}
+.homeFit .heroArtWrap {
+  aspect-ratio: auto;
+  height: 100%;
+  max-height: 100%;
+  margin-inline-start: auto;
+  border-radius: 0;
+  background: none;
+}
+.homeFit .categoryTile { padding: 16px 8px 18px; }
+.homeFit .categoryTile i { width: 40px; height: 40px; }
+.homeFit .categoryTile strong { font-size: 12px; }
+.homeFit .promo { min-height: 0; padding: 16px 16px 14px; }

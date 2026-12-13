@@ -26,6 +26,7 @@ export type CatalogBrowserProps = {
   readonly items: readonly TemplateCardData[];
   readonly categories: readonly CategoryOption[];
   readonly initialCategory?: string;
+  readonly initialQuery?: string;
 };
 
 /**
@@ -37,8 +38,8 @@ export type CatalogBrowserProps = {
  * card is a real link, so keyboard and screen-reader users get the same state a
  * pointer user sees.
  */
-export function CatalogBrowser({ items, categories, initialCategory = 'all' }: CatalogBrowserProps) {
-  const [query, setQuery] = useState('');
+export function CatalogBrowser({ items, categories, initialCategory = 'all', initialQuery = '' }: CatalogBrowserProps) {
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState(initialCategory || 'all');
   const [sort, setSort] = useState('name');
 

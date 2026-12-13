@@ -5,14 +5,16 @@ import styles from '../market-agents.module.css';
 
 /**
  * The split hero used by every Market and Agents surface: copy on the left,
- * artwork on the right, one badge, one lede, real counts, two actions. The
- * compact variant keeps the directory screens above the fold.
+ * artwork boxed on the right over a clean gradient (matching the approved
+ * references, where the art is a compact object rather than a full-bleed
+ * backdrop). One badge, one lede, optional real counts, the actions. `compact`
+ * tightens the banner on the directory screens without changing the treatment.
  */
 export type SectionHeroProps = {
   readonly kicker: string;
   readonly title: ReactNode;
   readonly lede: string;
-  readonly stats: readonly { label: string; value: number }[];
+  readonly stats?: readonly { label: string; value: number }[];
   readonly actions: ReactNode;
   readonly art: MarketAsset | null;
   readonly alt: string;
@@ -26,14 +28,16 @@ export function SectionHero({ kicker, title, lede, stats, actions, art, alt, com
         <span className={styles.heroKicker}><i aria-hidden="true" />{kicker}</span>
         <h1 className={styles.heroTitle}>{title}</h1>
         <p className={styles.heroLede}>{lede}</p>
-        <ul className={styles.heroStats}>
-          {stats.map((stat) => (
-            <li key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </li>
-          ))}
-        </ul>
+        {stats?.length ? (
+          <ul className={styles.heroStats}>
+            {stats.map((stat) => (
+              <li key={stat.label}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <div className={styles.heroActions}>{actions}</div>
       </div>
       <div className={styles.heroArtWrap}>

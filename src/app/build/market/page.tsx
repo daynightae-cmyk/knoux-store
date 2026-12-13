@@ -5,7 +5,7 @@ import styles from '@/components/market-agents/market-agents.module.css';
 import { TemplateCard } from '@/components/market-agents/shared/cards';
 import { SectionHero } from '@/components/market-agents/shared/hero';
 import { MgIcon, type MgIconName } from '@/components/market-agents/shared/icons';
-import { SectionMasthead } from '@/components/market-agents/shared/section';
+import { SectionHead, SectionMasthead } from '@/components/market-agents/shared/section';
 import { asset, catalog, categoryAsset, templateAsset } from '@/lib/market-agents/catalog';
 
 export const metadata: Metadata = {
@@ -25,69 +25,44 @@ const CATEGORY_ICONS: Record<string, MgIconName> = {
 
 export default function MarketHomePage() {
   const featured = catalog.templates.slice(0, 4);
-  const categories = catalog.categories.map((category) => ({
-    ...category,
-    count: catalog.templates.filter((template) => template.categoryId === category.id).length,
-  }));
+  const tiles = [
+    ...catalog.categories.map((category) => ({
+      key: category.id,
+      label: category.name,
+      icon: CATEGORY_ICONS[category.slug] ?? 'shapes',
+      href: `/build/market/catalog?category=${category.slug}`,
+      active: category.slug === 'websites',
+    })),
+    { key: 'agents', label: 'KNOUX Agents', icon: 'bot' as MgIconName, href: '/build/agents', active: false },
+  ];
 
   return (
-    <div className={styles.route}>
-      <SectionMasthead area="market" active="home" />
+    <div className={`${styles.route} ${styles.homeFit}`}>
+      <SectionMasthead area="market" active="home" searchAction="/build/market/catalog" />
 
       <SectionHero
         kicker="KNOUX MARKET"
         title={<>Create. Discover.<br /><em>Build something extraordinary.</em></>}
-        lede="The first-party registry, opened as a working surface: eighteen real template records with their technologies, licences, remix rights and customisation slots — the manifest, not a marketing page."
-        stats={[
-          { label: 'templates', value: catalog.templates.length },
-          { label: 'categories', value: catalog.categories.length },
-          { label: 'agents', value: catalog.agents.length },
-          { label: 'workflows', value: catalog.workflows.length },
-        ]}
+        lede="Premium digital assets, production-ready templates, creative tools and original work from the KNOUX ecosystem — every record below is read from the first-party registry."
         actions={
-          <>
-            <Link className={styles.button} href="/build/market/catalog"><MgIcon name="compass" size={16} /> Explore the catalogue</Link>
-            <Link className={`${styles.button} ${styles.buttonGhost}`} href="/build/market/remix"><MgIcon name="move" size={16} /> Remix Lab</Link>
-          </>
+          <Link className={`${styles.button} ${styles.buttonSolid}`} href="/build/market/catalog">
+            Explore market <MgIcon name="arrow" size={13} />
+          </Link>
         }
         art={asset('market-hero')}
         alt="A crystalline marketplace of translucent glass structures orbiting inside a violet nebula"
       />
 
-      <section className={styles.sectionHead}>
-        <div>
-          <h2><MgIcon name="shapes" size={17} /> Categories</h2>
-          <p>Every tile is a registry category and states how many packages it actually contains.</p>
-        </div>
-        <Link href="/build/market/catalog">View all <MgIcon name="arrow" size={12} /></Link>
-      </section>
-
-      <div className={styles.categoryRow}>
-        {categories.map((category) => {
-          const art = categoryAsset(category.slug);
-          return (
-          <Link
-            key={category.id}
-            href={`/build/market/catalog?category=${category.slug}`}
-            className={styles.categoryTile}
-            data-active={category.featured ? 'true' : undefined}
-          >
-            {art ? <Image src={art.path} alt="" width={art.width ?? 800} height={art.height ?? 597} sizes="140px" /> : null}
-            <i aria-hidden="true"><MgIcon name={CATEGORY_ICONS[category.slug] ?? 'shapes'} size={18} /></i>
-            <strong>{category.name}</strong>
-            <span>{category.count} packages</span>
+      <div className={styles.categoryRow} role="list" aria-label="Market categories">
+        {tiles.map((tile) => (
+          <Link key={tile.key} role="listitem" href={tile.href} className={styles.categoryTile} data-active={tile.active ? 'true' : undefined}>
+            <i aria-hidden="true"><MgIcon name={tile.icon} size={18} /></i>
+            <strong>{tile.label}</strong>
           </Link>
-          );
-        })}
+        ))}
       </div>
 
-      <section className={styles.sectionHead}>
-        <div>
-          <h2><MgIcon name="sparkles" size={17} /> Featured templates</h2>
-          <p>Four records from the same registry the catalogue reads — no separate curation database, no invented badges.</p>
-        </div>
-        <Link href="/build/market/catalog">View all <MgIcon name="arrow" size={12} /></Link>
-      </section>
+      <SectionHead title="Featured templates" href="/build/market/catalog" />
 
       <div className={styles.row}>
         {featured.map((template) => (
@@ -106,27 +81,30 @@ export default function MarketHomePage() {
 
       <div className={styles.promos}>
         <article className={styles.promo}>
-          <strong>KNOUX Remix Lab</strong>
-          <p>Open a registered package, read its customisation slots, and plan a remix against its real licence.</p>
-          <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/market/remix">Open Remix Lab <MgIcon name="arrow" size={12} /></Link>
+          <strong className={styles.headTitle}><i aria-hidden="true" />Explore 3D world</strong>
+          <p>Premium 3D models and scenes recorded in the registry, with their licence and remix rights.</p>
+          <Link className={`${styles.button} ${styles.buttonViolet} ${styles.smallButton}`} href="/build/market/catalog?category=3d">Browse 3D assets <MgIcon name="arrow" size={12} /></Link>
+          {categoryAsset('3d') ? (
+            <Image src={categoryAsset('3d')!.path} alt="" width={categoryAsset('3d')!.width ?? 800} height={categoryAsset('3d')!.height ?? 597} sizes="220px" />
+          ) : null}
         </article>
         <article className={styles.promo}>
-          <strong>Built with KNOUX Agents</strong>
-          <p>{catalog.agents.length} registered agents, {catalog.workflows.length} DAG workflows, {catalog.agents.reduce((total, agent) => total + agent.capabilities.length, 0)} declared capabilities.</p>
-          <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/agents">Explore Agents <MgIcon name="arrow" size={12} /></Link>
+          <strong className={styles.headTitle}><i aria-hidden="true" />KNOUX Remix Lab</strong>
+          <p>Fork, customise and plan a remix against a package&apos;s real customisation slots and licence.</p>
+          <Link className={`${styles.button} ${styles.smallButton}`} href="/build/market/remix">Open Remix Lab <MgIcon name="arrow" size={12} /></Link>
+          {categoryAsset('motion') ? (
+            <Image src={categoryAsset('motion')!.path} alt="" width={categoryAsset('motion')!.width ?? 800} height={categoryAsset('motion')!.height ?? 597} sizes="220px" />
+          ) : null}
         </article>
         <article className={styles.promo}>
-          <strong>Creator Studio</strong>
-          <p>Authoring surface for the registry. The editor runtime is not connected to this deployment, and the surface says so.</p>
-          <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/market/studio">Open Studio <MgIcon name="arrow" size={12} /></Link>
+          <strong className={styles.headTitle}><i aria-hidden="true" />Built with KNOUX Agents</strong>
+          <p>{catalog.agents.length} registered agents and {catalog.workflows.length} team workflows for smarter creation.</p>
+          <Link className={`${styles.button} ${styles.buttonViolet} ${styles.smallButton}`} href="/build/agents">Explore agents <MgIcon name="arrow" size={12} /></Link>
+          {asset('agents-hero') ? (
+            <Image src={asset('agents-hero')!.path} alt="" width={asset('agents-hero')!.width ?? 2048} height={asset('agents-hero')!.height ?? 1143} sizes="220px" />
+          ) : null}
         </article>
       </div>
-
-      <p className={styles.note}>
-        Registry contract v{catalog.schemaVersion} · {catalog.templates.length} template manifests, {catalog.agents.length} agent definitions and{' '}
-        {catalog.workflows.length} team workflows parsed from the data foundation. Prices, ratings and download counts are not measured here,
-        so this surface never shows one.
-      </p>
     </div>
   );
 }

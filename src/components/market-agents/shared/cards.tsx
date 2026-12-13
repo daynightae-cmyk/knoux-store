@@ -27,21 +27,17 @@ export type TemplateCardProps = {
 export function TemplateCard({ slug, name, category, version, technologies, meta, art, headingLevel = 'h3' }: TemplateCardProps) {
   const Heading = headingLevel;
   return (
-    <article className={styles.card}>
+    <article className={styles.card} title={`v${version} · ${meta} · ${technologies.join(', ') || 'no technology list recorded'}`}>
       <div className={styles.cardArt}>
         <Artwork asset={art} monogram={monogram(name)} label={category} icon="layout" />
       </div>
       <div className={styles.cardBody}>
-        <div className={styles.cardTop}>
-          <span className={styles.cardKicker}>{category}</span>
-          <span className={styles.tag}>v{version}</span>
-        </div>
         <Heading className={styles.cardTitle}>{name}</Heading>
-        <p className={styles.cardText}>{technologies.slice(0, 4).join(' · ') || 'No technology list recorded in the manifest.'}</p>
+        <span className={styles.cardSub}>{category}</span>
         <div className={styles.cardFoot}>
-          <span className={styles.cardMeta}>{meta}</span>
+          <span className={styles.cardMeta}>v{version}</span>
           <Link className={styles.cardLink} href={`/build/market/templates/${slug}`}>
-            Open <MgIcon name="arrow" size={12} />
+            View details <MgIcon name="arrow" size={12} />
           </Link>
         </div>
       </div>
