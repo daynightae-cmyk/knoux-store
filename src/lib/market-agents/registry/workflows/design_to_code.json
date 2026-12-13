@@ -1,0 +1,64 @@
+{
+  "id": "design_to_code",
+  "slug": "design-to-code",
+  "name": "DESIGN TO CODE",
+  "version": "1.0.0",
+  "description": "Implement production-ready frontend from approved UI specifications.",
+  "graph": {
+    "nodes": [
+      { "id": "ui_designer", "agentId": "agent_ui_designer", "agentVersion": "1.0.0", "name": "UI Design", "description": "Create screen layouts, components, design tokens", "inputMapping": {}, "outputMapping": { "designTokens": "tokenFiles", "componentSpecs": "components", "breakpointTokens": "responsiveSpecs" }, "dependsOn": [], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["design_lead"], "timeoutMs": 86400000 } },
+      { "id": "design_system", "agentId": "agent_design_system", "agentVersion": "1.0.0", "name": "Design System Build", "description": "Build component library, token packages, documentation", "inputMapping": { "tokenFiles": "designTokens", "components": "componentSpecs", "responsiveSpecs": "variantDefinitions" }, "outputMapping": { "tokenFiles": "tokenFiles", "componentImplementations": "componentLibrary", "buildConfig": "buildConfig" }, "dependsOn": ["ui_designer"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["design_lead", "engineering_lead"], "timeoutMs": 86400000 } },
+      { "id": "frontend_engineer", "agentId": "agent_frontend_engineer", "agentVersion": "1.0.0", "name": "Frontend Implementation", "description": "Implement React/TS components, hooks, state, routing", "inputMapping": { "tokenFiles": "tokenFiles", "componentLibrary": "componentImplementations", "buildConfig": "buildConfig" }, "outputMapping": { "components": "components", "types": "types", "tests": "tests" }, "dependsOn": ["design_system"], "approvalRequired": false },
+      { "id": "code_reviewer", "agentId": "agent_code_reviewer", "agentVersion": "1.0.0", "name": "Code Review", "description": "Static analysis, security scan, dependency audit", "inputMapping": { "codeChanges": "components", "typeDefinitions": "types", "testFiles": "tests" }, "outputMapping": { "findings": "findings", "approval": "approval", "suggestions": "suggestions" }, "dependsOn": ["frontend_engineer"], "approvalRequired": false },
+      { "id": "test_engineer", "agentId": "agent_test_engineer", "agentVersion": "1.0.0", "name": "Test Engineering", "description": "Design and implement test suite, CI config", "inputMapping": { "riskAreas": "findings", "qualityGate": "approval", "testFocus": "suggestions" }, "outputMapping": { "testPlan": "testPlan", "unitTests": "unitTests", "integrationTests": "integrationTests", "e2eTests": "e2eTests", "ciConfig": "ciConfig" }, "dependsOn": ["code_reviewer"], "approvalRequired": false }
+    ],
+    "edges": [
+      { "from": "ui_designer", "to": "design_system", "handoffMapping": { "designTokens": "tokenFiles", "components": "componentSpecs", "responsiveSpecs": "breakpointTokens" } },
+      { "from": "design_system", "to": "frontend_engineer", "handoffMapping": { "tokenFiles": "tokenFiles", "componentImplementations": "componentLibrary", "buildConfig": "buildConfig" } },
+      { "from": "frontend_engineer", "to": "code_reviewer", "handoffMapping": { "components": "codeChanges", "types": "typeDefinitions", "tests": "testFiles" } },
+      { "from": "code_reviewer", "to": "test_engineer", "handoffMapping": { "findings": "riskAreas", "approval": "qualityGate", "suggestions": "testFocus" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "designSpecs": { "type": "object" },
+      "targetFrameworks": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["designSpecs"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "uiSpecs": { "type": "object" },
+      "designSystem": { "type": "object" },
+      "componentCode": { "type": "object" },
+      "reviewReport": { "type": "object" },
+      "testSuite": { "type": "object" }
+    },
+    "required": ["uiSpecs", "designSystem", "componentCode", "reviewReport", "testSuite"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "designSpecs": { "type": "object" },
+      "targetFrameworks": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 1,
+  "timeoutMs": 2400000,
+  "completionCriteria": {
+    "requiredNodes": ["ui_designer", "design_system", "frontend_engineer", "code_reviewer", "test_engineer"],
+    "requiredArtifacts": ["ui_specs", "design_system", "component_code", "review_report", "test_suite"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "ui_designer", "artifactType": "ui_specs", "required": true },
+    { "nodeId": "design_system", "artifactType": "design_system", "required": true },
+    { "nodeId": "frontend_engineer", "artifactType": "component_code", "required": true },
+    { "nodeId": "code_reviewer", "artifactType": "review_report", "required": true },
+    { "nodeId": "test_engineer", "artifactType": "test_suite", "required": true }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "template-3d-artist-portfolio",
+    "slug": "3d-artist-portfolio",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX 3D Artist Portfolio template",
+    "alt": "A sculpted dark bust fragment floating above a violet gallery plinth",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-3d-artist-portfolio.png",
+    "width": 900
+  },
+  {
+    "id": "template-agency-website",
+    "slug": "agency-website",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Agency Website template",
+    "alt": "Overlapping dark editorial planes with a gold rule across a violet grid",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-agency-website.png",
+    "width": 900
+  }
+]

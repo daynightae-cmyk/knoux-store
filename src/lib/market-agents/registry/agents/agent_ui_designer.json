@@ -1,0 +1,76 @@
+{
+  "id": "agent_ui_designer",
+  "slug": "ui_designer",
+  "displayName": "KNOUX UI Designer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Creates visual hierarchy, screen layouts, component states, responsive specifications, and design tokens.",
+  "mission": "Produce pixel-precise, accessible, responsive UI specifications ready for implementation.",
+  "role": "visual_design",
+  "capabilities": [
+    "visual_hierarchy_design",
+    "screen_layout_design",
+    "component_state_specification",
+    "responsive_breakpoint_design",
+    "design_token_definition",
+    "interaction_design",
+    "motion_specification",
+    "design_system_contribution",
+    "visual_qa_specification"
+  ],
+  "nonGoals": [
+    "code implementation",
+    "architecture decisions",
+    "project management",
+    "user research"
+  ],
+  "supportedTaskTypes": [
+    "ui_design",
+    "screen_design",
+    "component_design",
+    "design_system_work"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "uxSpecifications": { "type": "object" },
+      "brandGuidelines": { "type": "object" },
+      "designSystem": { "type": "object" },
+      "targetPlatforms": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["uxSpecifications"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "screens": { "type": "array", "items": { "type": "object" } },
+      "components": { "type": "array", "items": { "type": "object" } },
+      "designTokens": { "type": "object" },
+      "responsiveSpecs": { "type": "object" },
+      "interactionSpecs": { "type": "array", "items": { "type": "object" } },
+      "motionSpecs": { "type": "array", "items": { "type": "object" } },
+      "accessibilityAnnotations": { "type": "object" },
+      "handoffPackage": { "type": "object" }
+    },
+    "required": ["screens", "components", "designTokens", "responsiveSpecs"]
+  },
+  "promptCompositionVersion": "ui_designer-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_design_token_generator", "name": "Design Token Generator", "permission": "create", "scope": {} },
+    { "toolId": "tool_contrast_checker", "name": "Contrast Checker", "permission": "read", "scope": {} },
+    { "toolId": "tool_responsive_preview", "name": "Responsive Preview", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["vision", "reasoning", "design"], "capabilities": ["vision", "tools", "structured_output", "long_context"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "vision": true, "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": ["ux_specifications", "brand_guidelines"], "allowedReferenceTypes": ["design_mockup", "design_system", "component_library"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["design_lead"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["screen_specs", "component_specs", "design_tokens", "responsive_specs", "interaction_specs", "motion_specs"],
+  "handoffContracts": [
+    { "fromAgent": "ui_designer", "toAgent": "design_system", "requiredOutputKeys": ["designTokens", "components"], "validationSchema": {}, "approvalRequired": true },
+    { "fromAgent": "ui_designer", "toAgent": "frontend_engineer", "requiredOutputKeys": ["screens", "components", "responsiveSpecs", "interactionSpecs"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["reduce_scope", "focus_on_core_screens"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["invalid_ux_spec", "brand_violation"] },
+  "budgetPolicy": { "maxTokensPerRun": 50000, "maxCostUsdPerRun": 4.00, "maxDurationMs": 2700000 }
+}

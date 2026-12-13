@@ -1,0 +1,32 @@
+[
+  {
+    "id": "category-3d",
+    "slug": "3d",
+    "group": "categories",
+    "purpose": "Category artwork for 3D Models and Scenes",
+    "alt": "A sculptural obsidian form with violet energy seams floating above a reflective pedestal",
+    "usage": "category",
+    "source": "K:/Knoux Projects/KNOuX Store/cat-3d.png",
+    "width": 800
+  },
+  {
+    "id": "category-motion",
+    "slug": "motion",
+    "group": "categories",
+    "purpose": "Category artwork for Motion and Interactive Experiences",
+    "alt": "Kinetic violet glass ribbons frozen mid-motion with a cyan trailing edge",
+    "usage": "category",
+    "source": "K:/Knoux Projects/KNOuX Store/cat-motion.png",
+    "width": 800
+  },
+  {
+    "id": "category-knoux-first-party",
+    "slug": "knoux-first-party",
+    "group": "categories",
+    "purpose": "Category artwork for KNOUX First-Party Collections",
+    "alt": "A gold and dark-glass geometric seal suspended above a reflective surface",
+    "usage": "category",
+    "source": "K:/Knoux Projects/KNOuX Store/cat-first-party.png",
+    "width": 800
+  }
+]

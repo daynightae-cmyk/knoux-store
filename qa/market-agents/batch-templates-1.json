@@ -1,0 +1,42 @@
+[
+  {
+    "id": "template-saas-launch",
+    "slug": "saas-launch",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX SaaS Launch template",
+    "alt": "Three stacked translucent hero panels over a violet pricing grid",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-saas-launch.png",
+    "width": 900
+  },
+  {
+    "id": "template-developer-portfolio",
+    "slug": "developer-portfolio",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Developer Portfolio template",
+    "alt": "A dark glass code plane beside a vertical timeline of glowing project nodes",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-developer-portfolio.png",
+    "width": 900
+  },
+  {
+    "id": "template-analytics-dashboard",
+    "slug": "analytics-dashboard",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Analytics Dashboard template",
+    "alt": "A floating dark console volume with empty luminous chart geometry",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-analytics-dashboard.png",
+    "width": 900
+  },
+  {
+    "id": "template-product-showcase-3d",
+    "slug": "product-showcase-3d",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Product Showcase 3D template",
+    "alt": "A glossy dark monolith rotating on a glass turntable under studio light",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-product-showcase-3d.png",
+    "width": 900
+  }
+]
