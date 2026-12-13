@@ -1,0 +1,55 @@
+﻿{
+  "schemaVersion": 1,
+  "product": "KNOUX FREE AI UNIVERSE",
+  "purpose": "Owner-approved visual reference assets. Reference images are not production data or production UI screenshots.",
+  "referenceDirectory": "docs/free-ai-universe/references/",
+  "sourceDirectory": "C:/Users/day night/Downloads/",
+  "copyPolicy": "The five latest selected references were copied byte-for-byte. The originals remain untouched. An earlier duplicate of image 01 exists in Downloads with the same SHA-256; only one copy is included in the project.",
+  "imageDimensions": "1672x941",
+  "references": [
+    {
+      "order": 1,
+      "file": "01-free-ai-universe-overview.png",
+      "source": "KNOUX Free AI Universe Dashboard (1).png",
+      "role": "Primary overview and illuminated global map, high-level actual metrics, region explorer, filters, provider cards and live-activity concept.",
+      "sha256": "096A8DF1560A0C411841B3494D7648B5E0C987438EF94D137A211AB6C993A741",
+      "bytes": 2189251
+    },
+    {
+      "order": 2,
+      "file": "02-provider-discovery.png",
+      "source": "KNOUX Provider Discovery Dashboard.png",
+      "role": "Provider discovery directory, offer filters, provider cards and provider detail interaction.",
+      "sha256": "6F50AF2D6012BDADCA88457AB02AB8B3030C9A15F2DBD57058B2459FCA298DAF",
+      "bytes": 2096792
+    },
+    {
+      "order": 3,
+      "file": "03-model-explorer.png",
+      "source": "KNOUX AI Model Explorer Dashboard.png",
+      "role": "Cross-provider model explorer, capability filters, model details and integrated runtime concept.",
+      "sha256": "A7143A0DD3EBBA1F9D9B6786683E5BAD017445D83CAD3BDF2340BE6BF928FA32",
+      "bytes": 2030911
+    },
+    {
+      "order": 4,
+      "file": "04-provider-connection.png",
+      "source": "KNOUX OpenAI Connection Dashboard.png",
+      "role": "Provider-specific detail, offer facts, account connection, API key flow and model selection.",
+      "sha256": "5160C6D0BE9BCB7E5EDAF8D695788C023DC071218D887CD269BA90BD1C1E37E7",
+      "bytes": 2153048
+    },
+    {
+      "order": 5,
+      "file": "05-coding-agents.png",
+      "source": "KNOUX Neon Coding Agents Dashboard.png",
+      "role": "Coding agent discovery/creation, agent workspace, capabilities, active-agent status and execution history.",
+      "sha256": "191D914FD055BDDB9B576075276B2FF8554B1B280A61C7A811FFC5AAB831F326",
+      "bytes": 2097146
+    }
+  ],
+  "dataWarning": "All visible numbers, locations, provider/model names, free labels, usage figures, user identity and live-activity events in the screenshots are design examples only. Never copy them as facts. Populate the product from verified APIs and evidence.",
+  "geospatialWarning": "A provider headquarters marker is not an inference server location. Keep HQ, supported region and verified infrastructure location as separate facts.",
+  "visualIntegrationRule": "Use these five files as a connected page sequence and build native React UI inside the existing KNOuX Store shell. Do not display flattened screenshots as the product."
+}
+

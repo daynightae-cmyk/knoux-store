@@ -21,6 +21,10 @@ qa-*.png
 # Preserve the supplied design originals; generated browser evidence stays local.
 !/references/build V3/*.png
 !/references/nsis/originals/*.png
+# The Free AI Universe brief points REFERENCE_MANIFEST.json at these five
+# owner-approved images, so they are project documents rather than browser
+# evidence and have to travel with the brief.
+!/docs/free-ai-universe/references/*.png
 /references/build V3/qa/
 
 # Accidental nested checkout of this same repository. It carries its own .git,

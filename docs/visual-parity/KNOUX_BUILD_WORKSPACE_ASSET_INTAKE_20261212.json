@@ -1,0 +1,481 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "createdAt":  "2026-12-12",
+    "status":  "AWAITING_OWNER_GENERATED_IMAGES",
+    "scope":  "KNOUX Build workspace visual direction and Market + Agents missing artwork",
+    "project":  {
+                    "repositoryPath":  "K:\\Knoux Projects\\KNOuX Store\\Base",
+                    "currentFeatureBranch":  "feat/engineering-golden-redesign",
+                    "currentFeatureHead":  "3db6a33814fe95184cb6098e68e40f5f86df4085",
+                    "marketAgentsWorktree":  "K:\\Knoux Projects\\KNOuX Store\\.worktrees\\market-agents-integration",
+                    "marketAgentsBranch":  "feat/market-agents-integration",
+                    "marketAgentsHead":  "d257f028e795f270844b78dcd1a95206218c00c7",
+                    "marketAgentsPullRequest":  205,
+                    "marketAgentsPullRequestState":  "OPEN_CI_FAILING"
+                },
+    "references":  {
+                       "engineeringPrimary":  {
+                                                  "path":  "K:\\Knoux Projects\\KNOuX Store\\refwork\\engineering-stage\\engineering-workspace-owner-reference.png",
+                                                  "sha256":  "AAD7687373FDE94A98637C4B1DCA6A5B7283473A033A50A47EF9FBC9656C2CAD",
+                                                  "role":  "Primary workspace composition and information hierarchy"
+                                              },
+                       "providersSecondary":  {
+                                                  "path":  "K:\\Knoux Projects\\KNOuX Store\\refwork\\providers-stage\\after-1672x941.png",
+                                                  "sha256":  "D6FA8483F020622FE425B63FC3812DEA5C7584D387B59968FDBAAD3E5C031209",
+                                                  "role":  "Secondary gold/amber status and interaction language"
+                                              },
+                       "marketAgentsOriginalScreenshots":  {
+                                                               "path":  "K:\\Knoux Projects\\KNOuX Store\\refwork\\market-agents-shots",
+                                                               "count":  10,
+                                                               "files":  [
+                                                                             "agent-profile.png",
+                                                                             "agents-directory.png",
+                                                                             "agents-studio.png",
+                                                                             "agents-workflows.png",
+                                                                             "market-catalog.png",
+                                                                             "market-home.png",
+                                                                             "market-library.png",
+                                                                             "market-remix.png",
+                                                                             "market-studio.png",
+                                                                             "template-detail.png"
+                                                                         ],
+                                                               "role":  "Read-only reference screenshots; never ship these as artwork"
+                                                           }
+                   },
+    "intake":  {
+                   "root":  "K:\\Knoux Projects\\KNOuX Store\\refwork\\build-visual-assets-20261212\\incoming",
+                   "subfolders":  {
+                                      "workspace":  "workspace",
+                                      "categoryArtwork":  "market-categories",
+                                      "templateCovers":  "template-covers",
+                                      "agentPortraits":  "agent-portraits"
+                                  },
+                   "rule":  "Keep generated source files here first. Inspect, hash, and approve before copying into any repository/worktree."
+               },
+    "visualSystem":  {
+                         "canvas":  "#08090a",
+                         "surface":  "#101113",
+                         "surfaceRaised":  "#16171a",
+                         "text":  "#f1eee8",
+                         "violet":  "#a78bfa",
+                         "vivid":  "#a855f7",
+                         "goldAccentToken":  "--signal-amber",
+                         "goldAccentValue":  "#fbbf24",
+                         "direction":  "Midnight charcoal + restrained violet atmosphere + warm antique-gold focal accents",
+                         "avoid":  [
+                                       "yellow background wash",
+                                       "cheap neon",
+                                       "generic repeated agent icons",
+                                       "letter K monograms",
+                                       "fake provider/model logos",
+                                       "fake UI screenshots",
+                                       "readable generated text",
+                                       "watermarks",
+                                       "collages or contact sheets"
+                                   ]
+                     },
+    "existingAssets":  [
+                           {
+                               "id":  "market-hero",
+                               "path":  "public/images/market-agents/hero/market-hero.webp",
+                               "width":  2048,
+                               "height":  1143,
+                               "sha256":  "E98691B0AE59FD753477EAD19687D1CF10B6AC9619A111D122D679F9520ACB70",
+                               "status":  "EXISTS_DO_NOT_OVERWRITE"
+                           },
+                           {
+                               "id":  "agents-hero",
+                               "path":  "public/images/market-agents/hero/agents-hero.webp",
+                               "width":  2048,
+                               "height":  1143,
+                               "sha256":  "352CF61D33DAB661F76BF5F0306B55FFA6ABDD9CA04609432FD934FD2B0B2BC6",
+                               "status":  "EXISTS_DO_NOT_OVERWRITE"
+                           },
+                           {
+                               "id":  "category-ui-kits",
+                               "path":  "public/images/market-agents/categories/ui-kits.webp",
+                               "width":  800,
+                               "height":  597,
+                               "sha256":  "ECD3118B34EB5A990E54C6A8EC17FA953168E1ABAFAD0BBA481483E5A7B52634",
+                               "status":  "EXISTS_DO_NOT_OVERWRITE"
+                           }
+                       ],
+    "expectedArtSlots":  {
+                             "total":  46,
+                             "existing":  3,
+                             "outstanding":  43,
+                             "countDerivation":  "2 hero + 6 featured category + 18 template + 20 agent = 46; existing assets are 2 heroes + category-ui-kits.",
+                             "categoryCovers":  {
+                                                    "totalFeatured":  6,
+                                                    "existing":  [
+                                                                     "ui-kits"
+                                                                 ],
+                                                    "outstanding":  [
+                                                                        {
+                                                                            "id":  "portfolios",
+                                                                            "target":  "public/images/market-agents/categories/portfolios.webp",
+                                                                            "ratio":  "4:3",
+                                                                            "status":  "AWAITING_IMAGE"
+                                                                        },
+                                                                        {
+                                                                            "id":  "websites",
+                                                                            "target":  "public/images/market-agents/categories/websites.webp",
+                                                                            "ratio":  "4:3",
+                                                                            "status":  "AWAITING_IMAGE"
+                                                                        },
+                                                                        {
+                                                                            "id":  "3d",
+                                                                            "target":  "public/images/market-agents/categories/3d.webp",
+                                                                            "ratio":  "4:3",
+                                                                            "status":  "AWAITING_IMAGE"
+                                                                        },
+                                                                        {
+                                                                            "id":  "motion",
+                                                                            "target":  "public/images/market-agents/categories/motion.webp",
+                                                                            "ratio":  "4:3",
+                                                                            "status":  "AWAITING_IMAGE"
+                                                                        },
+                                                                        {
+                                                                            "id":  "knoux-first-party",
+                                                                            "target":  "public/images/market-agents/categories/knoux-first-party.webp",
+                                                                            "ratio":  "4:3",
+                                                                            "status":  "AWAITING_IMAGE"
+                                                                        }
+                                                                    ],
+                                                    "unfeatured":  {
+                                                                       "id":  "dashboards",
+                                                                       "status":  "NO_COVER_REQUIRED_ICON_ONLY"
+                                                                   }
+                                                },
+                             "templateCovers":  [
+                                                    {
+                                                        "id":  "tpl_3d_artist_portfolio",
+                                                        "target":  "public/images/market-agents/templates/tpl_3d_artist_portfolio.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_admin_console",
+                                                        "target":  "public/images/market-agents/templates/tpl_admin_console.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_agency_website",
+                                                        "target":  "public/images/market-agents/templates/tpl_agency_website.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_analytics_dashboard",
+                                                        "target":  "public/images/market-agents/templates/tpl_analytics_dashboard.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_character_showcase",
+                                                        "target":  "public/images/market-agents/templates/tpl_character_showcase.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_creative_studio_portfolio",
+                                                        "target":  "public/images/market-agents/templates/tpl_creative_studio_portfolio.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_crm_workspace",
+                                                        "target":  "public/images/market-agents/templates/tpl_crm_workspace.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_dev_portfolio",
+                                                        "target":  "public/images/market-agents/templates/tpl_dev_portfolio.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_documentation_studio",
+                                                        "target":  "public/images/market-agents/templates/tpl_documentation_studio.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_ecommerce_starter",
+                                                        "target":  "public/images/market-agents/templates/tpl_ecommerce_starter.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_environment_studio",
+                                                        "target":  "public/images/market-agents/templates/tpl_environment_studio.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_interactive_hero",
+                                                        "target":  "public/images/market-agents/templates/tpl_interactive_hero.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_launch_experience",
+                                                        "target":  "public/images/market-agents/templates/tpl_launch_experience.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_photographer_portfolio",
+                                                        "target":  "public/images/market-agents/templates/tpl_photographer_portfolio.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_product_launch",
+                                                        "target":  "public/images/market-agents/templates/tpl_product_launch.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_product_showcase_3d",
+                                                        "target":  "public/images/market-agents/templates/tpl_product_showcase_3d.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_saas_design_system",
+                                                        "target":  "public/images/market-agents/templates/tpl_saas_design_system.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "tpl_saas_launch",
+                                                        "target":  "public/images/market-agents/templates/tpl_saas_launch.webp",
+                                                        "ratio":  "4:3",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    }
+                                                ],
+                             "agentPortraits":  [
+                                                    {
+                                                        "id":  "agent_director",
+                                                        "role":  "coordinator",
+                                                        "target":  "public/images/market-agents/agents/agent_director.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_strategist",
+                                                        "role":  "product_strategy",
+                                                        "target":  "public/images/market-agents/agents/agent_strategist.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_planner",
+                                                        "role":  "task_planning",
+                                                        "target":  "public/images/market-agents/agents/agent_planner.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_researcher",
+                                                        "role":  "research",
+                                                        "target":  "public/images/market-agents/agents/agent_researcher.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_architect",
+                                                        "role":  "technical_architecture",
+                                                        "target":  "public/images/market-agents/agents/agent_architect.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_ux_researcher",
+                                                        "role":  "ux_research",
+                                                        "target":  "public/images/market-agents/agents/agent_ux_researcher.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_ui_designer",
+                                                        "role":  "visual_design",
+                                                        "target":  "public/images/market-agents/agents/agent_ui_designer.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_brand_director",
+                                                        "role":  "brand_identity",
+                                                        "target":  "public/images/market-agents/agents/agent_brand_director.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_design_system",
+                                                        "role":  "design_system_engineering",
+                                                        "target":  "public/images/market-agents/agents/agent_design_system.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_web_builder",
+                                                        "role":  "web_assembly",
+                                                        "target":  "public/images/market-agents/agents/agent_web_builder.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_frontend_engineer",
+                                                        "role":  "frontend_engineering",
+                                                        "target":  "public/images/market-agents/agents/agent_frontend_engineer.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_fullstack_engineer",
+                                                        "role":  "fullstack_engineering",
+                                                        "target":  "public/images/market-agents/agents/agent_fullstack_engineer.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_3d_art_director",
+                                                        "role":  "3d_art_direction",
+                                                        "target":  "public/images/market-agents/agents/agent_3d_art_director.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_3d_creator",
+                                                        "role":  "3d_asset_creation",
+                                                        "target":  "public/images/market-agents/agents/agent_3d_creator.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_motion_studio",
+                                                        "role":  "motion_design",
+                                                        "target":  "public/images/market-agents/agents/agent_motion_studio.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_copy_studio",
+                                                        "role":  "content_writing",
+                                                        "target":  "public/images/market-agents/agents/agent_copy_studio.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_code_reviewer",
+                                                        "role":  "code_review",
+                                                        "target":  "public/images/market-agents/agents/agent_code_reviewer.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_visual_qa",
+                                                        "role":  "visual_quality_assurance",
+                                                        "target":  "public/images/market-agents/agents/agent_visual_qa.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_test_engineer",
+                                                        "role":  "test_engineering",
+                                                        "target":  "public/images/market-agents/agents/agent_test_engineer.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    },
+                                                    {
+                                                        "id":  "agent_security_reviewer",
+                                                        "role":  "security_review",
+                                                        "target":  "public/images/market-agents/agents/agent_security_reviewer.webp",
+                                                        "ratio":  "1:1",
+                                                        "status":  "AWAITING_IMAGE"
+                                                    }
+                                                ]
+                         },
+    "workspaceArtwork":  {
+                             "optional":  [
+                                              {
+                                                  "id":  "preview-empty-state",
+                                                  "intake":  "workspace/preview-empty-state.webp",
+                                                  "target":  "public/images/build/workspace/preview-empty-state.webp",
+                                                  "ratio":  "16:9",
+                                                  "status":  "OPTIONAL_NOT_GENERATED"
+                                              }
+                                          ],
+                             "rule":  "Do not generate fake app screenshots, browser frames, code, UI labels, or fake runtime output."
+                         },
+    "workflows":  {
+                      "count":  8,
+                      "artwork":  "NOT_REQUIRED",
+                      "uiTreatment":  "Lucide icons and real workflow diagrams"
+                  },
+    "existingReferenceScreenshots":  {
+                                         "count":  10,
+                                         "immutable":  true
+                                     },
+    "manifestUpdateRules":  [
+                                "Only register files that physically exist and have been inspected.",
+                                "Record actual dimensions, format, bytes, alt text, and SHA-256.",
+                                "Update public/images/market-agents/manifest.json as the asset authority.",
+                                "Regenerate src/lib/market-agents/assets.generated.ts with the existing generator; do not hand-edit generated output.",
+                                "Do not modify the three existing artwork files.",
+                                "Do not ship artwork until PR #205 is reconciled with latest main and required CI passes."
+                            ],
+    "renderingIntegration":  {
+                                 "templateCards":  "templateAsset(slug) is already used; Artwork falls back to monograms until each manifest asset exists.",
+                                 "agentCards":  "agentAsset(slug) is already used; Artwork falls back to monograms until each manifest asset exists.",
+                                 "categoryTiles":  "MarketHomePage currently renders CATEGORY_ICONS only and does not call categoryAsset(slug); wire category artwork into category tiles before claiming category art is visible.",
+                                 "existingUiKits":  "category-ui-kits.webp exists in the manifest but is not currently used by the category tile row.",
+                                 "assetFilesAloneSufficient":  false,
+                                 "workflows":  "No generated images required; use real graph data and Lucide icons."
+                             },
+    "alternatePreview":  {
+                             "origin":  "http://127.0.0.1:3400",
+                             "listenerPid":  7256,
+                             "routesMarketAgentsHttp200":  true,
+                             "buildShaAttested":  false
+                         },
+    "sourceOriginals":  [
+                            {
+                                "id":  "market-hero-source",
+                                "path":  "K:\\Knoux Projects\\KNOuX Store\\market-hero.png",
+                                "width":  2752,
+                                "height":  1536,
+                                "bytes":  5979243,
+                                "sha256":  "0A7AA99A2BDBF1FF4F83E48347485D52450C543BEBC5C8A01A729621F4A3732D",
+                                "status":  "PRESERVE_ORIGINAL"
+                            },
+                            {
+                                "id":  "agents-hero-source",
+                                "path":  "K:\\Knoux Projects\\KNOuX Store\\agents-hero.png",
+                                "width":  2752,
+                                "height":  1536,
+                                "bytes":  6117621,
+                                "sha256":  "8C87050903F1D3176078AE4302A9A959FF43C6F8EEA28DFAB4D02BDA82D22FC7",
+                                "status":  "PRESERVE_ORIGINAL"
+                            },
+                            {
+                                "id":  "category-ui-kits-source",
+                                "path":  "K:\\Knoux Projects\\KNOuX Store\\category-ui-kits.png",
+                                "width":  1200,
+                                "height":  896,
+                                "bytes":  1599265,
+                                "sha256":  "D0D899340F9E6A65035D42EA3C7865F02DDF1548C2AE87C0225BCEB5A0D84491",
+                                "status":  "PRESERVE_ORIGINAL"
+                            }
+                        ],
+    "assetPlacementTruth":  {
+                                "sourcePngs":  "Three original PNGs exist in the KNOuX Store parent directory outside Base.",
+                                "optimizedWebp":  "Three optimized WebP derivatives exist only in the market-agents-integration worktree.",
+                                "basePublicDirectory":  "Base/public/images/market-agents does not exist in the current Base checkout.",
+                                "mergeStatus":  "PR #205 is open and failing; do not copy WebP files into Base or merge until PR gates are repaired."
+                            }
+}
