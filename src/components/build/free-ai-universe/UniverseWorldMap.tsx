@@ -99,7 +99,7 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
   }
 
   return <div className={styles.mapWrap}>
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid meet">
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id="knouxUniverseGlow" cx="50%" cy="40%" r="70%">
           <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.34" />
@@ -108,7 +108,18 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
         </radialGradient>
       </defs>
       <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="url(#knouxUniverseGlow)" />
-      <g>{dots.map((dot) => <circle key={`${dot.x}:${dot.y}`} cx={dot.x} cy={dot.y} r={1.15} fill="#8b7fd6" opacity={0.5} />)}</g>
+      <g>{dots.map((dot, index) => {
+        const phase = index % 3;
+        const cls = phase === 0 ? styles.starA : phase === 1 ? styles.starB : styles.starC;
+        return <circle
+          key={`${dot.x}:${dot.y}`}
+          cx={dot.x}
+          cy={dot.y}
+          r={phase === 0 ? 1.35 : 1.05}
+          fill={phase === 0 ? '#d8b4fe' : '#a78bfa'}
+          className={cls}
+        />;
+      })}</g>
       {clusters.map((cluster) => {
         const { x, y } = project(cluster.longitude, cluster.latitude);
         const active = cluster.members.some((member) => member.providerId === selectedId);
@@ -132,8 +143,9 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
          * activate on Space.
          */
         return <a key={cluster.key} href={`#provider-${target}`} className={styles.marker} aria-label={ariaLabel} aria-current={active ? 'true' : undefined} data-universe-marker={target} onClick={(event) => { event.preventDefault(); onSelect(target); }} onKeyDown={(event) => { if (event.key === ' ') { event.preventDefault(); onSelect(target); } }}>
+          <circle cx={x} cy={y} r={active ? 20 : 13} fill="none" stroke={active ? '#e9d5ff' : '#a78bfa'} strokeWidth={1.2} className={styles.markerHalo} data-active={active ? 'true' : undefined} />
           <circle cx={x} cy={y} r={active ? 14 : 9} fill="#ffffff" opacity={0.08} />
-          <circle cx={x} cy={y} r={dotRadius} fill={active ? '#c4b5fd' : '#a78bfa'} className={styles.markerDot} />
+          <circle cx={x} cy={y} r={dotRadius} fill={active ? '#e9d5ff' : '#c084fc'} className={styles.markerDot} />
           {count > 1 ? <text x={x + 10} y={y + 4} className={styles.markerLabel}>{label}</text> : null}
           {single && active ? <text x={x + 10} y={y + 4} className={styles.markerLabel}>{label}</text> : null}
         </a>;
