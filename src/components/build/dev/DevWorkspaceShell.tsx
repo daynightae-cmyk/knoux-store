@@ -35,6 +35,7 @@ export const DEV_DESTINATIONS = [
   { label: 'Terminal', ar: 'الطرفية', href: '/build/terminal', code: '08', icon: '▸' },
   { label: 'PowerShell', ar: 'باورشل', href: '/build/powershell', code: '09', icon: '▷' },
   { label: 'Providers', ar: 'المزودون', href: '/build/providers', code: '10', icon: '✣' },
+  { label: 'Free AI Universe', ar: 'كون الذكاء الحر', href: '/build/free-ai-universe', code: '10A', icon: '◉' },
   { label: 'Models', ar: 'النماذج', href: '/build/ai/models', code: '11', icon: '◈' },
   { label: 'Model Routing', ar: 'توجيه النماذج', href: '/build/ai/router', code: '12', icon: '⧉' },
   { label: 'Proof Lab', ar: 'مختبر الإثبات', href: '/build/proof-lab', code: '13', icon: '⚗' },

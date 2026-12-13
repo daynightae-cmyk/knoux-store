@@ -322,11 +322,8 @@
    surface it lifts clear of the environment evidence band and status rail
    instead of sitting on top of them. Reference 82232's decorative mascot at
    the planet base has no room here because that base carries real evidence. */
-@media (min-width: 1025px) {
-  body:has([data-surface='deployments']) :global(.knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true'])) {
-    bottom: 150px !important;
-  }
-}
+/* The global companion launcher offset on this surface lives in
+   dev-companion-overrides.css (global cross-component selector). */
 @media (min-width: 1025px) and (max-height: 820px) {
   .masthead { padding-top: 10px; padding-bottom: 12px; }
   .mastheadText h1 { margin: 4px 0; font-size: clamp(34px, 3.6vw, 48px); }
