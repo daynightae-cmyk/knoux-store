@@ -320,7 +320,6 @@ const report = {
 };
 fs.writeFileSync(path.join(outDir, `${label}-vsp.json`), JSON.stringify(report, null, 2));
 
-const pad = (s, n) => String(s).padEnd(n);
 console.log(`${label}  VSP ${vsp.toFixed(1)}`);
 console.log('  bandAlign ' + bandAlign.toFixed(1) + '  massMatch ' + massMatch.toFixed(1) +
   '  columns ' + colCorr.toFixed(1) + '  space ' + spaceIoU.toFixed(1));
