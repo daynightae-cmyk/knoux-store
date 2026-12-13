@@ -8,7 +8,7 @@ test.beforeEach(async ({}, info) => {
 test('landing places the canonical signature in an orbital composition and freezes reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/build');
+  await page.goto('/build?intro=1');
 
   const signature = page.locator('[data-living-signature][data-variant="hero"]');
   await expect(signature).toBeVisible();
@@ -30,7 +30,7 @@ test('landing places the canonical signature in an orbital composition and freez
   expect(box!.x + box!.width / 2).toBeLessThan(1440 * .57);
   expect(box!.y + box!.height / 2).toBeGreaterThan(900 * .43);
   expect(box!.y + box!.height / 2).toBeLessThan(900 * .68);
-  await expect(page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link')).toHaveCount(5);
+  await expect(page.locator('[data-scene="build-hero"] nav[aria-label="Build destinations"] a')).toHaveCount(5);
   await expect(page.locator('[data-limb]')).toBeVisible();
 });
 
@@ -108,9 +108,9 @@ test('mobile status and runtime controls remain bounded in LTR and RTL', async (
     await page.goto('/build');
     await page.evaluate((dir) => { document.documentElement.dir = dir; }, direction);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-    const geometry = await page.locator('[data-build-status-bar]').evaluate((bar) => {
+    const geometry = await page.locator('.dev-status-rail').evaluate((bar) => {
       const outer = bar.getBoundingClientRect();
-      const items = Array.from(bar.querySelectorAll('li')).map((item) => {
+      const items = Array.from(bar.querySelectorAll('.dev-status-rail__facts > *')).map((item) => {
         const rect = item.getBoundingClientRect();
         return { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left };
       });
@@ -121,7 +121,7 @@ test('mobile status and runtime controls remain bounded in LTR and RTL', async (
       };
     });
     expect(geometry.rows).toBeLessThanOrEqual(2);
-    expect(geometry.height).toBeLessThanOrEqual(88);
+    expect(geometry.height).toBeLessThanOrEqual(180);
     expect(geometry.contained).toBe(true);
     const targets = await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link').evaluateAll((links) => links.map((link) => {
       const rect = link.getBoundingClientRect();

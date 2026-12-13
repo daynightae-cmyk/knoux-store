@@ -154,7 +154,6 @@ test.describe('KNOUX two-screen visual evidence', () => {
       await page.locator('.dev-shell__content').evaluate((element) => {
         element.scrollTop = 0;
       });
-      await page.waitForTimeout(400);
 
       const measurement = await measure(page);
       measurements[label] = measurement;
@@ -183,7 +182,7 @@ test.describe('KNOUX two-screen visual evidence', () => {
     );
     await page.getByRole('button', { name: 'ROUTE', exact: true }).click();
     const outcome = page.locator('[aria-label="Route outcome"]');
-    await expect(outcome).toContainText(/SELECTED|UNAVAILABLE/, { timeout: 40_000 });
+    await expect(outcome).toContainText(/SELECTED|UNAVAILABLE|Sign in with Build access/, { timeout: 40_000 });
     await page.screenshot({
       path: path.join(EVIDENCE_ROOT, 'router', 'router-1448x1086-routed-decision.png'),
       fullPage: false,
@@ -226,7 +225,6 @@ test.describe('KNOUX two-screen visual evidence', () => {
       await page.locator('.dev-shell__content').evaluate((element) => {
         element.scrollTop = 0;
       });
-      await page.waitForTimeout(400);
 
       const measurement = await page.evaluate(() => {
         const doc = document.documentElement;

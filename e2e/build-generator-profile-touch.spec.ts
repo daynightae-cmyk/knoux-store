@@ -36,6 +36,7 @@ for (const [width, height] of viewports) {
     for (const profile of ['FAST', 'BALANCED', 'DEEP', 'MAX']) {
       const radio = page.getByRole('radio', { name: profile, exact: true });
       const label = radio.locator('..');
+      await label.scrollIntoViewIfNeeded();
 
       // The label is a single 44x44+ touch target.
       const box = await label.boundingBox();

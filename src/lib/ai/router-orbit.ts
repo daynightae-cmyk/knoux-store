@@ -220,6 +220,52 @@ export function computeOrbitalGeometry(index: number, total: number): OrbitalNod
   };
 }
 
+type OrbitalPoint = { x: number; y: number };
+
+function separateFromPoint(
+  point: OrbitalPoint,
+  other: OrbitalPoint,
+  halfW: number,
+  halfH: number,
+  gap: number,
+  safeHeight: number,
+): OrbitalPoint | null {
+  const dx = point.x - other.x;
+  const dy = point.y - other.y;
+  const overlapX = halfW * 2 + gap - Math.abs(dx);
+  const overlapY = halfH * 2 + gap - Math.abs(dy);
+  if (overlapX <= 0 || overlapY <= 0) return null;
+
+  const nextY = point.y + overlapY * (dy >= 0 ? 1 : -1);
+  if (nextY <= safeHeight - halfH && nextY >= halfH) {
+    return { x: point.x, y: nextY };
+  }
+  return { x: point.x + overlapX * (dx >= 0 ? 1 : -1), y: point.y };
+}
+
+function separateFromPlaced(
+  start: OrbitalPoint,
+  placed: readonly OrbitalPoint[],
+  halfW: number,
+  halfH: number,
+  gap: number,
+  safeHeight: number,
+): OrbitalPoint {
+  let { x, y } = start;
+  for (let pass = 0; pass < 200; pass += 1) {
+    let moved = false;
+    for (const other of placed) {
+      const next = separateFromPoint({ x, y }, other, halfW, halfH, gap, safeHeight);
+      if (!next) continue;
+      x = next.x;
+      y = next.y;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  return { x, y };
+}
+
 /**
  * Resolve a ring layout so no two provider pills overlap.
  *
@@ -278,32 +324,15 @@ export function resolveOrbitalLayout(
     const bandScale = useTwoBands && index % 2 === 1 ? 0.84 : 1;
     const bx = 50 + (geom.xPct - 50) * bandScale;
     const by = 50 + (geom.yPct - 50) * bandScale;
-    let x = (bx / 100) * safeWidth;
-    let y = (by / 100) * safeHeight;
-
-    // Push away from any pill already placed. The vertical axis is tried
-    // first because the ring is wide; when a pill is pinned against the
-    // stage edge and cannot move down, it slides along the arc instead.
-    for (let pass = 0; pass < 200; pass += 1) {
-      let moved = false;
-      for (const other of placed) {
-        const dx = x - other.x;
-        const dy = y - other.y;
-        const overlapX = halfW * 2 + gap - Math.abs(dx);
-        const overlapY = halfH * 2 + gap - Math.abs(dy);
-        if (overlapX > 0 && overlapY > 0) {
-          const pushY = overlapY * (dy >= 0 ? 1 : -1);
-          const nextY = y + pushY;
-          if (nextY <= safeHeight - halfH && nextY >= halfH) {
-            y = nextY;
-          } else {
-            x += overlapX * (dx >= 0 ? 1 : -1);
-          }
-          moved = true;
-        }
-      }
-      if (!moved) break;
-    }
+    const position = separateFromPlaced(
+      { x: (bx / 100) * safeWidth, y: (by / 100) * safeHeight },
+      placed,
+      halfW,
+      halfH,
+      gap,
+      safeHeight,
+    );
+    let { x, y } = position;
 
     // Keep the pill inside the stage so no node is clipped by the ring.
     y = Math.min(safeHeight - halfH, Math.max(halfH, y));

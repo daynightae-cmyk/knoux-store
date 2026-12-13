@@ -42,7 +42,8 @@ for (const width of widths) {
         // shared standalone crumb is intentionally hidden via CSS on that route
         // to keep one location line instead of two.
         await expect(page.locator('.dev-crumb')).toBeHidden();
-        await expect(page.locator('.dev-shell__trail')).toBeVisible();
+        if (width > 1100) await expect(page.locator('.dev-shell__trail')).toBeVisible();
+        else await expect(page.locator('.dev-shell__trail')).toBeHidden();
       } else {
         await expect(page.locator('.dev-crumb')).toBeVisible();
       }
@@ -61,7 +62,7 @@ for (const width of widths) {
 
 test('Composer compiles real categories and the registry remains interactive', async ({ page }) => {
   await page.goto('/build');
-  await page.getByRole('button', { name: /^DESKTOP APP\b/ }).click();
+  await page.getByRole('button', { name: 'DESKTOP APP', exact: true }).click();
   await expect(page.getByLabel('Describe what you want to build', { exact: true })).toBeFocused();
   await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
   await expect(page.locator('.dev-intent-reading')).toContainText('DESKTOP');

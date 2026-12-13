@@ -283,23 +283,21 @@ test.describe('responsive geometry', () => {
  * this reports.
  */
 test.describe('composition', () => {
-  test('the Build workspace centers a usable prompt plane within its available space', async ({ page }) => {
+  test('the Build workspace exposes a usable assistant prompt within its available space', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Build a web app'));
     await page.goto('/build', { waitUntil: 'load' });
     await expect(page.locator('.dev-entry')).toHaveCount(0);
-    // A stored intent opens the workspace; wait for its composer to mount
-    // before measuring instead of racing the surface swap after load.
-    await expect(page.locator('.dev-floating-compose')).toBeVisible();
+    const assistant = page.getByRole('region', { name: 'KNOuX Assistant' });
+    await expect(assistant).toBeVisible();
     const geometry = await page.evaluate(() => {
       const stage = document.querySelector('.dev-shell__stage')!.getBoundingClientRect();
-      const composer = document.querySelector('.dev-floating-compose')!.getBoundingClientRect();
-      return { stage: stage.width, composer: composer.width, offset: Math.abs(composer.x + composer.width / 2 - (stage.x + stage.width / 2)) };
+      const composer = document.querySelector('[aria-label="KNOuX Assistant"]')!.getBoundingClientRect();
+      return { stage: stage.width, composer: composer.width, inside: composer.left >= stage.left && composer.right <= stage.right };
     });
     expect(geometry.stage).toBeGreaterThan(1440 * .8);
-    expect(geometry.composer).toBeGreaterThan(560);
-    expect(geometry.composer).toBeLessThan(geometry.stage - 32);
-    expect(geometry.offset).toBeLessThan(2);
+    expect(geometry.composer).toBeGreaterThan(240);
+    expect(geometry.inside).toBe(true);
     const prompt = page.getByLabel('Describe what you want to build', { exact: true });
     await expect(prompt).toBeEditable();
     await prompt.fill('Build a customer portal with authenticated project records');

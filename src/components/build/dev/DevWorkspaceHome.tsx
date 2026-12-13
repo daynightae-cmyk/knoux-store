@@ -434,7 +434,7 @@ const facts = workspaceFacts(state, { registryCount });
         <div className={dashStyles.sendRow}>
           <span className={dashStyles.sendNote}>{state.ai.routingMode === 'auto' ? 'AUTO · RouterV2 resolves' : 'MANUAL · exact model, no fallback'}</span>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            {planning ? <button type="button" className={previewStyles.cancelButton} onClick={cancelPlanning}>Cancel</button> : null}
+            {planning ? <button type="button" className={previewStyles.cancelButton} onClick={cancelPlanning}>Cancel planning</button> : null}
             <button type="submit" className={dashStyles.goldButton} disabled={!draft.trim() || planning} aria-label="Generate engineering plan" title="Generate a plan with the canonical provider runtime">
               <span aria-hidden="true">↑</span> Plan
             </button>
@@ -491,7 +491,7 @@ const facts = workspaceFacts(state, { registryCount });
   }
 
   return <>
-    <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view}`} aria-label={translate('Build workspace', 'مساحة عمل البناء')}>
+    <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view}`} aria-label={translate('Build workspace', 'مساحة عمل البناء')} data-stage={stage}>
       {/*
         The workspace header is the reusable one, not a private one. The mode
         controls go into its slot, so the identity, the modes and the measured

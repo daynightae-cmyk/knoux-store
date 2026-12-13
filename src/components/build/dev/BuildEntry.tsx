@@ -14,7 +14,7 @@
  * The engineering workspace loads on demand through `next/dynamic`; the
  * introduction and its atmospherics are evaluated only for the explicit intro.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { BuildEntryGate } from './BuildEntryGate';
@@ -72,17 +72,17 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
     return () => document.documentElement.removeAttribute('data-build-constellation');
   }, [showWorkspace]);
 
-  function enterWorkspace() {
+  const enterWorkspace = useCallback(() => {
     cueAtmosphere('wake');
     const { pathname, search } = window.location;
     window.history.pushState(window.history.state, '', `${pathname}${search}#workspace`);
     focusWorkspace.current = true;
     dispatch({ type: 'surface/active', surface: 'preview' });
     setPreviewMode(true);
-  }
+  }, [dispatch]);
 
   return <>
-    <BuildEntryGate />
+    <BuildEntryGate onEnter={enterWorkspace} />
     {showWorkspace ? <Workspace registryCount={registryCount} templates={templates} /> : <HeroBuild onEnter={enterWorkspace} registryCount={registryCount} />}
   </>;
 }

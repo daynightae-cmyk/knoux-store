@@ -72,7 +72,7 @@ test('plan map preserves fourteen sections, one keyboard stop and verbatim evide
   await page.getByRole('button', { name: 'Review plan', exact: true }).click();
   await page.getByRole('button', { name: 'Check execution availability', exact: true }).click();
   await expect(page.getByLabel('Execution review', { exact: true })).toContainText('EXECUTOR_NOT_CONNECTED');
-  await expect(page.locator('.dev-engine')).not.toHaveAttribute('data-stage', /EXECUTING|VERIFYING|COMPLETE/);
+  await expect(page.locator('#build-workspace')).not.toHaveAttribute('data-stage', /EXECUTING|VERIFYING|COMPLETE/);
   const result = await new AxeBuilder({ page }).include('.dev-cinematic').analyze();
   expect(result.violations).toEqual([]);
 });
@@ -87,18 +87,18 @@ test('session-only plan survives native navigation and clears on reload', async 
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toHaveCount(0);
-  await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'LISTENING');
+  await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'LISTENING');
 });
 
 test('auth, configuration and partial output stay blocked without a success plan', async ({ page }) => {
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ status: 401, json: { message: 'Isolated auth boundary fixture' } }));
   await page.goto('/build'); await generateContract(page);
-  await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'AUTH_REQUIRED');
+  await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'AUTH_REQUIRED');
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ json: { state: 'CONFIG_REQUIRED', decision: { selected: null, blocker: 'Explicit fixture: no configured provider' } } }));
-  await generateContract(page); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'CONFIG_REQUIRED');
+  await generateContract(page); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'CONFIG_REQUIRED');
   await planFixture(page);
   await page.route('**/api/build/ai/stream', (route) => route.fulfill({ contentType: 'text/event-stream', body: 'data: {"delta":"{\\"GOAL\\":[\\"Confirmed fixture line\\"]}","done":true}\n\n' }));
-  await generateContract(page); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'PROVIDER_BLOCKED');
+  await generateContract(page); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'PROVIDER_BLOCKED');
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Draft architecture formation' })).toContainText('not a validated plan yet');
 });

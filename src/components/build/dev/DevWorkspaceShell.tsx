@@ -72,6 +72,16 @@ function UtilitySurface({ utility, onClose, onLaunch }: { utility: UtilityKind; 
   return null;
 }
 
+function shellRouteState(pathname: string) {
+  return {
+    landing: pathname === '/build' || pathname === '/build/platform',
+    platform: pathname === '/build/platform',
+    crumb: pathname === '/build/ai/router' ? 'KN / DEV' : 'KNOUX / ENGINEERING ENVIRONMENT',
+    constellation: pathname === BUILD_ROUTES.providers,
+    applicationHub: pathname === BUILD_ROUTES.apps,
+  };
+}
+
 /**
  * Traps Tab inside the open navigation drawer, closes it on Escape and restores
  * focus to the toggle on teardown. Returns its own cleanup so the effect body
@@ -237,18 +247,14 @@ export function DevWorkspaceShell({
     return armNavFocusTrap(sidebar.current, menu.current, () => setNavOpen(false));
   }, [navOpen]);
 
-  const landing = pathname === '/build' || pathname === '/build/platform';
-  const platform = pathname === '/build/platform';
+  const { landing, platform, crumb, constellation, applicationHub } = shellRouteState(pathname);
   // Reference breadcrumb: operational surfaces read `KNOUX / ENGINEERING
   // ENVIRONMENT`; the router keeps its own `KN / DEV` crumb. The active page
   // label stays in the top bar's mini-label, so it is not repeated here.
-  const crumb = pathname === '/build/ai/router' ? 'KN / DEV' : 'KNOUX / ENGINEERING ENVIRONMENT';
   // The Provider page paints its own cosmic constellation field, so the shell's
   // shared particle mark rests there. Rendering both put a second animated mark
   // behind the constellation. The mark stays mounted (its own loop reports the
   // pause) rather than being removed, so nothing else in the shell changes shape.
-  const constellation = pathname === BUILD_ROUTES.providers;
-  const applicationHub = pathname === BUILD_ROUTES.apps;
   return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
