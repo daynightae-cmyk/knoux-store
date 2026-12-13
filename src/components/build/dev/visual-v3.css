@@ -88,7 +88,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
    belongs to the first line, not the middle of the wrapped block. */
 .dev-cinematic .dev-nav-link small{align-self:flex-start;margin-top:1px}
 @media(min-width:1025px) and (max-height:1040px){
-  /* All 16 destinations plus the brand and action fit on short desktop hosts.
+  /* All 17 destinations plus the brand and action fit on short desktop hosts.
      Secondary project/fact chrome yields its height; link rows scale with the
      viewport so the final destinations stay visible after a full-page OAuth return. */
   .dev-cinematic{padding-block:8px 10px}
@@ -96,9 +96,11 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
   .dev-cinematic .dev-sidebar__projects,
   .dev-sidebar__facts{display:none}
   .dev-cinematic .dev-sidebar nav{gap:2px}
+  /* 17 destinations, not 16: the last row has to fit at 720px, so the compact
+     rhythm is one pixel tighter than the 16-row calculation allowed. */
   .dev-cinematic .dev-nav-link{
-    min-height:clamp(28px,calc((100dvh - 235px) / 16),42px);
-    padding:2px 9px;
+    min-height:clamp(28px,calc((100dvh - 235px) / 17),42px);
+    padding:1px 9px;
     line-height:1.15
   }
   .dev-cinematic .dev-sidebar__brand{padding-block:2px 5px}
