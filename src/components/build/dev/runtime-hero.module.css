@@ -95,13 +95,8 @@
 /* The live console, not the surrounding instrument chrome, owns the viewport.
    Tighten only wrapper spacing; xterm's measured rows and minimum height stay
    unchanged. */
-@media (min-width: 1025px) {
-  :global(.dev-cinematic .dev-shell__content:has(.dev-route--runtime) .dev-crumb) { height: 42px; }
-  :global(.dev-cinematic .dev-route--runtime) { padding-top: 8px; }
-  :global(.dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child) { padding-top: 4px; }
-  :global(.dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child > .dev-panel__head) { min-height: 32px; padding-block: 4px; }
-  :global(.dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child > .dev-panel__body) { padding-top: 6px; }
-}
+/* The live console viewport overrides live in dev-companion-overrides.css
+   (global cross-component selectors cannot be CSS-module-pure). */
 
 @media (prefers-reduced-motion: reduce) {
   .door { transition: none; }

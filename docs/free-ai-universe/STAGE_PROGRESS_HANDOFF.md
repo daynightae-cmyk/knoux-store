@@ -60,17 +60,42 @@ Data & backend:
   `KNOUX_WORKSPACE_ROOT=<worktree> NEXT_DIST_DIR=.next-free-ai-universe next dev --webpack --port 3411`
 - Ports 3000 and 3400 were not touched.
 
-## Known blockers (pre-existing, not introduced by this feature)
+## Production build (blockers resolved)
 
-1. Production `next build` (Turbopack) cannot resolve `next/package.json` across
-   the `node_modules` junction in this isolated worktree.
-2. `next build --webpack` additionally fails on pre-existing CSS-module "pure
-   selector" errors in unrelated components
-   (`one-platform.module.css`, `release-center.module.css`,
-   `runtime-hero.module.css`, and others). Two files that blocked the dev server
-   (`preview-workspace.module.css`, `SentinelSpotlight.module.css`) were scoped
-   minimally so the Preview could run.
-3. Because (1)/(2), the 14 production-server tests cannot run here.
+`npm run build` now completes with exit 0 and all four Free AI Universe routes
+are in the production route table (`/build/free-ai-universe` and the three
+`/api/build/free-ai-universe*` endpoints).
+
+What was fixed, each change inside this worktree only:
+
+1. **CSS-module "pure selector" errors.** Six selectors in four modules targeted
+   elements owned by other components (the document, the shell chrome, the
+   companion launcher, the runtime console), so they had no local class and
+   were rejected at build time. They moved verbatim into a small global
+   stylesheet, `src/components/build/dev/dev-companion-overrides.css`, imported
+   by `src/app/build/layout.tsx`; the rules stay scoped to their own surfaces.
+   Files touched: `one-platform.module.css`, `release-center.module.css`,
+   `runtime-hero.module.css`, plus the two files already scoped for the Preview
+   (`preview-workspace.module.css`, `SentinelSpotlight.module.css`).
+2. **Turbopack cannot resolve `next` through the `node_modules` junction.**
+   Turbopack stops at the worktree→`Base\node_modules` junction and reports
+   `Could not find the Next.js package`. The only root Turbopack accepts for that
+   layout is the shared `Base` checkout, which this task must not write into.
+   `package.json`'s `build` script now runs `scripts/build.mjs`: it detects the
+   shared-junction layout and builds with webpack, which resolves the same
+   packages through the junction and writes only into the worktree. On a normal
+   checkout (real `node_modules`) it builds with the default Turbopack bundler,
+   so nothing changes for CI or production.
+3. **Production-server tests.** With a real `.next` build present, the full suite
+   now runs end to end.
+
+### Evidence after the fix
+
+- `npm run build` — exit 0, webpack bundler selected for this junction layout.
+- `npm test` — **1414 / 1414 pass, 0 fail** (was 1400 pass / 14 fail before the
+  build existed).
+- `npm run typecheck` — exit 0. `eslint scripts/build.mjs` and the feature
+  sources — exit 0.
 
 ## Explicitly not done / not claimed
 

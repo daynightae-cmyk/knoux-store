@@ -1,0 +1,43 @@
+/*
+ * Cross-component companion overrides.
+ *
+ * These rules used to live inside CSS Modules, but they target elements owned
+ * by other components (the document element, the sentinel launcher, the shell
+ * chrome) and therefore may never contain a local class — which makes them
+ * unpure selectors that `next build` rejects. They are global by nature, so
+ * they live in a global stylesheet and are scoped with `:where()`/attribute
+ * prefixes that keep them inert on any other surface.
+ */
+
+/* Platform scene (one-platform.module.css): below the wide constellation
+   breakpoint the scene scrolls with the document instead of clipping it. */
+@media (max-width: 1120px) {
+  :where(html:has(.dev-shell--platform)),
+  :where(body:has(.dev-shell--platform)) {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .dev-cinematic.dev-shell--platform { height: auto; min-height: 100dvh; overflow: visible; }
+  .dev-cinematic.dev-shell--platform .dev-shell__grid { height: auto; min-height: 0; }
+  .dev-cinematic.dev-shell--platform .dev-shell__stage { height: auto; min-height: calc(100dvh - 76px); overflow: visible; }
+}
+
+/* Deployments surface (release-center.module.css): the global companion
+   launcher keeps its right-hand gutter but lifts clear of the environment
+   evidence band and status rail on wide screens. */
+@media (min-width: 1025px) {
+  body:has([data-surface='deployments']) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']) {
+    bottom: 150px !important;
+  }
+}
+
+/* Runtime console (runtime-hero.module.css): the live console owns the
+   viewport, so only wrapper spacing is tightened on wide screens. xterm's
+   measured rows and minimum height stay untouched. */
+@media (min-width: 1025px) {
+  .dev-cinematic .dev-shell__content:has(.dev-route--runtime) .dev-crumb { height: 42px; }
+  .dev-cinematic .dev-route--runtime { padding-top: 8px; }
+  .dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child { padding-top: 4px; }
+  .dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child > .dev-panel__head { min-height: 32px; padding-block: 4px; }
+  .dev-cinematic .dev-route--runtime .dev-route__grid--session > .dev-panel:first-child > .dev-panel__body { padding-top: 6px; }
+}

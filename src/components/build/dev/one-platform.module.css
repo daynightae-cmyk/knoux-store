@@ -28,10 +28,7 @@
    header, so the scene gives it that height. */
 @media (max-width: 1120px) {
   .scene { height: auto; min-height: calc(100dvh - 60px); min-width: 0; overflow-x: clip; overflow-y: visible; }
-  :global(html:has(.dev-shell--platform)), :global(body:has(.dev-shell--platform)) { overflow-x: hidden; overflow-y: auto; }
-  :global(.dev-cinematic.dev-shell--platform) { height: auto; min-height: 100dvh; overflow: visible; }
-  :global(.dev-cinematic.dev-shell--platform .dev-shell__grid) { height: auto; min-height: 0; }
-  :global(.dev-cinematic.dev-shell--platform .dev-shell__stage) { height: auto; min-height: calc(100dvh - 76px); overflow: visible; }
+  /* html/body/shell sizing lives in dev-companion-overrides.css (global). */
   .scene > :global(footer[data-build-status-bar]) { position: static; left: auto; bottom: auto; transform: none; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin-top: 18px; }
 }
 

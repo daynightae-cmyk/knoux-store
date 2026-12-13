@@ -11,6 +11,7 @@ import '@/components/build/dev/visual-v3.css';
 import '@/components/build/dev/landing-v3.css';
 import '@/components/build/dev/build-signature.css';
 import '@/components/build/dev/build-stage.css';
+import '@/components/build/dev/dev-companion-overrides.css';
 
 export const dynamic = 'force-dynamic';
 

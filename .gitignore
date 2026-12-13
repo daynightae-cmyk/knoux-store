@@ -112,6 +112,8 @@ public/knoux-particles.bin
 /scripts/*
 !/scripts/css-integrity.mjs
 !/scripts/css-integrity-matrix.mjs
+# Chooses the production bundler when node_modules is a shared junction.
+!/scripts/build.mjs
 # Trusted child-process script spawned by the generated-project executor's preview stage.
 !/scripts/generated-preview-process.mjs
 !/scripts/signal/
