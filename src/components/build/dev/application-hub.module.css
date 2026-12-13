@@ -690,11 +690,24 @@
   .core { position: static; transform: none; grid-column: 1 / -1; justify-self: center; width: 168px; margin-bottom: 6px; }
   :global([dir='rtl']) .core { transform: none; }
   .core::after { display: none; }
-  .station { position: static; z-index: 2; transform: none; width: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
-  :global([dir='rtl']) .station { transform: none; }
+  /* The smoke halo is inset -64% with a 24px blur, which is larger than the
+     stacked stage itself; it produced the last horizontal overflow at 390px. */
+  .core::before { display: none; }
+  /* The desktop layout rides the stations along an offset-path ellipse. In the
+     stacked layout they are ordinary grid items, so the path has to be cleared
+     explicitly: offset-path still displaces a static element, which pushed the
+     right-hand stations past the viewport edge at 390px. */
+  .station { position: static; z-index: 2; transform: none; width: auto; offset-path: none; offset-rotate: 0deg; inset-inline-start: auto; top: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
+  :global([dir='rtl']) .station { transform: none; offset-path: none; }
   .stationText small { -webkit-line-clamp: unset; display: block; }
   .stationOpen { justify-self: auto; align-self: center; }
   .toolsDrawer { height: auto; }
+  /* The ambient halos are inset -42px/-16px on desktop, where the panel has
+     room around it. In the stacked layout the panel already sits inside the
+     24px content padding, so the same inset breaks the viewport edge; a tight
+     inset keeps the violet/gold aura without spilling. */
+  .toolsDrawer::before { inset: -12px; }
+  .toolsDrawer::after { inset: -8px; }
   .hub { height: auto; }
   .hubMain { align-content: start; }
 }

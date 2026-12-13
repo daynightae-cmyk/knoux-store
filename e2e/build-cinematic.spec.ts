@@ -36,6 +36,13 @@ for (const width of widths) {
         // The Providers stage fills the shell content area, so the shared crumb
         // is intentionally hidden via CSS on that route.
         await expect(page.locator('.dev-crumb')).toBeHidden();
+      } else if (route === '/build/apps') {
+        // The Application Hub carries its breadcrumb inline in the shell's top
+        // bar (KNOUX / ENGINEERING ENVIRONMENT / Apps / Application Hub), so the
+        // shared standalone crumb is intentionally hidden via CSS on that route
+        // to keep one location line instead of two.
+        await expect(page.locator('.dev-crumb')).toBeHidden();
+        await expect(page.locator('.dev-shell__trail')).toBeVisible();
       } else {
         await expect(page.locator('.dev-crumb')).toBeVisible();
       }

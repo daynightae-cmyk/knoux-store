@@ -23,7 +23,7 @@ import styles from './application-hub.module.css';
 import { BuildStage } from './BuildStage';
 import operational from './operational-v3.module.css';
 
-type HubTool = { label: string; description: string; href: string; icon: string; action: string; x: number; y: number };
+type HubTool = { label: string; description: string; href: string; icon: string; action: string; x: number; y: number; station?: string };
 
 /**
  * The eight stations of reference 08, each bound to a route that exists.
@@ -40,7 +40,7 @@ const HUB_TOOLS: readonly HubTool[] = [
   { label: 'Providers', description: 'Configure and manage model providers.', href: BUILD_ROUTES.providers, action: 'Open', x: 15, y: 53, icon: 'M9 3v5m6-5v5M7 8h10v4a5 5 0 0 1-10 0Zm5 9v4' },
   { label: 'Docs & Knowledge', description: 'Access documentation and guides.', href: BUILD_ROUTES.docs, action: 'Open', x: 85, y: 53, icon: 'M6 3h9l4 4v14H6Zm9 0v4h4M9 12h7M9 16h7' },
   { label: 'Engineering', description: 'Advanced tools and utilities.', href: BUILD_ROUTES.engineering, action: 'Open', x: 23, y: 79, icon: 'M4 5h16v14H4Zm3 4 3 3-3 3m5 0h5' },
-  { label: 'Pipeline', description: 'Build, test, and verify a project.', href: BUILD_ROUTES.pipeline, action: 'Launch', x: 77, y: 79, icon: 'm12 3 4 2.3v4.6L12 12l-4-2.1V5.3Zm-6 8 4 2.3v4.6L6 20l-4-2.1v-4.6Zm12 0 4 2.3v4.6L18 20l-4-2.1v-4.6Z' },
+  { label: 'Pipeline', description: 'Build, test, and verify a project.', href: BUILD_ROUTES.pipeline, action: 'Launch', station: 'build', x: 77, y: 79, icon: 'm12 3 4 2.3v4.6L12 12l-4-2.1V5.3Zm-6 8 4 2.3v4.6L6 20l-4-2.1v-4.6Zm12 0 4 2.3v4.6L18 20l-4-2.1v-4.6Z' },
   { label: 'Settings', description: 'Configure your environment.', href: BUILD_ROUTES.settings, action: 'Open', x: 50, y: 91, icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.5 4-2.1-.6a6.6 6.6 0 0 0-.6-1.5l1.1-1.9-1.9-1.9-1.9 1.1a6.6 6.6 0 0 0-1.5-.6L13 4.5h-2l-.6 2.1a6.6 6.6 0 0 0-1.5.6L7 6.1 5.1 8l1.1 1.9a6.6 6.6 0 0 0-.6 1.5l-2.1.6v2l2.1.6c.15.53.35 1.03.6 1.5L5.1 18 7 19.9l1.9-1.1c.47.25.97.45 1.5.6l.6 2.1h2l.6-2.1a6.6 6.6 0 0 0 1.5-.6l1.9 1.1 1.9-1.9-1.1-1.9c.25-.47.45-.97.6-1.5l2.1-.6Z' },
 ];
 
@@ -261,7 +261,7 @@ export function AppsPage() {
                     key={tool.href}
                     href={tool.href}
                     className={styles.station}
-                    data-station={tool.label.toLowerCase()}
+                    data-station={tool.station ?? tool.label.toLowerCase()}
                     style={{ '--orbit-x': `${tool.x}%`, '--orbit-y': `${tool.y}%`, '--orbit-index': index } as CSSProperties}
                   >
                     <span className={styles.stationIcon} aria-hidden="true">
