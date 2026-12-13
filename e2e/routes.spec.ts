@@ -290,11 +290,16 @@ test.describe('composition', () => {
     await expect(page.locator('.dev-entry')).toHaveCount(0);
     const assistant = page.getByRole('region', { name: 'KNOuX Assistant' });
     await expect(assistant).toBeVisible();
-    const geometry = await page.evaluate(() => {
-      const stage = document.querySelector('.dev-shell__stage')!.getBoundingClientRect();
-      const composer = document.querySelector('[aria-label="KNOuX Assistant"]')!.getBoundingClientRect();
-      return { stage: stage.width, composer: composer.width, inside: composer.left >= stage.left && composer.right <= stage.right };
-    });
+    const stage = await page.locator('.dev-shell__stage').boundingBox();
+    const composer = await assistant.boundingBox();
+    expect(stage, 'the workspace stage is present').not.toBeNull();
+    expect(composer, 'the assistant region has measurable geometry').not.toBeNull();
+    if (!stage || !composer) throw new Error('Build workspace geometry could not be measured');
+    const geometry = {
+      stage: stage.width,
+      composer: composer.width,
+      inside: composer.x >= stage.x && composer.x + composer.width <= stage.x + stage.width,
+    };
     expect(geometry.stage).toBeGreaterThan(1440 * .8);
     expect(geometry.composer).toBeGreaterThan(240);
     expect(geometry.inside).toBe(true);
@@ -388,7 +393,10 @@ test.describe('composition', () => {
 
   test('the product preview renders a same-origin page inside its frame', async ({ page }) => {
     await page.goto('/build/apps');
-    await page.getByRole('button', { name: 'PREVIEW' }).click();
+    if ((page.viewportSize()?.width ?? 1280) < 1100) {
+      await page.getByRole('group', { name: 'Application Hub zone' }).getByRole('button', { name: 'Registry' }).click();
+    }
+    await page.getByRole('button', { name: 'PREVIEW', exact: true }).click();
     const frame = page.frameLocator('.dev-app-preview iframe');
     await expect(frame.locator('h1')).toBeVisible();
     await expect(frame.locator('html')).toHaveAttribute('lang', 'en');

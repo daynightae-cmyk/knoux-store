@@ -5,6 +5,9 @@ test('Build opens the workspace directly and the One Platform route remains avai
   const workspace = page.getByRole('region', { name: 'Build workspace' });
   await expect(workspace).toBeVisible();
   await expect(workspace.getByRole('group', { name: 'Workspace view' })).toBeVisible();
+  if ((page.viewportSize()?.width ?? 1280) <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  }
   const destinations = page.getByRole('navigation', { name: 'Workspace destinations' });
   await expect(destinations.getByRole('link', { name: 'Engineering' })).toHaveAttribute('href', '/build/engineering');
   await expect(destinations.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
@@ -18,6 +21,9 @@ test('Build opens the workspace directly and the One Platform route remains avai
 
 test('Build destination cards navigate with the keyboard instead of opening the workspace', async ({ page }) => {
   await page.goto('/build');
+  if ((page.viewportSize()?.width ?? 1280) <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  }
   const destinations = page.getByRole('navigation', { name: 'Workspace destinations' });
   const providers = destinations.getByRole('link', { name: 'Providers' });
   await expect(providers).toBeVisible();
