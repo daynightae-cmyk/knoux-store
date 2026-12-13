@@ -42,6 +42,10 @@
   pointer-events: none;
   background-image:
     radial-gradient(ellipse 60% 50% at 50% 56%, rgba(7, 5, 14, .5), transparent 74%),
+    /* Satin aurora: a broad violet bloom behind the constellation, so the
+       scene has luminous depth rather than flat black around the rings. */
+    radial-gradient(ellipse 42% 30% at 50% 44%, rgba(124, 58, 237, .2), transparent 72%),
+    radial-gradient(ellipse 26% 20% at 74% 58%, rgba(192, 132, 252, .12), transparent 74%),
     radial-gradient(ellipse 22% 18% at 2% 2%, rgba(139, 70, 245, .6), transparent 62%),
     radial-gradient(ellipse 11% 9% at 12% 12%, rgba(216, 180, 254, .36), transparent 66%),
     radial-gradient(ellipse 22% 19% at 99% 6%, rgba(158, 62, 240, .58), transparent 60%),
@@ -76,6 +80,11 @@
   z-index: -2;
   inset: -4%;
   pointer-events: none;
+  /* Depth: a faint radial veil over the field keeps the outer stars dimmer
+     than the ones near the constellation, so the ring sits in front of a
+     distant sky rather than on a flat plate. */
+  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 48%, #000 8%, rgba(0, 0, 0, .78) 52%, rgba(0, 0, 0, .32) 100%);
+  mask-image: radial-gradient(ellipse 82% 76% at 50% 48%, #000 8%, rgba(0, 0, 0, .78) 52%, rgba(0, 0, 0, .32) 100%);
 }
 .starPoint {
   position: absolute;
@@ -102,7 +111,9 @@
   background: linear-gradient(180deg, #ffffff 8%, #f3e9ff 48%, #c3a0f5 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 8px 34px rgba(168, 85, 247, .38));
+  /* A faint halo behind the wordmark, so the title glows off the field
+     instead of sitting flat on it. Two shadows only; static colour. */
+  filter: drop-shadow(0 8px 34px rgba(168, 85, 247, .38)) drop-shadow(0 0 68px rgba(216, 180, 254, .22));
 }
 .lede {
   margin: 14px 0 0;
@@ -353,7 +364,19 @@
   inset: -16%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, rgba(168, 85, 247, .24), rgba(139, 79, 217, .09) 46%, transparent 68%);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(233, 213, 255, .22), rgba(168, 85, 247, .26) 22%, rgba(139, 79, 217, .1) 46%, transparent 68%);
+}
+/* Halo bloom: one large, soft violet disc behind the planet. It is a gradient
+   rather than a large box-shadow so software rendering stays cheap. */
+.coreAura::before {
+  content: '';
+  position: absolute;
+  inset: -46%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, .2), rgba(124, 58, 237, .1) 38%, transparent 66%);
+  filter: blur(6px);
 }
 .coreIris {
   position: absolute;
@@ -473,15 +496,36 @@
 }
 .card:hover, .card:focus-visible {
   border-color: rgba(242, 224, 255, .74);
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.012);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .24),
     inset 0 0 32px rgba(168, 85, 247, .22),
     0 20px 48px rgba(2, 1, 8, .5),
     0 0 34px rgba(168, 85, 247, .28);
 }
+/* Specular sweep: a thin satin highlight runs across a card only on hover,
+   tinted with its reading so a measured door glows honestly in its own
+   colour. Pure decoration; the card keeps its own background and border. */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, .16) 47%, rgba(233, 213, 255, .06) 54%, transparent 66%);
+  transform: translateX(-40%);
+  transition: opacity .32s ease, transform .62s cubic-bezier(.16, 1, .3, 1);
+}
+.card:hover::after, .card:focus-visible::after { opacity: 1; transform: translateX(38%); }
+.card[data-reading='measured']::after {
+  background: linear-gradient(118deg, transparent 34%, rgba(167, 243, 208, .2) 47%, rgba(233, 213, 255, .08) 54%, transparent 66%);
+}
 .card:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 4px; }
 .tile {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 52px;
@@ -506,7 +550,7 @@
     0 0 24px rgba(168, 85, 247, .5);
 }
 .tile svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px rgba(214, 176, 255, .7)); }
-.cardCopy { display: grid; gap: 5px; min-width: 0; }
+.cardCopy { position: relative; z-index: 1; display: grid; gap: 5px; min-width: 0; }
 .cardTitle { color: #fff; font-size: 19.5px; font-weight: 650; letter-spacing: -.008em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline-end: 10px; }
 .cardBody { color: #cdbcea; font-size: 13.5px; line-height: 1.4; }
 /* One dot per door: measured, refused, blocked, unconfigured, not run or
@@ -591,6 +635,8 @@
   border-top: 2px solid rgba(248, 236, 255, .98);
   background:
     radial-gradient(ellipse 44% 22% at 50% 0%, rgba(232, 208, 255, .95), transparent 74%),
+    /* Horizon bloom: the limb throws a low violet haze up into the field. */
+    radial-gradient(ellipse 120% 160% at 50% 100%, rgba(168, 85, 247, .34), transparent 62%),
     radial-gradient(ellipse 66% 44% at 50% 4%, rgba(168, 85, 247, .5), transparent 78%),
     radial-gradient(ellipse 100% 94% at 50% -18%, rgba(58, 30, 108, .72), rgba(5, 3, 12, .99) 60%),
     #05030c;
@@ -675,6 +721,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .core { animation: oneCoreFloat 7s ease-in-out infinite; }
   .coreAura { animation: oneAuraPulse 9s ease-in-out infinite; }
+  .coreAura::before { animation: oneHaloBreath 12s ease-in-out infinite; }
   .beam { animation: oneBeamPulse 7.4s ease-in-out infinite; }
   .orbits { animation: oneOrbitRotate 80s linear infinite; }
   .scene:hover .orbits, .scene:focus-within .orbits { animation-play-state: paused; }
@@ -692,6 +739,9 @@
   .limb { animation: oneLimbGlow 9s ease-in-out infinite; }
   .brand i { animation-duration: 6.2s; }
   .starPoint { animation: oneStarTwinkle ease-in-out infinite; }
+  /* Slow vertical drift on the whole field: one transform on the container,
+     so the cost stays one layer regardless of star count. */
+  .stars { animation: oneStarDrift 46s ease-in-out infinite alternate; }
   .wisp { animation: oneWispRise ease-in-out infinite; }
   .scene:hover .wisp, .scene:focus-within .wisp { animation-play-state: paused; }
   .scene:hover .core, .scene:focus-within .core { animation-play-state: paused; }
@@ -699,11 +749,13 @@
 @keyframes oneTwinkle { 0%, 100% { box-shadow: 0 0 14px 4px #b57aff; transform: scale(1); } 50% { box-shadow: 0 0 20px 7px #d8b4fe; transform: scale(1.1); } }
 @keyframes oneCoreFloat { 0%, 100% { translate: -50% -50%; } 50% { translate: -50% calc(-50% - 8px); } }
 @keyframes oneAuraPulse { 0%, 100% { opacity: .68; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes oneHaloBreath { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.08); } }
 @keyframes oneBeamPulse { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
 @keyframes oneStarBreath { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
 @keyframes oneStarTwinkle { 0%, 100% { opacity: .22; transform: scale(.82); } 50% { opacity: .9; transform: scale(1.15); } }
 @keyframes oneOrbitTravel { to { stroke-dashoffset: -630; } }
 @keyframes oneOrbitRotate { to { rotate: 360deg; } }
+@keyframes oneStarDrift { from { translate: 0 0; } to { translate: 0 -14px; } }
 @keyframes oneLimbGlow { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.14); } }
 /* The entrance lifts the door into place. It never fades it out: a late
    stylesheet must not hide a destination the moment the page opens. */
