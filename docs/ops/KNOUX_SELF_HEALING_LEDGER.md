@@ -737,3 +737,106 @@ Confirm run `48572308096` finished green on `62be437` (desktop + mobile were the
 last two jobs), then gate the living-signature tree the moment its agent commits
 it: lint, typecheck, build, test, the new `e2e/build-living-signature.spec.ts`,
 then PR and merge.
+
+## Run 10 - 2026-12-13 (PR #207 Free AI Universe completion)
+
+Scope: finish PR #207 on `feat/free-ai-universe-isolated` from the isolated
+worktree. No work was performed in `Base`, `market-agents-integration`,
+`Providers-QA` or any other worktree; no process was stopped, no branch or
+worktree deleted, no history rewritten.
+
+### Verified refs
+
+| Ref | SHA | Note |
+|---|---|---|
+| `origin/main` | `6d569a5` | #205 squash-merged 2026-12-13T00:43:12Z |
+| PR #207 base merge | `af103dd` | merge of `6d569a5`; parents `860f219` + `6d569a5` |
+| PR #207 code head | `57288f0` | 11 commits: 5 authored, 1 merge, 4 remediation, 1 reference asset commit |
+| local `main` | not checked out | `Base` is checked out on `feat/engineering-golden-redesign`; not touched |
+
+`git diff --stat origin/main...HEAD -- src/components/market-agents src/lib/market-agents`
+is empty: Qwen Work's merged files are byte-identical to `origin/main`.
+
+### Contribution map
+
+| Commit | Message | State |
+|---|---|---|
+| `062acb8` | docs: prepare isolated free ai universe workspace | in PR |
+| `c109846` | feat(free-ai-universe): integrated source-backed section (stages 0-8) | in PR |
+| `0fb5980` | feat(free-ai-universe): overview hero, runtime panel, agent templates + handoff doc | in PR |
+| `dc1a38d` | build: make npm run build pass in the shared-junction worktree | in PR |
+| `860f219` | style(platform): deepen the One Platform scene | in PR |
+| `af103dd` | Merge origin/main into feat/free-ai-universe-isolated | merge, both sides preserved |
+| `a651723` | fix(free-ai-universe): clear CI, Sonar and map accessibility findings | in PR |
+| `6b20705` | fix(free-ai-universe): resolve remaining Sonar findings | in PR |
+| `a82330e` | refactor(free-ai-universe): give catalogue offers one honest default shape | in PR |
+| `11c9201` | docs(free-ai-universe): commit the five owner-approved references | in PR |
+| `57288f0` | fix(build): keep all 17 destinations inside a short sidebar | in PR |
+
+### Findings closed this run
+
+- SonarCloud PR #207: 44 open issues -> 0. Gate now **OK**: duplication 1.7%
+  (limit 3%), 0 bugs, 0 vulnerabilities, 0 code smells, 100% hotspots reviewed.
+  Nothing was waived: no rule disabled, no exclusion, no gate lowered.
+- The remaining duplication failure (8.2%) was the catalogue's fifteen repeated
+  null fields per offer. One `offer()` factory now owns that default shape; the
+  refactor was proven value-identical by transpiling the pre/post modules and
+  deep-comparing all 16 providers, 17 offers, geo facts and evidence records
+  (`identical: true`, `diffs: []`).
+- The five owner-approved references were present on disk but invisible to Git:
+  the repository-wide `*.png` rule ignored them with no exception. All five were
+  byte-verified against `REFERENCE_MANIFEST.json` (SHA-256 + byte counts) and
+  committed with the same explicit exception the other approved reference sets
+  use.
+- `e2e/free-ai-universe-a11y.spec.ts` pins the map fix: no interactive
+  descendant of an image role, zero axe `nested-interactive`, markers reachable
+  through the real Tab order with a visible outline, and Enter/Space activation.
+- **Sidebar fit regression found locally, not in CI:** with 17 destinations,
+  `proof-lab-sidebar-fit` failed at 1440x720 (`scrollHeight 719 > clientHeight
+  703`). The compact-height rhythm in `visual-v3.css` divided the available
+  height by 16 rows. Dividing by 17 and tightening the compact padding to 1px
+  brings the sidebar to `scrollHeight == clientHeight == 702`; the e2e then
+  passes without hiding or shrinking any destination.
+
+### Local verification (this worktree, exact commands)
+
+| Gate | Result |
+|---|---|
+| `npx tsc --noEmit` | exit 0 |
+| `npx eslint .` | exit 0 |
+| `node node_modules/knip/bin/knip.js` | exit 0, no output |
+| `npm test` | **1424 tests, 1424 pass, 0 fail** |
+| `node --import ./tests/isolate-network.mjs --test tests/free-ai-universe.test.mjs` | 16/16 pass |
+| `npm run audit:css-integrity` | PASS |
+| `node scripts/public-assets.mjs` | PASS, 92 files / 5.61 MB |
+| `NEXT_DIST_DIR=.next-207 npm run build` | exit 0 |
+| Playwright desktop a11y + accessibility + visual power | 61 passed |
+| Playwright a11y spec on tablet + mobile | 4 passed |
+| Playwright sidebar fit + visual power + map a11y (after the fix) | **12 passed** |
+
+### CI evidence
+
+| Run | Head | Result |
+|---|---|---|
+| `49075170303` | `a651723` | SonarCloud failed (duplication 8.2%); superseded |
+| `49076533940` | `a82330e` | Lint/types/build/tests/coverage/audit PASS, V4 PASS, CodeQL PASS, SonarCloud PASS; Browser jobs cancelled by the next push |
+| `49077583037` | `11c9201` | Lint/types/build/tests/coverage/audit PASS, V4 PASS, CodeQL PASS; superseded by the sidebar fix before Browser finished |
+| final run | this entry's head | the seven required contexts re-run on the final SHA; results in PR #207 checks |
+
+The earlier failure on `860f219` (run `49062289279`) was exactly three things:
+the map's `nested-interactive`, the 16-destination count, and the short-sidebar
+fit. All three are now covered by e2e assertions that pass locally.
+
+### Blockers / next permitted action
+
+- PR #207 is not merged. Stage 10 of the approved brief requires acceptance and
+  a safe feature gate before rollout; merging would publish the destination to
+  production immediately. Mark Ready and wait for the owner's merge decision.
+- No production deployment was performed. Vercel preview deployments are created
+  per commit; production SHA was not asserted.
+- Local `main` cannot be fast-forwarded from this worktree without touching
+  `Base`, which is checked out on another agent's branch. `origin/main` remains
+  the canonical integration ref.
+- Stage 9 (scheduled refresh) is not complete: the refresh route is manual and no
+  deployed scheduler exists, so its gate ("deployed schedule really runs") is
+  still open. Notification persistence and user scoping are implemented.

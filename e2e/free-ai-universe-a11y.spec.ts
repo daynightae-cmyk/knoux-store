@@ -6,9 +6,9 @@ import AxeBuilder from '@axe-core/playwright';
  *
  * The world map used to be an `<svg role="img">` containing `role="button"`
  * groups. That is `nested-interactive`: an image role may not contain focusable
- * controls, and axe reports it as a serious violation. The map is now a
- * `role="group"` and each marker is a native SVG link, so the control and its
- * activation are both real browser behaviour.
+ * controls, and axe reports it as a serious violation. The image role is gone and
+ * each marker is a native SVG link, so the control and its activation are both
+ * real browser behaviour.
  *
  * These tests pin the fix rather than the markup: no interactive descendant of
  * an image role, markers reachable in the tab order, and both Enter and Space
