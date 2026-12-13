@@ -27,6 +27,3 @@ export const BUILD_ROUTES = {
   market: '/build/market',
   agents: '/build/agents',
 } as const;
-
-export type BuildRouteId = keyof typeof BUILD_ROUTES;
-export type BuildRoutePath = (typeof BUILD_ROUTES)[BuildRouteId];
