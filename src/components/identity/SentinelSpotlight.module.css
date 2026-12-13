@@ -57,10 +57,6 @@
   transform: translateX(-100%);
   animation: scan 0.85s ease-out both;
 }
-/* The attended element is illuminated, not restyled. */
-:global([data-sentinel-attended="true"]) {
-  text-shadow: 0 0 12px rgba(170, 140, 240, 0.24);
-}
 @keyframes arrive {
   from {
     opacity: 0;
@@ -81,8 +77,5 @@
   }
   .spotlight span {
     display: none;
-  }
-  :global([data-sentinel-attended="true"]) {
-    text-shadow: none;
   }
 }

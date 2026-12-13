@@ -1,4 +1,4 @@
-﻿{
+{
   "schemaVersion": 1,
   "product": "KNOUX FREE AI UNIVERSE",
   "purpose": "Owner-approved visual reference assets. Reference images are not production data or production UI screenshots.",
@@ -52,4 +52,3 @@
   "geospatialWarning": "A provider headquarters marker is not an inference server location. Keep HQ, supported region and verified infrastructure location as separate facts.",
   "visualIntegrationRule": "Use these five files as a connected page sequence and build native React UI inside the existing KNOuX Store shell. Do not display flattened screenshots as the product."
 }
-

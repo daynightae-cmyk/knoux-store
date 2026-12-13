@@ -18,6 +18,7 @@ export const BUILD_ROUTES = {
   terminal: '/build/terminal',
   powershell: '/build/powershell',
   providers: '/build/providers',
+  freeAiUniverse: '/build/free-ai-universe',
   models: '/build/ai/models',
   modelRouting: '/build/ai/router',
   aiControl: '/build/ai/control',

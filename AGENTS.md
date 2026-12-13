@@ -56,3 +56,29 @@ These are owner-mandated acceptance rules for every KNOUX Store screen, every ag
 
 ### Mandatory instruction for every future screen prompt
 Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
+
+## Isolated execution lock — KNOUX FREE AI UNIVERSE
+
+This repository is the isolated feature worktree. Before any feature work, read the root `ISOLATED_WORKSPACE_HANDOFF.md` and `QWENWORK_NEW_PROJECT_AND_TASK.md`, then all files under `docs/free-ai-universe/`.
+
+The only authorized working root is:
+`K:\Knoux Projects\KNOuX Store\.worktrees\free-ai-universe-isolated`
+
+The only authorized feature branch is:
+`feat/free-ai-universe-isolated`
+
+Do not edit or run builds from:
+- `K:\Knoux Projects\KNOuX Store\Base`
+- `K:\Knoux Projects\KNOuX Store\.worktrees\market-agents-integration`
+- `K:\Knoux Projects\KNOuX Store\Providers-QA`
+- any other worktree.
+
+Port 3000 and port 3400 belong to existing work. Use only port 3411 for this feature Preview. Never stop/restart an existing task, scheduled task or preview.
+
+The node_modules directory is a junction to Base for space conservation. Do not run npm install/ci, mutate shared dependencies or update package files. Use installed dependencies only; report any unavoidable new dependency before changing it.
+
+Do not modify Qwen Work global model/provider/security preferences. This feature runs in its own Qwen Work personal project with exactly this working directory. Use This computer and task-level Default Permissions. Never register the Store parent or other worktrees as additional working directories.
+
+One agent owns the complete implementation. Every feature slice includes design, frontend, backend, data, API wiring, responsive behavior and tests together. No separate backend/UI agent split.
+
+Do not merge, cherry-pick or copy source files into Base while the existing Market/Agents task or PR #205 is active. Later integrate only after its merge is verified, using a separate PR and regression checks.

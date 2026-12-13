@@ -34,3 +34,8 @@ The path is environment-specific. Reconfirm the actual project root before execu
 ## Important distinction
 
 These files prepare and specify the feature; they do not mean that the feature is already implemented or activated. The future agent must implement the actual integrated product, prove it works, and report exact evidence. Do not claim completion from these documents or screenshots alone.
+
+## Active isolated execution root
+
+The implementation must run from: K:\Knoux Projects\KNOuX Store\.worktrees\free-ai-universe-isolated
+Read the root ISOLATED_WORKSPACE_HANDOFF.md before executing. This isolated worktree supersedes the original Base path in the preparation notes. Do not edit Base while the existing Qwen Market task is active.

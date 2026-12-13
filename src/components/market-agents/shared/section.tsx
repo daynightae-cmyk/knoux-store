@@ -17,11 +17,15 @@ const AGENT_TABS: { href: string; label: string; icon: MgIconName; key: string }
 ];
 
 /**
- * Section masthead: identity on the left, the section's own surfaces on the
- * right. Both Market and Agents are siblings inside the Build workspace, so the
- * workspace rail keeps its state and these tabs only move within the section.
+ * Section masthead: identity on the left, an optional real search field in the
+ * centre and the section's own surfaces on the right. The search submits to the
+ * catalogue's own filter, so it is a working control, never decoration.
  */
-export function SectionMasthead({ area, active }: Readonly<{ area: 'market' | 'agents'; active: string }>) {
+export function SectionMasthead({
+  area,
+  active,
+  searchAction,
+}: Readonly<{ area: 'market' | 'agents'; active: string; searchAction?: string }>) {
   const tabs = area === 'market' ? MARKET_TABS : AGENT_TABS;
   return (
     <header className={styles.masthead}>
@@ -34,6 +38,12 @@ export function SectionMasthead({ area, active }: Readonly<{ area: 'market' | 'a
           <span>{area === 'market' ? 'First-party registry' : 'Autonomous agent system'}</span>
         </span>
       </div>
+      {searchAction ? (
+        <form className={styles.mastheadSearch} action={searchAction} role="search">
+          <MgIcon name="compass" size={14} />
+          <input type="search" name="q" placeholder={`Search in KNOUX ${area === 'market' ? 'Market' : 'Agents'}...`} aria-label={`Search in KNOUX ${area === 'market' ? 'Market' : 'Agents'}`} />
+        </form>
+      ) : null}
       <nav className={styles.sectionTabs} aria-label={area === 'market' ? 'Market surfaces' : 'Agents surfaces'}>
         {tabs.map((tab) => (
           <Link key={tab.key} href={tab.href} aria-current={active === tab.key ? 'page' : undefined}>
@@ -43,5 +53,30 @@ export function SectionMasthead({ area, active }: Readonly<{ area: 'market' | 'a
         ))}
       </nav>
     </header>
+  );
+}
+
+/**
+ * Section heading in the reference grammar: a gold vertical bar, the title and a
+ * single trailing "View all" affordance. No explanatory paragraph — the reference
+ * keeps these bands quiet.
+ */
+export function SectionHead({
+  title,
+  href,
+  linkLabel = 'View all',
+}: Readonly<{ title: string; href?: string; linkLabel?: string }>) {
+  return (
+    <div className={styles.headRow}>
+      <h2 className={styles.headTitle}>
+        <i aria-hidden="true" />
+        {title}
+      </h2>
+      {href ? (
+        <Link className={styles.headLink} href={href}>
+          {linkLabel} <MgIcon name="arrow" size={12} />
+        </Link>
+      ) : null}
+    </div>
   );
 }
