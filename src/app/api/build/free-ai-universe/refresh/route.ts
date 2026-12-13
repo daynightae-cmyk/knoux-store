@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { guardBuildApi } from '@/lib/build/api-guard';
+import { guardBuildApi, resolveBuildOwnerId } from '@/lib/build/api-guard';
 import { checkRequestOrigin, publicRequestOrigin } from '@/lib/contact/intake-guard';
-import { FreeUniverseStorageError, latestScanRun, syncCatalogue } from '@/lib/free-ai-universe/repository';
+import { FreeUniverseStorageError, latestScanRun, recordNotification, syncCatalogue } from '@/lib/free-ai-universe/repository';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -25,6 +25,23 @@ export async function POST(request: NextRequest) {
   try {
     const { state, counts } = await syncCatalogue();
     const scan = await latestScanRun().catch(() => null);
+
+    /*
+     * A completed sync is a real event, so it is the one place a notification is
+     * created. The subject carries the counts: a repeat sync that finds the same
+     * catalogue is deduplicated, while a sync that changed the number of
+     * providers or offers is a new fact and deserves its own row.
+     */
+    const ownerId = await resolveBuildOwnerId();
+    if (ownerId) {
+      await recordNotification(ownerId, {
+        event: 'CATALOGUE_SYNCED',
+        subject: `Catalogue synced: ${counts.providers} providers, ${counts.offers} offers`,
+        body: `${counts.evidence} evidence records were upserted from the curated catalogue. ${scan?.status === 'SUCCEEDED' ? 'The scan run completed.' : 'The scan run status is unknown.'}`,
+        sourceEventAt: (scan?.finished_at as string | undefined) ?? new Date().toISOString(),
+      }).catch(() => ({ created: false }));
+    }
+
     return NextResponse.json({ state, counts, scan }, { headers: NO_STORE });
   } catch (cause) {
     if (cause instanceof FreeUniverseStorageError) {

@@ -114,7 +114,7 @@
 .map{width:100%;height:auto;display:block}
 .mapLegend{font:9px var(--mono);color:#8f8c9d;padding:0 14px 14px;margin:0}
 .mapEmpty{min-height:240px;display:grid;place-items:center;color:#9693a5;font-size:12px;padding:24px;text-align:center}
-.marker{cursor:pointer;outline-offset:4px}
+.marker{cursor:pointer;outline-offset:4px}.marker:focus-visible{outline:2px solid #d8b4fe;outline-offset:3px;border-radius:4px}.marker:focus-visible .markerDot{filter:drop-shadow(0 0 10px rgba(216,180,254,1))}
 .markerDot{filter:drop-shadow(0 0 8px rgba(167,139,250,.95))}
 .markerLabel{fill:#e9d5ff;font-size:11px;font-family:var(--sans);pointer-events:none}
 .regionDetail{padding:16px;display:grid;gap:8px;align-content:start}
@@ -194,7 +194,7 @@
 
 /* Model explorer -------------------------------------------------------- */
 .modelsGrid{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(280px,.85fr);gap:12px;align-items:start}
-.segmented{display:flex;border:1px solid #38344c;border-radius:10px;overflow:hidden}
+.segmented{display:flex;border:1px solid #38344c;border-radius:10px;overflow:hidden;margin:0;padding:0;min-inline-size:0}
 .segment,.segmentActive{border:0;background:transparent;color:#b9b5c8;padding:7px 12px;font-size:11px}
 .segmentActive{background:#241a44;color:#fff}
 .miniLegend{list-style:none;margin:0;padding:0 16px 12px;display:grid;gap:6px}
@@ -268,3 +268,8 @@
 @media(max-width:1180px){.overviewGrid{grid-template-columns:1fr}.statRow{grid-template-columns:repeat(3,minmax(0,1fr))}.modelsGrid{grid-template-columns:1fr}.chatPanel{position:static}.discoveryGrid{grid-template-columns:1fr}.detailAside{position:static}.connectGrid{grid-template-columns:1fr}.providerCards{grid-template-columns:repeat(2,minmax(0,1fr))}.modelPickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.universe{padding:10px}.statRow{grid-template-columns:1fr 1fr}.statRowCompact{grid-template-columns:1fr 1fr;min-width:0}.providerCards,.discoveryGrid .providerCards{grid-template-columns:1fr}.agentsGrid,.agentsGrid>.railColumn{grid-template-columns:1fr}.modelPickGrid{grid-template-columns:1fr}.viewTitle{font-size:30px}.statTile strong,.statTileAccent strong{font-size:22px}}
 @media(max-width:390px){.statRow{grid-template-columns:1fr}.regionStats{grid-template-columns:1fr}}
+.formField{display:grid;gap:6px;padding:10px 14px 4px;border:0;margin:0}
+.formField>label,.formField>legend{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a9a5ba;padding:0}
+.formField textarea{width:100%;box-sizing:border-box;border:1px solid #37334b;border-radius:12px;background:#0c0b13;color:#ece9f6;font:12px var(--sans);padding:10px 12px;resize:vertical}
+.formField textarea:focus-visible,.formField input:focus-visible{outline:2px solid #d8b4fe;outline-offset:2px}
+.formField textarea::placeholder{color:#6f6c80}

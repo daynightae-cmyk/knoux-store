@@ -32,9 +32,8 @@ if (sharedNodeModules()) {
   process.stdout.write('build: shared node_modules junction detected, using the webpack bundler.\n');
 }
 
-const result = spawnSync('next', ['build', ...bundler, ...forwarded], {
+const result = spawnSync(process.execPath, [join(root, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build', ...bundler, ...forwarded], {
   stdio: 'inherit',
-  shell: true,
   env: process.env,
 });
 

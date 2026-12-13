@@ -14,7 +14,7 @@ export type OverviewFilters = {
   resetFilters: () => void;
 };
 
-export function OverviewView({ snapshot, markers, selected, onSelect, recentEvidence, filters, latestCheck }: {
+export function OverviewView({ snapshot, markers, selected, onSelect, recentEvidence, filters, latestCheck }: Readonly<{
   snapshot: UniverseSnapshot;
   markers: MapMarker[];
   selected: CatalogProvider | null;
@@ -22,7 +22,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
   recentEvidence: Array<{ providerName: string; claim: string; checkedAt: string; status: VerificationState; sourceUrl: string }>;
   filters: OverviewFilters;
   latestCheck: string | null;
-}) {
+}>) {
   const regionFact = selected?.geo.find((fact) => fact.type === 'HEADQUARTERS');
   const filtered = snapshot.providers.filter((provider) => {
     const needle = filters.query.trim().toLowerCase();
@@ -95,7 +95,8 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
               <div><span>Providers here</span><strong>{selectedRegion?.providers ?? 1}</strong></div>
               <div><span>Free offers</span><strong>{selected.offers.filter((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN').length}</strong></div>
               <div><span>Model records</span><strong>{snapshot.models.filter((model) => model.providerId === selected.id).length}</strong></div>
-              <div><span>Verification</span><strong>{regionFact ? (regionFact.verification === 'UNVERIFIED' ? 'Unverified' : 'Recorded') : '—'}</strong></div>
+              <div><span>Verification</span><strong>{verificationLabel(regionFact)}</strong></div>
+              
             </div>
             <p className={styles.detailNote}>A headquarters marker is not an inference location. Only facts with a source are shown.</p>
             <Link className={styles.primaryAction} href={`/build/free-ai-universe?provider=${selected.id}`}>Explore provider →</Link>
@@ -105,7 +106,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
         <section className={styles.card} aria-labelledby="activity-heading">
           <header className={styles.cardHead}><div><p>Provenance</p><h2 id="activity-heading">Latest evidence</h2></div></header>
           <ul className={styles.activityList}>
-            {recentEvidence.map((row, index) => <li key={index}><span className={styles.activityDot} aria-hidden="true" /><div><strong>{row.providerName}</strong><span>{row.claim}</span><small>{row.checkedAt} · <a href={row.sourceUrl} target="_blank" rel="noreferrer">{VERIFICATION_LABEL[row.status]}</a></small></div></li>)}
+            {recentEvidence.map((row) => <li key={row.sourceUrl + row.claim + row.checkedAt}><span className={styles.activityDot} aria-hidden="true" /><div><strong>{row.providerName}</strong><span>{row.claim}</span><small>{row.checkedAt} · <a href={row.sourceUrl} target="_blank" rel="noreferrer">{VERIFICATION_LABEL[row.status]}</a></small></div></li>)}
           </ul>
         </section>
       </div>
@@ -141,6 +142,11 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
       </div>
     </section>
   </div>;
+}
+
+function verificationLabel(fact: CatalogProvider['geo'][number] | undefined): string {
+  if (!fact) return '—';
+  return fact.verification === 'UNVERIFIED' ? 'Unverified' : 'Recorded';
 }
 
 const VERIFICATION_LABEL: Record<VerificationState, string> = { VERIFIED: 'verified source', CURATED_REVIEW_REQUIRED: 'source (review required)', STALE: 'stale source', UNVERIFIED: 'unverified' };

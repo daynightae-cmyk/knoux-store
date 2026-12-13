@@ -15,11 +15,24 @@ type ModelEntry = {
   rowError: string | null;
 };
 
-export function ModelExplorerView({ models, total, freeByProvider, query, setQuery, modelFilter, setModelFilter, capability, setCapability, selectedModel, onSelectModel }: {
+type ModelFilter = 'all' | 'free' | 'unknown';
+
+function lifecycleLabel(lifecycle: string): string {
+  if (lifecycle === 'active') return 'Active';
+  if (lifecycle === 'preview') return 'Preview';
+  return 'Lifecycle unknown';
+}
+
+function freeFlagLabel(free: boolean | null | undefined): string {
+  if (free == null) return 'Unknown';
+  return free ? 'Free' : 'Paid';
+}
+
+export function ModelExplorerView({ models, total, freeByProvider, query, setQuery, modelFilter, setModelFilter, capability, setCapability, selectedModel, onSelectModel }: Readonly<{
   models: ModelEntry[]; total: number; freeByProvider: Map<string, FreeOfferClass>; query: string; setQuery: (value: string) => void;
-  modelFilter: 'all' | 'free' | 'unknown'; setModelFilter: (value: 'all' | 'free' | 'unknown') => void;
+  modelFilter: ModelFilter; setModelFilter: (value: ModelFilter) => void;
   capability: string; setCapability: (value: string) => void; selectedModel: string | null; onSelectModel: (value: string) => void;
-}) {
+}>) {
   const freeCount = [...freeByProvider.values()].length;
   return <div className={styles.stack}>
     <header className={styles.viewHeader}>
@@ -39,9 +52,12 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
       <button type="button" aria-pressed={capability === 'all'} className={capability === 'all' ? styles.filterPillActive : styles.filterPill} onClick={() => setCapability('all')}>All models</button>
       {['text', 'vision', 'tools', 'reasoning'].map((value) => <button key={value} type="button" aria-pressed={capability === value} className={capability === value ? styles.filterPillActive : styles.filterPill} onClick={() => setCapability(value)}>{value}</button>)}
       <SearchInput value={query} onChange={setQuery} placeholder="Search models…" />
-      <div className={styles.segmented} role="group" aria-label="Eligibility filter">
+      {/* A fieldset is the native grouping element. `role="group"` on a div is
+          the ARIA version of the same thing and is the one screen readers have
+          to be told about; the fieldset needs no announcement to exist. */}
+      <fieldset className={styles.segmented} aria-label="Eligibility filter">
         {([['all', 'All'], ['free', 'Known free'], ['unknown', 'Unknown']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={modelFilter === value} className={modelFilter === value ? styles.segmentActive : styles.segment} onClick={() => setModelFilter(value)}>{label}</button>)}
-      </div>
+      </fieldset>
     </div>
 
     <div className={styles.modelsGrid}>
@@ -62,20 +78,31 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
         {models.length === 0 ? <div className={styles.empty}>No canonical model is available in this environment. Models come from the existing KNOUX model registry; sign in with Build access to populate discovery.</div> : models.slice(0, 80).map((model) => {
           const freeClass = freeByProvider.get(model.providerId);
           const key = `${model.providerId}:${model.modelId}`;
-          return <article key={key} className={key === selectedModel ? styles.modelCardSelected : styles.modelCard} onClick={() => onSelectModel(key)}>
+          const selected = key === selectedModel;
+          return <article key={key} className={selected ? styles.modelCardSelected : styles.modelCard}>
             <div className={styles.modelCardHead}><OrbitMark size={36} /><div><h3>{model.displayName}</h3><p>{model.providerId} · {model.modelId}</p></div></div>
-            <p className={styles.cardTagline}>{model.lifecycle === 'active' ? 'Active' : model.lifecycle === 'preview' ? 'Preview' : 'Lifecycle unknown'} · discovery {model.rowSource}</p>
+            <p className={styles.cardTagline}>{lifecycleLabel(model.lifecycle)} · discovery {model.rowSource}</p>
             <ChipRow>{freeClass ? <OfferChip classification={freeClass} /> : <OfferChip classification="UNKNOWN" />}</ChipRow>
-            <dl className={styles.factList}><dt>Context</dt><dd>{model.contextWindow == null ? 'Unknown' : model.contextWindow.toLocaleString()}</dd><dt>Model free flag</dt><dd>{model.catalog?.free == null ? 'Unknown' : model.catalog.free ? 'Free' : 'Paid'}</dd></dl>
+            <dl className={styles.factList}>
+              <dt>Context</dt><dd>{model.contextWindow == null ? 'Unknown' : model.contextWindow.toLocaleString()}</dd>
+              <dt>Model free flag</dt><dd>{freeFlagLabel(model.catalog?.free)}</dd>
+            </dl>
             {model.rowError ? <p className={styles.detailNote}>{model.rowError}</p> : null}
-            <div className={styles.modelCardFoot}><button type="button" className={styles.cardAction} disabled title="Runtime testing requires a connected provider">Run now</button><span className={styles.detailNote}>Connect to run</span></div>
+            {/* The card used to be a clickable <article>, which is a div with a
+                mouse handler: invisible to the keyboard and announced as nothing.
+                Selecting a model is now a real button with its state exposed. */}
+            <div className={styles.modelCardFoot}>
+              <button type="button" className={styles.cardAction} aria-pressed={selected} onClick={() => onSelectModel(key)}>{selected ? 'Selected' : 'Select'}</button>
+              <button type="button" className={styles.cardAction} disabled title="Runtime testing requires a connected provider">Run now</button>
+              <span className={styles.detailNote}>Connect to run</span>
+            </div>
           </article>;
         })}
       </section>
 
       <aside className={styles.chatPanel} aria-label="Runtime preview">
         <div className={styles.chatTabs} role="tablist" aria-label="Runtime surfaces">
-          {['Chat', 'Playground', 'Code', 'Studio'].map((label, index) => <button key={label} type="button" role="tab" aria-selected={index === 0}>{label}</button>)}
+          {['Chat', 'Playground', 'Code', 'Studio'].map((label, index) => <button key={label} type="button" role="tab" aria-selected={index === 0} tabIndex={index === 0 ? 0 : -1}>{label}</button>)}
         </div>
         <div className={styles.chatBody}>
           <OrbitMark size={64} />

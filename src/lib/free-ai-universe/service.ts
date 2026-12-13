@@ -45,15 +45,8 @@ function sanitizeOffer(offer: FreeOffer): FreeOffer {
   return { ...cloneOffer(offer), classification };
 }
 
-export function buildUniverse(inputs: UniverseInputs = {}): UniverseSnapshot {
-  const connectionByProvider = new Map((inputs.connections ?? []).map((row) => [row.providerId, row]));
-
-  const providers: CatalogProvider[] = curatedProviders.map((provider) => ({
-    ...provider,
-    offers: provider.offers.map(sanitizeOffer),
-    geo: [...provider.geo],
-  }));
-
+/** One model row per catalogue offer that names a model, joined against live provider connections. */
+function modelsOf(providers: CatalogProvider[], connectionByProvider: Map<string, ProviderConnectionInput>): UniverseModel[] {
   const models: UniverseModel[] = [];
   for (const provider of providers) {
     for (const offer of provider.offers) {
@@ -73,23 +66,34 @@ export function buildUniverse(inputs: UniverseInputs = {}): UniverseSnapshot {
       });
     }
   }
+  return models;
+}
 
-  const allOffers = providers.flatMap((provider) => provider.offers);
-  const freeOffers = allOffers.filter((offer) => isPositiveFree(offer.classification));
-
+/** Regions keep the provider and positive-free offer totals their evidenced geo facts imply. */
+function regionRollupOf(providers: CatalogProvider[]) {
   const regionMap = new Map<string, { providers: Set<string>; offers: number }>();
   for (const provider of providers) {
+    const freeOffers = provider.offers.filter((offer) => isPositiveFree(offer.classification)).length;
     for (const fact of provider.geo) {
       const region = normalizeRegion(fact.region);
       if (!region) continue;
       const row = regionMap.get(region) ?? { providers: new Set<string>(), offers: 0 };
       row.providers.add(provider.id);
-      row.offers += provider.offers.filter((offer) => isPositiveFree(offer.classification)).length;
+      row.offers += freeOffers;
       regionMap.set(region, row);
     }
   }
+  return regionMap;
+}
 
-  const metrics: UniverseMetrics = {
+function metricsOf(
+  providers: CatalogProvider[],
+  allOffers: FreeOffer[],
+  freeOffers: FreeOffer[],
+  models: UniverseModel[],
+  regionMap: Map<string, { providers: Set<string>; offers: number }>,
+): UniverseMetrics {
+  return {
     providers: providers.length,
     offers: allOffers.length,
     knownFreeProviders: new Set(freeOffers.map((offer) => offer.providerId)).size,
@@ -97,13 +101,28 @@ export function buildUniverse(inputs: UniverseInputs = {}): UniverseSnapshot {
     reviewRequired: allOffers.filter((offer) => offer.evidence.some((record) => record.status !== 'VERIFIED')).length,
     regions: regionMap.size,
   };
+}
+
+export function buildUniverse(inputs: UniverseInputs = {}): UniverseSnapshot {
+  const connectionByProvider = new Map((inputs.connections ?? []).map((row) => [row.providerId, row]));
+
+  const providers: CatalogProvider[] = curatedProviders.map((provider) => ({
+    ...provider,
+    offers: provider.offers.map(sanitizeOffer),
+    geo: [...provider.geo],
+  }));
+
+  const models = modelsOf(providers, connectionByProvider);
+  const allOffers = providers.flatMap((provider) => provider.offers);
+  const freeOffers = allOffers.filter((offer) => isPositiveFree(offer.classification));
+  const regionMap = regionRollupOf(providers);
 
   return {
     generatedAt: inputs.generatedAt ?? new Date().toISOString(),
     source: 'CURATED_CATALOG',
     providers,
-    metrics,
-    regionRollup: [...regionMap.entries()].map(([region, row]) => ({ region, providers: row.providers.size, offers: row.offers })).sort((a, b) => a.region.localeCompare(b.region)),
+    metrics: metricsOf(providers, allOffers, freeOffers, models, regionMap),
+    regionRollup: [...regionMap.entries()].map(([region, row]) => ({ region, providers: row.providers.size, offers: row.offers })).toSorted((a, b) => a.region.localeCompare(b.region)),
     models,
   };
 }
@@ -118,17 +137,26 @@ export function providerDetail(providerId: string, inputs: UniverseInputs = {}):
   return snapshot.providers.find((provider) => provider.id === providerId) ?? null;
 }
 
+/**
+ * The catalogue filters the Provider Discovery view lets a visitor set.
+ *
+ * This lives beside `buildUniverse` rather than inside the view so the exact
+ * same predicate is exercised by the unit tests and by the interface. An empty
+ * query and no class means "everything", never "nothing".
+ */
 export function filterProviders(snapshot: UniverseSnapshot, filters: {
   query?: string;
-  offerClass?: FreeOfferClass;
-  registrationRequired?: boolean;
+  offerClass?: FreeOfferClass | 'ALL';
   apiIncluded?: boolean;
+  noCard?: boolean;
 }): CatalogProvider[] {
   const query = (filters.query ?? '').trim().toLowerCase();
+  const offerClass = filters.offerClass && filters.offerClass !== 'ALL' ? filters.offerClass : null;
   return snapshot.providers.filter((provider) => {
     if (query.length > 0 && !`${provider.name} ${provider.tagline} ${provider.id}`.toLowerCase().includes(query)) return false;
-    if (filters.offerClass && !provider.offers.some((offer) => offer.classification === filters.offerClass)) return false;
+    if (offerClass && !provider.offers.some((offer) => offer.classification === offerClass)) return false;
     if (filters.apiIncluded && !provider.offers.some((offer) => offer.apiIncluded === true)) return false;
+    if (filters.noCard && !provider.offers.some((offer) => offer.cardRequired === false)) return false;
     return true;
   });
 }

@@ -3,6 +3,7 @@ import type {
   EvidenceRecord,
   EvidenceSourceType,
   Confidence,
+  FreeOffer,
   ProviderGeoFact,
   VerificationState,
 } from './types';
@@ -439,3 +440,24 @@ export const curatedProviders: CatalogProvider[] = [
     geo: [hq('lm-studio', 'Local runtime (no hosted region)', null, 'Other', null, null, 'https://lmstudio.ai/')],
   },
 ];
+
+/**
+ * Look up a curated provider by id.
+ *
+ * The API routes need "does this provider exist in the catalogue" without
+ * importing the whole array into a view, and returning the same object the
+ * snapshot is built from keeps a route from serving a provider the interface
+ * does not show.
+ */
+export function curateProviderById(providerId: string): CatalogProvider | null {
+  return curatedProviders.find((provider) => provider.id === providerId) ?? null;
+}
+
+/** Look up a curated offer by id, or null when no provider declares it. */
+export function offerById(offerId: string): FreeOffer | null {
+  for (const provider of curatedProviders) {
+    const offer = provider.offers.find((entry) => entry.id === offerId);
+    if (offer) return offer;
+  }
+  return null;
+}

@@ -66,11 +66,38 @@ export function weakestVerification(states: VerificationState[]): VerificationSt
 
 const CONFIDENCE_ORDER: Confidence[] = ['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH'];
 
+/**
+ * The best confidence any single source gives this offer.
+ *
+ * Free offers in the universe routinely carry several evidence rows at
+ * different confidence levels, and the interface has to state one number per
+ * offer. The weakest status is reported separately by `weakestVerification`;
+ * this is deliberately the strongest confidence the catalogue can point at, and
+ * it never upgrades an offer that has no source at all.
+ */
 export function offerConfidence(offer: FreeOffer): Confidence {
   if (offer.evidence.length === 0) return 'UNKNOWN';
   let index = 0;
   for (const record of offer.evidence) index = Math.max(index, CONFIDENCE_ORDER.indexOf(record.confidence));
   return CONFIDENCE_ORDER[index];
+}
+
+/**
+ * The confidence the whole offer set resolves to.
+ *
+ * A provider whose free terms rest on a single unexamined source should not
+ * read the same as one backed by an official page. Collapsing the offers to
+ * their strongest confidence is what the provider card and the source column
+ * display, so the same function has to be the one that decides it here.
+ */
+export function strongestConfidence(offers: FreeOffer[]): Confidence {
+  if (offers.length === 0) return 'UNKNOWN';
+  let best: Confidence = 'UNKNOWN';
+  for (const offer of offers) {
+    const value = offerConfidence(offer);
+    if (CONFIDENCE_ORDER.indexOf(value) > CONFIDENCE_ORDER.indexOf(best)) best = value;
+  }
+  return best;
 }
 
 /**
@@ -96,6 +123,41 @@ export function trialDaysRemaining(offer: FreeOffer, activation: { activatedAt: 
   const remaining = Date.parse(expiry) - now.getTime();
   if (Number.isNaN(remaining)) return null;
   return Math.max(0, Math.ceil(remaining / 86_400_000));
+}
+
+/**
+ * The trial state the interface may show for one offer.
+ *
+ * Three answers, and they are different facts:
+ *
+ *   - `STARTABLE` — the terms start a countdown on activation and the user has
+ *     not started it. This is the only state that may offer an "activate"
+ *     control.
+ *   - `ACTIVE` with a day count — a real activation exists and the countdown is
+ *     derived from the user's own timestamp.
+ *   - `NOT_APPLICABLE` — the offer is not a trial, or its terms derive no expiry
+ *     from activation. Nothing is shown, because there is nothing to count.
+ */
+export type TrialState =
+  | { kind: 'STARTABLE' }
+  | { kind: 'ACTIVE'; expiry: string; daysRemaining: number }
+  | { kind: 'NOT_APPLICABLE' };
+
+export function trialState(
+  offer: FreeOffer,
+  activation: { activatedAt: string } | null,
+  now = new Date(),
+): TrialState {
+  const startable =
+    offer.classification === 'TIME_LIMITED_TRIAL' &&
+    offer.trialStartSemantics === 'ACTIVATION' &&
+    offer.trialDurationDays != null &&
+    offer.trialDurationDays > 0;
+  if (!startable) return { kind: 'NOT_APPLICABLE' };
+  if (!activation) return { kind: 'STARTABLE' };
+  const expiry = trialExpiry(offer, activation);
+  if (!expiry) return { kind: 'NOT_APPLICABLE' };
+  return { kind: 'ACTIVE', expiry, daysRemaining: trialDaysRemaining(offer, activation, now) ?? 0 };
 }
 
 /** Region strings are free-form keys derived from geo facts; normalise them. */

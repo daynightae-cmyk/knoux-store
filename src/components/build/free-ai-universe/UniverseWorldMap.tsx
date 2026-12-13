@@ -15,6 +15,13 @@ export type MapMarker = {
   verification: string;
 };
 
+/** A selected marker is always larger than a clustered one, and a cluster larger than a single dot. */
+function markerRadius(active: boolean, count: number): number {
+  if (active) return 6;
+  if (count > 1) return 5;
+  return 4;
+}
+
 const WIDTH = 720;
 const HEIGHT = 360;
 
@@ -47,11 +54,11 @@ function inside(point: [number, number], polygon: ReadonlyArray<readonly [number
   return isInside;
 }
 
-export function UniverseWorldMap({ markers, selectedId, onSelect }: {
+export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
   markers: MapMarker[];
   selectedId: string | null;
   onSelect: (providerId: string) => void;
-}) {
+}>) {
   const dots = useMemo(() => {
     const grid: Array<{ x: number; y: number }> = [];
     const step = 3.2;
@@ -92,7 +99,7 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: {
   }
 
   return <div className={styles.mapWrap}>
-    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} role="img" aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid meet">
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} role="group" aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid meet">
       <defs>
         <radialGradient id="knouxUniverseGlow" cx="50%" cy="40%" r="70%">
           <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.34" />
@@ -101,7 +108,7 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: {
         </radialGradient>
       </defs>
       <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="url(#knouxUniverseGlow)" />
-      <g>{dots.map((dot, index) => <circle key={index} cx={dot.x} cy={dot.y} r={1.15} fill="#8b7fd6" opacity={0.5} />)}</g>
+      <g>{dots.map((dot) => <circle key={`${dot.x}:${dot.y}`} cx={dot.x} cy={dot.y} r={1.15} fill="#8b7fd6" opacity={0.5} />)}</g>
       {clusters.map((cluster) => {
         const { x, y } = project(cluster.longitude, cluster.latitude);
         const active = cluster.members.some((member) => member.providerId === selectedId);
@@ -112,12 +119,24 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: {
           ? `${single.providerName}, ${single.label}, ${single.freeOffers} evidenced free offers`
           : `${count} providers, ${cluster.members.map((member) => member.providerName).join(', ')}`;
         const target = single ? single.providerId : cluster.members[0].providerId;
-        return <g key={cluster.key} className={styles.marker} role="button" tabIndex={0} aria-label={ariaLabel} onClick={() => onSelect(target)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onSelect(target); } }}>
+        const dotRadius = markerRadius(active, count);
+        /*
+         * Each marker is a single native SVG link, not a `role="button"` group.
+         *
+         * A group carrying `role="button"` and `tabIndex` sits inside the map
+         * `<svg role="img">`, which axe reports as `nested-interactive`: the
+         * interactive child is not a valid descendant of an image role. An SVG
+         * anchor is a real focusable control with the browser's own Enter
+         * activation and a focus ring, and it adds no second interactive parent.
+         * Space is handled explicitly because a link, unlike a button, does not
+         * activate on Space.
+         */
+        return <a key={cluster.key} href={`#provider-${target}`} className={styles.marker} aria-label={ariaLabel} aria-current={active ? 'true' : undefined} data-universe-marker={target} onClick={(event) => { event.preventDefault(); onSelect(target); }} onKeyDown={(event) => { if (event.key === ' ') { event.preventDefault(); onSelect(target); } }}>
           <circle cx={x} cy={y} r={active ? 14 : 9} fill="#ffffff" opacity={0.08} />
-          <circle cx={x} cy={y} r={active ? 6 : count > 1 ? 5 : 4} fill={active ? '#c4b5fd' : '#a78bfa'} className={styles.markerDot} />
+          <circle cx={x} cy={y} r={dotRadius} fill={active ? '#c4b5fd' : '#a78bfa'} className={styles.markerDot} />
           {count > 1 ? <text x={x + 10} y={y + 4} className={styles.markerLabel}>{label}</text> : null}
           {single && active ? <text x={x + 10} y={y + 4} className={styles.markerLabel}>{label}</text> : null}
-        </g>;
+        </a>;
       })}
     </svg>
     <p className={styles.mapLegend}>Markers are provider headquarters from recorded geo facts. A headquarters marker is not an inference location.</p>

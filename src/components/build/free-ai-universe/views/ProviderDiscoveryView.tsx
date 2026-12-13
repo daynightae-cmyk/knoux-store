@@ -3,16 +3,137 @@
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
 import { Breadcrumb, ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
-import { OFFER_CLASS_META } from '@/lib/free-ai-universe/classify';
+import { OFFER_CLASS_META, strongestConfidence } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOfferClass, UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
-export function ProviderDiscoveryView({ snapshot, providers, query, setQuery, offerClass, setOfferClass, apiOnly, setApiOnly, noCard, setNoCard, selected, onSelect, detailTab, setDetailTab }: {
+type DetailTab = 'overview' | 'models' | 'plan' | 'guide' | 'stats';
+
+const DETAIL_TABS: ReadonlyArray<readonly [DetailTab, string]> = [
+  ['overview', 'Overview'],
+  ['models', 'Offers'],
+  ['plan', 'Free plan'],
+  ['guide', 'Setup guide'],
+  ['stats', 'Statistics'],
+];
+
+function yesNo(value: boolean): string {
+  return value ? 'Yes' : 'No';
+}
+
+function triState(value: boolean | null): string {
+  if (value == null) return 'Unknown';
+  return value ? 'Yes' : 'No';
+}
+
+function dailyLimit(value: number | null): string {
+  if (value == null) return 'Not substantiated';
+  return `${value}/day`;
+}
+
+function humanise(value: string): string {
+  return value.replace(/_/g, ' ').toLowerCase();
+}
+
+function ProviderCard({ provider, selected, onSelect }: Readonly<{ provider: CatalogProvider; selected: boolean; onSelect: (id: string) => void }>) {
+  const primary = provider.offers.find((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN') ?? provider.offers[0];
+  const offerCount = `${provider.offers.length} offer${provider.offers.length === 1 ? '' : 's'}`;
+  const apiLabel = provider.offers.some((offer) => offer.apiIncluded === true) ? 'API available' : 'No API';
+  const connectionLabel = provider.registeredAdapter ? 'Registered adapter' : 'Catalog only';
+  return <article className={selected ? styles.providerCardSelected : styles.providerCard}>
+    <div className={styles.providerCardTop}>
+      <OrbitMark size={40} />
+      <div><h3>{provider.name}</h3><p>{humanise(provider.providerType)} · {provider.hosting.toLowerCase()}</p></div>
+    </div>
+    <p className={styles.cardTagline}>{provider.tagline}</p>
+    {primary ? <OfferChip classification={primary.classification} /> : null}
+    <ul className={styles.miniFacts}>
+      <li>{offerCount}</li>
+      <li>{apiLabel}</li>
+      <li>{connectionLabel}</li>
+      <li>Confidence {strongestConfidence(provider.offers).toLowerCase()}</li>
+    </ul>
+    <div className={styles.providerCardFoot}>
+      {primary?.evidence[0] ? <VerificationChip status={primary.evidence[0].status} /> : null}
+      <button type="button" className={styles.cardAction} aria-pressed={selected} onClick={() => onSelect(provider.id)}>{selected ? 'Selected' : 'Details'} →</button>
+    </div>
+  </article>;
+}
+
+function PlanPanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
+  return <>{provider.offers.map((offer) => <div key={offer.id} className={styles.offerBlock}>
+    <ChipRow><OfferChip classification={offer.classification} />{offer.evidence[0] ? <VerificationChip status={offer.evidence[0].status} /> : null}</ChipRow>
+    <p>{offer.summary}</p>
+    <dl className={styles.factList}>
+      <dt>Access scope</dt><dd>{humanise(offer.accessScope)}</dd>
+      <dt>API included</dt><dd>{triState(offer.apiIncluded)}</dd>
+      <dt>Card required</dt><dd>{triState(offer.cardRequired)}</dd>
+      <dt>Daily limit</dt><dd>{dailyLimit(offer.requestsPerDay)}</dd>
+    </dl>
+    <ul className={styles.evidenceList}>{offer.evidence.map((record) => <li key={record.id}>
+      <a href={record.sourceUrl} target="_blank" rel="noreferrer">{humanise(record.sourceType)}</a>
+      <small>{record.checkedAt} · {record.confidence} confidence</small>
+    </li>)}</ul>
+  </div>)}</>;
+}
+
+function GuidePanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
+  return <ol className={styles.steps}>
+    <li>Open the provider&apos;s official site {provider.websiteUrl ? <a href={provider.websiteUrl} target="_blank" rel="noreferrer">↗</a> : null}</li>
+    <li>Register and create your own key {provider.keysUrl ? <a href={provider.keysUrl} target="_blank" rel="noreferrer">↗</a> : null}</li>
+    <li>Save it in the encrypted KNOUX vault</li>
+    <li>Validate and sync models</li>
+  </ol>;
+}
+
+function StatsPanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
+  const apiIncluded = provider.offers.some((offer) => offer.apiIncluded === true);
+  const sources = provider.offers.reduce((sum, offer) => sum + offer.evidence.length, 0);
+  return <dl className={styles.factList}>
+    <dt>Offers</dt><dd>{provider.offers.length}</dd>
+    <dt>API included</dt><dd>{yesNo(apiIncluded)}</dd>
+    <dt>Headquarters</dt><dd>{provider.geo[0]?.label ?? 'Not recorded'}</dd>
+    <dt>Sources</dt><dd>{sources}</dd>
+  </dl>;
+}
+
+function OverviewPanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
+  return <>
+    <p className={styles.detailNote}>{provider.tagline}</p>
+    <ul className={styles.linkList}>
+      {provider.websiteUrl ? <li><a href={provider.websiteUrl} target="_blank" rel="noreferrer">Official website ↗</a></li> : null}
+      {provider.docsUrl ? <li><a href={provider.docsUrl} target="_blank" rel="noreferrer">Documentation ↗</a></li> : null}
+      {provider.keysUrl ? <li><a href={provider.keysUrl} target="_blank" rel="noreferrer">Key management ↗</a></li> : null}
+    </ul>
+    <div className={styles.quickConnect}>
+      <div><span>Quick connect</span><small>Uses the existing KNOUX vault</small></div>
+      <Link className={styles.primaryAction} href={`/build/providers?provider=${provider.id}`}>Connect ↗</Link>
+    </div>
+  </>;
+}
+
+function SelectedProvider({ provider, detailTab, setDetailTab }: Readonly<{ provider: CatalogProvider; detailTab: DetailTab; setDetailTab: (value: DetailTab) => void }>) {
+  return <>
+    <div className={styles.detailHero}>
+      <OrbitMark size={54} />
+      <div><h2>{provider.name}</h2><p>{humanise(provider.providerType)}</p></div>
+    </div>
+    <ChipRow>{provider.offers.map((offer) => <OfferChip key={offer.id} classification={offer.classification} />)}</ChipRow>
+    <nav className={styles.detailTabs} aria-label="Provider detail sections">
+      {DETAIL_TABS.map(([value, label]) => <button key={value} type="button" aria-current={detailTab === value ? 'true' : undefined} className={detailTab === value ? styles.detailTabActive : styles.detailTab} onClick={() => setDetailTab(value)}>{value === 'models' ? `Offers ${provider.offers.length}` : label}</button>)}
+    </nav>
+    {detailTab === 'plan' ? <PlanPanel provider={provider} /> : null}
+    {detailTab === 'guide' ? <GuidePanel provider={provider} /> : null}
+    {detailTab === 'stats' ? <StatsPanel provider={provider} /> : null}
+    {detailTab === 'overview' || detailTab === 'models' ? <OverviewPanel provider={provider} /> : null}
+  </>;
+}
+
+export function ProviderDiscoveryView({ snapshot, providers, query, setQuery, offerClass, setOfferClass, apiOnly, setApiOnly, noCard, setNoCard, selected, onSelect, detailTab, setDetailTab }: Readonly<{
   snapshot: UniverseSnapshot; providers: CatalogProvider[]; query: string; setQuery: (value: string) => void;
   offerClass: FreeOfferClass | 'ALL'; setOfferClass: (value: FreeOfferClass | 'ALL') => void; apiOnly: boolean; setApiOnly: (value: boolean) => void;
   noCard: boolean; setNoCard: (value: boolean) => void; selected: CatalogProvider | null; onSelect: (id: string) => void;
-  detailTab: 'overview' | 'models' | 'plan' | 'guide' | 'stats'; setDetailTab: (value: 'overview' | 'models' | 'plan' | 'guide' | 'stats') => void;
-}) {
-  const freeProviders = snapshot.metrics.knownFreeProviders;
+  detailTab: DetailTab; setDetailTab: (value: DetailTab) => void;
+}>) {
   return <div className={styles.stack}>
     <header className={styles.viewHeader}>
       <div>
@@ -22,7 +143,7 @@ export function ProviderDiscoveryView({ snapshot, providers, query, setQuery, of
       </div>
       <div className={styles.statRowCompact}>
         <StatTile label="Providers" value={snapshot.metrics.providers} accent />
-        <StatTile label="Evidenced free" value={freeProviders} />
+        <StatTile label="Evidenced free" value={snapshot.metrics.knownFreeProviders} />
         <StatTile label="Offers" value={snapshot.metrics.offers} />
       </div>
     </header>
@@ -37,62 +158,15 @@ export function ProviderDiscoveryView({ snapshot, providers, query, setQuery, of
 
     <div className={styles.discoveryGrid}>
       <section className={styles.providerCards} aria-label="Provider results">
-        {providers.length === 0 ? <div className={styles.empty}>No provider matches the current filters.</div> : providers.map((provider) => {
-          const primary = provider.offers.find((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN') ?? provider.offers[0];
-          return <article key={provider.id} className={selected?.id === provider.id ? styles.providerCardSelected : styles.providerCard}>
-            <div className={styles.providerCardTop}><OrbitMark size={40} /><div><h3>{provider.name}</h3><p>{provider.providerType.replace(/_/g, ' ').toLowerCase()} · {provider.hosting.toLowerCase()}</p></div></div>
-            <p className={styles.cardTagline}>{provider.tagline}</p>
-            {primary ? <OfferChip classification={primary.classification} /> : null}
-            <ul className={styles.miniFacts}>
-              <li>{provider.offers.length} offer{provider.offers.length === 1 ? '' : 's'}</li>
-              <li>{provider.offers.some((offer) => offer.apiIncluded === true) ? 'API available' : 'No API'}</li>
-              <li>{provider.registeredAdapter ? 'Registered adapter' : 'Catalog only'}</li>
-            </ul>
-            <div className={styles.providerCardFoot}>{primary?.evidence[0] ? <VerificationChip status={primary.evidence[0].status} /> : null}<button type="button" className={styles.cardAction} onClick={() => onSelect(provider.id)}>{selected?.id === provider.id ? 'Selected' : 'Details'} →</button></div>
-          </article>;
-        })}
+        {providers.length === 0
+          ? <div className={styles.empty}>No provider matches the current filters.</div>
+          : providers.map((provider) => <ProviderCard key={provider.id} provider={provider} selected={selected?.id === provider.id} onSelect={onSelect} />)}
       </section>
 
       <aside className={styles.detailAside} aria-live="polite">
-        {selected ? <>
-          <div className={styles.detailHero}><OrbitMark size={54} /><div><h2>{selected.name}</h2><p>{selected.providerType.replace(/_/g, ' ').toLowerCase()}</p></div></div>
-          <ChipRow>{selected.offers.map((offer) => <OfferChip key={offer.id} classification={offer.classification} />)}</ChipRow>
-          <nav className={styles.detailTabs} aria-label="Provider detail sections">
-            {([['overview', 'Overview'], ['models', `Offers ${selected.offers.length}`], ['plan', 'Free plan'], ['guide', 'Setup guide'], ['stats', 'Statistics']] as const).map(([value, label]) => <button key={value} type="button" aria-current={detailTab === value ? 'true' : undefined} className={detailTab === value ? styles.detailTabActive : styles.detailTab} onClick={() => setDetailTab(value)}>{label}</button>)}
-          </nav>
-          {detailTab === 'plan' ? selected.offers.map((offer) => <div key={offer.id} className={styles.offerBlock}>
-            <ChipRow><OfferChip classification={offer.classification} />{offer.evidence[0] ? <VerificationChip status={offer.evidence[0].status} /> : null}</ChipRow>
-            <p>{offer.summary}</p>
-            <dl className={styles.factList}>
-              <dt>Access scope</dt><dd>{offer.accessScope.replace(/_/g, ' ').toLowerCase()}</dd>
-              <dt>API included</dt><dd>{offer.apiIncluded == null ? 'Unknown' : offer.apiIncluded ? 'Yes' : 'No'}</dd>
-              <dt>Card required</dt><dd>{offer.cardRequired == null ? 'Unknown' : offer.cardRequired ? 'Yes' : 'No'}</dd>
-              <dt>Daily limit</dt><dd>{offer.requestsPerDay == null ? 'Not substantiated' : `${offer.requestsPerDay}/day`}</dd>
-            </dl>
-            <ul className={styles.evidenceList}>{offer.evidence.map((record) => <li key={record.id}><a href={record.sourceUrl} target="_blank" rel="noreferrer">{record.sourceType.replace(/_/g, ' ').toLowerCase()}</a><small>{record.checkedAt} · {record.confidence} confidence</small></li>)}</ul>
-          </div>) : null}
-          {detailTab === 'guide' ? <ol className={styles.steps}>
-            <li>Open the provider&apos;s official site {selected.websiteUrl ? <a href={selected.websiteUrl} target="_blank" rel="noreferrer">↗</a> : null}</li>
-            <li>Register and create your own key {selected.keysUrl ? <a href={selected.keysUrl} target="_blank" rel="noreferrer">↗</a> : null}</li>
-            <li>Save it in the encrypted KNOUX vault</li>
-            <li>Validate and sync models</li>
-          </ol> : null}
-          {detailTab === 'stats' ? <dl className={styles.factList}>
-            <dt>Offers</dt><dd>{selected.offers.length}</dd>
-            <dt>API included</dt><dd>{selected.offers.some((offer) => offer.apiIncluded === true) ? 'Yes' : 'No'}</dd>
-            <dt>Headquarters</dt><dd>{selected.geo[0]?.label ?? 'Not recorded'}</dd>
-            <dt>Sources</dt><dd>{selected.offers.reduce((sum, offer) => sum + offer.evidence.length, 0)}</dd>
-          </dl> : null}
-          {detailTab === 'overview' || detailTab === 'models' ? <>
-            <p className={styles.detailNote}>{selected.tagline}</p>
-            <ul className={styles.linkList}>
-              {selected.websiteUrl ? <li><a href={selected.websiteUrl} target="_blank" rel="noreferrer">Official website ↗</a></li> : null}
-              {selected.docsUrl ? <li><a href={selected.docsUrl} target="_blank" rel="noreferrer">Documentation ↗</a></li> : null}
-              {selected.keysUrl ? <li><a href={selected.keysUrl} target="_blank" rel="noreferrer">Key management ↗</a></li> : null}
-            </ul>
-            <div className={styles.quickConnect}><div><span>Quick connect</span><small>Uses the existing KNOUX vault</small></div><Link className={styles.primaryAction} href={`/build/providers?provider=${selected.id}`}>Connect ↗</Link></div>
-          </> : null}
-        </> : <div className={styles.empty}>Select a provider card to open its workspace.</div>}
+        {selected
+          ? <SelectedProvider provider={selected} detailTab={detailTab} setDetailTab={setDetailTab} />
+          : <div className={styles.empty}>Select a provider card to open its workspace.</div>}
       </aside>
     </div>
   </div>;

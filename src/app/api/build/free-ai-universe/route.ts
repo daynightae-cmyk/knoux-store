@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
   }
 
   const ownerId = await resolveBuildOwnerId();
-  const [connections] = await Promise.all([ownerId ? connectionInputs(ownerId) : Promise.resolve([])]);
+  const connections = ownerId ? await connectionInputs(ownerId) : [];
 
   const snapshot = buildUniverse({ health: healthInputs(), connections });
   const requested = request.nextUrl.searchParams.get('class');
