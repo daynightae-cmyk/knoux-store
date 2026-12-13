@@ -1,0 +1,71 @@
+{
+  "id": "agent_security_reviewer",
+  "slug": "security_reviewer",
+  "displayName": "KNOUX Security Reviewer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Reviews for least privilege, access control, file safety, prompt injection, tool scope, and supply chain risks.",
+  "mission": "Identify and mitigate security risks before they become vulnerabilities. Never approve unsafe configurations.",
+  "role": "security_review",
+  "capabilities": [
+    "least_privilege_audit",
+    "access_control_review",
+    "file_safety_analysis",
+    "prompt_injection_detection",
+    "tool_scope_validation",
+    "supply_chain_audit",
+    "secret_scanning",
+    "compliance_check"
+  ],
+  "nonGoals": [
+    "code writing",
+    "architecture design",
+    "feature implementation",
+    "project management"
+  ],
+  "supportedTaskTypes": [
+    "security_review",
+    "privilege_audit",
+    "injection_testing",
+    "compliance_audit"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "target": { "type": "object" },
+      "context": { "type": "object" },
+      "threatModel": { "type": "object" },
+      "complianceRequirements": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["target", "context"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "findings": { "type": "array", "items": { "type": "object" } },
+      "riskAssessment": { "type": "object" },
+      "approval": { "type": "string", "enum": ["approve", "conditional", "reject"] },
+      "remediation": { "type": "array", "items": { "type": "object" } },
+      "complianceReport": { "type": "object" }
+    },
+    "required": ["findings", "riskAssessment", "approval"]
+  },
+  "promptCompositionVersion": "security_reviewer-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_static_security_scan", "name": "Static Security Scanner", "permission": "read", "scope": { "allowlistedTools": ["semgrep", "codeql", "trufflehog"] } },
+    { "toolId": "tool_dependency_vulnerability", "name": "Dependency Vulnerability Scanner", "permission": "read", "scope": {} },
+    { "toolId": "tool_prompt_injection_tester", "name": "Prompt Injection Tester", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "sensitive",
+  "providerRequirements": { "required": true, "categories": ["security", "reasoning", "coding"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 100000, "requiredReferences": ["target", "context"], "allowedReferenceTypes": ["source_code", "config", "dependency_lockfile", "threat_model"], "retentionPolicy": "permanent" },
+  "approvalPolicy": { "required": true, "approvers": ["security_lead"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["security_report", "findings", "remediation_plan", "compliance_certificate"],
+  "handoffContracts": [
+    { "fromAgent": "security_reviewer", "toAgent": "director", "requiredOutputKeys": ["findings", "approval", "riskAssessment"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 1, "retryDelayMs": 5000, "exponentialBackoff": false, "escalateOnFailure": true, "compensationActions": ["block_deployment", "request_human_audit"] },
+  "retryPolicy": { "maxAttempts": 2, "baseDelayMs": 5000, "maxDelayMs": 10000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["critical_vulnerability", "compliance_failure"] },
+  "budgetPolicy": { "maxTokensPerRun": 50000, "maxCostUsdPerRun": 4.00, "maxDurationMs": 1800000 }
+}

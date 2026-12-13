@@ -1,0 +1,32 @@
+[
+  {
+    "id": "template-crm-workspace",
+    "slug": "crm-workspace",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX CRM Workspace template",
+    "alt": "A violet glass kanban of empty card outlines joined by a gold pipeline curve",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-crm-workspace.png",
+    "width": 900
+  },
+  {
+    "id": "template-documentation-studio",
+    "slug": "documentation-studio",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX Documentation Studio template",
+    "alt": "A violet glass reading surface of blank luminous text rules with a gold accent",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-documentation-studio.png",
+    "width": 900
+  },
+  {
+    "id": "template-ecommerce-starter",
+    "slug": "ecommerce-starter",
+    "group": "templates",
+    "purpose": "Cover artwork for the KNOUX E-commerce Starter template",
+    "alt": "A violet glass storefront grid of four empty product tiles above a dark gradient",
+    "usage": "template",
+    "source": "K:/Knoux Projects/KNOuX Store/tpl-ecommerce-starter.png",
+    "width": 900
+  }
+]

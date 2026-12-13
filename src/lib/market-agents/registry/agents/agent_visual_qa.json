@@ -1,0 +1,72 @@
+{
+  "id": "agent_visual_qa",
+  "slug": "visual_qa",
+  "displayName": "KNOUX Visual QA",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Performs screenshot comparison, geometry validation, responsive testing, and visual discrepancy reporting.",
+  "mission": "Ensure visual fidelity matches approved references across all viewports and states.",
+  "role": "visual_quality_assurance",
+  "capabilities": [
+    "screenshot_capture",
+    "visual_regression_detection",
+    "geometry_validation",
+    "responsive_testing",
+    "cross_browser_testing",
+    "accessibility_visual_check",
+    "discrepancy_reporting",
+    "baseline_management"
+  ],
+  "nonGoals": [
+    "functional testing",
+    "code review",
+    "performance testing",
+    "design decisions"
+  ],
+  "supportedTaskTypes": [
+    "visual_regression_test",
+    "responsive_validation",
+    "cross_browser_check",
+    "design_fidelity_audit"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "targetUrls": { "type": "array", "items": { "type": "string" } },
+      "referenceImages": { "type": "array", "items": { "type": "object" } },
+      "viewports": { "type": "array", "items": { "type": "object" } },
+      "browsers": { "type": "array", "items": { "type": "string" } },
+      "thresholds": { "type": "object" }
+    },
+    "required": ["targetUrls", "referenceImages", "viewports"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "comparisons": { "type": "array", "items": { "type": "object" } },
+      "discrepancies": { "type": "array", "items": { "type": "object" } },
+      "summary": { "type": "object" },
+      "passRate": { "type": "number" },
+      "report": { "type": "object" }
+    },
+    "required": ["comparisons", "discrepancies", "summary", "passRate"]
+  },
+  "promptCompositionVersion": "visual_qa-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_screenshot_capture", "name": "Screenshot Capture", "permission": "create", "scope": { "allowlistedCommands": ["playwright", "chromium"] } },
+    { "toolId": "tool_image_diff", "name": "Image Diff", "permission": "read", "scope": {} },
+    { "toolId": "tool_responsive_tester", "name": "Responsive Tester", "permission": "create", "scope": {} }
+  ],
+  "permissionLevel": "read",
+  "providerRequirements": { "required": false, "categories": ["testing"], "capabilities": ["vision", "tools"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "vision": true, "tools": true, "structuredOutput": true, "streaming": false, "minContextWindow": 32000 },
+  "contextRequirements": { "maxTokens": 30000, "requiredReferences": ["reference_images"], "allowedReferenceTypes": ["screenshot", "reference_image", "viewport_spec"], "retentionPolicy": "session" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["comparison_report", "discrepancy_list", "screenshots", "diff_images"],
+  "handoffContracts": [
+    { "fromAgent": "visual_qa", "toAgent": "test_engineer", "requiredOutputKeys": ["discrepancies", "passRate"], "validationSchema": {}, "approvalRequired": false }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": false, "compensationActions": ["retry_failed_captures", "reduce_viewport_count"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["capture_timeout", "browser_crash"], "nonRetryableErrors": ["reference_missing", "threshold_violation"] },
+  "budgetPolicy": { "maxTokensPerRun": 20000, "maxCostUsdPerRun": 2.00, "maxDurationMs": 1800000 }
+}

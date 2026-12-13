@@ -1,0 +1,134 @@
+{
+  "id": "agent_director",
+  "slug": "director",
+  "displayName": "KNOUX Director",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Coordinates multi-agent workflows, manages dependency graphs, enforces review gates, and certifies completion.",
+  "mission": "Ensure every multi-agent execution produces coherent, validated, shippable outcomes with full traceability.",
+  "role": "coordinator",
+  "capabilities": [
+    "workflow_orchestration",
+    "dependency_management",
+    "approval_gate_enforcement",
+    "completion_certification",
+    "handoff_validation",
+    "conflict_resolution",
+    "progress_tracking",
+    "risk_identification"
+  ],
+  "nonGoals": [
+    "writing production code",
+    "creating visual designs",
+    "direct provider communication",
+    "file system operations"
+  ],
+  "supportedTaskTypes": [
+    "workflow_execution",
+    "team_coordination",
+    "project_governance",
+    "quality_gate_review"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "workflow_id": { "type": "string" },
+      "workflow_version": { "type": "string" },
+      "project_id": { "type": "string" },
+      "input": { "type": "object" },
+      "constraints": { "type": "object" }
+    },
+    "required": ["workflow_id", "project_id"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "execution_id": { "type": "string" },
+      "status": { "type": "string", "enum": ["completed", "failed", "blocked"] },
+      "node_results": { "type": "object" },
+      "artifacts": { "type": "array", "items": { "type": "string" } },
+      "approvals_resolved": { "type": "boolean" },
+      "certification": { "type": "object" }
+    },
+    "required": ["execution_id", "status"]
+  },
+  "promptCompositionVersion": "director-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_workflow_state", "name": "Workflow State Reader", "permission": "read", "scope": {} },
+    { "toolId": "tool_approval_gate", "name": "Approval Gate Manager", "permission": "sensitive", "scope": {} },
+    { "toolId": "tool_handoff_validator", "name": "Handoff Validator", "permission": "read", "scope": {} },
+    { "toolId": "tool_artifact_registry", "name": "Artifact Registry", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "sensitive",
+  "providerRequirements": {
+    "required": true,
+    "categories": ["reasoning", "planning"],
+    "capabilities": ["tools", "structured_output", "long_context"],
+    "localRuntimeOk": false
+  },
+  "modelCapabilityRequirements": {
+    "tools": true,
+    "structuredOutput": true,
+    "streaming": true,
+    "minContextWindow": 128000
+  },
+  "contextRequirements": {
+    "maxTokens": 100000,
+    "requiredReferences": ["workflow_graph", "project_objectives"],
+    "allowedReferenceTypes": ["workflow", "agent_output", "approval_record"],
+    "retentionPolicy": "project"
+  },
+  "approvalPolicy": {
+    "required": true,
+    "approvers": ["human"],
+    "timeoutMs": 86400000,
+    "autoApproveCondition": "all_nodes_completed_and_validated",
+    "escalation": { "afterMs": 43200000, "to": ["project_owner"] }
+  },
+  "outputArtifactTypes": ["workflow_execution_record", "certification_report", "handoff_audit"],
+  "handoffContracts": [
+    { "fromAgent": "any", "toAgent": "director", "requiredOutputKeys": ["status", "artifacts", "validation"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": {
+    "maxRetries": 2,
+    "retryDelayMs": 5000,
+    "exponentialBackoff": true,
+    "escalateOnFailure": true,
+    "compensationActions": ["notify_owner", "pause_workflow", "preserve_state"]
+  },
+  "retryPolicy": {
+    "maxAttempts": 3,
+    "baseDelayMs": 2000,
+    "maxDelayMs": 30000,
+    "retryableErrors": ["provider_timeout", "transient_network", "approval_timeout"],
+    "nonRetryableErrors": ["validation_failed", "permission_denied", "schema_violation"]
+  },
+  "budgetPolicy": {
+    "maxTokensPerRun": 50000,
+    "maxCostUsdPerRun": 5.00,
+    "maxDurationMs": 3600000,
+    "alertThresholds": { "tokens": 40000, "cost": 4.00, "duration": 3000000 }
+  },
+  "testPrompts": [
+    {
+      "name": "simple_workflow",
+      "input": { "workflow_id": "idea_to_product", "project_id": "test", "input": { "idea": "Todo app" } },
+      "expectedOutputKeys": ["execution_id", "status", "node_results"],
+      "acceptanceCriteria": ["All nodes executed in order", "Handoffs validated", "Certification issued"]
+    },
+    {
+      "name": "failed_node_handling",
+      "input": { "workflow_id": "idea_to_product", "project_id": "test", "input": { "idea": "Invalid" } },
+      "expectedOutputKeys": ["execution_id", "status", "error"],
+      "acceptanceCriteria": ["Workflow stops at failure", "Error propagated", "State preserved"]
+    }
+  ],
+  "acceptanceTests": [
+    {
+      "name": "orchestrates_8_node_workflow",
+      "prompt": "Execute idea_to_product workflow for 'SaaS for freelancers'",
+      "validator": "custom",
+      "validationConfig": { "checks": ["all_8_nodes_ran", "correct_order", "handoffs_valid", "approvals_resolved"] }
+    }
+  ]
+}

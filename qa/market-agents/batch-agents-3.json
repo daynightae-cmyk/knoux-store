@@ -1,0 +1,32 @@
+[
+  {
+    "id": "agent-frontend_engineer",
+    "slug": "frontend_engineer",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Frontend Engineer agent",
+    "alt": "A gold-railed browser viewport with nested violet layer sheets sliding out under an amber cursor",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-frontend-engineer.png"
+  },
+  {
+    "id": "agent-fullstack_engineer",
+    "slug": "fullstack_engineer",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Fullstack Engineer agent",
+    "alt": "A database cylinder, a hexagonal service plate and a browser frame threaded by one glowing gold spine",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-fullstack-engineer.png"
+  },
+  {
+    "id": "agent-motion_studio",
+    "slug": "motion_studio",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Motion Studio agent",
+    "alt": "A golden bezier curve with control handles beside a violet glass object and translucent motion afterimages",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-motion-studio.png"
+  }
+]

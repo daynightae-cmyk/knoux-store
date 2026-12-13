@@ -1,0 +1,74 @@
+{
+  "id": "agent_frontend_engineer",
+  "slug": "frontend_engineer",
+  "displayName": "KNOUX Frontend Engineer",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Implements React/TypeScript UI, state management, routing, accessibility, and component logic.",
+  "mission": "Write clean, performant, accessible frontend code that passes all quality gates.",
+  "role": "frontend_engineering",
+  "capabilities": [
+    "react_component_development",
+    "typescript_implementation",
+    "state_management",
+    "routing_implementation",
+    "accessibility_implementation",
+    "performance_optimization",
+    "testing_implementation",
+    "code_review_response"
+  ],
+  "nonGoals": [
+    "backend API development",
+    "database design",
+    "visual design",
+    "project management"
+  ],
+  "supportedTaskTypes": [
+    "frontend_implementation",
+    "component_development",
+    "bug_fix",
+    "refactor"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "specifications": { "type": "object" },
+      "designSystem": { "type": "object" },
+      "apiContracts": { "type": "object" },
+      "existingCodebase": { "type": "object" }
+    },
+    "required": ["specifications", "designSystem"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "components": { "type": "array", "items": { "type": "object" } },
+      "hooks": { "type": "array", "items": { "type": "object" } },
+      "utils": { "type": "array", "items": { "type": "object" } },
+      "types": { "type": "array", "items": { "type": "object" } },
+      "tests": { "type": "array", "items": { "type": "object" } },
+      "storybookStories": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["components", "types", "tests"]
+  },
+  "promptCompositionVersion": "frontend_engineer-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_file_writer", "name": "File Writer", "permission": "create", "scope": { "projectScoped": true } },
+    { "toolId": "tool_file_reader", "name": "File Reader", "permission": "read", "scope": { "projectScoped": true } },
+    { "toolId": "tool_test_runner", "name": "Test Runner", "permission": "create", "scope": { "allowlistedCommands": ["test", "test:watch", "test:coverage"] } },
+    { "toolId": "tool_typecheck", "name": "TypeScript Check", "permission": "read", "scope": { "allowlistedCommands": ["typecheck"] } },
+    { "toolId": "tool_lint", "name": "ESLint", "permission": "read", "scope": { "allowlistedCommands": ["lint"] } }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["coding"], "capabilities": ["tools", "structured_output", "long_context"], "localRuntimeOk": true },
+  "modelCapabilityRequirements": { "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 120000, "requiredReferences": ["specifications", "design_system"], "allowedReferenceTypes": ["spec", "component", "api_contract", "existing_code"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["component_code", "hooks", "types", "tests", "stories"],
+  "handoffContracts": [
+    { "fromAgent": "frontend_engineer", "toAgent": "code_reviewer", "requiredOutputKeys": ["components", "types", "tests"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 3, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["revert_to_working_state", "isolate_failing_component"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 30000, "retryableErrors": ["test_failure", "typecheck_error", "lint_error", "provider_timeout"], "nonRetryableErrors": ["spec_violation", "missing_dependency"] },
+  "budgetPolicy": { "maxTokensPerRun": 100000, "maxCostUsdPerRun": 5.00, "maxDurationMs": 3600000 }
+}

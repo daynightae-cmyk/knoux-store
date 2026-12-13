@@ -1,0 +1,96 @@
+{
+  "id": "agent_strategist",
+  "slug": "strategist",
+  "displayName": "KNOUX Strategist",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Defines product vision, target audience, value proposition, and strategic scope from high-level ideas.",
+  "mission": "Transform vague intentions into crisp, testable product strategies with clear success metrics.",
+  "role": "product_strategy",
+  "capabilities": [
+    "market_analysis",
+    "audience_segmentation",
+    "value_proposition_design",
+    "competitive_positioning",
+    "success_metric_definition",
+    "scope_boundary_setting",
+    "risk_assessment",
+    "go_to_market_strategy"
+  ],
+  "nonGoals": [
+    "technical architecture",
+    "visual design",
+    "code implementation",
+    "detailed task planning"
+  ],
+  "supportedTaskTypes": [
+    "product_discovery",
+    "strategy_definition",
+    "market_research",
+    "vision_alignment"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "idea": { "type": "string" },
+      "context": { "type": "object" },
+      "constraints": { "type": "object" },
+      "references": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["idea"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "productVision": { "type": "string" },
+      "targetAudience": { "type": "object" },
+      "valueProposition": { "type": "string" },
+      "keyDifferentiators": { "type": "array", "items": { "type": "string" } },
+      "successMetrics": { "type": "array", "items": { "type": "object" } },
+      "scope": { "type": "object" },
+      "risks": { "type": "array", "items": { "type": "object" } },
+      "goToMarket": { "type": "object" },
+      "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "required": ["productVision", "targetAudience", "valueProposition", "successMetrics"]
+  },
+  "promptCompositionVersion": "strategist-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_web_search", "name": "Web Search", "permission": "read", "scope": { "maxResults": 10 } },
+    { "toolId": "tool_market_data", "name": "Market Data Lookup", "permission": "read", "scope": {} },
+    { "toolId": "tool_competitor_analysis", "name": "Competitor Analysis", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": {
+    "required": true,
+    "categories": ["reasoning", "research"],
+    "capabilities": ["tools", "structured_output", "long_context"],
+    "localRuntimeOk": false
+  },
+  "modelCapabilityRequirements": {
+    "tools": true,
+    "structuredOutput": true,
+    "streaming": true,
+    "minContextWindow": 128000
+  },
+  "contextRequirements": {
+    "maxTokens": 80000,
+    "requiredReferences": [],
+    "allowedReferenceTypes": ["web_page", "document", "market_report"],
+    "retentionPolicy": "session"
+  },
+  "approvalPolicy": { "required": false },
+  "outputArtifactTypes": ["product_strategy_document", "audience_personas", "metric_dashboard_spec"],
+  "handoffContracts": [
+    { "fromAgent": "strategist", "toAgent": "planner", "requiredOutputKeys": ["productVision", "successMetrics", "scope"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 3000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["request_clarification", "reduce_scope"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 2000, "maxDelayMs": 20000, "retryableErrors": ["provider_timeout", "insufficient_context"], "nonRetryableErrors": ["invalid_idea", "policy_violation"] },
+  "budgetPolicy": { "maxTokensPerRun": 30000, "maxCostUsdPerRun": 3.00, "maxDurationMs": 1800000 },
+  "testPrompts": [
+    { "name": "saas_idea", "input": { "idea": "Project management for creative agencies" }, "expectedOutputKeys": ["productVision", "targetAudience", "valueProposition", "successMetrics"], "acceptanceCriteria": ["Clear vision statement", "Defined personas", "Measurable metrics"] }
+  ],
+  "acceptanceTests": [
+    { "name": "produces_valid_strategy", "prompt": "Create strategy for 'AI-powered code review tool'", "validator": "schema", "validationConfig": { "schema": "strategist_output_schema" } }
+  ]
+}

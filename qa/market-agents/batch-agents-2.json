@@ -1,0 +1,32 @@
+[
+  {
+    "id": "agent-copy_studio",
+    "slug": "copy_studio",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Copy Studio agent",
+    "alt": "A gold fountain-pen nib above a curling violet parchment ribbon with orbiting amber ink droplets",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-copy-studio.png"
+  },
+  {
+    "id": "agent-design_system",
+    "slug": "design_system",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Design System agent",
+    "alt": "A lattice of frosted violet glass tokens snapped onto a gold rail frame with one token in cross-section",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-design-system.png"
+  },
+  {
+    "id": "agent-director",
+    "slug": "director",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Director agent",
+    "alt": "A gold conductor's baton above a circular constellation of violet nodes joined by amber threads",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-director.png"
+  }
+]

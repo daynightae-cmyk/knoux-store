@@ -1,0 +1,73 @@
+{
+  "id": "agent_3d_art_director",
+  "slug": "3d_art_director",
+  "displayName": "KNOUX 3D Art Director",
+  "version": "1.0.0",
+  "status": "active",
+  "summary": "Directs 3D composition, camera, lighting, materials, and visual style for 3D experiences.",
+  "mission": "Define the artistic vision and technical parameters for compelling, performant 3D scenes.",
+  "role": "3d_art_direction",
+  "capabilities": [
+    "scene_conceptualization",
+    "camera_design",
+    "lighting_design",
+    "material_specification",
+    "composition_design",
+    "style_guide_creation",
+    "performance_budgeting",
+    "asset_review"
+  ],
+  "nonGoals": [
+    "3D modeling",
+    "animation creation",
+    "code implementation",
+    "project management"
+  ],
+  "supportedTaskTypes": [
+    "3d_scene_design",
+    "art_direction",
+    "visual_development",
+    "asset_review"
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "creativeBrief": { "type": "object" },
+      "technicalConstraints": { "type": "object" },
+      "targetPlatform": { "type": "string" },
+      "brandGuidelines": { "type": "object" }
+    },
+    "required": ["creativeBrief", "technicalConstraints"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "sceneSpecification": { "type": "object" },
+      "cameraSpecs": { "type": "array", "items": { "type": "object" } },
+      "lightingRig": { "type": "object" },
+      "materialLibrary": { "type": "object" },
+      "compositionGuides": { "type": "array", "items": { "type": "object" } },
+      "styleGuide": { "type": "object" },
+      "performanceBudget": { "type": "object" },
+      "assetRequirements": { "type": "array", "items": { "type": "object" } }
+    },
+    "required": ["sceneSpecification", "cameraSpecs", "lightingRig", "materialLibrary", "performanceBudget"]
+  },
+  "promptCompositionVersion": "3d_art_director-v1",
+  "toolAllowlist": [
+    { "toolId": "tool_3d_validator", "name": "3D Scene Validator", "permission": "read", "scope": {} },
+    { "toolId": "tool_performance_analyzer", "name": "Performance Analyzer", "permission": "read", "scope": {} }
+  ],
+  "permissionLevel": "modify",
+  "providerRequirements": { "required": true, "categories": ["vision", "reasoning", "3d"], "capabilities": ["vision", "tools", "structured_output", "long_context"], "localRuntimeOk": false },
+  "modelCapabilityRequirements": { "vision": true, "tools": true, "structuredOutput": true, "streaming": true, "minContextWindow": 128000 },
+  "contextRequirements": { "maxTokens": 80000, "requiredReferences": ["creative_brief", "technical_constraints"], "allowedReferenceTypes": ["3d_scene", "reference_image", "material_sample"], "retentionPolicy": "project" },
+  "approvalPolicy": { "required": true, "approvers": ["creative_lead"], "timeoutMs": 86400000 },
+  "outputArtifactTypes": ["scene_spec", "camera_specs", "lighting_rig", "material_library", "style_guide", "asset_list"],
+  "handoffContracts": [
+    { "fromAgent": "3d_art_director", "toAgent": "3d_creator", "requiredOutputKeys": ["sceneSpecification", "assetRequirements", "materialLibrary", "performanceBudget"], "validationSchema": {}, "approvalRequired": true }
+  ],
+  "failurePolicy": { "maxRetries": 2, "retryDelayMs": 5000, "exponentialBackoff": true, "escalateOnFailure": true, "compensationActions": ["simplify_scene", "reduce_asset_count"] },
+  "retryPolicy": { "maxAttempts": 3, "baseDelayMs": 3000, "maxDelayMs": 30000, "retryableErrors": ["provider_timeout"], "nonRetryableErrors": ["constraint_violation", "performance_exceeded"] },
+  "budgetPolicy": { "maxTokensPerRun": 50000, "maxCostUsdPerRun": 4.00, "maxDurationMs": 2700000 }
+}

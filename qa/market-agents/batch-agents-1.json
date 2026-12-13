@@ -1,0 +1,52 @@
+[
+  {
+    "id": "agent-3d_art_director",
+    "slug": "3d_art_director",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX 3D Art Director agent",
+    "alt": "A gold director's viewfinder framing a sculpted violet bust with a camera path arcing behind it",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-3d-art-director.png"
+  },
+  {
+    "id": "agent-3d_creator",
+    "slug": "3d_creator",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX 3D Creator agent",
+    "alt": "A violet crystal mid-transformation inside a gold wireframe bounding box with vertex handles",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-3d-creator-2.png"
+  },
+  {
+    "id": "agent-architect",
+    "slug": "architect",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Architect agent",
+    "alt": "Three stacked violet glass floor plates joined by gold structural ribs over a blueprint grid",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-architect.png"
+  },
+  {
+    "id": "agent-brand_director",
+    "slug": "brand_director",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Brand Director agent",
+    "alt": "A gold signet ring pressed into deep violet wax beside fanned matte swatch chips",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-brand-director.png"
+  },
+  {
+    "id": "agent-code_reviewer",
+    "slug": "code_reviewer",
+    "group": "agents",
+    "purpose": "Card artwork for the KNOUX Code Reviewer agent",
+    "alt": "A gold-rimmed lens hovering over stacked translucent code planes with amber highlights",
+    "usage": "agent",
+    "width": 900,
+    "source": "K:/Knoux Projects/KNOuX Store/agent-code-reviewer.png"
+  }
+]

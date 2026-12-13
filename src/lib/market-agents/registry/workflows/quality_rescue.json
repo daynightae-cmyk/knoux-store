@@ -1,0 +1,66 @@
+{
+  "id": "quality_rescue",
+  "slug": "quality-rescue",
+  "name": "QUALITY RESCUE",
+  "version": "1.0.0",
+  "description": "Diagnose and remediate quality issues in an existing codebase.",
+  "graph": {
+    "nodes": [
+      { "id": "code_reviewer", "agentId": "agent_code_reviewer", "agentVersion": "1.0.0", "name": "Code Review", "description": "Static analysis, security scan, dependency audit", "inputMapping": {}, "outputMapping": { "findings": "findings", "blockingIssues": "criticalPaths", "suggestions": "testFocus" }, "dependsOn": [], "approvalRequired": false },
+      { "id": "visual_qa", "agentId": "agent_visual_qa", "agentVersion": "1.0.0", "name": "Visual QA", "description": "Screenshot comparison, responsive testing, discrepancy reporting", "inputMapping": { "riskAreas": "findings", "criticalPaths": "blockingIssues", "testFocus": "suggestions" }, "outputMapping": { "discrepancies": "discrepancies", "passRate": "passRate" }, "dependsOn": ["code_reviewer"], "approvalRequired": false },
+      { "id": "security_reviewer", "agentId": "agent_security_reviewer", "agentVersion": "1.0.0", "name": "Security Review", "description": "Review for vulnerabilities, compliance, least privilege", "inputMapping": { "visualRisks": "discrepancies", "qualityBaseline": "passRate" }, "outputMapping": { "findings": "securityTests", "remediation": "testCases", "complianceReport": "complianceTests" }, "dependsOn": ["visual_qa"], "approvalRequired": true, "approvalPolicy": { "required": true, "approvers": ["security_lead"], "timeoutMs": 86400000 } },
+      { "id": "test_engineer", "agentId": "agent_test_engineer", "agentVersion": "1.0.0", "name": "Test Engineering", "description": "Design and implement test suite, CI config", "inputMapping": { "securityTests": "findings", "securityGate": "approval", "testFocus": "remediation" }, "outputMapping": { "testPlan": "testPlan", "unitTests": "unitTests", "integrationTests": "integrationTests", "e2eTests": "e2eTests", "ciConfig": "ciConfig" }, "dependsOn": ["security_reviewer"], "approvalRequired": false },
+      { "id": "planner", "agentId": "agent_planner", "agentVersion": "1.0.0", "name": "Remediation Planning", "description": "Create remediation plan with tasks, estimates, dependencies", "inputMapping": { "remediationTasks": "testPlan", "milestones": "coverageTargets", "dependencies": "riskAreas" }, "outputMapping": { "tasks": "tasks", "milestones": "milestones", "dependencies": "dependencies", "effortEstimates": "effortEstimates" }, "dependsOn": ["test_engineer"], "approvalRequired": false }
+    ],
+    "edges": [
+      { "from": "code_reviewer", "to": "visual_qa", "handoffMapping": { "findings": "riskAreas", "blockingIssues": "criticalPaths", "suggestions": "testFocus" } },
+      { "from": "visual_qa", "to": "security_reviewer", "handoffMapping": { "discrepancies": "visualRisks", "passRate": "qualityBaseline" } },
+      { "from": "security_reviewer", "to": "test_engineer", "handoffMapping": { "findings": "securityTests", "remediation": "testCases", "complianceReport": "complianceTests" } },
+      { "from": "test_engineer", "to": "planner", "handoffMapping": { "testPlan": "remediationTasks", "coverageTargets": "milestones", "riskAreas": "dependencies" } }
+    ]
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "codebase": { "type": "object" },
+      "riskAreas": { "type": "array", "items": { "type": "string" } },
+      "existingTests": { "type": "object" }
+    },
+    "required": ["codebase"]
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "codeReview": { "type": "object" },
+      "qaReport": { "type": "object" },
+      "securityReport": { "type": "object" },
+      "testPlan": { "type": "object" },
+      "remediationPlan": { "type": "object" }
+    },
+    "required": ["codeReview", "qaReport", "securityReport", "testPlan", "remediationPlan"]
+  },
+  "sharedContextSchema": {
+    "type": "object",
+    "properties": {
+      "codebase": { "type": "object" },
+      "riskAreas": { "type": "array", "items": { "type": "string" } },
+      "existingTests": { "type": "object" }
+    }
+  },
+  "validationStatus": "valid",
+  "concurrencyLimit": 1,
+  "timeoutMs": 2700000,
+  "completionCriteria": {
+    "requiredNodes": ["code_reviewer", "visual_qa", "security_reviewer", "test_engineer", "planner"],
+    "requiredArtifacts": ["code_review", "qa_report", "security_report", "test_plan", "remediation_plan"],
+    "allApprovalsResolved": true,
+    "noFailedNodes": true
+  },
+  "artifactRequirements": [
+    { "nodeId": "code_reviewer", "artifactType": "review_report", "required": true },
+    { "nodeId": "visual_qa", "artifactType": "qa_report", "required": true },
+    { "nodeId": "security_reviewer", "artifactType": "security_report", "required": true },
+    { "nodeId": "test_engineer", "artifactType": "test_plan", "required": true },
+    { "nodeId": "planner", "artifactType": "remediation_plan", "required": true }
+  ]
+}
