@@ -21,6 +21,10 @@ qa-*.png
 # Preserve the supplied design originals; generated browser evidence stays local.
 !/references/build V3/*.png
 !/references/nsis/originals/*.png
+# Preserve the five owner-approved FREE AI UNIVERSE references: the manifest
+# records their SHA-256, and the docs build against them, so they belong in Git
+# rather than only in one worktree.
+!/docs/free-ai-universe/references/*.png
 /references/build V3/qa/
 
 # Accidental nested checkout of this same repository. It carries its own .git,
