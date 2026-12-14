@@ -742,7 +742,7 @@
   background: #fbbf24;
   box-shadow: 0 0 8px #fbbf24;
 }
-.compose { margin: 12px 0 10px; gap: 6px; }
+.compose { margin: 8px 0 6px; gap: 5px; }
 .compose label { font-size: 11px; color: #d7c7e6; }
 .compose textarea,
 .compose select {
@@ -753,7 +753,7 @@
     #0c0815;
   box-shadow: inset 0 2px 12px #00000059, inset 0 0 0 1px #ffffff05;
 }
-.compose textarea { min-height: 66px; height: 74px; padding: 9px 11px; line-height: 1.5; resize: vertical; }
+.compose textarea { min-height: 66px; height: 68px; padding: 8px 10px; line-height: 1.5; resize: vertical; }
 .compose textarea::placeholder { color: #9e8cb3; }
 .composeActions { gap: 8px; }
 .composeActions label { font: 9px var(--font-mono, monospace); letter-spacing: .12em; text-transform: uppercase; color: #c9b4df; }
@@ -791,9 +791,12 @@
 }
 .examples button {
   flex: none;
+  display: inline-flex;
+  align-items: center;
   max-width: 232px;
-  min-height: 26px;
-  padding: 4px 9px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
   overflow: hidden;
   border: 1px solid #a782c34d;
   border-radius: 999px;

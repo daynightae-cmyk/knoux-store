@@ -249,7 +249,7 @@ export function GenerationMonitor({
             </select>
           </label>
           {planning ? <button type="button" className={styles.cancelButton} onClick={onCancel}>{t('Cancel planning', 'إلغاء التخطيط')}</button> : null}
-          <button type="submit" className="bo-chip" disabled={!draft.trim() || planning}>{t('Generate engineering plan', 'أنشئ خطة هندسية')}</button>
+          <button type="submit" className="bo-chip" aria-label={t('Generate engineering plan', 'أنشئ خطة هندسية')} disabled={!draft.trim() || planning}>{t('Generate engineering plan', 'أنشئ خطة هندسية')}</button>
         </div>
       </form>
 
