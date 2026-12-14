@@ -40,6 +40,7 @@ export function ComposerModelPicker({
 }: Props) {
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState<'top' | 'bottom'>('top');
+  const [room, setRoom] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [providerFilter, setProviderFilter] = useState('');
   const [active, setActive] = useState(0);
@@ -111,7 +112,16 @@ export function ComposerModelPicker({
   const toggle = () => {
     if (!open) {
       const rect = trigger.current?.getBoundingClientRect();
-      if (rect) setPlacement(window.innerHeight - rect.bottom > rect.top ? 'bottom' : 'top');
+      if (rect) {
+        const next = window.innerHeight - rect.bottom > rect.top ? 'bottom' : 'top';
+        setPlacement(next);
+        // Cap the sheet to the room actually left on the chosen side. A 70dvh
+        // sheet opened upwards on a 320x800 phone started 34px above the
+        // viewport; the cap is the smaller of the design ceiling and that room.
+        const available = (next === 'bottom' ? window.innerHeight - rect.bottom : rect.top) - 16;
+        const factor = window.matchMedia('(max-width: 640px)').matches ? 0.7 : 0.72;
+        setRoom(Math.max(180, Math.min(620, Math.floor(window.innerHeight * factor), Math.floor(available))));
+      }
     }
     setOpen((value) => !value);
   };
@@ -139,7 +149,7 @@ export function ComposerModelPicker({
       {error && !loading && <p className={styles.note}>{error}</p>}
 
       {open ? (
-        <div className={styles.composerPickerPopover} id={`${id}-popover`} role="dialog" aria-label="Choose model">
+        <div className={styles.composerPickerPopover} id={`${id}-popover`} role="dialog" aria-label="Choose model" style={room ? { maxHeight: room } : undefined}>
           <div className={styles.composerPickerSection}>
             <button
               type="button"
