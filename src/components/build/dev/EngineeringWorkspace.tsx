@@ -12,7 +12,7 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import type { EngineeringSession } from '@/lib/build/engineering-plan';
 import { planPrompt } from '@/lib/build/engineering-plan';
@@ -21,6 +21,9 @@ import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { createGenerationRequestLock, generateEngineeringProposal } from './DevWorkspaceHome';
 import { currentWorkspaceVerificationChecks } from './verification-results';
+import { IntelligenceStrip } from '../generator/IntelligenceStrip';
+import { KFluxFrame } from '../surfaces/KFluxFrame';
+import { ProjectLauncher } from './ProjectLauncher';
 import styles from './engineering-workspace.module.css';
 
 const PreviewSurface = dynamic(() => import('../surfaces/PreviewSurface').then((module) => module.PreviewSurface));
@@ -88,11 +91,24 @@ export function EngineeringWorkspace({
   const [runnerNote, setRunnerNote] = useState<string | null>(null);
   const [leftTab, setLeftTab] = useState<LeftTab>('preview');
   const [resultTab, setResultTab] = useState<'result' | 'diff' | 'output'>('result');
+  const [showContext, setShowContext] = useState(false);
+  const [launcherOpen, setLauncherOpen] = useState(false);
+  const [previewShare, setPreviewShare] = useState(50);
+  const [mobileZone, setMobileZone] = useState<'preview' | 'engine'>('preview');
   const previewBody = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLFormElement>(null);
+  const activityRef = useRef<HTMLDivElement>(null);
+  const followOutput = useRef(true);
+  const [followLatest, setFollowLatest] = useState(true);
 
   const stage = state.engineering.stage;
   const planning = IN_FLIGHT_STAGES.has(stage);
   const plan = state.engineering.plan;
+  useEffect(() => {
+    const node = activityRef.current;
+    if (node && followOutput.current) node.scrollTop = node.scrollHeight;
+  }, [state.engineering.streamText, planning]);
   const host = context?.host ?? null;
 
   useEffect(() => {
@@ -130,11 +146,6 @@ export function EngineeringWorkspace({
 
   const provider = state.ai.providers.find((candidate) => candidate.id === state.ai.providerId) ?? null;
   const resolved = provider ? resolveExecutionMode({ mode: state.ai.executionMode, providerId: provider.id, models: provider.models }) : null;
-  const models = useMemo(
-    () => intelligence.models.filter((model) => !state.ai.providerId || model.providerId === state.ai.providerId),
-    [intelligence.models, state.ai.providerId],
-  );
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const requirement = prompt.trim();
@@ -172,6 +183,18 @@ export function EngineeringWorkspace({
   }
 
   const cancel = useCallback(() => { requests.current.cancel(); setStartedAt(null); }, []);
+
+  const resizeFromPointer = useCallback((clientX: number) => {
+    const bounds = gridRef.current?.getBoundingClientRect();
+    if (!bounds || bounds.width < 1) return;
+    const next = ((clientX - bounds.left) / bounds.width) * 100;
+    setPreviewShare(Math.min(68, Math.max(32, next)));
+  }, []);
+
+  function beginResize(event: ReactPointerEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
 
   async function runTask(task: 'lint' | 'typecheck' | 'test' | 'build') {
     if (!activeRunner.enabled || running) return;
@@ -252,7 +275,12 @@ export function EngineeringWorkspace({
           <StageIcon kind="check" />
           <div><strong>{state.git?.available ? (synced ? 'SYNCED' : `AHEAD ${state.git.ahead ?? '?'} / BEHIND ${state.git.behind ?? '?'}`) : 'GIT UNREAD'}</strong><small>{state.environment.fetchedAt ? `Measured ${state.environment.fetchedAt.slice(11, 19)}` : 'Not measured'}</small></div>
         </div>
+        <button type="button" className={styles.projectLauncher} onClick={() => setLauncherOpen(true)}>Open / Import project</button>
         <span className={styles.runtimeClock}>{startedAt === null ? 'NO ACTIVE REQUEST' : `RUNTIME ${clock}`}</span>
+        <div className={styles.mobileZoneTabs} role="group" aria-label="Workspace panel">
+          <button type="button" aria-pressed={mobileZone === 'preview'} onClick={() => setMobileZone('preview')}>Preview</button>
+          <button type="button" aria-pressed={mobileZone === 'engine'} onClick={() => setMobileZone('engine')}>Generation</button>
+        </div>
       </header>
 
       <ol className={styles.pipeline} aria-label="Engineering pipeline">
@@ -265,7 +293,12 @@ export function EngineeringWorkspace({
         ))}
       </ol>
 
-      <div className={styles.grid}>
+      <div
+        className={styles.grid}
+        ref={gridRef}
+        data-mobile-zone={mobileZone}
+        style={{ '--preview-share': `${previewShare}fr`, '--engine-share': `${100 - previewShare}fr` } as CSSProperties}
+      >
         <section className={styles.preview} aria-label="Live preview">
           <div className={styles.panelTabs} role="tablist" aria-label="Preview workspace views">
             {LEFT_TABS.map((tab) => (
@@ -293,19 +326,21 @@ export function EngineeringWorkspace({
                 </span>
               </div>
               <div className={styles.previewBody} ref={previewBody}>
-                {previewUrl ? (
-                  <PreviewSurface />
-                ) : (
-                  <div className={styles.noRuntime}>
-                    <div className={styles.sigil} aria-hidden="true"><i /><i /><b /></div>
-                    <strong>No preview runtime measured</strong>
-                    <p>{state.runtime.blocker ?? 'This deployment reports no runtime URL for the preview field.'}</p>
-                    <div className={styles.noRuntimeActions}>
-                      <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>
-                      <Link href="/build/terminal">Open terminal surface ↗</Link>
+                <KFluxFrame state={planning ? 'generating' : previewUrl ? 'connected' : 'idle'}>
+                  {previewUrl ? (
+                    <PreviewSurface />
+                  ) : (
+                    <div className={styles.noRuntime}>
+                      <div className={styles.sigil} aria-hidden="true"><i /><i /><b /></div>
+                      <strong>No preview runtime measured</strong>
+                      <p>{state.runtime.blocker ?? 'This deployment reports no runtime URL for the preview field.'}</p>
+                      <div className={styles.noRuntimeActions}>
+                        <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>
+                        <button type="button" onClick={() => setLauncherOpen(true)}>Open / Import project</button>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </KFluxFrame>
               </div>
             </>
           ) : (
@@ -328,81 +363,69 @@ export function EngineeringWorkspace({
           )}
         </section>
 
+        <button
+          type="button"
+          className={styles.splitDivider}
+          role="separator"
+          aria-label="Resize Preview and Generation Engine"
+          aria-orientation="vertical"
+          aria-valuenow={Math.round(previewShare)}
+          aria-valuemin={32}
+          aria-valuemax={68}
+          onPointerDown={beginResize}
+          onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) resizeFromPointer(event.clientX); }}
+          onPointerUp={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); }}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft') { event.preventDefault(); setPreviewShare((value) => Math.max(32, value - 5)); }
+            if (event.key === 'ArrowRight') { event.preventDefault(); setPreviewShare((value) => Math.min(68, value + 5)); }
+          }}
+        ><span aria-hidden="true" /></button>
+
         <section className={styles.console} aria-label="AI engineering console">
           <div className={styles.panelTabs} role="tablist" aria-label="Console views">
-            <Link role="tab" aria-selected={area === 'console'} href="/build/engineering?area=console"><StageIcon kind="code" />AI Engineering Console</Link>
-            <Link role="tab" aria-selected={area === 'workspace'} href="/build/engineering?area=workspace">Code Assistant</Link>
-            <Link role="tab" aria-selected={area === 'agents'} href="/build/engineering?area=agents">Agent Builder</Link>
+            <Link role="tab" aria-selected={!showContext && area === 'console'} href="/build/engineering?area=console" onClick={() => setShowContext(false)}><StageIcon kind="code" />Generation Engine</Link>
+            <Link role="tab" aria-selected={!showContext && area === 'workspace'} href="/build/engineering?area=workspace" onClick={() => setShowContext(false)}>Code Assistant</Link>
+            <Link role="tab" aria-selected={!showContext && area === 'agents'} href="/build/engineering?area=agents" onClick={() => setShowContext(false)}>Agent Builder</Link>
+            <button type="button" role="tab" aria-selected={showContext} onClick={() => setShowContext((value) => !value)}>Project Context</button>
           </div>
           <div className={styles.consoleControls}>
-            <label className={styles.select}>
-              <span>KNOuX Agent</span>
-              <select
-                value={state.ai.defaultAgentId ?? ''}
-                onChange={(event) => {
-                  const agentId = event.target.value || null;
-                  dispatch({ type: 'ai/default-agent', agentId });
-                  if (agentId) dispatch({ type: 'ai/selection', providerId: agentId, modelId: null });
-                }}
-              >
-                <option value="">First available</option>
-                {state.ai.providers.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.displayName}</option>)}
-              </select>
-            </label>
-            <label className={styles.select}>
-              <span>Model</span>
-              <select
-                value={state.ai.modelId ?? ''}
-                onChange={(event) => {
-                  const modelId = event.target.value || null;
-                  dispatch({ type: 'ai/routing-mode', mode: modelId ? 'manual' : 'auto' });
-                  dispatch({ type: 'ai/selection', providerId: state.ai.providerId, modelId });
-                }}
-              >
-                <option value="">Router decides</option>
-                {models.map((model) => <option key={`${model.providerId}:${model.modelId}`} value={model.modelId}>{model.displayName ?? model.modelId}</option>)}
-              </select>
-            </label>
-            <div className={styles.modes} role="group" aria-label="Execution mode">
-              {(['default', 'max'] as const).map((mode) => (
-                <button key={mode} type="button" aria-pressed={state.ai.executionMode === mode} onClick={() => dispatch({ type: 'ai/execution-mode', mode })}>
-                  {mode === 'max' ? '♛ Max' : '⚡ Normal'}
-                </button>
-              ))}
-            </div>
-            <p className={styles.resolveNote} role="status">{resolved ? resolved.reason : 'Select an agent to resolve a real model.'}</p>
+            <IntelligenceStrip
+              models={intelligence.models}
+              providers={intelligence.providers}
+              loading={intelligence.loading}
+              error={intelligence.error}
+              onModelSelect={(model) => {
+                dispatch({ type: 'ai/routing-mode', mode: 'manual' });
+                dispatch({ type: 'ai/selection', providerId: model.providerId, modelId: model.modelId });
+              }}
+              onSetAuto={() => dispatch({ type: 'ai/routing-mode', mode: 'auto' })}
+            />
+            <p className={styles.resolveNote} role="status">{resolved ? resolved.reason : 'AUTO delegates to the canonical RouterV2. Agent selection remains separate from the inference model.'}</p>
           </div>
 
-          {area === 'console' ? (
+          {!showContext && area === 'console' ? (
             <>
-              <form className={styles.composer} onSubmit={(event) => void submit(event)}>
-                <label className={styles.visuallyHidden} htmlFor="engineering-requirement">Ask KNOUX to build, fix, or improve</label>
-                <textarea
-                  id="engineering-requirement"
-                  value={prompt}
-                  onChange={(event) => setPrompt(event.target.value)}
-                  placeholder="Ask KNOUX to build, fix, or improve…"
-                  rows={3}
-                />
-                <div className={styles.quickActions}>
-                  <button type="submit" disabled={!prompt.trim() || planning}><StageIcon kind="plan" />Plan</button>
-                  <button type="button" disabled title="Code generation requires a trusted executor; planning proposes only."><StageIcon kind="code" />Generate Code</button>
-                  <button type="button" disabled title="Issue fixing requires a trusted executor; planning proposes only."><StageIcon kind="test" />Fix Issues</button>
-                  <button type="button" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('test')} title={activeRunner.enabled ? 'Run the allowlisted test task' : activeRunner.message ?? 'Verification runner unavailable'}><StageIcon kind="test" />Run Tests</button>
-                  <button type="button" disabled title="Deployment is triggered from the release center, not from planning."><StageIcon kind="deploy" />Deploy</button>
-                  <button type="submit" className={styles.run} disabled={!prompt.trim() || planning}>{planning ? 'Running…' : '▶ Run'}</button>
-                </div>
-              </form>
-
-              <div className={styles.activity} aria-label="Execution activity" data-live={planning}>
+              <div
+                className={styles.activity}
+                aria-label="Execution activity"
+                data-live={planning}
+                ref={activityRef}
+                onScroll={(event) => {
+                  const node = event.currentTarget;
+                  const following = node.scrollHeight - node.scrollTop - node.clientHeight < 48;
+                  followOutput.current = following;
+                  setFollowLatest(following);
+                }}
+              >
                 <header><i aria-hidden="true" /><strong>{planning ? 'Agent is working…' : 'Execution idle'}</strong><small>{state.engineering.characters} characters streamed</small></header>
                 <ol>
                   {activitySteps.map((step) => (
                     <li key={step.label} data-state={step.state}><span>{step.label}</span>{step.state === 'done' ? <em>✓</em> : step.state === 'active' ? <em data-spin>⟳</em> : <em>○</em>}</li>
                   ))}
                 </ol>
-                {state.engineering.streamText ? <code>{state.engineering.streamText.slice(-200)}</code> : null}
+                {state.engineering.streamText ? <pre className={styles.conversationOutput}>{state.engineering.streamText}</pre> : null}
                 {state.engineering.error ? <p role="alert">{state.engineering.error}</p> : null}
+                {!followLatest ? <button type="button" className={styles.jumpLatest} onClick={() => { const node = activityRef.current; if (node) node.scrollTop = node.scrollHeight; followOutput.current = true; setFollowLatest(true); }}>Jump to latest</button> : null}
               </div>
 
               <div className={styles.result}>
@@ -435,8 +458,8 @@ export function EngineeringWorkspace({
           {tabs}
 
           <div className={styles.actions}>
-            <button type="button" className={styles.run} disabled={!prompt.trim() || planning} onClick={(event) => { const form = event.currentTarget.closest('section')?.querySelector('form'); form?.requestSubmit(); }}>Run</button>
-            <button type="button" disabled={!planning} onClick={cancel}>Pause</button>
+            <button type="button" className={styles.run} disabled={!prompt.trim() || planning} onClick={() => composerRef.current?.requestSubmit()}>Run</button>
+            <button type="button" disabled={!planning} onClick={cancel}>Stop Generation</button>
             <button type="button" disabled={!plan} onClick={() => setLeftTab('output')}>Review</button>
             <button type="button" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('test')}>{running === 'test' ? 'Testing…' : 'Test'}</button>
             <button type="button" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('build')}>{running === 'build' ? 'Building…' : 'Build'}</button>
@@ -448,7 +471,7 @@ export function EngineeringWorkspace({
           {error ? <p className={styles.runnerAlert} role="alert">{error}</p> : null}
         </section>
 
-        <aside className={styles.intelligence} aria-label="Project intelligence">
+        <aside className={styles.intelligence} aria-label="Project intelligence" data-visible={showContext}>
           <section>
             <h2><StageIcon kind="build" />Project Information</h2>
             <dl>
@@ -482,6 +505,22 @@ export function EngineeringWorkspace({
         </aside>
       </div>
 
+      <form ref={composerRef} className={styles.composer} onSubmit={(event) => void submit(event)}>
+        <label className={styles.visuallyHidden} htmlFor="engineering-requirement">Describe what KNOUX should build or refine</label>
+        <textarea
+          id="engineering-requirement"
+          value={prompt}
+          onChange={(event) => setPrompt(event.target.value)}
+          placeholder="Describe what to build, or continue with a refinement…"
+          rows={2}
+        />
+        <div className={styles.quickActions}>
+          <span className={styles.composerSummary}>{state.ai.routingMode === 'manual' ? `${state.ai.providerId ?? 'MANUAL'} / ${state.ai.modelId ?? 'UNSELECTED'}` : 'AUTO · RouterV2'} · {state.ai.generationProfile}</span>
+          <button type="button" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('test')} title={activeRunner.enabled ? 'Run the allowlisted test task' : activeRunner.message ?? 'Verification runner unavailable'}><StageIcon kind="test" />Run Tests</button>
+          {planning ? <button type="button" className={styles.run} onClick={cancel}>Stop Generation</button> : <button type="submit" className={styles.run} disabled={!prompt.trim()}><StageIcon kind="plan" />{plan ? 'Continue / Refine' : 'Generate Plan'}</button>}
+        </div>
+      </form>
+
       <section className={styles.timeline} aria-label="Verification timeline">
         <header><StageIcon kind="lint" /><div><strong>Verification Timeline</strong><small>Track your build pipeline</small></div></header>
         <ol>
@@ -507,6 +546,7 @@ export function EngineeringWorkspace({
         <Link className={styles.viewDetails} href="/build/pipeline">View Details →</Link>
         <button type="button" className={styles.refresh} disabled={busy} onClick={onRefresh}>{busy ? 'Measuring…' : 'Refresh host facts'}</button>
       </section>
+      {launcherOpen ? <ProjectLauncher onClose={() => setLauncherOpen(false)} /> : null}
     </div>
   );
 }

@@ -1,4 +1,6 @@
 # MASTER EXECUTION BRIEF
+
+> OWNER OVERRIDE — 2026-12-14: All active work runs directly in K:\Knoux Projects\KNOuX Store\Base, on the current branch, and in the existing KNOuX Store Qwen Work project/task. The old isolated-worktree, separate-project and single-agent-only requirements are superseded. PRs #205, #207, #208, #209 and #210 are already merged. Follow AGENTS.md and the updated ISOLATED_WORKSPACE_HANDOFF.md.
 ## KNOUX FREE AI UNIVERSE — one-agent, end-to-end product implementation
 
 **Assignment type:** execute an integrated production feature in the existing application.
@@ -17,21 +19,18 @@ This is not a static links directory. It is a source-backed discovery, verificat
 
 The owner wants a luminous world map to be a major visual anchor, not a decorative banner. The reference screenshots define the intended direction and page sequence; actual numbers, provider states, model counts, prices, quotas and locations must always come from verified data.
 
-# 2. Non-negotiable single-agent execution model
+# 2. Shared Base collaborative execution model
 
-You are the one accountable full-stack/product agent.
+All implementation runs in the existing Base checkout and its current branch. Continue in the existing KNOuX Store Qwen Work project/task. Do not create a separate feature project, clone, isolated feature worktree or detached branch.
 
-- Do not assign backend to one model and design to another.
-- Do not finish a backend-only milestone and leave the interface as a later handoff.
-- Do not finish a static visual mockup and defer API wiring.
-- Do not create a second agent prompt or handoff as a substitute for implementation.
-- Do not stop at a design, plan, TODO list, scaffolding or fake prototype.
-- For every vertical slice, build the data contract, server behavior, visual design, frontend interaction, real API connection, states, and tests together.
-- Review the owner's reference for that slice before implementation.
-- Implement the slice in the real application, inspect the actual Preview, correct visual and runtime issues, then move to the next slice.
-- Keep one authoritative implementation and one source of truth for provider/model identity, user connections, free-plan facts and runtime availability.
-
-Parallel subagents may only be used when the owner/project policy allows them and the main agent remains accountable for all integration and evidence. They must not create competing implementations or separate visual/backend ownership.
+- Agents may collaborate and delegate independent tasks across frontend, backend, data, API, visual design, accessibility, responsive behavior and tests.
+- There is no mandatory single-agent restriction, no forced layer separation and no backend-only or UI-only handoff requirement. Choose the collaboration pattern that delivers the feature efficiently without duplicating work.
+- Keep one shared source tree and one current branch. Coordinate file ownership and avoid simultaneous writes to the same files.
+- Every slice must be integrated into the real application with actual API behavior, loading/error/empty states and tests. No mockups, fake API success or disconnected handoffs.
+- A designated integration owner verifies system consistency, Preview, regression checks, test evidence and Git delivery.
+- Preserve local changes, untracked artifacts, screenshots, references, old branches and worktrees until unique content is verified and retained elsewhere.
+- Use the normal task permissions required for editing, commands, builds, tests, screenshots and Git. If a specific host permission is missing, request it and continue; do not move the feature into an isolated workspace as a workaround.
+- Do not change global Qwen Work model/provider/security settings unless the owner explicitly asks.
 
 # 3. Mandatory preflight — do this before editing
 
@@ -45,7 +44,7 @@ Parallel subagents may only be used when the owner/project policy allows them an
 4. Recheck Git status, HEAD, branch, remotes, remote-tracking refs, PRs, worktrees, stashes, untracked files, active agent sessions, local preview ports and active processes.
 5. Preserve all existing work, including untracked files and evidence. Do not clean or overwrite files merely because they are untracked.
 6. Do not assume the initial SHAs below are still current. Revalidate them and record the current exact values before proceeding.
-7. Inspect the existing recovery branches and previous implementation attempts. Selectively reuse proven, isolated work only. Do not merge a broad branch with unrelated destructive changes.
+7. Compare all relevant local/remote branches, PRs, worktrees, stashes, untracked artifacts and previous attempts against Base. Integrate every unique, compatible and verified item into the shared Base state; preserve the original source until integration is verified. Avoid wholesale integration of unrelated destructive legacy branches, but do not skip useful current feature work merely because it originated in another worktree.
 8. Record the preflight in a new feature audit note under this folder. Do not rewrite old audits.
 
 ## Known preparation snapshot — revalidate, do not blindly trust

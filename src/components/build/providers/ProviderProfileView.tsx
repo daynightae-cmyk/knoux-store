@@ -207,6 +207,7 @@ export function ProviderProfileView({
       </header>
 
       <div className={s.profileActions}>
+        <button type="button" disabled={!entry?.keysUrl} title={entry?.keysUrl ? `Open the official key page for ${displayName}` : 'This provider records no key management page in the verified catalog.'} onClick={() => { const url = entry?.keysUrl; if (url) window.open(url, '_blank', 'noopener,noreferrer'); }}>Get API Key</button>
         <button type="button" onClick={() => { setSection('Credentials'); requestAnimationFrame(() => secretInput.current?.focus()); }}>Configure</button>
         <button type="button" disabled={!canConnect || !api.vaultWritable || api.busy} onClick={() => { setSection('Credentials'); requestAnimationFrame(() => secretInput.current?.focus()); }}>Connect</button>
         <button type="button" disabled={!api.writable || api.busy || !profile} onClick={() => profile && void api.command({ action: 'TEST_CONNECTION', id: profile.id, version: profile.version })}>Test connection</button>

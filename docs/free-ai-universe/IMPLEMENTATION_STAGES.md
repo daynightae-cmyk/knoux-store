@@ -1,13 +1,15 @@
 # Integrated Implementation Stages
-## One agent, complete vertical slices
+## Coordinated agents, one shared Base tree
 
-The order below is mandatory unless forensic findings justify a documented adjustment. Each stage includes its own UI, data/backend, integration and tests. Do not split ownership by layer.
+All work executes directly in the canonical Base checkout and the current branch. Agents may collaborate across UI, data, backend, APIs, visual design, accessibility and testing. Delegate independent work freely, coordinate ownership to avoid overlapping writes, and integrate continuously into the same working tree. No separate Qwen project, isolated worktree or single-agent-only rule is required. An integration owner verifies the complete feature and evidence.
+
+The stages below are an execution sequence, not a reason to block independent work. Adjust ordering where dependencies allow, while avoiding duplicate implementation.
 
 ## Stage 0 — Forensic baseline and protection
 - Open and inspect actual Preview.
 - Inventory Git, origin, branches, PRs, worktrees, stashes, untracked work and running agents.
 - Recheck the previous 22 untracked Base items and preserve them.
-- Inspect the Software Universe recovery branch only for isolated reuse; never merge its broad destructive diff.
+- Inspect the legacy Software Universe recovery branch by individual proven candidates; do not wholesale merge its broad destructive diff. This caution does not restrict integration of current Free AI Universe work or other compatible changes into Base.
 - Inspect Provider Catalog / Provider OS branch history and current integrated status.
 - Capture desktop/mobile screenshots and record route/status/runtime errors.
 - Read the five approved images.

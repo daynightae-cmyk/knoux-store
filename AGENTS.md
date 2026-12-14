@@ -27,7 +27,7 @@ For any task implementing, modifying, reviewing, testing or activating the KNOUX
 4. `docs/free-ai-universe/IMPLEMENTATION_STAGES.md`
 5. `docs/free-ai-universe/REFERENCE_MANIFEST.json` and every approved image under `docs/free-ai-universe/references/`.
 
-**Execution ownership is unified:** one agent must deliver each complete vertical slice with its data/schema, server/API behavior, visual design, frontend interaction, real integration, responsive states and tests together. Do not split backend/coding and visual/UI into separate agents or leave a backend-only handoff.
+**Shared execution ownership:** Agents may collaborate directly in the same Base checkout and current branch. Delegate independent design, UI, backend, data, API, visual QA and test tasks as useful. Coordinate file ownership to avoid conflicting writes; an integration owner verifies the complete result.
 
 Preserve the existing KNOuX Store shell, canonical AI registry, Provider Catalog, Provider OS, encrypted credential vault, routing/runtime, authentication, all untracked work, previews, worktrees and reference evidence. Extend existing architecture; never create a competing provider/model registry, vault or application shell.
 
@@ -57,28 +57,25 @@ These are owner-mandated acceptance rules for every KNOUX Store screen, every ag
 ### Mandatory instruction for every future screen prompt
 Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
 
-## Isolated execution lock — KNOUX FREE AI UNIVERSE
+## Shared Base execution — owner override 2026-12-14
 
-This repository is the isolated feature worktree. Before any feature work, read the root `ISOLATED_WORKSPACE_HANDOFF.md` and `QWENWORK_NEW_PROJECT_AND_TASK.md`, then all files under `docs/free-ai-universe/`.
+- Canonical working root: K:\Knoux Projects\KNOuX Store\Base
+- Continue on the branch already checked out in Base. At this update it is feat/engineering-golden-redesign.
+- Base is the shared execution state for Build, Market, Proof Lab and Free AI Universe. Agents are authorized to inspect, edit, build, test, and preview directly in Base.
+- Do not create a separate Free AI Universe worktree, clone, branch, Qwen Work project, or detached task as a prerequisite. Continue in the existing KNOuX Store project/task.
+- Multiple agents may collaborate in the same Base checkout and branch. Delegate design, UI, backend, data, APIs, tests and visual QA as appropriate. Coordinate file ownership to avoid simultaneous conflicting writes; integrate continuously in the same tree. No mandatory single-agent rule and no forced backend/UI separation.
+- PRs #205, #207, #208, #209 and #210 are merged. Free AI Universe source is already integrated through #207 and visual follow-up #210. Do not copy an older isolated implementation over newer Base source.
+- Keep the old .worktrees/free-ai-universe-isolated checkout, branch and evidence as preserved historical material until every unique item has been compared and retained. Do not delete it as cleanup.
+- Use normal task permissions required for file edits, commands, dependency installation when justified, builds, tests, screenshots and Git. If a specific operation is blocked by host permissions, request that specific permission and continue; do not move work to an isolated folder as a workaround.
+- Preview: inspect active listeners first and use a free port. Never stop another project's process to free a port. Port 3000 was verified as YaRasoolAllah and must remain untouched. Base Preview was started on port 3411 for this session.
+- Dependencies may be installed or updated when justified after checking Node compatibility, package.json, lockfile and disk space. Keep dependency manifests consistent.
+- Preserve all modified/untracked work, references, evidence, stashes, branches and active worktrees. Never use git reset --hard, git clean, stash-drop or force-push as shortcuts. Never delete unique work or evidence without verification.
+- Keep security and factual integrity: do not expose secrets, copy private keys between projects, invent provider/free-plan facts, fake API success or claim a PASS without evidence.
 
-The only authorized working root is:
-`K:\Knoux Projects\KNOuX Store\.worktrees\free-ai-universe-isolated`
+<!-- BEGIN:nextjs-agent-upgrade -->
 
-The only authorized feature branch is:
-`feat/free-ai-universe-isolated`
+## Next.js upgrade reminders
 
-Do not edit or run builds from:
-- `K:\Knoux Projects\KNOuX Store\Base`
-- `K:\Knoux Projects\KNOuX Store\.worktrees\market-agents-integration`
-- `K:\Knoux Projects\KNOuX Store\Providers-QA`
-- any other worktree.
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
-Port 3000 and port 3400 belong to existing work. Use only port 3411 for this feature Preview. Never stop/restart an existing task, scheduled task or preview.
-
-The node_modules directory is a junction to Base for space conservation. Do not run npm install/ci, mutate shared dependencies or update package files. Use installed dependencies only; report any unavoidable new dependency before changing it.
-
-Do not modify Qwen Work global model/provider/security preferences. This feature runs in its own Qwen Work personal project with exactly this working directory. Use This computer and task-level Default Permissions. Never register the Store parent or other worktrees as additional working directories.
-
-One agent owns the complete implementation. Every feature slice includes design, frontend, backend, data, API wiring, responsive behavior and tests together. No separate backend/UI agent split.
-
-Do not merge, cherry-pick or copy source files into Base while the existing Market/Agents task or PR #205 is active. Later integrate only after its merge is verified, using a separate PR and regression checks.
+<!-- END:nextjs-agent-upgrade -->

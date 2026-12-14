@@ -18,6 +18,7 @@ import { useBuildWorkspace } from './KnouxBuildWorkspace';
 import { Pane } from './Primitives';
 import { CodeSurface } from '../surfaces/CodeSurface';
 import { PreviewSurface } from '../surfaces/PreviewSurface';
+import { KFluxFrame } from '../surfaces/KFluxFrame';
 import {
   TerminalSurface,
   SystemSurface,
@@ -37,8 +38,21 @@ import {
 import { DiagnosticsSurface } from '../surfaces/DiagnosticsSurface';
 import { CommandDeck } from './CommandDeck';
 import type { WorkspaceSurface } from '@/lib/build/types';
+import type { BuildWorkspaceState } from '@/lib/build/workspace-state';
 
-function renderSurface(surface: WorkspaceSurface) {
+function getPreviewState(state: BuildWorkspaceState) {
+  if (state.runtime.status === 'running') return 'connected';
+  if (state.engineering.stage === 'GENERATING') return 'generating';
+  if (state.engineering.stage === 'ROUTING') return 'routing';
+  if (state.engineering.stage === 'RESOLVING' || state.engineering.stage === 'LISTENING') return 'validating';
+  if (state.engineering.stage === 'REVIEWING' || state.engineering.stage === 'PLANNED') return 'review';
+  const checks = state.verification?.checks ?? [];
+  if (checks.length > 0 && checks.every((check) => check.status === 'pass')) return 'success';
+  if (state.status === 'error') return 'error';
+  return 'idle';
+}
+
+function renderSurface(surface: WorkspaceSurface, state: BuildWorkspaceState) {
   switch (surface) {
     case 'overview':
       return <CommandDeck onCompile={() => {}} />;
@@ -47,7 +61,11 @@ function renderSurface(surface: WorkspaceSurface) {
     case 'code':
       return <CodeSurface />;
     case 'preview':
-      return <PreviewSurface />;
+      return (
+        <KFluxFrame state={getPreviewState(state)}>
+          <PreviewSurface />
+        </KFluxFrame>
+      );
     case 'terminal':
       return <TerminalSurface />;
     case 'system':
@@ -143,10 +161,11 @@ export function WorkspaceCanvas() {
 }
 
 function SurfaceSwitch({ surface }: { surface: WorkspaceSurface }) {
+  const { state } = useBuildWorkspace();
   // The AI and verification surfaces are reachable as panes rather than rail
   // entries, so the rail stays at the eight primary modes the brief requires.
   if (surface === 'system') return <SystemCluster />;
-  return renderSurface(surface);
+  return renderSurface(surface, state);
 }
 
 function SystemCluster() {

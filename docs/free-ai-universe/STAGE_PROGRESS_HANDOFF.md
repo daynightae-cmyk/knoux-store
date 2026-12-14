@@ -1,3 +1,5 @@
+> ARCHIVED HISTORICAL RECORD — 2026-12-14. This file describes the previous isolated-worktree workflow and is evidence only; it is not a current instruction. All active work runs from Base on the shared branch. Follow AGENTS.md and the updated ISOLATED_WORKSPACE_HANDOFF.md.
+
 # KNOUX FREE AI UNIVERSE — Implementation Progress & Handoff
 
 Date: 2026-12-13

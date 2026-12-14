@@ -39,6 +39,7 @@ export function ComposerModelPicker({
   error,
 }: Props) {
   const [open, setOpen] = useState(false);
+  const [placement, setPlacement] = useState<'top' | 'bottom'>('top');
   const [query, setQuery] = useState('');
   const [providerFilter, setProviderFilter] = useState('');
   const [active, setActive] = useState(0);
@@ -101,8 +102,22 @@ export function ComposerModelPicker({
     close();
   };
 
+  /**
+   * The picker is used in two very different places: at the bottom of the
+   * composer (where opening upwards is right) and at the top of the
+   * intelligence strip (where upwards renders off-screen). Pick the side with
+   * more room each time it opens instead of hard-coding one.
+   */
+  const toggle = () => {
+    if (!open) {
+      const rect = trigger.current?.getBoundingClientRect();
+      if (rect) setPlacement(window.innerHeight - rect.bottom > rect.top ? 'bottom' : 'top');
+    }
+    setOpen((value) => !value);
+  };
+
   return (
-    <div ref={root} className={styles.composerPicker} onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); close(); } }}>
+    <div ref={root} className={styles.composerPicker} data-placement={placement} onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); close(); } }}>
       <button
         ref={trigger}
         type="button"
@@ -112,7 +127,7 @@ export function ComposerModelPicker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={`${id}-popover`}
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggle}
       >
         <span className={styles.composerPickerLabel}>
           {selectionLabel}

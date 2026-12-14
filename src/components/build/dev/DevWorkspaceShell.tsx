@@ -7,8 +7,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
 import { BuildAtmosphere } from './BuildAtmosphere';
-import { BuildBootSequence } from './BuildBootSequence';
-import { BuildRouteTransition } from './BuildRouteTransition';
+import { KCoreBoot } from './KCoreBoot';
+import { KTraceTransition } from './KTraceTransition';
 import { BuildSound } from './BuildSound';
 import { cueAtmosphere, engineeringCue } from './living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
@@ -276,8 +276,8 @@ export function DevWorkspaceShell({
         <div className="dev-drawn-limb" aria-hidden="true" />
         <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
         <LivingMark />
-        <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
-        <BuildRouteTransition label={surfaceLabel} code={current?.code} />
+        <KCoreBoot key={bootNonce} replay={bootNonce > 0} />
+        <KTraceTransition />
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content" ref={content}>
           {proofLab ? null : <div className="dev-crumb"><span className="dev-crumb__path" title={`${crumb} / ${surfaceLabel}`}><span>{crumb}</span> / {surfaceLabel}</span><span className="dev-crumb__right">{facts.environment}</span></div>}

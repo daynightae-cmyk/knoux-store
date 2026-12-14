@@ -116,7 +116,7 @@
   --line: rgba(196, 164, 255, .22);
   --panel: linear-gradient(158deg, rgba(32, 21, 56, .66), rgba(11, 7, 22, .76) 74%);
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   gap: clamp(10px, 1.25vh, 16px);
   min-height: 0;
   height: 100%;
@@ -239,9 +239,10 @@
 
 /* ---- main grid ------------------------------------------------------------ */
 .grid {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) minmax(232px, .62fr);
-  gap: clamp(10px, 1vw, 16px);
+  grid-template-columns: minmax(0, var(--preview-share, 1fr)) 14px minmax(0, var(--engine-share, 1fr));
+  gap: clamp(8px, .8vw, 14px);
   min-height: 0;
 }
 
@@ -260,8 +261,19 @@
 }
 
 .preview { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
-.console { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
-.intelligence { display: grid; grid-auto-rows: min-content; align-content: start; gap: 0; overflow: auto; }
+.console { display: flex; flex-direction: column; }
+.console > .result { flex: 1 1 auto; }
+.console > .consoleBody { flex: 1 1 auto; }
+.intelligence { display: none; grid-auto-rows: min-content; align-content: start; gap: 0; overflow: auto; }
+.intelligence[data-visible='true'] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 20;
+  display: grid;
+  width: calc(50% - 14px);
+  min-width: 320px;
+}
 
 .panelTabs {
   display: flex;
@@ -662,26 +674,28 @@
 
 /* ---- responsive ----------------------------------------------------------- */
 @media (max-width: 1400px) {
-  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
-  .intelligence { grid-column: 1 / -1; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; }
-  .intelligence section { border-bottom: 0; border-inline-end: 1px solid rgba(190, 161, 219, .14); }
+  .masthead { gap: 7px; }
+  .projectCard { padding: 5px 9px; }
+  .projectCard small { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 @media (max-width: 1000px) {
-  /* Below the desktop split the section returns to natural document flow: the
-     page scrolls, the stage stops being a viewport box, and no panel may be
-     squeezed to a sliver by the height constraint. */
-  :global(.dev-cinematic) :global(.dev-route):has(.workspace) { flex: 0 0 auto; height: auto; }
-  :global(.knoux-stage[data-stage='engineering']):has(.workspace) { flex: 0 0 auto; height: auto; overflow: visible; overflow-x: clip; }
-  :global(.dev-cinematic) :global(.dev-shell__content):has(.workspace) { display: block; overflow: auto; }
-  .workspace { height: auto; grid-template-rows: auto auto auto auto; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
-  .preview, .console { min-height: 420px; }
-  .intelligence { grid-auto-flow: row; grid-auto-columns: auto; }
-  .intelligence section { border-inline-end: 0; border-bottom: 1px solid rgba(190, 161, 219, .14); }
-  .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
-  .timeline { flex-wrap: wrap; }
-  .timeline ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :global(.dev-cinematic) :global(.dev-route):has(.workspace) { flex: 1 1 auto; height: auto; min-height: 0; }
+  :global(.dev-cinematic) :global(.dev-shell__content):has(.workspace) { display: flex; overflow: hidden; }
+  .workspace { height: 100%; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+  .grid { display: block; min-height: 0; height: 100%; }
+  .preview, .console { width: 100%; height: 100%; min-height: 0; }
+  .grid[data-mobile-zone='preview'] .console,
+  .grid[data-mobile-zone='engine'] .preview { display: none; }
+  .splitDivider { display: none; }
+  .mobileZoneTabs { display: inline-flex; }
+  .intelligence[data-visible='true'] { width: 100%; min-width: 0; }
+  .pipeline { display: flex; overflow-x: auto; padding: 7px 10px; }
+  .pipeline li { flex: 0 0 132px; }
+  .timeline { gap: 10px; padding: 8px 10px; overflow-x: auto; }
+  .timeline header, .timeline .viewDetails, .timeline .refresh { display: none; }
+  .timeline ol { display: flex; min-width: max-content; }
+  .timeline li { flex: 0 0 112px; }
 }
 
 @media (max-width: 640px) {
@@ -736,4 +750,134 @@
    other Build route changes. */
 :global(body):has(.workspace) > :global(.store-starfield)[data-starfield-phase='ambient'] {
   display: block;
+}
+
+/* Unified workstation controls */
+.projectLauncher {
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid rgba(251, 191, 36, .42);
+  border-radius: 8px;
+  background: rgba(64, 42, 6, .4);
+  color: var(--gold-soft);
+  font: 600 10px var(--font-mono, monospace);
+  cursor: pointer;
+}
+
+.mobileZoneTabs { display: none; gap: 4px; }
+.mobileZoneTabs button {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(20, 12, 34, .72);
+  color: var(--muted);
+}
+.mobileZoneTabs button[aria-pressed='true'] { border-color: var(--gold); color: var(--gold-soft); }
+
+.splitDivider {
+  position: relative;
+  width: 14px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+.splitDivider::before {
+  content: '';
+  position: absolute;
+  inset-block: 12px;
+  left: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, rgba(168, 85, 247, .8) 20%, var(--gold) 50%, rgba(168, 85, 247, .8) 80%, transparent);
+  box-shadow: 0 0 12px rgba(168, 85, 247, .45);
+}
+.splitDivider span {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 10px;
+  height: 34px;
+  translate: 0 -50%;
+  border: 1px solid rgba(251, 191, 36, .6);
+  border-radius: 8px;
+  background: rgba(20, 12, 34, .92);
+}
+.splitDivider:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.consoleControls { display: block; padding: 0; }
+.consoleControls > * { width: 100%; }
+.consoleControls [class*='intelligence-strip'] { margin: 0; border: 0; border-radius: 0; }
+.resolveNote { padding: 0 10px 7px; }
+
+.activity { position: relative; flex: 0 1 auto; max-height: 220px; overflow: auto; }
+.conversationOutput {
+  margin: 8px 0 0;
+  padding: 10px;
+  max-height: 180px;
+  overflow: auto;
+  border: 1px solid rgba(196, 164, 255, .14);
+  border-radius: 8px;
+  background: rgba(6, 4, 12, .72);
+  color: #e8def7;
+  font: 11px/1.55 var(--font-mono, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.jumpLatest {
+  position: sticky;
+  bottom: 4px;
+  float: right;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(28, 18, 6, .94);
+  color: var(--gold-soft);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.workspace > .composer {
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border: 1px solid rgba(251, 191, 36, .3);
+  border-radius: 13px;
+  background: linear-gradient(150deg, rgba(34, 22, 52, .82), rgba(12, 8, 22, .9));
+  box-shadow: 0 10px 28px rgba(3, 2, 8, .4);
+}
+.workspace > .composer textarea { min-height: 48px; max-height: 110px; resize: none; }
+.workspace > .composer .quickActions { justify-content: flex-end; }
+.composerSummary { margin-inline-end: auto; color: var(--dim); font: 9px var(--font-mono, monospace); overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  .runtimeClock { display: none; }
+  .mobileZoneTabs { display: inline-flex; }
+  .projectLauncher { margin-inline-start: auto; }
+  .workspace > .composer { grid-template-columns: minmax(0, 1fr); }
+  .workspace > .composer .quickActions { justify-content: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .workspace { gap: 7px; }
+  .masthead .statusPill, .masthead .projectCard { display: none; }
+  .projectLauncher { margin-inline-start: 0; font-size: 9px; padding: 4px 7px; }
+  .mobileZoneTabs { display: inline-flex; margin-inline-start: auto; }
+  .mobileZoneTabs button { min-height: 36px; }
+  .workspace > .composer { padding: 7px; }
+  .workspace > .composer textarea { min-height: 44px; font-size: 16px; }
+  .workspace > .composer .quickActions { flex-wrap: nowrap; }
+  .composerSummary { display: none; }
+  .workspace > .composer .quickActions button { min-height: 40px; }
+  .timeline { flex-direction: row; align-items: center; }
+  .timeline ol { grid-template-columns: none; }
+  .timeline li { padding-inline-end: 6px; }
+  .timelineText small { display: none; }
+  .activity { max-height: 150px; }
 }

@@ -1,0 +1,208 @@
+/* First-run guide: the same violet material as the workspace, gold for the
+   forward action. Native <dialog> supplies focus trapping, Escape and focus
+   restoration; this file only supplies the surface. */
+
+.dialog {
+  width: min(580px, calc(100vw - 28px));
+  max-height: min(760px, calc(100dvh - 40px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #c79aef9e;
+  border-radius: 20px;
+  color: #f4eaff;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% -10%, #7c3aed38, transparent 66%),
+    radial-gradient(ellipse 40% 30% at 92% 108%, #fbbf2414, transparent 70%),
+    linear-gradient(160deg, #180f29, #0c0716 72%);
+  box-shadow:
+    inset 0 1px #f4d9ff47,
+    0 34px 110px #000000c7,
+    0 0 46px #a855f73d;
+}
+.dialog::backdrop {
+  background: #04010ad1;
+  backdrop-filter: blur(5px);
+}
+.dialog:focus-visible { outline: 2px solid #e5c2ff; outline-offset: 3px; }
+
+.head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px 13px;
+  border-bottom: 1px solid #cba7f229;
+  background: linear-gradient(180deg, #221532c4, #150d229e);
+}
+.eyebrow {
+  font: 8px var(--font-mono, monospace);
+  letter-spacing: .22em;
+  color: #d3b4f5;
+}
+.head h2 {
+  margin: 5px 0 0;
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -.02em;
+  color: #fbf7ff;
+}
+.close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c6a2ea4d;
+  border-radius: 9px;
+  background: #170f27;
+  color: #dcc9ef;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.close:hover { border-color: #fbbf248f; color: #ffe7a8; }
+.close:focus-visible { outline: 2px solid #fde68a; outline-offset: 2px; }
+
+.body {
+  max-height: min(56dvh, 480px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: #5b3a7a transparent;
+}
+
+.intro {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #c8b6da;
+}
+
+.tourCard { display: grid; gap: 10px; }
+.stepBadge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px 8px;
+  border: 1px solid #fbbf2466;
+  border-radius: 999px;
+  color: #ffe4a6;
+  background: #fbbf2412;
+  font: 8px var(--font-mono, monospace);
+  letter-spacing: .14em;
+}
+.tourCard h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -.015em;
+  color: #fbf7ff;
+}
+.tourCard > p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #cdbbdf;
+}
+.tourCard .note {
+  padding: 8px 11px;
+  border-inline-start: 2px solid #fbbf2473;
+  border-radius: 0 8px 8px 0;
+  background: #fbbf240d;
+  color: #e9d8fb;
+  font-size: 11px;
+}
+:global([dir='rtl']) .note { border-radius: 8px 0 0 8px; }
+
+.dots { display: flex; gap: 5px; margin-top: 4px; }
+.dot {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: #4c3567;
+}
+.dot[data-on] {
+  background: linear-gradient(90deg, #fbbf24, #fde68a);
+  box-shadow: 0 0 9px #fbbf2459;
+}
+
+.sections { display: grid; gap: 8px; }
+.section {
+  padding: 9px 11px;
+  border: 1px solid #a782c338;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #191027c4, #120b1dc4);
+}
+.section h3 {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f3e7ff;
+}
+.section p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #bcaacd;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 15px;
+  border-top: 1px solid #cba7f229;
+  background: #0b0612d9;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.linkButton {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: #ffe1a0;
+  font: 9px var(--font-mono, monospace);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.primary {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid #fde68a;
+  border-radius: 9px;
+  color: #1a1204;
+  background: linear-gradient(180deg, #fef3c7, #fbbf24 55%, #f59e0b);
+  box-shadow: inset 0 1px #fffbe8, 0 8px 20px #f59e0b33;
+  font: 700 9.5px/1 var(--font-mono, monospace);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.primary:hover { filter: brightness(1.07); box-shadow: inset 0 1px #fffbe8, 0 10px 26px #f59e0b47; }
+.primary:focus-visible { outline: 2px solid #fde68a; outline-offset: 3px; }
+.ghost {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #c6a2ea59;
+  border-radius: 9px;
+  color: #dcc9ef;
+  background: #170f27;
+  font: 600 9.5px/1 var(--font-mono, monospace);
+  letter-spacing: .08em;
+  cursor: pointer;
+}
+.ghost:hover { border-color: #d8b1ff8a; color: #f6ecff; }
+.ghost:focus-visible { outline: 2px solid #e5c2ff; outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .head { padding: 14px 14px 11px; }
+  .head h2 { font-size: 18px; }
+  .body { padding: 13px 14px; }
+  .footer { padding: 11px 14px 13px; }
+  .actions { width: 100%; }
+  .primary { flex: 1 1 auto; }
+}

@@ -312,9 +312,9 @@ export type BuildAction =
   | { type: 'preview/refresh' }
   | { type: 'preview/console'; consoleState: PreviewState['consoleState'] }
   | { type: 'runtime/resolved'; runtime: RuntimeProcess }
-  | { type: 'marketplace/skill/select'; skillId: string; version: string }
+  | { type: 'marketplace/skill/select'; skillId: string; skillName: string; version: string }
   | { type: 'marketplace/skill/clear' }
-  | { type: 'ai/agent/select'; agentId: string; version: string }
+  | { type: 'ai/agent/select'; agentId: string; agentName: string; version: string }
   | { type: 'ai/agent/clear' }
   | { type: 'marketplace/connector/tool/remove'; toolId: string }
   | { type: 'reset' };
@@ -619,6 +619,51 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
         },
       };
 
+    case 'marketplace/skill/select': {
+      return {
+        ...state,
+        marketplace: {
+          ...state.marketplace,
+          selectedSkill: { id: action.skillId, name: action.skillName, version: action.version },
+        },
+      };
+    }
+    case 'marketplace/skill/clear': {
+      return {
+        ...state,
+        marketplace: {
+          ...state.marketplace,
+          selectedSkill: null,
+        },
+      };
+    }
+    case 'ai/agent/select': {
+      return {
+        ...state,
+        marketplace: {
+          ...state.marketplace,
+          selectedAgent: { id: action.agentId, display_name: action.agentName, version: action.version },
+        },
+      };
+    }
+    case 'ai/agent/clear': {
+      return {
+        ...state,
+        marketplace: {
+          ...state.marketplace,
+          selectedAgent: null,
+        },
+      };
+    }
+    case 'marketplace/connector/tool/remove': {
+      return {
+        ...state,
+        marketplace: {
+          ...state.marketplace,
+          selectedConnectorTools: state.marketplace.selectedConnectorTools.filter(tool => tool.id !== action.toolId),
+        },
+      };
+    }
     case 'reset':
       // Keep the detected adapter and provider projection: re-detecting the
       // environment on every reset would flash the UI back to "unknown".

@@ -6,6 +6,7 @@
     "src/app/**/layout.tsx",
     "tests/*.test.mjs",
     "tests/*.mjs",
+    "tests/fixtures/*.mjs",
     "e2e/**/*.ts"
   ],
   "project": [
