@@ -222,7 +222,7 @@ export function ProviderStage({
       {message ? <p className={s.message} role="status">{message}</p> : null}
       {snapshot?.persistence === 'AUTH_REQUIRED' ? (
         <p className={s.authNotice} role="status">
-          {snapshot.blocker ?? 'Sign in to manage your provider profiles.'} <a href="/login">Sign in</a>
+          {snapshot.blocker ?? 'Sign in to manage your provider profiles.'} <a href="/login?next=%2Fbuild%2Fproviders">Sign in</a>
         </p>
       ) : null}
     </>
