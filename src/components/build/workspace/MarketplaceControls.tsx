@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useBuildWorkspace } from './KnouxBuildWorkspace';
 import { toast } from 'sonner';
 import styles from './marketplace-controls.module.css';
@@ -48,56 +48,66 @@ interface Connector {
   tools: Array<{ id: string; name: string; permission: string }>;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+async function readCollection<T>(url: string): Promise<T[]> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Marketplace request failed (${response.status}): ${url}`);
+  const payload: unknown = await response.json();
+  if (!isRecord(payload) || !Array.isArray(payload.data)) {
+    throw new Error(`Marketplace response did not contain a data collection: ${url}`);
+  }
+  return payload.data as T[];
+}
+
 export function MarketplaceControls() {
   const { state, dispatch } = useBuildWorkspace();
   const [skills, setSkills] = useState<MarketProductSummary[]>([]);
   const [agents, setAgents] = useState<AgentDescriptor[]>([]);
   const [connectors, setConnectors] = useState<Connector[]>([]);
-  const [_loading, setLoading] = useState(false);
 
-  // Fetch Marketplace data
   useEffect(() => {
+    let active = true;
     const fetchMarketplaceData = async () => {
       try {
-        setLoading(true);
-        // Fetch Skills (Templates/Plugins)
-        const skillsResponse = await fetch('/api/market/products?category=skills&status=published&limit=50');
-        const skillsData = await skillsResponse.json();
-        setSkills(skillsData.data || []);
-
-        // Fetch Agents
-        const agentsResponse = await fetch('/api/agents/catalog?status=active&limit=20');
-        const agentsData = await agentsResponse.json();
-        setAgents(agentsData.data || []);
-
-        // Fetch Connectors
-        const connectorsResponse = await fetch('/api/market/products?category=connectors&status=published&limit=20');
-        const connectorsData = await connectorsResponse.json();
-        // Transform to connector format
-        const connectedConnectors: Connector[] = [];
-        for (const product of connectorsData.data || []) {
-          // Check connection state via API
-          const connectionResponse = await fetch(`/api/market/connectors/${product.id}/status`);
-          const connection = await connectionResponse.json();
-          connectedConnectors.push({
+        const [loadedSkills, loadedAgents, connectorProducts] = await Promise.all([
+          readCollection<MarketProductSummary>('/api/market/products?category=skills&status=published&limit=50'),
+          readCollection<AgentDescriptor>('/api/agents/catalog?status=active&limit=20'),
+          readCollection<MarketProductSummary>('/api/market/products?category=connectors&status=published&limit=20'),
+        ]);
+        const loadedConnectors = await Promise.all(connectorProducts.map(async (product) => {
+          const response = await fetch(`/api/market/connectors/${product.id}/status`);
+          if (!response.ok) throw new Error(`Connector status request failed (${response.status}).`);
+          const connection: unknown = await response.json();
+          if (!isRecord(connection) || typeof connection.connected !== 'boolean') {
+            throw new Error('Connector status response is invalid.');
+          }
+          return {
             id: product.id,
             name: product.name,
             description: product.summary,
             status: connection.connected ? 'connected' : 'disconnected',
-            permissions: product.license_rights || {},
-            tools: [], // Will be populated below
-          });
-        }
-        setConnectors(connectedConnectors);
+            permissions: Object.entries(product.license_rights)
+              .filter(([, enabled]) => enabled)
+              .map(([permission]) => permission),
+            tools: [],
+          } satisfies Connector;
+        }));
+        if (!active) return;
+        setSkills(loadedSkills);
+        setAgents(loadedAgents);
+        setConnectors(loadedConnectors);
       } catch (error) {
+        if (!active) return;
         console.error('Marketplace fetch error:', error);
         toast.error('Failed to load marketplace capabilities');
-      } finally {
-        setLoading(false);
       }
     };
 
-    fetchMarketplaceData();
+    void fetchMarketplaceData();
+    return () => { active = false; };
   }, []);
 
   // Skill selection handler
@@ -121,63 +131,26 @@ export function MarketplaceControls() {
         body: JSON.stringify({ redirect_uri: window.location.origin + '/build/market/oauth-callback' }),
       });
       if (!response.ok) throw new Error('Connection failed');
-      const result = await response.json();
-      // Redirect to OAuth if needed
-      if (result.oauth_url) {
+      const result: unknown = await response.json();
+      if (!isRecord(result)) throw new Error('Connector response is invalid.');
+      if (typeof result.oauth_url === 'string') {
         window.location.href = result.oauth_url;
       } else {
         toast.success('Connector connected successfully');
-        // Refresh connectors state
-        setTimeout(() => {
-          const refreshConnectors = async () => {
-            const response = await fetch('/api/market/connectors');
-            const data = await response.json();
-            setConnectors(data.data || []);
-          };
-          refreshConnectors();
-        }, 2000);
+        const refreshConnectors = async () => {
+          await new Promise<void>((resolve) => window.setTimeout(resolve, 2000));
+          setConnectors(await readCollection<Connector>('/api/market/connectors'));
+        };
+        void refreshConnectors().catch((error: unknown) => {
+          console.error('Connector status refresh error:', error);
+          toast.error('Connector connected, but its status could not be refreshed');
+        });
       }
     } catch (error) {
       console.error('Connector connect error:', error);
       toast.error('Failed to connect connector');
     }
-  }, [dispatch]);
-
-  // Render selected items as chips
-  const _selectedSkillChips = useMemo(() => {
-    const selected = state.marketplace.selectedSkill;
-    if (!selected) return [];
-    return [
-      {
-        id: selected.id,
-        label: selected.name,
-        type: 'skill',
-        onRemove: () => dispatch({ type: 'marketplace/skill/clear' }),
-      },
-    ];
-  }, [state.marketplace.selectedSkill, dispatch]);
-
-  const _selectedAgentChip = useMemo(() => {
-    const selected = state.marketplace.selectedAgent;
-    if (!selected) return null;
-    return {
-      id: selected.id,
-        label: selected.display_name,
-        type: 'agent',
-        onRemove: () => dispatch({ type: 'ai/agent/clear' }),
-    };
-  }, [state.marketplace.selectedAgent, dispatch]);
-
-  const _selectedConnectorChips = useMemo(() => {
-    const selectedTools = state.marketplace.selectedConnectorTools || [];
-    return selectedTools.map(tool => ({
-      id: tool.id,
-        label: tool.name,
-        type: 'connector-tool',
-        onRemove: () => dispatch({ type: 'marketplace/connector/tool/remove', toolId: tool.id }),
-      }))
-      .filter(Boolean);
-  }, [state.marketplace.selectedConnectorTools, dispatch]);
+  }, []);
 
   return (
     <div className={styles['marketplace-controls']}>
@@ -185,29 +158,31 @@ export function MarketplaceControls() {
         <h3>Skills</h3>
         <div className={styles['controls-grid']}>
           {skills.map(skill => (
-            <div
+            <button
+              type="button"
               key={skill.id}
               className={`${styles['control-card']} ${state.marketplace.selectedSkill?.id === skill.id ? styles['selected'] : ''}`}
+              aria-pressed={state.marketplace.selectedSkill?.id === skill.id}
               onClick={() => handleSkillSelect(skill)}
             >
-              <div className={styles['card-header']}>
+              <span className={styles['card-header']}>
                 <span className={styles['badge']}>{skill.category.name}</span>
                 {skill.price ? (
                   <span className={styles['price']}>{skill.price.currency} {skill.price.amount / 100}</span>
                 ) : (
                   <span className={`${styles['price']} ${styles['free']}`}>FREE</span>
                 )}
-              </div>
-              <div className={styles['card-body']}>
-                <h4>{skill.name}</h4>
-                <p>{skill.summary}</p>
-                <div className={styles['tech-tags']}>
+              </span>
+              <span className={styles['card-body']}>
+                <strong>{skill.name}</strong>
+                <span className={styles.description}>{skill.summary}</span>
+                <span className={styles['tech-tags']}>
                   {skill.technologies.slice(0, 3).map(tech => (
                     <span key={tech} className={styles['tag']}>{tech}</span>
                   ))}
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+            </button>
           ))}
         </div>
       </div>
@@ -216,25 +191,27 @@ export function MarketplaceControls() {
         <h3>Agents</h3>
         <div className={styles['controls-grid']}>
           {agents.map(agent => (
-            <div
+            <button
+              type="button"
               key={agent.id}
               className={`${styles['control-card']} ${state.marketplace.selectedAgent?.id === agent.id ? styles['selected'] : ''}`}
+              aria-pressed={state.marketplace.selectedAgent?.id === agent.id}
               onClick={() => handleAgentSelect(agent)}
             >
-              <div className={styles['card-header']}>
+              <span className={styles['card-header']}>
                 <span className={styles['badge']}>{agent.role}</span>
                 <span className={styles['status']}>{agent.status}</span>
-              </div>
-              <div className={styles['card-body']}>
-                <h4>{agent.display_name}</h4>
-                <p>{agent.mission}</p>
-                <div className={styles['capabilities']}>
+              </span>
+              <span className={styles['card-body']}>
+                <strong>{agent.display_name}</strong>
+                <span className={styles.description}>{agent.mission}</span>
+                <span className={styles.capabilities}>
                   {agent.capabilities.slice(0, 2).map(cap => (
                     <span key={cap} className={styles['tag']}>{cap}</span>
                   ))}
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+            </button>
           ))}
         </div>
       </div>
@@ -243,27 +220,30 @@ export function MarketplaceControls() {
         <h3>Connectors</h3>
         <div className={styles['controls-grid']}>
           {connectors.map(connector => (
-            <div
+            <button
+              type="button"
               key={connector.id}
               className={`${styles['control-card']} ${connector.status === 'connected' ? styles['connected'] : ''}`}
-              onClick={() => connector.status === 'disconnected' && handleConnectorConnect(connector.id)}
+              aria-pressed={connector.status === 'connected'}
+              disabled={connector.status === 'connected'}
+              onClick={() => { void handleConnectorConnect(connector.id); }}
             >
-              <div className={styles['card-header']}>
+              <span className={styles['card-header']}>
                 <span className={styles['status-indicator']}>{connector.status}</span>
-              </div>
-              <div className={styles['card-body']}>
-                <h4>{connector.name}</h4>
-                <p>{connector.description}</p>
-                <div className={styles['tools-list']}>
+              </span>
+              <span className={styles['card-body']}>
+                <strong>{connector.name}</strong>
+                <span className={styles.description}>{connector.description}</span>
+                <span className={styles['tools-list']}>
                   {connector.tools.map(tool => (
-                    <div key={tool.id} className={styles['tool-item']}>
+                    <span key={tool.id} className={styles['tool-item']}>
                       <span className={styles['tool-name']}>{tool.name}</span>
                       <span className={styles['tool-permission']}>{tool.permission}</span>
-                    </div>
+                    </span>
                   ))}
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+            </button>
           ))}
         </div>
       </div>
