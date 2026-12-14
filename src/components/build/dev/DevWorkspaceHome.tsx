@@ -20,6 +20,8 @@ import { ModelControlsPanel } from '../generator/ModelControlsPanel';
 import { SplitView } from '../generator/SplitView';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
 import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
+import { IntelligenceStrip } from '../generator/IntelligenceStrip';
+import { PreviewGuideDialog, usePreviewGuide } from '../generator/PreviewOnboarding';
 import previewStyles from '../generator/preview-workspace.module.css';
 import { profileToControls } from '@/lib/build/profile';
 import styles from '../generator/generator.module.css';
@@ -302,6 +304,7 @@ export function DevWorkspaceHome({ registryCount, templates = [] }: { registryCo
 const facts = workspaceFacts(state, { registryCount });
   const language = useSiteLanguage();
   const translate = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
+  const previewGuide = usePreviewGuide(view === 'preview');
   const scope = generationCheckoutScope(state);
   const currentScope = useRef(scope);
   const [requests] = useState(createGenerationRequestLock);
@@ -360,14 +363,23 @@ const facts = workspaceFacts(state, { registryCount });
   const [compactPanel, setCompactPanel] = useState<'preview' | 'generation'>('preview');
   const [workspaceTool, setWorkspaceTool] = useState<'generation' | 'source'>('generation');
 
+  const handleModelSelect = (model: NormalizedModel) => {
+    dispatch({ type: 'ai/routing-mode', mode: 'manual' });
+    dispatch({ type: 'ai/selection', providerId: model.providerId, modelId: model.modelId });
+  };
+
+  const handleSetAuto = () => {
+    dispatch({ type: 'ai/routing-mode', mode: 'auto' });
+  };
+
   const modelPicker = (
     <ComposerModelPicker
       models={intelligence.models}
       providers={intelligence.providers}
       selected={state.ai.routingMode === 'manual' && state.ai.providerId && state.ai.modelId ? { providerId: state.ai.providerId, modelId: state.ai.modelId } : null}
       routingMode={state.ai.routingMode}
-      onSelect={(model) => { dispatch({ type: 'ai/routing-mode', mode: 'manual' }); dispatch({ type: 'ai/selection', providerId: model.providerId, modelId: model.modelId }); }}
-      onSetAuto={() => dispatch({ type: 'ai/routing-mode', mode: 'auto' })}
+      onSelect={handleModelSelect}
+      onSetAuto={handleSetAuto}
       disabled={planning}
       loading={intelligence.loading}
       error={intelligence.error}
@@ -434,7 +446,7 @@ const facts = workspaceFacts(state, { registryCount });
         <div className={dashStyles.sendRow}>
           <span className={dashStyles.sendNote}>{state.ai.routingMode === 'auto' ? 'AUTO · RouterV2 resolves' : 'MANUAL · exact model, no fallback'}</span>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            {planning ? <button type="button" className={previewStyles.cancelButton} onClick={cancelPlanning}>Cancel planning</button> : null}
+            {planning ? <button type="button" className={previewStyles.cancelButton} onClick={cancelPlanning}>{translate('Cancel planning', 'إلغاء التخطيط')}</button> : null}
             <button type="submit" className={dashStyles.goldButton} disabled={!draft.trim() || planning} aria-label="Generate engineering plan" title="Generate a plan with the canonical provider runtime">
               <span aria-hidden="true">↑</span> Plan
             </button>
@@ -491,7 +503,7 @@ const facts = workspaceFacts(state, { registryCount });
   }
 
   return <>
-    <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view}`} aria-label={translate('Build workspace', 'مساحة عمل البناء')} data-stage={stage}>
+    <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view} ${previewStyles.observatory}`} aria-label={translate('Build workspace', 'مساحة عمل البناء')} data-stage={stage}>
       {/*
         The workspace header is the reusable one, not a private one. The mode
         controls go into its slot, so the identity, the modes and the measured
@@ -560,35 +572,51 @@ const facts = workspaceFacts(state, { registryCount });
       </div> : view === 'preview' ? (
         <div className={previewStyles.workspace} data-engineering-workspace data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
           <header className={previewStyles.workspaceHeading}>
-            <div><span>KNOuX BUILD</span><h1>Project preview</h1></div>
+            <div><span>KNOuX BUILD</span><h1>{translate('Project preview', 'معاينة المشروع')}</h1></div>
             <div className={previewStyles.desktopControls}>
+              <button type="button" className={`bo-chip ${previewStyles.guideButton}`} onClick={() => previewGuide.open('guide')} aria-haspopup="dialog">
+                <span aria-hidden="true" className={previewStyles.guideGlyph}>?</span>
+                {translate('Guide', 'الدليل')}
+              </button>
               {!expandedPreview && <label className={previewStyles.resizeControl}>
-                <span>Preview width <output>{previewWidth}%</output></span>
-                <input type="range" min={36} max={64} value={previewWidth} onChange={(event) => setPreviewWidth(event.currentTarget.valueAsNumber)} aria-label="Preview width" aria-valuetext={`${previewWidth}%`} />
+                <span>{translate('Preview width', 'عرض المعاينة')} <output>{previewWidth}%</output></span>
+                <input type="range" min={36} max={64} value={previewWidth} onChange={(event) => setPreviewWidth(event.currentTarget.valueAsNumber)} aria-label={translate('Preview width', 'عرض المعاينة')} aria-valuetext={`${previewWidth}%`} />
               </label>}
               <button type="button" className="bo-chip" aria-pressed={expandedPreview} onClick={() => setExpandedPreview((expanded) => !expanded)}>
-                {expandedPreview ? 'Show generation panel' : 'Expand preview'}
+                {expandedPreview ? translate('Show generation panel', 'إظهار لوحة التوليد') : translate('Expand preview', 'توسيع المعاينة')}
               </button>
             </div>
           </header>
-          <div className={previewStyles.compactControls} role="group" aria-label="Compact workspace panel">
-            <button type="button" className="bo-chip" aria-pressed={compactPanel === 'preview'} onClick={() => setCompactPanel('preview')}>Preview</button>
-            <button type="button" className="bo-chip" aria-pressed={compactPanel === 'generation'} onClick={() => setCompactPanel('generation')}>Workbench</button>
+          <div className={previewStyles.compactControls} role="group" aria-label={translate('Compact workspace panel', 'لوحة مساحة العمل المدمجة')}>
+            <button type="button" className="bo-chip" aria-pressed={compactPanel === 'preview'} onClick={() => setCompactPanel('preview')}>{translate('Preview', 'المعاينة')}</button>
+            <button type="button" className="bo-chip" aria-pressed={compactPanel === 'generation'} onClick={() => setCompactPanel('generation')}>{translate('Workbench', 'ورشة العمل')}</button>
+            <button type="button" className="bo-chip" onClick={() => previewGuide.open('guide')} aria-label={translate('Open the workspace guide', 'افتح دليل مساحة العمل')}><span aria-hidden="true">?</span></button>
           </div>
           <div className={previewStyles.layout} data-expanded={expandedPreview} data-compact-panel={compactPanel} style={{ '--preview-share': `${previewWidth}fr`, '--generation-share': `${100 - previewWidth}fr` } as CSSProperties}>
-            <section className={previewStyles.preview} aria-label="Preview workspace"><Preview cinematic workspace /></section>
-            <div className={previewStyles.workbench}>
-              <div className={previewStyles.workbenchControls} role="group" aria-label="Workbench panel">
-                <button type="button" className="bo-chip" aria-pressed={workspaceTool === 'generation'} onClick={() => setWorkspaceTool('generation')}>Generation</button>
-                <button type="button" className="bo-chip" aria-pressed={workspaceTool === 'source'} onClick={() => setWorkspaceTool('source')}>Source files</button>
+            <section className={previewStyles.preview} aria-label={translate('Preview workspace', 'مساحة معاينة المشروع')}><Preview cinematic workspace /></section>
+            <div className={previewStyles.rightColumn}>
+              <IntelligenceStrip
+                models={intelligence.models}
+                providers={intelligence.providers}
+                loading={intelligence.loading}
+                error={intelligence.error}
+                onModelSelect={handleModelSelect}
+                onSetAuto={handleSetAuto}
+              />
+              <div className={previewStyles.workbench}>
+                <div className={previewStyles.workbenchControls} role="group" aria-label={translate('Workbench panel', 'لوحة ورشة العمل')}>
+                  <button type="button" className="bo-chip" aria-pressed={workspaceTool === 'generation'} onClick={() => setWorkspaceTool('generation')}><span className={previewStyles.tabGlyph} aria-hidden="true">⚙</span>{translate('Generation', 'التوليد')}</button>
+                  <button type="button" className="bo-chip" aria-pressed={workspaceTool === 'source'} onClick={() => setWorkspaceTool('source')}><span className={previewStyles.tabGlyph} aria-hidden="true">{'{ }'}</span>{translate('Source files', 'ملفات المصدر')}</button>
+                </div>
+                <div hidden={workspaceTool !== 'generation'}>
+                  <GenerationMonitor modelPicker={modelPicker} draft={draft} onDraft={setDraftOverride} onCompile={(event) => void compile(event)} planning={planning} engineering={engineering} onCancel={cancelPlanning} onReview={reviewFromPreview} onFollowUp={(event, text, previousPlan) => void compile(event, { text, previousPlan })} />
+                </div>
+                {workspaceTool === 'source' ? <Code /> : null}
               </div>
-              <div hidden={workspaceTool !== 'generation'}>
-                <GenerationMonitor modelPicker={modelPicker} draft={draft} onDraft={setDraftOverride} onCompile={(event) => void compile(event)} planning={planning} engineering={engineering} onCancel={cancelPlanning} onReview={reviewFromPreview} onFollowUp={(event, text, previousPlan) => void compile(event, { text, previousPlan })} />
-              </div>
-              {workspaceTool === 'source' ? <Code /> : null}
             </div>
           </div>
           <GenerationLifecycleRail state={state} session={engineering} />
+          <PreviewGuideDialog mode={previewGuide.mode} open={previewGuide.open} close={previewGuide.close} />
         </div>
       ) : view === 'code' ? <div className={previewStyles.workspace}><header className={previewStyles.workspaceHeading}><div><span>BUILD / CHECKOUT</span><h1>Code Constellation</h1><p>Inspect the real source and file metadata for this checkout.</p></div></header><Code /></div>
         : <div className="dev-stage-surface"><h1 className="dev-surface-title">Product constellation</h1><Registry /></div>}
