@@ -48,205 +48,159 @@ interface Connector {
   tools: Array<{ id: string; name: string; permission: string }>;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-async function readCollection<T>(url: string): Promise<T[]> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Marketplace request failed (${response.status}): ${url}`);
-  const payload: unknown = await response.json();
-  if (!isRecord(payload) || !Array.isArray(payload.data)) {
-    throw new Error(`Marketplace response did not contain a data collection: ${url}`);
-  }
-  return payload.data as T[];
-}
-
-export function MarketplaceControls() {
+export function MarketplaceControls({ section }: { section?: 'agents' | 'skills' | 'connectors' }) {
   const { state, dispatch } = useBuildWorkspace();
-  const [skills, setSkills] = useState<MarketProductSummary[]>([]);
+  const [skills] = useState<MarketProductSummary[]>([]);
   const [agents, setAgents] = useState<AgentDescriptor[]>([]);
-  const [connectors, setConnectors] = useState<Connector[]>([]);
+  const [connectors] = useState<Connector[]>([]);
+  const [loading, setLoading] = useState(section !== 'skills' && section !== 'connectors');
 
+  // Only the Agent catalogue is implemented in this checkout. Skills and
+  // Connectors deliberately report their unavailable contract instead of
+  // calling invented endpoints or presenting catalogue entries as installed.
   useEffect(() => {
-    let active = true;
-    const fetchMarketplaceData = async () => {
+    if (section === 'skills' || section === 'connectors') return;
+    const controller = new AbortController();
+    const fetchAgents = async () => {
       try {
-        const [loadedSkills, loadedAgents, connectorProducts] = await Promise.all([
-          readCollection<MarketProductSummary>('/api/market/products?category=skills&status=published&limit=50'),
-          readCollection<AgentDescriptor>('/api/agents/catalog?status=active&limit=20'),
-          readCollection<MarketProductSummary>('/api/market/products?category=connectors&status=published&limit=20'),
-        ]);
-        const loadedConnectors = await Promise.all(connectorProducts.map(async (product) => {
-          const response = await fetch(`/api/market/connectors/${product.id}/status`);
-          if (!response.ok) throw new Error(`Connector status request failed (${response.status}).`);
-          const connection: unknown = await response.json();
-          if (!isRecord(connection) || typeof connection.connected !== 'boolean') {
-            throw new Error('Connector status response is invalid.');
-          }
-          return {
-            id: product.id,
-            name: product.name,
-            description: product.summary,
-            status: connection.connected ? 'connected' : 'disconnected',
-            permissions: Object.entries(product.license_rights)
-              .filter(([, enabled]) => enabled)
-              .map(([permission]) => permission),
-            tools: [],
-          } satisfies Connector;
-        }));
-        if (!active) return;
-        setSkills(loadedSkills);
-        setAgents(loadedAgents);
-        setConnectors(loadedConnectors);
+        setLoading(true);
+        const response = await fetch('/api/build/agents', { cache: 'no-store', signal: controller.signal });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message ?? 'Agent catalogue unavailable.');
+        const items = (result.items ?? []) as Array<{
+          id: string; slug: string; displayName: string; version: string;
+          status: AgentDescriptor['status']; summary: string; role: string;
+          capabilities: string[]; permissionLevel: AgentDescriptor['permission_level'];
+        }>;
+        setAgents(items.map((agent) => ({
+          id: agent.id,
+          slug: agent.slug,
+          display_name: agent.displayName,
+          version: agent.version,
+          status: agent.status,
+          summary: agent.summary,
+          mission: agent.summary,
+          role: agent.role,
+          capabilities: agent.capabilities,
+          supported_task_types: [],
+          permission_level: agent.permissionLevel,
+        })));
       } catch (error) {
-        if (!active) return;
-        console.error('Marketplace fetch error:', error);
-        toast.error('Failed to load marketplace capabilities');
+        if (controller.signal.aborted) return;
+        console.error('Agent catalogue fetch error:', error);
+        toast.error('The real Agent catalogue could not be loaded');
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
-
-    void fetchMarketplaceData();
-    return () => { active = false; };
-  }, []);
+    void fetchAgents();
+    return () => controller.abort();
+  }, [section]);
 
   // Skill selection handler
   const handleSkillSelect = useCallback((skill: MarketProductSummary) => {
-    dispatch({ type: 'marketplace/skill/select', skillId: skill.id, version: skill.latest_version });
+    dispatch({ type: 'marketplace/skill/select', skillId: skill.id, skillName: skill.name, version: skill.latest_version });
     toast.success(`Skill "${skill.name}" attached`);
   }, [dispatch]);
 
   // Agent selection handler
   const handleAgentSelect = useCallback((agent: AgentDescriptor) => {
-    dispatch({ type: 'ai/agent/select', agentId: agent.id, version: agent.version });
+    dispatch({ type: 'ai/agent/select', agentId: agent.id, agentName: agent.display_name, version: agent.version });
     toast.success(`Agent "${agent.display_name}" selected`);
   }, [dispatch]);
 
-  // Connector connection handler
-  const handleConnectorConnect = useCallback(async (connectorId: string) => {
-    try {
-      const response = await fetch(`/api/market/connectors/${connectorId}/connect`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ redirect_uri: window.location.origin + '/build/market/oauth-callback' }),
-      });
-      if (!response.ok) throw new Error('Connection failed');
-      const result: unknown = await response.json();
-      if (!isRecord(result)) throw new Error('Connector response is invalid.');
-      if (typeof result.oauth_url === 'string') {
-        window.location.href = result.oauth_url;
-      } else {
-        toast.success('Connector connected successfully');
-        const refreshConnectors = async () => {
-          await new Promise<void>((resolve) => window.setTimeout(resolve, 2000));
-          setConnectors(await readCollection<Connector>('/api/market/connectors'));
-        };
-        void refreshConnectors().catch((error: unknown) => {
-          console.error('Connector status refresh error:', error);
-          toast.error('Connector connected, but its status could not be refreshed');
-        });
-      }
-    } catch (error) {
-      console.error('Connector connect error:', error);
-      toast.error('Failed to connect connector');
-    }
-  }, []);
-
   return (
     <div className={styles['marketplace-controls']}>
-      <div className={styles['marketplace-section']}>
+      {(!section || section === 'skills') ? <div className={styles['marketplace-section']}>
         <h3>Skills</h3>
         <div className={styles['controls-grid']}>
+          {!skills.length ? <p className={styles['empty-state']}>Marketplace Skills API is not available in this checkout. No Skill is installed or attached.</p> : null}
           {skills.map(skill => (
-            <button
-              type="button"
+            <div
               key={skill.id}
               className={`${styles['control-card']} ${state.marketplace.selectedSkill?.id === skill.id ? styles['selected'] : ''}`}
-              aria-pressed={state.marketplace.selectedSkill?.id === skill.id}
               onClick={() => handleSkillSelect(skill)}
             >
-              <span className={styles['card-header']}>
+              <div className={styles['card-header']}>
                 <span className={styles['badge']}>{skill.category.name}</span>
                 {skill.price ? (
                   <span className={styles['price']}>{skill.price.currency} {skill.price.amount / 100}</span>
                 ) : (
                   <span className={`${styles['price']} ${styles['free']}`}>FREE</span>
                 )}
-              </span>
-              <span className={styles['card-body']}>
-                <strong>{skill.name}</strong>
-                <span className={styles.description}>{skill.summary}</span>
-                <span className={styles['tech-tags']}>
+              </div>
+              <div className={styles['card-body']}>
+                <h4>{skill.name}</h4>
+                <p>{skill.summary}</p>
+                <div className={styles['tech-tags']}>
                   {skill.technologies.slice(0, 3).map(tech => (
                     <span key={tech} className={styles['tag']}>{tech}</span>
                   ))}
-                </span>
-              </span>
-            </button>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
-      </div>
+      </div> : null}
 
-      <div className={styles['marketplace-section']}>
+      {(!section || section === 'agents') ? <div className={styles['marketplace-section']}>
         <h3>Agents</h3>
         <div className={styles['controls-grid']}>
+          {loading ? <p className={styles['empty-state']}>Reading the real Agent registry…</p> : null}
+          {!loading && !agents.length ? <p className={styles['empty-state']}>No active Agent definitions were returned by the registry.</p> : null}
+          {!loading && agents.length ? <p className={styles['empty-state']}>Definition-only profiles. Selecting an Agent does not claim orchestration execution.</p> : null}
           {agents.map(agent => (
-            <button
-              type="button"
+            <div
               key={agent.id}
               className={`${styles['control-card']} ${state.marketplace.selectedAgent?.id === agent.id ? styles['selected'] : ''}`}
-              aria-pressed={state.marketplace.selectedAgent?.id === agent.id}
               onClick={() => handleAgentSelect(agent)}
             >
-              <span className={styles['card-header']}>
+              <div className={styles['card-header']}>
                 <span className={styles['badge']}>{agent.role}</span>
                 <span className={styles['status']}>{agent.status}</span>
-              </span>
-              <span className={styles['card-body']}>
-                <strong>{agent.display_name}</strong>
-                <span className={styles.description}>{agent.mission}</span>
-                <span className={styles.capabilities}>
+              </div>
+              <div className={styles['card-body']}>
+                <h4>{agent.display_name}</h4>
+                <p>{agent.mission}</p>
+                <div className={styles['capabilities']}>
                   {agent.capabilities.slice(0, 2).map(cap => (
                     <span key={cap} className={styles['tag']}>{cap}</span>
                   ))}
-                </span>
-              </span>
-            </button>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
-      </div>
+      </div> : null}
 
-      <div className={styles['marketplace-section']}>
+      {(!section || section === 'connectors') ? <div className={styles['marketplace-section']}>
         <h3>Connectors</h3>
         <div className={styles['controls-grid']}>
+          {!connectors.length ? <p className={styles['empty-state']}>Connector connection, discovery and tool-execution APIs are not available in this checkout. No account is connected and no tool is authorized.</p> : null}
           {connectors.map(connector => (
-            <button
-              type="button"
+            <div
               key={connector.id}
               className={`${styles['control-card']} ${connector.status === 'connected' ? styles['connected'] : ''}`}
-              aria-pressed={connector.status === 'connected'}
-              disabled={connector.status === 'connected'}
-              onClick={() => { void handleConnectorConnect(connector.id); }}
             >
-              <span className={styles['card-header']}>
+              <div className={styles['card-header']}>
                 <span className={styles['status-indicator']}>{connector.status}</span>
-              </span>
-              <span className={styles['card-body']}>
-                <strong>{connector.name}</strong>
-                <span className={styles.description}>{connector.description}</span>
-                <span className={styles['tools-list']}>
+              </div>
+              <div className={styles['card-body']}>
+                <h4>{connector.name}</h4>
+                <p>{connector.description}</p>
+                <div className={styles['tools-list']}>
                   {connector.tools.map(tool => (
-                    <span key={tool.id} className={styles['tool-item']}>
+                    <div key={tool.id} className={styles['tool-item']}>
                       <span className={styles['tool-name']}>{tool.name}</span>
                       <span className={styles['tool-permission']}>{tool.permission}</span>
-                    </span>
+                    </div>
                   ))}
-                </span>
-              </span>
-            </button>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
-      </div>
+      </div> : null}
     </div>
   );
 }
