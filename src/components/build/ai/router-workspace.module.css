@@ -16,32 +16,38 @@
   --operational-glow: #a572e665;
 }
 
+/* Violet/gold perimeter: a contained nebula wash behind content, never a page background. */
 .router::before {
   content: '';
   position: absolute;
-  inset: -16px -12px -20px;
+  inset: -20px -16px -24px;
   z-index: 0;
   pointer-events: none;
-  border-radius: 32px;
+  border-radius: 34px;
   background:
-    radial-gradient(58% 42% at 0% 4%, rgba(139, 79, 217, .32), transparent 66%),
-    radial-gradient(50% 38% at 100% 8%, rgba(88, 28, 135, .40), transparent 68%),
-    radial-gradient(44% 34% at 50% 105%, rgba(196, 138, 46, .14), transparent 70%),
-    radial-gradient(36% 28% at 98% 94%, rgba(255, 199, 96, .12), transparent 72%);
+    radial-gradient(60% 44% at 0% 4%, rgba(139, 79, 217, .38), transparent 68%),
+    radial-gradient(52% 40% at 100% 6%, rgba(88, 28, 135, .46), transparent 70%),
+    radial-gradient(46% 36% at 50% 108%, rgba(196, 138, 46, .18), transparent 72%),
+    radial-gradient(38% 30% at 98% 92%, rgba(255, 199, 96, .16), transparent 74%);
 }
 
 .router::after {
   content: '';
   position: absolute;
-  inset: -4px -2px;
+  inset: -8px -6px;
   z-index: 0;
   pointer-events: none;
-  border-radius: 26px;
+  border-radius: 30px;
   background:
-    radial-gradient(2.6px 2.6px at 2% 96%, rgba(255, 206, 116, .85), transparent 60%),
-    radial-gradient(2px 2px at 9% 103%, rgba(255, 190, 90, .7), transparent 60%),
-    radial-gradient(2.2px 2.2px at 97% 3%, rgba(214, 176, 255, .8), transparent 60%),
-    radial-gradient(1.8px 1.8px at 88% 0%, rgba(196, 148, 255, .6), transparent 60%);
+    radial-gradient(3px 3px at 2% 96%, rgba(255, 206, 116, .92), transparent 62%),
+    radial-gradient(2px 2px at 9% 104%, rgba(255, 190, 90, .8), transparent 62%),
+    radial-gradient(2.6px 2.6px at 97% 2%, rgba(214, 176, 255, .9), transparent 62%),
+    radial-gradient(2px 2px at 88% 0%, rgba(196, 148, 255, .72), transparent 62%),
+    radial-gradient(50% 40% at 0% 4%, rgba(139, 79, 217, .3), transparent 66%),
+    radial-gradient(42% 32% at 100% 6%, rgba(88, 28, 135, .34), transparent 68%),
+    radial-gradient(34% 26% at 50% 108%, rgba(196, 138, 46, .14), transparent 70%),
+    radial-gradient(28% 22% at 98% 92%, rgba(255, 199, 96, .12), transparent 72%);
+  opacity: .85;
 }
 
 .router :global(.dev-route) { position: relative; z-index: 1; padding-top: 4px; }
@@ -53,7 +59,7 @@
 .panel {
   position: relative;
   min-width: 0;
-  padding: clamp(13px, 1vw, 16px);
+  padding: clamp(14px, 1vw, 20px);
   border: 1px solid rgba(186, 155, 211, .38);
   border-radius: 18px;
   background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .92) 68%);
@@ -74,7 +80,19 @@
     linear-gradient(0deg, rgba(245, 196, 81, .12), transparent 26%);
 }
 .panel:hover::after,
-.panel:focus-within::after { opacity: 1; }
+.panel:focus-within::after {
+  opacity: 1;
+  background:
+    linear-gradient(180deg, rgba(196, 148, 255, .42), transparent 20%),
+    linear-gradient(0deg, rgba(255, 199, 96, .18), transparent 24%);
+}
+.panel:hover {
+  border-color: rgba(255, 199, 96, .5);
+  box-shadow:
+    0 16px 38px rgba(4, 3, 9, .52),
+    inset 0 1px 0 rgba(231, 199, 255, .26),
+    0 0 28px rgba(255, 199, 96, .12);
+}
 
 /* -------------------------------------------------------------------- hero */
 .title {
@@ -170,14 +188,14 @@
 /* ----------------------------------------------------- provider orbital ring */
 .orbitalSection {
   position: relative;
-  margin-bottom: 12px;
-  padding: 11px clamp(13px, 1vw, 16px) 12px;
-  border: 1px solid rgba(186, 155, 211, .38);
-  border-radius: 18px;
-  background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .92) 68%);
+  margin-bottom: 20px;
+  padding: 14px clamp(14px, 1vw, 20px) 16px;
+  border: 1px solid rgba(186, 155, 211, .42);
+  border-radius: 20px;
+  background: linear-gradient(152deg, rgba(34, 20, 58, .88), rgba(13, 9, 23, .94) 68%);
   box-shadow:
-    0 16px 38px rgba(4, 3, 9, .52),
-    inset 0 1px 0 rgba(231, 199, 255, .26);
+    0 18px 42px rgba(4, 3, 9, .56),
+    inset 0 1px 0 rgba(231, 199, 255, .3);
   overflow: hidden;
 }
 .orbitalSection::after {
@@ -186,11 +204,11 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: .6;
+  opacity: .65;
   background:
-    radial-gradient(60% 44% at 50% 44%, rgba(124, 58, 237, .22), transparent 72%),
-    linear-gradient(180deg, rgba(196, 148, 255, .26), transparent 22%),
-    linear-gradient(0deg, rgba(245, 196, 81, .1), transparent 24%);
+    radial-gradient(60% 44% at 50% 44%, rgba(124, 58, 237, .26), transparent 72%),
+    linear-gradient(180deg, rgba(196, 148, 255, .3), transparent 20%),
+    linear-gradient(0deg, rgba(245, 196, 96, .14), transparent 26%);
 }
 
 .orbitalHeader {
@@ -250,12 +268,12 @@
   z-index: 1;
   left: 50%;
   top: 62%;
-  width: min(560px, 84%);
-  height: 132px;
+  width: min(600px, 88%);
+  height: 152px;
   transform: translateX(-50%);
   border-radius: 50%;
-  border-top: 1px solid rgba(233, 213, 255, .28);
-  background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(192, 132, 252, .3), rgba(109, 40, 217, .12) 46%, transparent 72%);
+  border-top: 1px solid rgba(233, 213, 255, .34);
+  background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(192, 132, 252, .4), rgba(109, 40, 217, .16) 46%, transparent 72%);
   pointer-events: none;
 }
 
@@ -532,13 +550,28 @@
   grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2.4fr) auto;
   align-items: center;
   gap: 12px 20px;
-  margin-top: 12px;
-  padding: 11px 14px;
+  margin-top: 14px;
+  padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(186, 155, 211, .32);
-  background: rgba(17, 11, 29, .78);
-  box-shadow: inset 0 1px 0 rgba(231, 199, 255, .14);
+  border: 1px solid rgba(186, 155, 211, .36);
+  background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .94) 68%);
+  box-shadow:
+    0 14px 34px rgba(4, 3, 9, .52),
+    inset 0 1px 0 rgba(231, 199, 255, .22);
 }
+.orbitalInspector::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: .55;
+  background:
+    linear-gradient(180deg, rgba(196, 148, 255, .3), transparent 22%),
+    linear-gradient(0deg, rgba(245, 196, 81, .12), transparent 26%);
+}
+.orbitalInspector:hover::after,
+.orbitalInspector:focus-within::after { opacity: .8; }
 
 .inspectorIdentity {
   display: flex;
@@ -665,7 +698,7 @@
   z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(14px, 1.4vw, 20px);
+  gap: clamp(16px, 1.6vw, 24px);
   align-items: stretch;
 }
 
@@ -694,6 +727,13 @@
   background:
     linear-gradient(180deg, rgba(196, 148, 255, .26), transparent 22%),
     linear-gradient(0deg, rgba(245, 196, 81, .1), transparent 24%);
+}
+.routingStage .prompt:global(.dev-panel):hover::after,
+.outcome > :global(.dev-panel):hover::after {
+  opacity: .8;
+  background:
+    linear-gradient(180deg, rgba(196, 148, 255, .34), transparent 20%),
+    linear-gradient(0deg, rgba(255, 199, 96, .16), transparent 24%);
 }
 
 .router :global(.dev-panel__head) {
@@ -864,14 +904,19 @@
   border-radius: 14px;
   background: linear-gradient(145deg, #20152ddd, #0e0b17f5 68%);
   box-shadow: 0 12px 35px #04030879, inset 0 0 18px #9f70c31d;
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.router :global(.dev-panel):hover {
+  border-color: rgba(255, 199, 96, .5);
+  box-shadow: 0 12px 35px #04030879, inset 0 0 18px #9f70c31d, 0 0 26px rgba(255, 199, 96, .14);
 }
 .router :global(.dev-panel__head) {
-  padding: 13px 17px;
+  padding: 14px 18px;
   border-radius: 14px 14px 0 0;
   background: #2b1a3a9c;
   border-bottom: 1px solid #bea1db34;
 }
-.router :global(.dev-panel__body) { padding: 16px; }
+.router :global(.dev-panel__body) { padding: 18px 18px 16px; }
 .router :global(.dev-kv-table) { width: 100%; border-collapse: collapse; }
 .router :global(.dev-kv-table) th {
   position: sticky;
@@ -916,7 +961,21 @@
 
 /* The decision panel keeps the reference's quiet signal curve in its own
    lower region, behind the real result text. Pure SVG, no animation. */
-.decisionBody { position: relative; }
+.decisionBody { position: relative; isolation: isolate; }
+.decisionBody::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .6;
+  background:
+    radial-gradient(60% 44% at 50% 0%, rgba(124, 58, 237, .24), transparent 70%),
+    linear-gradient(180deg, rgba(196, 148, 255, .28), transparent 20%),
+    linear-gradient(0deg, rgba(245, 196, 96, .14), transparent 24%);
+}
+.decisionBody > * { position: relative; z-index: 1; }
 .decisionWave {
   position: absolute;
   left: 0;
