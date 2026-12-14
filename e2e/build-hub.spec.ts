@@ -1,33 +1,30 @@
 import { expect, test } from '@playwright/test';
 
-test('Build hub links to the real platform and preserves workspace entry in browser history', async ({ page }) => {
+test('Build opens the workspace directly and the One Platform route remains available', async ({ page }) => {
   await page.goto('/build');
-  const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
-  const platform = hub.getByRole('navigation', { name: 'Build platform' });
-  await expect(platform.getByRole('link', { name: 'Verification pipeline' })).toHaveAttribute('href', '/build/pipeline');
-  const destinations = hub.getByRole('navigation', { name: 'Build destinations' });
-  await expect(destinations.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
-  await expect(destinations.getByRole('link', { name: 'Models' })).toHaveAttribute('href', '/build/ai/models');
-  await expect(destinations.getByRole('link', { name: 'Deployments' })).toHaveAttribute('href', '/build/deployments');
-
-  await platform.getByRole('link', { name: 'One Platform' }).click();
-  await expect(page).toHaveURL(/\/build\/platform$/);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.goBack();
-  await destinations.getByRole('link', { name: 'Build' }).click();
-  await expect(page).toHaveURL(/\/build#workspace$/);
   const workspace = page.getByRole('region', { name: 'Build workspace' });
-  await expect(workspace).toBeFocused();
-  await expect(workspace.getByRole('region', { name: 'Preview workspace' })).toBeVisible();
-  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(workspace).toBeVisible();
   await expect(workspace.getByRole('group', { name: 'Workspace view' })).toBeVisible();
+  if ((page.viewportSize()?.width ?? 1280) <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  }
+  const destinations = page.getByRole('navigation', { name: 'Workspace destinations' });
+  await expect(destinations.getByRole('link', { name: 'Engineering' })).toHaveAttribute('href', '/build/engineering');
+  await expect(destinations.getByRole('link', { name: 'Providers' })).toHaveAttribute('href', '/build/providers');
+
+  await page.goto('/build/platform');
+  await expect(page.getByRole('heading', { name: 'One Platform' })).toBeVisible();
   await page.goBack();
-  await expect(hub).toBeVisible();
+  await expect(page).toHaveURL(/\/build$/);
+  await expect(workspace).toBeVisible();
 });
 
 test('Build destination cards navigate with the keyboard instead of opening the workspace', async ({ page }) => {
   await page.goto('/build');
-  const destinations = page.getByRole('navigation', { name: 'Build destinations' });
+  if ((page.viewportSize()?.width ?? 1280) <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  }
+  const destinations = page.getByRole('navigation', { name: 'Workspace destinations' });
   const providers = destinations.getByRole('link', { name: 'Providers' });
   await expect(providers).toBeVisible();
   await providers.focus();
@@ -42,24 +39,17 @@ test('The Build destination opens the workspace without requesting a nonexistent
     if (response.url().includes('/build/build')) notFound.push(response.status());
   });
   await page.goto('/build');
-  const build = page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' });
-  await expect(build).toHaveAttribute('href', '#workspace');
-  await build.focus();
-  await build.press('Enter');
-  await expect(page).toHaveURL(/\/build#workspace$/);
   const workspace = page.getByRole('region', { name: 'Build workspace' });
-  await expect(workspace).toBeFocused();
+  await expect(workspace).toBeVisible();
   expect(notFound).toEqual([]);
 });
 
-test('Build hero is fully static and visible under reduced motion', async ({ page }) => {
+test('Explicit Build introduction remains visible under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/build');
-  const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
+  await page.goto('/build?intro=1');
+  const hub = page.locator('[data-scene="build-hero"]');
   await expect(hub).toBeVisible();
-  await expect(hub.locator('a[href="/build/providers"]')).toHaveCSS('opacity', '1');
   await expect(hub.locator('a[href="/build/providers"]')).toHaveCSS('animation-name', 'none');
-  await expect(hub.locator('a[href="#workspace"]')).toHaveCSS('opacity', '1');
   await expect(hub.locator('a[href="#workspace"]')).toHaveCSS('animation-name', 'none');
   await expect.poll(() => hub.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0);
 });

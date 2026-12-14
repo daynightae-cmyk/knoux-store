@@ -1,0 +1,121 @@
+.marketplace-panel-wrapper {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.marketplace-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  color: var(--text);
+}
+
+.marketplace-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.marketplace-panel-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.marketplace-panel-action {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.marketplace-panel-action:hover {
+  border-color: var(--violet);
+  color: var(--violet-soft);
+}
+
+.marketplace-panel-action:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .marketplace-panel-wrapper {
+    padding: 12px;
+  }
+
+  .marketplace-panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* --- local agent contributions (preserved + merged) --- */
+
+.marketplace-panel {
+  background: var(--surface-primary);
+  border-radius: 12px;
+  padding: 20px 28px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.marketplace-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.marketplace-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.marketplace-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.marketplace-panel-action {
+  background: var(--primary-subtle);
+  color: var(--primary-main);
+  border: 1px solid var(--primary-border);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.marketplace-panel-action:hover {
+  background: var(--primary-main);
+  color: var(--surface-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .marketplace-panel {
+    padding: 16px 20px;
+  }
+  .marketplace-panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

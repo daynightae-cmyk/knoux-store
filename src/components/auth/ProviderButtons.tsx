@@ -41,7 +41,7 @@ function ProviderButton({ provider, connected }: { provider: AuthProviderName; c
   );
 }
 
-export function ProviderButtons({ capabilities }: { capabilities: AuthCapabilities }) {
+export function ProviderButtons({ capabilities, next }: { capabilities: AuthCapabilities; next?: string }) {
   const [state, formAction] = useActionState(oauthSignInAction, IDLE_STATE);
   const connected = [capabilities.google && 'Google', capabilities.github && 'GitHub'].filter(Boolean);
   return (
@@ -52,6 +52,7 @@ export function ProviderButtons({ capabilities }: { capabilities: AuthCapabiliti
         <span className="auth-divider__rule" aria-hidden="true" />
       </div>
       <form className="auth-providers__row" action={formAction}>
+        {next ? <input type="hidden" name="next" value={next} /> : null}
         <ProviderButton provider="google" connected={capabilities.google} />
         <ProviderButton provider="github" connected={capabilities.github} />
       </form>

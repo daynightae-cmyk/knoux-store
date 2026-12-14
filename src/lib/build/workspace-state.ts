@@ -143,6 +143,18 @@ export type BuildWorkspaceState = {
    * panel that merely looks broken is not.
    */
   access: 'unknown' | 'granted' | 'refused';
+  /** Marketplace selections for Skills, Agents, and Connectors */
+  marketplace: {
+    selectedSkill: { id: string; name: string; version: string } | null;
+    selectedAgent: { id: string; display_name: string; version: string } | null;
+    selectedConnectorTools: { id: string; name: string; connectorId: string }[];
+  };
+};
+
+const initialMarketplace = {
+  selectedSkill: null,
+  selectedAgent: null,
+  selectedConnectorTools: [] as { id: string; name: string; connectorId: string }[],
 };
 
 /**
@@ -242,6 +254,7 @@ export const initialBuildState: BuildWorkspaceState = {
   status: 'idle',
   error: null,
   access: 'unknown',
+  marketplace: initialMarketplace,
 };
 
 export type BuildAction =
@@ -299,6 +312,11 @@ export type BuildAction =
   | { type: 'preview/refresh' }
   | { type: 'preview/console'; consoleState: PreviewState['consoleState'] }
   | { type: 'runtime/resolved'; runtime: RuntimeProcess }
+  | { type: 'marketplace/skill/select'; skillId: string; version: string }
+  | { type: 'marketplace/skill/clear' }
+  | { type: 'ai/agent/select'; agentId: string; version: string }
+  | { type: 'ai/agent/clear' }
+  | { type: 'marketplace/connector/tool/remove'; toolId: string }
   | { type: 'reset' };
 
 /**
@@ -579,6 +597,27 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
 
     case 'runtime/resolved':
       return { ...state, runtime: action.runtime };
+
+    case 'marketplace/skill/select':
+      return { ...state, marketplace: { ...state.marketplace, selectedSkill: { id: action.skillId, name: '', version: action.version } } };
+
+    case 'marketplace/skill/clear':
+      return { ...state, marketplace: { ...state.marketplace, selectedSkill: null } };
+
+    case 'ai/agent/select':
+      return { ...state, marketplace: { ...state.marketplace, selectedAgent: { id: action.agentId, display_name: '', version: action.version } } };
+
+    case 'ai/agent/clear':
+      return { ...state, marketplace: { ...state.marketplace, selectedAgent: null } };
+
+    case 'marketplace/connector/tool/remove':
+      return {
+        ...state,
+        marketplace: {
+          ...state.marketplace,
+          selectedConnectorTools: state.marketplace.selectedConnectorTools.filter((tool) => tool.id !== action.toolId),
+        },
+      };
 
     case 'reset':
       // Keep the detected adapter and provider projection: re-detecting the

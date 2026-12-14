@@ -3,47 +3,41 @@
 /**
  * Build entry - NSIS 82231 ("Welcome to KNOUX STORE").
  *
- * The landing opens on HeroBuild: the KNOuX mark centre stage as a
- * pulsing 3D glass object, with a single unambiguous call to action
- * ("Enter the Build workspace") and four raised-glass destination
- * cards orbiting around it. Everything else is atmospherics — nebula
- * banks, orbital rings, dust grain and the Earth limb — held off the
- * first frame so the page opens fast.
+ * `/build` is the deterministic creation workspace. The cinematic HeroBuild
+ * remains available at `/build?intro=1`; remembered intent or a restored
+ * project never changes which surface a public Build link opens.
  *
- * The engineering workspace loads on demand (via `next/dynamic`) only
- * when the visitor steps through the mark, a stored intent exists, or
- * the URL carries `#workspace`. That split is what keeps the opening
- * from hanging: nothing below the landing is evaluated until it is
- * actually needed.
+ * `/build#workspace` is the explicit Preview compatibility destination. It
+ * selects Preview and moves focus to the workspace; bare `/build` selects the
+ * composer. Back/Forward therefore restores the same surface every time.
  *
- * The workspace is opened by a deliberate act, so it is loaded when it
- * is needed, not with the page.
+ * The engineering workspace loads on demand through `next/dynamic`; the
+ * introduction and its atmospherics are evaluated only for the explicit intro.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { BuildEntryGate } from './BuildEntryGate';
 import { HeroBuild } from './HeroBuild';
 import { cueAtmosphere } from './living-atmosphere';
+import type { DashboardTemplate } from './BuildDashboard';
 
 const Workspace = dynamic(
   () => import('./DevWorkspaceHome').then((module) => module.DevWorkspaceHome),
   { ssr: false, loading: () => null },
 );
 
-export function BuildEntry({ registryCount }: { registryCount?: number }) {
-  const { state, dispatch } = useBuildWorkspace();
-  const [entered, setEntered] = useState(false);
+export function BuildEntry({ registryCount, templates, introduction = false }: { registryCount?: number; templates?: readonly DashboardTemplate[]; introduction?: boolean }) {
+  const { dispatch } = useBuildWorkspace();
+  const [previewMode, setPreviewMode] = useState(false);
   const focusWorkspace = useRef(false);
 
   useEffect(() => {
     const sync = () => {
       const atWorkspace = window.location.hash === '#workspace';
-      setEntered(atWorkspace);
-      if (atWorkspace) {
-        focusWorkspace.current = true;
-        dispatch({ type: 'surface/active', surface: 'preview' });
-      }
+      setPreviewMode(atWorkspace);
+      dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
+      if (atWorkspace) focusWorkspace.current = true;
     };
     sync();
     window.addEventListener('hashchange', sync);
@@ -55,7 +49,7 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
   }, [dispatch]);
 
   useEffect(() => {
-    if (!entered || !focusWorkspace.current) return;
+    if (!previewMode || !focusWorkspace.current) return;
     const deadline = performance.now() + 5000;
     let frame = 0;
     const settle = () => {
@@ -69,26 +63,26 @@ export function BuildEntry({ registryCount }: { registryCount?: number }) {
     };
     settle();
     return () => cancelAnimationFrame(frame);
-  }, [entered]);
+  }, [previewMode]);
 
+  const showWorkspace = !introduction || previewMode;
   useEffect(() => {
-    document.documentElement.toggleAttribute('data-build-constellation', !entered && !state.intent);
+    document.documentElement.toggleAttribute('data-build-constellation', !showWorkspace);
     window.dispatchEvent(new Event('knoux:build-surface'));
     return () => document.documentElement.removeAttribute('data-build-constellation');
-  }, [entered, state.intent]);
+  }, [showWorkspace]);
 
-  const workspace = entered || Boolean(state.intent) || Boolean(state.projectRef);
-  function enterWorkspace() {
+  const enterWorkspace = useCallback(() => {
     cueAtmosphere('wake');
     const { pathname, search } = window.location;
     window.history.pushState(window.history.state, '', `${pathname}${search}#workspace`);
     focusWorkspace.current = true;
     dispatch({ type: 'surface/active', surface: 'preview' });
-    setEntered(true);
-  }
+    setPreviewMode(true);
+  }, [dispatch]);
 
   return <>
-    <BuildEntryGate />
-    {workspace ? <Workspace registryCount={registryCount} /> : <HeroBuild onEnter={enterWorkspace} registryCount={registryCount} />}
+    <BuildEntryGate onEnter={enterWorkspace} />
+    {showWorkspace ? <Workspace registryCount={registryCount} templates={templates} /> : <HeroBuild onEnter={enterWorkspace} registryCount={registryCount} />}
   </>;
 }

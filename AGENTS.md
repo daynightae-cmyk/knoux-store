@@ -36,6 +36,27 @@ The five images are owner-approved design references only. Their visible provide
 Start from the real Preview and perform the preservation/Git audit described in the master brief. Do not claim PASS, working, live, free, 24/7 or production-ready without the relevant test/runtime evidence.
 
 
+## Owner-wide visual rules — ALL screens, agents and prompts (2026-12-13)
+
+These are owner-mandated acceptance rules for every KNOUX Store screen, every agent/worktree implementing a screen, every screen-specific prompt, and every visual QA screenshot. They are not optional styling suggestions.
+
+1. **The shared Build sidebar must be visible in every screen screenshot.** Desktop evidence must show the complete existing sidebar, including its brand/navigation context; never crop it out, hide it for a cleaner composition, place content over it, or replace it with a page-specific sidebar. At smaller widths, keep the existing responsive navigation visibly represented (compact rail or open drawer in the evidence). Do not redesign or duplicate the shared sidebar. Reserve its actual width before laying out page content. No page content may overflow beneath it, collide with it, or be clipped at either horizontal edge.
+
+2. **Give panels and cards real breathing room.** Independent panels must not touch, overlap, merge visually, or look compressed. On desktop, target at least 16px between major panels/cards, 12–16px between stacked right-column sections, and 18–24px internal panel padding; use the established spacing scale and adjust responsively. In dense right columns (including registries, filters, inspector panels and status cards), use explicit grid/flex gaps, min-width: 0, safe wrapping and clear section hierarchy. Never solve crowding by shrinking text until it becomes unreadable.
+
+3. **Keep the existing cosmic canvas visible.** Preserve the current section/page background and the surrounding cosmic/nebula atmosphere. The outer page/canvas must not become one large opaque card or boxed wrapper. Do not add a full-screen glass rectangle, full-page opaque gradient, or enclosing panel that masks the stars/nebula. Only individual content surfaces may use glass/panel backgrounds; maintain visible negative space between and around them.
+
+4. **Use references as foreground composition guidance, not replacement page backgrounds.** Never set an entire screenshot/reference image as the page background or use its opaque background to cover the existing KNOUX canvas. Rebuild/use only the relevant foreground composition (panels, cards, devices, illustrations, light trails and decorative details) over the existing section background. When a reference contains a local background that is genuinely part of one component, confine that treatment to that component's own region; do not replace the global canvas. Preserve the current background already implemented for the section.
+
+5. **Make the violet-and-gold edge atmosphere unmistakably visible.** Around the outer edges of the page content and key panels, provide intentional, visible violet nebula/smoke and warm gold/amber flame-like light, embers or luminous trails. It must be perceptible at the target screenshot size without obscuring labels, controls or data. Use the approved KNOUX violet/gold tokens and opacity derivatives; keep the effects behind content, clipped/contained to appropriate edges, layered and premium rather than random neon. Static layered gradients/pseudo-elements are preferred. Do not introduce expensive WebGL, animated filter stacks or uncontrolled particle systems. Respect prefers-reduced-motion.
+
+6. **Screen evidence must prove these rules.** Every desktop before/after screenshot and reference comparison must include the full sidebar, visible cosmic canvas, uncluttered panel spacing and the edge atmosphere. Capture the entire viewport; do not crop away failed edges or the sidebar. At minimum compare 1670/1672×941 and a responsive viewport. Any failure is a visual defect to fix, not a reason to waive the rule.
+
+7. **Reference content is not product truth.** Use reference images for composition, layout and art direction only. Do not copy fictional names, URLs, branches, commits, counts, model labels, provider statuses, tests, connection states, timestamps or other sample facts into the live UI. Every displayed state must come from the actual repository, registry, API or runtime.
+
+### Mandatory instruction for every future screen prompt
+Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
+
 ## Isolated execution lock — KNOUX FREE AI UNIVERSE
 
 This repository is the isolated feature worktree. Before any feature work, read the root `ISOLATED_WORKSPACE_HANDOFF.md` and `QWENWORK_NEW_PROJECT_AND_TASK.md`, then all files under `docs/free-ai-universe/`.

@@ -14,6 +14,7 @@
 import Link from 'next/link';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { platformRuntime, REFUSED_NOTICE } from '@/lib/build/platform-runtime';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 import { ParticleMark } from '@/components/brand/ParticleMark';
 import { BuildStatusBar } from './BuildCommandRails';
 import { BuildStarfield } from './BuildStarfield';
@@ -223,7 +224,7 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
             <span className={s.daisRim} />
             <span className={s.daisGlow} />
           </div>
-          <Link href="/build#workspace" className={s.createCta}>
+          <Link href={BUILD_ROUTES.entry} className={s.createCta}>
             <span className={s.ctaIcon} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2Z M4 7.2l8 4.3 8-4.3M12 11.5V21" /></svg>
             </span>

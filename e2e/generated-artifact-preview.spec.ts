@@ -61,7 +61,7 @@ test('a generated artifact renders sandboxed and keeps its revision across viewp
   );
 
   await page.goto('/build');
-  await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'LISTENING', { timeout: 20000 });
+  await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'LISTENING', { timeout: 20000 });
 
   // Standard single-pass mode so one stream answers the request.
   const modes = page.getByRole('group', { name: 'KNOUX build mode' });

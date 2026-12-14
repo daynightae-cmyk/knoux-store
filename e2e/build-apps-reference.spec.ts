@@ -42,6 +42,9 @@ test.describe('Apps orbital hub reference fidelity', () => {
   test('Build station navigates to orchestration and product selection updates the inspector', async ({ page }) => {
     await page.goto('/build/apps');
     await expect(page.getByRole('navigation', { name: 'Workspace tools' }).locator('[data-station="build"]').first()).toHaveAttribute('href', '/build/pipeline');
+    if ((page.viewportSize()?.width ?? 1280) < 1100) {
+      await page.getByRole('group', { name: 'Application Hub zone' }).getByRole('button', { name: 'Registry' }).click();
+    }
     await page.getByRole('button', { name: /KNOuX Forge/ }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'KNOuX Forge' })).toBeVisible();
   });
@@ -54,6 +57,9 @@ test.describe('Apps orbital hub reference fidelity', () => {
 
   test('honest empty state when no products match', async ({ page }) => {
     await page.goto('/build/apps');
+    if ((page.viewportSize()?.width ?? 1280) < 1100) {
+      await page.getByRole('group', { name: 'Application Hub zone' }).getByRole('button', { name: 'Registry' }).click();
+    }
     await page.getByLabel('Search apps, capabilities, or keywords').fill('zzz-no-match');
     await expect(page.getByText('NO MATCHING PRODUCTS')).toBeVisible();
   });

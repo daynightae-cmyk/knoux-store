@@ -18,6 +18,7 @@ import { AwakeningStage } from '@/components/awakening/AwakeningStage';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 import { mayPrefetch } from '@/data/prefetch';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 
 const LivingParticleMark = dynamic(
   () => import('@/components/three/LivingParticleMark').then((m) => m.LivingParticleMark),
@@ -96,7 +97,7 @@ export function HomeExperience({
               <Link href="/products" className="button-primary" prefetch={mayPrefetch('/products')}>
                 {t('Explore the Universe')} <span aria-hidden="true">↗</span>
               </Link>
-              <Link href="/build" className="button-text" prefetch={mayPrefetch('/build')}>
+              <Link href={BUILD_ROUTES.entry} className="button-text" prefetch={mayPrefetch('/build')}>
                 {t('Tell us what you need')} <span aria-hidden="true">↗</span>
               </Link>
             </div>
@@ -187,7 +188,7 @@ export function HomeExperience({
               {t("The KNOuX Composer reads a plain description of your situation and resolves it against the software, WordPress, web, growth and creative registries. It returns a stack you can adjust, and it never fabricates a product, a price, a date or a result.")}
             </p>
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              <Link href="/build" className="button-primary" prefetch={mayPrefetch('/build')}>
+              <Link href={BUILD_ROUTES.entry} className="button-primary" prefetch={mayPrefetch('/build')}>
                 {t('OPEN THE COMPOSER')} <span aria-hidden="true">↗</span>
               </Link>
               <Link href="/solutions" className="text-link" prefetch={mayPrefetch('/solutions')}>

@@ -1,6 +1,5 @@
 'use client';
 
-import { cueAtmosphere } from './living-atmosphere';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { QUICK_INTENTS } from './quick-intents';
@@ -20,7 +19,7 @@ import { QUICK_INTENTS } from './quick-intents';
 const STORAGE_KEY = 'knoux-dev-entry-intent';
 const REPLAY_PARAM = 'intro';
 
-export function BuildEntryGate() {
+export function BuildEntryGate({ onEnter }: { onEnter: () => void }) {
   const { dispatch } = useBuildWorkspace();
   const [phase, setPhase] = useState<'closed' | 'open' | 'leaving'>('closed');
   const [value, setValue] = useState('');
@@ -118,10 +117,10 @@ export function BuildEntryGate() {
       // opening Build never pays for the catalogue before it is needed.
       const { compileBuildIntent } = await import('@/lib/build/intent');
       dispatch({ type: 'intent/compiled', intent: compileBuildIntent(intent) });
-      cueAtmosphere('wake');
+      onEnter();
       setPhase('leaving');
     },
-    [dispatch]
+    [dispatch, onEnter]
   );
 
   const onSubmit = useCallback(

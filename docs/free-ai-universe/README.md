@@ -1,14 +1,14 @@
-# KNOUX FREE AI UNIVERSE â€” Agent Entry Point
+# KNOUX FREE AI UNIVERSE — Agent Entry Point
 
 This folder is the owner-approved product brief and reference package for the future **KNOUX FREE AI UNIVERSE** section inside the existing KNOuX Store application.
 
 ## Mandatory reading order
 
-1. `MASTER_EXECUTION_BRIEF.md` â€” the authoritative single-agent execution contract.
-2. `ARCHITECTURE_AND_DATA_MAP.md` â€” confirmed repository architecture, reusable services, API paths, data model and important preservation notes.
-3. `IMPLEMENTATION_STAGES.md` â€” the integrated vertical-slice sequence and acceptance gates.
-4. `REFERENCE_MANIFEST.json` and every image in `references/` â€” the five owner-approved visual references and their roles.
-5. `references/REFERENCE_COPY_VERIFICATION.json` â€” actual source-to-copy SHA-256 verification.
+1. `MASTER_EXECUTION_BRIEF.md` — the authoritative single-agent execution contract.
+2. `ARCHITECTURE_AND_DATA_MAP.md` — confirmed repository architecture, reusable services, API paths, data model and important preservation notes.
+3. `IMPLEMENTATION_STAGES.md` — the integrated vertical-slice sequence and acceptance gates.
+4. `REFERENCE_MANIFEST.json` and every image in `references/` — the five owner-approved visual references and their roles.
+5. `references/REFERENCE_COPY_VERIFICATION.json` — actual source-to-copy SHA-256 verification.
 
 ## Owner's required execution method
 

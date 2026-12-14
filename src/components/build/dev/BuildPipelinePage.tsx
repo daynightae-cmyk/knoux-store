@@ -14,6 +14,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { VERIFICATION_CHECKS } from '@/lib/build/verification';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 import type { VerificationCheck } from '@/lib/build/types';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
@@ -53,13 +54,13 @@ function Icon({ d }: { d: string }) {
 type StationState = 'pass' | 'running' | 'blocked' | 'pending';
 const BLOCKED_STAGES = new Set(['CONFIG_REQUIRED', 'AUTH_REQUIRED', 'PROVIDER_BLOCKED', 'AGENT_UNAVAILABLE', 'EXECUTOR_NOT_CONNECTED']);
 const stationDestinations: Record<string, { href: string; label: string }> = {
-  Request: { href: '/build', label: 'Open Build workspace' },
-  Planning: { href: '/build/engineering', label: 'Open Engineering' },
-  Code: { href: '/build', label: 'Inspect the workspace' },
+  Request: { href: BUILD_ROUTES.entry, label: 'Open Build workspace' },
+  Planning: { href: BUILD_ROUTES.engineering, label: 'Open Engineering' },
+  Code: { href: BUILD_ROUTES.entry, label: 'Inspect the workspace' },
   Build: { href: '#pipeline-verification', label: 'Open the verification panel' },
   Test: { href: '#pipeline-verification', label: 'Open the verification panel' },
-  Preview: { href: '/build', label: 'Open the preview workspace' },
-  Deploy: { href: '/build/deployments', label: 'Inspect release evidence' },
+  Preview: { href: BUILD_ROUTES.workspacePreview, label: 'Open the preview workspace' },
+  Deploy: { href: BUILD_ROUTES.deployments, label: 'Inspect release evidence' },
 };
 
 export function BuildPipelinePage() {

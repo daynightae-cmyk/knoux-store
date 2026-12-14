@@ -12,6 +12,7 @@ import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 import { siteDirection } from '@/lib/i18n/languages';
 import { track } from '@/lib/analytics';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 
 /**
  * Where the divisions give way to the panel. Mirrors the switchover block in
@@ -173,7 +174,7 @@ export function SiteHeader() {
               <span aria-hidden="true">↗</span>
             </Link>
           ))}
-          <Link href="/build" className="mobile-panel__cta" onClick={() => setMenu(false)}>
+          <Link href={BUILD_ROUTES.entry} className="mobile-panel__cta" onClick={() => setMenu(false)}>
             {t('Open the Composer')}
             <span aria-hidden="true">↗</span>
           </Link>

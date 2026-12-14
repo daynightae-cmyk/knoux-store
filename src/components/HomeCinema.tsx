@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 import styles from './HomeCinema.module.css';
 
 const VIDEO_ID = 'NOhO02YeGg4';
@@ -115,7 +116,7 @@ export function HomeCinema() {
 
         <footer className={styles.footer}>
           <p>{privacy}</p>
-          <Link className={styles.control} href="/build">{buildLabel} <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.control} href={BUILD_ROUTES.entry}>{buildLabel} <span aria-hidden="true">↗</span></Link>
         </footer>
       </div>
     </section>

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 import { WorkspaceDialog } from './WorkspaceDialog';
 import { useWorkspaceVerification } from './useWorkspaceVerification';
 export function WorkspaceCommandPalette({ onClose, onLaunch }: { onClose: () => void; onLaunch: () => void }) {
@@ -9,8 +10,8 @@ export function WorkspaceCommandPalette({ onClose, onLaunch }: { onClose: () => 
   const [query, setQuery] = useState('');
   const { run, blocker } = useWorkspaceVerification();
   const commands = [
-    ...[{ name: 'Open Workspace', href: '/build' }, { name: 'Open Terminal', href: '/build/terminal' }, { name: 'Open PowerShell', href: '/build/powershell' }, { name: 'Open Providers', href: '/build/providers' }].map((c) => ({ name: c.name, blocker: null, run: () => { router.push(c.href); onClose(); } })),
-    { name: 'Open Preview', blocker: state.adapter.capabilities['preview.live'] !== 'available' ? state.adapter.blockers['preview.live'] ?? 'A readable runtime is required.' : null, run: () => { dispatch({ type: 'surface/active', surface: 'preview' }); router.push('/build'); onClose(); } },
+    ...[{ name: 'Open Workspace', href: BUILD_ROUTES.entry }, { name: 'Open Terminal', href: BUILD_ROUTES.terminal }, { name: 'Open PowerShell', href: BUILD_ROUTES.powershell }, { name: 'Open Providers', href: BUILD_ROUTES.providers }].map((c) => ({ name: c.name, blocker: null, run: () => { router.push(c.href); onClose(); } })),
+    { name: 'Open Preview', blocker: state.adapter.capabilities['preview.live'] !== 'available' ? state.adapter.blockers['preview.live'] ?? 'A readable runtime is required.' : null, run: () => { dispatch({ type: 'surface/active', surface: 'preview' }); router.push(BUILD_ROUTES.workspacePreview); onClose(); } },
     ...['New Build', 'Switch Project', 'Import GitHub Repository'].map((name) => ({ name, blocker: null, run: () => { onClose(); onLaunch(); } })),
     { name: 'Refresh Project Facts', blocker: state.access === 'refused' ? 'Sign in to inspect workspace facts.' : null, run: () => { void refresh(); onClose(); } },
     ...['lint', 'typecheck', 'test', 'build'].map((task) => ({ name: `Run ${task === 'test' ? 'Tests' : task}`, blocker: blocker(task), run: () => { void run(task); onClose(); } })),

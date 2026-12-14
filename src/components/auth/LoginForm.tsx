@@ -44,7 +44,7 @@ export function LoginForm({
         <AuthStatus state={state} />
       </form>
 
-      <ProviderButtons capabilities={capabilities} />
+      <ProviderButtons capabilities={capabilities} next={next} />
 
       <p className="auth-form__foot" data-stagger="foot">
         No account yet? <Link className="auth-link" href="/register">Create one</Link>
