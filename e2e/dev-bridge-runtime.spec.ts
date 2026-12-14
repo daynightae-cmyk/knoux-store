@@ -125,9 +125,12 @@ test('a sign-in return path survives the round trip to an off-origin target', as
     expect(new URL(page.url()).origin, `landing origin for ${hostile}`).toBe(trusted);
 
     // The submitted value is already-resolved, never the hostile original.
-    const hidden = page.locator('input[name="next"]');
-    if (await hidden.count()) {
-      const value = await hidden.inputValue();
+    // Two forms carry it: the credentials form and the OAuth provider form,
+    // each inside its own <form>, so both are read and both must be safe.
+    const values = await page
+      .locator('input[name="next"]')
+      .evaluateAll((nodes) => nodes.map((node) => (node as HTMLInputElement).value));
+    for (const value of values) {
       expect(value).toBe('/account');
       expect(value).not.toContain('evil.example');
     }
@@ -136,9 +139,14 @@ test('a sign-in return path survives the round trip to an off-origin target', as
 
 test('a safe return path is carried into the sign-in form', async ({ page }) => {
   await page.goto('/login?next=%2Fbuild%2Fterminal', { waitUntil: 'load' });
-  const hidden = page.locator('input[name="next"]');
-  await expect(hidden).toHaveCount(1);
-  await expect(hidden).toHaveValue('/build/terminal');
+  // The credentials form carries the target, and the OAuth form carries the
+  // same target so a provider sign-in returns to it as well.
+  const credentials = page.locator('form.auth-credentials input[name="next"]');
+  await expect(credentials).toHaveCount(1);
+  await expect(credentials).toHaveValue('/build/terminal');
+  const provider = page.locator('form.auth-providers__row input[name="next"]');
+  await expect(provider).toHaveCount(1);
+  await expect(provider).toHaveValue('/build/terminal');
 });
 
 test('DEV bridge routes have no machine-detectable accessibility violations', async ({ page }) => {
