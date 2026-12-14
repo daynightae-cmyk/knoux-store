@@ -1020,36 +1020,32 @@
   line-height: 1;
   box-shadow: inset 0 1px #ffeab82e;
 }
+/* One shared treatment; each status group declares only its accent tokens. */
 .lifecycle li[data-status='PASS'],
 .lifecycle li[data-status='MEASURED OUTCOMES'],
-.lifecycle li[data-status='AVAILABLE'] {
-  border-color: #58ba9759;
-  background: linear-gradient(180deg, #12251ecc, #0d1a15cc);
-}
-.lifecycle li[data-status='PASS']::before,
-.lifecycle li[data-status='MEASURED OUTCOMES']::before,
-.lifecycle li[data-status='AVAILABLE']::before { background: #58ba97; box-shadow: 0 0 8px #58ba9766; }
-.lifecycle li[data-status='PASS'] > span,
-.lifecycle li[data-status='MEASURED OUTCOMES'] > span,
-.lifecycle li[data-status='AVAILABLE'] > span { color: #a5f3d0; }
+.lifecycle li[data-status='AVAILABLE'] { --st: #58ba97; --st-ink: #a5f3d0; --st-bg: #12251e; }
 .lifecycle li[data-status='IN PROGRESS'],
-.lifecycle li[data-status='READY FOR REVIEW'] {
-  border-color: #fbbf2459;
-  background: linear-gradient(180deg, #2a1c0ecc, #1a110acc);
-}
-.lifecycle li[data-status='IN PROGRESS']::before,
-.lifecycle li[data-status='READY FOR REVIEW']::before { background: #fbbf24; box-shadow: 0 0 8px #fbbf2473; }
-.lifecycle li[data-status='IN PROGRESS'] > span,
-.lifecycle li[data-status='READY FOR REVIEW'] > span { color: #ffe1a0; }
+.lifecycle li[data-status='READY FOR REVIEW'] { --st: #fbbf24; --st-ink: #ffe1a0; --st-bg: #2a1c0e; }
 .lifecycle li[data-status='FAIL'],
 .lifecycle li[data-status='CANCELLED'],
-.lifecycle li[data-status='BLOCKED'] { border-color: #e2a7c659; }
-.lifecycle li[data-status='FAIL']::before,
-.lifecycle li[data-status='CANCELLED']::before,
-.lifecycle li[data-status='BLOCKED']::before { background: #f472b6; box-shadow: 0 0 8px #f472b666; }
-.lifecycle li[data-status='FAIL'] > span,
-.lifecycle li[data-status='CANCELLED'] > span,
-.lifecycle li[data-status='BLOCKED'] > span { color: #ffd4e8; }
+.lifecycle li[data-status='BLOCKED'] { --st: #f472b6; --st-ink: #ffd4e8; --st-bg: #2a1020; }
+/* honest negative states stay neutral so gold keeps meaning "live / action" */
+.lifecycle li[data-status='NOT MEASURED'],
+.lifecycle li[data-status='NOT STARTED'],
+.lifecycle li[data-status='NOT GENERATED'],
+.lifecycle li[data-status='UNCONNECTED'],
+.lifecycle li[data-status='UNKNOWN'] { --st: #6f588a; --st-ink: #a996bd; --st-bg: #191024; }
+.lifecycle li {
+  border-color: color-mix(in srgb, var(--st, #a782c3) 35%, transparent);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--st-bg, #170f24) 82%, transparent),
+    color-mix(in srgb, var(--st-bg, #170f24) 42%, #0c0814));
+}
+.lifecycle li::before {
+  background: var(--st, #8b63b3);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--st, #8b63b3) 40%, transparent);
+}
+.lifecycle li > span { color: var(--st-ink, #d5b7ee); }
 
 /* Studio instruments stay one keystroke away instead of eating the canvas. */
 .instruments {
@@ -1241,26 +1237,6 @@
   color: #ffe4a6;
 }
 .workspace .preview [class*='studioStage'] :global(.bo-blocked p) { font-size: 12px; line-height: 1.55; color: #c7b5d9; }
-
-/* honest negative statuses stay neutral so gold keeps meaning "live / action" */
-.lifecycle li[data-status='NOT MEASURED'],
-.lifecycle li[data-status='NOT STARTED'],
-.lifecycle li[data-status='NOT GENERATED'],
-.lifecycle li[data-status='UNCONNECTED'],
-.lifecycle li[data-status='UNKNOWN'] {
-  border-color: #9b85b53d;
-  background: linear-gradient(180deg, #191024b8, #110a1cb8);
-}
-.lifecycle li[data-status='NOT MEASURED'] > span,
-.lifecycle li[data-status='NOT STARTED'] > span,
-.lifecycle li[data-status='NOT GENERATED'] > span,
-.lifecycle li[data-status='UNCONNECTED'] > span,
-.lifecycle li[data-status='UNKNOWN'] > span { color: #a996bd; }
-.lifecycle li[data-status='NOT MEASURED']::before,
-.lifecycle li[data-status='NOT STARTED']::before,
-.lifecycle li[data-status='NOT GENERATED']::before,
-.lifecycle li[data-status='UNCONNECTED']::before,
-.lifecycle li[data-status='UNKNOWN']::before { background: #6f588a99; }
 
 /* ---- contained desktop frame (owner reference: everything in one screen) ---- */
 @media (min-width: 1025px) {

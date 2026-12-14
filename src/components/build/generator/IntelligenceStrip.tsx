@@ -51,6 +51,17 @@ export function IntelligenceStrip({
   const selectedSkill = state.marketplace?.selectedSkill;
   const selectedTools = state.marketplace?.selectedConnectorTools || [];
 
+  const MARKET_CONTROLS = [
+    { id: 'agent', label: ['AGENT', 'الوكيل'] as const, fallback: ['Select Agent', 'اختر وكيلاً'] as const, value: () => selectedAgent?.display_name },
+    { id: 'skills', label: ['SKILLS', 'المهارات'] as const, fallback: ['Add Skills', 'أضف مهارات'] as const, value: () => selectedSkill?.name },
+    {
+      id: 'connectors',
+      label: ['CONNECTORS', 'الموصلات'] as const,
+      fallback: ['Connect', 'ربط'] as const,
+      value: () => (selectedTools.length > 0 ? `${selectedTools.length} ${t('tools', 'أداة')}` : undefined),
+    },
+  ];
+
   return (
     <div className={styles['intelligence-strip']}>
       <div className={styles['intelligence-strip__controls']}>
@@ -84,41 +95,19 @@ export function IntelligenceStrip({
           </select>
         </div>
 
-        {/* Agent Selector */}
-        <div className={styles['intelligence-control']}>
-          <label className={styles['intelligence-control__label']}>{t('AGENT', 'الوكيل')}</label>
-          <button
-            type="button"
-            className={styles['intelligence-control__button']}
-            onClick={() => setActivePanel(activePanel === 'agent' ? null : 'agent')}
-          >
-            {selectedAgent ? selectedAgent.display_name : t('Select Agent', 'اختر وكيلاً')}
-          </button>
-        </div>
-
-        {/* Skills */}
-        <div className={styles['intelligence-control']}>
-          <label className={styles['intelligence-control__label']}>{t('SKILLS', 'المهارات')}</label>
-          <button
-            type="button"
-            className={styles['intelligence-control__button']}
-            onClick={() => setActivePanel(activePanel === 'skills' ? null : 'skills')}
-          >
-            {selectedSkill ? selectedSkill.name : t('Add Skills', 'أضف مهارات')}
-          </button>
-        </div>
-
-        {/* Connectors */}
-        <div className={styles['intelligence-control']}>
-          <label className={styles['intelligence-control__label']}>{t('CONNECTORS', 'الموصلات')}</label>
-          <button
-            type="button"
-            className={styles['intelligence-control__button']}
-            onClick={() => setActivePanel(activePanel === 'connectors' ? null : 'connectors')}
-          >
-            {selectedTools.length > 0 ? `${selectedTools.length} ${t('tools', 'أداة')}` : t('Connect', 'ربط')}
-          </button>
-        </div>
+        {/* Agent · Skills · Connectors: one instrument shape, three real selections */}
+        {MARKET_CONTROLS.map((control) => (
+          <div key={control.id} className={styles['intelligence-control']}>
+            <label className={styles['intelligence-control__label']}>{t(control.label[0], control.label[1])}</label>
+            <button
+              type="button"
+              className={styles['intelligence-control__button']}
+              onClick={() => setActivePanel(activePanel === control.id ? null : control.id)}
+            >
+              {control.value() ?? t(control.fallback[0], control.fallback[1])}
+            </button>
+          </div>
+        ))}
       </div>
 
       {/* Expandable Panels */}
