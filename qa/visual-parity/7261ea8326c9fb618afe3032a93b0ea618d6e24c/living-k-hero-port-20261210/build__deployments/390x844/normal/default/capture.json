@@ -1,0 +1,172 @@
+{
+  "route": "/build/deployments",
+  "state": "default",
+  "template": null,
+  "referenceStatus": "REFERENCE_BACKED",
+  "pageFile": "src/app/build/deployments/page.tsx",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "motion": "normal",
+  "requestedAt": "2026-12-10T19:15:23.033Z",
+  "capturedAt": "2026-12-10T19:15:26.376Z",
+  "head": "7261ea8326c9fb618afe3032a93b0ea618d6e24c",
+  "buildId": "DOrJH3AhbYyKRgDU_5nkU",
+  "serverPid": 15632,
+  "port": 52209,
+  "httpStatus": 200,
+  "finalUrl": "http://127.0.0.1:52209/build/deployments",
+  "navigationError": null,
+  "metrics": {
+    "url": "http://127.0.0.1:52209/build/deployments",
+    "title": "KNOuX — Engineering Digital Systems",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "document": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "clientHeight": 844,
+      "scrollHeight": 844,
+      "overflowX": 0
+    },
+    "body": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "main": {
+      "x": 0,
+      "y": 58,
+      "width": 390,
+      "height": 720.71875,
+      "top": 58,
+      "right": 390,
+      "bottom": 778.71875,
+      "left": 0
+    },
+    "anchors": [
+      {
+        "name": "page-title",
+        "x": 20,
+        "y": 174,
+        "width": 350,
+        "height": 38.75,
+        "top": 174,
+        "right": 370,
+        "bottom": 212.75,
+        "left": 20
+      },
+      {
+        "name": "main",
+        "x": 0,
+        "y": 58,
+        "width": 390,
+        "height": 720.71875,
+        "top": 58,
+        "right": 390,
+        "bottom": 778.71875,
+        "left": 0
+      }
+    ],
+    "sections": [],
+    "imageElements": []
+  },
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:52209/api/build/project",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:52209/api/build/environment",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:52209/api/build/integrations",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:52209/api/build/git",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "authRefusals": [
+    {
+      "url": {
+        "host": "127.0.0.1:52209",
+        "pathname": "/api/build/project"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:52209",
+        "pathname": "/api/build/environment"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:52209",
+        "pathname": "/api/build/integrations"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:52209",
+        "pathname": "/api/build/git"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    }
+  ],
+  "imageAssets": [],
+  "sectionCrops": [
+    {
+      "name": "main",
+      "file": "sections/main.png",
+      "fallback": true
+    }
+  ],
+  "unexpectedConsoleErrors": [],
+  "unexpectedResponses": [],
+  "imageAssetCount": 0
+}

@@ -209,3 +209,7 @@ visual-audit/
 # Reproducible from the running build, and the maintained visual-parity
 # capture entrypoints live under qa/visual-parity/ instead.
 /qa/build-parity/
+
+# Third-party agent tool cache. The run record belongs to the tool that wrote
+# it, not to this repository, and it changes on every external call.
+/.manus/

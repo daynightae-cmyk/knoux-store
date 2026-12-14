@@ -1,0 +1,11 @@
+[
+  {
+    "url": {
+      "host": "127.0.0.1:54212",
+      "pathname": "/creative/build-v3-nebula.webp"
+    },
+    "contentType": "image/webp",
+    "bytes": 33932,
+    "sha256": "86e4eec35d4fe8d445887ca769312f8555eb992777fb62ff3c59e6d6f0e9bc01"
+  }
+]

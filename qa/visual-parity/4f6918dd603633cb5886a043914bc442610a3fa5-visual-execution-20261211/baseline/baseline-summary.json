@@ -1,0 +1,366 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "head": "4f6918dd603633cb5886a043914bc442610a3fa5",
+  "summary": [
+    {
+      "route": "/build",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX",
+      "h1": "KNOUX STORE",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/platform",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "One Platform — KNOuX",
+      "h1": "One Platform",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/engineering",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Engineering Environment",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/deployments",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Live Release Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/providers",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Provider Constellation",
+      "overflowX": 0,
+      "consoleErrors": 1
+    },
+    {
+      "route": "/build/terminal",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "KNOUX Runtime · Terminal",
+      "overflowX": 0,
+      "consoleErrors": 2
+    },
+    {
+      "route": "/build/powershell",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "KNOUX Runtime · PowerShell",
+      "overflowX": 0,
+      "consoleErrors": 2
+    },
+    {
+      "route": "/build/settings",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Settings",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/apps",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Application Hub",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/services",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Services",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/docs",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Documentation",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/pipeline",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Live Build Orchestration",
+      "overflowX": 0,
+      "consoleErrors": 2
+    },
+    {
+      "route": "/build/ai",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Provider Constellation",
+      "overflowX": 0,
+      "consoleErrors": 1
+    },
+    {
+      "route": "/build/ai/models",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/router",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/arena",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/usage",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/senshial",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/control",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/providers",
+      "viewport": "1440x900",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Provider Constellation",
+      "overflowX": 0,
+      "consoleErrors": 1
+    },
+    {
+      "route": "/build",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "Welcome to KNOUX STORE — KNOuX",
+      "h1": "KNOUX STORE",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/platform",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "One Platform — KNOuX",
+      "h1": "One Platform",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/engineering",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Engineering Environment",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/deployments",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Live Release Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/providers",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Provider Constellation",
+      "overflowX": 0,
+      "consoleErrors": 1
+    },
+    {
+      "route": "/build/terminal",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "KNOUX Runtime · Terminal",
+      "overflowX": 0,
+      "consoleErrors": 2
+    },
+    {
+      "route": "/build/powershell",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "KNOUX Runtime · PowerShell",
+      "overflowX": 0,
+      "consoleErrors": 2
+    },
+    {
+      "route": "/build/settings",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Settings",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/apps",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Application Hub",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/services",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Services",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/docs",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Documentation",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/pipeline",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Live Build Orchestration",
+      "overflowX": 0,
+      "consoleErrors": 2
+    },
+    {
+      "route": "/build/ai",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Provider Constellation",
+      "overflowX": 0,
+      "consoleErrors": 1
+    },
+    {
+      "route": "/build/ai/models",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Model Discovery",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/router",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/arena",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/usage",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/senshial",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/control",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "AI Command Center",
+      "overflowX": 0,
+      "consoleErrors": 0
+    },
+    {
+      "route": "/build/ai/providers",
+      "viewport": "390x844",
+      "status": 200,
+      "title": "KNOuX — Engineering Digital Systems",
+      "h1": "Provider Constellation",
+      "overflowX": 0,
+      "consoleErrors": 0
+    }
+  ]
+}
