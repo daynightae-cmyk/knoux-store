@@ -38,6 +38,9 @@ for (let attempt = 1; attempt <= 3 && !ok; attempt++) {
     ok = true;
   }
 }
+if (keepTour) {
+  try { await page.click('button[data-invite="true"]', { timeout: 5000 }); await page.waitForTimeout(600); } catch (error) { console.error('[tour]', String(error).slice(0, 160)); }
+}
 if (click) {
   try { await page.click(click, { timeout: 5000 }); await page.waitForTimeout(600); } catch (error) { console.error('[click]', String(error).slice(0, 160)); }
 }

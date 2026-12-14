@@ -574,9 +574,9 @@ const facts = workspaceFacts(state, { registryCount });
           <header className={previewStyles.workspaceHeading}>
             <div><span>KNOuX BUILD</span><h1>{translate('Project preview', 'معاينة المشروع')}</h1></div>
             <div className={previewStyles.desktopControls}>
-              <button type="button" className={`bo-chip ${previewStyles.guideButton}`} onClick={() => previewGuide.open('guide')} aria-haspopup="dialog">
+              <button type="button" className={`bo-chip ${previewStyles.guideButton}`} data-invite={previewGuide.invite ? 'true' : undefined} onClick={() => previewGuide.open(previewGuide.invite ? 'tour' : 'guide')} aria-haspopup="dialog">
                 <span aria-hidden="true" className={previewStyles.guideGlyph}>?</span>
-                {translate('Guide', 'الدليل')}
+                {previewGuide.invite ? translate('Take the tour', 'ابدأ الجولة') : translate('Guide', 'الدليل')}
               </button>
               {!expandedPreview && <label className={previewStyles.resizeControl}>
                 <span>{translate('Preview width', 'عرض المعاينة')} <output>{previewWidth}%</output></span>
@@ -590,7 +590,7 @@ const facts = workspaceFacts(state, { registryCount });
           <div className={previewStyles.compactControls} role="group" aria-label={translate('Compact workspace panel', 'لوحة مساحة العمل المدمجة')}>
             <button type="button" className="bo-chip" aria-pressed={compactPanel === 'preview'} onClick={() => setCompactPanel('preview')}>{translate('Preview', 'المعاينة')}</button>
             <button type="button" className="bo-chip" aria-pressed={compactPanel === 'generation'} onClick={() => setCompactPanel('generation')}>{translate('Workbench', 'ورشة العمل')}</button>
-            <button type="button" className="bo-chip" onClick={() => previewGuide.open('guide')} aria-label={translate('Open the workspace guide', 'افتح دليل مساحة العمل')}><span aria-hidden="true">?</span></button>
+            <button type="button" className="bo-chip" data-invite={previewGuide.invite ? 'true' : undefined} onClick={() => previewGuide.open(previewGuide.invite ? 'tour' : 'guide')} aria-label={translate(previewGuide.invite ? 'Take the guided tour' : 'Open the workspace guide', previewGuide.invite ? 'ابدأ الجولة الموجّهة' : 'افتح دليل مساحة العمل')}><span aria-hidden="true">?</span></button>
           </div>
           <div className={previewStyles.layout} data-expanded={expandedPreview} data-compact-panel={compactPanel} style={{ '--preview-share': `${previewWidth}fr`, '--generation-share': `${100 - previewWidth}fr` } as CSSProperties}>
             <section className={previewStyles.preview} aria-label={translate('Preview workspace', 'مساحة معاينة المشروع')}><Preview cinematic workspace /></section>

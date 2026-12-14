@@ -131,12 +131,16 @@ await ctx.close();
 const freshCtx = await browser.newContext({ viewport: { width: 1672, height: 941 } });
 const fresh = await freshCtx.newPage();
 await fresh.goto(URL, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
-let tourAuto = false;
+let tourInvite = false;
 try {
-  await fresh.waitForSelector('dialog[aria-labelledby="preview-guide-title"][open]', { timeout: 9000 });
-  tourAuto = true;
-} catch { /* not opened */ }
-check('first visit opens the guided tour automatically', tourAuto === true, '');
+  await fresh.waitForSelector('button[data-invite="true"]', { timeout: 9000 });
+  tourInvite = true;
+} catch { /* not offered */ }
+check('first visit offers the guided tour without blocking the workspace', tourInvite === true, '');
+check('first visit does not open a blocking dialog', (await fresh.evaluate(() => !!document.querySelector('dialog[open]'))) === false, '');
+await fresh.locator('button[data-invite="true"]').first().click();
+await fresh.waitForSelector('dialog[aria-labelledby="preview-guide-title"][open]', { timeout: 5000 });
+check('tour opens at step 1 from the invitation', (await fresh.locator('dialog [class*="stepBadge"]').innerText()).includes('1'), '');
 await fresh.locator('dialog button:has-text("Skip")').click();
 check('Skip closes and records the first run', (await fresh.evaluate(() => localStorage.getItem('knoux.build.preview.guide.v1'))) === 'seen', '');
 await freshCtx.close();
