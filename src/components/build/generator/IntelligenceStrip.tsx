@@ -85,6 +85,7 @@ export function IntelligenceStrip({
           <label className={styles['intelligence-control__label']} title={t('KNOUX task/output policy; model-native reasoning effort is shown only when supported', 'سياسة KNOUX للمهمة والمخرجات؛ يُعرض جهد الاستدلال الأصلي للنموذج فقط عند دعمه')}>{t('PROFILE / EFFORT', 'الملف / الجهد')}</label>
           <select
             className={styles['intelligence-control__select']}
+            aria-label={t('PROFILE / EFFORT', 'الملف / الجهد')}
             value={state.ai.generationProfile}
             onChange={(e) => dispatch({ type: 'ai/profile', profile: e.target.value as GenerationProfile })}
           >

@@ -407,6 +407,8 @@ export function EngineeringWorkspace({
             <>
               <div
                 className={styles.activity}
+                role="log"
+                tabIndex={0}
                 aria-label="Execution activity"
                 data-live={planning}
                 ref={activityRef}
