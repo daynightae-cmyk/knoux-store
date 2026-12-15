@@ -1,0 +1,65 @@
+{
+  "1672x941": {
+    "viewport": {
+      "w": 1672,
+      "h": 941
+    },
+    "document": {
+      "scrollH": 941,
+      "clientH": 941,
+      "scrollW": 1672,
+      "clientW": 1672
+    },
+    "universe": {
+      "scrollH": 839,
+      "clientH": 839
+    },
+    "contentEl": {
+      "scrollH": 927,
+      "clientH": 880
+    },
+    "stars": 100
+  },
+  "1440x900": {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "document": {
+      "scrollH": 900,
+      "clientH": 900,
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    "universe": {
+      "scrollH": 798,
+      "clientH": 798
+    },
+    "contentEl": {
+      "scrollH": 886,
+      "clientH": 839
+    },
+    "stars": 1479
+  },
+  "1280x800": {
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "document": {
+      "scrollH": 800,
+      "clientH": 800,
+      "scrollW": 1280,
+      "clientW": 1280
+    },
+    "universe": {
+      "scrollH": 698,
+      "clientH": 698
+    },
+    "contentEl": {
+      "scrollH": 786,
+      "clientH": 715
+    },
+    "stars": 1479
+  }
+}

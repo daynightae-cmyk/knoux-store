@@ -85,8 +85,15 @@ Store app and its tests were **not executed** during this recovery.
   folders (1,362 KB), so the on-disk payloads remain verifiable from Git.
 - `forensics-2026-12-11.sha256.txt` and `finance-2026-12-16.sha256.txt` — hashes
   only, for material deliberately withheld (see below).
-- `references/proof-lab-standalone/` — the two unique Proof Lab reference images.
-- `references/free-ai-universe-baseline-20261213/` — the three unique Free AI
+- `references/proof-lab-standalone/` - the two unique Proof Lab reference images.
+- `references/free-ai-universe-baseline-20261213/` - the three unique Free AI
+  Universe baseline screenshots (`.gitignore` exception lines are listed in
+  section 8).
+- `worktree-residue/` - the only unique contents found in the three extra
+  worktrees (six policy/handoff texts and seven `metrics.json` rerun files),
+  archived as historical data before any cleanup is considered.
+- `CLEANUP-LEDGER.md` - sizes, ownership and regeneration path for every
+  cleanup candidate. Proposal only: **nothing in it has been deleted**.
   Universe baseline screenshots.
 
 ## 4. What was deliberately NOT committed, and why
