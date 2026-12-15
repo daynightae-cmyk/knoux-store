@@ -45,7 +45,7 @@ export type HeaderPolicyOptions = {
 export type Header = { key: string; value: string };
 
 /** The Supabase project the browser client talks to. */
-const DEFAULT_SUPABASE_URL = 'https://lfelmkweywsfpatythyg.supabase.co';
+const DEFAULT_SUPABASE_URL = 'https://cnkddxxhcfceokxzaaot.supabase.co';
 
 function resolveSupabaseOrigin(): string {
   const raw = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL;
