@@ -556,11 +556,11 @@ function CartView({ cart, quote, shippingMethods, shippingMethodId, setShippingM
     <div className={styles.twoCol}>
       <div className={styles.stack}>
         <h1 className={styles.heading}>Cart</h1>
-        <ul className={styles.lineList} role="list" aria-label="Cart items">
+        <ul className={styles.lineList} aria-label="Cart items">
           {cart.map((line) => {
             const priced = quote?.lines.find((entry) => entry.variantId === line.variantId);
             return (
-              <li key={line.variantId} className={styles.line} role="listitem">
+              <li key={line.variantId} className={styles.line}>
                 <div className={styles.lineBody}>
                   <p className={styles.lineName}>{priced ? priced.name : 'Resolving\u2026'}</p>
                   <p className={`${styles.lineMeta} ${styles.mono}`}>{priced ? priced.sku : ''}</p>

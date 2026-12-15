@@ -37,7 +37,7 @@ export function KFluxFrame({ children, state = 'idle', className = '' }: KFluxFr
       <div className={styles['kflux-outer-halo']} />
       
       {/* Gold/yellow signal path following perimeter */}
-      <svg className={styles['kflux-signal-path']} viewBox="0 0 100 100" preserveAspectRatio="none">
+      <svg className={styles['kflux-signal-path']} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="kflux-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="var(--signal-amber)" stopOpacity="0.8" />

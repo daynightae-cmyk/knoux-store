@@ -366,12 +366,7 @@ export function EngineeringWorkspace({
         <button
           type="button"
           className={styles.splitDivider}
-          role="separator"
           aria-label="Resize Preview and Generation Engine"
-          aria-orientation="vertical"
-          aria-valuenow={Math.round(previewShare)}
-          aria-valuemin={32}
-          aria-valuemax={68}
           onPointerDown={beginResize}
           onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) resizeFromPointer(event.clientX); }}
           onPointerUp={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); }}
@@ -408,7 +403,6 @@ export function EngineeringWorkspace({
               <div
                 className={styles.activity}
                 role="log"
-                tabIndex={0}
                 aria-label="Execution activity"
                 data-live={planning}
                 ref={activityRef}

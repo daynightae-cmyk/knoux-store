@@ -283,7 +283,7 @@ export function GenerationMonitor({
             {visibleSections.slice(0, 3).map((section) => <p key={section}><strong>{section.replaceAll('_', ' ')}</strong> · {plan[section].length} {t('items', 'عنصر')}</p>)}
             <button className="bo-chip" type="button" onClick={onReview}>{t('Review plan', 'راجع الخطة')}</button>
           </div>
-        ) : streamText ? <pre tabIndex={0} aria-label={t('Unvalidated provider text', 'نص مزوّد غير مُتحقَّق منه')}>{streamText}</pre>
+        ) : streamText ? <pre aria-label={t('Unvalidated provider text', 'نص مزوّد غير مُتحقَّق منه')}>{streamText}</pre>
           : <p className={styles.outputEmpty}>{planning ? t('Waiting for provider output…', 'في انتظار مخرجات المزوّد…') : t('Provider output will appear here during planning.', 'ستظهر مخرجات المزوّد هنا أثناء التخطيط.')}</p>}
       </div>
 

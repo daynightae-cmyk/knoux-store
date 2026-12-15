@@ -598,27 +598,6 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
     case 'runtime/resolved':
       return { ...state, runtime: action.runtime };
 
-    case 'marketplace/skill/select':
-      return { ...state, marketplace: { ...state.marketplace, selectedSkill: { id: action.skillId, name: '', version: action.version } } };
-
-    case 'marketplace/skill/clear':
-      return { ...state, marketplace: { ...state.marketplace, selectedSkill: null } };
-
-    case 'ai/agent/select':
-      return { ...state, marketplace: { ...state.marketplace, selectedAgent: { id: action.agentId, display_name: '', version: action.version } } };
-
-    case 'ai/agent/clear':
-      return { ...state, marketplace: { ...state.marketplace, selectedAgent: null } };
-
-    case 'marketplace/connector/tool/remove':
-      return {
-        ...state,
-        marketplace: {
-          ...state.marketplace,
-          selectedConnectorTools: state.marketplace.selectedConnectorTools.filter((tool) => tool.id !== action.toolId),
-        },
-      };
-
     case 'marketplace/skill/select': {
       return {
         ...state,

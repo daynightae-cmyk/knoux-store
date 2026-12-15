@@ -116,8 +116,9 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
         <div className={styles['controls-grid']}>
           {!skills.length ? <p className={styles['empty-state']}>Marketplace Skills API is not available in this checkout. No Skill is installed or attached.</p> : null}
           {skills.map(skill => (
-            <div
+            <button
               key={skill.id}
+              type="button"
               className={`${styles['control-card']} ${state.marketplace.selectedSkill?.id === skill.id ? styles['selected'] : ''}`}
               onClick={() => handleSkillSelect(skill)}
             >
@@ -138,7 +139,7 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
                   ))}
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div> : null}
@@ -150,8 +151,9 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
           {!loading && !agents.length ? <p className={styles['empty-state']}>No active Agent definitions were returned by the registry.</p> : null}
           {!loading && agents.length ? <p className={styles['empty-state']}>Definition-only profiles. Selecting an Agent does not claim orchestration execution.</p> : null}
           {agents.map(agent => (
-            <div
+            <button
               key={agent.id}
+              type="button"
               className={`${styles['control-card']} ${state.marketplace.selectedAgent?.id === agent.id ? styles['selected'] : ''}`}
               onClick={() => handleAgentSelect(agent)}
             >
@@ -168,7 +170,7 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
                   ))}
                 </div>
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </div> : null}

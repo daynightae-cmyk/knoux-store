@@ -20,9 +20,20 @@ function configuredHttpOrigin(value: string | undefined): string | undefined {
   }
 }
 
+function isLoopbackOrigin(origin: string): boolean {
+  try {
+    return ['localhost', '127.0.0.1', '0.0.0.0', '::1'].includes(
+      new URL(origin).hostname.toLowerCase(),
+    );
+  } catch {
+    return false;
+  }
+}
+
 function productionAuthOrigin(): string {
+  const configuredSite = configuredHttpOrigin(process.env.NEXT_PUBLIC_SITE_URL);
   return (
-    configuredHttpOrigin(process.env.NEXT_PUBLIC_SITE_URL) ??
+    (configuredSite && !isLoopbackOrigin(configuredSite) ? configuredSite : undefined) ??
     configuredHttpOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
     'https://knoux.store'
   );
@@ -44,10 +55,7 @@ export function configuredAuthOrigin(): string | undefined {
   }
 
   const localSiteOrigin = configuredHttpOrigin(process.env.NEXT_PUBLIC_SITE_URL);
-  if (localSiteOrigin) {
-    const hostname = new URL(localSiteOrigin).hostname.toLowerCase();
-    if (['localhost', '127.0.0.1', '::1'].includes(hostname)) return localSiteOrigin;
-  }
+  if (localSiteOrigin && isLoopbackOrigin(localSiteOrigin)) return localSiteOrigin;
 
   return undefined;
 }

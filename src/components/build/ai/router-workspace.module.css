@@ -38,7 +38,7 @@
   z-index: 0;
   pointer-events: none;
   border-radius: 30px;
-  background:
+  background-image:
     radial-gradient(3px 3px at 2% 96%, rgba(255, 206, 116, .92), transparent 62%),
     radial-gradient(2px 2px at 9% 104%, rgba(255, 190, 90, .8), transparent 62%),
     radial-gradient(2.6px 2.6px at 97% 2%, rgba(214, 176, 255, .9), transparent 62%),

@@ -127,7 +127,7 @@ export function ComposerModelPicker({
   };
 
   return (
-    <div ref={root} className={styles.composerPicker} data-placement={placement} onKeyDown={(event) => { if (event.key === 'Escape') { event.preventDefault(); close(); } }}>
+    <div ref={root} className={styles.composerPicker} data-placement={placement}>
       <button
         ref={trigger}
         type="button"
