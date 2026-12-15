@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CommandPalette } from '@/components/CommandPalette';
+import { DocumentCenter } from '@/components/documents/DocumentCenter';
 import { RevealObserver } from '@/components/blocks';
 import { SentinelGuideLauncher } from '@/components/identity/SentinelGuideLauncher';
 import { sentinelRegistry } from '@/components/identity/sentinel-registry';
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <KNOUXSignatureTransition />
         <CommandPalette />
+        <DocumentCenter />
         <SentinelGuideLauncher registry={sentinelRegistry()} />
         {process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production' && <Analytics />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
