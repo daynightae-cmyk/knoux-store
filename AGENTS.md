@@ -27,7 +27,7 @@ For any task implementing, modifying, reviewing, testing or activating the KNOUX
 4. `docs/free-ai-universe/IMPLEMENTATION_STAGES.md`
 5. `docs/free-ai-universe/REFERENCE_MANIFEST.json` and every approved image under `docs/free-ai-universe/references/`.
 
-**Execution ownership is unified:** one agent must deliver each complete vertical slice with its data/schema, server/API behavior, visual design, frontend interaction, real integration, responsive states and tests together. Do not split backend/coding and visual/UI into separate agents or leave a backend-only handoff.
+**Execution ownership is coordinated:** the existing Base checkout is the only coding workspace and `main` is the canonical branch. Multiple agents may collaborate only on disjoint, explicitly assigned files; one integration owner reviews and verifies the combined slice. Do not create extra clones, worktrees, project copies, or long-lived feature branches. Keep backend, UI, data, API, and test changes integrated as one working product; do not leave partial handoffs.
 
 Preserve the existing KNOuX Store shell, canonical AI registry, Provider Catalog, Provider OS, encrypted credential vault, routing/runtime, authentication, all untracked work, previews, worktrees and reference evidence. Extend existing architecture; never create a competing provider/model registry, vault or application shell.
 
@@ -57,28 +57,19 @@ These are owner-mandated acceptance rules for every KNOUX Store screen, every ag
 ### Mandatory instruction for every future screen prompt
 Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
 
-## Isolated execution lock — KNOUX FREE AI UNIVERSE
+## OWNER OVERRIDE — MAIN-FIRST EXECUTION (2026-12-15)
 
-This repository is the isolated feature worktree. Before any feature work, read the root `ISOLATED_WORKSPACE_HANDOFF.md` and `QWENWORK_NEW_PROJECT_AND_TASK.md`, then all files under `docs/free-ai-universe/`.
-
-The only authorized working root is:
-`K:\Knoux Projects\KNOuX Store\.worktrees\free-ai-universe-isolated`
-
-The only authorized feature branch is:
-`feat/free-ai-universe-isolated`
-
-Do not edit or run builds from:
-- `K:\Knoux Projects\KNOuX Store\Base`
-- `K:\Knoux Projects\KNOuX Store\.worktrees\market-agents-integration`
-- `K:\Knoux Projects\KNOuX Store\Providers-QA`
-- any other worktree.
-
-Port 3000 and port 3400 belong to existing work. Use only port 3411 for this feature Preview. Never stop/restart an existing task, scheduled task or preview.
-
-The node_modules directory is a junction to Base for space conservation. Do not run npm install/ci, mutate shared dependencies or update package files. Use installed dependencies only; report any unavoidable new dependency before changing it.
-
-Do not modify Qwen Work global model/provider/security preferences. This feature runs in its own Qwen Work personal project with exactly this working directory. Use This computer and task-level Default Permissions. Never register the Store parent or other worktrees as additional working directories.
-
-One agent owns the complete implementation. Every feature slice includes design, frontend, backend, data, API wiring, responsive behavior and tests together. No separate backend/UI agent split.
-
-Do not merge, cherry-pick or copy source files into Base while the existing Market/Agents task or PR #205 is active. Later integrate only after its merge is verified, using a separate PR and regression checks.
+- Canonical repository: `daynightae-cmyk/knoux-store`.
+- Canonical coding checkout: `K:\\Knoux Projects\\KNOuX Store\\Base`.
+- Canonical branch: local `main`, tracking `origin/main`.
+- All new coding, fixes, tests, documentation, and integration work belongs on the existing local `main` checkout. Do not work in `integration/*`, `feat/*`, `recovery/*`, detached worktrees, clones, or isolated agent workspaces.
+- Existing PR branches are temporary delivery transport only when the protected GitHub main branch requires PR review/CI. Do not move daily coding to them or create new long-lived feature branches. Reuse the existing PR where possible.
+- Before touching files, inspect real Preview, root, branch/HEAD/origin/main, dirty/untracked paths, active processes, and only the relevant worktree/agent ownership. This is a bounded preflight; it must not freeze unrelated safe work.
+- Preserve every dirty, untracked, ignored-but-relevant, or historical file until its content and provenance have been checked. No blind reset, clean, stash drop, branch deletion, worktree removal, force push, or broad staging.
+- Stage explicit task paths only; never use `git add -A`.
+- Parallel agents may work only on distinct files/areas with explicit ownership. Do not permit conflicting simultaneous edits, duplicate work, or a second project/worktree.
+- Keep security controls, secret isolation, OAuth safeguards, and approval gates for destructive/paid/external actions. Remove unnecessary workflow friction, not safety.
+- Run real typecheck, lint, focused/full tests, production build, responsive/runtime and visual checks as relevant. Do not claim PASS without exit-code evidence.
+- Commit and push to main when the repository permits. When branch protection requires PR transport, reuse the smallest existing PR path, pass all required checks, merge, then verify local main == origin/main.
+- Only after merged SHA verification and unique-work accounting may the matching temporary PR branch/worktree be removed. Clean only regenerable build/cache files not used by active processes.
+- Preserve all seven owner-wide visual rules above, the shared sidebar, existing cosmic canvas, and approved reference fidelity.
