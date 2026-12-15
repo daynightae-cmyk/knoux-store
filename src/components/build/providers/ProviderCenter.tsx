@@ -333,7 +333,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       search={search}
       busy={busy}
       writable={writable}
-      mode={mode}
       onSelect={choose}
       onSearch={setSearch}
       onBrowse={() => setMode('catalog')}
@@ -345,7 +344,6 @@ export function ProviderCenter({ embedded = false, initialDefinitions = [] }: Re
       }}
       onDetailTab={focusDetail}
       onTest={testConnection}
-      onMode={setMode}
     /> : null}
     <div className={`${styles.center} ${isConstellation ? styles.standalone : ''} dev-route`} data-provider-view={embedded ? undefined : mode}>
     {!embedded ? <nav className={styles.workspaceViews} aria-label="Build workspace views">
