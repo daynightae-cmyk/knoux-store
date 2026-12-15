@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
 import { Breadcrumb, ChipRow, OfferChip, OrbitMark, Sparkline, StatTile, VerificationChip } from './shared';
+import { hasFreeClaim, offerVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOffer, UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
 type Persistence = 'AVAILABLE' | 'CONFIG_REQUIRED' | 'AUTH_REQUIRED' | 'BLOCKED';
@@ -19,9 +20,10 @@ type Connection = { active: boolean; connection: { health: string } } | undefine
  */
 
 function ConnectHero({ provider, offer }: Readonly<{ provider: CatalogProvider; offer: FreeOffer | null }>) {
-  const badge = offer?.evidence[0]?.status === 'VERIFIED'
+  const verification = offer && offer.evidence.length > 0 ? offerVerification(offer) : null;
+  const badge = verification === 'VERIFIED'
     ? <span className={styles.verifiedBadge}>Verified</span>
-    : <span className={styles.reviewBadge}>Source-backed</span>;
+    : <span className={styles.reviewBadge}>{verification === 'CURATED_REVIEW_REQUIRED' ? 'Review required' : verification === 'STALE' ? 'Stale source' : verification === 'UNVERIFIED' ? 'Unverified' : 'No source'}</span>;
   return <section className={styles.connectHero}>
     <OrbitMark size={72} />
     <div className={styles.connectHeroBody}>
@@ -30,7 +32,7 @@ function ConnectHero({ provider, offer }: Readonly<{ provider: CatalogProvider; 
       <ChipRow>
         {provider.geo[0] ? <span className={styles.chip}>{provider.geo[0].countryCode ?? 'Region'} · {provider.geo[0].region}</span> : null}
         {offer ? <OfferChip classification={offer.classification} /> : null}
-        <span className={styles.chip}>{provider.registeredAdapter ? 'Registered adapter' : 'Catalog'}</span>
+        <span className={styles.chip}>{provider.registeredAdapter ? 'Registered adapter' : 'Not in the canonical registry'}</span>
       </ChipRow>
     </div>
     <div className={styles.connectHeroStats}>
@@ -51,7 +53,7 @@ function FreePlanCard({ provider }: Readonly<{ provider: CatalogProvider }>) {
     {provider.offers.map((entry) => {
       const cardRequirement = cardRequirementLabel(entry.cardRequired);
       return <div key={entry.id} className={styles.offerBlock}>
-        <ChipRow><OfferChip classification={entry.classification} />{entry.evidence[0] ? <VerificationChip status={entry.evidence[0].status} /> : null}</ChipRow>
+        <ChipRow><OfferChip classification={entry.classification} />{entry.evidence.length ? <VerificationChip status={offerVerification(entry)} /> : null}</ChipRow>
         <p>{entry.summary}</p>
         <dl className={styles.factList}>
           <dt>Daily limit</dt><dd>{entry.requestsPerDay == null ? 'Not substantiated' : `${entry.requestsPerDay}/day`}</dd>
@@ -77,7 +79,7 @@ function ConnectSteps({ provider, persistence, blocker, connection }: Readonly<{
     <div className={styles.osState}>
       <strong>{persistence}</strong>
       <p>{blocker ?? 'Provider OS persistence is available for your workspace.'}</p>
-      <p>Current state: {connection?.active ? 'connected' : 'not connected'}</p>
+      <p>Current state: {connection?.active ? `active (${connection.connection.health.replace(/_/g, ' ').toLowerCase()})` : 'not connected'}</p>
     </div>
     <Link className={styles.primaryAction} href={`/build/providers?provider=${provider.id}`}>Open secure connect ↗</Link>
   </section>;
@@ -105,7 +107,7 @@ function ProviderSources({ provider }: Readonly<{ provider: CatalogProvider }>) 
     <ul className={styles.evidenceList}>
       {provider.offers.flatMap((entry) => entry.evidence).map((record) => <li key={record.id}>
         <a href={record.sourceUrl} target="_blank" rel="noreferrer">{record.claim}</a>
-        <small>{record.checkedAt} · {record.confidence}</small>
+        <small>{record.checkedAt} · {record.confidence} · {record.status.replace(/_/g, ' ').toLowerCase()}</small>
       </li>)}
     </ul>
   </section>;
@@ -118,7 +120,7 @@ export function ConnectionView({ snapshot, selected, onSelect, connectionByProvi
 }>) {
   const connectable = snapshot.providers.filter((provider) => provider.registeredAdapter);
   const provider = selected ?? connectable[0] ?? null;
-  const offer = provider?.offers[0] ?? null;
+  const offer = provider?.offers.find((entry) => hasFreeClaim(entry)) ?? provider?.offers[0] ?? null;
   const connection = provider ? connectionByProvider.get(provider.id) : undefined;
 
   return <div className={styles.stack}>

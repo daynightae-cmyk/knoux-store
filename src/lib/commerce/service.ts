@@ -16,6 +16,7 @@ import {
 import type {
   CheckoutRequest,
   OrderRecord,
+  OrderStatus,
   PaymentStart,
   PricedCart,
   PricingIssue,
@@ -31,16 +32,60 @@ import type {
  *      anything is written. There is no path that creates an order the store
  *      cannot collect payment for.
  *   2. The cart is priced from the server's catalog, never from the request.
- *   3. Payment is started *before* the order row is created, so a provider that
- *      is unreachable produces an error and no order — instead of an order that
- *      needs stock released because payment never began.
+ *   3. The order — and its stock reservation — is written *before* payment is
+ *      started, so a verified webhook can always find the order it settles,
+ *      and a provider that fails to start cancels the order, which releases
+ *      stock exactly once.
+ *   4. The database function `knoux_store_create_order_v2` is idempotent on the
+ *      client's key and reports whether it created or replayed the row. A
+ *      replay of a settled order never starts payment; a replay of a cancelled
+ *      order is refused; a replay of an unpaid order resumes the same payment
+ *      with the same provider idempotency key.
  *
- * The database function `knoux_store_create_order` is idempotent on the
- * client's key, so a double submit resolves to one order, and the stock
- * reservation is atomic with the insert.
+ * The stock and coupon reservations are atomic with the insert, so a double
+ * submit resolves to one order and two concurrent last-seat checkouts cannot
+ * both pass.
  */
 
 const EMAIL_MAX = 254;
+
+/**
+ * States in which money has already been collected (or returned) and a new
+ * payment attempt is forbidden. `cancelled` is deliberately not settled: a
+ * cancelled order holds no payment, and a replay must not try to revive it.
+ */
+const SETTLED_STATUSES: readonly OrderStatus[] = ['paid', 'processing', 'fulfilled', 'refunded'];
+
+function isSettled(order: OrderRecord): boolean {
+  return (
+    SETTLED_STATUSES.includes(order.status) ||
+    order.paymentStatus === 'succeeded' ||
+    order.paymentStatus === 'refunded'
+  );
+}
+
+/**
+ * Describe a replayed order without offering a way to pay it again.
+ *
+ * This is the only payment result a settled replay may produce. It carries the
+ * order's real state, not an optimistic one.
+ */
+function existingPayment(order: OrderRecord): PaymentStart {
+  const state =
+    order.status === 'refunded' || order.paymentStatus === 'refunded'
+      ? 'refunded'
+      : order.status === 'fulfilled'
+        ? 'fulfilled'
+        : order.status === 'processing'
+          ? 'being processed'
+          : 'paid';
+  return {
+    kind: 'existing',
+    orderStatus: order.status,
+    paymentStatus: order.paymentStatus,
+    instructions: `This order already exists and is ${state}. No second payment was started. Keep reference ${order.reference} for your records.`,
+  };
+}
 
 /**
  * A deliberately simple email check.
@@ -144,7 +189,7 @@ export async function placeOrder(
   }
 
   const reference = createOrderReference();
-  const orderId = await createOrder({
+  const created = await createOrder({
     idempotencyKey,
     reference,
     email,
@@ -173,9 +218,29 @@ export async function placeOrder(
   // started. A verified webhook can therefore always find the order it settles,
   // and a provider that fails to start cancels the order, which releases stock
   // exactly once.
-  const draft = await getOrderById(orderId);
+  const draft = await getOrderById(created.id);
   if (!draft) {
     return { ok: false, code: 'order-persistence-failed', message: 'The order was created but could not be read back.' };
+  }
+
+  if (!created.created) {
+    // This key already owns an order. A replay must never collect a second
+    // payment for a settled order, and must never pretend that a cancelled
+    // order can still be paid.
+    if (isSettled(draft)) {
+      return { ok: true, order: draft, payment: existingPayment(draft) };
+    }
+    if (draft.status === 'cancelled') {
+      return {
+        ok: false,
+        code: 'order-cancelled',
+        message:
+          'The previous attempt with this checkout was cancelled before any payment completed and its stock was released. Start a new checkout.',
+      };
+    }
+    // The order is still unpaid, so resuming is the correct action. The same
+    // idempotency key is forwarded to the provider, which makes a retried card
+    // session the original session rather than a second charge.
   }
 
   const payment = await beginPayment({
@@ -186,19 +251,26 @@ export async function placeOrder(
     idempotencyKey,
   });
   if (payment.kind === 'error') {
-    await setOrderStatus(orderId, 'cancelled');
+    // Only an order this request created may be cancelled here. A replayed
+    // order may already have a live payment session; cancelling it would
+    // release stock that session still needs.
+    if (created.created) await setOrderStatus(created.id, 'cancelled');
     return { ok: false, code: payment.code, message: payment.message, issues: cart.issues };
   }
 
   await setOrderPaymentProvider(
-    orderId,
+    created.id,
     provider.id,
     payment.kind === 'redirect' ? payment.providerRef : null,
   );
 
-  const order = await getOrderById(orderId);
+  const order = await getOrderById(created.id);
   if (!order) {
     return { ok: false, code: 'order-persistence-failed', message: 'The order was created but could not be read back.' };
   }
+
+  // A webhook can settle an order while its session is being created. Report
+  // the settled state rather than a payment prompt for money already collected.
+  if (isSettled(order)) return { ok: true, order, payment: existingPayment(order) };
   return { ok: true, order, payment };
 }

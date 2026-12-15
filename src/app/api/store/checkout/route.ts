@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { checkRequestOrigin, intakeRateLimit, publicRequestOrigin, readBoundedJson } from '@/lib/contact/intake-guard';
+import { CreateOrderError } from '@/lib/commerce/repository';
 import { parseCheckoutRequest } from '@/lib/commerce/request';
 import { placeOrder } from '@/lib/commerce/service';
 
@@ -43,16 +44,38 @@ export async function POST(request: NextRequest) {
     if (!result.ok) {
       const status =
         result.code === 'payments-not-configured' ? 409
-        : result.code === 'cart-unavailable' || result.code === 'empty-cart' ? 409
+        : result.code === 'cart-unavailable' || result.code === 'empty-cart' || result.code === 'order-cancelled' ? 409
         : result.code === 'payment-provider-error' || result.code === 'payment-provider-unreachable' ? 502
         : result.code === 'order-persistence-failed' ? 500
         : 422;
       return NextResponse.json(result, { status, headers: { 'cache-control': 'no-store' } });
     }
     return NextResponse.json(result, { status: 201, headers: { 'cache-control': 'no-store' } });
-  } catch {
+  } catch (error) {
+    // The coupon and stock checks run inside the order transaction, so a
+    // refusal there is a real answer about this cart, not an outage. Saying
+    // "checkout unavailable" would hide the one fact the buyer needs.
+    if (error instanceof CreateOrderError) {
+      const message =
+        error.failure === 'coupon-unavailable'
+          ? 'That discount code is no longer available. Nothing was charged; review the cart and try again.'
+          : error.failure === 'out-of-stock'
+            ? 'An item in this order sold out while the order was being placed. Nothing was charged; review the cart and try again.'
+            : 'This order has nothing that can be placed. Review the cart and try again.';
+      return NextResponse.json(
+        { error: error.failure, message },
+        { status: 409, headers: { 'cache-control': 'no-store' } },
+      );
+    }
+    // The outcome is genuinely unknown: the write may have happened before the
+    // failure. The client keeps its idempotency key and reconciles, so it is
+    // wrong — and unsafe — to claim no charge was made.
     return NextResponse.json(
-      { error: 'checkout-unavailable', message: 'The checkout could not be completed right now. No charge was made.' },
+      {
+        error: 'checkout-unavailable',
+        message:
+          'The checkout outcome could not be confirmed. Retry: this attempt keeps its key, so the store returns the same order instead of creating or charging a second one.',
+      },
       { status: 503, headers: { 'cache-control': 'no-store' } },
     );
   }

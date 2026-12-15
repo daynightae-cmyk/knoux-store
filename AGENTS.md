@@ -57,20 +57,23 @@ These are owner-mandated acceptance rules for every KNOUX Store screen, every ag
 ### Mandatory instruction for every future screen prompt
 Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
 
-## Shared Base execution — owner override 2026-12-15
+## Canonical execution — local main only (owner update 2026-12-16)
 
-- Canonical working root: K:\Knoux Projects\KNOuX Store\Base
-- Continue on the branch already checked out in Base. At this update it is integration/studio-v2-base (HEAD 2548485).
-- Base is the shared execution state for Build, Market, Proof Lab and Free AI Universe. Agents are authorized to inspect, edit, build, test, and preview directly in Base.
-- Do not create a separate Free AI Universe worktree, clone, branch, Qwen Work project, or detached task as a prerequisite. Continue in the existing KNOuX Store project/task.
-- Multiple agents may collaborate in the same Base checkout and branch. Delegate design, UI, backend, data, APIs, tests and visual QA as appropriate. Coordinate file ownership to avoid simultaneous conflicting writes; integrate continuously in the same tree. No mandatory single-agent rule and no forced backend/UI separation.
-- PRs #205, #207, #208, #209 and #210 are merged. Free AI Universe source is already integrated through #207 and visual follow-up #210. Do not copy an older isolated implementation over newer Base source.
-- Keep the old .worktrees/free-ai-universe-isolated checkout, branch and evidence as preserved historical material until every unique item has been compared and retained. Do not delete it as cleanup.
-- Use normal task permissions required for file edits, commands, dependency installation when justified, builds, tests, screenshots and Git. If a specific operation is blocked by host permissions, request that specific permission and continue; do not move work to an isolated folder as a workaround.
-- Preview: inspect active listeners first and use a free port. Never stop another project's process to free a port. Port 3000 was verified as YaRasoolAllah and must remain untouched. Base Preview was started on port 3411 for prior session; verify current port before starting.
-- Dependencies may be installed or updated when justified after checking Node compatibility, package.json, lockfile and disk space. Keep dependency manifests consistent.
-- Preserve all modified/untracked work, references, evidence, stashes, branches and active worktrees. Never use git reset --hard, git clean, stash-drop or force-push as shortcuts. Never delete unique work or evidence without verification.
-- Keep security and factual integrity: do not expose secrets, copy private keys between projects, invent provider/free-plan facts, fake API success or claim a PASS without evidence.
+- Canonical working root: `K:\Knoux Projects\KNOuX Store\Base`. The only coding checkout and branch is this existing checkout on local `main`.
+- Do not create, switch to, or continue coding on feature, integration, recovery, detached, or other branches; do not create additional worktrees, clones, or project copies.
+- Existing remote PR branches may be used only as delivery transport when repository protection requires a PR. Reuse the already-existing PR/ref; do not move day-to-day implementation into that ref or create another coding branch. Return to local `main`.
+- At task start, inspect the real Preview and its owning process, then perform a bounded task-scoped Git preflight: root, remote, local branch/HEAD, fetched `origin/main`, tracked and untracked changes, relevant stashes/worktrees, active agents touching the target, and relevant PR/CI state.
+- This is not an exhaustive startup lock. Do not freeze safe, non-conflicting work because unrelated historical branches, sessions, artifacts, or worktrees remain. Preserve and ledger them; continue work that does not overlap.
+- Treat every dirty, untracked, stashed, detached, or worktree-only contribution as valuable until content and ancestry comparisons prove otherwise. Never overwrite or copy an older isolated implementation over newer `main` source.
+- Keep the existing Build, Market, Proof Lab, Providers, and Free AI Universe implementations and their unique evidence. Do not delete old worktrees or raw evidence as part of this policy update.
+- Parallel agents may collaborate only with explicit, disjoint file ownership. Do not allow concurrent edits to the same files or duplicate work. Do not impose a repository-wide one-agent limit.
+- Stage exact reviewed paths only. Never use `git add -A`, `git reset --hard`, destructive `git clean`, mass restore, force-push, stash drop, branch/worktree deletion, reflog expiry, or object pruning as a shortcut.
+- Run the relevant real tests and capture exit codes. Commit on local `main`; push to `origin/main` when allowed. If protection requires a PR, use the smallest existing PR transport, wait for required checks, merge, fetch, and verify the remote SHA.
+- Cleanup only after the merged SHA and retained unique content are verified. Remove only task-specific regenerable caches/build outputs not used by a running process; preserve evidence, screenshots, raw captures, user files, and unresolved contributions.
+- Keep approval gates for destructive operations, credentials, paid services, deployments, migrations, and external side effects. Remove workflow friction, not security controls.
+- Keep facts honest: no mock success, no invented state, and no PASS/merged/production claims without direct evidence.
+- Preview processes owned by other projects or agents must not be stopped merely to free a port. Inspect ownership before any restart.
+
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

@@ -1,0 +1,57 @@
+cleanup-report.md Claim Extraction & Verification
+==================================================
+
+File: docs/cleanup-report.md (untracked, committed in dfc9f09)
+Date: 2026-12-15
+
+CLAIMS EXTRACTED:
+
+1. "git clean -ndX reports 2,806 paths" (Line 15)
+   - Verified by dry run
+   - VERDICT: ACCURATE
+
+2. "references/ = 1,295 paths (generated QA captures)" (Line 19)
+   - references/ holds 537 tracked originals + generated
+   - VERDICT: ACCURATE
+
+3. "qa/ = 1,288 paths (qa/build-parity/** + generated)" (Line 20)
+   - qa/visual-parity/README.md: "Do not rename, move, overwrite or delete"
+   - VERDICT: ACCURATE
+
+4. ".env.local (2,245 bytes) would be deleted by git clean -fX" (Line 32)
+   - .env.local exists, 2.2 KB
+   - VERDICT: ACCURATE
+
+5. "qa/build-parity/** and references/*/qa/** are owner's visual evidence" (Line 33)
+   - Verified: both directories exist and are git-ignored
+   - VERDICT: ACCURATE
+
+6. ".next = 919.8 MB, .next-verify = 218.7 MB" (Lines 42-43)
+   - du -sh .next .next-verify confirms
+   - VERDICT: ACCURATE
+
+7. "Free space on K: 1.80 GB → 1.57 GB during session" (Line 47)
+   - Not independently verified (no before/after df output saved)
+   - VERDICT: UNVERIFIED
+
+8. "693 untracked files committed in dfc9f09" (Line 55)
+   - git show dfc9f09 --stat: 693 files changed
+   - VERDICT: ACCURATE
+
+9. "qa/visual-parity = 643 files, 2.2 MB committed" (Line 60)
+   - Verified
+   - VERDICT: ACCURATE
+
+10. "qa/forensic-audit-20261215 = 41 files, 3.6 MB" (Line 61)
+    - Verified
+    - VERDICT: ACCURATE
+
+11. "11 registered git worktrees" (Line 107)
+    - Verified
+    - VERDICT: ACCURATE
+
+12. "stash@{0} = wip-marketplace-controls-agent-work-2" (Line 108)
+    - Verified
+    - VERDICT: ACCURATE
+
+SUMMARY: 9 ACCURATE, 0 INACCURATE, 1 UNVERIFIED

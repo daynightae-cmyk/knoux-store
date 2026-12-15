@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { providerEnvironment } from '@/lib/ai/provider-os/runtime-context';
-import { allProviderHealth } from '@/lib/ai/registry';
+import { allProviderHealth, getRegisteredAdapters } from '@/lib/ai/registry';
 import { buildUniverse, type ProviderConnectionInput, type ProviderHealthInput } from '@/lib/free-ai-universe/service';
 import { FREE_OFFER_CLASSES, type FreeOfferClass } from '@/lib/free-ai-universe/types';
 import { resolveBuildOwnerId } from '@/lib/build/api-guard';
@@ -58,7 +58,13 @@ export async function GET(request: NextRequest) {
   const ownerId = await resolveBuildOwnerId();
   const connections = ownerId ? await connectionInputs(ownerId) : [];
 
-  const snapshot = buildUniverse({ health: healthInputs(), connections });
+  const snapshot = buildUniverse({
+    health: healthInputs(),
+    connections,
+    // Registration is read from the canonical registry at request time — the
+    // catalogue's static flag is not evidence that an adapter exists.
+    adapterIds: getRegisteredAdapters().map((adapter) => adapter.id),
+  });
   const requested = request.nextUrl.searchParams.get('class');
   const offerClass: FreeOfferClass | null = requested && (FREE_OFFER_CLASSES as readonly string[]).includes(requested) ? (requested as FreeOfferClass) : null;
   const providers = offerClass ? snapshot.providers.filter((provider) => provider.offers.some((offer) => offer.classification === offerClass)) : snapshot.providers;

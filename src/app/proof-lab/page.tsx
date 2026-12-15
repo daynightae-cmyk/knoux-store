@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { ProofGate } from '@/components/proof-lab/gate/ProofGate';
 import { getAuthCapabilities } from '@/lib/auth/capabilities';
 import { resolveRedirect, trustedOrigins } from '@/lib/auth/redirect';
-import { requestOriginForCallbacks } from '@/lib/auth/callback-origin';
+import { configuredAuthOrigin } from '@/lib/auth/callback-origin';
 import { pageMetadata } from '@/lib/metadata';
 import { createClient } from '@/lib/supabase/server';
 
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 /** The workspace gate always leads here unless a safe in-app target is named. */
 const PROOF_LAB_ENTRY = '/build/proof-lab';
 
-async function requestedDestination(candidate: string | undefined): Promise<string> {
-  const origin = await requestOriginForCallbacks();
+function requestedDestination(candidate: string | undefined): string {
+  const origin = configuredAuthOrigin() ?? 'http://localhost:3000';
 
   return resolveRedirect(candidate, {
     origins: trustedOrigins(origin, process.env.NEXT_PUBLIC_SITE_URL),
@@ -44,7 +44,7 @@ export default async function ProofLabGatePage({
 }) {
   const params = await searchParams;
   const rawNext = Array.isArray(params.next) ? params.next[0] : params.next;
-  const next = await requestedDestination(rawNext);
+  const next = requestedDestination(rawNext);
 
   const supabase = await createClient();
   const [{ data }, capabilities] = await Promise.all([

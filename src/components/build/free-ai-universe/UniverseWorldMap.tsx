@@ -127,7 +127,7 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
         const single = count === 1 ? cluster.members[0] : null;
         const label = single ? single.providerName : `${count} providers`;
         const ariaLabel = single
-          ? `${single.providerName}, ${single.label}, ${single.freeOffers} evidenced free offers`
+          ? `${single.providerName}, ${single.label}, ${single.freeOffers} confirmed free offers`
           : `${count} providers, ${cluster.members.map((member) => member.providerName).join(', ')}`;
         const target = single ? single.providerId : cluster.members[0].providerId;
         const dotRadius = markerRadius(active, count);

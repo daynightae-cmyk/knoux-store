@@ -1,6 +1,6 @@
 import { type NextRequest } from 'next/server';
 import { noStore, requireCommerceOperator } from '@/lib/commerce/admin-guard';
-import { deleteProduct, upsertProduct, upsertVariant } from '@/lib/commerce/repository';
+import { deleteProduct, saveProduct } from '@/lib/commerce/repository';
 import { parseProductWrite, parseVariantWrite } from '@/lib/commerce/request';
 
 export const dynamic = 'force-dynamic';
@@ -33,8 +33,7 @@ export async function PATCH(
   }
 
   try {
-    await upsertProduct(product);
-    await Promise.all(variants.map((variant) => upsertVariant(variant)));
+    await saveProduct(product, variants);
     return noStore({ ok: true, id });
   } catch {
     return noStore({ error: 'write-failed' }, 500);

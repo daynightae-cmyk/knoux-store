@@ -352,9 +352,10 @@ test('a resume replays only the output the client missed', async () => {
     await first.waitFor(isReady);
     const sessionId = first.frames.find((f) => f.t === 'ready').sessionId;
 
-    // Let the banner finish so the frame boundary lands in a known place, then
-    // record how far the client has got.
-    await first.waitFor((frames) => frames.some((f) => f.t === 'output' && /Microsoft Windows/.test(f.d)));
+    // Shell startup output is platform-specific (ConPTY/cmd on Windows,
+    // native PTY/bash on POSIX). Wait for the first real PTY output rather than
+    // assuming a Windows banner, then let any remaining prompt chunks settle.
+    await first.waitFor((frames) => frames.some((f) => f.t === 'output' && Number.isInteger(f.seq)));
     await new Promise((r) => setTimeout(r, 300));
     const seenSeqs = first.frames.filter((f) => f.t === 'output').map((f) => f.seq);
     const lastSeq = Math.max(...seenSeqs);

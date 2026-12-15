@@ -32,7 +32,7 @@ export type EvidenceRow = {
 };
 
 export function freeOffersOf(provider: CatalogProvider): FreeOffer[] {
-  return provider.offers.filter((offer) => isPositiveFree(offer.classification));
+  return provider.offers.filter((offer) => isPositiveFree(offer));
 }
 
 /** Headquarters facts with real coordinates become map markers; nothing is projected without them. */
@@ -85,7 +85,7 @@ export function canonicalModelsOf(rows: ModelRow[]): CanonicalModel[] {
 export function freeByProviderOf(snapshot: UniverseSnapshot | null): Map<string, FreeOfferClass> {
   const map = new Map<string, FreeOfferClass>();
   for (const provider of snapshot?.providers ?? []) {
-    const positive = provider.offers.find((offer) => isPositiveFree(offer.classification));
+    const positive = provider.offers.find((offer) => isPositiveFree(offer));
     if (positive) map.set(provider.id, positive.classification);
   }
   return map;

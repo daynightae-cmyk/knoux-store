@@ -1,0 +1,14 @@
+Mojibake Scan Result
+====================
+
+Command: Get-ChildItem src\,data\ -Recurse -File | Select-String -Pattern '[ØÙÃÐ]' -AllMatches
+
+Result: NO MATCHES FOUND
+
+Scanned paths:
+- src/**/* (all tracked source files)
+- data/**/* (all data files)
+
+Patterns searched: Ø (U+00D8), Ù (U+00D9), Ã (U+00C3), Ð (U+00D0)
+
+All source and data files are clean of mojibake artifacts.

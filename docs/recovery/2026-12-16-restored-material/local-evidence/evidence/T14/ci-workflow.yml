@@ -1,0 +1,296 @@
+name: Verification
+
+# One workflow, four jobs, and a deliberate split of what blocks a merge from
+# what merely informs.
+#
+# `verify` is the merge gate: install, lint, typecheck, build, unit tests,
+# coverage, dependency audit and dead-code analysis. It must be green before a
+# change lands, and it runs on every push and pull request.
+#
+# `browser` proves the things a build cannot: that the routes render, that they
+# do not overflow at any supported width, and that an automated accessibility
+# pass finds no violation on the representative surfaces. It runs against a
+# production build, not a dev server, and it is split into one job per browser
+# project (desktop, tablet, mobile) so three parallel jobs replace one job that
+# ran the three projects in series and could not finish a merge inside the
+# cycle budget. Evidence capture is opt-in via `E2E_CAPTURE=1`; the merge gate
+# asserts rendering, geometry and accessibility without recording pixels.
+#
+# `sast` is CodeQL. It is GitHub's own static analysis for JavaScript and
+# TypeScript and needs no extra tool to be trustworthy. It is reported
+# separately from `verify` because its findings arrive as alerts rather than as
+# a job status, and a red alert must not be mistaken for a red build.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A stale run for the same ref is worthless once the commit moves on.
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege by default. Each job that needs more says so explicitly, and
+# nothing needs more here: the gate reads the repository and nothing else.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Lint, types, build, tests, coverage, audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      # Pinned to a commit, not a tag. A tag is a mutable pointer, and this
+      # workflow runs with the repository's token; a moved tag would be someone
+      # else's code executing here.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Emitted and served stylesheet integrity
+        run: npm run audit:css-integrity
+
+      - name: Upload stylesheet integrity evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stylesheet-integrity
+          path: .qa-css/integrity.json
+          if-no-files-found: error
+          retention-days: 7
+
+      # public/ is served unoptimised, so every byte in it is a byte every
+      # visitor downloads. The budget fails the build rather than letting an
+      # oversized asset ride along with an unrelated change.
+      - name: Public asset budget
+        run: npm run audit:assets
+
+      - name: Unit and integration tests
+        run: npm test
+
+      - name: Signal artifact path boundaries
+        run: |
+          python3 -m venv .venv-signal-boundary
+          .venv-signal-boundary/bin/python -m pip install PyYAML==6.0.3
+          .venv-signal-boundary/bin/python -m unittest scripts.signal.test_path_guard
+
+      # The Signal data pipeline runs on polars, httpx and pymupdf. The gate
+      # above imports none of them, so a dependency bump in
+      # `requirements-signal.txt` could land and break the pipeline with every
+      # check still green — which is exactly what a Polars 2.0 bump does,
+      # because it removes `read_csv_batched` and `pl.count()`.
+      #
+      # This step installs the *pinned* requirements the repository actually
+      # ships and exercises the repository's own functions against them, so the
+      # pins are known to work with the code that uses them.
+      #
+      # Python 3.11 is used because every package in the requirements file
+      # publishes a manylinux wheel for it, including `osmium`, which has no
+      # 3.12 wheel.
+      - name: Set up Python for the Signal dependency gate
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Signal dependency compatibility
+        run: |
+          python -m venv .venv-signal-deps
+          .venv-signal-deps/bin/python -m pip install --upgrade pip
+          .venv-signal-deps/bin/python -m pip install -r requirements-signal.txt
+          .venv-signal-deps/bin/python scripts/signal/dependency_probe.py
+
+
+      - name: Coverage
+        run: npm run test:coverage
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
+      # Keep the full tree visible without blocking production on advisories
+      # that affect development-only tooling and have no upstream patch yet.
+      - name: Development/tooling dependency audit
+        continue-on-error: true
+        run: npm run audit:deps
+
+      - name: Dead code and dependency graph
+        run: npm run audit:dead
+
+      - name: Upload coverage summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-summary
+          path: coverage/coverage-summary.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  browser:
+    name: Browser (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    # One project per job, in parallel, instead of three projects in series.
+    #
+    # The single-job version measured 51.8 minutes on a real PR: the three
+    # viewport projects ran one after another, each re-running `routes.spec.ts`
+    # and each re-walking the evidence matrix. Splitting by project makes the
+    # wall clock the cost of the heaviest project, not the sum of all three.
+    # `fail-fast: false` keeps a red tablet run from cancelling a green desktop.
+    # Run 44455302989 reached only 733/786 desktop checks before the 25-minute
+    # job limit, losing its failure summary. Budget for the complete suite,
+    # including install/build and evidence upload, without skipping assertions.
+    # Mobile now lists 1072 tests. Run 49025880649 / job 150798828063 reached
+    # 982 of them, every one passing, and was then cancelled at 62m by this very
+    # timeout -- not by a runner limit and not by a failing assertion. The suite
+    # needed roughly four more minutes. 90 keeps the whole suite inside one job
+    # with headroom for slower runners and for routes still being added.
+    #
+    # Do not shard or rename these jobs to buy wall clock. The `protect-main`
+    # ruleset requires the exact contexts "Browser (desktop)", "Browser (tablet)"
+    # and "Browser (mobile)"; a renamed shard never reports, so the required
+    # check stays pending and every PR is blocked forever. Widening the timeout
+    # preserves both the required context and the complete suite.
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [desktop, tablet, mobile]
+    permissions:
+      contents: read
+    steps:
+      # Pinned to a commit, not a tag. A tag is a mutable pointer, and this
+      # workflow runs with the repository's token; a moved tag would be someone
+      # else's code executing here.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Assertions run against a production build. A dev server compiles routes
+      # on demand, serves unbundled modules and adds HMR, so it cannot be used
+      # to claim anything about what a visitor receives.
+      - run: npm run build
+
+      - name: Emitted and served stylesheet integrity before browser capture
+        run: npm run audit:css-integrity
+
+      # GitHub's Ubuntu image already includes stable Google Chrome. Using
+      # Playwright's supported channel avoids a stalled CDN/apt install while
+      # retaining the complete three-profile browser suite.
+      - name: Verify the runner browser
+        timeout-minutes: 2
+        run: google-chrome --version
+
+      # Video evidence is rendered by Playwright's own ffmpeg build. Without it
+      # a recorded context cannot open a page, which fails the spec that
+      # captures the motion proof.
+      - name: Install the Playwright ffmpeg binary
+        timeout-minutes: 5
+        run: npx playwright install ffmpeg
+
+      # Evidence capture is opt-in: the merge gate asserts rendering, geometry
+      # and accessibility. Set E2E_CAPTURE=1 to record the visual matrix
+      # (nightly runs, manual verification).
+      - name: End-to-end, responsive and accessibility checks (${{ matrix.project }})
+        run: npx playwright test --project=${{ matrix.project }} --workers=1 --reporter=list
+        env:
+          KNOUX_E2E_BROWSER_CHANNEL: chrome
+          KNOUX_RECORD_VIDEO: '1'
+
+      - name: Upload visual evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: route-captures-${{ matrix.project }}
+          path: |
+            references/visual-audit/closure/
+            references/build-cinematic/qa/
+            references/build-connected/qa/
+            references/build-generator/qa/
+            references/build V3/qa/final-verified/
+            references/provider-os/qa/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload browser failures and machine-readable results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-results-${{ matrix.project }}
+          path: e2e/.artifacts/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  visual-v4:
+    name: V4 exact-build visual matrix and server provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run audit:css-integrity
+      - name: Capture 34 route families across all 12 required viewports
+        run: npm run audit:visual-v4
+      - name: Upload capture evidence and provenance
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-v4-matrix
+          path: references/visual-v4-verified/after/
+          if-no-files-found: error
+          retention-days: 7
+
+  sast:
+    name: CodeQL static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # Required for the security-events API. Scoped to this repository only.
+      security-events: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Initialise CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: javascript-typescript
+          queries: security-and-quality
+          config-file: ./.github/codeql-config.yml
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:javascript-typescript

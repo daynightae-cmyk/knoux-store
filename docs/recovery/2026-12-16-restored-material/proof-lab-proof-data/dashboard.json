@@ -1,0 +1,98 @@
+{
+  "counts": {
+    "completed": 15,
+    "active": 0,
+    "failed": 9,
+    "stopped": 0,
+    "total": 24,
+    "total_cost_usd": "0.000000000000"
+  },
+  "verdicts": [
+    {
+      "verdict": "FAIL",
+      "n": 3
+    },
+    {
+      "verdict": "PASS",
+      "n": 12
+    }
+  ],
+  "recent": [
+    {
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "task_id": "PL-022",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "FAILED",
+      "verdict": null,
+      "created_at": "2026-12-12T04:29:33.413Z",
+      "finished_at": "2026-12-12T04:29:33.463Z"
+    },
+    {
+      "run_id": "e5c48174-732e-4bc4-90f6-25dfd5786cbe",
+      "task_id": "PL-024",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "COMPLETED",
+      "verdict": "PASS",
+      "created_at": "2026-12-12T04:29:32.958Z",
+      "finished_at": "2026-12-12T04:29:33.022Z"
+    },
+    {
+      "run_id": "e6283495-f716-4ab2-a763-933719cc47df",
+      "task_id": "PL-023",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "COMPLETED",
+      "verdict": "PASS",
+      "created_at": "2026-12-12T04:29:32.518Z",
+      "finished_at": "2026-12-12T04:29:32.588Z"
+    },
+    {
+      "run_id": "45569485-ee0a-44d7-a75e-340e9a5307fe",
+      "task_id": "PL-022",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "COMPLETED",
+      "verdict": "PASS",
+      "created_at": "2026-12-12T04:29:31.973Z",
+      "finished_at": "2026-12-12T04:29:32.070Z"
+    },
+    {
+      "run_id": "2eaa30b2-8832-4623-ad4a-4942764c8653",
+      "task_id": "PL-022",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "FAILED",
+      "verdict": null,
+      "created_at": "2026-12-12T04:28:54.228Z",
+      "finished_at": "2026-12-12T04:28:54.286Z"
+    },
+    {
+      "run_id": "c3701d67-be0e-41e1-b864-414ec97874fd",
+      "task_id": "PL-024",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "COMPLETED",
+      "verdict": "PASS",
+      "created_at": "2026-12-12T04:28:53.747Z",
+      "finished_at": "2026-12-12T04:28:53.865Z"
+    },
+    {
+      "run_id": "ab91febc-7934-45cc-ae2f-e2955fabfb33",
+      "task_id": "PL-023",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "COMPLETED",
+      "verdict": "PASS",
+      "created_at": "2026-12-12T04:28:53.315Z",
+      "finished_at": "2026-12-12T04:28:53.383Z"
+    },
+    {
+      "run_id": "81500b3b-b89a-4644-9574-c1a0773ca1dd",
+      "task_id": "PL-022",
+      "model_id": "openai/gpt-6.3-astra",
+      "state": "COMPLETED",
+      "verdict": "PASS",
+      "created_at": "2026-12-12T04:28:52.810Z",
+      "finished_at": "2026-12-12T04:28:52.966Z"
+    }
+  ],
+  "connections": {
+    "total": 12,
+    "active": 12
+  }
+}

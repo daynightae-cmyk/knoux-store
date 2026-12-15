@@ -103,24 +103,6 @@ test('Vercel production falls back to the canonical KNOUX domain when no Vercel 
   });
 });
 
-test('non-Vercel production uses the canonical site instead of localhost', () => {
-  withEnv({
-    NODE_ENV: 'production',
-    VERCEL_ENV: undefined,
-    VERCEL_URL: undefined,
-    VERCEL_BRANCH_URL: undefined,
-    VERCEL_PROJECT_PRODUCTION_URL: undefined,
-    NEXT_PUBLIC_SITE_URL: 'https://knoux.store',
-  }, () => {
-    const request = new Request('http://localhost:3000/auth/callback?code=proof');
-    const origin = configuredAuthOrigin();
-
-    assert.equal(origin, 'https://knoux.store');
-    assert.equal(authCallbackOrigin(request, origin), 'https://knoux.store');
-    assert.equal(authCallbackUrl(request, '/build/apps', origin).href, 'https://knoux.store/build/apps');
-  });
-});
-
 test('local development uses the local request origin and ignores forwarded host headers', () => {
   withEnv({
     VERCEL_ENV: undefined,

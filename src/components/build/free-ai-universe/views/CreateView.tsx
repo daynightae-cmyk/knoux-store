@@ -3,8 +3,8 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import styles from '../free-ai-universe.module.css';
 import { Breadcrumb, ChipRow, OfferChip, StatTile } from './shared';
-import { filterProviders, isPositiveFree } from '@/lib/free-ai-universe/service';
-import { trialState, type TrialState } from '@/lib/free-ai-universe/classify';
+import { filterProviders } from '@/lib/free-ai-universe/service';
+import { hasFreeClaim, trialState, type TrialState } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOffer, FreeOfferClass, UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
 type Persistence = 'AVAILABLE' | 'CONFIG_REQUIRED' | 'AUTH_REQUIRED' | 'BLOCKED';
@@ -117,9 +117,9 @@ function SelectedPlan({ selected, offer, offerClasses, trial, activation, persis
     <ChipRow>{offerClasses.map((value) => <OfferChip key={value} classification={value} />)}</ChipRow>
     <dl className={styles.factList}>
       <dt>Provider type</dt><dd>{selected.providerType.replace(/_/g, ' ').toLowerCase()}</dd>
-      <dt>API access</dt><dd>{selected.offers.some((entry) => entry.apiIncluded === true) ? 'Included' : 'Not stated'}</dd>
+      <dt>API access</dt><dd>{selected.offers.some((entry) => entry.apiIncluded === true) ? 'Included' : selected.offers.every((entry) => entry.apiIncluded === false) ? 'Not offered' : 'Not stated'}</dd>
       <dt>Card required</dt><dd>{selected.offers.some((entry) => entry.cardRequired === false) ? 'No' : 'Not substantiated'}</dd>
-      <dt>Adapter</dt><dd>{selected.registeredAdapter ? 'Registered' : 'Catalog only'}</dd>
+      <dt>Adapter</dt><dd>{selected.registeredAdapter ? 'Registered' : 'Not in the canonical registry'}</dd>
     </dl>
     <div className={styles.osState}>
       <strong>{persistence}</strong>
@@ -153,9 +153,9 @@ export function CreateView({ snapshot, trialActivations, onActivateTrial, persis
     return explicit ?? matches[0] ?? null;
   }, [matches, chosenProvider]);
 
-  const offer = selected?.offers.find((entry) => isPositiveFree(entry.classification)) ?? null;
+  const offer = selected?.offers.find((entry) => hasFreeClaim(entry)) ?? null;
   const offerClasses = selected
-    ? [...new Set(selected.offers.map((entry) => entry.classification))].filter(isPositiveFree)
+    ? [...new Set(selected.offers.filter((entry) => hasFreeClaim(entry)).map((entry) => entry.classification))]
     : [];
 
   const activation = offer ? trialActivations.find((row) => row.offerId === offer.id) ?? null : null;
@@ -185,7 +185,7 @@ export function CreateView({ snapshot, trialActivations, onActivateTrial, persis
         </p>
       </div>
       <div className={styles.statRowCompact}>
-        <StatTile label="Evidenced free" value={snapshot.metrics.knownFreeProviders} accent />
+        <StatTile label="Confirmed free" value={snapshot.metrics.knownFreeProviders} accent />
         <StatTile label="Free models" value={snapshot.metrics.freeModels} />
         <StatTile label="Awaiting review" value={snapshot.metrics.reviewRequired} />
       </div>

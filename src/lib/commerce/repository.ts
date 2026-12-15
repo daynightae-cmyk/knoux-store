@@ -194,10 +194,40 @@ export type CreateOrderInput = {
   note: string | null;
 };
 
-/** Create an order atomically. Returns the new order id (or the existing one). */
-export async function createOrder(input: CreateOrderInput): Promise<string> {
+/**
+ * A refused write the checkout can explain to the customer.
+ *
+ * The database raises these by name so the route does not have to parse a
+ * generic driver message, and so a coupon that was exhausted by a concurrent
+ * checkout is reported as exactly that instead of "checkout unavailable".
+ */
+export type CreateOrderFailure = 'coupon-unavailable' | 'out-of-stock' | 'order-empty';
+
+export class CreateOrderError extends Error {
+  constructor(readonly failure: CreateOrderFailure, message: string) {
+    super(message);
+    this.name = 'CreateOrderError';
+  }
+}
+
+function refusalOf(message: string): CreateOrderFailure | null {
+  if (message.includes('coupon_unavailable')) return 'coupon-unavailable';
+  if (message.includes('out_of_stock')) return 'out-of-stock';
+  if (message.includes('order_has_no_items') || message.includes('invalid_quantity')) return 'order-empty';
+  return null;
+}
+
+/**
+ * Create an order atomically, or replay the one this key already created.
+ *
+ * `created: false` is load-bearing: it means a previous attempt with this key
+ * already owns the order, so the caller must NOT start a second payment. The
+ * database reports it rather than the caller guessing from a fresh read, which
+ * would race a concurrent submit.
+ */
+export async function createOrder(input: CreateOrderInput): Promise<{ id: string; created: boolean }> {
   const supabase = createAdminClient();
-  const { data, error } = await supabase.rpc('knoux_store_create_order', {
+  const { data, error } = await supabase.rpc('knoux_store_create_order_v2', {
     p_idempotency_key: input.idempotencyKey,
     p_reference: input.reference,
     p_email: input.email,
@@ -221,8 +251,52 @@ export async function createOrder(input: CreateOrderInput): Promise<string> {
     p_shipping_address: input.shippingAddress,
     p_note: input.note,
   });
+  if (error) {
+    const refusal = refusalOf(error.message);
+    if (refusal) throw new CreateOrderError(refusal, error.message);
+    throw new Error(error.message);
+  }
+  const result = (data ?? {}) as { order_id?: string; created?: boolean };
+  if (!result.order_id) throw new Error('Order creation returned no order id.');
+  return { id: String(result.order_id), created: result.created === true };
+}
+
+export type OrderState = {
+  reference: string;
+  status: OrderStatus;
+  paymentStatus: PaymentStatus;
+  paymentProvider: string | null;
+  totalMinor: number;
+  currency: string;
+  createdAt: string;
+  confirmedAt: string | null;
+};
+
+/**
+ * The real state of the order an idempotency key created.
+ *
+ * This is the reconciliation read for a client that lost the response. It
+ * returns no address, email or line items: the key proves ownership of the
+ * attempt, not of the account.
+ */
+export async function getOrderStateByKey(idempotencyKey: string): Promise<OrderState | null> {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase.rpc('knoux_store_order_state_by_key', {
+    p_idempotency_key: idempotencyKey,
+  });
   if (error) throw new Error(error.message);
-  return data as string;
+  if (!data) return null;
+  const row = data as Record<string, unknown>;
+  return {
+    reference: String(row.reference),
+    status: row.status as OrderStatus,
+    paymentStatus: row.payment_status as PaymentStatus,
+    paymentProvider: (row.payment_provider as string | null) ?? null,
+    totalMinor: Number(row.total_minor),
+    currency: String(row.currency),
+    createdAt: String(row.created_at),
+    confirmedAt: row.confirmed_at ? String(row.confirmed_at) : null,
+  };
 }
 
 type OrderRow = {
@@ -340,17 +414,27 @@ export async function confirmPayment(orderId: string, provider: string, ref: str
   if (error) throw new Error(error.message);
 }
 
+/**
+ * Record which provider will collect payment for an unsettled order.
+ *
+ * The write is a guarded database function, not a blind update: an order that
+ * is already paid, fulfilled or refunded is returned unchanged. A retried
+ * checkout therefore cannot erase a settled payment by writing `pending` over
+ * it (WP-C1).
+ */
 export async function setOrderPaymentProvider(
   orderId: string,
   provider: string,
   ref: string | null,
-): Promise<void> {
+): Promise<OrderStatus> {
   const supabase = createAdminClient();
-  const { error } = await supabase
-    .from('knoux_store_orders')
-    .update({ payment_provider: provider, payment_ref: ref, payment_status: 'pending', status: 'awaiting_payment' })
-    .eq('id', orderId);
+  const { data, error } = await supabase.rpc('knoux_store_set_payment_provider', {
+    p_order_id: orderId,
+    p_provider: provider,
+    p_ref: ref,
+  });
   if (error) throw new Error(error.message);
+  return data as OrderStatus;
 }
 
 /** Record a webhook event id. Returns true when this delivery is new. */
@@ -412,28 +496,6 @@ export type ProductWrite = {
   sortOrder: number;
 };
 
-export async function upsertProduct(product: ProductWrite): Promise<void> {
-  const supabase = createAdminClient();
-  const { error } = await supabase.from('knoux_store_products').upsert({
-    id: product.id,
-    slug: product.slug,
-    kind: product.kind,
-    name: product.name,
-    summary: product.summary,
-    description: product.description ?? null,
-    status: product.status,
-    family: product.family ?? null,
-    image_path: product.imagePath ?? null,
-    repository: product.repository ?? null,
-    live_url: product.liveUrl ?? null,
-    source: product.source,
-    version: product.version ?? null,
-    license: product.license ?? null,
-    sort_order: product.sortOrder,
-  });
-  if (error) throw new Error(error.message);
-}
-
 export type VariantWrite = {
   id: string;
   productId: string;
@@ -447,19 +509,47 @@ export type VariantWrite = {
   sortOrder: number;
 };
 
-export async function upsertVariant(variant: VariantWrite): Promise<void> {
+/**
+ * Write a product and its variants as one transaction.
+ *
+ * The previous shape wrote the product first and then upserted each variant in
+ * parallel. A variant that failed left the product updated and half of its
+ * variants stale — a catalog state no operator asked for. The database function
+ * wraps both writes in one transaction, so a rejected variant rolls the product
+ * back with it (WP-C4).
+ */
+export async function saveProduct(product: ProductWrite, variants: readonly VariantWrite[]): Promise<void> {
   const supabase = createAdminClient();
-  const { error } = await supabase.from('knoux_store_product_variants').upsert({
-    id: variant.id,
-    product_id: variant.productId,
-    sku: variant.sku,
-    name: variant.name,
-    price_minor: variant.priceMinor,
-    currency: variant.priceMinor === null ? null : variant.currency,
-    stock_policy: variant.stockPolicy,
-    stock_qty: variant.stockQty,
-    active: variant.active,
-    sort_order: variant.sortOrder,
+  const { error } = await supabase.rpc('knoux_store_upsert_product_with_variants', {
+    p_product: {
+      id: product.id,
+      slug: product.slug,
+      kind: product.kind,
+      name: product.name,
+      summary: product.summary,
+      description: product.description ?? null,
+      status: product.status,
+      family: product.family ?? null,
+      image_path: product.imagePath ?? null,
+      repository: product.repository ?? null,
+      live_url: product.liveUrl ?? null,
+      source: product.source,
+      version: product.version ?? null,
+      license: product.license ?? null,
+      sort_order: product.sortOrder,
+    },
+    p_variants: variants.map((variant) => ({
+      id: variant.id,
+      product_id: variant.productId,
+      sku: variant.sku,
+      name: variant.name,
+      price_minor: variant.priceMinor,
+      currency: variant.priceMinor === null ? null : variant.currency,
+      stock_policy: variant.stockPolicy,
+      stock_qty: variant.stockQty,
+      active: variant.active,
+      sort_order: variant.sortOrder,
+    })),
   });
   if (error) throw new Error(error.message);
 }

@@ -1,0 +1,44 @@
+[
+  {
+    "createdAt": "2026-12-15T06:37:36Z",
+    "headRefName": "dependabot/npm_and_yarn/dependencies-954343b987",
+    "mergeable": "MERGEABLE",
+    "number": 219,
+    "title": "build(deps): bump the dependencies group across 1 directory with 8 updates"
+  },
+  {
+    "createdAt": "2026-12-15T04:09:30Z",
+    "headRefName": "integration/studio-v2-base",
+    "mergeable": "MERGEABLE",
+    "number": 218,
+    "title": "merge: unify KNOuX Store total integration (store, providers, auth, living hero)"
+  },
+  {
+    "createdAt": "2026-12-14T16:35:50Z",
+    "headRefName": "dependabot/uv/gateway/dependencies-8706561494",
+    "mergeable": "MERGEABLE",
+    "number": 215,
+    "title": "build(deps): bump fastmcp from 4.2.6 to 4.2.8 in /gateway in the dependencies group"
+  },
+  {
+    "createdAt": "2026-12-14T16:35:34Z",
+    "headRefName": "dependabot/github_actions/github/codeql-action/init-4.39.6",
+    "mergeable": "MERGEABLE",
+    "number": 213,
+    "title": "build(deps): bump github/codeql-action/init from 4.39.5 to 4.39.6"
+  },
+  {
+    "createdAt": "2026-12-14T16:35:30Z",
+    "headRefName": "dependabot/github_actions/github/codeql-action/analyze-4.39.6",
+    "mergeable": "MERGEABLE",
+    "number": 212,
+    "title": "build(deps): bump github/codeql-action/analyze from 4.39.5 to 4.39.6"
+  },
+  {
+    "createdAt": "2026-12-12T05:37:20Z",
+    "headRefName": "feat/engineering-golden-redesign",
+    "mergeable": "CONFLICTING",
+    "number": 202,
+    "title": "feat(build): engineering golden orbital visual redesign (owner reference)"
+  }
+]

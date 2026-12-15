@@ -1,0 +1,45 @@
+{
+  "product": "KNOUX PROOF LAB",
+  "version": "0.3.0",
+  "canonicalization": "RFC8785-JCS",
+  "signature": "Ed25519",
+  "keys": [
+    {
+      "key_id": "kpl-20261212-local-01",
+      "alg": "ed25519",
+      "public_key": "453caa4aaeb19b5293ea77722ed14be5b98877462f12249ee66e012abd561cfe",
+      "status": "ACTIVE",
+      "not_before": "2026-12-12T04:12:15.103Z",
+      "not_after": null,
+      "revoked_at": null,
+      "reason": null
+    },
+    {
+      "key_id": "kpl-2026-01",
+      "alg": "ed25519",
+      "public_key": "5fbe0dae551cda1175a727333bf7b1eb3098bdacaf531ae60133d7eb466f060c",
+      "status": "REVOKED",
+      "not_before": "2026-12-01T00:00:00.000Z",
+      "not_after": "2026-12-12T00:00:00.000Z",
+      "revoked_at": "2026-12-12T00:00:00.000Z",
+      "reason": "PRIVATE_KEY_DISCLOSED_IN_V0.2.2_ARCHIVE — see private/SECURITY-INCIDENT-REPORT.md"
+    }
+  ],
+  "head": [
+    {
+      "chain_id": "kpl-results-v1",
+      "head_hash": "a4943e48e9137c0eeb709f40b2efd27cf3b15633d660de68673197aa6b2bcfbb",
+      "head_seq": "15",
+      "updated_at": "2026-12-12T04:29:33.026Z"
+    }
+  ],
+  "counts": {
+    "models": 10,
+    "tasks": 24,
+    "runs": 24,
+    "results": 15,
+    "passports": 2,
+    "sources": 41,
+    "ready_fixtures": 3
+  }
+}
