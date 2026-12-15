@@ -50,10 +50,10 @@ Store app and its tests were **not executed** during this recovery.
 | Path | Files | Finding |
 |---|---:|---|
 | `_merge-snapshot-20261215-0415` | 229 | Recovery snapshot: `refs.bundle` (306,381,110 bytes), per-worktree patches, stash patch. Preserved on disk; no import needed. The stash content is already in `main` (its target `MarketplaceControls` signature matches the current `section` prop implementation). |
-| `_merge-snapshot.../worktrees/11-Providers-QA/untracked` | 177 | 174 contents differ from Base, but Base holds **newer** versions (2026-12-15 vs 2026-12-12). Historical; not imported. |
+| _merge-snapshot.../worktrees/11-Providers-QA/untracked | 177 | 169 file blobs already exist in origin/main; 8 blobs have no exact remote match. All 8 paths exist in current Base: 3 are byte-identical to current main and 5 are older/alternate versions beside newer current implementations. Historical snapshot retained; no overwrite/import. |
 | `_merge-snapshot.../worktrees/01-Base/untracked/docs` | 3 | Historical reports; copied to `historical-reports/`. |
 | `.worktrees/build-preview-workspace` | — | Branch fully merged (`0 ahead / 0 behind`); only policy-text edits. |
-| `.worktrees/free-ai-universe-isolated` | — | Branch fully merged; only policy-text edits. `qa/fau-visual` is 42/49 identical to Base; 7 `metrics.json` differ by rerun timing only. |
+| .worktrees/free-ai-universe-isolated | — | Branch head is an ancestor of current local main. Five distinct policy/handoff texts are archived. Of 49 qa/fau-visual files, 42 screenshots match Base local QA; all 7 metrics blobs are already in origin/main and are not unique. |
 | `.worktrees/pristine-base-check` | — | Detached `6d810ec`, ancestor of `main`; one policy edit. |
 | `refwork/free-ai-universe-baseline-20261213` | 3 PNG | Unique screenshots; copied to `references/free-ai-universe-baseline-20261213/`. |
 | `D:\Temp\opencode\proof-data` | 9 JSON | Unique Proof Lab v0.3.0 data snapshot; copied to `proof-lab-proof-data/`. |
@@ -63,35 +63,7 @@ Store app and its tests were **not executed** during this recovery.
 
 ## 3. What this commit versions
 
-- `proof-lab-standalone-v0.3.0.zip` — 123 files, 357,639 bytes: server and web
-  source, database migrations/seed/data, scripts, fixtures and tests, plus the
-  v0.2 specification files. No `.env`, no `private/`, no `var/`, no
-  `node_modules`, no `dist`, no build archives.
-  Round-trip verified: 123/123 entries, 0 mismatches against
-  `proof-lab-standalone-v0.3.0.sha256.txt`.
-  It is stored as an archive, not as an extracted tree, on purpose: the Store's
-  `tsc --noEmit` includes `**/*.ts` and `eslint .` runs across the repository,
-  so a foreign TypeScript tree under `docs/` would be judged by the Store's
-  gates instead of being preserved as reference material.
-- `proof-lab-proof-data/` — the 9 unique v0.3.0 JSON snapshots (models, tasks,
-  runs, results, passports, dashboard, chain, verify, meta).
-- `reference-pack-20261211/` — the text part of the V5 reference pack: manifests,
-  reference matrices, execution briefs and the curation script.
-- `local-evidence/` — the R2 repair report, T12–T15 evidence files, the audit
-  backup patches and the Manus MCP result, all byte-identical copies.
-- `historical-reports/` — cleanup, studio-v2 progress and UI audit reports from
-  the 2026-12-15 snapshot.
-- `restored-manifests/` — the five original SHA-256 manifests for the restored
-  folders (1,362 KB), so the on-disk payloads remain verifiable from Git.
-- `forensics-2026-12-11.sha256.txt` and `finance-2026-12-16.sha256.txt` — hashes
-  only, for material deliberately withheld (see below).
-- `references/proof-lab-standalone/` - the two unique Proof Lab reference images.
-- `references/free-ai-universe-baseline-20261213/` - the three unique Free AI
-  Universe baseline screenshots (`.gitignore` exception lines are listed in
-  section 8).
-- `worktree-residue/` - the only unique contents found in the three extra
-  worktrees (six policy/handoff texts and seven `metrics.json` rerun files),
-  archived as historical data before any cleanup is considered.
+- worktree-residue/ - five distinct policy/handoff text files from the three extra worktrees, archived with hashes. The seven metrics candidates are not included as unique residue because their exact blobs already exist in origin/main; 42 screenshot files remain in Base local QA.
 - `CLEANUP-LEDGER.md` - sizes, ownership and regeneration path for every
   cleanup candidate. Proposal only: **nothing in it has been deleted**.
   Universe baseline screenshots.
@@ -152,7 +124,8 @@ revoked/rotated by the owner. No secret value is reproduced in this repository.
 
 | Check | Command basis | Result |
 |---|---|---|
-| Base content index | SHA-256 of every file outside `node_modules`, `.git`, `.next*`, QA output and the four untracked evidence folders | 57,539 files, 48,586 distinct contents |
+| Base full-tree index | The original PowerShell exclusion expression was over-escaped inside single quotes; this is a full filesystem index and includes dependency/build folders such as node_modules and .next. Those paths must be filtered by path during comparisons. | 57,539 files, 48,586 distinct contents |
+| origin/main exact-blob audit | Candidate files compared by raw Git blob SHA-1 against all blobs reachable from the remote main ref. | 2,897 distinct blobs |
 | Restored transfer integrity | the five original manifests vs the moved folders | 5/5 manifests, zero bad or missing hashes |
 | Standalone archive round-trip | `Compress-Archive` then `Expand-Archive`, per-file SHA-256 | 123/123 files, 0 mismatches |
 | Secret scan of staged material | patterns for `sk-…`, private-key headers, `AKIA…`, `ghp_…`, JWT-shaped strings | 0 hits |

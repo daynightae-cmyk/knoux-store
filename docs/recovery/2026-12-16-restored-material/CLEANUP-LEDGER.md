@@ -27,7 +27,7 @@ owning process first.
 | Worktree | Size | Branch state | Unique content |
 |---|---:|---|---|
 | `.worktrees/build-preview-workspace` | 1,278.8 MB | merged, `0 ahead / 0 behind` | 2 policy files → archived |
-| `.worktrees/free-ai-universe-isolated` | 306.9 MB | merged, `0 ahead / 0 behind` | 3 policy files + 7 `metrics.json` → archived; 42/49 `qa/fau-visual` files identical to Base |
+| .worktrees/free-ai-universe-isolated | 306.9 MB | merged, 0 ahead / 0 behind | 3 policy/handoff files plus shared QWEN prompt archived; 42 screenshots match Base local QA; all 7 metrics blobs already exist in origin/main and are not unique |
 | `.worktrees/pristine-base-check` | 273.5 MB | detached `6d810ec`, ancestor of `main` | 1 policy file → archived |
 
 Unique contents are preserved under `worktree-residue/` with hashes. Removal

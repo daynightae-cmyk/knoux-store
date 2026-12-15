@@ -66,13 +66,6 @@ beae55e9be56f0cbcb91accf54c214b209f64759c6fede2ddea7b4adc9b1de23  reference-pack
 2476f57255a33d97b89b31a90ec71e22e1b1f34b01744af7bfe56cccce179664  restored-manifests/KNOuX_Proof_Lab_ref.sha256.txt
 0d72f08f9431802da753884e544c2643388d61e60c9a1df2769930240b755d86  restored-manifests/KNOUX_PROOF_LAB.sha256.txt
 4805a83a5d40c03d99f58645a59b00506728e15a2d217de96b821aebf9f7e661  worktree-residue/build-preview-workspace/AGENTS.md
-37848ac84873a241f6129e23954eb53b98c9b49ecc1921b65c412f9e9d7d51d8  worktree-residue/fau-visual-metrics/2026-12-13T15-01-31-169Z/metrics.json
-28dde66b0eed4bf3458d52695c9404aee71056cfa259bca32f310178cf06674c  worktree-residue/fau-visual-metrics/2026-12-13T15-04-59-897Z/metrics.json
-6f8f52d55aaddd573f41561b13ccf2064b3a7a89e39cbf542d22bd875d723c76  worktree-residue/fau-visual-metrics/2026-12-13T15-07-01-000Z/metrics.json
-483d26eada2c3405cb1ce167847463ea7d55677e3cbcdc0132cab0b91423e65d  worktree-residue/fau-visual-metrics/2026-12-13T15-08-41-473Z/metrics.json
-483d26eada2c3405cb1ce167847463ea7d55677e3cbcdc0132cab0b91423e65d  worktree-residue/fau-visual-metrics/2026-12-13T15-10-25-332Z/metrics.json
-483d26eada2c3405cb1ce167847463ea7d55677e3cbcdc0132cab0b91423e65d  worktree-residue/fau-visual-metrics/2026-12-13T15-11-59-773Z/metrics.json
-483d26eada2c3405cb1ce167847463ea7d55677e3cbcdc0132cab0b91423e65d  worktree-residue/fau-visual-metrics/2026-12-13T15-13-15-190Z/metrics.json
 2e29c64792f56ce02b781a76599283768f9fc6498c4e0a7bc16d9686d3829b44  worktree-residue/free-ai-universe-isolated/AGENTS.md
 eea256ec94e6fa39b7523f52862662f1fb6689b5245fae0b3bd5366c08ea6f5f  worktree-residue/free-ai-universe-isolated/docs/free-ai-universe/README.md
 a93fbe985c59eedf235e6d4345d1557f97824ae4b7f3363ca23b01db611568e2  worktree-residue/free-ai-universe-isolated/ISOLATED_WORKSPACE_HANDOFF.md
