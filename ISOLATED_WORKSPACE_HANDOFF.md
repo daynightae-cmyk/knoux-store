@@ -1,12 +1,18 @@
 # KNOUX FREE AI UNIVERSE — Shared Base execution handoff
 
+> **DOC DECISION: UPDATE (2026-12-15, WP-R13 / F-T15-002).** The owner override
+> below remains in force. Only the "Active execution state" block is a dated
+> snapshot (2026-12-14); branch and HEAD are moving values and are not pinned
+> here — read them from the checkout (`git branch --show-current`,
+> `git rev-parse HEAD`).
+
 > OWNER OVERRIDE — 2026-12-14. This document supersedes the old isolated-workspace workflow. Any instruction below or in older copies that prohibits editing Base, mandates a separate worktree/branch/Qwen Work project, requires a single agent, or blocks integration because PR #205 is active is obsolete. Do not follow it.
 
 ## Active execution state
 - Repository: daynightae-cmyk/knoux-store
 - Working root: K:\Knoux Projects\KNOuX Store\Base
-- Branch at this update: feat/engineering-golden-redesign
-- HEAD at this update: e3e37826a7e213a07323061bea225174e9df6ba1
+- Current branch: `git branch --show-current` in Base (snapshot 2026-12-14: `feat/engineering-golden-redesign`, later `integration/studio-v2-base`)
+- Current HEAD: `git rev-parse HEAD` in Base (snapshot 2026-12-14: `e3e37826a7e213a07323061bea225174e9df6ba1`, which exists in `git log`)
 - Continue in the existing KNOuX Store Qwen Work project/task. Use this Base checkout and current branch.
 
 ## GitHub integration facts

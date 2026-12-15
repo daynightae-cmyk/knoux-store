@@ -108,9 +108,14 @@ export abstract class OpenAICompatibleAdapter implements ProviderAdapter {
     return (variable ? env[variable]?.trim().replace(/\/$/, "") : null) || this.config.baseUrl;
   }
   protected transportFetch(url: string, init: RequestInit): Promise<Response> {
+    // WP-R11 (F-T13-002): every outbound adapter request carries a deadline.
+    // Callers with their own budget (probe 10s, discovery 15s, generation 120s)
+    // pass a signal through; anything without one gets the 30s default instead
+    // of an unbounded fetch that can hang a worker indefinitely.
+    const bounded: RequestInit = init.signal ? init : { ...init, signal: AbortSignal.timeout(30000) };
     return ["custom-openai", "ollama", "lm-studio"].includes(this.id)
-      ? safeEndpointFetch(url, init, providerRuntimeContext()?.env ?? process.env)
-      : fetch(url, init);
+      ? safeEndpointFetch(url, bounded, providerRuntimeContext()?.env ?? process.env)
+      : fetch(url, bounded);
   }
 
   isConfigured(env: Record<string, string | undefined>): boolean {

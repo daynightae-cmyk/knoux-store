@@ -10,10 +10,18 @@
  * junction and writes its build into the worktree only.
  */
 import { lstatSync, realpathSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const root = process.cwd();
+
+function git(args) {
+  try {
+    return execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return '';
+  }
+}
 
 function sharedNodeModules() {
   try {
@@ -32,9 +40,16 @@ if (sharedNodeModules()) {
   process.stdout.write('build: shared node_modules junction detected, using the webpack bundler.\n');
 }
 
+// WP-R12: stamp the build so /api/version can name the exact commit even when
+// Vercel's git system variables are absent (local `next start`, CLI builds).
+const buildEnv = { ...process.env };
+buildEnv.BUILD_TIMESTAMP ||= new Date().toISOString();
+buildEnv.KNOUX_BUILD_COMMIT ||= buildEnv.VERCEL_GIT_COMMIT_SHA || git(['rev-parse', 'HEAD']);
+buildEnv.KNOUX_BUILD_BRANCH ||= buildEnv.VERCEL_GIT_COMMIT_REF || git(['rev-parse', '--abbrev-ref', 'HEAD']);
+
 const result = spawnSync(process.execPath, [join(root, 'node_modules', 'next', 'dist', 'bin', 'next'), 'build', ...bundler, ...forwarded], {
   stdio: 'inherit',
-  env: process.env,
+  env: buildEnv,
 });
 
 process.exit(result.status ?? 1);
