@@ -1,0 +1,1064 @@
+{
+  "data": [
+    {
+      "model_id": "anthropic/claude-fable-5.2",
+      "display_name": "Anthropic: Claude Fable 5.2",
+      "publisher_slug": "anthropic",
+      "is_open_weight": false,
+      "publisher_name": "anthropic",
+      "offers": [
+        {
+          "offer_id": "ee0c5548-c679-4fd4-a978-6880fed90a27",
+          "model_id": "anthropic/claude-fable-5.2",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "ee0c5548-c679-4fd4-a978-6880fed90a27",
+            "input_usd_per_mtoken": "8.000000000000",
+            "output_usd_per_mtoken": "40.000000000000",
+            "context_window_tokens": "1000000",
+            "max_completion_tokens": "128000",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "anthropic/claude-fable-5.2",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1000000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "anthropic/claude-fable-5.2",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "anthropic/claude-fable-5.2",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 128000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "anthropic/claude-fable-5.2",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "text",
+              "image",
+              "file"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+file->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "anthropic/claude-fable-5.2",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "include_reasoning",
+            "max_completion_tokens",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "stop",
+            "structured_outputs",
+            "tool_choice",
+            "tools",
+            "verbosity"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "anthropic/claude-fable-5.2",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "display_name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "publisher_slug": "deepseek",
+      "is_open_weight": true,
+      "publisher_name": "deepseek",
+      "offers": [
+        {
+          "offer_id": "6d9531a6-15d4-47da-b470-1f71dafa73fb",
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "6d9531a6-15d4-47da-b470-1f71dafa73fb",
+            "input_usd_per_mtoken": "0.045000000000",
+            "output_usd_per_mtoken": "0.250000000000",
+            "context_window_tokens": "1048576",
+            "max_completion_tokens": "943718",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1048576,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "claim_type": "is_open_weight",
+          "claim_value_json": true,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 943718,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "logprobs",
+            "max_completion_tokens",
+            "max_tokens",
+            "min_p",
+            "parallel_tool_calls",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "strict_tool_schemas",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "deepseek/deepseek-v4.1-flash-1017",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "google/gemini-4-carbon",
+      "display_name": "Google: Gemini 4 Carbon",
+      "publisher_slug": "google",
+      "is_open_weight": false,
+      "publisher_name": "google",
+      "offers": [
+        {
+          "offer_id": "fa6b66b0-bc44-485b-a25d-78f7e889877d",
+          "model_id": "google/gemini-4-carbon",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "fa6b66b0-bc44-485b-a25d-78f7e889877d",
+            "input_usd_per_mtoken": "4.000000000000",
+            "output_usd_per_mtoken": "20.000000000000",
+            "context_window_tokens": "1048576",
+            "max_completion_tokens": "943718",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "google/gemini-4-carbon",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1048576,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-carbon",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-carbon",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 943718,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-carbon",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "audio",
+              "file",
+              "image",
+              "text",
+              "video"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+file+audio+video->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-carbon",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "include_reasoning",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-carbon",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "google/gemini-4-neon",
+      "display_name": "Google: Gemini 4 Neon",
+      "publisher_slug": "google",
+      "is_open_weight": false,
+      "publisher_name": "google",
+      "offers": [
+        {
+          "offer_id": "e1c1b339-0c1d-45f6-b284-a60da969e39c",
+          "model_id": "google/gemini-4-neon",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "e1c1b339-0c1d-45f6-b284-a60da969e39c",
+            "input_usd_per_mtoken": "3.000000000000",
+            "output_usd_per_mtoken": "15.000000000000",
+            "context_window_tokens": "1048576",
+            "max_completion_tokens": "943718",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "google/gemini-4-neon",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1048576,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-neon",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-neon",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 943718,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-neon",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "audio",
+              "file",
+              "image",
+              "text",
+              "video"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+file+audio+video->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-neon",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "include_reasoning",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "google/gemini-4-neon",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "meta-llama/llama-guard-4-12b",
+      "display_name": "Meta: Llama Guard 4 12B",
+      "publisher_slug": "meta-llama",
+      "is_open_weight": true,
+      "publisher_name": "meta-llama",
+      "offers": [
+        {
+          "offer_id": "a9dca63c-8d6d-47cc-85f5-49fa96705f42",
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "a9dca63c-8d6d-47cc-85f5-49fa96705f42",
+            "input_usd_per_mtoken": "0.180000000000",
+            "output_usd_per_mtoken": "0.180000000000",
+            "context_window_tokens": "163840",
+            "max_completion_tokens": "16384",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 163840,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "claim_type": "is_open_weight",
+          "claim_value_json": true,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 16384,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "image",
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "frequency_penalty",
+            "logit_bias",
+            "max_tokens",
+            "min_p",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "stop",
+            "temperature",
+            "top_k",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "meta-llama/llama-guard-4-12b",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "absent from supported_parameters; absence does NOT prove unsupported",
+            "supported": null,
+            "classification": "NOT_AVAILABLE"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "minimax/minimax-m4",
+      "display_name": "MiniMax: MiniMax M4",
+      "publisher_slug": "minimax",
+      "is_open_weight": false,
+      "publisher_name": "minimax",
+      "offers": [
+        {
+          "offer_id": "d428d53d-77ce-49ad-98f6-67be2fa7a12d",
+          "model_id": "minimax/minimax-m4",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "d428d53d-77ce-49ad-98f6-67be2fa7a12d",
+            "input_usd_per_mtoken": "0.800000000000",
+            "output_usd_per_mtoken": "3.100000000000",
+            "context_window_tokens": "1000000",
+            "max_completion_tokens": "524288",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "minimax/minimax-m4",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1000000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "minimax/minimax-m4",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "minimax/minimax-m4",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 524288,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "minimax/minimax-m4",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+video->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "minimax/minimax-m4",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "include_reasoning",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "minimax/minimax-m4",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "moonshotai/kimi-k3.1-pro",
+      "display_name": "MoonshotAI: Kimi K3.1 Pro",
+      "publisher_slug": "moonshotai",
+      "is_open_weight": true,
+      "publisher_name": "moonshotai",
+      "offers": [
+        {
+          "offer_id": "fe232418-f33b-4255-a717-4332d73eee8d",
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "fe232418-f33b-4255-a717-4332d73eee8d",
+            "input_usd_per_mtoken": "0.253000000000",
+            "output_usd_per_mtoken": "8.100000000000",
+            "context_window_tokens": "1048576",
+            "max_completion_tokens": "693000",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1048576,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "claim_type": "is_open_weight",
+          "claim_value_json": true,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 693000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+video->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logit_bias",
+            "logprobs",
+            "max_tokens",
+            "min_p",
+            "parallel_tool_calls",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "repetition_penalty",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "moonshotai/kimi-k3.1-pro",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "openai/gpt-6.2-sol-pro",
+      "display_name": "OpenAI: GPT-6.2 Sol Pro",
+      "publisher_slug": "openai",
+      "is_open_weight": false,
+      "publisher_name": "openai",
+      "offers": [
+        {
+          "offer_id": "9ceb960d-25bc-497d-876a-8aab5778eaa2",
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "9ceb960d-25bc-497d-876a-8aab5778eaa2",
+            "input_usd_per_mtoken": "2.000000000000",
+            "output_usd_per_mtoken": "10.000000000000",
+            "context_window_tokens": "1050000",
+            "max_completion_tokens": "128000",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1050000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 128000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "file",
+              "image",
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+file->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "include_reasoning",
+            "max_completion_tokens",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "seed",
+            "structured_outputs",
+            "tool_choice",
+            "tools",
+            "verbosity"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.2-sol-pro",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "openai/gpt-6.3-astra",
+      "display_name": "OpenAI: GPT-6.3 Astra",
+      "publisher_slug": "openai",
+      "is_open_weight": false,
+      "publisher_name": "openai",
+      "offers": [
+        {
+          "offer_id": "50928ac6-caa8-4c6c-8858-87077b1af401",
+          "model_id": "openai/gpt-6.3-astra",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "50928ac6-caa8-4c6c-8858-87077b1af401",
+            "input_usd_per_mtoken": "8.000000000000",
+            "output_usd_per_mtoken": "40.000000000000",
+            "context_window_tokens": "1050000",
+            "max_completion_tokens": "128000",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "openai/gpt-6.3-astra",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1050000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.3-astra",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.3-astra",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 128000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.3-astra",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "file",
+              "image",
+              "text",
+              "audio"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+file+audio->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.3-astra",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "include_reasoning",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "seed",
+            "structured_outputs",
+            "tool_choice",
+            "tools",
+            "verbosity"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "openai/gpt-6.3-astra",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "model_id": "qwen/qwen4-max",
+      "display_name": "Qwen: Qwen4 Max",
+      "publisher_slug": "qwen",
+      "is_open_weight": false,
+      "publisher_name": "qwen",
+      "offers": [
+        {
+          "offer_id": "06753bf3-7939-4696-a352-256ef40c9dcc",
+          "model_id": "qwen/qwen4-max",
+          "provider_slug": "openrouter",
+          "is_available": null,
+          "base_url": "https://openrouter.ai/api/v1",
+          "region": "unspecified",
+          "price": {
+            "offer_id": "06753bf3-7939-4696-a352-256ef40c9dcc",
+            "input_usd_per_mtoken": "1.425000000000",
+            "output_usd_per_mtoken": "4.275000000000",
+            "context_window_tokens": "1000000",
+            "max_completion_tokens": "131072",
+            "captured_at": "2026-12-11T00:00:00.000Z",
+            "classification": "VERIFIED",
+            "source_id": "SRC-17"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "model_id": "qwen/qwen4-max",
+          "claim_type": "context_window_tokens",
+          "claim_value_json": 1000000,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "qwen/qwen4-max",
+          "claim_type": "is_open_weight",
+          "claim_value_json": false,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "qwen/qwen4-max",
+          "claim_type": "max_completion_tokens",
+          "claim_value_json": 131072,
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "qwen/qwen4-max",
+          "claim_type": "modalities",
+          "claim_value_json": {
+            "input": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output": [
+              "text"
+            ],
+            "modality_string": "text+image+video->text"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "qwen/qwen4-max",
+          "claim_type": "supported_parameters",
+          "claim_value_json": [
+            "frequency_penalty",
+            "include_reasoning",
+            "logprobs",
+            "max_tokens",
+            "presence_penalty",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "seed",
+            "stop",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_k",
+            "top_logprobs",
+            "top_p"
+          ],
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        },
+        {
+          "model_id": "qwen/qwen4-max",
+          "claim_type": "tool_calling",
+          "claim_value_json": {
+            "basis": "present in provider-supplied supported_parameters",
+            "supported": true,
+            "classification": "VERIFIED"
+          },
+          "classification": "VERIFIED",
+          "source_id": "SRC-17",
+          "captured_at": "2026-12-11T00:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

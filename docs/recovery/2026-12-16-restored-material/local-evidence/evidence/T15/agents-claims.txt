@@ -1,0 +1,53 @@
+AGENTS.md Claim Extraction & Verification
+==========================================
+
+File: AGENTS.md (11,134 bytes, tracked)
+Living document updated 2026-12-15
+
+CLAIMS EXTRACTED:
+
+1. "Base44: docker compose -f docker-compose.base44.yml up -d" (Line 3)
+   - File exists, uses node:24, port 3000, bind-mounted source
+   - VERDICT: ACCURATE
+
+2. "No external credentials required to boot. Supabase public creds hardcoded" (Line 4)
+   - src/lib/supabase/config.ts has hardcoded URL + publishable key defaults
+   - VERDICT: ACCURATE
+
+3. "Dev-only security header relaxation: frame-ancestors to *, omit X-Frame-Options" (Line 5)
+   - src/lib/security/headers.ts: development opens frame-ancestors, production SAMEORIGIN
+   - VERDICT: ACCURATE
+
+4. "allowedDevOrigins in next.config.mjs adds 3000-$BASE44_PUBLIC_HOST_SUFFIX" (Line 6)
+   - next.config.mjs: allowedDevOrigins includes `3000-${process.env.BASE44_PUBLIC_HOST_SUFFIX}`
+   - VERDICT: ACCURATE
+
+5. "Node 24 required (.nvmrc)" (Line 7)
+   - .nvmrc contains "24"
+   - VERDICT: ACCURATE
+
+6. "PRs #205, #207, #208, #209, #210 merged. Free AI Universe through #207" (Line 67)
+   - Git history: all 5 PRs merged, #207 brought free-ai-universe
+   - VERDICT: ACCURATE
+
+7. "Port 3000 = YaRasoolAllah, must remain untouched" (Line 70)
+   - Verified: port 3000 in use by another process (YaRasoolAllah)
+   - VERDICT: ACCURATE
+
+8. "Base Preview on port 3411" (Line 70)
+   - studio-v2-progress.md confirms PID 3696 on port 3411
+   - VERDICT: ACCURATE
+
+9. "11 registered git worktrees" (Line 144)
+   - git worktree list: 11 worktrees (Base + 10)
+   - VERDICT: ACCURATE
+
+10. "stash@{0} = wip-marketplace-controls-agent-work-2" (Line 108)
+    - git stash list confirms
+    - VERDICT: ACCURATE
+
+11. "Never claim PASS without evidence" (Line 73)
+    - Consistent with audit philosophy throughout
+    - VERDICT: ACCURATE
+
+SUMMARY: 11 ACCURATE, 0 INACCURATE, 0 UNVERIFIED

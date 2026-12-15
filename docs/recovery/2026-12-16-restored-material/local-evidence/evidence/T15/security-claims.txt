@@ -1,0 +1,45 @@
+SECURITY.md Claim Extraction & Verification
+============================================
+
+File: SECURITY.md (7,053 bytes, tracked)
+Last modified: 2026-12-13 (matches "Last reviewed" claim)
+
+CLAIMS EXTRACTED:
+
+1. "Last reviewed: 2026-12-13" (Line 6)
+   - File timestamp matches
+   - VERDICT: ACCURATE
+
+2. "main branch: actively maintained development line" (Line 16)
+   - main is default branch, CI green, regular commits
+   - VERDICT: ACCURATE
+
+3. "No fixed release-support window, no EOL calendar, no guaranteed backport schedule" (Line 20)
+   - No releases tagged as "stable" or with support windows
+   - VERDICT: ACCURATE
+
+4. "Private vulnerability reporting via GitHub Security → Advisories" (Line 28)
+   - Repository setting not independently verified
+   - VERDICT: UNVERIFIED
+
+5. "Fallback contact: admin@knoux.store" (Line 34)
+   - Matches README.md and contact API
+   - VERDICT: ACCURATE
+
+6. "No public PGP key or dedicated security mailbox" (Line 40)
+   - No PGP key in repo, no security@ domain
+   - VERDICT: ACCURATE
+
+7. "Scope: code + KNOuX Store website operated by KNOuX" (Lines 58-62)
+   - Correct boundary definition
+   - VERDICT: ACCURATE
+
+8. "No guaranteed acknowledgement time, remediation deadline, or public bug-bounty" (Line 90)
+   - Honest — no SLA promised
+   - VERDICT: ACCURATE
+
+9. "No paid bug-bounty program, no entitlement to payment" (Line 96)
+   - None exists
+   - VERDICT: ACCURATE
+
+SUMMARY: 8 ACCURATE, 0 INACCURATE, 1 UNVERIFIED

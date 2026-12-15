@@ -1,0 +1,53 @@
+Production Endpoint Check: https://knoux-store.vercel.app
+==========================================================
+
+Command: curl -I https://knoux-store.vercel.app
+
+Response:
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 1121
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 72551
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://cnkddxxhcfceokxzaaot.supabase.co wss://cnkddxxhcfceokxzaaot.supabase.co; frame-src 'self' https://www.youtube-nocookie.com/embed/NOhO02YeGg4; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+Content-Type: text/html; charset=utf-8
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Date: Tue, 15 Dec 2026 09:45:18 GMT
+Etag: "f8af9462c8830d869987bf0ba0c89a70"
+Permissions-Policy: accelerometer=(), autoplay=(self "https://www.youtube-nocookie.com"), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self "https://www.youtube-nocookie.com"), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Content-Type-Options: nosniff
+X-Dns-Prefetch-Control: off
+X-Frame-Options: SAMEORIGIN
+X-Matched-Path: /
+X-Nextjs-Prerender: 1
+X-Nextjs-Stale-Time: 300
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::rwxrr-1797327918250-70b3e916a32b
+
+---
+
+Timing Check: curl -w "HTTP %{http_code} time:%{time_total}s size:%{size_download}\n" -s -o /dev/null https://knoux-store.vercel.app
+
+HTTP 200 time:0.448027s size:72551
+
+---
+
+Summary:
+- Status Code: 200 OK
+- Response Time: ~448 ms
+- Content Length: 72,551 bytes
+- Content Type: text/html; charset=utf-8
+- Server: Vercel
+- Cache: HIT (served from edge)
+- Next.js Prerender: 1 (static generation)
+- Supabase Project: cnkddxxhcfceokxzaaot (studio-v2-base project)
+- Security Headers: COMPREHENSIVE (CSP, HSTS, X-Frame-Options, etc.)
+
+HEALTH: HEALTHY

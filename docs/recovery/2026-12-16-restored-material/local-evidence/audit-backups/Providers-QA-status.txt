@@ -1,0 +1,46 @@
+ M e2e/build-atmosphere.spec.ts
+ M e2e/build-cinematic.spec.ts
+ M e2e/build-connected.spec.ts
+ M e2e/build-living-signature.spec.ts
+ M e2e/build-providers-reference.spec.ts
+ M e2e/fixtures/provider-os.ts
+ M e2e/provider-credential-recovery.spec.ts
+ M e2e/provider-os.spec.ts
+ M next.config.mjs
+ M qa/visual-parity/capture.mjs
+ M references/provider-os/qa/1024x1366/evidence.json
+ M references/provider-os/qa/1280x800/evidence.json
+ M references/provider-os/qa/1366x768/evidence.json
+ M references/provider-os/qa/1440x900/evidence.json
+ M references/provider-os/qa/1600x1000/evidence.json
+ M references/provider-os/qa/1904x880/evidence.json
+ M references/provider-os/qa/360x800/evidence.json
+ M references/provider-os/qa/375x812/evidence.json
+ M references/provider-os/qa/390x844/evidence.json
+ M references/provider-os/qa/430x932/evidence.json
+ M references/provider-os/qa/768x1024/evidence.json
+ M references/provider-os/qa/820x1180/evidence.json
+ M src/app/build/engineering/page.tsx
+ M src/app/build/providers/page.tsx
+ M src/components/build/dev/EngineeringConsole.tsx
+ M src/lib/ai/provider-os/request-runtime.ts
+ M src/lib/ai/provider-os/runtime-context.ts
+ M src/lib/ai/provider-os/service.ts
+ M src/lib/ai/provider-os/types.ts
+ M src/lib/ai/router-v2.ts
+?? qa/visual-parity/engineering-measure.mjs
+?? qa/visual-parity/providers-grid.mjs
+?? qa/visual-parity/providers-measure.mjs
+?? qa/visual-parity/providers-overflow.mjs
+?? qa/visual-parity/providers-stage.mjs
+?? qa/visual-parity/providers-views.mjs
+?? src/components/build/dev/EngineeringWorkspace.tsx
+?? src/components/build/dev/SignatureBoot.tsx
+?? src/components/build/dev/engineering-workspace.module.css
+?? src/components/build/dev/signature-boot.module.css
+?? src/components/build/providers/ProviderCatalogView.tsx
+?? src/components/build/providers/ProviderProfileView.tsx
+?? src/components/build/providers/ProviderStage.tsx
+?? src/components/build/providers/provider-stage-types.ts
+?? src/components/build/providers/provider-stage.module.css
+?? src/lib/ai/provider-catalog/

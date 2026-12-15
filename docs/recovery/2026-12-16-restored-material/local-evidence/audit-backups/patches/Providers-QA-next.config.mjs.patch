@@ -1,0 +1,22 @@
+diff --git a/next.config.mjs b/next.config.mjs
+index 63c7f89..fd2f4bd 100644
+--- a/next.config.mjs
++++ b/next.config.mjs
+@@ -21,12 +21,16 @@ const isDevelopment = process.env.NODE_ENV !== 'production';
+  * the warning without changing what it does: `next/dist/server/config.js` uses
+  * this value as the tracing root and skips the boundary warning entirely.
+  */
+-const repoRoot = import.meta.dirname;
++const repoRoot = 'K:\\Knoux Projects\\KNOuX Store';
+ 
+ /** @type {import('next').NextConfig} */
+ const nextConfig = {
+   reactStrictMode: true,
+   outputFileTracingRoot: repoRoot,
++  // QA worktree only: node_modules is a junction to the canonical checkout's
++  // installed packages. Turbopack's hermetic resolution must include the real
++  // package location, which lives beside this worktree under the same parent.
++  turbopack: { root: 'K:\\Knoux Projects\\KNOuX Store' },
+   // Advertising the framework is free reconnaissance. The header is a
+   // compatibility signal for nobody on a site with no framework-specific
+   // consumer.

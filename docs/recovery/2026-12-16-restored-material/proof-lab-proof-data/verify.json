@@ -1,0 +1,84 @@
+{
+  "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+  "valid": false,
+  "checks": [
+    {
+      "id": "evidence:43962efdb162",
+      "passed": true,
+      "detail": "bytes match sha256"
+    },
+    {
+      "id": "evidence:9548f9d02b94",
+      "passed": true,
+      "detail": "bytes match sha256"
+    },
+    {
+      "id": "evidence:c5e8fd51d00a",
+      "passed": true,
+      "detail": "bytes match sha256"
+    },
+    {
+      "id": "evidence:d1876db46edd",
+      "passed": true,
+      "detail": "bytes match sha256"
+    },
+    {
+      "id": "result",
+      "passed": false,
+      "detail": "no signed result record for this run"
+    }
+  ],
+  "chain": {
+    "chain_seq": null,
+    "prev_hash": null,
+    "record_hash": null,
+    "head_seq": 15,
+    "in_chain": false
+  },
+  "signature": {
+    "valid": false,
+    "key_id": "",
+    "public_key": "",
+    "key_status": ""
+  },
+  "evidence": [
+    {
+      "sha256": "43962efdb16292964b591dc4bbea5d19f8f889d4a23289f0c3169ec1188e8671",
+      "present": true,
+      "matches": true,
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    },
+    {
+      "sha256": "9548f9d02b94e4b5e71179bb271af8eacc5d1e946f827b2f69eff5035a534679",
+      "present": true,
+      "matches": true,
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    },
+    {
+      "sha256": "c5e8fd51d00a606a8120d285244b9b1bc48b9f996f81880f7fc49f9ec2d7734f",
+      "present": true,
+      "matches": true,
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    },
+    {
+      "sha256": "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814",
+      "present": true,
+      "matches": true,
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    }
+  ],
+  "checks_root": {
+    "recomputed": "",
+    "matches_payload": false
+  },
+  "manifest": {
+    "root_hash": null,
+    "recomputed": null,
+    "matches": false
+  },
+  "record_hash": {
+    "recomputed": "",
+    "matches": false
+  },
+  "payload": null
+}

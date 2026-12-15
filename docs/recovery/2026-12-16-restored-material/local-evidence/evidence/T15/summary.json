@@ -1,0 +1,92 @@
+{
+  "track": "T15",
+  "title": "Documentation Honesty Audit Summary",
+  "date": "2026-12-15",
+  "head": "integration/studio-v2-base@e8ecd7b",
+  "totalDocuments": 6,
+  "totalClaims": 67,
+  "accurate": 59,
+  "inaccurate": 4,
+  "unverified": 4,
+  "documents": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "tracked": true,
+      "verdict": "UPDATE",
+      "claims": 10,
+      "accurate": 8,
+      "inaccurate": 1,
+      "unverified": 1,
+      "issues": [
+        { "claim": "Next.js 16", "reality": "Next.js 15.2.4", "severity": "minor" },
+        { "claim": "Urdu interface support", "reality": "Only en, ar in src/lib/i18n", "severity": "minor" }
+      ]
+    },
+    {
+      "name": "SECURITY.md",
+      "path": "SECURITY.md",
+      "tracked": true,
+      "verdict": "KEEP",
+      "claims": 9,
+      "accurate": 8,
+      "inaccurate": 0,
+      "unverified": 1,
+      "issues": [
+        { "claim": "Private vulnerability reporting via GitHub", "reality": "Not verified", "severity": "info" }
+      ]
+    },
+    {
+      "name": "AGENTS.md",
+      "path": "AGENTS.md",
+      "tracked": true,
+      "verdict": "KEEP",
+      "claims": 11,
+      "accurate": 11,
+      "inaccurate": 0,
+      "unverified": 0,
+      "issues": []
+    },
+    {
+      "name": "docs/cleanup-report.md",
+      "path": "docs/cleanup-report.md",
+      "tracked": false,
+      "verdict": "KEEP",
+      "claims": 10,
+      "accurate": 9,
+      "inaccurate": 0,
+      "unverified": 1,
+      "issues": [
+        { "claim": "Free space 1.80 GB → 1.57 GB", "reality": "Not verified", "severity": "info" }
+      ]
+    },
+    {
+      "name": "docs/studio-v2-progress.md",
+      "path": "docs/studio-v2-progress.md",
+      "tracked": false,
+      "verdict": "UPDATE",
+      "claims": 14,
+      "accurate": 11,
+      "inaccurate": 1,
+      "unverified": 2,
+      "issues": [
+        { "claim": "Branch protection on main is active", "reality": "main NOT protected (HTTP 404)", "severity": "critical" },
+        { "claim": "RAM 11.9 GB, 1.8 GB free", "reality": "Not verified", "severity": "info" },
+        { "claim": "K: has 1.6 GB free", "reality": "Not verified", "severity": "info" }
+      ]
+    },
+    {
+      "name": "docs/ui-audit.md",
+      "path": "docs/ui-audit.md",
+      "tracked": false,
+      "verdict": "UPDATE",
+      "claims": 13,
+      "accurate": 12,
+      "inaccurate": 1,
+      "unverified": 0,
+      "issues": [
+        { "claim": "Risk R4: Branch protection unknown", "reality": "Now known: NOT protected", "severity": "minor" }
+      ]
+    }
+  ]
+}

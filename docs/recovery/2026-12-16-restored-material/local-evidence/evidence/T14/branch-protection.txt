@@ -1,0 +1,26 @@
+Branch Protection Check for main
+================================
+
+Command: gh api repos/daynightae-cmyk/knoux-store/branches/main/protection
+
+Response:
+{
+  "message": "Branch not protected",
+  "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+  "status": 404
+}
+
+Exit code: 1
+
+RESULT: main branch is NOT PROTECTED.
+
+Implications:
+- No required status checks (CI can be bypassed)
+- No required pull request reviews
+- No restrictions on force pushes
+- No restrictions on branch deletion
+- No required linear history
+- No required signed commits
+- No restrictions on pushes that bypass CI
+
+This is a critical security and quality gap.

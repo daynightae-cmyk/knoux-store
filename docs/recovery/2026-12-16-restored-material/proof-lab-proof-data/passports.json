@@ -1,0 +1,214 @@
+{
+  "data": [
+    {
+      "passport_id": "3d1420d6-9089-4d2a-bc2e-a5de53c0b5a6",
+      "model_id": "openai/gpt-6.3-astra",
+      "provider_slug": "openrouter",
+      "version": 7,
+      "claimed_facts": {},
+      "measured_facts": {
+        "checks": [
+          {
+            "name": "json_parse",
+            "passed": true,
+            "evidence_hashes": [
+              "307a930131056354b062918d77b093f7a67b131c657b6e886e83e1d36a1a5474",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "091932400c3fc8e7b132ded452cc6484c922e1fd70fdb101b22264c9e2643b4a",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "schema_keys",
+            "passed": true,
+            "evidence_hashes": [
+              "307a930131056354b062918d77b093f7a67b131c657b6e886e83e1d36a1a5474",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "091932400c3fc8e7b132ded452cc6484c922e1fd70fdb101b22264c9e2643b4a",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "order_id",
+            "passed": true,
+            "evidence_hashes": [
+              "307a930131056354b062918d77b093f7a67b131c657b6e886e83e1d36a1a5474",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "091932400c3fc8e7b132ded452cc6484c922e1fd70fdb101b22264c9e2643b4a",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "total",
+            "passed": true,
+            "evidence_hashes": [
+              "307a930131056354b062918d77b093f7a67b131c657b6e886e83e1d36a1a5474",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "091932400c3fc8e7b132ded452cc6484c922e1fd70fdb101b22264c9e2643b4a",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "currency",
+            "passed": true,
+            "evidence_hashes": [
+              "307a930131056354b062918d77b093f7a67b131c657b6e886e83e1d36a1a5474",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "091932400c3fc8e7b132ded452cc6484c922e1fd70fdb101b22264c9e2643b4a",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          }
+        ],
+        "tokens": {
+          "input": "42",
+          "output": "12"
+        },
+        "samples": 1,
+        "ttft_ms": {
+          "avg": "7.00",
+          "max": 7,
+          "min": 7
+        },
+        "verdict": "PASS",
+        "cost_usd": "0.000000000000",
+        "total_ms": {
+          "avg": "7.00"
+        },
+        "cost_source": "CALCULATED_FROM_PROVIDER_PRICE_SNAPSHOT"
+      },
+      "deltas": [
+        {
+          "fact": "tool_calling",
+          "status": "NOT_MEASURED",
+          "claimed": null,
+          "measured": "NOT_MEASURED"
+        },
+        {
+          "fact": "instruction_adherence",
+          "status": "MEASURED",
+          "claimed": null,
+          "measured": "PASS"
+        },
+        {
+          "fact": "context_window_tokens",
+          "status": "NOT_MEASURED",
+          "claimed": null,
+          "measured": null
+        }
+      ],
+      "limitations": "Only KNOUX-authored probe evidence is cited. Third-party provider claims remain internal and are deliberately absent from this published artifact.",
+      "run_ids": [
+        "45569485-ee0a-44d7-a75e-340e9a5307fe"
+      ],
+      "artifact_hash": "ec189d2be9bb77aecf0375daa509b61f7b9104103c49a844043ff11f7b4b3600",
+      "sig_key_id": "kpl-20261212-local-01",
+      "built_at": "2026-12-12T04:29:33.888Z",
+      "published_at": "2026-12-12T04:29:33.896Z"
+    },
+    {
+      "passport_id": "8793f0cc-0e93-4bd9-8882-dacb769fd4b5",
+      "model_id": "openai/gpt-6.3-astra",
+      "provider_slug": "openrouter",
+      "version": 5,
+      "claimed_facts": {},
+      "measured_facts": {
+        "checks": [
+          {
+            "name": "json_parse",
+            "passed": true,
+            "evidence_hashes": [
+              "ec85f7366f5aa15b74220a297b5332323379757b8340a4d49b885b939155e60b",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "57a69e384ac9e8337aaa558137fb4affb1ea25cda9db613a579ff35ac10b4404",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "schema_keys",
+            "passed": true,
+            "evidence_hashes": [
+              "ec85f7366f5aa15b74220a297b5332323379757b8340a4d49b885b939155e60b",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "57a69e384ac9e8337aaa558137fb4affb1ea25cda9db613a579ff35ac10b4404",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "order_id",
+            "passed": true,
+            "evidence_hashes": [
+              "ec85f7366f5aa15b74220a297b5332323379757b8340a4d49b885b939155e60b",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "57a69e384ac9e8337aaa558137fb4affb1ea25cda9db613a579ff35ac10b4404",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "total",
+            "passed": true,
+            "evidence_hashes": [
+              "ec85f7366f5aa15b74220a297b5332323379757b8340a4d49b885b939155e60b",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "57a69e384ac9e8337aaa558137fb4affb1ea25cda9db613a579ff35ac10b4404",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          },
+          {
+            "name": "currency",
+            "passed": true,
+            "evidence_hashes": [
+              "ec85f7366f5aa15b74220a297b5332323379757b8340a4d49b885b939155e60b",
+              "90822f63c21b7da58db6b48270f3b156b91faa1b84bef133e26eb9599356a98c",
+              "57a69e384ac9e8337aaa558137fb4affb1ea25cda9db613a579ff35ac10b4404",
+              "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+            ]
+          }
+        ],
+        "tokens": {
+          "input": "42",
+          "output": "12"
+        },
+        "samples": 1,
+        "ttft_ms": {
+          "avg": "6.00",
+          "max": 6,
+          "min": 6
+        },
+        "verdict": "PASS",
+        "cost_usd": "0.000000000000",
+        "total_ms": {
+          "avg": "7.00"
+        },
+        "cost_source": "CALCULATED_FROM_PROVIDER_PRICE_SNAPSHOT"
+      },
+      "deltas": [
+        {
+          "fact": "tool_calling",
+          "status": "NOT_MEASURED",
+          "claimed": null,
+          "measured": "NOT_MEASURED"
+        },
+        {
+          "fact": "instruction_adherence",
+          "status": "MEASURED",
+          "claimed": null,
+          "measured": "PASS"
+        },
+        {
+          "fact": "context_window_tokens",
+          "status": "NOT_MEASURED",
+          "claimed": null,
+          "measured": null
+        }
+      ],
+      "limitations": "Only KNOUX-authored probe evidence is cited. Third-party provider claims remain internal and are deliberately absent from this published artifact.",
+      "run_ids": [
+        "81500b3b-b89a-4644-9574-c1a0773ca1dd"
+      ],
+      "artifact_hash": "fee618b6212fb334f66b6e5c93c4c4fade0e687ed34497c3b3756200327d3947",
+      "sig_key_id": "kpl-20261212-local-01",
+      "built_at": "2026-12-12T04:28:54.696Z",
+      "published_at": "2026-12-12T04:28:54.711Z"
+    }
+  ]
+}

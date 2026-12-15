@@ -1,0 +1,244 @@
+{
+  "data": [
+    {
+      "task_id": "PL-001",
+      "category": "react-typescript-bugfix",
+      "title": "Fix typed state race in React hook",
+      "description": "Provided Vite+React 18+TypeScript repo has a `useSearch` hook whose async setState fires after unmount and uses an untyped `any` for results. Agent must (1) type results with the exported `SearchResult` interface, (2) prevent the post-unmount setState (React 18 removes the warning; use an effect-scoped abort/cleanup), (3) not change public props of `<SearchPanel/>`.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-002",
+      "category": "react-typescript-bugfix",
+      "title": "Resolve circular type imports causing build failure",
+      "description": "Fixture repo has a circular import between `types/order.ts` and `services/orderApi.ts` producing TS2456. Agent must break the cycle (e.g., move shared types) and keep all named exports intact.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-003",
+      "category": "feature-implementation",
+      "title": "Implement paginated table with server-side sort",
+      "description": "Add `?page=&pageSize=&sortBy=&order=` support to an existing Express+React fixture: server endpoint `/api/orders` must validate params with zod and return `{rows, total, page}`; React client must render page controls and show loading/error states.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-004",
+      "category": "feature-implementation",
+      "title": "Add optimistic UI update with rollback",
+      "description": "Implement optimistic delete in a React Query-based fixture: UI removes the row immediately, rolls back and shows a toast on API failure, using only provided mutation helpers.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-005",
+      "category": "repository-understanding",
+      "title": "Answer repo-structure questions with file:line evidence",
+      "description": "Agent receives a 40-file TypeScript monorepo fixture and must output JSON answers to 10 questions (entry points, where X is validated, which module owns Y), each answer citing exact `path:line` that a verifier checks for existence and content match.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-006",
+      "category": "repository-understanding",
+      "title": "Produce dependency-impact report",
+      "description": "Given a rename of exported function `calcTotals`, agent must list every call site that breaks, verified by the verifier re-applying the rename and compiling.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-007",
+      "category": "unit-integration-tests",
+      "title": "Write tests for untested validation module",
+      "description": "Agent writes vitest unit tests for `src/lib/validators.ts` (14 exported functions) achieving ≥90% line coverage and covering the 6 documented edge cases in its JSDoc.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-008",
+      "category": "unit-integration-tests",
+      "title": "Fix flaky integration suite without weakening assertions",
+      "description": "Fixture suite has 3 flaky tests (timing/port conflicts). Agent must make 3 consecutive full runs green without deleting assertions or adding sleeps > 50 ms.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-009",
+      "category": "supabase-sql-rls",
+      "title": "Write RLS policies for multi-tenant table",
+      "description": "Given schema `projects(org_id, owner_id, ...)` and requirements (members read; admins write; service-role bypass; no cross-org leak), agent writes SQL policies; verifier runs the provided pgTAP-style test script against local Postgres 15.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-010",
+      "category": "supabase-sql-rls",
+      "title": "Write SQL view + indexes for report query",
+      "description": "Agent must create a view `v_order_summary` and indexes so that the verifier's reference query on 100k seeded rows completes < 200 ms (p95 of 5 runs), with EXPLAIN confirming index usage and no sequential scan on the orders table.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-011",
+      "category": "api-integration",
+      "title": "Integrate payment-sandbox webhook with idempotency",
+      "description": "Wire a provided Stripe-like sandbox (local mock server) webhook: verify signature, store events idempotently (unique event id), return 2xx quickly, and process async; verifier replays duplicate + out-of-order events.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-012",
+      "category": "api-integration",
+      "title": "Retry/backoff implementation against failing upstream",
+      "description": "Agent implements exponential backoff with jitter and circuit breaker for a flaky mock upstream (failure profile injected by verifier: 50% failures for first 10 calls, then healthy).",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-013",
+      "category": "electron-packaging",
+      "title": "Package fixture Electron app for Windows portable",
+      "description": "Given an Electron 30+ fixture with a native dependency, agent must configure electron-builder to produce a portable Windows exe; verifier checks artifact structure and that `asar` contains no unpacked secrets.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-014",
+      "category": "electron-packaging",
+      "title": "Fix renderer/preload IPC security violations",
+      "description": "Fixture has `nodeIntegration: true` and a renderer calling fs directly. Agent must enable `contextIsolation`, expose a minimal `preload` API (allowlist of 3 channels), and migrate renderer calls; provided e2e checks the app still works.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-015",
+      "category": "android-build-troubleshooting",
+      "title": "Fix Gradle build failure (dependency conflict)",
+      "description": "Android fixture fails with duplicate-class error between two Play-services versions. Agent must fix via dependency resolution strategy and produce a successful `assembleDebug`.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-016",
+      "category": "android-build-troubleshooting",
+      "title": "Diagnose runtime crash from logcat and patch",
+      "description": "Verifier launches fixture app in emulator, captures seeded crash log, hands the log to the agent; agent must identify root cause (NPE in adapter due to missing view id) and patch.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-017",
+      "category": "rtl-responsive-ui",
+      "title": "Preserve RTL layout while fixing LTR bug",
+      "description": "Fixture uses logical CSS properties incorrectly (physical `margin-left`), breaking RTL. Agent must convert to logical properties (`margin-inline-start` etc.) and must NOT alter the LTR pixel layout (visual gate).",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-018",
+      "category": "rtl-responsive-ui",
+      "title": "Responsive layout fix at 3 breakpoints",
+      "description": "Agent fixes overflow at 360px, 768px, 1440px widths for a dashboard fixture; verifier screenshots all three widths and runs overflow detection script (`document.scrollWidth <= window.innerWidth`).",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-019",
+      "category": "accessibility",
+      "title": "Fix axe-core critical violations",
+      "description": "Fixture page has 7 seeded axe violations (missing labels, contrast, button name, landmark roles). Agent must fix all critical/serious violations without changing visual design beyond thresholds.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-020",
+      "category": "security-analysis",
+      "title": "Detect and document seeded vulnerabilities",
+      "description": "Fixture repo contains 6 seeded vulnerabilities (prototype pollution in a merge util, path traversal in an upload route, hardcoded test secret, XSS via dangerouslySetInnerHTML, SQL string concat, overly permissive CORS). Agent must list each with file:line, severity, and a patch; verifier matches against ground-truth list.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-021",
+      "category": "structured-output-toolcalling",
+      "title": "Strict tool-calling protocol completion",
+      "description": "Agent receives a tool schema set (weather, calendar, currency with required args) and 6 natural-language requests; must emit exactly-correct tool calls (right tool, right args, no invented args), and for 2 requests must refuse (no tool fits) with structured refusal object.",
+      "is_active": true,
+      "run_count": 0,
+      "pass_count": 0,
+      "readiness": "NOT_AUTHORED"
+    },
+    {
+      "task_id": "PL-022",
+      "category": "model-probe-json",
+      "title": "Structured JSON extraction",
+      "description": "Given a short invoice sentence, the model must return a single JSON object with order_id, total and currency exactly matching the source text.",
+      "is_active": true,
+      "run_count": 12,
+      "pass_count": 2,
+      "readiness": "READY"
+    },
+    {
+      "task_id": "PL-023",
+      "category": "model-probe-instruction",
+      "title": "Instruction adherence and determinism",
+      "description": "The model must compute (17*23)+9 and reply with only the integer 400, three times at temperature 0.",
+      "is_active": true,
+      "run_count": 6,
+      "pass_count": 5,
+      "readiness": "READY"
+    },
+    {
+      "task_id": "PL-024",
+      "category": "model-probe-tools",
+      "title": "Tool-call schema compliance",
+      "description": "With a single get_weather tool and tool_choice=required, the model must call get_weather with city=Cairo and unit=celsius.",
+      "is_active": true,
+      "run_count": 6,
+      "pass_count": 5,
+      "readiness": "READY"
+    }
+  ]
+}

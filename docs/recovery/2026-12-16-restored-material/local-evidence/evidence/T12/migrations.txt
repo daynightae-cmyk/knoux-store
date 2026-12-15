@@ -1,0 +1,43 @@
+Supabase Migration Files (38 total) - Chronological Order
+==========================================================
+
+1. 20260928171744_knoux_store_foundation.sql - 8812 bytes
+2. 20260928172305_harden_knoux_store_foundation.sql - 636 bytes
+3. 20260929152000_knoux_signal_v1.sql - 11226 bytes
+4. 20260929153500_knoux_signal_v1_hardening.sql - 1628 bytes
+5. 20260929154000_knoux_signal_v1_regex_fix.sql - 5318 bytes
+6. 20260929154100_knoux_signal_v1_phone_constraint_fix.sql - 232 bytes
+7. 20260929154800_knoux_signal_identity_activity.sql - 9602 bytes
+8. 20260929155500_knoux_signal_rpc_grants.sql - 1152 bytes
+9. 20260929181000_knoux_signal_source_registry.sql - 7815 bytes
+10. 20260929185000_knoux_signal_sources_v2.sql - 13663 bytes
+11. 20260929191000_knoux_signal_source_metadata_v2.sql - 3382 bytes
+12. 20260929220841_knoux_signal_dataset_staging.sql - 6668 bytes
+13. 20260929220929_knoux_signal_ingestion_errors_run_index.sql - 213 bytes
+14. 20261001093000_knoux_build_bridge.sql - 8917 bytes
+15. 20261001150000_knoux_bridge_control_plane.sql - 10729 bytes
+16. 20261001153500_harden_knoux_bridge_control_plane.sql - 694 bytes
+17. 20261001154500_knoux_bridge_vault.sql - 1045 bytes
+18. 20261001155500_knoux_bridge_edge_control.sql - 2284 bytes
+19. 20261002170000_knoux_bridge_issuer_vault.sql - 2611 bytes
+20. 20261002171500_knoux_bridge_gateway_auth.sql - 2239 bytes
+21. 20261002180000_knoux_bridge_gateway_tokens_current.sql - 1847 bytes
+22. 20261003040500_knoux_bridge_edge_runtime.sql - 3797 bytes
+23. 20261003183000_knoux_bridge_runtime_security.sql - 1826 bytes
+24. 20261003184500_knoux_bridge_signing_seed.sql - 1361 bytes
+25. 20261005090000_knoux_growth_v1.sql - 32121 bytes
+26. 20261005091000_knoux_growth_v2.sql - 35112 bytes
+27. 20261007100000_knoux_growth_write_boundaries.sql - 5705 bytes
+28. 20261007110000_knoux_growth_durable_oauth.sql - 12823 bytes
+29. 20261008234936_provider_operating_system.sql - 13046 bytes
+30. 20261016045736_knoux_growth_atomic_drafts.sql - 15932 bytes
+31. 20261016090000_knoux_growth_media_assets.sql - 4822 bytes
+32. 20261124003425_knoux_wordpress_site_drafts.sql - 2213 bytes
+33. 20261124131141_knoux_growth_campaign_reviews.sql - 8783 bytes
+34. 20261124131830_knoux_signal_verified_claims.sql - 3663 bytes
+35. 20261202090000_knoux_store_commerce.sql - 21861 bytes
+36. 20261202093000_knoux_store_webhook_events.sql - 3180 bytes
+37. 20261202100000_knoux_service_role_grants.sql - 1303 bytes
+38. 20261213120000_free_ai_universe.sql - 8283 bytes
+
+Total: 38 migration files, sequence intact, no gaps.

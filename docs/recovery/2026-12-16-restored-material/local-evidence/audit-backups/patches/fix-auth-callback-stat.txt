@@ -1,0 +1,343 @@
+ .github/workflows/ci.yml                           |   14 +-
+ .gitignore                                         |    6 +
+ AGENTS.md                                          |   64 +
+ ISOLATED_WORKSPACE_HANDOFF.md                      |   29 +
+ QWENWORK_NEW_PROJECT_AND_TASK.md                   |   80 +
+ QWENWORK_SHARED_BASE_EXECUTION.md                  |   31 +
+ SECURITY.md                                        |  108 ++
+ docs/free-ai-universe/ARCHITECTURE_AND_DATA_MAP.md |  134 ++
+ docs/free-ai-universe/IMPLEMENTATION_STAGES.md     |  105 ++
+ docs/free-ai-universe/MASTER_EXECUTION_BRIEF.md    |  510 +++++++
+ docs/free-ai-universe/PREPARATION_STATUS.md        |   43 +
+ docs/free-ai-universe/README.md                    |   40 +
+ docs/free-ai-universe/REFERENCE_MANIFEST.json      |   54 +
+ docs/free-ai-universe/STAGE0_AUDIT_20261213.md     |   37 +
+ docs/free-ai-universe/STAGE_PROGRESS_HANDOFF.md    |  109 ++
+ .../references/01-free-ai-universe-overview.png    |  Bin 0 -> 2189251 bytes
+ .../references/02-provider-discovery.png           |  Bin 0 -> 2096792 bytes
+ .../references/03-model-explorer.png               |  Bin 0 -> 2030911 bytes
+ .../references/04-provider-connection.png          |  Bin 0 -> 2153048 bytes
+ .../references/05-coding-agents.png                |  Bin 0 -> 2097146 bytes
+ .../references/REFERENCE_COPY_VERIFICATION.json    |   47 +
+ docs/ops/KNOUX_MASTER_VISUAL_DIRECTIVE_20261213.md | 1537 ++++++++++++++++++++
+ docs/ops/KNOUX_SELF_HEALING_LEDGER.md              |  103 ++
+ ...NOUX_BUILD_WORKSPACE_ASSET_INTAKE_20261212.json |  481 ++++++
+ ...NOUX_BUILD_WORKSPACE_AUDIT_ADDENDUM_20261212.md |  185 +++
+ .../KNOUX_BUILD_WORKSPACE_AUDIT_INDEX_20261212.md  |   43 +
+ ...NOUX_BUILD_WORKSPACE_FORENSIC_AUDIT_20261212.md |  477 ++++++
+ ...D_WORKSPACE_VISUAL_GENERATION_BRIEF_20261212.md |  248 ++++
+ ...X_STORE_MARKET_AGENTS_DEFECT_MATRIX_20261212.md |   58 +
+ .../KNOUX_STORE_REFERENCE_IMAGE_MAP_20261212.md    |  129 ++
+ e2e/build-apps-reference.spec.ts                   |    6 +
+ e2e/build-cinematic.spec.ts                        |   11 +-
+ e2e/build-connected.spec.ts                        |    6 +
+ e2e/build-generator-profile-touch.spec.ts          |    1 +
+ e2e/build-generator-visual.spec.ts                 |   10 +-
+ e2e/build-hub.spec.ts                              |   52 +-
+ e2e/build-living-signature.spec.ts                 |   14 +-
+ e2e/build-model-control.spec.ts                    |   10 +-
+ e2e/build-platform-reference.spec.ts               |   32 +-
+ e2e/build-visual-power.spec.ts                     |    6 +-
+ e2e/build-workspace-reference.spec.ts              |    9 +-
+ e2e/free-ai-universe-a11y.spec.ts                  |   83 ++
+ e2e/generated-artifact-preview.spec.ts             |    2 +-
+ e2e/knoux-two-screen-capture.spec.ts               |  283 ++++
+ e2e/proof-lab-sidebar-fit.spec.ts                  |    9 +-
+ e2e/routes.spec.ts                                 |   32 +-
+ e2e/routes.ts                                      |   16 +-
+ knip.json                                          |    4 +-
+ package-lock.json                                  |   20 +-
+ package.json                                       |    6 +-
+ .../market-agents/agents/3d_art_director.webp      |  Bin 0 -> 29430 bytes
+ public/images/market-agents/agents/3d_creator.webp |  Bin 0 -> 30706 bytes
+ public/images/market-agents/agents/architect.webp  |  Bin 0 -> 55922 bytes
+ .../market-agents/agents/brand_director.webp       |  Bin 0 -> 38114 bytes
+ .../images/market-agents/agents/code_reviewer.webp |  Bin 0 -> 33372 bytes
+ .../images/market-agents/agents/copy_studio.webp   |  Bin 0 -> 22994 bytes
+ .../images/market-agents/agents/design_system.webp |  Bin 0 -> 56128 bytes
+ public/images/market-agents/agents/director.webp   |  Bin 0 -> 59550 bytes
+ .../market-agents/agents/frontend_engineer.webp    |  Bin 0 -> 41210 bytes
+ .../market-agents/agents/fullstack_engineer.webp   |  Bin 0 -> 27210 bytes
+ .../images/market-agents/agents/motion_studio.webp |  Bin 0 -> 51008 bytes
+ public/images/market-agents/agents/planner.webp    |  Bin 0 -> 45646 bytes
+ public/images/market-agents/agents/researcher.webp |  Bin 0 -> 36414 bytes
+ .../market-agents/agents/security_reviewer.webp    |  Bin 0 -> 81310 bytes
+ public/images/market-agents/agents/strategist.webp |  Bin 0 -> 37508 bytes
+ .../images/market-agents/agents/test_engineer.webp |  Bin 0 -> 31132 bytes
+ .../images/market-agents/agents/ui_designer.webp   |  Bin 0 -> 27428 bytes
+ .../images/market-agents/agents/ux_researcher.webp |  Bin 0 -> 30634 bytes
+ public/images/market-agents/agents/visual_qa.webp  |  Bin 0 -> 12616 bytes
+ .../images/market-agents/agents/web_builder.webp   |  Bin 0 -> 54338 bytes
+ public/images/market-agents/categories/3d.webp     |  Bin 0 -> 23572 bytes
+ .../market-agents/categories/dashboards.webp       |  Bin 0 -> 26066 bytes
+ .../categories/knoux-first-party.webp              |  Bin 0 -> 43194 bytes
+ public/images/market-agents/categories/motion.webp |  Bin 0 -> 35066 bytes
+ .../market-agents/categories/portfolios.webp       |  Bin 0 -> 16304 bytes
+ .../images/market-agents/categories/ui-kits.webp   |  Bin 0 -> 42062 bytes
+ .../images/market-agents/categories/websites.webp  |  Bin 0 -> 23252 bytes
+ public/images/market-agents/hero/agents-agent.webp |  Bin 0 -> 171332 bytes
+ public/images/market-agents/hero/agents-hero.webp  |  Bin 0 -> 159534 bytes
+ public/images/market-agents/hero/market-hero.webp  |  Bin 0 -> 85780 bytes
+ public/images/market-agents/manifest.json          |  661 +++++++++
+ .../templates/3d-artist-portfolio.webp             |  Bin 0 -> 62450 bytes
+ .../market-agents/templates/admin-console.webp     |  Bin 0 -> 50414 bytes
+ .../market-agents/templates/agency-website.webp    |  Bin 0 -> 47040 bytes
+ .../templates/analytics-dashboard.webp             |  Bin 0 -> 20814 bytes
+ .../templates/character-showcase.webp              |  Bin 0 -> 54888 bytes
+ .../templates/creative-studio-portfolio.webp       |  Bin 0 -> 67048 bytes
+ .../market-agents/templates/crm-workspace.webp     |  Bin 0 -> 43346 bytes
+ .../templates/developer-portfolio.webp             |  Bin 0 -> 18438 bytes
+ .../templates/documentation-studio.webp            |  Bin 0 -> 25404 bytes
+ .../market-agents/templates/ecommerce-starter.webp |  Bin 0 -> 30010 bytes
+ .../templates/environment-studio.webp              |  Bin 0 -> 67608 bytes
+ .../market-agents/templates/interactive-hero.webp  |  Bin 0 -> 34802 bytes
+ .../market-agents/templates/launch-experience.webp |  Bin 0 -> 65896 bytes
+ .../templates/photographer-portfolio.webp          |  Bin 0 -> 26834 bytes
+ .../market-agents/templates/product-launch.webp    |  Bin 0 -> 39750 bytes
+ .../templates/product-showcase-3d.webp             |  Bin 0 -> 23922 bytes
+ .../templates/saas-design-system.webp              |  Bin 0 -> 70104 bytes
+ .../market-agents/templates/saas-launch.webp       |  Bin 0 -> 24852 bytes
+ public/qa-capture/frame.html                       |   33 +
+ qa/market-agents/append-ledger.mjs                 |   25 +
+ qa/market-agents/batch-agents-1.json               |   52 +
+ qa/market-agents/batch-agents-2.json               |   32 +
+ qa/market-agents/batch-agents-3.json               |   32 +
+ qa/market-agents/batch-agents-4.json               |   32 +
+ qa/market-agents/batch-agents-5.json               |   32 +
+ qa/market-agents/batch-agents-6.json               |   32 +
+ qa/market-agents/batch-categories.json             |   32 +
+ qa/market-agents/batch-launch-experience.json      |   12 +
+ qa/market-agents/batch-templates-1.json            |   42 +
+ qa/market-agents/batch-templates-2.json            |   22 +
+ qa/market-agents/batch-templates-3.json            |   32 +
+ qa/market-agents/batch-templates-4.json            |   32 +
+ qa/market-agents/batch-templates-5.json            |   32 +
+ qa/market-agents/batch-templates-6.json            |   22 +
+ qa/market-agents/capture-surfaces.mjs              |   45 +
+ qa/market-agents/integrate-assets.mjs              |   62 +
+ qa/market-agents/integrate-batch.mjs               |   49 +
+ qa/market-agents/inventory-references.mjs          |   49 +
+ qa/market-agents/optimize-images.mjs               |   20 +
+ qa/market-agents/repair-manifest.mjs               |   49 +
+ qa/market-agents/replace-hero.mjs                  |   43 +
+ qa/market-agents/responsive-evidence.mjs           |   73 +
+ qa/market-agents/validate-registry.mjs             |   15 +
+ qa/visual-parity/application-hub-probe.mjs         |   69 +
+ qa/visual-parity/band-analysis.mjs                 |   52 +
+ qa/visual-parity/band-gutters.mjs                  |   65 +
+ qa/visual-parity/band-seams.mjs                    |   48 +
+ qa/visual-parity/card-probe.mjs                    |   34 +
+ qa/visual-parity/chrome-probe.mjs                  |   26 +
+ qa/visual-parity/engineering-axe.mjs               |   23 +
+ qa/visual-parity/engineering-background.mjs        |   40 +
+ qa/visual-parity/engineering-crops.mjs             |   53 +
+ qa/visual-parity/engineering-hoverflow.mjs         |   36 +
+ qa/visual-parity/engineering-inside.mjs            |   28 +
+ qa/visual-parity/engineering-panels.mjs            |   25 +
+ qa/visual-parity/engineering-probe.mjs             |   56 +
+ qa/visual-parity/engineering-shot.mjs              |   23 +
+ qa/visual-parity/engineering-stage-boxes.mjs       |   39 +
+ qa/visual-parity/engineering-stars.mjs             |   51 +
+ qa/visual-parity/engineering-wide.mjs              |   34 +
+ qa/visual-parity/parity-batch.mjs                  |   69 +
+ qa/visual-parity/parity-score.mjs                  |  391 +++++
+ .../summary.json                                   |   92 ++
+ .../summary.json                                   |   92 ++
+ qa/visual-parity/row-profile.mjs                   |   59 +
+ qa/visual-parity/seam-probe.mjs                    |   45 +
+ qa/visual-parity/section-boxes.mjs                 |   47 +
+ qa/visual-parity/vsp-batch.mjs                     |   45 +
+ qa/visual-parity/vsp.mjs                           |  330 +++++
+ references/KNOuX_VISUAL_REFERENCE_MASTER_MAP.md    |   18 +
+ .../owner-curation-20261124/REFERENCE_PAGE_MAP.md  |   18 +
+ ...ERNIGHT_KNOUX_BUILD_AND_TWO_SCREENS_20261213.md |  140 ++
+ references/owner-curation-20261213/manifest.json   |   43 +
+ scripts/build-market-registry.mjs                  |   55 +
+ scripts/build.mjs                                  |   40 +
+ src/app/api/build/agents/[slug]/route.ts           |   26 +
+ src/app/api/build/agents/route.ts                  |   40 +
+ .../build/free-ai-universe/notifications/route.ts  |   61 +
+ .../providers/[providerId]/route.ts                |   31 +
+ .../api/build/free-ai-universe/refresh/route.ts    |   52 +
+ src/app/api/build/free-ai-universe/route.ts        |   70 +
+ src/app/api/build/free-ai-universe/trials/route.ts |   88 ++
+ src/app/api/build/market/templates/[slug]/route.ts |   26 +
+ src/app/api/build/market/templates/route.ts        |   48 +
+ src/app/api/build/workflows/route.ts               |   40 +
+ src/app/build/agents/[slug]/page.tsx               |  157 ++
+ src/app/build/agents/page.tsx                      |  151 ++
+ src/app/build/agents/studio/page.tsx               |  109 ++
+ src/app/build/agents/workflows/page.tsx            |  100 ++
+ src/app/build/engineering/page.tsx                 |    2 +-
+ src/app/build/free-ai-universe/page.tsx            |    7 +
+ src/app/build/layout.tsx                           |    1 +
+ src/app/build/market/catalog/page.tsx              |   64 +
+ src/app/build/market/library/page.tsx              |   94 ++
+ src/app/build/market/page.tsx                      |  110 ++
+ src/app/build/market/remix/page.tsx                |   87 ++
+ src/app/build/market/studio/page.tsx               |   72 +
+ src/app/build/market/templates/[slug]/page.tsx     |  184 +++
+ src/app/build/page.tsx                             |   21 +-
+ src/app/proof-lab/page.tsx                         |    8 +-
+ src/components/HomeCinema.tsx                      |    3 +-
+ src/components/HomeExperience.tsx                  |    5 +-
+ src/components/SiteHeader.tsx                      |    3 +-
+ src/components/auth/LoginForm.tsx                  |    2 +-
+ src/components/auth/ProviderButtons.tsx            |    3 +-
+ src/components/awakening/AwakeningStage.tsx        |    3 +-
+ src/components/build/ai/AiRouterPage.tsx           |  512 ++++---
+ .../build/ai/router-workspace.module.css           |  680 +++++++--
+ src/components/build/dev/AppsPage.tsx              |  405 ++++--
+ src/components/build/dev/BuildBootSequence.tsx     |   19 +-
+ src/components/build/dev/BuildDashboard.tsx        |  425 ++++++
+ src/components/build/dev/BuildEntry.tsx            |   58 +-
+ src/components/build/dev/BuildEntryGate.tsx        |    7 +-
+ src/components/build/dev/BuildPipelinePage.tsx     |   11 +-
+ src/components/build/dev/DevWorkspaceHome.tsx      |  203 ++-
+ src/components/build/dev/DevWorkspaceShell.tsx     |   61 +-
+ src/components/build/dev/EngineeringConsole.tsx    |   10 +-
+ src/components/build/dev/EngineeringWorkspace.tsx  |  578 +++++---
+ src/components/build/dev/KCoreBoot.tsx             |  143 ++
+ src/components/build/dev/KTraceTransition.tsx      |  144 ++
+ src/components/build/dev/OnePlatformPage.tsx       |    3 +-
+ src/components/build/dev/SignatureBoot.tsx         |   86 ++
+ src/components/build/dev/WorkspaceUtilities.tsx    |    5 +-
+ .../build/dev/application-hub.module.css           |  808 +++++++---
+ .../build/dev/build-dashboard.module.css           | 1226 ++++++++++++++++
+ src/components/build/dev/build-hero.module.css     |  115 ++
+ src/components/build/dev/build-signature.css       |  180 ++-
+ src/components/build/dev/build-stage.css           |   21 +-
+ .../build/dev/dev-companion-overrides.css          |   43 +
+ .../build/dev/engineering-workspace.module.css     | 1189 ++++++++-------
+ src/components/build/dev/kcore-boot.module.css     |  221 +++
+ .../build/dev/ktrace-transition.module.css         |  121 ++
+ src/components/build/dev/one-platform.module.css   |   65 +-
+ src/components/build/dev/release-center.module.css |    7 +-
+ src/components/build/dev/runtime-hero.module.css   |    9 +-
+ src/components/build/dev/signature-boot.module.css |  302 ++++
+ src/components/build/dev/visual-v3.css             |   10 +-
+ .../build/free-ai-universe/FreeAiUniverse.tsx      |  206 +++
+ .../build/free-ai-universe/UniverseWorldMap.tsx    |  156 ++
+ src/components/build/free-ai-universe/derive.ts    |  121 ++
+ .../free-ai-universe/free-ai-universe.module.css   |  439 ++++++
+ .../build/free-ai-universe/useUniverseData.ts      |  128 ++
+ .../build/free-ai-universe/views/AgentsView.tsx    |   88 ++
+ .../free-ai-universe/views/ConnectionView.tsx      |  166 +++
+ .../build/free-ai-universe/views/CreateView.tsx    |  227 +++
+ .../free-ai-universe/views/ModelExplorerView.tsx   |  120 ++
+ .../build/free-ai-universe/views/OverviewView.tsx  |  152 ++
+ .../views/ProviderDiscoveryView.tsx                |  173 +++
+ .../build/free-ai-universe/views/shared.tsx        |   71 +
+ .../build/generator/ComposerModelPicker.tsx        |   31 +-
+ .../build/generator/GenerationMonitor.tsx          |  123 +-
+ .../build/generator/IntelligenceStrip.tsx          |  122 ++
+ .../build/generator/PreviewOnboarding.tsx          |  156 ++
+ .../build/generator/generator.module.css           |    7 +-
+ .../build/generator/intelligence-strip.module.css  |  126 ++
+ .../build/generator/preview-onboarding.module.css  |  208 +++
+ .../build/generator/preview-workspace.module.css   | 1138 ++++++++++++++-
+ .../build/providers/ProviderProfileView.tsx        |    1 +
+ src/components/build/providers/ProviderStage.tsx   |    2 +-
+ src/components/build/surfaces/KFluxFrame.tsx       |  101 ++
+ src/components/build/surfaces/PreviewSurface.tsx   |   50 +-
+ .../build/surfaces/kflux-frame.module.css          |  330 +++++
+ .../build/workspace/KnouxBuildWorkspace.tsx        |   26 +
+ .../build/workspace/MarketplaceControls.tsx        |  206 +++
+ src/components/build/workspace/WorkspaceCanvas.tsx |   25 +-
+ .../workspace/marketplace-controls.module.css      |  348 +++++
+ .../build/workspace/marketplace-panel.module.css   |  121 ++
+ .../build/workspace/workspace-layout.module.css    |  129 ++
+ .../identity/SentinelSpotlight.module.css          |    7 -
+ .../market-agents/agents/agent-directory.tsx       |  121 ++
+ .../market-agents/market-agents.module.css         | 1018 +++++++++++++
+ .../market-agents/market/catalog-browser.tsx       |  126 ++
+ .../market-agents/market/studio-workbench.tsx      |  134 ++
+ src/components/market-agents/shared/artwork.tsx    |   63 +
+ src/components/market-agents/shared/cards.tsx      |   87 ++
+ src/components/market-agents/shared/hero.tsx       |   50 +
+ src/components/market-agents/shared/icons.tsx      |  112 ++
+ src/components/market-agents/shared/section.tsx    |   82 ++
+ src/components/wordpress/WordPressStudio.tsx       |    3 +
+ src/data/navigation.ts                             |    3 +-
+ src/lib/ai/router-orbit.ts                         |  140 +-
+ src/lib/auth/actions.ts                            |   20 +-
+ src/lib/auth/callback-origin.ts                    |   55 +-
+ src/lib/build/routes.ts                            |   29 +
+ src/lib/build/workspace-state.ts                   |   84 ++
+ src/lib/free-ai-universe/catalog.ts                |  369 +++++
+ src/lib/free-ai-universe/classify.ts               |  168 +++
+ src/lib/free-ai-universe/repository.ts             |  208 +++
+ src/lib/free-ai-universe/service.ts                |  162 +++
+ src/lib/free-ai-universe/types.ts                  |  164 +++
+ src/lib/i18n/route-copy.ts                         |   62 +
+ src/lib/market-agents/assets.generated.ts          |  664 +++++++++
+ src/lib/market-agents/catalog.ts                   |  153 ++
+ src/lib/market-agents/registry.generated.ts        |   59 +
+ .../registry/agents/agent_3d_art_director.json     |   73 +
+ .../registry/agents/agent_3d_creator.json          |   70 +
+ .../registry/agents/agent_architect.json           |   78 +
+ .../registry/agents/agent_brand_director.json      |   77 +
+ .../registry/agents/agent_code_reviewer.json       |   71 +
+ .../registry/agents/agent_copy_studio.json         |   74 +
+ .../registry/agents/agent_design_system.json       |   74 +
+ .../registry/agents/agent_director.json            |  134 ++
+ .../registry/agents/agent_frontend_engineer.json   |   74 +
+ .../registry/agents/agent_fullstack_engineer.json  |   77 +
+ .../registry/agents/agent_motion_studio.json       |   72 +
+ .../registry/agents/agent_planner.json             |   72 +
+ .../registry/agents/agent_researcher.json          |   72 +
+ .../registry/agents/agent_security_reviewer.json   |   71 +
+ .../registry/agents/agent_strategist.json          |   96 ++
+ .../registry/agents/agent_test_engineer.json       |   73 +
+ .../registry/agents/agent_ui_designer.json         |   76 +
+ .../registry/agents/agent_ux_researcher.json       |   72 +
+ .../registry/agents/agent_visual_qa.json           |   72 +
+ .../registry/agents/agent_web_builder.json         |   73 +
+ src/lib/market-agents/registry/seed.json           |  119 ++
+ .../templates/tpl_3d_artist_portfolio.json         |   50 +
+ .../registry/templates/tpl_admin_console.json      |   55 +
+ .../registry/templates/tpl_agency_website.json     |   53 +
+ .../templates/tpl_analytics_dashboard.json         |   53 +
+ .../registry/templates/tpl_character_showcase.json |   57 +
+ .../templates/tpl_creative_studio_portfolio.json   |   50 +
+ .../registry/templates/tpl_crm_workspace.json      |   54 +
+ .../registry/templates/tpl_dev_portfolio.json      |   50 +
+ .../templates/tpl_documentation_studio.json        |   54 +
+ .../registry/templates/tpl_ecommerce_starter.json  |   57 +
+ .../registry/templates/tpl_environment_studio.json |   55 +
+ .../registry/templates/tpl_interactive_hero.json   |   45 +
+ .../registry/templates/tpl_launch_experience.json  |   50 +
+ .../templates/tpl_photographer_portfolio.json      |   49 +
+ .../registry/templates/tpl_product_launch.json     |   54 +
+ .../templates/tpl_product_showcase_3d.json         |   53 +
+ .../registry/templates/tpl_saas_design_system.json |   57 +
+ .../registry/templates/tpl_saas_launch.json        |   54 +
+ .../registry/workflows/3d_creative_studio.json     |   64 +
+ .../registry/workflows/brand_to_website.json       |   72 +
+ .../registry/workflows/design_to_code.json         |   64 +
+ .../registry/workflows/idea_to_product.json        |   69 +
+ .../registry/workflows/market_creator_studio.json  |   72 +
+ .../registry/workflows/portfolio_studio.json       |   71 +
+ .../registry/workflows/production_website.json     |   85 ++
+ .../registry/workflows/quality_rescue.json         |   66 +
+ src/lib/market-agents/types.ts                     |  177 +++
+ .../migrations/20261213120000_free_ai_universe.sql |  129 ++
+ tests/auth-callback-origin.test.mjs                |   18 +
+ tests/fixtures/bottom-probe.mjs                    |   35 +
+ tests/fixtures/compact-probe.mjs                   |   26 +
+ tests/fixtures/grid-probe.mjs                      |   15 +
+ tests/fixtures/preview-shot.mjs                    |   55 +
+ tests/fixtures/probe-build.mjs                     |   27 +
+ tests/fixtures/rail-probe.mjs                      |   29 +
+ tests/fixtures/rtl-probe.mjs                       |   30 +
+ tests/fixtures/stage-probe.mjs                     |   23 +
+ tests/fixtures/viewport-probe.mjs                  |   18 +
+ tests/fixtures/ws-functional.mjs                   |  191 +++
+ tests/fixtures/ws-probe2.mjs                       |   68 +
+ tests/free-ai-universe.test.mjs                    |  163 +++
+ tests/generation-lifecycle.test.mjs                |    6 +-
+ tests/generation-preview.browser.mjs               |    6 +-
+ tests/proof-lab.test.mjs                           |   16 +-
+ tests/router-orbit.test.mjs                        |   26 +
+ tsconfig.json                                      |    4 +-
+ 342 files changed, 30315 insertions(+), 1737 deletions(-)

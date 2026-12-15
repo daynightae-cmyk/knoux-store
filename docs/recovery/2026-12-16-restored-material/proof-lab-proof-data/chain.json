@@ -1,0 +1,145 @@
+{
+  "head": {
+    "chain_id": "kpl-results-v1",
+    "head_hash": "a4943e48e9137c0eeb709f40b2efd27cf3b15633d660de68673197aa6b2bcfbb",
+    "head_seq": "15",
+    "updated_at": "2026-12-12T04:29:33.026Z"
+  },
+  "records": [
+    {
+      "chain_seq": "1",
+      "record_hash": "ba4214953c2657ab9e1398473e314616a153e7cb33b6928c46adc9235646a0fb",
+      "prev_hash": null,
+      "run_id": "cdec8cc4-379d-45da-b76c-109a18068056",
+      "verdict": "FAIL",
+      "signed_at": "2026-12-12T04:25:28.650Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "2",
+      "record_hash": "1eeb5d4c52451f0bd9df163922e524429f2ddaf47c4f87ae73029d3b66a04c51",
+      "prev_hash": "ba4214953c2657ab9e1398473e314616a153e7cb33b6928c46adc9235646a0fb",
+      "run_id": "68c641e9-4953-4309-925c-79858c41f08d",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:25:29.158Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "3",
+      "record_hash": "2b7178d5e073ea95045078779118a190a53e980b686dd89d1a50ea66c63e3f98",
+      "prev_hash": "1eeb5d4c52451f0bd9df163922e524429f2ddaf47c4f87ae73029d3b66a04c51",
+      "run_id": "c67fafb3-499b-454e-8210-ee3b87469eab",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:25:29.599Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "4",
+      "record_hash": "05c5404ca106e2d4879ed0581d46620a481bbc0ac8f0ca9afcb76a7f59c8fae7",
+      "prev_hash": "2b7178d5e073ea95045078779118a190a53e980b686dd89d1a50ea66c63e3f98",
+      "run_id": "05e009a0-f649-449c-af7c-71a3fcb797b6",
+      "verdict": "FAIL",
+      "signed_at": "2026-12-12T04:26:17.309Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "5",
+      "record_hash": "a8d0609faa67a736ad7b29e69adac98ad215db5cab61d8b55a5b9207d19226e6",
+      "prev_hash": "05c5404ca106e2d4879ed0581d46620a481bbc0ac8f0ca9afcb76a7f59c8fae7",
+      "run_id": "bc11245a-d8b2-4e17-ad5f-7c163b54c52f",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:26:17.792Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "6",
+      "record_hash": "4ee7379b33b0b112fa7cbd932f371a5981e740ef39ff11b79cfaaf0d8c7a2f78",
+      "prev_hash": "a8d0609faa67a736ad7b29e69adac98ad215db5cab61d8b55a5b9207d19226e6",
+      "run_id": "3c6a2ef4-2e02-4881-ba5b-71aa2c2558c6",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:26:18.277Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "7",
+      "record_hash": "73796fafaed85080d2cafb6b8978651f9fe363b2403ce040b96d3fb7857cbc2f",
+      "prev_hash": "4ee7379b33b0b112fa7cbd932f371a5981e740ef39ff11b79cfaaf0d8c7a2f78",
+      "run_id": "280fa8d2-3f94-4e57-92d6-e7eca7f391c8",
+      "verdict": "FAIL",
+      "signed_at": "2026-12-12T04:26:48.049Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "8",
+      "record_hash": "1242ddce651fb7333a2f1faccd0e8e5337e06b27236d56b47f774179c77a5f16",
+      "prev_hash": "73796fafaed85080d2cafb6b8978651f9fe363b2403ce040b96d3fb7857cbc2f",
+      "run_id": "0cd06ecf-c9cc-47de-a247-b32dc0bf248f",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:26:48.551Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "9",
+      "record_hash": "dd164641a74e4f8c75df1b608151925d1cdcca64fa6364308557357e59610b11",
+      "prev_hash": "1242ddce651fb7333a2f1faccd0e8e5337e06b27236d56b47f774179c77a5f16",
+      "run_id": "380dc9e7-701e-40cd-af2d-a7715b19b5c3",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:26:49.007Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "10",
+      "record_hash": "268d1b337aefbfcdf100481adb0cbb1cdff71105fb1c00264b0e056463c1ba43",
+      "prev_hash": "dd164641a74e4f8c75df1b608151925d1cdcca64fa6364308557357e59610b11",
+      "run_id": "81500b3b-b89a-4644-9574-c1a0773ca1dd",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:28:52.969Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "11",
+      "record_hash": "3938bfde85fddb34bba2bcc77bcfdc084bf1754de8676f3e5f3b289cf59a3b44",
+      "prev_hash": "268d1b337aefbfcdf100481adb0cbb1cdff71105fb1c00264b0e056463c1ba43",
+      "run_id": "ab91febc-7934-45cc-ae2f-e2955fabfb33",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:28:53.386Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "12",
+      "record_hash": "f8c0e50951ca9cb222ae122483af7d66772f1001729ef788be831f12c33f73b3",
+      "prev_hash": "3938bfde85fddb34bba2bcc77bcfdc084bf1754de8676f3e5f3b289cf59a3b44",
+      "run_id": "c3701d67-be0e-41e1-b864-414ec97874fd",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:28:53.867Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "13",
+      "record_hash": "d5988cff501f3b18f2ec595efebd4ef415aa02e3325daf158d04c379b1fcaae1",
+      "prev_hash": "f8c0e50951ca9cb222ae122483af7d66772f1001729ef788be831f12c33f73b3",
+      "run_id": "45569485-ee0a-44d7-a75e-340e9a5307fe",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:29:32.073Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "14",
+      "record_hash": "923d64c9b3ee80388a695a4c03148061411d377896affe289a7ca0b6d63fd1eb",
+      "prev_hash": "d5988cff501f3b18f2ec595efebd4ef415aa02e3325daf158d04c379b1fcaae1",
+      "run_id": "e6283495-f716-4ab2-a763-933719cc47df",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:29:32.590Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    },
+    {
+      "chain_seq": "15",
+      "record_hash": "a4943e48e9137c0eeb709f40b2efd27cf3b15633d660de68673197aa6b2bcfbb",
+      "prev_hash": "923d64c9b3ee80388a695a4c03148061411d377896affe289a7ca0b6d63fd1eb",
+      "run_id": "e5c48174-732e-4bc4-90f6-25dfd5786cbe",
+      "verdict": "PASS",
+      "signed_at": "2026-12-12T04:29:33.025Z",
+      "sig_key_id": "kpl-20261212-local-01"
+    }
+  ]
+}
