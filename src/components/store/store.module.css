@@ -425,6 +425,10 @@
 @media (max-width: 820px) {
   .storeHeadRow { grid-template-columns: 1fr; gap: 18px; align-items: start; }
   .storeSignal { max-width: 420px; }
+  /* The cart and checkout are two-column grids on desktop. Below tablet the
+     fixed 360px summary column squeezed the item list to zero width, so the
+     summary painted over the line items; stack them instead. */
+  .twoCol { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   .store { padding-top: 26px; }

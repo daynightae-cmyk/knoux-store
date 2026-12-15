@@ -527,6 +527,8 @@
   border-bottom: 1px solid rgba(190, 161, 219, .14);
   background: rgba(8, 6, 15, .55);
 }
+.activity:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pipeline:focus-visible, .timeline:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .activity header { display: flex; align-items: center; gap: 8px; }
 .activity header i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
 .activity[data-live='true'] header i { background: var(--good); box-shadow: 0 0 10px rgba(134, 239, 172, .7); }
@@ -729,11 +731,13 @@
    the whole document 19-71px wide. One column keeps every label on screen and
    the page exactly viewport-wide. */
 @media (max-width: 700px) {
-  .pipeline { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  /* The ≤1000px block turned both rails into horizontal scrollers; on phones
+     they must return to real grids, not keep display:flex and overflow-x. */
+  .pipeline { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 10px; overflow-x: visible; }
   .pipeline li { padding-inline-end: 0; }
   .pipelineLink { display: none; }
-  .timeline { flex-direction: column; align-items: stretch; gap: 10px; }
-  .timeline ol { grid-template-columns: minmax(0, 1fr); }
+  .timeline { flex-direction: column; align-items: stretch; gap: 10px; overflow-x: visible; }
+  .timeline ol { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
   .timeline li { padding-inline-end: 0; }
   .timelineLink { display: none; }
   .timeline header { justify-content: flex-start; }

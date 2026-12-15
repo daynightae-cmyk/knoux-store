@@ -283,7 +283,7 @@ export function EngineeringWorkspace({
         </div>
       </header>
 
-      <ol className={styles.pipeline} aria-label="Engineering pipeline">
+      <ol className={styles.pipeline} aria-label="Engineering pipeline" tabIndex={0}>
         {pipeline.map((step, index) => (
           <li key={step.id} data-state={step.state}>
             <span className={styles.pipelineNode}><StageIcon kind={step.state === 'done' ? 'check' : step.id} /></span>
@@ -404,6 +404,7 @@ export function EngineeringWorkspace({
                 className={styles.activity}
                 role="log"
                 aria-label="Execution activity"
+                tabIndex={0}
                 data-live={planning}
                 ref={activityRef}
                 onScroll={(event) => {
@@ -517,7 +518,7 @@ export function EngineeringWorkspace({
         </div>
       </form>
 
-      <section className={styles.timeline} aria-label="Verification timeline">
+      <section className={styles.timeline} aria-label="Verification timeline" tabIndex={0}>
         <header><StageIcon kind="lint" /><div><strong>Verification Timeline</strong><small>Track your build pipeline</small></div></header>
         <ol>
           {timeline.map((entry, index) => {

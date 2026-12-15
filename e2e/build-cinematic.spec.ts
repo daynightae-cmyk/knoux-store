@@ -99,7 +99,7 @@ test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) 
 });
 
 test('Entry gate compiles intent, contains keyboard focus and launches projects', async ({ page }) => {
-  await page.goto('/build?intro=1');
+  await page.goto('/build?gate=1');
   const gate = page.getByRole('dialog', { name: 'What are you here to build?' });
   await expect(gate).toBeVisible();
   await page.getByLabel('Your intent', { exact: true }).fill('Build a web app');
