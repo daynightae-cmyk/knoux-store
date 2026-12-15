@@ -63,10 +63,38 @@ Store app and its tests were **not executed** during this recovery.
 
 ## 3. What this commit versions
 
-- worktree-residue/ - five distinct policy/handoff text files from the three extra worktrees, archived with hashes. The seven metrics candidates are not included as unique residue because their exact blobs already exist in origin/main; 42 screenshot files remain in Base local QA.
+- `proof-lab-standalone-v0.3.0.zip` - 123 files, 357,639 bytes: server and web
+  source, database migrations/seed/data, scripts, fixtures and tests, plus the
+  v0.2 specification files. No `.env`, no `private/`, no `var/`, no
+  `node_modules`, no `dist`, no build archives.
+  Round-trip verified: 123/123 entries, 0 mismatches against
+  `proof-lab-standalone-v0.3.0.sha256.txt`.
+  It is stored as an archive, not as an extracted tree, on purpose: the Store's
+  `tsc --noEmit` includes `**/*.ts` and `eslint .` runs across the repository,
+  so a foreign TypeScript tree under `docs/` would be judged by the Store's
+  gates instead of being preserved as reference material.
+- `proof-lab-proof-data/` - the 9 unique v0.3.0 JSON snapshots (models, tasks,
+  runs, results, passports, dashboard, chain, verify, meta).
+- `reference-pack-20261211/` - the text part of the V5 reference pack: manifests,
+  reference matrices, execution briefs and the curation script.
+- `local-evidence/` - the R2 repair report, T12-T15 evidence files, the audit
+  backup patches and the Manus MCP result, all byte-identical copies.
+- `historical-reports/` - cleanup, studio-v2 progress and UI audit reports from
+  the 2026-12-15 snapshot.
+- `restored-manifests/` - the five original SHA-256 manifests for the restored
+  folders (1,362 KB), so the on-disk payloads remain verifiable from Git.
+- `forensics-2026-12-11.sha256.txt` and `finance-2026-12-16.sha256.txt` - hashes
+  only, for material deliberately withheld (see below).
+- `references/proof-lab-standalone/` - the two unique Proof Lab reference images.
+- `references/free-ai-universe-baseline-20261213/` - the three unique Free AI
+  Universe baseline screenshots.
+- `worktree-residue/` - the five distinct policy/handoff texts from the three
+  extra worktrees, archived with hashes. The seven `metrics.json` candidates
+  are **not** archived as unique: their exact Git blobs already exist in
+  `origin/main`, and the 42 screenshot files have byte-identical counterparts
+  in Base local QA.
 - `CLEANUP-LEDGER.md` - sizes, ownership and regeneration path for every
   cleanup candidate. Proposal only: **nothing in it has been deleted**.
-  Universe baseline screenshots.
 
 ## 4. What was deliberately NOT committed, and why
 
@@ -131,6 +159,12 @@ revoked/rotated by the owner. No secret value is reproduced in this repository.
 | Secret scan of staged material | patterns for `sk-…`, private-key headers, `AKIA…`, `ghp_…`, JWT-shaped strings | 0 hits |
 | `.gitignore` reachability | `git check-ignore -v` per new path | images re-included by two explicit exceptions; **not** a blanket un-ignore |
 | Withheld material | hashes only | `forensics-2026-12-11.sha256.txt`, `finance-2026-12-16.sha256.txt` |
+
+The index is a superset of the tracked tree: a file that is **not** found in it
+is absent from Base on disk, which makes every `UNIQUE` verdict conservative. A
+**match**, however, may point at local untracked QA output rather than at a Git
+blob; the `origin/main` blob audit exists to separate those two cases, and it is
+why the seven worktree `metrics.json` files were reclassified as non-unique.
 
 Two exception lines were added to `.gitignore` for exactly these folders:
 
