@@ -166,6 +166,9 @@ export function KnouxWordmark() {
     let dpr = 1;
     let layout: Layout | null = null;
     let rebuildFrame = 0;
+    let settleTimer = 0;
+    let builtWidth = 0;
+    let builtHeight = 0;
     const pointer = { x: -9999, y: -9999, active: false };
 
     function buildLayout(): Layout {
@@ -629,17 +632,45 @@ export function KnouxWordmark() {
       if (!reduce) raf = requestAnimationFrame(tick);
     }
 
+    /**
+     * Build the field once per effective resolution.
+     *
+     * Sampling the glyph pixels is the expensive part of this component, and
+     * the opening seconds used to rebuild it several times: the shell settles,
+     * a scrollbar appears and disappears, and the status strip reflows, each
+     * one a new host size. Every rebuild is a long task, so it is paid for
+     * only when the canvas backing store would actually change, and it never
+     * restarts the assembly — that belongs to the page load, not to a relayout.
+     */
     function rebuild(): void {
       if (disposed) return;
       const rect = hostNode.getBoundingClientRect();
       if (rect.width < 24 || rect.height < 24) return;
+      const nextDpr = clamp(window.devicePixelRatio || 1, 1, 2);
+      const nextWidth = Math.max(1, Math.round(rect.width * nextDpr));
+      const nextHeight = Math.max(1, Math.round(rect.height * nextDpr));
+      if (layout && nextWidth === builtWidth && nextHeight === builtHeight) return;
+      const assembling = layout === null;
+      const previousStart = start;
       width = rect.width;
       height = rect.height;
       cancelAnimationFrame(raf);
       layout = buildLayout();
-      start = performance.now();
-      last = start;
-      if (reduce) paint(start);
+      builtWidth = canvasNode.width;
+      builtHeight = canvasNode.height;
+      if (assembling) {
+        start = performance.now();
+      } else {
+        start = previousStart;
+        /* The motes were re-sampled for the new resolution; they belong at
+           their home pixels now, not flying in from the corner. */
+        for (const mote of layout.motes) {
+          mote.x = mote.hx;
+          mote.y = mote.hy;
+        }
+      }
+      last = performance.now();
+      if (reduce) paint(last);
       else raf = requestAnimationFrame(tick);
     }
 
@@ -666,7 +697,19 @@ export function KnouxWordmark() {
 
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(rebuildFrame);
-      rebuildFrame = requestAnimationFrame(rebuild);
+      window.clearTimeout(settleTimer);
+      /* The first build is immediate: the mark is the first thing the page
+         paints. Afterwards a burst of notifications is coalesced — the shell
+         settling and a scrollbar toggling arrive within a few hundred
+         milliseconds, and rebuilding inside that window only produces long
+         tasks for a size that is about to change again. */
+      if (!layout) {
+        rebuildFrame = requestAnimationFrame(rebuild);
+        return;
+      }
+      settleTimer = window.setTimeout(() => {
+        rebuildFrame = requestAnimationFrame(rebuild);
+      }, 140);
     });
     observer.observe(hostNode);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -679,6 +722,7 @@ export function KnouxWordmark() {
       disposed = true;
       cancelAnimationFrame(raf);
       cancelAnimationFrame(rebuildFrame);
+      window.clearTimeout(settleTimer);
       observer.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerMove);

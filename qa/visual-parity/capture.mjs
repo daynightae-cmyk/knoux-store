@@ -8,7 +8,7 @@ import { inspectBuild, startOwnedServer, stopOwnedServer } from '../../scripts/c
 
 const root = process.cwd();
 const git = process.platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git';
-const anonymousEndpoints = new Set(['/api/build/ai/models','/api/build/ai/providers','/api/build/bridge/status','/api/build/context','/api/build/environment','/api/build/git','/api/build/integrations','/api/build/project','/api/build/provider-os','/api/build/verify','/api/wordpress/operations']);
+const anonymousEndpoints = new Set(['/api/build/ai/models','/api/build/ai/providers','/api/build/bridge/status','/api/build/context','/api/build/environment','/api/build/git','/api/build/integrations','/api/build/project','/api/build/provider-os','/api/wordpress/operations']);
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);
 const value = name => {
@@ -178,7 +178,7 @@ try {
           await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
           await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
           if (state === 'catalog') {
-            const openCatalog = page.getByRole('button', { name: 'Add Provider', exact: true }).first();
+            const openCatalog = page.getByRole('button', { name: 'Open the provider catalog' });
             await openCatalog.waitFor({ state: 'visible', timeout: 10000 });
             await openCatalog.click();
             await page.locator('[data-provider-view="catalog"]').waitFor({ state: 'visible', timeout: 10000 });
