@@ -146,13 +146,6 @@ export async function syncCatalogue(providers: CatalogProvider[] = curatedProvid
   }
 }
 
-export async function latestScanRun() {
-  const client = admin();
-  const result = await client.from('knoux_free_ai_scan_runs').select('id,source,status,started_at,finished_at,provider_count,offer_count,evidence_count,error').order('started_at', { ascending: false }).limit(1).maybeSingle();
-  if (result.error) throw new FreeUniverseStorageError('BLOCKED', result.error.message);
-  return result.data;
-}
-
 /**
  * A trial is activated only for a real offer whose terms actually derive an
  * expiry from activation. Writing an activation row for a fixed-date or
