@@ -34,11 +34,5 @@ export async function issueDocument(model: DocumentModel, size: PaperSize = 'a4'
   return { filename, bytes: blob.size, pages: pdf.getNumberOfPages() };
 }
 
-/** Used by the hub to show the exact page count claim it can stand behind. */
-export function documentSummary(model: DocumentModel): string {
-  const lines = model.table?.lines.length ?? 0;
-  return lines > 0 ? `${lines} line${lines === 1 ? '' : 's'} · 2 pages` : '2 pages';
-}
-
 export type { DocumentModel, DocumentKind, PaperSize } from './types';
 export { buildCatalog, buildInvoice, buildPageRecord, buildReceipt, buildStatement, type PageFacts } from './builders';

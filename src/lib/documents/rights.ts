@@ -86,16 +86,6 @@ export function noteFor(item: string): string | null {
   return null;
 }
 
-/** Every clause the order needs, deduplicated, for a compact summary. */
-export function serviceRights(items: readonly string[]): readonly string[] {
-  const found: string[] = [];
-  for (const item of items) {
-    const note = noteFor(item);
-    if (note && !found.includes(note)) found.push(note);
-  }
-  return found;
-}
-
 export const invoiceAppendix: Build = ({ reference, date, total, items }) => {
   const sections: DocSection[] = [
     {
