@@ -343,7 +343,12 @@ export function DocumentCenter() {
           </svg>
           {order ? <span className={styles.fabDot} aria-hidden="true" /> : null}
         </button>
-        <span className={styles.label}>Documents</span>
+        {/* The visible word is a hover hint for sighted users; the button's
+            aria-label is the accessible name. Keeping the duplicate text out of
+            the accessibility tree also keeps axe's best-practice `region` rule
+            satisfied: this floating control sits outside the page landmarks by
+            design, and a bare text node outside a landmark is flagged. */}
+        <span className={styles.label} aria-hidden="true">Documents</span>
       </div>
 
       {open ? (
