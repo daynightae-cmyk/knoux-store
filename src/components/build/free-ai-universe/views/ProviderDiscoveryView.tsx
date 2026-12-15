@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
 import { Breadcrumb, ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
-import { OFFER_CLASS_META, strongestConfidence } from '@/lib/free-ai-universe/classify';
+import { OFFER_CLASS_META, strongestConfidence, weakestVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOfferClass, UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
 type DetailTab = 'overview' | 'models' | 'plan' | 'guide' | 'stats';
@@ -15,10 +15,6 @@ const DETAIL_TABS: ReadonlyArray<readonly [DetailTab, string]> = [
   ['guide', 'Setup guide'],
   ['stats', 'Statistics'],
 ];
-
-function yesNo(value: boolean): string {
-  return value ? 'Yes' : 'No';
-}
 
 function triState(value: boolean | null): string {
   if (value == null) return 'Unknown';
@@ -34,11 +30,25 @@ function humanise(value: string): string {
   return value.replace(/_/g, ' ').toLowerCase();
 }
 
+/**
+ * Aggregate a tri-state fact across a provider's offers.
+ *
+ * "Yes" needs one offer that states yes; "No" needs every offer to state no;
+ * anything else is not stated. Treating null as "No" is the exact substitution
+ * the catalogue must not make.
+ */
+function aggregateTriState(offers: readonly { apiIncluded: boolean | null }[], key: 'apiIncluded'): 'Yes' | 'No' | 'Not stated' {
+  if (offers.some((offer) => offer[key] === true)) return 'Yes';
+  if (offers.length > 0 && offers.every((offer) => offer[key] === false)) return 'No';
+  return 'Not stated';
+}
+
 function ProviderCard({ provider, selected, onSelect }: Readonly<{ provider: CatalogProvider; selected: boolean; onSelect: (id: string) => void }>) {
   const primary = provider.offers.find((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN') ?? provider.offers[0];
   const offerCount = `${provider.offers.length} offer${provider.offers.length === 1 ? '' : 's'}`;
-  const apiLabel = provider.offers.some((offer) => offer.apiIncluded === true) ? 'API available' : 'No API';
-  const connectionLabel = provider.registeredAdapter ? 'Registered adapter' : 'Catalog only';
+  const apiState = aggregateTriState(provider.offers, 'apiIncluded');
+  const apiLabel = apiState === 'Yes' ? 'API available' : apiState === 'No' ? 'No API' : 'API not stated';
+  const connectionLabel = provider.registeredAdapter ? 'Registered adapter' : 'Not in the canonical registry';
   return <article className={selected ? styles.providerCardSelected : styles.providerCard}>
     <div className={styles.providerCardTop}>
       <OrbitMark size={40} />
@@ -53,7 +63,7 @@ function ProviderCard({ provider, selected, onSelect }: Readonly<{ provider: Cat
       <li>Confidence {strongestConfidence(provider.offers).toLowerCase()}</li>
     </ul>
     <div className={styles.providerCardFoot}>
-      {primary?.evidence[0] ? <VerificationChip status={primary.evidence[0].status} /> : null}
+      {primary?.evidence.length ? <VerificationChip status={weakestVerification(primary.evidence.map((record) => record.status))} /> : null}
       <button type="button" className={styles.cardAction} aria-pressed={selected} onClick={() => onSelect(provider.id)}>{selected ? 'Selected' : 'Details'} →</button>
     </div>
   </article>;
@@ -61,7 +71,7 @@ function ProviderCard({ provider, selected, onSelect }: Readonly<{ provider: Cat
 
 function PlanPanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
   return <>{provider.offers.map((offer) => <div key={offer.id} className={styles.offerBlock}>
-    <ChipRow><OfferChip classification={offer.classification} />{offer.evidence[0] ? <VerificationChip status={offer.evidence[0].status} /> : null}</ChipRow>
+    <ChipRow><OfferChip classification={offer.classification} />{offer.evidence.length ? <VerificationChip status={weakestVerification(offer.evidence.map((record) => record.status))} /> : null}</ChipRow>
     <p>{offer.summary}</p>
     <dl className={styles.factList}>
       <dt>Access scope</dt><dd>{humanise(offer.accessScope)}</dd>
@@ -86,11 +96,10 @@ function GuidePanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
 }
 
 function StatsPanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
-  const apiIncluded = provider.offers.some((offer) => offer.apiIncluded === true);
   const sources = provider.offers.reduce((sum, offer) => sum + offer.evidence.length, 0);
   return <dl className={styles.factList}>
     <dt>Offers</dt><dd>{provider.offers.length}</dd>
-    <dt>API included</dt><dd>{yesNo(apiIncluded)}</dd>
+    <dt>API included</dt><dd>{aggregateTriState(provider.offers, 'apiIncluded')}</dd>
     <dt>Headquarters</dt><dd>{provider.geo[0]?.label ?? 'Not recorded'}</dd>
     <dt>Sources</dt><dd>{sources}</dd>
   </dl>;
@@ -139,11 +148,11 @@ export function ProviderDiscoveryView({ snapshot, providers, query, setQuery, of
       <div>
         <Breadcrumb trail={['Free AI Universe', 'Provider Discovery']} />
         <h1 className={styles.viewTitle}>KNOUX <span>Provider Discovery</span></h1>
-        <p className={styles.viewSubtitle}>Discover every provider with an evidenced free path, official onboarding and a real connection workflow.</p>
+        <p className={styles.viewSubtitle}>Discover providers with a confirmed free path where one is verified, and see every claim&apos;s review state where it is not.</p>
       </div>
       <div className={styles.statRowCompact}>
         <StatTile label="Providers" value={snapshot.metrics.providers} accent />
-        <StatTile label="Evidenced free" value={snapshot.metrics.knownFreeProviders} />
+        <StatTile label="Confirmed free" value={snapshot.metrics.knownFreeProviders} />
         <StatTile label="Offers" value={snapshot.metrics.offers} />
       </div>
     </header>

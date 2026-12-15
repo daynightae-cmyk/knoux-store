@@ -39,7 +39,7 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
       <div>
         <Breadcrumb trail={['Free AI Universe', 'AI Models']} />
         <h1 className={styles.viewTitle}>KNOUX <span>AI Model Explorer</span></h1>
-        <p className={styles.viewSubtitle}>Cross-provider models from the canonical KNOUX registry, joined with evidenced free-access classification.</p>
+        <p className={styles.viewSubtitle}>Cross-provider models from the canonical KNOUX registry, joined with each model&apos;s own free flag and the provider&apos;s confirmed free plan.</p>
       </div>
       <div className={styles.statRowCompact}>
         <StatTile label="Canonical models" value={total} accent />
@@ -82,7 +82,13 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
           return <article key={key} className={selected ? styles.modelCardSelected : styles.modelCard}>
             <div className={styles.modelCardHead}><OrbitMark size={36} /><div><h3>{model.displayName}</h3><p>{model.providerId} · {model.modelId}</p></div></div>
             <p className={styles.cardTagline}>{lifecycleLabel(model.lifecycle)} · discovery {model.rowSource}</p>
-            <ChipRow>{freeClass ? <OfferChip classification={freeClass} /> : <OfferChip classification="UNKNOWN" />}</ChipRow>
+            <ChipRow>
+              {/* The card states this MODEL's registry flag. The provider's plan
+                  is shown separately; it is not evidence that every model on the
+                  provider is free (WP-C11). */}
+              <span className={styles.detailNote}>Model eligibility: {freeFlagLabel(model.catalog?.free)}</span>
+              {freeClass ? <span className={styles.detailNote}>Provider plan: <OfferChip classification={freeClass} /></span> : null}
+            </ChipRow>
             <dl className={styles.factList}>
               <dt>Context</dt><dd>{model.contextWindow == null ? 'Unknown' : model.contextWindow.toLocaleString()}</dd>
               <dt>Model free flag</dt><dd>{freeFlagLabel(model.catalog?.free)}</dd>

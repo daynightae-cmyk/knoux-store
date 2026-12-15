@@ -7,6 +7,7 @@ import { codeOnly, root } from './helpers.mjs';
 
 const {
   effectiveClassification, weakestVerification, offerConfidence, trialExpiry, trialDaysRemaining, isFreeClaim, normalizeRegion,
+  isConfirmedFree, hasFreeClaim, offerVerification,
 } = await loadTypeScript('../src/lib/free-ai-universe/classify.ts');
 const { buildUniverse, filterProviders, providerDetail, isPositiveFree } = await loadTypeScript('../src/lib/free-ai-universe/service.ts');
 const { curatedProviders } = await loadTypeScript('../src/lib/free-ai-universe/catalog.ts');
@@ -40,6 +41,46 @@ test('weakest verification dominates the combined evidence set', () => {
   assert.equal(weakestVerification(['VERIFIED', 'CURATED_REVIEW_REQUIRED']), 'CURATED_REVIEW_REQUIRED');
   assert.equal(weakestVerification(['VERIFIED']), 'VERIFIED');
   assert.equal(weakestVerification([]), 'UNVERIFIED');
+});
+
+test('a claim under review is displayed but never counted as confirmed free', () => {
+  const curated = offer({ evidence: evidence('CURATED_REVIEW_REQUIRED') });
+  const stale = offer({ evidence: evidence('STALE') });
+  const verified = offer({ evidence: evidence('VERIFIED') });
+
+  assert.equal(offerVerification(curated), 'CURATED_REVIEW_REQUIRED');
+  assert.equal(effectiveClassification(curated), 'FREE_TIER', 'the class still names a real claim');
+  assert.equal(hasFreeClaim(curated), true);
+  assert.equal(isConfirmedFree(curated), false);
+  assert.equal(isPositiveFree(curated), false, 'a review-required offer is not counted as free');
+
+  assert.equal(hasFreeClaim(stale), true);
+  assert.equal(isConfirmedFree(stale), false);
+  assert.equal(isPositiveFree(stale), false, 'a stale offer is not counted as free');
+
+  assert.equal(isConfirmedFree(verified), true);
+  assert.equal(isPositiveFree(verified), true);
+
+  // Two sources only confirm the offer when BOTH are verified.
+  assert.equal(isConfirmedFree(offer({ evidence: [...evidence('VERIFIED'), { ...evidence('STALE')[0], id: 'e2' }] })), false);
+});
+
+test('unstated plan facts stay null instead of inheriting a friendly default', () => {
+  const gemini = curatedProviders.find((provider) => provider.id === 'gemini');
+  assert.equal(gemini.offers[0].apiIncluded, null);
+  assert.equal(gemini.offers[0].cardRequired, null);
+  assert.equal(gemini.offers[0].billingActivationRequired, null);
+});
+
+test('adapter registration is read from the canonical registry, not the catalogue flag', () => {
+  const withoutRegistry = buildUniverse({ generatedAt: '2026-12-13T00:00:00.000Z' });
+  assert.ok(withoutRegistry.providers.every((provider) => provider.registeredAdapter === false), 'no registry list means not proven');
+
+  const withRegistry = buildUniverse({ adapterIds: ['openai', 'groq'], generatedAt: '2026-12-13T00:00:00.000Z' });
+  assert.equal(withRegistry.providers.find((provider) => provider.id === 'openai')?.registeredAdapter, true);
+  assert.equal(withRegistry.providers.find((provider) => provider.id === 'groq')?.registeredAdapter, true);
+  const together = withRegistry.providers.find((provider) => provider.id === 'together');
+  if (together) assert.equal(together.registeredAdapter, false);
 });
 
 test('offer confidence is the strongest captured confidence', () => {
@@ -107,7 +148,7 @@ test('buildUniverse derives metrics from the same records it returns', () => {
   assert.equal(snapshot.source, 'CURATED_CATALOG');
   assert.equal(snapshot.metrics.providers, snapshot.providers.length);
   assert.equal(snapshot.metrics.offers, snapshot.providers.reduce((sum, provider) => sum + provider.offers.length, 0));
-  const freeProviderIds = new Set(snapshot.providers.filter((provider) => provider.offers.some((entry) => isPositiveFree(entry.classification))).map((provider) => provider.id));
+  const freeProviderIds = new Set(snapshot.providers.filter((provider) => provider.offers.some((entry) => isPositiveFree(entry))).map((provider) => provider.id));
   assert.equal(snapshot.metrics.knownFreeProviders, freeProviderIds.size);
   // Every region in the rollup maps to at least one provider.
   for (const row of snapshot.regionRollup) assert.ok(row.providers >= 1, `region ${row.region} has no provider`);

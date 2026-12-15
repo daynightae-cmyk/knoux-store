@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
 import { UniverseWorldMap, type MapMarker } from '../UniverseWorldMap';
 import { ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
+import { weakestVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
 
 export type OverviewFilters = {
@@ -37,15 +38,15 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
       <div className={styles.heroCopy}>
         <p className={styles.heroEyebrow}>KNOUX <span>FREE AI UNIVERSE</span></p>
         <h1>Discover · Connect · <em>Explore the world of free AI</em></h1>
-        <p className={styles.heroSub}>Genuinely free providers, free hosted models, trials, credits and self-hosted runtimes — every claim verified from a real source.</p>
+        <p className={styles.heroSub}>Free providers, hosted models, trials, credits and self-hosted runtimes — every claim cites an official source, and its verification state is shown rather than assumed.</p>
       </div>
       <div className={styles.heroMark} aria-hidden="true"><OrbitMark size={120} /></div>
     </header>
     <div className={styles.statRow}>
       <StatTile label="Curated providers" value={snapshot.metrics.providers} hint="in the source-backed catalogue" accent />
-      <StatTile label="Evidenced free providers" value={snapshot.metrics.knownFreeProviders} hint="positive claim + source" />
+      <StatTile label="Confirmed free providers" value={snapshot.metrics.knownFreeProviders} hint="weakest evidence VERIFIED" />
       <StatTile label="Classified offers" value={snapshot.metrics.offers} hint="free-access records" />
-      <StatTile label="Review required" value={snapshot.metrics.reviewRequired} hint="not independently re-verified" />
+      <StatTile label="Offers awaiting review" value={snapshot.metrics.reviewRequired} hint="curated or stale, not confirmed" />
       <StatTile label="Last evidence check" value={latestCheck ?? '—'} hint="latest captured source date" />
       <StatTile label="Regions observed" value={snapshot.metrics.regions} hint="headquarters facts only" />
     </div>
@@ -81,7 +82,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
       </div>
 
       <section className={styles.mapCard} aria-labelledby="map-heading">
-        <div className={styles.cardHead}><div><p>Verified headquarters facts</p><h2 id="map-heading">Provider map</h2></div><span>{markers.length} markers · {snapshot.metrics.regions} regions</span></div>
+        <div className={styles.cardHead}><div><p>Headquarters facts (curated)</p><h2 id="map-heading">Provider map</h2></div><span>{markers.length} markers · {snapshot.metrics.regions} regions</span></div>
         <UniverseWorldMap markers={markers} selectedId={selected?.id ?? null} onSelect={onSelect} />
       </section>
 
@@ -93,12 +94,12 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
             <ChipRow>{selected.offers.map((offer) => <OfferChip key={offer.id} classification={offer.classification} />)}</ChipRow>
             <div className={styles.regionStats}>
               <div><span>Providers here</span><strong>{selectedRegion?.providers ?? 1}</strong></div>
-              <div><span>Free offers</span><strong>{selected.offers.filter((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN').length}</strong></div>
+              <div><span>Free-plan claims</span><strong>{selected.offers.filter((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN').length}</strong></div>
               <div><span>Model records</span><strong>{snapshot.models.filter((model) => model.providerId === selected.id).length}</strong></div>
               <div><span>Verification</span><strong>{verificationLabel(regionFact)}</strong></div>
               
             </div>
-            <p className={styles.detailNote}>A headquarters marker is not an inference location. Only facts with a source are shown.</p>
+            <p className={styles.detailNote}>A headquarters marker is not an inference location. Only facts with a source are shown, and a fact that still needs review says so.</p>
             <Link className={styles.primaryAction} href={`/build/free-ai-universe?provider=${selected.id}`}>Explore provider →</Link>
           </> : <div className={styles.empty}>Select a marker or region to inspect its evidenced facts.</div>}
         </section>
@@ -133,10 +134,10 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
             {primary ? <OfferChip classification={primary.classification} /> : null}
             <ul className={styles.miniFacts}>
               <li>{provider.offers.length} offer record{provider.offers.length === 1 ? '' : 's'}</li>
-              <li>{provider.offers.some((offer) => offer.apiIncluded === true) ? 'API available' : 'No API'}</li>
-              <li>{provider.registeredAdapter ? 'Registered adapter' : 'Catalog only'}</li>
+              <li>{provider.offers.some((offer) => offer.apiIncluded === true) ? 'API available' : provider.offers.every((offer) => offer.apiIncluded === false) ? 'No API' : 'API not stated'}</li>
+              <li>{provider.registeredAdapter ? 'Registered adapter' : 'Not in the canonical registry'}</li>
             </ul>
-            <div className={styles.providerCardFoot}>{primary?.evidence[0] ? <VerificationChip status={primary.evidence[0].status} /> : null}<button type="button" className={styles.cardAction} onClick={() => onSelect(provider.id)}>Connect →</button></div>
+            <div className={styles.providerCardFoot}>{primary?.evidence.length ? <VerificationChip status={weakestVerification(primary.evidence.map((record) => record.status))} /> : null}<button type="button" className={styles.cardAction} onClick={() => onSelect(provider.id)}>Connect →</button></div>
           </article>;
         })}
       </div>
@@ -146,7 +147,12 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
 
 function verificationLabel(fact: CatalogProvider['geo'][number] | undefined): string {
   if (!fact) return '—';
-  return fact.verification === 'UNVERIFIED' ? 'Unverified' : 'Recorded';
+  switch (fact.verification) {
+    case 'VERIFIED': return 'Verified';
+    case 'CURATED_REVIEW_REQUIRED': return 'Review required';
+    case 'STALE': return 'Stale';
+    default: return 'Unverified';
+  }
 }
 
 const VERIFICATION_LABEL: Record<VerificationState, string> = { VERIFIED: 'verified source', CURATED_REVIEW_REQUIRED: 'source (review required)', STALE: 'stale source', UNVERIFIED: 'unverified' };

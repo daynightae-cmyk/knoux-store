@@ -42,10 +42,14 @@ export function isFreeClaim(classification: FreeOfferClass): boolean {
 }
 
 /**
- * Whether an offer is allowed to appear as confirmed free.
+ * Whether an offer may be shown with a free class at all.
  *
- * The rule the product must never break: a positive free classification without
- * at least one evidence source is downgraded to UNKNOWN rather than shown.
+ * This is the display downgrade, and it is deliberately the weakest rule: an
+ * offer with no source, or with a source that is explicitly UNVERIFIED, is not
+ * shown as free. A CURATED_REVIEW_REQUIRED or STALE source still names a real
+ * claim, and the class stays visible next to its verification chip — but it is
+ * NOT confirmed, which is what `isConfirmedFree` answers and what every count
+ * and metric must use.
  */
 export function effectiveClassification(offer: FreeOffer): FreeOfferClass {
   if (!isFreeClaim(offer.classification)) return offer.classification;
@@ -53,6 +57,34 @@ export function effectiveClassification(offer: FreeOffer): FreeOfferClass {
   const weakest = weakestVerification(offer.evidence.map((record) => record.status));
   if (weakest === 'UNVERIFIED') return 'UNKNOWN';
   return offer.classification;
+}
+
+/** The weakest verification state the offer's own evidence supports. */
+export function offerVerification(offer: FreeOffer): VerificationState {
+  return weakestVerification(offer.evidence.map((record) => record.status));
+}
+
+/**
+ * Whether an offer is CONFIRMED free.
+ *
+ * A positive class backed only by CURATED_REVIEW_REQUIRED or STALE evidence is
+ * a claim awaiting review, not a confirmed fact. Counting it as free is how
+ * "cited" silently becomes "verified" without anyone re-checking the source —
+ * the exact substitution this catalogue must not make.
+ */
+export function isConfirmedFree(offer: FreeOffer): boolean {
+  return isFreeClaim(offer.classification) && offerVerification(offer) === 'VERIFIED';
+}
+
+/**
+ * Whether the offer carries a positive free claim at all, verified or not.
+ *
+ * This is what a view may select and display, as long as the verification chip
+ * travels with it. It is never the predicate behind a "confirmed"/"known"
+ * count.
+ */
+export function hasFreeClaim(offer: FreeOffer): boolean {
+  return isFreeClaim(offer.classification) && offer.evidence.length > 0 && effectiveClassification(offer) !== 'UNKNOWN';
 }
 
 const VERIFICATION_ORDER: VerificationState[] = ['UNVERIFIED', 'STALE', 'CURATED_REVIEW_REQUIRED', 'VERIFIED'];

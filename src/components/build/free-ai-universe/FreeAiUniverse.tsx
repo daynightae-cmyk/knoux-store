@@ -70,7 +70,7 @@ export function FreeAiUniverse() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   const { snapshot, models, providerOs, loading, error } = useUniverseCatalogue(reloadKey);
-  const { trialActivations, setTrialActivations, notifications, markRead } = useOwnerState(reloadKey);
+  const { trialActivations, setTrialActivations, notifications, ownerStatus, markRead } = useOwnerState(reloadKey);
 
   const retry = useCallback(() => setReloadKey((value) => value + 1), []);
 
@@ -119,7 +119,7 @@ export function FreeAiUniverse() {
     setNotificationsOpen(opening);
     if (!opening || unread === 0) return;
     // A failed read receipt is not worth a banner; the badge simply stays.
-    void markRead().catch(() => undefined);
+    void markRead();
   }, [notificationsOpen, unread, markRead]);
 
   const connections = useMemo(() => {
@@ -158,7 +158,7 @@ export function FreeAiUniverse() {
   const selectProvider = useCallback((id: string) => setSelectedProvider(id), []);
 
   const brandContext = snapshot
-    ? `${snapshot.metrics.providers} providers · ${snapshot.metrics.knownFreeProviders} with evidenced free access`
+    ? `${snapshot.metrics.providers} providers · ${snapshot.metrics.knownFreeProviders} with confirmed free access`
     : 'Loading catalogue';
 
   // One element per tab, built only when the catalogue is renderable. React
@@ -185,7 +185,15 @@ export function FreeAiUniverse() {
     {notificationsOpen ? <section id="universe-notifications" className={styles.card} aria-label="Universe notifications">
       <header className={styles.cardHead}><div><p>Owner-scoped</p><h3>Notifications</h3></div><span>{notifications.length} recorded</span></header>
       {notifications.length === 0
-        ? <p className={styles.detailNote}>No notification has been recorded for this account. Sync the catalogue as a signed-in owner to receive one.</p>
+        ? <p className={styles.detailNote}>
+          {ownerStatus === 'signed-out'
+            ? 'Sign in to read the notifications recorded for your account. Signed out is not an empty inbox.'
+            : ownerStatus === 'unavailable'
+              ? 'Notifications could not be read right now. This is an outage, not an empty inbox.'
+              : ownerStatus === 'loading'
+                ? 'Reading the notifications recorded for this account.'
+                : 'No notification has been recorded for this account yet.'}
+        </p>
         : <ul className={styles.activityList}>{notifications.map((row) => <li key={row.id}>
           <div><strong>{row.subject}</strong><span>{row.body}</span><small>{row.createdAt.slice(0, 10)} · {row.event}</small></div>
         </li>)}</ul>}
