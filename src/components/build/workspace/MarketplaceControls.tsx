@@ -99,13 +99,13 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
 
   // Skill selection handler
   const handleSkillSelect = useCallback((skill: MarketProductSummary) => {
-    dispatch({ type: 'marketplace/skill/select', skillId: skill.id, skillName: skill.name, version: skill.latest_version });
+    dispatch({ type: 'marketplace/skill/select', skillId: skill.id, version: skill.latest_version });
     toast.success(`Skill "${skill.name}" attached`);
   }, [dispatch]);
 
   // Agent selection handler
   const handleAgentSelect = useCallback((agent: AgentDescriptor) => {
-    dispatch({ type: 'ai/agent/select', agentId: agent.id, agentName: agent.display_name, version: agent.version });
+    dispatch({ type: 'ai/agent/select', agentId: agent.id, version: agent.version });
     toast.success(`Agent "${agent.display_name}" selected`);
   }, [dispatch]);
 
