@@ -120,8 +120,8 @@ test('the live dashboard endpoint is authenticated and exposes only a ledger fin
 
 test('Proof Lab is the thirteenth destination and its sub-routes stay active', () => {
   const shell = read('src/components/build/dev/DevWorkspaceShell.tsx');
-  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: '\/build\/proof-lab'[\s\S]*?code: '13'/);
-  assert.match(shell, /label: 'Settings'[\s\S]*?href: '\/build\/settings'[\s\S]*?code: '14'/);
+  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '13'/);
+  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '14'/);
   assert.match(shell, /export function isDestinationActive/);
   assert.match(shell, /pathname\.startsWith\('\/build\/proof-lab\/'\)/);
   assert.match(shell, /isDestinationActive\(pathname, item\.href\)/);
