@@ -57,17 +57,17 @@ These are owner-mandated acceptance rules for every KNOUX Store screen, every ag
 ### Mandatory instruction for every future screen prompt
 Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
 
-## Shared Base execution — owner override 2026-12-14
+## Shared Base execution — owner override 2026-12-15
 
 - Canonical working root: K:\Knoux Projects\KNOuX Store\Base
-- Continue on the branch already checked out in Base. At this update it is feat/engineering-golden-redesign.
+- Continue on the branch already checked out in Base. At this update it is integration/studio-v2-base (HEAD 2548485).
 - Base is the shared execution state for Build, Market, Proof Lab and Free AI Universe. Agents are authorized to inspect, edit, build, test, and preview directly in Base.
 - Do not create a separate Free AI Universe worktree, clone, branch, Qwen Work project, or detached task as a prerequisite. Continue in the existing KNOuX Store project/task.
 - Multiple agents may collaborate in the same Base checkout and branch. Delegate design, UI, backend, data, APIs, tests and visual QA as appropriate. Coordinate file ownership to avoid simultaneous conflicting writes; integrate continuously in the same tree. No mandatory single-agent rule and no forced backend/UI separation.
 - PRs #205, #207, #208, #209 and #210 are merged. Free AI Universe source is already integrated through #207 and visual follow-up #210. Do not copy an older isolated implementation over newer Base source.
 - Keep the old .worktrees/free-ai-universe-isolated checkout, branch and evidence as preserved historical material until every unique item has been compared and retained. Do not delete it as cleanup.
 - Use normal task permissions required for file edits, commands, dependency installation when justified, builds, tests, screenshots and Git. If a specific operation is blocked by host permissions, request that specific permission and continue; do not move work to an isolated folder as a workaround.
-- Preview: inspect active listeners first and use a free port. Never stop another project's process to free a port. Port 3000 was verified as YaRasoolAllah and must remain untouched. Base Preview was started on port 3411 for this session.
+- Preview: inspect active listeners first and use a free port. Never stop another project's process to free a port. Port 3000 was verified as YaRasoolAllah and must remain untouched. Base Preview was started on port 3411 for prior session; verify current port before starting.
 - Dependencies may be installed or updated when justified after checking Node compatibility, package.json, lockfile and disk space. Keep dependency manifests consistent.
 - Preserve all modified/untracked work, references, evidence, stashes, branches and active worktrees. Never use git reset --hard, git clean, stash-drop or force-push as shortcuts. Never delete unique work or evidence without verification.
 - Keep security and factual integrity: do not expose secrets, copy private keys between projects, invent provider/free-plan facts, fake API success or claim a PASS without evidence.

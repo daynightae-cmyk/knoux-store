@@ -26,7 +26,7 @@ import { PluginIntelligence } from './journeys/PluginIntelligence';
 import { JOURNEYS, type StudioJourney } from './WordPressJourneys';
 import styles from './WordPressStudio.module.css';
 
-export { STUDIO_JOURNEY_COUNT } from './WordPressJourneys';
+
 export type { StudioJourney } from './WordPressJourneys';
 
 /**
