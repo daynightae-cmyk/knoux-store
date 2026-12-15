@@ -1,0 +1,92 @@
+[
+  {
+    "viewport": "1448x1086",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\1448x1086"
+  },
+  {
+    "viewport": "1670x941",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\1670x941"
+  },
+  {
+    "viewport": "1440x900",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\1440x900"
+  },
+  {
+    "viewport": "1366x768",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\1366x768"
+  },
+  {
+    "viewport": "1280x800",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\1280x800"
+  },
+  {
+    "viewport": "1024x768",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\1024x768"
+  },
+  {
+    "viewport": "768x1024",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\768x1024"
+  },
+  {
+    "viewport": "390x844",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\390x844"
+  },
+  {
+    "viewport": "360x800",
+    "httpStatus": 200,
+    "overflowX": 0,
+    "overflowY": 0,
+    "consoleErrors": 5,
+    "failedRequests": 0,
+    "badResponses": 5,
+    "path": "K:\\Knoux Projects\\KNOuX Store\\Base\\qa\\visual-parity\\router02-before-before-2026-12-14T17-23-17.053Z\\360x800"
+  }
+]

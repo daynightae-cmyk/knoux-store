@@ -1,0 +1,11 @@
+﻿import { chromium } from '@playwright/test';
+const browser = await chromium.launch({headless:true});
+const page = await browser.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1});
+page.on('console', msg => { if(msg.type()==='error') console.log('CONSOLE_ERROR:',msg.text()); });
+page.on('pageerror', err => console.log('PAGE_ERROR:',err.message));
+const response = await page.goto('http://127.0.0.1:3400/build#workspace',{waitUntil:'networkidle',timeout:60000});
+await page.screenshot({path:'qa/visual-parity/knoux-overnight-20261213/build-workspace.png',fullPage:true});
+console.log('STATUS',response?.status(),'TITLE',await page.title(),'URL',page.url());
+console.log('BODY_TEXT',(await page.locator('body').innerText()).slice(0,4500));
+console.log('SCREENSHOT','qa/visual-parity/knoux-overnight-20261213/build-workspace.png');
+await browser.close();

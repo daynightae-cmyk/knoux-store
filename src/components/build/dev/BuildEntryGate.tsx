@@ -1,6 +1,5 @@
 'use client';
 
-import { cueAtmosphere } from './living-atmosphere';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { QUICK_INTENTS } from './quick-intents';
@@ -18,9 +17,12 @@ import { QUICK_INTENTS } from './quick-intents';
  */
 
 const STORAGE_KEY = 'knoux-dev-entry-intent';
-const REPLAY_PARAM = 'intro';
+// Replaying the gate is its own switch (`?gate=1`). `?intro=1` selects the
+// cinematic HeroBuild hub and must stay interactive, so it cannot also open a
+// modal that makes the hub inert.
+const REPLAY_PARAM = 'gate';
 
-export function BuildEntryGate() {
+export function BuildEntryGate({ onEnter }: { onEnter: () => void }) {
   const { dispatch } = useBuildWorkspace();
   const [phase, setPhase] = useState<'closed' | 'open' | 'leaving'>('closed');
   const [value, setValue] = useState('');
@@ -62,7 +64,7 @@ export function BuildEntryGate() {
     }
 
     // The landing composer collects intent directly; the staged gate remains
-    // reachable through ?intro=1 / replayEntryGate().
+    // reachable through ?gate=1 / replayEntryGate().
   }, [dispatch, openGate]);
 
   // The field only accepts pointer and keyboard input once the reveal has run.
@@ -118,10 +120,10 @@ export function BuildEntryGate() {
       // opening Build never pays for the catalogue before it is needed.
       const { compileBuildIntent } = await import('@/lib/build/intent');
       dispatch({ type: 'intent/compiled', intent: compileBuildIntent(intent) });
-      cueAtmosphere('wake');
+      onEnter();
       setPhase('leaving');
     },
-    [dispatch]
+    [dispatch, onEnter]
   );
 
   const onSubmit = useCallback(

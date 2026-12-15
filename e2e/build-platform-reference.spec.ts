@@ -87,20 +87,22 @@ test.describe('One Platform reference fidelity', () => {
       await expect(control).toBeVisible();
       await create.scrollIntoViewIfNeeded();
       await expect(create).toBeVisible();
-      const geometry = await page.evaluate(() => {
+      const createBounds = await create.boundingBox();
+      if (!createBounds) throw new Error('Create New Application link has no layout box');
+      const geometry = await page.evaluate((createRect) => {
         const get = (selector: string) => {
           const rect = document.querySelector(selector)!.getBoundingClientRect();
           return { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, height: rect.height };
         };
         return {
           scene: get('[data-scene="one-platform"]'),
-          create: get('a[href="/build#workspace"]'),
+          create: { top: createRect.y + window.scrollY, bottom: createRect.y + createRect.height + window.scrollY, height: createRect.height },
           status: get('[data-build-status-bar]'),
           scrollHeight: document.documentElement.scrollHeight,
           viewportHeight: window.innerHeight,
           horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
-      });
+      }, createBounds);
       expect(geometry.create.height).toBeGreaterThan(0);
       expect(geometry.status.top).toBeGreaterThanOrEqual(geometry.create.bottom - 1);
       expect(geometry.scene.bottom).toBeGreaterThanOrEqual(geometry.status.bottom - 1);
@@ -112,7 +114,7 @@ test.describe('One Platform reference fidelity', () => {
       await expect(status).toBeVisible();
       if (viewport.width === 1280) {
         await create.click();
-        await expect(page).toHaveURL(/\/build#workspace$/);
+        await expect(page).toHaveURL(/\/build$/);
       }
     }
   });
@@ -120,18 +122,18 @@ test.describe('One Platform reference fidelity', () => {
 
 test.describe('Build landing hero', () => {
   test('renders the hero composition with vapor wisps and orbiting rings', async ({ page }) => {
-    await page.goto('/build');
-    const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
+    await page.goto('/build?intro=1');
+    const hub = page.locator('[data-scene="build-hero"]');
     await expect(hub).toBeVisible();
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(hub.locator('h1')).toBeVisible();
 
     // Four destination surfaces exist and link to real routes
-    await expect(page.getByRole('navigation', { name: 'Build destinations' })).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' })).toBeVisible();
-    const destinations = page.getByRole('navigation', { name: 'Build destinations' });
-    await expect(destinations.getByRole('link', { name: 'Providers', exact: true })).toHaveAttribute('href', '/build/providers');
-    await expect(destinations.getByRole('link', { name: 'Models', exact: true })).toHaveAttribute('href', '/build/ai/models');
-    await expect(destinations.getByRole('link', { name: 'Deployments', exact: true })).toHaveAttribute('href', '/build/deployments');
+    const destinations = hub.locator('nav[aria-label="Build destinations"]');
+    await expect(destinations).toBeVisible();
+    await expect(destinations.locator('a')).toHaveCount(5);
+    await expect(destinations.locator('a[data-surface="providers"]')).toHaveAttribute('href', '/build/providers');
+    await expect(destinations.locator('a[data-surface="models"]')).toHaveAttribute('href', '/build/ai/models');
+    await expect(destinations.locator('a[data-surface="deployments"]')).toHaveAttribute('href', '/build/deployments');
 
     // Vapor wisps present
     await expect(page.locator('[data-wisp]').first()).toBeVisible();
@@ -139,8 +141,8 @@ test.describe('Build landing hero', () => {
 
   test('hero is fully static under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/build');
-    const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
+    await page.goto('/build?intro=1');
+    const hub = page.locator('[data-scene="build-hero"]');
     await expect(hub).toBeVisible();
     await expect(page.locator('[data-surface]').first()).toHaveCSS('animation-name', 'none');
     await expect.poll(() => hub.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);

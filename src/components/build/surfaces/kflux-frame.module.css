@@ -1,0 +1,330 @@
+.kflux-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-canvas);
+}
+
+/* Architectural inner border */
+.kflux-inner-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Deep violet atmospheric outer halo */
+.kflux-outer-halo {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(88, 28, 135, 0.15) 0%,
+    rgba(88, 28, 135, 0.05) 50%,
+    transparent 70%
+  );
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(20px);
+  opacity: 0.6;
+}
+
+/* Gold/yellow signal path */
+.kflux-signal-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.4;
+}
+
+.kflux-signal-rect {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Corner anchor nodes */
+.kflux-anchor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--signal-amber);
+  border-radius: 50%;
+  background: var(--surface-canvas);
+  z-index: 3;
+  opacity: 0.7;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.kflux-anchor--tl {
+  top: -6px;
+  left: -6px;
+}
+
+.kflux-anchor--tr {
+  top: -6px;
+  right: -6px;
+}
+
+.kflux-anchor--bl {
+  bottom: -6px;
+  left: -6px;
+}
+
+.kflux-anchor--br {
+  bottom: -6px;
+  right: -6px;
+}
+
+/* Neural connection points */
+.kflux-neural-points {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kflux-neural-point {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--signal-amber);
+  border-radius: 50%;
+  opacity: 0.5;
+  box-shadow: 0 0 4px rgba(251, 191, 36, 0.6);
+}
+
+/* Kinetic Signal Pulse */
+.kflux-pulse-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.kflux-pulse {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, var(--signal-amber) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0;
+  animation: kflux-pulse-travel 4s linear infinite;
+}
+
+@keyframes kflux-pulse-travel {
+  0% {
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  25% {
+    top: 0;
+    left: calc(100% - 20px);
+    opacity: 0.6;
+  }
+  50% {
+    top: calc(100% - 20px);
+    left: calc(100% - 20px);
+    opacity: 0.8;
+  }
+  75% {
+    top: calc(100% - 20px);
+    left: 0;
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+}
+
+/* Inner reflection */
+.kflux-inner-reflection {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Content area */
+.kflux-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* State variations */
+.kflux-frame--idle .kflux-pulse {
+  animation-play-state: paused;
+  opacity: 0;
+}
+
+.kflux-frame--idle .kflux-anchor {
+  opacity: 0.4;
+}
+
+.kflux-frame--idle .kflux-neural-point {
+  opacity: 0.3;
+}
+
+.kflux-frame--validating .kflux-signal-path {
+  opacity: 0.6;
+}
+
+.kflux-frame--validating .kflux-pulse {
+  animation-duration: 3s;
+}
+
+.kflux-frame--routing .kflux-pulse {
+  animation-duration: 2s;
+}
+
+.kflux-frame--generating .kflux-signal-path {
+  opacity: 0.8;
+}
+
+.kflux-frame--generating .kflux-anchor {
+  animation: kflux-anchor-pulse 2s ease-in-out infinite;
+}
+
+.kflux-frame--generating .kflux-neural-point {
+  animation: kflux-neural-flicker 1.5s ease-in-out infinite;
+}
+
+@keyframes kflux-anchor-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+    opacity: 0.7;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.8);
+    opacity: 1;
+  }
+}
+
+@keyframes kflux-neural-flicker {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.kflux-frame--review .kflux-signal-path {
+  opacity: 0.9;
+}
+
+.kflux-frame--review .kflux-anchor {
+  border-color: var(--signal-amber);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+  opacity: 0.9;
+}
+
+.kflux-frame--success .kflux-signal-path {
+  opacity: 1;
+}
+
+.kflux-frame--success .kflux-anchor {
+  border-color: var(--success-main, #10b981);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+  opacity: 1;
+}
+
+.kflux-frame--success .kflux-pulse {
+  animation: kflux-success-pulse 1s ease-out forwards;
+}
+
+@keyframes kflux-success-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+.kflux-frame--error .kflux-signal-path {
+  opacity: 0.3;
+}
+
+.kflux-frame--error .kflux-anchor {
+  border-color: var(--error-main, #ef4444);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.kflux-frame--connected .kflux-anchor {
+  border-color: var(--success-main, #10b981);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  opacity: 0.9;
+}
+
+/* Reduced motion */
+.kflux-frame[data-reduced-motion="true"] .kflux-pulse {
+  display: none;
+}
+
+.kflux-frame[data-reduced-motion="true"] .kflux-anchor,
+.kflux-frame[data-reduced-motion="true"] .kflux-neural-point {
+  animation: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .kflux-frame {
+    min-height: 300px;
+  }
+  
+  .kflux-anchor {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .kflux-neural-point {
+    width: 3px;
+    height: 3px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kflux-frame {
+    min-height: 250px;
+  }
+  
+  .kflux-outer-halo {
+    inset: -20px;
+    filter: blur(10px);
+  }
+}

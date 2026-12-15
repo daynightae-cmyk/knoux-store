@@ -1,0 +1,528 @@
+{
+  "1672x941": {
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "document": {
+      "scrollWidth": 1672,
+      "clientWidth": 1672,
+      "scrollHeight": 941,
+      "clientHeight": 941,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 8,
+      "width": 218,
+      "height": 923,
+      "bottom": 931
+    },
+    "orbitalRing": {
+      "x": 250,
+      "y": 342,
+      "width": 1370,
+      "height": 468,
+      "bottom": 810
+    },
+    "orbitalInspector": {
+      "x": 267,
+      "y": 743,
+      "width": 1336,
+      "height": 54,
+      "bottom": 797
+    },
+    "orbitalNucleus": {
+      "x": 876,
+      "y": 512,
+      "width": 118,
+      "height": 118,
+      "bottom": 630
+    },
+    "routeButton": {
+      "x": 267,
+      "y": 1075,
+      "width": 84,
+      "height": 34,
+      "bottom": 1109
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "1448x1086": {
+    "viewport": {
+      "width": 1448,
+      "height": 1086
+    },
+    "document": {
+      "scrollWidth": 1448,
+      "clientWidth": 1448,
+      "scrollHeight": 1086,
+      "clientHeight": 1086,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 16,
+      "width": 218,
+      "height": 1054,
+      "bottom": 1070
+    },
+    "orbitalRing": {
+      "x": 250,
+      "y": 349,
+      "width": 1146,
+      "height": 468,
+      "bottom": 817
+    },
+    "orbitalInspector": {
+      "x": 265,
+      "y": 750,
+      "width": 1115,
+      "height": 54,
+      "bottom": 804
+    },
+    "orbitalNucleus": {
+      "x": 764,
+      "y": 519,
+      "width": 118,
+      "height": 118,
+      "bottom": 637
+    },
+    "routeButton": {
+      "x": 267,
+      "y": 1081,
+      "width": 84,
+      "height": 34,
+      "bottom": 1115
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "1440x900": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "clientHeight": 900,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 8,
+      "width": 218,
+      "height": 882,
+      "bottom": 890
+    },
+    "orbitalRing": {
+      "x": 250,
+      "y": 341,
+      "width": 1138,
+      "height": 468,
+      "bottom": 809
+    },
+    "orbitalInspector": {
+      "x": 265,
+      "y": 742,
+      "width": 1107,
+      "height": 54,
+      "bottom": 796
+    },
+    "orbitalNucleus": {
+      "x": 760,
+      "y": 511,
+      "width": 118,
+      "height": 118,
+      "bottom": 629
+    },
+    "routeButton": {
+      "x": 267,
+      "y": 1073,
+      "width": 84,
+      "height": 34,
+      "bottom": 1107
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "1366x768": {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "document": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 8,
+      "width": 218,
+      "height": 750,
+      "bottom": 758
+    },
+    "orbitalRing": {
+      "x": 250,
+      "y": 339,
+      "width": 1064,
+      "height": 468,
+      "bottom": 807
+    },
+    "orbitalInspector": {
+      "x": 265,
+      "y": 740,
+      "width": 1035,
+      "height": 54,
+      "bottom": 794
+    },
+    "orbitalNucleus": {
+      "x": 723,
+      "y": 509,
+      "width": 118,
+      "height": 118,
+      "bottom": 627
+    },
+    "routeButton": {
+      "x": 267,
+      "y": 1071,
+      "width": 84,
+      "height": 34,
+      "bottom": 1105
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "1280x800": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "document": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 8,
+      "width": 200,
+      "height": 782,
+      "bottom": 790
+    },
+    "orbitalRing": {
+      "x": 232,
+      "y": 336,
+      "width": 996,
+      "height": 468,
+      "bottom": 804
+    },
+    "orbitalInspector": {
+      "x": 246,
+      "y": 737,
+      "width": 968,
+      "height": 54,
+      "bottom": 791
+    },
+    "orbitalNucleus": {
+      "x": 671,
+      "y": 506,
+      "width": 118,
+      "height": 118,
+      "bottom": 624
+    },
+    "routeButton": {
+      "x": 249,
+      "y": 1068,
+      "width": 84,
+      "height": 34,
+      "bottom": 1102
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "1024x768": {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "document": {
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "orbitalRing": {
+      "x": 28,
+      "y": 470,
+      "width": 968,
+      "height": 501,
+      "bottom": 971
+    },
+    "orbitalInspector": {
+      "x": 42,
+      "y": 786,
+      "width": 940,
+      "height": 172,
+      "bottom": 958
+    },
+    "orbitalNucleus": {
+      "x": 402,
+      "y": 535,
+      "width": 220,
+      "height": 71,
+      "bottom": 606
+    },
+    "routeButton": {
+      "x": 45,
+      "y": 1236,
+      "width": 84,
+      "height": 34,
+      "bottom": 1270
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "768x1024": {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "document": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1024,
+      "clientHeight": 1024,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "orbitalRing": {
+      "x": 28,
+      "y": 464,
+      "width": 712,
+      "height": 554,
+      "bottom": 1017
+    },
+    "orbitalInspector": {
+      "x": 42,
+      "y": 832,
+      "width": 684,
+      "height": 172,
+      "bottom": 1004
+    },
+    "orbitalNucleus": {
+      "x": 274,
+      "y": 528,
+      "width": 220,
+      "height": 70,
+      "bottom": 598
+    },
+    "routeButton": {
+      "x": 45,
+      "y": 1313,
+      "width": 84,
+      "height": 34,
+      "bottom": 1347
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "390x844": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "clientHeight": 844,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "orbitalRing": {
+      "x": 20,
+      "y": 557,
+      "width": 350,
+      "height": 869,
+      "bottom": 1426
+    },
+    "orbitalInspector": {
+      "x": 34,
+      "y": 1167,
+      "width": 322,
+      "height": 246,
+      "bottom": 1413
+    },
+    "orbitalNucleus": {
+      "x": 85,
+      "y": 647,
+      "width": 220,
+      "height": 70,
+      "bottom": 717
+    },
+    "routeButton": {
+      "x": 37,
+      "y": 1784,
+      "width": 84,
+      "height": 34,
+      "bottom": 1818
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "360x800": {
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "document": {
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "orbitalRing": {
+      "x": 20,
+      "y": 557,
+      "width": 320,
+      "height": 886,
+      "bottom": 1444
+    },
+    "orbitalInspector": {
+      "x": 34,
+      "y": 1185,
+      "width": 292,
+      "height": 246,
+      "bottom": 1431
+    },
+    "orbitalNucleus": {
+      "x": 70,
+      "y": 665,
+      "width": 220,
+      "height": 70,
+      "bottom": 735
+    },
+    "routeButton": {
+      "x": 37,
+      "y": 1862,
+      "width": 84,
+      "height": 34,
+      "bottom": 1896
+    },
+    "routeButtonVisible": false,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "1448x1086-routed-decision": {
+    "viewport": {
+      "width": 1448,
+      "height": 1086
+    },
+    "document": {
+      "scrollWidth": 1448,
+      "clientWidth": 1448,
+      "scrollHeight": 1086,
+      "clientHeight": 1086,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 16,
+      "width": 218,
+      "height": 1054,
+      "bottom": 1070
+    },
+    "orbitalRing": {
+      "x": 250,
+      "y": 149,
+      "width": 1146,
+      "height": 479,
+      "bottom": 628
+    },
+    "orbitalInspector": {
+      "x": 265,
+      "y": 550,
+      "width": 1115,
+      "height": 65,
+      "bottom": 615
+    },
+    "orbitalNucleus": {
+      "x": 764,
+      "y": 319,
+      "width": 118,
+      "height": 118,
+      "bottom": 437
+    },
+    "routeButton": {
+      "x": 267,
+      "y": 891,
+      "width": 84,
+      "height": 34,
+      "bottom": 925
+    },
+    "routeButtonVisible": true,
+    "providerNodes": 15,
+    "providerNodeOverlaps": 0,
+    "providerNodesOutsideStage": 0
+  },
+  "decision-text": {
+    "text": "✣Routing DecisionSELECTEDnvidia / nvidia/nemotron-3-ultra-550b-a55bContext: unknownRouting decision only · no model inference, generation or task execution is implied. Estimated cost basis: UNKNOWN. Health evidence: nvidia CONFIGURED_UNTESTED.WHYSelected nvidia/nvidia/nemotron-3-ultra-550b-a55b (score: 5.0).Weak match: selected as the only available option."
+  },
+  "manual-empty-disabled": {
+    "routeDisabled": true
+  }
+}

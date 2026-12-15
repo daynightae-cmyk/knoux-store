@@ -1,0 +1,129 @@
+.marketplace-panel {
+  background: var(--surface-primary);
+  border-radius: 12px;
+  padding: 20px 28px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.marketplace-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.marketplace-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.marketplace-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.marketplace-panel-action {
+  background: var(--primary-subtle);
+  color: var(--primary-main);
+  border: 1px solid var(--primary-border);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.marketplace-panel-action:hover {
+  background: var(--primary-main);
+  color: var(--surface-primary);
+}
+
+/* Update workspace canvas to accommodate marketplace panel */
+.bo-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Preview surface needs to shrink to make room for controls */
+.preview-surface-container {
+  flex: 1;
+  min-height: 400px;
+  background: var(--surface-canvas);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Adjust layout for different modes */
+@media (min-width: 1024px) {
+  .bo-body {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+  }
+  
+  .bo-canvas {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+  }
+  
+  .preview-surface-container {
+    flex: 1;
+    min-height: auto;
+  }
+  
+  .marketplace-panel {
+    grid-column: 2;
+    margin-bottom: 0;
+    align-self: start;
+  }
+  
+  .workspace-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .bo-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .bo-canvas {
+    flex-direction: column;
+  }
+  
+  .preview-surface-container {
+    height: 50vh;
+    min-height: 300px;
+  }
+}
+
+/* Panel wrapper */
+.marketplace-panel-wrapper {
+  grid-column: 2;
+  align-self: start;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 1024px) {
+  .marketplace-panel-wrapper {
+    order: -1;
+  }
+}

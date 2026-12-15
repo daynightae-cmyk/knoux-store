@@ -397,6 +397,144 @@
 .dev-shell__content.dev-content--arriving { animation: knContentArrive .68s var(--kn-ease) both; }
 
 /* ---------------------------------------------------------------------------
+   Application Hub shell: the shared Build shell keeps its own sidebar and
+   geometry on this route exactly as on every other Build surface — the hub is
+   a screen inside the shell, not a replacement for it. What this route adds is
+   the identity bar treatment: the breadcrumb moves into the bar and the
+   workspace state is reported beside it.
+   ------------------------------------------------------------------------ */
+.dev-cinematic.dev-shell--apps { padding: 0; }
+.dev-cinematic.dev-shell--apps .dev-shell__top {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  min-height: 57px;
+  border-bottom-color: rgba(216, 180, 254, .34);
+  background: rgba(7, 4, 16, .92);
+  box-shadow: 0 1px 0 rgba(243, 232, 255, .07), 0 10px 26px rgba(2, 1, 8, .5);
+}
+/* One crisp luminous seam under the identity bar, so the hub reads as a framed
+   operating surface rather than a page that happens to start. */
+.dev-cinematic.dev-shell--apps .dev-shell__top::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .5) 18%, rgba(240, 196, 106, .34) 50%, rgba(216, 180, 254, .5) 82%, transparent);
+}
+.dev-cinematic.dev-shell--apps .dev-shell__top > .dev-shell__identity { display: flex; }
+.dev-cinematic.dev-shell--apps .dev-shell__top > .dev-mini-label { display: block; }
+.dev-cinematic.dev-shell--apps .dev-menu-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border-color: rgba(216, 180, 254, .3);
+  border-radius: 9px;
+  background: rgba(34, 20, 58, .72);
+}
+.dev-cinematic.dev-shell--apps .dev-crumb { height: 28px; flex: none; }
+/* The hub floats over the section's own cosmic field. The shell stage, the
+   route and the stage's sky layer carry no opaque fill here, so the shell's
+   drawn sky, atmosphere and limb read straight through the page title, the gaps
+   between panels and the outer edges instead of being covered by one large
+   dark rectangle from the title down to the bottom bar. */
+.dev-cinematic.dev-shell--apps .dev-shell__stage {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.dev-cinematic.dev-shell--apps .dev-shell__content,
+.dev-cinematic.dev-shell--apps .dev-route,
+.dev-cinematic.dev-shell--apps .knoux-stage {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+/* Keep the sky's violet glows, drop only its opaque base so the field behind
+   the shell shows through. */
+.dev-cinematic.dev-shell--apps .knoux-stage__sky {
+  background:
+    radial-gradient(ellipse 54% 46% at 50% 108%, rgba(124, 58, 237, .34), transparent 66%),
+    radial-gradient(ellipse 46% 40% at 6% -8%, rgba(109, 40, 217, .30), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 94% 4%, rgba(88, 28, 135, .34), transparent 70%) !important;
+}
+/* The stage paints a second cosmic field of its own — its own sky, nebula, star
+   texture and planetary limb — and that layer sits on top of the shell's own
+   drawn sky, atmosphere and limb, hiding the background the section already
+   has. On this route the section keeps the shell's original field and adds no
+   atmosphere of its own. */
+.dev-cinematic.dev-shell--apps .knoux-stage__atmosphere { display: none !important; }
+/* The identity bar is shown on this route, so the grid below it has to be
+   measured from the bar's bottom edge. Left at `height: 100%` it would claim
+   the whole shell height as well, push the shared status footer below the
+   fold, and clip it. */
+.dev-cinematic.dev-shell--apps .dev-shell__grid { height: calc(100% - 57px); min-height: 0; }
+/* On the Application Hub the breadcrumb belongs in the identity bar itself, as
+   the reference shows it, so the separate crumb strip is not repeated below it.
+   The status pill reports the environment and runtime the workspace actually
+   observed; it never promotes an unmeasured state to "online". */
+.dev-cinematic.dev-shell--apps .dev-shell__content > .dev-crumb { display: none; }
+.dev-shell__trail {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  color: #b6a3d4; font: 10.5px var(--font-mono, monospace); letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dev-shell__trail span { white-space: nowrap; }
+.dev-shell__trail-current { color: #fbbf24; text-shadow: 0 0 14px rgba(251, 191, 36, .5); }
+.dev-shell__status {
+  display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto;
+  padding: 5px 13px;
+  border: 1px solid rgba(216, 180, 254, .3); border-radius: 999px;
+  background: rgba(20, 12, 36, .6); color: #d6c6ef;
+  font: 9.5px var(--font-mono, monospace); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .09);
+}
+.dev-shell__status i { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 9px rgba(167, 139, 250, .8); flex: none; }
+@media (max-width: 1100px) {
+  .dev-cinematic.dev-shell--apps .dev-shell__trail { display: none; }
+}
+/* The hub is one composed screen, so it reclaims the generic route padding and
+   the stage's own breathing room: the composition starts where the reference
+   starts, directly under the breadcrumb, and the bottom rail stays clear of the
+   shared status footer instead of sliding underneath it. The content column is a
+   flex column so the route owns exactly the height the breadcrumb leaves, rather
+   than 100% of the content box plus the breadcrumb again. */
+.dev-cinematic.dev-shell--apps .dev-shell__content {
+  display: flex; flex-direction: column; overflow: hidden;
+  --dev-content-pad: 24px;
+}
+.dev-cinematic.dev-shell--apps .knoux-stage {
+  padding-top: clamp(8px, 1.2vh, 14px);
+  padding-bottom: clamp(10px, 1.6vh, 18px);
+  padding-inline: clamp(14px, 1.6vw, 26px);
+  gap: clamp(7px, 1vh, 12px);
+}
+.dev-cinematic.dev-shell--apps .dev-route:has(> .knoux-stage) {
+  /* `flex-basis: 0`, not `auto`: the hub's rows are fractional, so the route has
+     to receive a definite height from the shell instead of reporting its own
+     content height back up. With `auto` the fr rows resolve bottom-up and the
+     composition overflows the content box by the breadcrumb's height. */
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  /* The hub is one composed operating surface: it spans the full content width
+     instead of stopping at the shell's reading-column limit, which otherwise
+     leaves a wide dead margin on the right of a full-bleed split layout. */
+  max-width: none;
+  padding-top: 0;
+}
+.dev-cinematic.dev-shell--apps .knoux-stage__title { max-width: min(900px, 72%); }
+.dev-cinematic.dev-shell--apps .knoux-stage__title h1 {
+  margin-block: clamp(3px, .6vh, 7px);
+  font-size: clamp(27px, 3vw, 44px);
+}
+.dev-cinematic.dev-shell--apps .knoux-stage__title p { font-size: clamp(11.5px, .95vw, 13.5px); line-height: 1.5; }
+.dev-cinematic.dev-shell--apps .dev-sidebar__brand { justify-content: space-between; }
+.dev-cinematic.dev-shell--apps .dev-sidebar__close { display: block; }
+
+/* ---------------------------------------------------------------------------
    4. KNOUX arrival (boot)
    Shown once per tab on a fresh arrival at /build, only when no remembered
    intent exists. The layout arms it before the first paint through
@@ -487,6 +625,37 @@ html[data-build-boot='armed'] .dev-boot {
   background: radial-gradient(circle, rgba(168, 85, 247, .3), rgba(109, 40, 217, .12) 42%, transparent 66%);
   animation: knBootHalo 2.6s var(--kn-ease) infinite;
 }
+.dev-boot__paths {
+  position: absolute;
+  width: min(780px, 88vw);
+  height: auto;
+  pointer-events: none;
+  opacity: .56;
+  stroke: rgba(216, 180, 254, .24);
+  stroke-width: 1;
+  stroke-dasharray: 3 8;
+}
+.dev-boot__paths ellipse:first-child { stroke: rgba(251, 191, 36, .28); stroke-dasharray: 2 10; }
+.dev-boot__paths path { stroke: rgba(192, 132, 252, .1); }
+.dev-boot__destinations { position: absolute; inset: 0; pointer-events: none; }
+.dev-boot__destinations span {
+  position: absolute;
+  padding: 6px 9px;
+  border: 1px solid rgba(216, 180, 254, .22);
+  border-radius: 999px;
+  background: rgba(13, 8, 28, .7);
+  color: #d8c7ef;
+  font: 8px/1 var(--font-mono, monospace);
+  letter-spacing: .2em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 18px rgba(147, 51, 234, .14);
+  animation: knGateDestination .7s var(--kn-ease) both;
+  animation-delay: calc(var(--gate-index) * 110ms);
+}
+.dev-boot__destinations span:nth-child(1) { top: 15%; left: 50%; transform: translateX(-50%); }
+.dev-boot__destinations span:nth-child(2) { top: 34%; left: 12%; }
+.dev-boot__destinations span:nth-child(3) { bottom: 24%; left: 17%; }
+.dev-boot__destinations span:nth-child(4) { top: 34%; right: 12%; }
+.dev-boot__destinations span:nth-child(5) { right: 17%; bottom: 24%; }
 .dev-boot__core {
   position: relative;
   display: grid;
@@ -539,8 +708,8 @@ html[data-build-boot='armed'] .dev-boot {
   height: 5px;
   margin-left: -2.5px;
   border-radius: 50%;
-  background: #f5ecff;
-  box-shadow: 0 0 12px rgba(233, 213, 255, .95), 0 0 26px rgba(168, 85, 247, .8);
+  background: var(--signal-amber, #fbbf24);
+  box-shadow: 0 0 12px rgba(251, 191, 36, .9), 0 0 26px rgba(251, 191, 36, .5);
 }
 .dev-boot__mark { position: relative; display: grid; place-items: center; width: 132px; height: 190px; }
 .dev-boot__word {
@@ -570,6 +739,7 @@ html[data-build-boot='armed'] .dev-boot {
   background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .6));
 }
 .dev-boot__sub::after { transform: scaleX(-1); }
+.dev-boot__gate-label { color: #b9a6d4; font: 7px/1 var(--font-mono, monospace); letter-spacing: .28em; }
 .dev-boot__line {
   position: relative;
   width: min(240px, 56vw);
@@ -605,6 +775,10 @@ html[data-build-boot='armed'] .dev-boot {
 @keyframes knBootPhase {
   from { transform: translateY(4px); }
   to { transform: none; }
+}
+@keyframes knGateDestination {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .dev-boot__corner {
   position: absolute;
@@ -671,6 +845,7 @@ html[data-build-boot='armed'] .dev-boot {
   .dev-boot__meta { letter-spacing: .18em; }
 }
 @media (max-width: 600px) {
+  .dev-boot__destinations, .dev-boot__paths { display: none; }
   .dev-boot__orbit { width: 138px; height: 138px; }
   .dev-boot__mark { transform: scale(.74); }
   .dev-boot__word { font-size: 16px; }
@@ -698,5 +873,6 @@ html[data-build-boot='armed'] .dev-boot {
   .dev-boot__satellite,
   .dev-boot__line i,
   .dev-boot__meta [data-boot-phase],
+  .dev-boot__destinations span,
   .dev-boot__corner { animation: none !important; }
 }

@@ -1,0 +1,38 @@
+[
+  {
+    "route": "/build",
+    "status": 200,
+    "title": "Welcome to KNOUX STORE — KNOuX",
+    "consoleErrors": 4
+  },
+  {
+    "route": "/build/engineering",
+    "status": 200,
+    "title": "KNOuX — Engineering Digital Systems",
+    "consoleErrors": 5
+  },
+  {
+    "route": "/build/terminal",
+    "status": 200,
+    "title": "KNOuX — Engineering Digital Systems",
+    "consoleErrors": 5
+  },
+  {
+    "route": "/build/providers",
+    "status": 200,
+    "title": "KNOuX — Engineering Digital Systems",
+    "consoleErrors": 5
+  },
+  {
+    "route": "/build/settings",
+    "status": 200,
+    "title": "KNOuX — Engineering Digital Systems",
+    "consoleErrors": 4
+  },
+  {
+    "route": "/build/docs",
+    "status": 200,
+    "title": "KNOuX — Engineering Digital Systems",
+    "consoleErrors": 5
+  }
+]

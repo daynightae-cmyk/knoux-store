@@ -68,5 +68,9 @@ export default defineConfig([
     // a recovery bundle at all.
     '.knoux-recovery/**',
     '.kilo/**',
+    // Local forensic audit archive. `/audit/*` is gitignored except for the
+    // closure reports; recovered scripts and worktree snapshots kept here are
+    // evidence from other checkouts, not application or test inputs.
+    'audit/**',
   ]),
 ]);

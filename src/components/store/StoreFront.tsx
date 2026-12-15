@@ -18,7 +18,7 @@ import styles from './store.module.css';
 /**
  * The KNOuX Store storefront.
  *
- * One experience, four views — catalog, product, cart, checkout — driven by the
+ * One experience, four views - catalog, product, cart, checkout - driven by the
  * server's own endpoints. Prices are never computed here: every total comes
  * back from `/api/store/quote`, which prices against the server's catalog. The
  * browser only remembers which variants and quantities the visitor chose.
@@ -68,6 +68,7 @@ export function StoreFront() {
   const [shippingMethods, setShippingMethods] = useState<ShippingMethod[]>([]);
   const [currency, setCurrency] = useState('USD');
   const [catalogState, setCatalogState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
 
   const [cart, setCart] = useState<CartLine[]>(EMPTY_CART);
   const [quote, setQuote] = useState<PricedCart | null>(null);
@@ -76,6 +77,13 @@ export function StoreFront() {
 
   const [view, setView] = useState<View>('catalog');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+
+  // Discovery state. These only ever filter the server's catalog; they never
+  // manufacture a product or a price to make the grid look populated.
+  const [query, setQuery] = useState('');
+  const [kind, setKind] = useState('all');
+  const [family, setFamily] = useState('all');
+  const [sort, setSort] = useState<'featured' | 'name' | 'price-low' | 'price-high'>('featured');
 
   const [address, setAddress] = useState<ShippingAddress>(EMPTY_ADDRESS);
   const [email, setEmail] = useState('');
@@ -86,7 +94,9 @@ export function StoreFront() {
 
   const quoteToken = useRef(0);
 
-  // Load the catalog once.
+  // Read the catalog from the server. A failure is a real 503 from the
+  // commerce backend, so the store says the catalog is unavailable instead of
+  // substituting products the owner never published.
   useEffect(() => {
     let alive = true;
     fetch('/api/store/catalog', { cache: 'no-store' })
@@ -105,6 +115,13 @@ export function StoreFront() {
     return () => {
       alive = false;
     };
+  }, [catalogAttempt]);
+
+  // Retry is a user action, so the loading transition belongs to the handler
+  // rather than to an effect body (which would cascade a render on mount).
+  const retryCatalog = useCallback(() => {
+    setCatalogState('loading');
+    setCatalogAttempt((attempt) => attempt + 1);
   }, []);
 
   // Restore the cart. Read inside a microtask so the effect body does not
@@ -166,6 +183,7 @@ export function StoreFront() {
       if (existing) return current.map((line) => (line.variantId === variant.id ? { ...line, quantity: Math.min(99, line.quantity + 1) } : line));
       return [...current, { variantId: variant.id, quantity: 1 }];
     });
+    setView('cart');
   }, []);
 
   const setQuantity = useCallback((variantId: string, quantity: number) => {
@@ -210,8 +228,29 @@ export function StoreFront() {
     setView('product');
   }
 
+  const kinds = useMemo(() => ['all', ...new Set(catalog.map((product) => product.kind))], [catalog]);
+  const families = useMemo(
+    () => ['all', ...new Set(catalog.map((product) => product.family).filter((value): value is string => Boolean(value)))],
+    [catalog],
+  );
+
   return (
     <section className={styles.store} aria-label="KNOuX Store">
+      <header className={styles.storeHead}>
+        <p className={styles.kicker}><i aria-hidden="true" /> THE KNOUX STORE</p>
+        <div className={styles.storeHeadRow}>
+          <div>
+            <h1 className={styles.storeTitle}>Systems made to be <em>owned.</em></h1>
+            <p className={styles.storeLede}>Software, licences and delivery from the KNOuX catalogue. Prices are the operator&rsquo;s real prices; an entry without one is quoted, never guessed.</p>
+          </div>
+          <div className={styles.storeSignal} role="status" aria-live="polite">
+            <span className={styles.storeSignalLabel}>CATALOGUE</span>
+            <strong>{catalogState === 'ready' ? `${catalog.length} published` : catalogState === 'error' ? 'Unavailable' : 'Reading\u2026'}</strong>
+            <small>{catalogState === 'ready' ? `${cartCount} item${cartCount === 1 ? '' : 's'} in cart \u00b7 ${currency}` : catalogState === 'error' ? 'The shop has not invented a replacement.' : 'Contacting the commerce service'}</small>
+          </div>
+        </div>
+      </header>
+
       <div className={styles.toolbar}>
         <nav className={styles.tabs} aria-label="Store sections">
           <button type="button" className={styles.tab} aria-current={view === 'catalog' || view === 'product'} onClick={() => setView('catalog')}>Catalog</button>
@@ -225,6 +264,17 @@ export function StoreFront() {
         <CatalogView
           catalog={catalog}
           state={catalogState}
+          query={query}
+          setQuery={setQuery}
+          kind={kind}
+          setKind={setKind}
+          kinds={kinds}
+          family={family}
+          setFamily={setFamily}
+          families={families}
+          sort={sort}
+          setSort={setSort}
+          onRetry={retryCatalog}
           onOpen={openProduct}
           onAdd={addToCart}
         />
@@ -270,54 +320,180 @@ export function StoreFront() {
   );
 }
 
-function CatalogView({ catalog, state, onOpen, onAdd }: {
+function productPrice(product: CatalogProduct) {
+  const active = product.variants.filter((variant) => variant.active);
+  const priced = active.filter((variant) => variant.price);
+  return priced.length
+    ? priced.reduce((min, variant) => (variant.price!.amountMinor < min.price!.amountMinor ? variant : min), priced[0]).price
+    : null;
+}
+
+function ProductArt({ product }: { product: CatalogProduct }) {
+  const initials = product.name.split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase();
+  return (
+    <div className={styles.productArt} aria-hidden="true">
+      {product.imagePath ? (
+        // eslint-disable-next-line @next/next/no-img-element -- owner-published catalog asset, not a placeholder
+        <img src={product.imagePath} alt="" loading="lazy" />
+      ) : (
+        <span className={styles.productMonogram}>{initials}</span>
+      )}
+      <span className={styles.productArtRule} />
+      <span className={styles.productKind}>{product.kind}</span>
+    </div>
+  );
+}
+
+function CatalogView({ catalog, state, query, setQuery, kind, setKind, kinds, family, setFamily, families, sort, setSort, onRetry, onOpen, onAdd }: {
   catalog: CatalogProduct[];
   state: 'loading' | 'ready' | 'error';
+  query: string;
+  setQuery: (value: string) => void;
+  kind: string;
+  setKind: (value: string) => void;
+  kinds: string[];
+  family: string;
+  setFamily: (value: string) => void;
+  families: string[];
+  sort: 'featured' | 'name' | 'price-low' | 'price-high';
+  setSort: (value: 'featured' | 'name' | 'price-low' | 'price-high') => void;
+  onRetry: () => void;
   onOpen: (slug: string) => void;
   onAdd: (variant: CatalogVariant) => void;
 }) {
-  if (state === 'loading') return <p className={styles.muted}>Loading the catalog…</p>;
-  if (state === 'error') return <p className={`${styles.notice} ${styles['notice--warn']}`}>The catalog could not be read right now. Nothing is shown in its place.</p>;
-  if (!catalog.length) {
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const matches = catalog.filter((product) => {
+      if (kind !== 'all' && product.kind !== kind) return false;
+      if (family !== 'all' && product.family !== family) return false;
+      if (!needle) return true;
+      return [product.name, product.summary, product.description, product.family, product.version]
+        .some((value) => value?.toLowerCase().includes(needle));
+    });
+    const priceOf = (product: CatalogProduct) => productPrice(product)?.amountMinor ?? Number.POSITIVE_INFINITY;
+    if (sort === 'name') return matches.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === 'price-low') return matches.sort((a, b) => priceOf(a) - priceOf(b) || a.sortOrder - b.sortOrder);
+    if (sort === 'price-high') return matches.sort((a, b) => {
+      const aPrice = priceOf(a);
+      const bPrice = priceOf(b);
+      return (aPrice === Number.POSITIVE_INFINITY ? -1 : bPrice === Number.POSITIVE_INFINITY ? 1 : bPrice - aPrice) || a.sortOrder - b.sortOrder;
+    });
+    return matches;
+  }, [catalog, family, kind, query, sort]);
+
+  if (state === 'loading') {
     return (
-      <div className={styles.stack}>
-        <h1 className={styles.heading}>The store is being stocked.</h1>
-        <p className={styles.notice}>No product is published yet. Real products, prices and stock are entered by an operator in the back office; this store never invents a product or a price.</p>
-        <p><Link className={styles.button} href="/store/admin">Open the back office</Link></p>
+      <div className={styles.statePanel} role="status" aria-live="polite">
+        <span className={styles.stateCode}>READING / CATALOGUE</span>
+        <h2>The catalogue is being read.</h2>
+        <p>Products appear only after the commerce service answers. No sample product is shown meanwhile.</p>
+        <div className={styles.stateSkeletons} aria-hidden="true"><i /><i /><i /></div>
       </div>
     );
   }
+  if (state === 'error') {
+    return (
+      <div className={`${styles.statePanel} ${styles.statePanelWarn}`} role="alert">
+        <span className={styles.stateCode}>COMMERCE / UNAVAILABLE</span>
+        <h2>The catalog could not be read right now.</h2>
+        <p>The storefront is connected to the real commerce service, and that service did not answer. Nothing is shown in its place, and no order can be placed until it does.</p>
+        <div className={styles.stateActions}>
+          <button type="button" className={`${styles.button} ${styles['button--primary']}`} onClick={onRetry}>Retry the catalogue</button>
+          <Link className={styles.button} href="/store/admin">Open the back office</Link>
+        </div>
+      </div>
+    );
+  }
+  if (!catalog.length) {
+    return (
+      <div className={styles.statePanel}>
+        <span className={styles.stateCode}>CATALOGUE / EMPTY</span>
+        <h2>The store is being stocked.</h2>
+        <p>No product is published yet. Real products, prices and stock are entered by an operator in the back office; this store never invents a product or a price.</p>
+        <div className={styles.stateActions}>
+          <button type="button" className={styles.button} onClick={onRetry}>Check again</button>
+          <Link className={`${styles.button} ${styles['button--primary']}`} href="/store/admin">Open the back office</Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.stack}>
-      <header>
-        <h1 className={styles.heading}>Software, licensed and delivered.</h1>
-        <p className={styles.lede}>Every entry is a KNOuX system or service. A price shown is the operator&apos;s real price; an entry without one is quoted, not guessed.</p>
-      </header>
-      <div className={styles.grid}>
-        {catalog.map((product) => {
-          const active = product.variants.filter((variant) => variant.active);
-          const priced = active.filter((variant) => variant.price);
-          const from = priced.length ? priced.reduce((min, variant) => (variant.price!.amountMinor < min.price!.amountMinor ? variant : min), priced[0]).price : null;
-          const buyable = active.find((variant) => variant.price && (variant.stockPolicy === 'unlimited' || variant.stockQty > 0));
-          return (
-            <article key={product.id} className={styles.card}>
-              <div className={styles.cardMeta}>
-                <span className={styles.badge}>{product.kind}</span>
-                {product.family ? <span className={styles.badge}>{product.family}</span> : null}
-                {product.version ? <span className={styles.badge}>v{product.version}</span> : null}
-              </div>
-              <h2 className={styles.cardTitle}>{product.name}</h2>
-              <p className={styles.cardSummary}>{product.summary}</p>
-              <div className={styles.cardFoot}>
-                {from ? <span className={styles.price}>From {moneyText(from)}</span> : <span className={styles.priceNote}>Request pricing</span>}
-                <span className={styles.spacer} />
-                <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={() => onOpen(product.slug)}>Details</button>
-                {buyable ? <button type="button" className={`${styles.button} ${styles['button--primary']}`} onClick={() => onAdd(buyable)}>Add</button> : null}
-              </div>
-            </article>
-          );
-        })}
+      <div className={styles.discovery} role="group" aria-label="Catalogue filters">
+        <label className={styles.search}>
+          <span className={styles.visuallyHidden}>Search the catalogue</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search software, licences, services\u2026" maxLength={120} />
+        </label>
+        <div className={styles.kindTabs} role="group" aria-label="Product kind">
+          {kinds.map((value) => (
+            <button key={value} type="button" aria-pressed={kind === value} onClick={() => setKind(value)}>
+              {value === 'all' ? 'All entries' : value}
+            </button>
+          ))}
+        </div>
+        <div className={styles.filterRow}>
+          {families.length > 1 ? (
+            <label className={styles.compactField}>
+              <span>Family</span>
+              <select value={family} onChange={(event) => setFamily(event.target.value)}>
+                {families.map((value) => <option key={value} value={value}>{value === 'all' ? 'All families' : value}</option>)}
+              </select>
+            </label>
+          ) : null}
+          <label className={styles.compactField}>
+            <span>Sort</span>
+            <select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}>
+              <option value="featured">Featured order</option>
+              <option value="name">Name A\u2013Z</option>
+              <option value="price-low">Price, low first</option>
+              <option value="price-high">Price, high first</option>
+            </select>
+          </label>
+          <span className={styles.resultCount} aria-live="polite">{filtered.length} / {catalog.length} entries</span>
+        </div>
       </div>
+
+      {filtered.length === 0 ? (
+        <div className={styles.statePanel} role="status">
+          <span className={styles.stateCode}>FILTER / NO MATCH</span>
+          <h2>No published entry matches those filters.</h2>
+          <p>That is a filter result, not an empty catalogue. Clear the filters to see all {catalog.length} published entries.</p>
+          <div className={styles.stateActions}>
+            <button type="button" className={styles.button} onClick={() => { setQuery(''); setKind('all'); setFamily('all'); }}>Clear filters</button>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.grid}>
+          {filtered.map((product, index) => {
+            const active = product.variants.filter((variant) => variant.active);
+            const from = productPrice(product);
+            const buyable = active.find((variant) => variant.price && (variant.stockPolicy === 'unlimited' || variant.stockQty > 0));
+            return (
+              <article key={product.id} className={styles.card} data-index={String(index + 1).padStart(2, '0')}>
+                <ProductArt product={product} />
+                <div className={styles.cardTop}>
+                  <span className={styles.cardIndex}>{String(index + 1).padStart(2, '0')}</span>
+                  <div className={styles.cardMeta}>
+                    <span className={styles.badge}>{product.kind}</span>
+                    {product.family ? <span className={styles.badge}>{product.family}</span> : null}
+                    {product.version ? <span className={styles.badge}>v{product.version}</span> : null}
+                  </div>
+                </div>
+                <h2 className={styles.cardTitle}>{product.name}</h2>
+                <p className={styles.cardSummary}>{product.summary}</p>
+                <div className={styles.cardFoot}>
+                  {from ? <span className={styles.price}>From {moneyText(from)}</span> : <span className={styles.priceNote}>Request pricing</span>}
+                  <span className={styles.spacer} />
+                  <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={() => onOpen(product.slug)}>Details</button>
+                  {buyable ? <button type="button" className={`${styles.button} ${styles['button--primary']}`} onClick={() => onAdd(buyable)}>Add</button> : null}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -330,7 +506,7 @@ function ProductView({ product, onBack, onAdd }: {
   return (
     <div className={styles.stack}>
       <div className={styles.rowBetween}>
-        <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={onBack}>← Catalog</button>
+        <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={onBack}>\u2190 Catalog</button>
         <span className={styles.cardMeta}><span className={styles.badge}>{product.kind}</span>{product.family ? <span className={styles.badge}>{product.family}</span> : null}</span>
       </div>
       <h1 className={styles.heading}>{product.name}</h1>
@@ -344,9 +520,9 @@ function ProductView({ product, onBack, onAdd }: {
             <li key={variant.id} className={`${styles.line} ${styles.panel}`}>
               <div className={styles.lineBody}>
                 <p className={styles.lineName}>{variant.name}</p>
-                <p className={`${styles.lineMeta} ${styles.mono}`}>{variant.sku} · {availability}</p>
+                <p className={`${styles.lineMeta} ${styles.mono}`}>{variant.sku} \u2014 {availability}</p>
               </div>
-              <span className={styles.price}>{variant.price ? moneyText(variant.price) : '—'}</span>
+              <span className={styles.price}>{variant.price ? moneyText(variant.price) : '-'}</span>
               <button type="button" className={`${styles.button} ${styles['button--primary']}`} disabled={!variant.active || !variant.price || soldOut} onClick={() => onAdd(variant)}>Add to cart</button>
             </li>
           );
@@ -380,21 +556,21 @@ function CartView({ cart, quote, shippingMethods, shippingMethodId, setShippingM
     <div className={styles.twoCol}>
       <div className={styles.stack}>
         <h1 className={styles.heading}>Cart</h1>
-        <ul className={styles.lineList}>
+        <ul className={styles.lineList} aria-label="Cart items">
           {cart.map((line) => {
             const priced = quote?.lines.find((entry) => entry.variantId === line.variantId);
             return (
               <li key={line.variantId} className={styles.line}>
                 <div className={styles.lineBody}>
-                  <p className={styles.lineName}>{priced ? priced.name : 'Resolving…'}</p>
+                  <p className={styles.lineName}>{priced ? priced.name : 'Resolving\u2026'}</p>
                   <p className={`${styles.lineMeta} ${styles.mono}`}>{priced ? priced.sku : ''}</p>
                 </div>
                 <span className={styles.qty}>
-                  <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(line.variantId, line.quantity - 1)}>−</button>
+                  <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(line.variantId, line.quantity - 1)}>-</button>
                   <span aria-live="polite">{line.quantity}</span>
                   <button type="button" aria-label="Increase quantity" onClick={() => setQuantity(line.variantId, line.quantity + 1)}>+</button>
                 </span>
-                <span className={styles.price}>{priced ? moneyText(priced.lineTotal) : '—'}</span>
+                <span className={styles.price}>{priced ? moneyText(priced.lineTotal) : '-'}</span>
               </li>
             );
           })}
@@ -407,7 +583,7 @@ function CartView({ cart, quote, shippingMethods, shippingMethodId, setShippingM
             <label htmlFor="ship">Delivery method</label>
             <select id="ship" className={styles.select} value={shippingMethodId} onChange={(event) => setShippingMethodId(event.target.value)}>
               <option value="">None</option>
-              {shippingMethods.map((method) => <option key={method.id} value={method.id}>{method.name} — {moneyText(method.price)}</option>)}
+              {shippingMethods.map((method) => <option key={method.id} value={method.id}>{method.name} - {moneyText(method.price)}</option>)}
             </select>
           </div>
         ) : null}
@@ -418,7 +594,7 @@ function CartView({ cart, quote, shippingMethods, shippingMethodId, setShippingM
         {quote ? (
           <>
             <div className={styles.summaryRow}><span>Subtotal</span><span>{moneyText(quote.subtotal)}</span></div>
-            {quote.discount.amountMinor > 0 ? <div className={styles.summaryRow}><span>Discount {quote.couponCode ? `(${quote.couponCode})` : ''}</span><span>−{moneyText(quote.discount)}</span></div> : null}
+            {quote.discount.amountMinor > 0 ? <div className={styles.summaryRow}><span>Discount {quote.couponCode ? `(${quote.couponCode})` : ''}</span><span>-{moneyText(quote.discount)}</span></div> : null}
             <div className={styles.summaryRow}><span>Delivery</span><span>{moneyText(quote.shipping)}</span></div>
             <div className={`${styles.summaryRow} ${styles['summaryRow--total']}`}><span>Total</span><span>{moneyText(quote.total)}</span></div>
             {quote.issues.length ? (
@@ -427,7 +603,7 @@ function CartView({ cart, quote, shippingMethods, shippingMethodId, setShippingM
               </ul>
             ) : null}
           </>
-        ) : <p className={styles.muted}>Pricing this cart…</p>}
+        ) : <p className={styles.muted}>Pricing this cart.</p>}
         <button type="button" className={`${styles.button} ${styles['button--primary']}`} style={{ width: '100%', marginTop: 16 }} disabled={!quote || quote.issues.length > 0 || quote.lines.length === 0} onClick={onCheckout}>Proceed to checkout</button>
       </aside>
     </div>
@@ -453,7 +629,7 @@ function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quo
       <form className={styles.stack} onSubmit={(event) => { event.preventDefault(); void onPlace(); }}>
         <div className={styles.rowBetween}>
           <h1 className={styles.heading}>Checkout</h1>
-          <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={onBack}>← Cart</button>
+          <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={onBack}>\u2190 Cart</button>
         </div>
         {error ? <p className={`${styles.notice} ${styles['notice--warn']}`}>{error}</p> : null}
         <div className={styles.field}>
@@ -471,7 +647,7 @@ function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quo
           <div className={styles.field}><label htmlFor="phone">Phone</label><input id="phone" className={styles.input} value={address.phone ?? ''} onChange={update('phone')} /></div>
         </div>
         <div className={styles.field}><label htmlFor="note">Order note</label><textarea id="note" className={styles.textarea} value={note} onChange={(event) => setNote(event.target.value)} /></div>
-        <button type="submit" className={`${styles.button} ${styles['button--primary']}`} disabled={placing}>{placing ? 'Placing order…' : 'Place order'}</button>
+        <button type="submit" className={`${styles.button} ${styles['button--primary']}`} disabled={placing}>{placing ? 'Placing order.' : 'Place order'}</button>
       </form>
       <aside className={styles.panel}>
         <h2 className={styles.cardTitle}>Order total</h2>
@@ -480,7 +656,7 @@ function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quo
             <div className={`${styles.summaryRow} ${styles['summaryRow--total']}`}><span>Total</span><span>{moneyText(quote.total)}</span></div>
             <p className={styles.muted} style={{ fontSize: 13, marginTop: 12 }}>Payment is collected by the configured provider. No charge is taken until the provider or an operator confirms it.</p>
           </>
-        ) : <p className={styles.muted}>—</p>}
+        ) : <p className={styles.muted}>-</p>}
       </aside>
     </div>
   );
@@ -492,14 +668,14 @@ function OrderView({ placed, onContinue }: { placed: { order: OrderRecord; payme
     <div className={styles.stack}>
       <div className={`${styles.notice} ${styles['notice--ok']}`}>
         <h1 className={styles.heading} style={{ fontSize: 26 }}>Order placed</h1>
-        <p>Reference <strong className={styles.mono}>{order.reference}</strong> · total {moneyText(order.total)}</p>
+        <p>Reference <strong className={styles.mono}>{order.reference}</strong> \u2014 total {moneyText(order.total)}</p>
       </div>
       {payment.kind === 'offline' ? <p className={`${styles.notice} ${styles['notice--warn']}`}>{payment.instructions}</p> : null}
       {payment.kind === 'redirect' ? <p className={styles.notice}>Complete payment with the provider to confirm this order.</p> : null}
       {payment.kind === 'error' ? <p className={`${styles.notice} ${styles['notice--warn']}`}>{payment.message}</p> : null}
       <dl className={styles.panel}>
         {order.items.map((item) => (
-          <div key={`${item.variantId}-${item.sku}`} className={styles.summaryRow}><span>{item.quantity} × {item.name}</span><span>{moneyText(item.lineTotal)}</span></div>
+          <div key={`${item.variantId}-${item.sku}`} className={styles.summaryRow}><span>{item.quantity} x {item.name}</span><span>{moneyText(item.lineTotal)}</span></div>
         ))}
       </dl>
       <p className={styles.muted}>Keep your reference and the email you used to look the order up later.</p>

@@ -42,6 +42,8 @@ const base = arg('base', 'http://localhost:3400');
 const route = arg('route', '/');
 const outDir = arg('out', '.');
 const label = arg('label', 'live');
+const cropMode = arg('crop', 'shell');
+if (!['shell', 'full'].includes(cropMode)) throw new Error('--crop must be shell or full');
 if (!refPath) {
   console.error('missing --ref');
   process.exit(2);
@@ -117,14 +119,14 @@ function seamY(img, fromFrac, fullH) {
 }
 
 const refSmall = await seamImage(refBuf, 836);
-const refCrop = {
+const refCrop = cropMode === 'full' ? { left: 0, top: 0, width: W, height: H } : {
   left: seamX(refSmall, 0.34, W),
   top: 0,
   width: 0,
   height: Math.min(H, seamY(refSmall, 0.86, H)),
 };
 refCrop.width = W - refCrop.left;
-const liveCrop = {
+const liveCrop = cropMode === 'full' ? { left: 0, top: 0, width: W, height: H } : {
   left: Math.min(W - 100, chrome.railW),
   top: Math.min(H - 100, chrome.topH + chrome.mastH),
   width: 0,
@@ -298,6 +300,7 @@ const pct = (v) => `${(v * 100).toFixed(1)}%`;
 const report = {
   version: VERSION,
   route,
+  cropMode,
   reference: path.basename(refPath),
   canvas: { reference: `${refCrop.width}x${refCrop.height}`, live: `${CW}x${CH}`, normalised: `${AW}x${AH}` },
   scores: {

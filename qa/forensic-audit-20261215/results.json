@@ -1,0 +1,5654 @@
+{
+  "capturedAt": "2026-12-14T20:56:18.618Z",
+  "baseUrl": "http://127.0.0.1:3411",
+  "note": "Full-viewport screenshots; local read-only browser inspection. Dev server is not started or stopped by this script.",
+  "routeCount": 17,
+  "screenshotCount": 39,
+  "errors": [
+    {
+      "slug": "agents",
+      "route": "/build/agents",
+      "viewport": "mobile-390x844",
+      "kind": "console",
+      "message": "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML ta"
+    }
+  ],
+  "results": [
+    {
+      "slug": "build",
+      "route": "/build",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 5194,
+      "screenshot": "desktop-1672x941-build.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "4px 20px 6px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 4,
+            "width": 1652,
+            "height": 931,
+            "right": 1652,
+            "bottom": 935
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "931px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 4,
+            "width": 218,
+            "height": 931,
+            "right": 218,
+            "bottom": 935
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 931,
+          "clientHeight": 931,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 4,
+          "width": 1434,
+          "height": 931,
+          "right": 1652,
+          "bottom": 935
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 4,
+            "width": 1434,
+            "height": 887.5,
+            "right": 1652,
+            "bottom": 891.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 888,
+          "clientHeight": 888,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 891.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 935
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 4452,
+          "loadEventMs": 0,
+          "transferBytes": 1296714,
+          "resourceCount": 8
+        },
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null
+      },
+      "errors": []
+    },
+    {
+      "slug": "build",
+      "route": "/build",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1142,
+      "screenshot": "mobile-390x844-build.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 721,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 372,
+          "loadEventMs": 0,
+          "transferBytes": 1296714,
+          "resourceCount": 8
+        },
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null
+      },
+      "errors": []
+    },
+    {
+      "slug": "build",
+      "route": "/build",
+      "viewport": "mobile-390x844-nav-open",
+      "screenshot": "mobile-390x844-build-nav-open.jpg",
+      "drawerOpen": false
+    },
+    {
+      "slug": "engineering",
+      "route": "/build/engineering",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 5242,
+      "screenshot": "desktop-1672x941-engineering.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 16.72px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 884,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 4026,
+          "loadEventMs": 0,
+          "transferBytes": 1370646,
+          "resourceCount": 10
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Engineering Workspace"
+      },
+      "errors": []
+    },
+    {
+      "slug": "engineering",
+      "route": "/build/engineering",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1282,
+      "screenshot": "mobile-390x844-engineering.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 10px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 726,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 511,
+          "loadEventMs": 0,
+          "transferBytes": 1370646,
+          "resourceCount": 10
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Engineering Workspace"
+      },
+      "errors": [
+        {
+          "kind": "console",
+          "message": "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML ta"
+        }
+      ]
+    },
+    {
+      "slug": "engineering",
+      "route": "/build/engineering",
+      "viewport": "mobile-390x844-nav-open",
+      "screenshot": "mobile-390x844-engineering-nav-open.jpg",
+      "drawerOpen": false
+    },
+    {
+      "slug": "pipeline",
+      "route": "/build/pipeline",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 10343,
+      "screenshot": "desktop-1672x941-pipeline.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 2349,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 9352,
+          "loadEventMs": 0,
+          "transferBytes": 1539739,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Live Build Orchestration"
+      },
+      "errors": []
+    },
+    {
+      "slug": "pipeline",
+      "route": "/build/pipeline",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1180,
+      "screenshot": "mobile-390x844-pipeline.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 4745,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 507,
+          "loadEventMs": 0,
+          "transferBytes": 1539739,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Live Build Orchestration"
+      },
+      "errors": []
+    },
+    {
+      "slug": "apps",
+      "route": "/build/apps",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 5787,
+      "screenshot": "desktop-1672x941-apps.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 1672,
+          "height": 57,
+          "right": 1672,
+          "bottom": 57
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 57,
+            "width": 1672,
+            "height": 884,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "884px",
+            "gridTemplateColumns": "218px 1454px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 57,
+            "width": 218,
+            "height": 884,
+            "right": 218,
+            "bottom": 941
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 884,
+          "clientHeight": 884,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 57,
+          "width": 1454,
+          "height": 884,
+          "right": 1672,
+          "bottom": 941
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 57,
+            "width": 1454,
+            "height": 840.5,
+            "right": 1672,
+            "bottom": 897.5
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 24px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1454,
+          "clientWidth": 1454,
+          "scrollHeight": 841,
+          "clientHeight": 841,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 897.5,
+          "width": 1454,
+          "height": 43.5,
+          "right": 1672,
+          "bottom": 941
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 5099,
+          "loadEventMs": 0,
+          "transferBytes": 1579606,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Application Hub"
+      },
+      "errors": []
+    },
+    {
+      "slug": "apps",
+      "route": "/build/apps",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 919,
+      "screenshot": "mobile-390x844-apps.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 24px 40px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 1313,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 362,
+          "loadEventMs": 0,
+          "transferBytes": 1579606,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Application Hub"
+      },
+      "errors": []
+    },
+    {
+      "slug": "services",
+      "route": "/build/services",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 5691,
+      "screenshot": "desktop-1672x941-services.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 928,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 4751,
+          "loadEventMs": 0,
+          "transferBytes": 1539689,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Services"
+      },
+      "errors": []
+    },
+    {
+      "slug": "services",
+      "route": "/build/services",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1026,
+      "screenshot": "mobile-390x844-services.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 4086,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 409,
+          "loadEventMs": 0,
+          "transferBytes": 1539689,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Services"
+      },
+      "errors": []
+    },
+    {
+      "slug": "deployments",
+      "route": "/build/deployments",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 6070,
+      "screenshot": "desktop-1672x941-deployments.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 1189,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 5135,
+          "loadEventMs": 0,
+          "transferBytes": 1521198,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Live Release Center"
+      },
+      "errors": []
+    },
+    {
+      "slug": "deployments",
+      "route": "/build/deployments",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1339,
+      "screenshot": "mobile-390x844-deployments.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 2088,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 626,
+          "loadEventMs": 0,
+          "transferBytes": 1521198,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Live Release Center"
+      },
+      "errors": []
+    },
+    {
+      "slug": "docs",
+      "route": "/build/docs",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 5754,
+      "screenshot": "desktop-1672x941-docs.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 928,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 4202,
+          "loadEventMs": 0,
+          "transferBytes": 1508496,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Documentation"
+      },
+      "errors": []
+    },
+    {
+      "slug": "docs",
+      "route": "/build/docs",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1256,
+      "screenshot": "mobile-390x844-docs.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 1021,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 582,
+          "loadEventMs": 0,
+          "transferBytes": 1508496,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Documentation"
+      },
+      "errors": []
+    },
+    {
+      "slug": "terminal",
+      "route": "/build/terminal",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 9929,
+      "screenshot": "desktop-1672x941-terminal.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 922,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 262,
+              "y": 70.7,
+              "width": 1346,
+              "height": 120,
+              "right": 1608,
+              "bottom": 190.7
+            },
+            "style": {
+              "display": "grid",
+              "gap": "28px",
+              "rowGap": "28px",
+              "columnGap": "28px",
+              "padding": "14px 18px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "90px",
+              "gridTemplateColumns": "350.203px 608.031px 293.766px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 8878,
+          "loadEventMs": 0,
+          "transferBytes": 1457230,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "KNOUX Runtime · Terminal"
+      },
+      "errors": []
+    },
+    {
+      "slug": "terminal",
+      "route": "/build/terminal",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 2552,
+      "screenshot": "mobile-390x844-terminal.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 1247,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 18,
+              "y": 148.6,
+              "width": 354,
+              "height": 221.4,
+              "right": 372,
+              "bottom": 370
+            },
+            "style": {
+              "display": "grid",
+              "gap": "12px",
+              "rowGap": "12px",
+              "columnGap": "12px",
+              "padding": "14px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "66px 43.6094px 57.7969px",
+              "gridTemplateColumns": "324px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 1683,
+          "loadEventMs": 0,
+          "transferBytes": 1457230,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "KNOUX Runtime · Terminal"
+      },
+      "errors": []
+    },
+    {
+      "slug": "powershell",
+      "route": "/build/powershell",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 3971,
+      "screenshot": "desktop-1672x941-powershell.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 922,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 262,
+              "y": 70.7,
+              "width": 1346,
+              "height": 120,
+              "right": 1608,
+              "bottom": 190.7
+            },
+            "style": {
+              "display": "grid",
+              "gap": "28px",
+              "rowGap": "28px",
+              "columnGap": "28px",
+              "padding": "14px 18px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "90px",
+              "gridTemplateColumns": "350.203px 608.031px 293.766px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 2957,
+          "loadEventMs": 0,
+          "transferBytes": 1465509,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "KNOUX Runtime · PowerShell"
+      },
+      "errors": []
+    },
+    {
+      "slug": "powershell",
+      "route": "/build/powershell",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 988,
+      "screenshot": "mobile-390x844-powershell.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 1059,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 18,
+              "y": 148.6,
+              "width": 354,
+              "height": 221.4,
+              "right": 372,
+              "bottom": 370
+            },
+            "style": {
+              "display": "grid",
+              "gap": "12px",
+              "rowGap": "12px",
+              "columnGap": "12px",
+              "padding": "14px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "66px 43.6094px 57.7969px",
+              "gridTemplateColumns": "324px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 416,
+          "loadEventMs": 0,
+          "transferBytes": 1465509,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "KNOUX Runtime · PowerShell"
+      },
+      "errors": []
+    },
+    {
+      "slug": "providers",
+      "route": "/build/providers",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 4050,
+      "screenshot": "desktop-1672x941-providers.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 880,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 2753,
+          "loadEventMs": 0,
+          "transferBytes": 1571565,
+          "resourceCount": 16
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "KNOUX Providers"
+      },
+      "errors": []
+    },
+    {
+      "slug": "providers",
+      "route": "/build/providers",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1416,
+      "screenshot": "mobile-390x844-providers.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 721,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 583,
+          "loadEventMs": 0,
+          "transferBytes": 1571565,
+          "resourceCount": 16
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "KNOUX Providers"
+      },
+      "errors": []
+    },
+    {
+      "slug": "providers",
+      "route": "/build/providers",
+      "viewport": "mobile-390x844-nav-open",
+      "screenshot": "mobile-390x844-providers-nav-open.jpg",
+      "drawerOpen": false
+    },
+    {
+      "slug": "free-ai-universe",
+      "route": "/build/free-ai-universe",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 3744,
+      "screenshot": "desktop-1672x941-free-ai-universe.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 880,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": {
+            "x": 250,
+            "y": 56,
+            "width": 1370,
+            "height": 766,
+            "right": 1620,
+            "bottom": 822
+          },
+          "style": {
+            "display": "flex",
+            "gap": "10px",
+            "rowGap": "10px",
+            "columnGap": "10px",
+            "padding": "12px 16px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 766,
+          "clientHeight": 766
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 2928,
+          "loadEventMs": 0,
+          "transferBytes": 1538735,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": null
+      },
+      "errors": []
+    },
+    {
+      "slug": "free-ai-universe",
+      "route": "/build/free-ai-universe",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1507,
+      "screenshot": "mobile-390x844-free-ai-universe.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 757,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": {
+            "x": 20,
+            "y": 106,
+            "width": 350,
+            "height": 669,
+            "right": 370,
+            "bottom": 775
+          },
+          "style": {
+            "display": "flex",
+            "gap": "10px",
+            "rowGap": "10px",
+            "columnGap": "10px",
+            "padding": "12px 16px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 669,
+          "clientHeight": 669
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 292,
+          "loadEventMs": 0,
+          "transferBytes": 1538735,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": null
+      },
+      "errors": []
+    },
+    {
+      "slug": "free-ai-universe",
+      "route": "/build/free-ai-universe",
+      "viewport": "mobile-390x844-nav-open",
+      "screenshot": "mobile-390x844-free-ai-universe-nav-open.jpg",
+      "drawerOpen": false
+    },
+    {
+      "slug": "models",
+      "route": "/build/ai/models",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 3527,
+      "screenshot": "desktop-1672x941-models.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 928,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 2094,
+          "loadEventMs": 0,
+          "transferBytes": 1506902,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Model Discovery"
+      },
+      "errors": []
+    },
+    {
+      "slug": "models",
+      "route": "/build/ai/models",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 976,
+      "screenshot": "mobile-390x844-models.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 867,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 472,
+          "loadEventMs": 0,
+          "transferBytes": 1506902,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Model Discovery"
+      },
+      "errors": [
+        {
+          "kind": "console",
+          "message": "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML ta"
+        }
+      ]
+    },
+    {
+      "slug": "models",
+      "route": "/build/ai/models",
+      "viewport": "mobile-390x844-nav-open",
+      "screenshot": "mobile-390x844-models-nav-open.jpg",
+      "drawerOpen": false
+    },
+    {
+      "slug": "model-routing",
+      "route": "/build/ai/router",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 8899,
+      "screenshot": "desktop-1672x941-model-routing.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 1233,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 7562,
+          "loadEventMs": 0,
+          "transferBytes": 1693924,
+          "resourceCount": 19
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "AI Command Center"
+      },
+      "errors": []
+    },
+    {
+      "slug": "model-routing",
+      "route": "/build/ai/router",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 947,
+      "screenshot": "mobile-390x844-model-routing.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 2065,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 481,
+          "loadEventMs": 0,
+          "transferBytes": 1693924,
+          "resourceCount": 19
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "AI Command Center"
+      },
+      "errors": []
+    },
+    {
+      "slug": "proof-lab",
+      "route": "/build/proof-lab",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 11739,
+      "screenshot": "desktop-1672x941-proof-lab.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": null,
+          "style": null
+        },
+        "header": null,
+        "grid": {
+          "rect": null,
+          "style": null
+        },
+        "sidebar": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": null,
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1672,
+          "clientWidth": 1672,
+          "scrollHeight": 941,
+          "clientHeight": 941,
+          "horizontalOverflow": false
+        },
+        "statusRail": null,
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 10830,
+          "loadEventMs": 0,
+          "transferBytes": 801520,
+          "resourceCount": 6
+        },
+        "title": "Proof Lab Sign In — KNOuX",
+        "h1": "Proof beginswith identity."
+      },
+      "errors": []
+    },
+    {
+      "slug": "proof-lab",
+      "route": "/build/proof-lab",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1802,
+      "screenshot": "mobile-390x844-proof-lab.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 905,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 905,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": null,
+          "style": null
+        },
+        "header": null,
+        "grid": {
+          "rect": null,
+          "style": null
+        },
+        "sidebar": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": null,
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 904.7,
+            "right": 390,
+            "bottom": 904.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 905,
+          "clientHeight": 905,
+          "horizontalOverflow": false
+        },
+        "statusRail": null,
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 1331,
+          "loadEventMs": 0,
+          "transferBytes": 801520,
+          "resourceCount": 6
+        },
+        "title": "Proof Lab Sign In — KNOuX",
+        "h1": "Proof beginswith identity."
+      },
+      "errors": []
+    },
+    {
+      "slug": "settings",
+      "route": "/build/settings",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 4494,
+      "screenshot": "desktop-1672x941-settings.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 32px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 928,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 3303,
+          "loadEventMs": 0,
+          "transferBytes": 1502938,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Settings"
+      },
+      "errors": []
+    },
+    {
+      "slug": "settings",
+      "route": "/build/settings",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1094,
+      "screenshot": "mobile-390x844-settings.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 20px 40px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 2361,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 485,
+          "loadEventMs": 0,
+          "transferBytes": 1502938,
+          "resourceCount": 9
+        },
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": "Settings"
+      },
+      "errors": []
+    },
+    {
+      "slug": "market",
+      "route": "/build/market",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 4444,
+      "screenshot": "desktop-1672x941-market.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 25.08px 13.174px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 897,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 243.1,
+              "y": 79.3,
+              "width": 1383.8,
+              "height": 334.5,
+              "right": 1626.9,
+              "bottom": 413.8
+            },
+            "style": {
+              "display": "grid",
+              "gap": "28px",
+              "rowGap": "28px",
+              "columnGap": "28px",
+              "padding": "38px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "347.594px",
+              "gridTemplateColumns": "651.688px 626.156px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 3388,
+          "loadEventMs": 0,
+          "transferBytes": 1396502,
+          "resourceCount": 8
+        },
+        "title": "KNOUX Market — create, discover, build — KNOuX",
+        "h1": "Create. Discover.Build something extraordinary."
+      },
+      "errors": []
+    },
+    {
+      "slug": "market",
+      "route": "/build/market",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 1962,
+      "screenshot": "mobile-390x844-market.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 12px 11.816px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 776,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 12,
+              "y": 332.1,
+              "width": 366,
+              "height": 178.8,
+              "right": 378,
+              "bottom": 510.9
+            },
+            "style": {
+              "display": "grid",
+              "gap": "14px",
+              "rowGap": "14px",
+              "columnGap": "14px",
+              "padding": "16px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "200px 291.875px",
+              "gridTemplateColumns": "332px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 1465,
+          "loadEventMs": 0,
+          "transferBytes": 1488168,
+          "resourceCount": 16
+        },
+        "title": "KNOUX Market — create, discover, build — KNOuX",
+        "h1": "Create. Discover.Build something extraordinary."
+      },
+      "errors": []
+    },
+    {
+      "slug": "agents",
+      "route": "/build/agents",
+      "viewport": "desktop-1672x941",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 6689,
+      "screenshot": "desktop-1672x941-agents.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 1672,
+          "height": 941,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 1672,
+          "scrollWidth": 1672,
+          "scrollHeight": 941,
+          "bodyScrollWidth": 1672,
+          "bodyScrollHeight": 941,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1672,
+            "height": 941,
+            "right": 1672,
+            "bottom": 941
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "8px 20px 10px 0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 1652,
+            "height": 923,
+            "right": 1652,
+            "bottom": 931
+          },
+          "style": {
+            "display": "grid",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "923px",
+            "gridTemplateColumns": "218px 1434px"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 8,
+            "width": 218,
+            "height": 923,
+            "right": 218,
+            "bottom": 931
+          },
+          "style": {
+            "display": "flex",
+            "gap": "8px",
+            "rowGap": "8px",
+            "columnGap": "8px",
+            "padding": "8px 13px 8px 16px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 923,
+          "clientHeight": 923,
+          "hasOpenDrawer": false,
+          "visibleLinks": 17
+        },
+        "stage": {
+          "x": 218,
+          "y": 8,
+          "width": 1434,
+          "height": 923,
+          "right": 1652,
+          "bottom": 931
+        },
+        "main": {
+          "rect": {
+            "x": 218,
+            "y": 8,
+            "width": 1434,
+            "height": 879.5,
+            "right": 1652,
+            "bottom": 887.5
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 25.08px 18.82px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 1434,
+          "clientWidth": 1434,
+          "scrollHeight": 2344,
+          "clientHeight": 880,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 218,
+          "y": 887.5,
+          "width": 1434,
+          "height": 43.5,
+          "right": 1652,
+          "bottom": 931
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 243.1,
+              "y": 114.9,
+              "width": 1383.8,
+              "height": 310.5,
+              "right": 1626.9,
+              "bottom": 425.5
+            },
+            "style": {
+              "display": "grid",
+              "gap": "28px",
+              "rowGap": "28px",
+              "columnGap": "28px",
+              "padding": "16px 22px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "286px",
+              "gridTemplateColumns": "668.016px 641.828px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 5194,
+          "loadEventMs": 0,
+          "transferBytes": 1790767,
+          "resourceCount": 29
+        },
+        "title": "KNOUX Agents — the registered roster — KNOuX",
+        "h1": "KNOUX AgentsThe next-gen agent ecosystem."
+      },
+      "errors": []
+    },
+    {
+      "slug": "agents",
+      "route": "/build/agents",
+      "viewport": "mobile-390x844",
+      "status": 200,
+      "navigationError": null,
+      "elapsedMs": 2681,
+      "screenshot": "mobile-390x844-agents.jpg",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "bodyScrollWidth": 390,
+          "bodyScrollHeight": 844,
+          "horizontalOverflow": false
+        },
+        "shell": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "flex",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "hidden",
+            "overflowX": "hidden",
+            "overflowY": "hidden",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          }
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 58,
+          "right": 390,
+          "bottom": 58
+        },
+        "grid": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 786,
+            "right": 390,
+            "bottom": 844
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px",
+            "overflow": "visible",
+            "overflowX": "visible",
+            "overflowY": "visible",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "200px minmax(0px, 1fr)"
+          }
+        },
+        "sidebar": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "style": {
+            "display": "none",
+            "gap": "18px",
+            "rowGap": "18px",
+            "columnGap": "18px",
+            "padding": "26px 18px 12px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "hasOpenDrawer": false,
+          "visibleLinks": 0
+        },
+        "stage": {
+          "x": 0,
+          "y": 58,
+          "width": 390,
+          "height": 786,
+          "right": 390,
+          "bottom": 844
+        },
+        "main": {
+          "rect": {
+            "x": 0,
+            "y": 58,
+            "width": 390,
+            "height": 720.7,
+            "right": 390,
+            "bottom": 778.7
+          },
+          "style": {
+            "display": "block",
+            "gap": "normal",
+            "rowGap": "normal",
+            "columnGap": "normal",
+            "padding": "0px 12px 16.88px",
+            "overflow": "auto",
+            "overflowX": "auto",
+            "overflowY": "auto",
+            "gridTemplateRows": "none",
+            "gridTemplateColumns": "none"
+          },
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "scrollHeight": 8656,
+          "clientHeight": 721,
+          "horizontalOverflow": false
+        },
+        "statusRail": {
+          "x": 0,
+          "y": 778.7,
+          "width": 390,
+          "height": 65.3,
+          "right": 390,
+          "bottom": 844
+        },
+        "universe": {
+          "rect": null,
+          "style": null,
+          "scrollHeight": null,
+          "clientHeight": null
+        },
+        "panels": [
+          {
+            "name": "hero",
+            "rect": {
+              "x": 12,
+              "y": 228,
+              "width": 366,
+              "height": 278.5,
+              "right": 378,
+              "bottom": 506.5
+            },
+            "style": {
+              "display": "grid",
+              "gap": "14px",
+              "rowGap": "14px",
+              "columnGap": "14px",
+              "padding": "16px 22px",
+              "overflow": "hidden",
+              "overflowX": "hidden",
+              "overflowY": "hidden",
+              "gridTemplateRows": "0px 246.125px",
+              "gridTemplateColumns": "320px"
+            }
+          }
+        ],
+        "perf": {
+          "durationMs": 0,
+          "domContentLoadedMs": 1056,
+          "loadEventMs": 0,
+          "transferBytes": 4789181,
+          "resourceCount": 18
+        },
+        "title": "KNOUX Agents — the registered roster — KNOuX",
+        "h1": "KNOUX AgentsThe next-gen agent ecosystem."
+      },
+      "errors": [
+        {
+          "kind": "console",
+          "message": "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML ta"
+        }
+      ]
+    }
+  ]
+}

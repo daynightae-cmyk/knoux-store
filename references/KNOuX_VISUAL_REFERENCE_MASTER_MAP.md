@@ -208,3 +208,21 @@ For this mission the reference allowlist is exactly:
 `references/visual-library/originals/01-vanta-digital-atelier/`
 
 **IGNORE ALL OTHER VISUAL REFERENCES FOR THIS MISSION.**
+
+
+## Owner visual-reference replacement — 2026-12-13 (PRIMARY)
+
+The owner supplied two newer primary references. These override the former primary visual targets for exactly two routes. They do not authorize changes to other Build routes.
+
+| Route | New primary reference | SHA-256 | Former primary reference (preserved unchanged) |
+|---|---|---|---|
+| /build | references/owner-curation-20261213/originals/KNOUX-BUILD-OWNER-REFERENCE-20261213.png | DC0164A28D0B21A18916ADAB85DD2941E10D8E33F690308286C60F0DD40E33B2 | references/owner-curation-20261124/originals/KNOUX Build Command Stage-13.png; references/nsis/originals/82231.png |
+| /build/ai/router | references/owner-curation-20261213/originals/KNOUX-AI-ROUTER-OWNER-REFERENCE-20261213.png | D415E90243C56DF05859E40FFD61C1E783D642E929156FA2F37CC2A4AF5CEC4C | references/owner-curation-20261124/originals/KNOUX Cosmic Provider Router-16.png |
+
+The two new files are the active owner-approved references for their listed routes. All older originals remain read-only historical material: do not delete, overwrite or silently repurpose them. Full metadata and owner source paths are recorded in references/owner-curation-20261213/manifest.json.
+
+The Build and Router implementation prompts are:
+- PROMPT_01_KNOUX_BUILD.md
+- PROMPT_02_KNOUX_AI_ROUTER.md
+
+**Execution order:** finish /build, immediately continue to /build/ai/router, then run joint regression and return one handoff. Do not stop after the first screen. Engineering and Application Hub are outside this two-screen task.

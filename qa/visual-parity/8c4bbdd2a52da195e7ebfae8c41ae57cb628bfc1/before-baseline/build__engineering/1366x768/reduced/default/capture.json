@@ -1,0 +1,200 @@
+{
+  "route": "/build/engineering",
+  "state": "default",
+  "template": null,
+  "referenceStatus": "BLOCKED_REFERENCE_MISSING",
+  "pageFile": "src/app/build/engineering/page.tsx",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "motion": "reduced",
+  "requestedAt": "2026-12-10T12:39:43.561Z",
+  "capturedAt": "2026-12-10T12:39:48.958Z",
+  "head": "8c4bbdd2a52da195e7ebfae8c41ae57cb628bfc1",
+  "buildId": "r5vJTDfKpJsnGSIr-4Gts",
+  "serverPid": 14964,
+  "port": 57933,
+  "httpStatus": 200,
+  "finalUrl": "http://127.0.0.1:57933/build/engineering",
+  "navigationError": null,
+  "metrics": {
+    "url": "http://127.0.0.1:57933/build/engineering",
+    "title": "KNOuX — Engineering Digital Systems",
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1
+    },
+    "document": {
+      "clientWidth": 1366,
+      "scrollWidth": 1366,
+      "clientHeight": 768,
+      "scrollHeight": 768,
+      "overflowX": 0
+    },
+    "body": {
+      "clientWidth": 1366,
+      "scrollWidth": 1366,
+      "scrollHeight": 768
+    },
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "main": {
+      "x": 218,
+      "y": 8,
+      "width": 1128,
+      "height": 706.5,
+      "top": 8,
+      "right": 1346,
+      "bottom": 714.5,
+      "left": 218
+    },
+    "anchors": [
+      {
+        "name": "page-title",
+        "x": 749.34375,
+        "y": 139.9375,
+        "width": 550.21875,
+        "height": 36.03125,
+        "top": 139.9375,
+        "right": 1299.5625,
+        "bottom": 175.96875,
+        "left": 749.34375
+      },
+      {
+        "name": "main",
+        "x": 218,
+        "y": 8,
+        "width": 1128,
+        "height": 706.5,
+        "top": 8,
+        "right": 1346,
+        "bottom": 714.5,
+        "left": 218
+      }
+    ],
+    "sections": [],
+    "imageElements": []
+  },
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:57933/api/build/context",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:57933/api/build/project",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:57933/api/build/environment",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:57933/api/build/git",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:57933/api/build/integrations",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "authRefusals": [
+    {
+      "url": {
+        "host": "127.0.0.1:57933",
+        "pathname": "/api/build/context"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:57933",
+        "pathname": "/api/build/project"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:57933",
+        "pathname": "/api/build/environment"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:57933",
+        "pathname": "/api/build/git"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:57933",
+        "pathname": "/api/build/integrations"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    }
+  ],
+  "imageAssets": [
+    {
+      "url": {
+        "host": "127.0.0.1:57933",
+        "pathname": "/creative/build-v3-engineering.webp"
+      },
+      "contentType": "image/webp",
+      "bytes": 46784,
+      "sha256": "5d2772aab469d14e9196410e1ff32f42136ae2118e893a863b6ea31f15696e89"
+    }
+  ],
+  "sectionCrops": [
+    {
+      "name": "main",
+      "file": "sections/main.png",
+      "fallback": true
+    }
+  ],
+  "unexpectedConsoleErrors": [],
+  "unexpectedResponses": [],
+  "imageAssetCount": 1
+}

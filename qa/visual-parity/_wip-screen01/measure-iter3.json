@@ -1,0 +1,196 @@
+{
+  "viewport": {
+    "w": 1670,
+    "h": 941
+  },
+  "regions": {
+    "shellTop": {
+      "top": 0,
+      "bottom": 57,
+      "height": 57,
+      "left": 0,
+      "width": 1670,
+      "topPct": "0.0%",
+      "bottomPct": "6.1%"
+    },
+    "crumb": {
+      "top": 57,
+      "bottom": 85,
+      "height": 28,
+      "left": 32,
+      "width": 1606,
+      "topPct": "6.1%",
+      "bottomPct": "9.0%"
+    },
+    "stageTitle": {
+      "top": 96,
+      "bottom": 205,
+      "height": 109,
+      "left": 76,
+      "width": 900,
+      "topPct": "10.2%",
+      "bottomPct": "21.8%"
+    },
+    "stageHud": {
+      "top": 215,
+      "bottom": 910,
+      "height": 696,
+      "left": 76,
+      "width": 1312,
+      "topPct": "22.8%",
+      "bottomPct": "96.7%"
+    },
+    "hub": {
+      "top": 215,
+      "bottom": 910,
+      "height": 696,
+      "left": 76,
+      "width": 1312,
+      "topPct": "22.8%",
+      "bottomPct": "96.7%"
+    },
+    "hubMain": {
+      "top": 215,
+      "bottom": 822,
+      "height": 607,
+      "left": 76,
+      "width": 1312,
+      "topPct": "22.8%",
+      "bottomPct": "87.4%"
+    },
+    "toolsDrawer": {
+      "top": 215,
+      "bottom": 822,
+      "height": 607,
+      "left": 76,
+      "width": 730,
+      "topPct": "22.8%",
+      "bottomPct": "87.4%"
+    },
+    "orbitStage": {
+      "top": 258,
+      "bottom": 809,
+      "height": 551,
+      "left": 89,
+      "width": 704,
+      "topPct": "27.4%",
+      "bottomPct": "86.0%"
+    },
+    "registryPane": {
+      "top": 215,
+      "bottom": 822,
+      "height": 607,
+      "left": 826,
+      "width": 562,
+      "topPct": "22.8%",
+      "bottomPct": "87.4%"
+    },
+    "toolbar": {
+      "top": 215,
+      "bottom": 333,
+      "height": 118,
+      "left": 826,
+      "width": 562,
+      "topPct": "22.8%",
+      "bottomPct": "35.4%"
+    },
+    "registryHead": {
+      "top": 341,
+      "bottom": 374,
+      "height": 33,
+      "left": 826,
+      "width": 562,
+      "topPct": "36.2%",
+      "bottomPct": "39.7%"
+    },
+    "registryScroll": {
+      "top": 382,
+      "bottom": 616,
+      "height": 233,
+      "left": 826,
+      "width": 562,
+      "topPct": "40.6%",
+      "bottomPct": "65.5%"
+    },
+    "inspector": {
+      "top": 624,
+      "bottom": 822,
+      "height": 198,
+      "left": 826,
+      "width": 562,
+      "topPct": "66.3%",
+      "bottomPct": "87.4%"
+    },
+    "localProjects": null,
+    "rail": {
+      "top": 834,
+      "bottom": 910,
+      "height": 76,
+      "left": 76,
+      "width": 1312,
+      "topPct": "88.6%",
+      "bottomPct": "96.7%"
+    },
+    "footer": {
+      "top": 898,
+      "bottom": 941,
+      "height": 44,
+      "left": 0,
+      "width": 1670,
+      "topPct": "95.4%",
+      "bottomPct": "100.0%"
+    }
+  },
+  "registryRows": [
+    {
+      "cls": "application-hub-module__xkCN_G__toolbar",
+      "top": 215,
+      "bottom": 333,
+      "height": 118,
+      "topPct": "22.8%",
+      "bottomPct": "35.4%"
+    },
+    {
+      "cls": "application-hub-module__xkCN_G__registryHead",
+      "top": 341,
+      "bottom": 374,
+      "height": 33,
+      "topPct": "36.3%",
+      "bottomPct": "39.7%"
+    },
+    {
+      "cls": "application-hub-module__xkCN_G__registryScroll",
+      "top": 382,
+      "bottom": 616,
+      "height": 233,
+      "topPct": "40.6%",
+      "bottomPct": "65.4%"
+    },
+    {
+      "cls": "dev-panel application-hub-module__xkCN_G__inspector",
+      "top": 624,
+      "bottom": 822,
+      "height": 198,
+      "topPct": "66.3%",
+      "bottomPct": "87.4%"
+    }
+  ],
+  "scroll": {
+    "[class*=\"__registryScroll\"]": {
+      "clientHeight": 233,
+      "scrollHeight": 467,
+      "canScroll": true
+    },
+    "[class*=\"__inspector\"] .dev-panel__body": {
+      "clientHeight": 150,
+      "scrollHeight": 526,
+      "canScroll": true
+    }
+  },
+  "document": {
+    "clientHeight": 941,
+    "scrollHeight": 941,
+    "clientWidth": 1670,
+    "scrollWidth": 1670
+  }
+}

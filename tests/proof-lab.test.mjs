@@ -29,7 +29,7 @@ test('the account boundary is still protected while the Proof Lab gate is public
 test('the gate resolves next through the shared same-origin resolver and falls back to the workspace', () => {
   const page = read('src/app/proof-lab/page.tsx');
   assert.match(page, /resolveRedirect\(candidate/);
-  assert.match(page, /const origin = configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/);
+  assert.match(page, /const origin = await requestOriginForCallbacks\(\)/);
   assert.match(page, /trustedOrigins\(origin, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
   assert.match(page, /fallback: PROOF_LAB_ENTRY/);
   assert.match(page, /const PROOF_LAB_ENTRY = '\/build\/proof-lab'/);
@@ -41,8 +41,8 @@ test('the gate resolves next through the shared same-origin resolver and falls b
 
 test('OAuth sign-in carries the requested destination into the callback', () => {
   const actions = read('src/lib/auth/actions.ts');
-  assert.match(actions, /const next = resolveSignInDestination\(formData\)/);
-  assert.match(actions, /return configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/, 'OAuth initiation must use the trusted deployment origin');
+  assert.match(actions, /const next = await resolveSignInDestination\(formData\)/);
+  assert.match(actions, /requestOriginForCallbacks\(\)/, 'OAuth initiation must use the trusted deployment origin, never a localhost fallback');
   assert.match(actions, /redirectTo: `\$\{origin\}\/auth\/callback\?next=\$\{encodeURIComponent\(next\)\}`/);
   // An absent next still resolves to DEFAULT_REDIRECT rather than an open URL.
   assert.match(actions, /resolveRedirect\(read\(formData, 'next'\)/);
@@ -120,8 +120,14 @@ test('the live dashboard endpoint is authenticated and exposes only a ledger fin
 
 test('Proof Lab is the thirteenth destination and its sub-routes stay active', () => {
   const shell = read('src/components/build/dev/DevWorkspaceShell.tsx');
-  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: '\/build\/proof-lab'[\s\S]*?code: '13'/);
-  assert.match(shell, /label: 'Settings'[\s\S]*?href: '\/build\/settings'[\s\S]*?code: '14'/);
+  const routes = read('src/lib/build/routes.ts');
+  // The destinations are bound to the canonical route registry instead of
+  // repeating path literals, so the registry itself has to carry the real paths
+  // — otherwise a destination could silently point somewhere else.
+  assert.match(routes, /proofLab: '\/build\/proof-lab'/);
+  assert.match(routes, /settings: '\/build\/settings'/);
+  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '13'/);
+  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '14'/);
   assert.match(shell, /export function isDestinationActive/);
   assert.match(shell, /pathname\.startsWith\('\/build\/proof-lab\/'\)/);
   assert.match(shell, /isDestinationActive\(pathname, item\.href\)/);

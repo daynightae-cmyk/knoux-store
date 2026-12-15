@@ -97,6 +97,12 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]'); await expect(iframe).toHaveCount(1); await expect(page.getByRole('button', { name: 'INSPECT', exact: true })).toBeEnabled();
     const studio = page.getByRole('group', { name: 'Preview studio tools' });
+    // The workspace keeps its studio states, canvas controls and receipts in a
+    // single instruments disclosure so the preview stays the dominant surface.
+    // A visitor opens it before the tools accept input; the assertions below
+    // are unchanged.
+    await page.getByText('Studio states, canvas, zoom & receipts', { exact: true }).click();
+    await expect(studio.getByRole('button', { name: 'LIVE PREVIEW', exact: true })).toBeVisible();
     await page.getByRole('combobox', { name: 'Preview route', exact: true }).selectOption('/products');
     await expect(page.frameLocator('iframe[title^="Live preview"]').locator('h1').first()).toBeVisible(); await expect(page.getByRole('button', { name: 'INSPECT', exact: true })).toBeEnabled();
     await page.getByRole('button', { name: 'INSPECT', exact: true }).click(); await page.frameLocator('iframe[title^="Live preview"]').locator('h1').first().click({ position: { x: 5, y: 5 } }); await expect(page.locator('.bo-preview')).toContainText('font-size');

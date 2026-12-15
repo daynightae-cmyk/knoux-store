@@ -14,8 +14,8 @@ import { root } from './helpers.mjs';
  * ones. Historical documents are deliberately not checked; they are records.
  */
 
-const CURRENT_REF = 'lfelmkweywsfpatythyg';
-const RETIRED_REFS = ['cnkddxxhcfceokxzaaot', 'matkdirwevzkwthybwde'];
+const CURRENT_REF = 'cnkddxxhcfceokxzaaot';
+const RETIRED_REFS = ['lfelmkweywsfpatythyg', 'matkdirwevzkwthybwde'];
 
 const ACTIVE_TARGET_FILES = [
   'src/lib/supabase/config.ts',

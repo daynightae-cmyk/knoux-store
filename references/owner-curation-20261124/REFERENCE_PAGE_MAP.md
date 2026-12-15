@@ -146,3 +146,21 @@ exactly like production (2 React fiber keys, 0 errors) — verified side-by-side
 
 *Updated 2026-12-06 · Route 03 owner-curation pass, re-adjudicated against the production build. Every "IMPLEMENTED"
 row was served by the running app and measured; D1/D3/D4 are dev-only artifacts, D2/D5 are fixed and shipped.*
+
+
+---
+
+## 6. Owner-approved visual replacement — 2026-12-13
+
+The owner supplied new primary visual authorities for two routes. These rows supersede the former primary references above for these exact routes only. Old reference originals remain unchanged and preserved.
+
+| Page | Route | New primary reference | Implementation authority | Scope / safeguards |
+|---|---|---|---|---|
+| Main Build Dashboard | /build | references/owner-curation-20261213/originals/KNOUX-BUILD-OWNER-REFERENCE-20261213.png | Existing BuildEntry → DevWorkspaceHome within DevWorkspaceShell | Keep the shared sidebar/shell, existing arrival and Build workspace modes; match the new dashboard composition without creating a second shell or inventing templates/plugins/activity/target readiness. Preserve /build?intro=1 and /build#workspace semantics. |
+| AI Command Center — Router | /build/ai/router | references/owner-curation-20261213/originals/KNOUX-AI-ROUTER-OWNER-REFERENCE-20261213.png | Existing AiRouterPage within AiCenterPage and DevWorkspaceShell | Keep canonical provider registry, live health, AUTO/MANUAL, route decision/candidates/reasons/fallbacks and real API behavior. Route resolution is not inference success. |
+
+Reference hashes:
+- Build: DC0164A28D0B21A18916ADAB85DD2941E10D8E33F690308286C60F0DD40E33B2
+- Router: D415E90243C56DF05859E40FFD61C1E783D642E929156FA2F37CC2A4AF5CEC4C
+
+The active prompts are PROMPT_01_KNOUX_BUILD.md and PROMPT_02_KNOUX_AI_ROUTER.md in the owner's current reference pack. Complete both in sequence in one uninterrupted delivery; do not finish after only the first image. Engineering is already completed and is explicitly out of scope.

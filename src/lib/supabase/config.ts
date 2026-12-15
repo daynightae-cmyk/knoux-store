@@ -16,7 +16,7 @@
 const ENV_URL =
   process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || process.env.SUPABASE_URL?.trim() || '';
 
-const DEFAULT_SUPABASE_URL = 'https://lfelmkweywsfpatythyg.supabase.co';
+const DEFAULT_SUPABASE_URL = 'https://cnkddxxhcfceokxzaaot.supabase.co';
 
 export const SUPABASE_URL = ENV_URL || DEFAULT_SUPABASE_URL;
 
@@ -25,7 +25,7 @@ export const SUPABASE_PUBLISHABLE_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
   // This project's publishable key. It is public by design and is only ever
   // usable within Row Level Security; it is not a server credential.
-  'sb_publishable_jIl3HqjBsCCMlDcJectoKQ_L1cAwzw1';
+  'sb_publishable_g30GJNNenZrH58ZppGnXrQ_RH99RXKp';
 
 function projectRefFromUrl(url: string): string {
   try {

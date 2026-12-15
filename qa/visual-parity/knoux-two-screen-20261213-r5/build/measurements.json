@@ -1,0 +1,623 @@
+{
+  "1672x941": {
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "document": {
+      "scrollWidth": 1672,
+      "clientWidth": 1672,
+      "scrollHeight": 941,
+      "clientHeight": 941,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 4,
+      "width": 218,
+      "height": 931,
+      "bottom": 935
+    },
+    "hero": {
+      "x": 250,
+      "y": 98,
+      "width": 1032,
+      "height": 162,
+      "bottom": 261
+    },
+    "quickActions": {
+      "x": 250,
+      "y": 277,
+      "width": 1032,
+      "height": 54,
+      "bottom": 331
+    },
+    "templates": {
+      "x": 250,
+      "y": 347,
+      "width": 594,
+      "height": 297,
+      "bottom": 643
+    },
+    "plugins": {
+      "x": 250,
+      "y": 659,
+      "width": 594,
+      "height": 288,
+      "bottom": 947
+    },
+    "status": {
+      "x": 864,
+      "y": 659,
+      "width": 418,
+      "height": 288,
+      "bottom": 947
+    },
+    "assistant": {
+      "x": 1302,
+      "y": 98,
+      "width": 318,
+      "height": 491,
+      "bottom": 589
+    },
+    "activity": {
+      "x": 1302,
+      "y": 605,
+      "width": 318,
+      "height": 158,
+      "bottom": 763
+    }
+  },
+  "1448x1086": {
+    "viewport": {
+      "width": 1448,
+      "height": 1086
+    },
+    "document": {
+      "scrollWidth": 1448,
+      "clientWidth": 1448,
+      "scrollHeight": 1086,
+      "clientHeight": 1086,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 4,
+      "width": 218,
+      "height": 1076,
+      "bottom": 1080
+    },
+    "hero": {
+      "x": 250,
+      "y": 98,
+      "width": 811,
+      "height": 222,
+      "bottom": 320
+    },
+    "quickActions": {
+      "x": 250,
+      "y": 336,
+      "width": 811,
+      "height": 71,
+      "bottom": 407
+    },
+    "templates": {
+      "x": 250,
+      "y": 423,
+      "width": 465,
+      "height": 294,
+      "bottom": 717
+    },
+    "plugins": {
+      "x": 250,
+      "y": 733,
+      "width": 465,
+      "height": 299,
+      "bottom": 1032
+    },
+    "status": {
+      "x": 733,
+      "y": 733,
+      "width": 328,
+      "height": 299,
+      "bottom": 1032
+    },
+    "assistant": {
+      "x": 1078,
+      "y": 98,
+      "width": 318,
+      "height": 488,
+      "bottom": 586
+    },
+    "activity": {
+      "x": 1078,
+      "y": 602,
+      "width": 318,
+      "height": 119,
+      "bottom": 721
+    }
+  },
+  "1440x900": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "document": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "clientHeight": 900,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 4,
+      "width": 218,
+      "height": 890,
+      "bottom": 894
+    },
+    "hero": {
+      "x": 250,
+      "y": 98,
+      "width": 803,
+      "height": 241,
+      "bottom": 339
+    },
+    "quickActions": {
+      "x": 250,
+      "y": 355,
+      "width": 803,
+      "height": 71,
+      "bottom": 426
+    },
+    "templates": {
+      "x": 250,
+      "y": 442,
+      "width": 461,
+      "height": 294,
+      "bottom": 736
+    },
+    "plugins": {
+      "x": 250,
+      "y": 752,
+      "width": 461,
+      "height": 299,
+      "bottom": 1051
+    },
+    "status": {
+      "x": 728,
+      "y": 752,
+      "width": 325,
+      "height": 299,
+      "bottom": 1051
+    },
+    "assistant": {
+      "x": 1070,
+      "y": 98,
+      "width": 318,
+      "height": 488,
+      "bottom": 586
+    },
+    "activity": {
+      "x": 1070,
+      "y": 602,
+      "width": 318,
+      "height": 156,
+      "bottom": 758
+    }
+  },
+  "1366x768": {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "document": {
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 4,
+      "width": 218,
+      "height": 758,
+      "bottom": 762
+    },
+    "hero": {
+      "x": 250,
+      "y": 98,
+      "width": 730,
+      "height": 370,
+      "bottom": 468
+    },
+    "quickActions": {
+      "x": 250,
+      "y": 484,
+      "width": 730,
+      "height": 84,
+      "bottom": 568
+    },
+    "templates": {
+      "x": 250,
+      "y": 584,
+      "width": 419,
+      "height": 304,
+      "bottom": 888
+    },
+    "plugins": {
+      "x": 250,
+      "y": 904,
+      "width": 419,
+      "height": 297,
+      "bottom": 1202
+    },
+    "status": {
+      "x": 685,
+      "y": 904,
+      "width": 295,
+      "height": 297,
+      "bottom": 1202
+    },
+    "assistant": {
+      "x": 996,
+      "y": 98,
+      "width": 318,
+      "height": 486,
+      "bottom": 584
+    },
+    "activity": {
+      "x": 996,
+      "y": 600,
+      "width": 318,
+      "height": 154,
+      "bottom": 754
+    }
+  },
+  "1280x800": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "document": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 4,
+      "width": 200,
+      "height": 790,
+      "bottom": 794
+    },
+    "hero": {
+      "x": 232,
+      "y": 98,
+      "width": 692,
+      "height": 378,
+      "bottom": 476
+    },
+    "quickActions": {
+      "x": 232,
+      "y": 492,
+      "width": 692,
+      "height": 84,
+      "bottom": 576
+    },
+    "templates": {
+      "x": 232,
+      "y": 592,
+      "width": 397,
+      "height": 302,
+      "bottom": 894
+    },
+    "plugins": {
+      "x": 232,
+      "y": 910,
+      "width": 397,
+      "height": 333,
+      "bottom": 1243
+    },
+    "status": {
+      "x": 645,
+      "y": 910,
+      "width": 279,
+      "height": 333,
+      "bottom": 1243
+    },
+    "assistant": {
+      "x": 940,
+      "y": 98,
+      "width": 288,
+      "height": 522,
+      "bottom": 620
+    },
+    "activity": {
+      "x": 940,
+      "y": 636,
+      "width": 288,
+      "height": 169,
+      "bottom": 805
+    }
+  },
+  "1024x768": {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "document": {
+      "scrollWidth": 1024,
+      "clientWidth": 1024,
+      "scrollHeight": 768,
+      "clientHeight": 768,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "hero": {
+      "x": 28,
+      "y": 152,
+      "width": 968,
+      "height": 335,
+      "bottom": 487
+    },
+    "quickActions": {
+      "x": 28,
+      "y": 503,
+      "width": 968,
+      "height": 54,
+      "bottom": 557
+    },
+    "templates": {
+      "x": 28,
+      "y": 573,
+      "width": 559,
+      "height": 289,
+      "bottom": 862
+    },
+    "plugins": {
+      "x": 28,
+      "y": 878,
+      "width": 559,
+      "height": 280,
+      "bottom": 1158
+    },
+    "status": {
+      "x": 603,
+      "y": 878,
+      "width": 393,
+      "height": 280,
+      "bottom": 1158
+    },
+    "assistant": {
+      "x": 28,
+      "y": 1174,
+      "width": 476,
+      "height": 479,
+      "bottom": 1653
+    },
+    "activity": {
+      "x": 520,
+      "y": 1174,
+      "width": 476,
+      "height": 479,
+      "bottom": 1653
+    }
+  },
+  "768x1024": {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "document": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1024,
+      "clientHeight": 1024,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "hero": {
+      "x": 28,
+      "y": 152,
+      "width": 712,
+      "height": 461,
+      "bottom": 613
+    },
+    "quickActions": {
+      "x": 28,
+      "y": 629,
+      "width": 712,
+      "height": 122,
+      "bottom": 751
+    },
+    "templates": {
+      "x": 28,
+      "y": 767,
+      "width": 712,
+      "height": 611,
+      "bottom": 1379
+    },
+    "plugins": {
+      "x": 28,
+      "y": 1662,
+      "width": 712,
+      "height": 244,
+      "bottom": 1906
+    },
+    "status": {
+      "x": 28,
+      "y": 1922,
+      "width": 712,
+      "height": 255,
+      "bottom": 2176
+    },
+    "assistant": {
+      "x": 28,
+      "y": 2192,
+      "width": 348,
+      "height": 480,
+      "bottom": 2672
+    },
+    "activity": {
+      "x": 392,
+      "y": 2192,
+      "width": 348,
+      "height": 480,
+      "bottom": 2672
+    }
+  },
+  "390x844": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "clientHeight": 844,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "hero": {
+      "x": 20,
+      "y": 229,
+      "width": 350,
+      "height": 601,
+      "bottom": 830
+    },
+    "quickActions": {
+      "x": 20,
+      "y": 846,
+      "width": 350,
+      "height": 258,
+      "bottom": 1104
+    },
+    "templates": {
+      "x": 20,
+      "y": 1120,
+      "width": 350,
+      "height": 1118,
+      "bottom": 2238
+    },
+    "plugins": {
+      "x": 20,
+      "y": 2559,
+      "width": 350,
+      "height": 258,
+      "bottom": 2817
+    },
+    "status": {
+      "x": 20,
+      "y": 2833,
+      "width": 350,
+      "height": 396,
+      "bottom": 3229
+    },
+    "assistant": {
+      "x": 20,
+      "y": 3245,
+      "width": 350,
+      "height": 480,
+      "bottom": 3724
+    },
+    "activity": {
+      "x": 20,
+      "y": 3740,
+      "width": 350,
+      "height": 150,
+      "bottom": 3890
+    }
+  },
+  "360x800": {
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "document": {
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "horizontalOverflow": 0
+    },
+    "sidebar": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "bottom": 0
+    },
+    "hero": {
+      "x": 20,
+      "y": 248,
+      "width": 320,
+      "height": 601,
+      "bottom": 849
+    },
+    "quickActions": {
+      "x": 20,
+      "y": 865,
+      "width": 320,
+      "height": 258,
+      "bottom": 1123
+    },
+    "templates": {
+      "x": 20,
+      "y": 1139,
+      "width": 320,
+      "height": 1054,
+      "bottom": 2193
+    },
+    "plugins": {
+      "x": 20,
+      "y": 2514,
+      "width": 320,
+      "height": 258,
+      "bottom": 2772
+    },
+    "status": {
+      "x": 20,
+      "y": 2788,
+      "width": 320,
+      "height": 396,
+      "bottom": 3184
+    },
+    "assistant": {
+      "x": 20,
+      "y": 3200,
+      "width": 320,
+      "height": 480,
+      "bottom": 3679
+    },
+    "activity": {
+      "x": 20,
+      "y": 3695,
+      "width": 320,
+      "height": 113,
+      "bottom": 3809
+    }
+  }
+}

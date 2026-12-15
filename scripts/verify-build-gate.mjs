@@ -13,7 +13,7 @@ try {
     // boundary in a local production build (same filter as the e2e suites).
     page.on('console', (message) => { if (message.type() === 'error' && !/status of (401|403)/.test(message.text())) errors.push(`console: ${message.text().slice(0, 160)}`); });
 
-    await page.goto(`${base}/build?intro=1`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${base}/build?gate=1`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1200);
 
     const gate = page.locator('.dev-entry');
@@ -40,13 +40,13 @@ try {
     assert.equal(await page.locator('.dev-observatory').count(), 1, `${width}: the workspace must be revealed`);
 
     // The intent is remembered for this tab, so a plain reload does not re-ask.
-    // (`?intro=1` is the explicit replay switch and always reopens the gate.)
+    // (`?gate=1` is the explicit replay switch and always reopens the gate.)
     await page.goto(`${base}/build`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(900);
     assert.equal(await page.locator('.dev-entry').count(), 0, `${width}: a stored intent must not re-ask`);
 
     // Escape must never dismiss the gate while it is up.
-    await page.goto(`${base}/build?intro=1`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${base}/build?gate=1`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(900);
     await page.locator('#dev-entry-input').press('Escape');
     await page.waitForTimeout(300);
@@ -61,7 +61,7 @@ try {
 
   // The starter list the gate offers is the same one the workspace offers.
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-  await page.goto(`${base}/build?intro=1`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${base}/build?gate=1`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(900);
   const offered = await page.locator('.dev-entry__starters button').allInnerTexts();
   assert.deepEqual(offered, ['WEB APP', 'DESKTOP APP', 'ANDROID', 'SYSTEM TOOL', 'AI SYSTEM']);

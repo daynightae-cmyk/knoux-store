@@ -1,0 +1,191 @@
+{
+  "route": "/build",
+  "state": "default",
+  "template": null,
+  "referenceStatus": "PROTECTED",
+  "pageFile": "src/app/build/page.tsx",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "motion": "reduced",
+  "requestedAt": "2026-12-11T16:51:42.027Z",
+  "capturedAt": "2026-12-11T16:51:47.324Z",
+  "head": "cfdc07cae8dc2f68e79ddfe760f522acce36d6dd",
+  "buildId": "OC_XV3yFbf0xVg98_ocCq",
+  "serverPid": 23824,
+  "port": 60747,
+  "httpStatus": 200,
+  "finalUrl": "http://127.0.0.1:60747/build",
+  "navigationError": null,
+  "metrics": {
+    "url": "http://127.0.0.1:60747/build",
+    "title": "Welcome to KNOUX STORE — KNOuX",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "dpr": 1
+    },
+    "document": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "clientHeight": 1024,
+      "scrollHeight": 1024,
+      "overflowX": 0
+    },
+    "body": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "main": {
+      "x": 0,
+      "y": 58,
+      "width": 768,
+      "height": 966,
+      "top": 58,
+      "right": 768,
+      "bottom": 1024,
+      "left": 0
+    },
+    "anchors": [
+      {
+        "name": "page-title",
+        "x": 284.75,
+        "y": 180.875,
+        "width": 198.5,
+        "height": 34,
+        "top": 180.875,
+        "right": 483.25,
+        "bottom": 214.875,
+        "left": 284.75
+      },
+      {
+        "name": "main",
+        "x": 0,
+        "y": 58,
+        "width": 768,
+        "height": 966,
+        "top": 58,
+        "right": 768,
+        "bottom": 1024,
+        "left": 0
+      }
+    ],
+    "sections": [],
+    "imageElements": []
+  },
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:60747/api/build/project",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:60747/api/build/environment",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:60747/api/build/git",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "location": {
+        "url": "http://127.0.0.1:60747/api/build/integrations",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "badResponses": [],
+  "authRefusals": [
+    {
+      "url": {
+        "host": "127.0.0.1:60747",
+        "pathname": "/api/build/project"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:60747",
+        "pathname": "/api/build/environment"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:60747",
+        "pathname": "/api/build/git"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:60747",
+        "pathname": "/api/build/integrations"
+      },
+      "status": 401,
+      "classification": "EXPECTED_AUTH_REFUSAL"
+    }
+  ],
+  "imageAssets": [
+    {
+      "url": {
+        "host": "127.0.0.1:60747",
+        "pathname": "/textures/welcome-nebula.webp"
+      },
+      "contentType": "image/webp",
+      "bytes": 145884,
+      "sha256": "063906f28038345eddd1617fb018a5b400c8ea9d6bfddba37a347dbd17284dde"
+    },
+    {
+      "url": {
+        "host": "127.0.0.1:60747",
+        "pathname": "/textures/welcome-dust.webp"
+      },
+      "contentType": "image/webp",
+      "bytes": 7638,
+      "sha256": "5e1cf9e0a5a036d9332b12f43399fc50a6c494be5e65c7bb4ce88dd64d26d62e"
+    }
+  ],
+  "sectionCrops": [
+    {
+      "name": "main",
+      "file": "sections/main.png",
+      "fallback": true
+    }
+  ],
+  "unexpectedConsoleErrors": [],
+  "unexpectedResponses": [],
+  "imageAssetCount": 2
+}

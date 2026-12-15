@@ -177,6 +177,37 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 128px;
+  /* Aliases for the Build workspace surfaces. The marketplace and KFlux modules
+     were written against a semantic surface vocabulary that this stylesheet
+     never defined, so 51 declarations resolved to an invalid value and the
+     panels rendered with no background, no border and inherited text colour.
+     These are aliases, not a second token system: every value below is the
+     token above it, so the one palette in this file remains the only palette.
+     Mapping, for the record:
+       surface-primary -> surface        surface-secondary -> surface-2
+       surface-canvas  -> panel          text-primary     -> text
+       text-secondary  -> text-dim       border-subtle    -> line
+       primary-main    -> violet         primary-subtle   -> violet @ 16%
+       primary-border  -> violet @ 42%   badge-info       -> violet @ 18%
+       badge-info-text -> violet-soft    status-connected -> signal-green @ 16%
+       success-main    -> signal-green   tag-background   -> white @ 5%
+       tag-text        -> muted                                            */
+  --surface-primary: var(--surface);
+  --surface-secondary: var(--surface-2);
+  --surface-canvas: var(--panel);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-dim);
+  --border-subtle: var(--line);
+  --primary-main: var(--violet);
+  --primary-subtle: rgba(167, 139, 250, 0.16);
+  --primary-border: rgba(167, 139, 250, 0.42);
+  --badge-info: rgba(167, 139, 250, 0.18);
+  --badge-info-text: var(--violet-soft);
+  --status-connected: rgba(134, 239, 172, 0.16);
+  --success-main: var(--signal-green);
+  --tag-background: rgba(255, 255, 255, 0.05);
+  --tag-text: var(--muted);
+  --error-main: var(--signal-red);
 }
 
 /* --- Layout primitives -------------------------------------------- */

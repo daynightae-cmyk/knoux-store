@@ -453,8 +453,10 @@ test('both scoped UI surfaces wire a real cancel handler and accessible minimum 
   const monitor = await readFile(new URL('../src/components/build/generator/GenerationMonitor.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/components/build/generator/preview-workspace.module.css', import.meta.url), 'utf8');
   assert.match(home, /onCancel=\{cancelPlanning\}/);
-  assert.match(home, /onClick=\{cancelPlanning\}>Cancel planning/);
-  assert.match(monitor, /onClick=\{onCancel\}>Cancel planning/);
+  // The label is now an i18n call site; the assertion still proves a real
+  // handler is wired to the "Cancel planning" copy in both surfaces.
+  assert.match(home, /onClick=\{cancelPlanning\}>\{translate\('Cancel planning'/);
+  assert.match(monitor, /onClick=\{onCancel\}>\{t\('Cancel planning'/);
   assert.match(css, /min-height: 44px/);
   assert.match(css, /minmax\(min\(100%, 145px\), 1fr\)/);
 });

@@ -1,6 +1,15 @@
 # VISUAL_ROUTE_COVERAGE — KNOuX Store
 
-Enumerated from current source (`src/app/**/page.tsx`, 72 page files). Grouped by family.
+> **DOC DECISION: UPDATE (2026-12-15, WP-R15 / F-T09-006, WP-R13 / F-T15-002).**
+> This is the visual-pass inventory of the 16 route families. The `visual-audit/`
+> evidence paths in the table point to captures from that pass which are not
+> present in this checkout and are not tracked; statuses (`DONE`/`PASS`) are
+> that pass's record, not current proof. Current automated coverage is the
+> Playwright/unit suite run in CI. The tree held 72 `page.tsx` files when the
+> table was written and holds 96 on 2026-12-15; the table tracks families, not
+> every route file.
+
+Enumerated from the visual-pass source (`src/app/**/page.tsx`, 72 page files at the time; 96 on 2026-12-15). Grouped by family.
 
 | Pattern | Source file | Family | Shared template | Dynamic params | Status | Required tests | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,3 +58,4 @@ Enumerated from current source (`src/app/**/page.tsx`, 72 page files). Grouped b
 Notes:
 - Catalog templates (themes/plugins/blocks/patterns/starter-sites) share `WordPressCatalog`; representative values only, no per-record duplicates.
 - Command subpages share `command-shell.css`; pass the shell + representative pages.
+- Evidence column entries are historical pass references, not files tracked in this repository; do not cite them as current verification.

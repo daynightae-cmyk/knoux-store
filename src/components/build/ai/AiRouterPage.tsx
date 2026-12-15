@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { cueAtmosphere } from "../dev/living-atmosphere";
 import { DevPanel } from "../dev/DevUI";
 import { providerMark } from "../providers/provider-marks";
@@ -11,6 +11,7 @@ import { AiCenterPage } from "./AiCenterLayout";
 import {
   buildOrbitalProviders,
   computeOrbitalGeometry,
+  resolveOrbitalLayout,
   type OrbitalHealthInput,
   type OrbitalProviderNode,
   type OrbitalRegistryEntry,
@@ -89,6 +90,8 @@ export function AiRouterPage({
   const [providerReadError, setProviderReadError] = useState<string | null>(null);
   const [inspectedId, setInspectedId] = useState<string>("");
   const nodeRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [orbitLayout, setOrbitLayout] = useState<Array<{ xPct: number; yPct: number }>>([]);
 
   const loadProviders = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -148,9 +151,75 @@ export function AiRouterPage({
   );
   const totalCount = orbitalProviders.length;
 
+  /*
+   * The ring's slot count is fixed by the registry, but the pixel width of a
+   * provider pill is not: it depends on the provider's own display name. When
+   * many providers are registered, neighbouring slots on the narrow top and
+   * bottom arcs would overlap and swallow each other's labels and click
+   * targets. The layout is therefore measured from the rendered DOM and
+   * resolved against the real pill boxes, not assumed from the slot count.
+   */
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const nodes = nodeRefs.current.filter((node): node is HTMLButtonElement => Boolean(node));
+    if (!stage || !nodes.length) return;
+
+    const measure = () => {
+      const stageBox = stage.getBoundingClientRect();
+      const widest = nodes.reduce((max, node) => Math.max(max, node.getBoundingClientRect().width), 0);
+      const tallest = nodes.reduce((max, node) => Math.max(max, node.getBoundingClientRect().height), 0);
+      if (!stageBox.width || !stageBox.height || !widest || !tallest) return;
+
+      const geometries = nodes.map((_, index) => computeOrbitalGeometry(index, nodes.length));
+      const resolved = resolveOrbitalLayout(geometries, {
+        stageWidth: stageBox.width,
+        stageHeight: stageBox.height,
+        pillWidth: widest,
+        pillHeight: tallest,
+      });
+      setOrbitLayout((previous) => {
+        const next = resolved.map((point) => ({ xPct: point.xPct, yPct: point.yPct }));
+        if (
+          previous.length === next.length &&
+          previous.every((point, index) => Math.abs(point.xPct - next[index].xPct) < 0.01 && Math.abs(point.yPct - next[index].yPct) < 0.01)
+        ) {
+          return previous;
+        }
+        return next;
+      });
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [totalCount]);
+
   const routedProviderId = decision?.status === "resolved" ? decision.selected?.providerId ?? null : null;
   const activeFocusId = routedProviderId ?? (inspectedId || orbitalProviders[0]?.providerId || "");
   const inspectedProvider = orbitalProviders.find((provider) => provider.providerId === activeFocusId) ?? orbitalProviders[0] ?? null;
+
+  /*
+   * The hero's availability state is measured, never assumed. It reports what
+   * the registry read actually returned: an unreadable health feed, a sign-in
+   * boundary, an empty registry, or the number of configured providers. The
+   * page never claims the router is "online" merely because it rendered.
+   */
+  const availability = providerReadError
+    ? { tone: "bad" as const, label: "HEALTH UNREADABLE", note: providerReadError }
+    : authRequired
+      ? { tone: "warn" as const, label: "SIGN-IN REQUIRED FOR HEALTH", note: "Registered providers remain visible. Reading configured credentials requires a signed-in Build account." }
+      : totalCount === 0
+        ? { tone: "warn" as const, label: "NO REGISTERED PROVIDERS", note: "The canonical adapter registry returned no providers this render." }
+        : {
+            tone: configuredCount === 0 ? ("warn" as const) : ("ok" as const),
+            label: `REGISTRY LOADED · ${configuredCount}/${totalCount} CONFIGURED`,
+            note: "A decision resolves which model would serve the request. It is not an inference.",
+          };
+
+  const manualOptions = orbitalProviders.filter((provider) => provider.configured);
+  const manualModelHint = orbitalProviders.find((provider) => provider.providerId === manualProvider)?.sampleModelId ?? null;
+  const manualIncomplete = mode === "manual" && (!manualProvider.trim() || !manualModel.trim());
 
   function selectOrbitalNode(node: OrbitalProviderNode) {
     setInspectedId(node.providerId);
@@ -234,13 +303,30 @@ export function AiRouterPage({
     <div className={styles.router} data-routing={loading} data-reduced={state.preferences.motion === "reduced" ? "" : undefined}>
       <AiCenterPage
         heading={
-          <header className={`dev-page-heading ${styles.title}`}>
-            <span className="dev-mini-label">AI RUNTIME / ROUTER</span>
-            <h2>Router v2</h2>
-            <p>
-              Score-based routing across real registered providers with health, latency, cost, and context-fit factors.
-              AUTO explains its decision. MANUAL is never silently overridden.
-            </p>
+          <header className={styles.title}>
+            <span className={styles.titleIcon} aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 6h5l3 6-3 6H4M9 6h11M9 18h11M15 12h5" />
+                <circle cx="20" cy="6" r="1.6" />
+                <circle cx="20" cy="18" r="1.6" />
+                <circle cx="20" cy="12" r="1.6" />
+              </svg>
+            </span>
+            <div className={styles.titleCopy}>
+              <span className="dev-mini-label">AI RUNTIME / ROUTER</span>
+              <h2>Router v2</h2>
+              <p>
+                Score-based routing across real registered providers with health, latency, cost, and context-fit factors.
+                AUTO explains its decision. MANUAL is never silently overridden.
+              </p>
+            </div>
+            <div className={styles.titleState} role="status">
+              <span className={styles.statePill} data-tone={availability.tone}>{availability.label}</span>
+              <svg className={styles.ekg} viewBox="0 0 168 30" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,15 26,15 34,6 42,24 50,15 78,15 86,10 94,20 102,15 140,15 148,8 156,22 168,15" />
+              </svg>
+              <span className={styles.stateNote}>{availability.note}</span>
+            </div>
           </header>
         }
       >
@@ -262,21 +348,24 @@ export function AiRouterPage({
             </div>
           </div>
 
-          <div className={styles.orbitalStage}>
+          <div className={styles.orbitalStage} ref={stageRef}>
             <svg className={styles.orbitalSvg} viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
-              <ellipse className={styles.orbitRingOuter} cx="500" cy="260" rx="390" ry="192" />
-              <ellipse className={styles.orbitRingInner} cx="500" cy="260" rx="238" ry="118" />
-              <ellipse className={styles.orbitPulse} cx="500" cy="260" rx="390" ry="192" pathLength="1000" />
+              <ellipse className={styles.orbitRingOuter} cx="500" cy="260" rx="400" ry="172" />
+              <ellipse className={styles.orbitRingInner} cx="500" cy="260" rx="246" ry="104" />
+              <ellipse className={styles.orbitPulse} cx="500" cy="260" rx="400" ry="172" pathLength="1000" />
               {orbitalProviders.map((node, index) => {
                 const geom = computeOrbitalGeometry(index, totalCount);
+                const point = orbitLayout[index];
+                const svgX = point ? (point.xPct / 100) * 1000 : geom.svgX;
+                const svgY = point ? (point.yPct / 100) * 520 : geom.svgY;
                 const selectedNode = routedProviderId === node.providerId || inspectedProvider?.providerId === node.providerId;
                 return (
                   <line
                     key={node.providerId}
                     x1="500"
                     y1="260"
-                    x2={geom.svgX}
-                    y2={geom.svgY}
+                    x2={svgX}
+                    y2={svgY}
                     className={styles.spoke}
                     data-configured={String(node.configured)}
                     data-selected={String(selectedNode)}
@@ -299,12 +388,13 @@ export function AiRouterPage({
             <div className={styles.orbitNodes} role="group" aria-label="Registered providers in orbital ring">
               {orbitalProviders.map((node, index) => {
                 const geom = computeOrbitalGeometry(index, totalCount);
+                const point = orbitLayout[index];
                 const isInspected = inspectedProvider?.providerId === node.providerId;
                 const isRouted = routedProviderId === node.providerId;
                 const nodeStyle = {
                   "--node-accent": node.accent,
-                  "--orbit-x": `${geom.xPct.toFixed(2)}%`,
-                  "--orbit-y": `${geom.yPct.toFixed(2)}%`,
+                  "--orbit-x": `${(point?.xPct ?? geom.xPct).toFixed(2)}%`,
+                  "--orbit-y": `${(point?.yPct ?? geom.yPct).toFixed(2)}%`,
                 } as CSSProperties;
 
                 return (
@@ -407,133 +497,179 @@ export function AiRouterPage({
 
         <div className={styles.routingStage}>
           <DevPanel title="Router Input" className={styles.prompt}>
-            <textarea
-              className="dev-field"
-              style={{
-                width: "100%",
-                minHeight: 60,
-                padding: 12,
-                fontFamily: "inherit",
-              }}
-              placeholder="Enter a prompt to route…"
-              aria-label="Routing prompt"
-              maxLength={16000}
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-            />
-
-            <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
-              <select
-                value={taskClass}
-                onChange={(e) => setTaskClass(e.target.value)}
+            <div className={styles.inputGrid}>
+              <textarea
                 className="dev-field"
-                style={{ padding: 8 }}
-                aria-label="Task class"
-              >
-                {TASK_CLASSES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
+                placeholder="Enter a prompt to route…"
+                aria-label="Routing prompt"
+                maxLength={16000}
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+              />
 
-              <div className="dev-tabs" role="tablist" aria-label="Routing mode">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "auto"}
-                  className={`dev-tab ${mode === "auto" ? "dev-tab--active" : ""}`}
-                  onClick={() => setMode("auto")}
-                >
-                  AUTO
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === "manual"}
-                  className={`dev-tab ${mode === "manual" ? "dev-tab--active" : ""}`}
-                  onClick={() => setMode("manual")}
-                >
-                  MANUAL
-                </button>
+              <div className={styles.controlRow}>
+                <label className={styles.controlField}>
+                  <span>Task class</span>
+                  <select
+                    value={taskClass}
+                    onChange={(e) => setTaskClass(e.target.value)}
+                    className="dev-field"
+                    aria-label="Task class"
+                  >
+                    {TASK_CLASSES.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <div className={styles.modeGroup}>
+                  <span className={styles.controlLabel}>Routing mode</span>
+                  <div className="dev-tabs" role="tablist" aria-label="Routing mode">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === "auto"}
+                      className={`dev-tab ${mode === "auto" ? "dev-tab--active" : ""}`}
+                      onClick={() => setMode("auto")}
+                    >
+                      AUTO
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === "manual"}
+                      className={`dev-tab ${mode === "manual" ? "dev-tab--active" : ""}`}
+                      onClick={() => setMode("manual")}
+                    >
+                      MANUAL
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
             {mode === "manual" ? (
               <div className={styles.manualFields}>
-                <input
-                  className="dev-field"
-                  style={{ flex: 1, padding: 8 }}
-                  placeholder="Provider ID"
-                  aria-label="Provider ID"
-                  value={manualProvider}
-                  onChange={(e) => setManualProvider(e.target.value)}
-                />
-                <input
-                  className="dev-field"
-                  style={{ flex: 1, padding: 8 }}
-                  placeholder="Model ID"
-                  aria-label="Model ID"
-                  value={manualModel}
-                  onChange={(e) => setManualModel(e.target.value)}
-                />
+                <label className={styles.manualField}>
+                  <span>Provider ID</span>
+                  <select
+                    className="dev-field"
+                    aria-label="Provider ID"
+                    value={manualProvider}
+                    onChange={(e) => setManualProvider(e.target.value)}
+                  >
+                    <option value="">Select a configured provider…</option>
+                    {(manualOptions.length ? manualOptions : orbitalProviders).map((provider) => (
+                      <option key={provider.providerId} value={provider.providerId}>
+                        {provider.displayName} — {provider.configured ? provider.statusLabel : "unconfigured"}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className={styles.manualField}>
+                  <span>Model ID</span>
+                  <input
+                    className="dev-field"
+                    placeholder={manualModelHint ?? "Exact model id"}
+                    aria-label="Model ID"
+                    list="router-manual-models"
+                    value={manualModel}
+                    onChange={(e) => setManualModel(e.target.value)}
+                  />
+                  <datalist id="router-manual-models">
+                    {manualModelHint ? <option value={manualModelHint} /> : null}
+                  </datalist>
+                </label>
               </div>
             ) : null}
+            {manualIncomplete ? (
+              <p className="dev-note" role="status">MANUAL requires an exact provider and model. The router will not substitute another provider or model.</p>
+            ) : null}
 
-            <div style={{ display: "flex", gap: 12, marginTop: 8, flexWrap: "wrap" }}>
-              <label className="dev-check">
-                <input
-                  type="checkbox"
-                  checked={visionReq}
-                  onChange={(e) => setVisionReq(e.target.checked)}
-                />
-                Vision required
-              </label>
-              <label className="dev-check">
-                <input
-                  type="checkbox"
-                  checked={toolsReq}
-                  onChange={(e) => setToolsReq(e.target.checked)}
-                />
-                Tools required
-              </label>
-              <label className="dev-check">
-                <input
-                  type="checkbox"
-                  checked={structuredReq}
-                  onChange={(e) => setStructuredReq(e.target.checked)}
-                />
-                Structured output
-              </label>
-              <label className="dev-check">
-                <input
-                  type="checkbox"
-                  checked={noFallback}
-                  onChange={(e) => setNoFallback(e.target.checked)}
-                />
-                No fallback
-              </label>
-            </div>
+            <div className={styles.inputFoot}>
+              <div className={styles.checkRow}>
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={visionReq}
+                    onChange={(e) => setVisionReq(e.target.checked)}
+                  />
+                  <span>Vision required</span>
+                </label>
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={toolsReq}
+                    onChange={(e) => setToolsReq(e.target.checked)}
+                  />
+                  <span>Tools required</span>
+                </label>
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={structuredReq}
+                    onChange={(e) => setStructuredReq(e.target.checked)}
+                  />
+                  <span>Structured output</span>
+                </label>
+                <label className={styles.check}>
+                  <input
+                    type="checkbox"
+                    checked={noFallback}
+                    onChange={(e) => setNoFallback(e.target.checked)}
+                  />
+                  <span>No fallback</span>
+                </label>
+              </div>
 
-            <div className="dev-actions" style={{ marginTop: 8 }}>
-              <button
-                type="button"
-                className="bo-action bo-action--primary"
-                disabled={loading || (mode === "manual" && (!manualProvider.trim() || !manualModel.trim()))}
-                onClick={() => void runRouter()}
-              >
-                {loading ? "ROUTING…" : "ROUTE"}
-              </button>
+              <div className={styles.actionRow}>
+                <button
+                  type="button"
+                  className={styles.goldAction}
+                  disabled={loading || manualIncomplete}
+                  onClick={() => void runRouter()}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12 20 4l-7 16-2.5-6z" />
+                  </svg>
+                  {loading ? "ROUTING…" : "ROUTE"}
+                </button>
+                <span className={styles.sendNote}>
+                  {mode === "manual"
+                    ? "MANUAL is honoured exactly. No provider or model is substituted."
+                    : "AUTO scores the real eligible candidates and explains the result."}
+                </span>
+              </div>
             </div>
           </DevPanel>
           <section className={styles.outcome} aria-label="Route outcome" aria-busy={loading}>
             {!decision && !error && (
               <DevPanel title="Routing Decision">
-                <p role="status" className="dev-note">
-                  {loading
-                    ? "Evaluating the request…"
-                    : "Run the router to view the selected model, routing reasons, and fallback order."}
-                </p>
+                <div className={styles.decisionBody}>
+                  <p role="status" className="dev-note">
+                    {loading
+                      ? "Evaluating the request…"
+                      : "Run the router to view the selected model, routing reasons, and fallback order."}
+                  </p>
+                  <svg className={styles.decisionWave} viewBox="0 0 400 108" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      d="M0 96 C 40 96 44 44 78 44 C 110 44 112 88 142 88 C 176 88 180 24 214 24 C 248 24 252 78 284 78 C 320 78 326 34 360 34 C 380 34 388 56 400 62"
+                      fill="none"
+                      stroke="#c084fc"
+                      strokeWidth="1.4"
+                      opacity=".7"
+                    />
+                    <path
+                      d="M0 104 C 46 104 52 70 92 70 C 132 70 138 96 176 96 C 214 96 222 48 258 48 C 296 48 302 88 340 88 C 366 88 382 70 400 76"
+                      fill="none"
+                      stroke="#a855f7"
+                      strokeWidth="1"
+                      opacity=".45"
+                    />
+                  </svg>
+                </div>
               </DevPanel>
             )}
             {error ? (
@@ -544,79 +680,75 @@ export function AiRouterPage({
 
             {decision ? (
               <DevPanel title="Routing Decision">
-                {decision.status === "resolved" && decision.selected ? (
-                  <>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: 8,
-                        flexWrap: "wrap",
-                        marginBottom: 12,
-                      }}
-                    >
-                      <span className="dev-tag" data-tone="ok">
-                        SELECTED
-                      </span>
-                      <span className="dev-tag">
-                        {decision.selected.providerId} / {decision.selected.modelId}
-                      </span>
-                      <span className="dev-tag">
-                        Context: {decision.contextFit}
-                      </span>
-                    </div>
-                    <div style={{ marginBottom: 12 }}>
-                      <strong>WHY</strong>
-                      <ul style={{ marginTop: 6, paddingLeft: 20 }}>
-                        {decision.reasons.map((r, i) => (
-                          <li key={i} className="dev-note">
-                            {r}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    {decision.fallbackChain.length > 0 ? (
-                      <div>
-                        <strong>FALLBACK</strong>
-                        <div style={{ marginTop: 6 }}>
-                          {decision.fallbackChain.map((f, i) => (
-                            <span key={i} className="dev-tag" style={{ marginRight: 6 }}>
-                              {f.providerId} / {f.modelId}
-                            </span>
-                          ))}
-                        </div>
+                <div className={styles.decisionBody}>
+                  {decision.status === "resolved" && decision.selected ? (
+                    <>
+                      <div className={styles.selectedStrip}>
+                        <span className="dev-tag" data-tone="ok">
+                          SELECTED
+                        </span>
+                        <span className="dev-tag">
+                          {decision.selected.providerId} / {decision.selected.modelId}
+                        </span>
+                        <span className="dev-tag">
+                          Context: {decision.contextFit}
+                        </span>
                       </div>
-                    ) : null}
-                  </>
-                ) : (
-                  <div
-                    style={{
-                      padding: 12,
-                      border: "1px solid var(--dev-bad)",
-                      borderRadius: 4,
-                    }}
-                  >
-                    <strong style={{ color: "var(--dev-bad)" }}>UNAVAILABLE</strong>
-                    <p className="dev-note" style={{ marginTop: 6 }}>
-                      {decision.blocker}
-                    </p>
-                  </div>
-                )}
+                      <p className="dev-note">
+                        Routing decision only · no model inference, generation or task execution is implied.
+                        {decision.estimatedCost
+                          ? ` Estimated cost basis: ${decision.estimatedCost.basis}${decision.estimatedCost.amount != null ? ` · ${decision.estimatedCost.amount}` : ""}.`
+                          : ""}
+                        {Object.keys(decision.health ?? {}).length
+                          ? ` Health evidence: ${Object.entries(decision.health).map(([id, state]) => `${id} ${state}`).join(", ")}.`
+                          : ""}
+                      </p>
+                      <div className={styles.decisionMeta} style={{ marginTop: 12 }}>
+                        <strong>WHY</strong>
+                        <ul className={styles.reasonList}>
+                          {decision.reasons.map((r, i) => (
+                            <li key={i}>{r}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      {decision.fallbackChain.length > 0 ? (
+                        <div className={styles.decisionMeta} style={{ marginTop: 10 }}>
+                          <strong>FALLBACK</strong>
+                          <div style={{ marginTop: 6 }}>
+                            {decision.fallbackChain.map((f, i) => (
+                              <span key={i} className="dev-tag" style={{ marginRight: 6 }}>
+                                {f.providerId} / {f.modelId}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+                    </>
+                  ) : (
+                    <div className={styles.blocker}>
+                      <strong>UNAVAILABLE</strong>
+                      <p className="dev-note" style={{ marginTop: 6 }}>
+                        {decision.blocker}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </DevPanel>
             ) : null}
           </section>
         </div>
 
         {decision && decision.candidates.length > 0 && (
-          <DevPanel title={`Candidates (${decision.candidates.length})`}>
+          <DevPanel title={`Candidates (${decision.candidates.length})`} className={styles.candidatePanel}>
             <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Routing candidates">
-              <table className="dev-kv-table" style={{ width: "100%" }}>
+              <table className="dev-kv-table">
                 <thead>
                   <tr>
-                    <th>Provider</th>
-                    <th>Model</th>
-                    <th>Score</th>
-                    <th>Accepted</th>
-                    <th>Reason</th>
+                    <th scope="col">Provider</th>
+                    <th scope="col">Model</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Accepted</th>
+                    <th scope="col">Reason</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -6,6 +6,7 @@
     "src/app/**/layout.tsx",
     "tests/*.test.mjs",
     "tests/*.mjs",
+    "tests/fixtures/*.mjs",
     "e2e/**/*.ts"
   ],
   "project": [
@@ -27,7 +28,8 @@
     "src/lib/auth/provider.ts",
     "src/lib/supabase/client.ts",
     "src/lib/ai/adapters/vendors.ts",
-    "src/components/build/providers/UniversalProviderEngine.tsx"
+    "src/components/build/providers/UniversalProviderEngine.tsx",
+    "src/components/build/dev/SignatureBoot.tsx"
   ],
   "ignoreDependencies": [],
   "ignoreBinaries": [],

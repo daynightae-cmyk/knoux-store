@@ -1,0 +1,1038 @@
+{
+  "capturedAt": "2026-12-14T17:14:00.150Z",
+  "base": "http://127.0.0.1:3451",
+  "records": [
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "1672x941",
+        "width": 1672,
+        "height": 941
+      },
+      "status": 200,
+      "file": "build___build-1672x941.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "1440x900",
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "file": "build___build-1440x900.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "clientHeight": 900
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "1366x768",
+        "width": 1366,
+        "height": 768
+      },
+      "status": 200,
+      "file": "build___build-1366x768.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1366,
+        "clientWidth": 1366,
+        "scrollHeight": 768,
+        "clientHeight": 768
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "1280x800",
+        "width": 1280,
+        "height": 800
+      },
+      "status": 200,
+      "file": "build___build-1280x800.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "1024x768",
+        "width": 1024,
+        "height": 768
+      },
+      "status": 200,
+      "file": "build___build-1024x768.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "clientHeight": 768
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "768x1024",
+        "width": 768,
+        "height": 1024
+      },
+      "status": 200,
+      "file": "build___build-768x1024.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "scrollHeight": 1024,
+        "clientHeight": 1024
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "file": "build___build-390x844.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 844,
+        "clientHeight": 844
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build",
+      "viewport": {
+        "name": "360x800",
+        "width": 360,
+        "height": 800
+      },
+      "status": 200,
+      "file": "build___build-360x800.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": "KNOuX Build",
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "1672x941",
+        "width": 1672,
+        "height": 941
+      },
+      "status": 200,
+      "file": "build___build_intro_1-1672x941.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "1440x900",
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "file": "build___build_intro_1-1440x900.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "clientHeight": 900
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "1366x768",
+        "width": 1366,
+        "height": 768
+      },
+      "status": 200,
+      "file": "build___build_intro_1-1366x768.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1366,
+        "clientWidth": 1366,
+        "scrollHeight": 768,
+        "clientHeight": 768
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "1280x800",
+        "width": 1280,
+        "height": 800
+      },
+      "status": 200,
+      "file": "build___build_intro_1-1280x800.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "1024x768",
+        "width": 1024,
+        "height": 768
+      },
+      "status": 200,
+      "file": "build___build_intro_1-1024x768.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "clientHeight": 768
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "768x1024",
+        "width": 768,
+        "height": 1024
+      },
+      "status": 200,
+      "file": "build___build_intro_1-768x1024.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "scrollHeight": 1024,
+        "clientHeight": 1024
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "file": "build___build_intro_1-390x844.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 844,
+        "clientHeight": 844
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build?intro=1",
+      "viewport": {
+        "name": "360x800",
+        "width": 360,
+        "height": 800
+      },
+      "status": 200,
+      "file": "build___build_intro_1-360x800.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "1672x941",
+        "width": 1672,
+        "height": 941
+      },
+      "status": 200,
+      "file": "build___build_workspace-1672x941.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1672,
+        "clientWidth": 1672,
+        "scrollHeight": 941,
+        "clientHeight": 941
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "1440x900",
+        "width": 1440,
+        "height": 900
+      },
+      "status": 200,
+      "file": "build___build_workspace-1440x900.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "scrollHeight": 900,
+        "clientHeight": 900
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "1366x768",
+        "width": 1366,
+        "height": 768
+      },
+      "status": 200,
+      "file": "build___build_workspace-1366x768.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1366,
+        "clientWidth": 1366,
+        "scrollHeight": 768,
+        "clientHeight": 768
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "1280x800",
+        "width": 1280,
+        "height": 800
+      },
+      "status": 200,
+      "file": "build___build_workspace-1280x800.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "1024x768",
+        "width": 1024,
+        "height": 768
+      },
+      "status": 200,
+      "file": "build___build_workspace-1024x768.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 1024,
+        "clientWidth": 1024,
+        "scrollHeight": 768,
+        "clientHeight": 768
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "768x1024",
+        "width": 768,
+        "height": 1024
+      },
+      "status": 200,
+      "file": "build___build_workspace-768x1024.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "scrollHeight": 1024,
+        "clientHeight": 1024
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "390x844",
+        "width": 390,
+        "height": 844
+      },
+      "status": 200,
+      "file": "build___build_workspace-390x844.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "scrollHeight": 844,
+        "clientHeight": 844
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/build#workspace",
+      "viewport": {
+        "name": "360x800",
+        "width": 360,
+        "height": 800
+      },
+      "status": 200,
+      "file": "build___build_workspace-360x800.png",
+      "metrics": {
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": null,
+        "activeNav": {
+          "text": "▣01Getting Started",
+          "href": "/build"
+        },
+        "sidebarVisible": true,
+        "panelCount": 0,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+        }
+      ],
+      "failedRequests": []
+    }
+  ]
+}

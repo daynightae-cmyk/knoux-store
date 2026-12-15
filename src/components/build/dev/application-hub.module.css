@@ -1,124 +1,118 @@
-/* Build V3 reference 08 — Apps as the Application Hub. The masthead carries
-   the heading and the real family filter tabs; the orbital stage places the
-   eight real build tools around the particle core on luminous connectors;
-   below it the published product registry runs as inspectable cards. Every
-   destination is a real route and every product value comes from the
-   verified registry — nothing here invents runtime state. */
-.page { --hub-glow: #a572e665; min-width: 0; }
-.createBand { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 24px 0; padding: clamp(18px, 3vw, 30px); border: 1px solid #d0a5f65c; border-radius: 24px; background: radial-gradient(ellipse at 85% 50%, #7a45a53b, transparent 45%), linear-gradient(110deg, #241538, #100b1b); box-shadow: inset 0 1px 0 #f5ebff24, 0 16px 34px #03010870; }
-.createBand h2 { margin: 6px 0; color: #f4eaff; font-size: clamp(20px, 2.4vw, 30px); }
-.createBand p { max-width: 64ch; margin: 0; color: #c3b0d7; font-size: 13px; line-height: 1.5; }
-.createBand > a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; flex: none; padding: 0 20px; border: 1px solid #dec0ffad; border-radius: 999px; background: linear-gradient(135deg, #7145a4, #382052); color: #fff; font-weight: 650; text-decoration: none; box-shadow: 0 0 24px #945bd64f, inset 0 1px 0 #fff4; }
-.createBand > a:hover { translate: 0 -2px; border-color: #fff; box-shadow: 0 0 30px #b577f080; }
-.createBand > a:focus-visible { outline: 2px solid #f0ddff; outline-offset: 3px; }
-@media (max-width: 620px) { .createBand { align-items: stretch; flex-direction: column; } .createBand > a { width: 100%; box-sizing: border-box; } }
+/* Build screen 01 — reference 08, the Application Hub.
+   One composed operating surface: the orbit owns the left field, the registry
+   and its inspector own the right pane, and a single bottom rail carries the
+   registry's own facts plus the one workspace action. The outer page never
+   scrolls; long content scrolls inside the pane that owns it. Every colour here
+   extends the existing violet/midnight atmosphere, and gold is reserved for a
+   deliberate interaction signal rather than flooding the screen. */
+.page { --hub-glow: #a572e665; --hub-gold: #f0c46a; --hub-gold-soft: rgba(240, 196, 106, .3); min-width: 0; }
 
-.masthead { position: relative; margin: 18px 0 8px; }
-.masthead h1 {
-  margin: 10px 0 12px;
-  font-size: clamp(38px, 4.6vw, 64px);
-  font-weight: 620;
-  letter-spacing: .06em;
-  line-height: 1.04;
-  text-transform: uppercase;
-  color: transparent;
-  background: linear-gradient(180deg, #ffffff 8%, #efe4ff 46%, #bb92f0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 6px 26px rgba(168, 85, 247, .32));
-}
-.masthead > p { margin: 0; max-width: 72ch; color: #d3c2ec; font-size: clamp(13px, 1.3vw, 16px); line-height: 1.6; }
-/* The hairline diamond that closes the reference's title block. */
-.masthead::after {
-  content: '';
-  display: block;
-  width: min(560px, 68%);
-  height: 12px;
-  margin-top: 16px;
+/* ---- hub frame ---------------------------------------------------------- */
+.hub { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(10px, 1.3vh, 16px); height: 100%; min-height: 0; min-width: 0; }
+.hubMain { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(12px, 1.3vw, 20px); min-height: 0; min-width: 0; }
+.hubMain > * { min-width: 0; min-height: 0; }
+
+/* The zone switch is a real control for narrow viewports, where the orbit and
+   the registry cannot both be legible at once. Wide screens show both zones and
+   never render the switch, so it is never a decorative desktop control. */
+.zoneSwitch { display: none; }
+
+/* ---- orbital stage ------------------------------------------------------ */
+/* One dark family with the shell's sidebar: the panels use the sidebar's own
+   violet-black glass gradient and its soft violet edge, so the rail, the
+   content and the page background read as a single theme instead of three
+   unrelated surfaces. The fill stays translucent, so the section's original
+   cosmic field is still visible through it. */
+.toolsDrawer {
+  position: relative;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  height: 100%; min-height: 0; margin: 0; padding: 0 16px 16px;
+  border: 1px solid transparent;
+  border-radius: 20px;
   background:
-    radial-gradient(circle 4px at 50% 50%, #fff 34%, rgba(201, 162, 255, .9) 60%, transparent 72%),
-    linear-gradient(90deg, transparent 6%, rgba(201, 162, 255, .45) 46%, transparent 48%, transparent 52%, rgba(201, 162, 255, .45) 54%, transparent 94%);
-  background-size: 100% 100%, 100% 1px;
-  background-position: 0 50%, 0 50%;
-  background-repeat: no-repeat;
+    linear-gradient(172deg, rgba(19, 11, 55, .62) 0%, rgba(12, 8, 40, .7) 46%, rgba(6, 4, 26, .78) 100%),
+    linear-gradient(110deg, rgba(168, 85, 247, .5), rgba(151, 132, 255, .4) 46%, rgba(245, 158, 11, .3)) border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 232, 255, .06),
+    inset -24px 0 46px -30px rgba(86, 61, 140, .45),
+    0 18px 44px rgba(3, 1, 8, .46),
+    0 0 34px rgba(147, 51, 234, .2);
+  backdrop-filter: blur(24px);
 }
+/* Ambient smoke: a purple aura with warm plasma wisps licking the frame. These
+   are light only — screen-blended, never painted as a fill, and inert to the
+   pointer — so they read as atmosphere around the panel rather than as part of
+   it. */
+.toolsDrawer::before,
+.toolsDrawer::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+.toolsDrawer::before {
+  inset: -42px;
+  border-radius: 60px;
+  background:
+    radial-gradient(ellipse 46% 40% at 8% 4%, rgba(168, 85, 247, .34), transparent 70%),
+    radial-gradient(ellipse 40% 34% at 96% 10%, rgba(236, 72, 153, .26), transparent 72%),
+    radial-gradient(ellipse 52% 30% at 50% 104%, rgba(245, 158, 11, .2), transparent 74%),
+    radial-gradient(ellipse 34% 28% at 2% 78%, rgba(129, 140, 248, .22), transparent 72%);
+  filter: blur(26px);
+}
+.toolsDrawer::after {
+  inset: -16px;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse 30% 16% at 22% -2%, rgba(192, 132, 252, .28), transparent 72%),
+    radial-gradient(ellipse 26% 14% at 80% 102%, rgba(251, 191, 36, .2), transparent 72%);
+  filter: blur(14px);
+}
+.toolsDrawer > * { position: relative; z-index: 1; }
+.toolsDrawer summary {
+  min-height: 42px; padding-block: 11px; color: #ecd8ff;
+  font-size: 12.5px; letter-spacing: .04em; cursor: pointer;
+}
+.toolsDrawer summary:focus-visible { outline: 2px solid #d898ff; outline-offset: 3px; border-radius: 8px; }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 22px 0 10px;
-}
-.tabs { display: flex; flex-wrap: wrap; gap: clamp(6px, 1.4vw, 22px); border-bottom: 1px solid #d7bbe44d; min-width: 0; }
-.tabs button {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 10px 6px 12px; border: 0; border-bottom: 2px solid transparent;
-  background: transparent; color: #cfc0e4; font-size: 13.5px; cursor: pointer;
-}
-.tabs button span { color: #b78fe0; font-size: 12px; }
-.tabs button[aria-pressed='true'] { color: #f4ecfd; border-bottom-color: #dec0ff; box-shadow: 0 10px 16px -12px #bb7fff; }
-.tabs button:hover { color: #f4ecfd; }
-.toolbarRight { display: flex; align-items: center; gap: 10px; flex: 1 1 300px; justify-content: flex-end; min-width: 0; }
-.search {
-  flex: 0 1 360px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px;
-  border: 1px solid #b393d35f; border-radius: 10px; background: #170f26cc; color: #b79bd8; min-width: 0;
-}
-.search .searchInput,
-.search input.searchInput {
-  flex: 1; min-width: 0; border: 0; background: transparent; color: #f0e7fb; font-size: 13.5px; outline: none;
-  border-radius: 0 !important; padding: 0 !important; min-height: 0 !important; width: 100%;
-}
-.search:focus-within { border-color: #dbb5ff; box-shadow: 0 0 14px #a465ed4d; }
-.viewToggle { display: flex; flex: none; border: 1px solid #b393d35f; border-radius: 10px; overflow: hidden; }
-.viewToggle button {
-  display: grid; place-items: center; width: 42px; min-height: 42px; border: 0;
-  background: #170f26cc; color: #b79bd8; cursor: pointer;
-}
-.viewToggle button[aria-pressed='true'] { background: #67418b6b; color: #f4ecfd; box-shadow: inset 0 0 12px #a772dd4d; }
-.viewToggle svg { width: 16px; height: 16px; }
-
-/* ---- Orbital stage ---------------------------------------------------- */
 .orbitStage {
   position: relative;
-  height: clamp(470px, 46vw, 600px);
-  margin: 6px 0 26px;
-  border-radius: 22px;
+  height: 100%; min-height: 0;
+  border-radius: 14px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 70% 34% at 50% 108%, rgba(122, 69, 165, .4), transparent 70%),
-    radial-gradient(ellipse 62% 52% at 50% 52%, rgba(93, 58, 140, .28), transparent 70%),
-    linear-gradient(180deg, #0d0817, #140d22 58%, #1a1129);
-  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .12), inset 0 -40px 80px rgba(90, 40, 150, .18), 0 16px 34px rgba(3, 1, 8, .5);
+  /* No fill at all: the orbit sits directly on the section's own field, and
+     only the light it throws is added on top. */
+  background: none;
+  box-shadow: none;
 }
 /* The reference's vertical light column dropping from above onto the core. */
 .orbitStage::before {
   content: '';
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: 0;
-  width: 220px;
-  height: 58%;
-  translate: -50% 0;
-  pointer-events: none;
+  position: absolute; z-index: 0; left: 50%; top: 0;
+  width: 220px; height: 58%; translate: -50% 0; pointer-events: none;
   background: radial-gradient(ellipse 50% 100% at 50% 0%, rgba(232, 208, 255, .16), rgba(168, 85, 247, .07) 46%, transparent 76%);
   filter: blur(8px);
 }
 /* The lit horizon under the orbital field. */
 .orbitStage::after {
   content: '';
-  position: absolute;
-  z-index: 0;
-  left: 12%;
-  right: 12%;
-  bottom: -46px;
-  height: 130px;
-  border-radius: 50%;
-  pointer-events: none;
+  position: absolute; z-index: 0; left: 12%; right: 12%; bottom: -46px;
+  height: 130px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(ellipse at center, rgba(216, 180, 254, .28), rgba(168, 85, 247, .08) 52%, transparent 74%);
   filter: blur(14px);
+}
+/* A smoke column behind the central hub: cool violet above the core, warm
+   plasma below it, screen-blended so the section's stars still show through. */
+.core::before {
+  content: ''; position: absolute; inset: -64%; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(196, 132, 252, .26);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(168, 85, 247, .3), transparent 58%),
+    radial-gradient(ellipse 70% 44% at 50% 96%, rgba(245, 158, 11, .22), transparent 70%);
+  filter: blur(24px);
+  mix-blend-mode: screen;
 }
 .connectors { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 :global([dir='rtl']) .connectors { transform: scaleX(-1); }
@@ -128,14 +122,15 @@
   .orbitStage:not(:hover):not(:focus-within) .connectors { animation: hubOrbitRotate 60s linear infinite; }
 }
 @keyframes hubOrbitRotate { to { rotate: 360deg; } }
+
 /* The hub core is a glass sphere in the One Platform grammar: a specular
    sheen up top, an equatorial iris, a horizon rim along its lower arc and a
    cheap gradient bloom instead of a heavy shadow. */
 .core {
-  position: absolute; inset-inline-start: 50%; top: 52%;
+  position: absolute; inset-inline-start: 50%; top: 50%;
   transform: translate(-50%, -50%);
-  display: grid; justify-items: center; align-content: center; gap: 8px;
-  width: clamp(180px, 20vw, 236px); aspect-ratio: 1;
+  display: grid; justify-items: center; align-content: center; gap: 7px;
+  width: clamp(150px, 15vw, 200px); aspect-ratio: 1;
   border-radius: 50%;
   background:
     radial-gradient(circle at 32% 20%, rgba(255, 255, 255, .28), transparent 28%),
@@ -150,96 +145,135 @@
   text-align: center;
 }
 :global([dir='rtl']) .core { transform: translate(50%, -50%); }
-.core::before {
-  content: ''; position: absolute; inset: -14px; border-radius: 50%;
-  border: 1px solid rgba(196, 132, 252, .26);
-  pointer-events: none;
-}
 .core::after {
-  content: ''; position: absolute; inset: -32%; border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .3), rgba(109, 40, 217, .13) 44%, transparent 68%);
+  content: ''; position: absolute; inset: -32%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .34), rgba(109, 40, 217, .14) 44%, transparent 68%);
 }
-.coreMark { position: relative; z-index: 1; width: clamp(62px, 7vw, 86px); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 13px #b67cff); }
-.core strong { position: relative; z-index: 1; color: #f6efff; font-size: clamp(13px, 1.4vw, 16px); letter-spacing: .32em; font-weight: 600; }
-.core small { position: relative; z-index: 1; color: #d9c8f2; font: 10px var(--font-mono, monospace); letter-spacing: .26em; }
-.coreMark { width: clamp(62px, 7vw, 86px); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 13px #b67cff); }
-.core strong { color: #f6efff; font-size: clamp(13px, 1.4vw, 16px); letter-spacing: .32em; font-weight: 600; }
-.core small { color: #c4a6e6; font: 10px var(--font-mono, monospace); letter-spacing: .26em; }
+/* The warm bloom the reference throws around the emblem: gold at the equator,
+   violet above it, so the core reads as lit from inside rather than pasted on. */
+.coreMark {
+  position: relative; z-index: 1;
+  width: clamp(52px, 5.4vw, 72px);
+  filter:
+    drop-shadow(0 0 3px #fff)
+    drop-shadow(0 0 14px #b67cff)
+    drop-shadow(0 0 30px rgba(240, 196, 106, .5));
+}
+.core strong { position: relative; z-index: 1; color: #f6efff; font-size: clamp(11px, 1.05vw, 14px); letter-spacing: .3em; font-weight: 600; }
+.core small { position: relative; z-index: 1; color: #c4a6e6; font: 9px var(--font-mono, monospace); letter-spacing: .24em; }
 
+/* The eight stations ride one elliptical orbit around the core, the way the
+   reference places them. `offset-rotate: 0deg` keeps every card upright and
+   readable while it travels; `offset-anchor: center` keeps its middle on the
+   path instead of its corner. Without motion-path support the stations fall
+   back to the same radial layout as fixed percentages. */
 .station {
   position: absolute;
+  inset-inline-start: var(--orbit-x);
+  top: var(--orbit-y);
   z-index: 2;
   transform: translate(-50%, -50%);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: 'icon text' 'open open';
-  align-items: center;
-  column-gap: 10px;
-  row-gap: 7px;
-  width: min(206px, 20.5%);
-  padding: 11px 12px;
-  border: 1px solid rgba(219, 190, 255, .5);
-  border-radius: 14px;
-  background: linear-gradient(150deg, rgba(43, 27, 66, .92), rgba(18, 11, 32, .95) 76%);
+  align-items: center; column-gap: 9px; row-gap: 7px;
+  width: min(190px, 21%);
+  padding: 10px 11px;
+  border: 1px solid rgba(219, 190, 255, .34);
+  border-radius: 13px;
+  background: linear-gradient(150deg, rgba(36, 22, 58, .58), rgba(16, 10, 28, .72) 76%);
   box-shadow:
     inset 0 1px 0 rgba(243, 232, 255, .16),
-    inset 0 0 18px rgba(140, 84, 201, .14),
+    inset 0 0 18px rgba(140, 84, 201, .12),
     0 14px 30px rgba(2, 1, 8, .45);
-  color: #efe6fa;
-  text-decoration: none;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  color: #efe6fa; text-decoration: none;
+  backdrop-filter: blur(12px);
 }
 :global([dir='rtl']) .station { transform: translate(50%, -50%); }
+@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+  .station {
+    inset-inline-start: 0;
+    top: 0;
+    transform: none;
+    offset-path: ellipse(33% 40% at 50% 50%);
+    offset-rotate: 0deg;
+    offset-anchor: center;
+  }
+  :global([dir='rtl']) .station { transform: none; }
+}
 .station::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 12px;
-  top: -1px;
-  width: 42%;
-  height: 1px;
+  content: ''; position: absolute; inset-inline-start: 12px; top: -1px;
+  width: 42%; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, rgba(240, 222, 255, .7), transparent);
-  pointer-events: none;
 }
 .stationIcon {
   grid-area: icon;
-  position: relative;
-  display: grid; place-items: center; width: 38px; height: 38px;
-  border-radius: 10px; border: 1px solid rgba(232, 213, 255, .42);
+  position: relative; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 9px; border: 1px solid rgba(232, 213, 255, .42);
   background: linear-gradient(150deg, rgba(82, 48, 122, .85), rgba(33, 19, 56, .9));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 14px rgba(168, 102, 230, .3), 0 0 14px rgba(140, 84, 201, .35);
   color: #ecd9ff;
 }
-.stationIcon svg { width: 19px; height: 19px; }
-.stationText { grid-area: text; display: grid; gap: 3px; min-width: 0; }
-.stationText strong { font-size: 12.5px; font-weight: 600; color: #f6f0fe; overflow-wrap: anywhere; }
+.stationIcon svg { width: 17px; height: 17px; }
+.stationText { grid-area: text; display: grid; gap: 2px; min-width: 0; }
+.stationText strong { font-size: 11.5px; font-weight: 600; color: #f6f0fe; overflow-wrap: anywhere; }
 .stationText small {
-  color: #c3b1dc; font-size: 10.5px; line-height: 1.45;
+  color: #c3b1dc; font-size: 9.5px; line-height: 1.4;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .stationOpen {
   grid-area: open; justify-self: end;
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 5px 10px; border: 1px solid #c9a2ff59; border-radius: 8px;
-  background: #1a1029; color: #ecdcff; font-size: 11px; white-space: nowrap;
+  padding: 4px 11px; border: 1px solid rgba(240, 196, 106, .5); border-radius: 999px;
+  background: rgba(26, 16, 41, .6); color: #f6dfa8;
+  font-size: 10px; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 12px rgba(240, 196, 106, .12);
 }
 .station:hover, .station:focus-visible {
-  border-color: #e7ccff;
+  border-color: var(--hub-gold);
   box-shadow:
     inset 0 1px 0 rgba(243, 232, 255, .26),
     inset 0 0 22px rgba(168, 114, 221, .3),
     0 16px 34px rgba(2, 1, 8, .5),
-    0 0 26px var(--hub-glow);
+    0 0 26px var(--hub-gold-soft);
 }
-.station:hover .stationOpen, .station:focus-visible .stationOpen { background: #67418b82; border-color: #e0b6ff; }
+.station:hover .stationOpen, .station:focus-visible .stationOpen {
+  background: rgba(240, 196, 106, .16); border-color: var(--hub-gold); color: #ffe9bd;
+}
+.station:focus-visible { outline: 2px solid #f0ddff; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .page:not([data-reduced]) .station { transition: box-shadow 220ms ease, border-color 220ms ease, translate 220ms ease; }
-  .page:not([data-reduced]) .station:hover { translate: 0 -3px; }
+  .page:not([data-reduced]) .station { transition: box-shadow 220ms ease, border-color 220ms ease; }
+  .page:not([data-reduced]) .station:hover { box-shadow: inset 0 1px 0 rgba(243, 232, 255, .26), inset 0 0 22px rgba(168, 114, 221, .3), 0 16px 34px rgba(2, 1, 8, .5), 0 0 30px var(--hub-gold-soft); }
   .page:not([data-reduced]) .core { animation: hub-breathe 5.5s ease-in-out infinite alternate; }
   .page:not([data-reduced]) .connectors circle[data-node] { animation: hub-node 2.6s ease-in-out infinite alternate; }
   .page:not([data-reduced]) .station { animation: hub-arrive 620ms cubic-bezier(.22, .8, .3, 1) backwards; }
+}
+/* The stations travel the orbit continuously and evenly: one 48s revolution,
+   each card a 48/8 = 6s phase apart, so the ring never bunches and the motion
+   stays smooth rather than stepped. */
+@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page:not([data-reduced]) .station {
+      animation:
+        hub-arrive 620ms cubic-bezier(.22, .8, .3, 1) backwards,
+        hub-orbit 48s linear infinite;
+      animation-delay:
+        calc(var(--orbit-index) * 78ms),
+        calc(var(--orbit-index) * -6s);
+    }
+  }
+}
+@keyframes hub-orbit { to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .station { animation: none !important; }
+}
+@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+  /* Reduced motion keeps the ring composed: the stations still sit evenly on
+     the orbit, they simply stop travelling. */
+  @media (prefers-reduced-motion: reduce) {
+    .station { offset-distance: calc(var(--orbit-index) * 12.5%); }
+  }
 }
 @keyframes hub-breathe {
   from { box-shadow: inset 0 0 34px #8b54c94d, 0 0 44px #7e4bd43d, 0 0 90px #5d35a326; }
@@ -248,24 +282,15 @@
 @keyframes hub-node { from { opacity: .45; } to { opacity: 1; } }
 @keyframes hub-arrive { from { opacity: 0; scale: .96; } }
 
-@media (max-width: 980px) {
-  .orbitStage { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid #76589252; }
-  .connectors { display: none; }
-  .core { position: static; transform: none; grid-column: 1 / -1; justify-self: center; width: 172px; margin-bottom: 6px; }
-  :global([dir='rtl']) .core { transform: none; }
-  .core::after { display: none; }
-  .station { position: static; z-index: 2; transform: none; width: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
-  :global([dir='rtl']) .station { transform: none; }
-  .stationText small { -webkit-line-clamp: unset; display: block; }
-  .stationOpen { justify-self: auto; align-self: center; }
-}
-@media (max-width: 560px) {
-  .orbitStage { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Steam / vapor wisps around the orbital field. */
+/* ---- steam / vapor wisps around the orbital field ------------------------ */
+/* The reference carries a real haze over the ring: warm smoke drifting through
+   the orbit and cool vapour rising off the lit horizon. The wisps are large,
+   slow and heavily blurred so they read as atmosphere rather than particles. */
 .vapor { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.wisp { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px); animation: hubWispRise linear infinite; }
+.wisp { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(14px); animation: hubWispRise linear infinite; }
+.wisp:nth-child(3n + 1) { background: radial-gradient(circle, rgba(240, 196, 106, .3), transparent 68%); }
+.wisp:nth-child(3n + 2) { background: radial-gradient(circle, rgba(192, 132, 252, .3), transparent 68%); }
+.wisp:nth-child(3n) { background: radial-gradient(circle, rgba(217, 70, 239, .22), transparent 70%); }
 @media (prefers-reduced-motion: no-preference) {
   .orbitStage:hover .wisp, .orbitStage:focus-within .wisp { animation-play-state: paused; }
 }
@@ -273,71 +298,426 @@
   .wisp { animation: none !important; opacity: .06 !important; }
 }
 @keyframes hubWispRise {
-  0% { transform: translate(0, 26px) scale(.6); opacity: 0; }
-  40% { opacity: .14; }
-  100% { transform: translate(0, -120px) scale(1.15); opacity: 0; }
+  0% { transform: translate(0, 26px) scale(.5); opacity: 0; }
+  35% { opacity: .3; }
+  100% { transform: translate(0, -140px) scale(1.35); opacity: 0; }
 }
 
-/* ---- Product registry -------------------------------------------------- */
-.registryHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin: 4px 0 14px; }
-.registryHead h2 { margin: 0; color: #f3eafa; font-size: 20px; font-weight: 550; letter-spacing: -.01em; }
-.registryHead span { color: #c4a6e6; font: 10.5px var(--font-mono, monospace); letter-spacing: .1em; }
+/* ---- registry pane ------------------------------------------------------ */
+/* Five owned rows: filters, heading, the scrolling registry, the inspector and
+   the local-project disclosure. Each row keeps its own boundary so a long
+   registry can never push the inspector or the rail out of the viewport. */
+/* Four owned rows: filters, heading, the scrolling registry and the inspector.
+   The local-project disclosure, when the bridge reports one, becomes an
+   implicit auto row so an empty session pays no gap for a panel it does not
+   have. Each row keeps its own boundary, so a long registry can never push the
+   inspector or the rail out of the viewport. */
+.registryPane {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: 16px;
+  height: 100%; min-height: 0; min-width: 0;
+  padding: 24px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(172deg, rgba(19, 11, 55, .62) 0%, rgba(12, 8, 40, .7) 46%, rgba(6, 4, 26, .78) 100%),
+    linear-gradient(120deg, rgba(151, 132, 255, .44), rgba(168, 85, 247, .5) 45%, rgba(245, 158, 11, .3)) border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 232, 255, .06),
+    inset -24px 0 46px -30px rgba(86, 61, 140, .45),
+    0 18px 44px rgba(3, 1, 8, .52),
+    0 0 30px rgba(147, 51, 234, .2);
+  backdrop-filter: blur(24px);
+}
+.registryPane > * { min-width: 0; min-height: 0; }
 
-.productGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; margin-bottom: 16px; }
+/* The inner registry card: a titled instrument inside the outer glass panel. */
+.registryCard {
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1.3fr) minmax(150px, .8fr);
+  min-height: 0; min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(190, 160, 226, .26);
+  border-radius: 16px;
+  background: rgba(9, 6, 20, .34);
+  box-shadow: inset 0 0 26px rgba(159, 112, 195, .1), 0 0 24px rgba(168, 85, 247, .12);
+}
+.registryCard > * { min-width: 0; min-height: 0; }
+/* When the operator folds the inspector away the list takes the whole card. */
+.registryCard[data-inspector='closed'] { grid-template-rows: auto minmax(0, 1fr); }
+.registryCard[data-inspector='closed'] > .inspector { display: none; }
+
+.toolbar { display: grid; gap: 16px; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.tabs button {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 0 11px;
+  border: 1px solid rgba(190, 160, 226, .34); border-radius: 999px;
+  background: rgba(22, 14, 38, .72); color: #cbb9e6;
+  font-size: 11px; cursor: pointer; white-space: nowrap;
+}
+.tabs button span { color: #b78fe0; font-size: 10.5px; }
+.tabs button:hover { border-color: rgba(219, 190, 255, .62); color: #f4ecfd; }
+.tabs button:focus-visible { outline: 2px solid #d898ff; outline-offset: 2px; }
+.tabs button[aria-pressed='true'] {
+  border-color: rgba(240, 196, 106, .82);
+  background: linear-gradient(135deg, rgba(246, 211, 122, .94), rgba(224, 165, 60, .94));
+  color: #241503; font-weight: 650;
+  box-shadow: 0 0 18px var(--hub-gold-soft), inset 0 1px 0 rgba(255, 255, 255, .42);
+}
+.tabs button[aria-pressed='true'] span { color: #4a2f06; }
+
+.toolbarRight { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.search {
+  flex: 1 1 auto; display: flex; align-items: center; gap: 9px;
+  min-height: 38px; min-width: 0; padding: 0 12px;
+  border: 1px solid rgba(179, 147, 211, .37); border-radius: 10px;
+  background: rgba(23, 15, 38, .8); color: #b79bd8;
+}
+.search .searchInput,
+.search input.searchInput {
+  flex: 1; min-width: 0; width: 100%;
+  border: 0 !important; border-radius: 0 !important; padding: 0 !important; min-height: 0 !important;
+  background: transparent; color: #f0e7fb; font-size: 12px; outline: none;
+}
+.search:focus-within { border-color: #dbb5ff; box-shadow: 0 0 14px #a465ed4d; }
+.viewToggle { display: flex; flex: none; border: 1px solid rgba(179, 147, 211, .37); border-radius: 10px; overflow: hidden; }
+.viewToggle button {
+  display: grid; place-items: center; width: 38px; min-height: 38px; border: 0;
+  background: rgba(23, 15, 38, .8); color: #b79bd8; cursor: pointer;
+}
+.viewToggle button[aria-pressed='true'] { background: rgba(103, 65, 139, .42); color: #f4ecfd; box-shadow: inset 0 0 12px #a772dd4d; }
+.viewToggle button:focus-visible { outline: 2px solid #d898ff; outline-offset: -2px; }
+.viewToggle svg { width: 15px; height: 15px; }
+
+.registryHead {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(190, 161, 219, .22);
+  background: linear-gradient(90deg, rgba(43, 26, 58, .5), rgba(20, 13, 34, .34));
+}
+.registryStar { color: var(--hub-gold); font-size: 16px; text-shadow: 0 0 14px rgba(240, 196, 106, .7); }
+.registryHeading { min-width: 0; }
+.registryHeading h2 { margin: 0; color: #f5edff; font-size: 15.5px; font-weight: 600; letter-spacing: -.005em; }
+.registryHeading p { margin: 2px 0 0; color: #b9a6d4; font-size: 11px; line-height: 1.4; }
+.registryCount { color: #c4a6e6; font: 9.5px var(--font-mono, monospace); letter-spacing: .1em; white-space: nowrap; }
+.inspectorToggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 30px; padding: 0 12px;
+  border: 1px solid rgba(190, 160, 226, .34); border-radius: 999px;
+  background: rgba(22, 14, 38, .6); color: #d9c8f2;
+  font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  white-space: nowrap;
+}
+.inspectorToggle:hover { border-color: rgba(232, 208, 255, .8); color: #f6f0fe; }
+.inspectorToggle:focus-visible { outline: 2px solid #d898ff; outline-offset: 2px; }
+
+/* The registry owns its scroll: the pane, the page and the stage never do. */
+.registryScroll {
+  min-height: 0; overflow: auto; overscroll-behavior: contain;
+  scrollbar-gutter: stable; scrollbar-width: thin;
+  scrollbar-color: rgba(190, 160, 226, .42) transparent;
+  padding-inline-end: 2px;
+}
+.registryScroll::-webkit-scrollbar { width: 8px; }
+.registryScroll::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(190, 160, 226, .34); }
+.registryScroll::-webkit-scrollbar-track { background: transparent; }
+
+.productRows { display: grid; gap: 12px; align-content: start; }
+.productRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  grid-template-areas: 'glyph body state' 'glyph body action';
+  align-items: center; column-gap: 14px; row-gap: 8px;
+  width: 100%; padding: 14px 16px;
+  text-align: start; cursor: pointer;
+  border: 1px solid rgba(190, 160, 226, .3); border-radius: 12px;
+  background: linear-gradient(143deg, rgba(34, 22, 54, .5), rgba(14, 9, 28, .62));
+  /* A crisp physical top edge plus a restrained ambient bloom: the reference's
+     rows read as separate lit instruments, not as one flat list. */
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .16), inset 0 -1px 0 rgba(190, 160, 226, .12), 0 8px 20px rgba(2, 1, 8, .4), 0 0 18px rgba(168, 85, 247, .1);
+  color: #eddef9;
+  backdrop-filter: blur(14px);
+}
+.rowGlyph {
+  grid-area: glyph; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid rgba(232, 213, 255, .34);
+  background: linear-gradient(150deg, rgba(96, 58, 140, .82), rgba(30, 17, 51, .92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 16px rgba(140, 84, 201, .36);
+  color: #ecd9ff; font-size: 17px;
+}
+.rowBody { grid-area: body; display: grid; gap: 4px; min-width: 0; }
+.rowBody strong { font-size: 13.5px; font-weight: 600; color: #f6f0fe; overflow-wrap: anywhere; }
+.rowBody small {
+  color: #c3b1dc; font-size: 11px; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.rowMeta { display: flex; align-items: center; gap: 6px; color: #a98cc9; font: 9px var(--font-mono, monospace); letter-spacing: .09em; }
+.rowMeta i { font-style: normal; opacity: .6; }
+.rowState {
+  grid-area: state; display: inline-flex; align-items: center; gap: 6px;
+  color: #cbb9e6; font: 9.5px var(--font-mono, monospace);
+  letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+}
+.statusDot { width: 7px; height: 7px; border-radius: 50%; background: #c084fc; flex: none; }
+.productRow[data-tone='ready'] .statusDot { background: #4ade80; box-shadow: 0 0 9px rgba(74, 222, 128, .7); }
+.productRow[data-tone='candidate'] .statusDot { background: #fbbf24; box-shadow: 0 0 9px rgba(251, 191, 36, .7); }
+.productRow[data-tone='working'] .statusDot { background: #60a5fa; box-shadow: 0 0 9px rgba(96, 165, 250, .7); }
+.productRow[data-tone='research'] .statusDot { background: #c084fc; box-shadow: 0 0 9px rgba(192, 132, 252, .7); }
+.rowAction {
+  grid-area: action; justify-self: end;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border: 1px solid rgba(201, 162, 255, .46); border-radius: 999px;
+  background: rgba(26, 16, 41, .9); color: #d9c8f2;
+  font-size: 10px; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .1);
+}
+.productRow:hover, .productRow:focus-visible {
+  border-color: rgba(231, 204, 255, .8);
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .18), 0 10px 24px rgba(2, 1, 8, .42), 0 0 16px var(--hub-glow);
+}
+.productRow:focus-visible { outline: 2px solid #d898ff; outline-offset: 2px; }
+/* Selection is a luminous violet edge plus one travelling gold rail: gold marks
+   the active row without turning every surface gold. */
+.productRow[aria-pressed='true'] {
+  border-color: rgba(232, 208, 255, .84);
+  background: linear-gradient(143deg, rgba(58, 36, 88, .9), rgba(22, 13, 38, .94));
+  box-shadow: inset 0 0 20px rgba(168, 114, 221, .3), 0 0 22px var(--hub-glow), 0 10px 24px rgba(2, 1, 8, .42);
+}
+.productRow[aria-pressed='true']::after {
+  content: ''; position: absolute; inset-block: 9px; inset-inline-start: -1px;
+  width: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, var(--hub-gold) 28%, #ffe6a8 54%, transparent);
+  box-shadow: 0 0 12px rgba(240, 196, 106, .75);
+}
+.productRow[aria-pressed='true'] .rowAction {
+  border-color: rgba(240, 196, 106, .72); background: rgba(240, 196, 106, .14); color: #ffe9bd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page:not([data-reduced]) .productRow { transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease; }
+}
+
+/* Grid mode keeps the same selection semantics in a denser presentation. */
+.productGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(178px, 100%), 1fr)); gap: 8px; align-content: start; }
 .productCard {
   position: relative;
-  display: grid; gap: 8px; align-content: start; min-width: 0; padding: 15px;
+  display: grid; gap: 7px; align-content: start; min-width: 0; padding: 13px;
   text-align: start; cursor: pointer;
-  border: 1px solid rgba(190, 160, 226, .48);
-  border-radius: 13px;
+  border: 1px solid rgba(190, 160, 226, .48); border-radius: 12px;
   background: linear-gradient(143deg, rgba(43, 29, 64, .92), rgba(18, 11, 32, .95));
   box-shadow: inset 0 1px 0 rgba(243, 232, 255, .14), 0 10px 24px rgba(2, 1, 8, .4);
-  color: #eddef9;
-  overflow: hidden;
+  color: #eddef9; overflow: hidden;
 }
 .productCard::after {
-  content: '';
-  position: absolute;
-  inset-inline-end: -34px;
-  top: -34px;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  pointer-events: none;
+  content: ''; position: absolute; inset-inline-end: -34px; top: -34px;
+  width: 88px; height: 88px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle at center, rgba(216, 180, 254, .16), transparent 66%);
 }
 .productCard header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.productCard header span { color: #bd9ddd; font: 10px var(--font-mono, monospace); letter-spacing: .08em; }
-.productCard strong { font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
-.productCard small { color: #cab5df; font-size: 11.5px; line-height: 1.5; }
-.productCard em { color: #a98cc9; font: 9.5px var(--font-mono, monospace); font-style: normal; letter-spacing: .1em; }
-.productCard[aria-pressed='true'] { border-color: #e7ccff; box-shadow: inset 0 0 18px rgba(168, 114, 221, .32), 0 0 18px var(--hub-glow), 0 10px 24px rgba(2, 1, 8, .4); }
+.productCard header span { color: #bd9ddd; font: 9.5px var(--font-mono, monospace); letter-spacing: .08em; }
+.productCard strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.productCard small { color: #cab5df; font-size: 10.5px; line-height: 1.45; }
+.productCard em { color: #a98cc9; font: 9px var(--font-mono, monospace); font-style: normal; letter-spacing: .1em; }
+.productCard[aria-pressed='true'] { border-color: rgba(232, 208, 255, .84); box-shadow: inset 0 0 18px rgba(168, 114, 221, .32), 0 0 18px var(--hub-glow), 0 10px 24px rgba(2, 1, 8, .4); }
 .productCard:hover, .productCard:focus-visible { border-color: #e7ccff; box-shadow: inset 0 1px 0 rgba(243, 232, 255, .2), 0 12px 26px rgba(2, 1, 8, .45), 0 0 16px var(--hub-glow); }
+.productCard:focus-visible { outline: 2px solid #d898ff; outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .page:not([data-reduced]) .productCard { transition: border-color 180ms ease, box-shadow 180ms ease, translate 180ms ease; }
   .page:not([data-reduced]) .productCard:hover { translate: 0 -2px; }
 }
 
+/* ---- inspector ---------------------------------------------------------- */
+/* Inside the registry card the inspector is a band, not a second frame: the
+   card owns the outline, the band owns the boundary. The inspector is a
+   defined inner viewport of its own — long product detail scrolls inside it
+   and announces that it can, so the selected product is never a truncated
+   fragment and never pushes the rail out of the screen. */
+.inspector { min-height: 0; }
+.registryCard .inspector {
+  border: 0; border-radius: 0; margin: 0;
+  border-top: 1px solid rgba(190, 161, 219, .18);
+  background: rgba(9, 6, 18, .34);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.inspector :global(.dev-panel__head) { background: rgba(32, 20, 50, .46); }
+.inspector :global(.dev-panel__body) {
+  min-height: 0; overflow: auto; overscroll-behavior: contain;
+  scrollbar-gutter: stable; scrollbar-width: thin;
+  scrollbar-color: rgba(190, 160, 226, .42) transparent;
+}
+.inspector :global(.dev-panel__body)::-webkit-scrollbar { width: 8px; }
+.inspector :global(.dev-panel__body)::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(190, 160, 226, .34); }
+.inspector :global(.dev-panel__body)::-webkit-scrollbar-track { background: transparent; }
+.inspector :global(.dev-app-tabs) { gap: 6px; margin-bottom: 8px; }
+.inspector :global(.dev-app-detail) { display: grid; gap: 7px; align-content: start; }
+.inspector :global(.dev-app-detail h2) { margin: 0; font-size: 15.5px; line-height: 1.2; }
+.inspector :global(.dev-app-detail p) { margin: 0; font-size: 11px; line-height: 1.55; color: #c9b6e0; }
+.inspector :global(.dev-app-detail h3) { margin: 3px 0 0; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: #b78fe0; }
+.inspector :global(.dev-app-detail ul) { margin: 0; padding-inline-start: 15px; font-size: 10.5px; line-height: 1.5; color: #c3b1dc; }
+.inspector :global(.dev-kv) { gap: 2px 10px; font-size: 10.5px; }
+.inspector :global(.dev-kv dd) { font-size: 10.5px; }
+.inspector :global(.dev-actions) { gap: 6px; }
 .page :global(.dev-app-preview__stage) { background: radial-gradient(ellipse at 50% 90%, #7044b27d, #0a0813 68%); border-radius: 10px; }
-.registryLayout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin-bottom: 16px; }
-@media (max-width: 900px) { .registryLayout { grid-template-columns: minmax(0, 1fr); } }
-.registryList { display: grid; gap: 8px; min-width: 0; }
-.toolsDrawer {
-  margin-block: 0 18px;
-  padding: 0 12px;
-  border: 1px solid #aa7ade66;
-  border-radius: 12px;
-  background: linear-gradient(105deg, #271443c9, #100a1e);
-}
-.toolsDrawer summary {
-  min-height: 44px;
-  padding-block: 11px;
-  color: #ecd8ff;
-  cursor: pointer;
-}
-.toolsDrawer summary:focus-visible { outline: 2px solid #d898ff; outline-offset: 3px; }
-.registryLayout > * { min-width: 0; }
 
-/* Everything that is not the orbital field lives in one pane, so the hub keeps
-   the stage and the registry scrolls inside its own glass pane. */
-.registryPane { display: grid; gap: 14px; align-content: start; min-height: 0; }
+/* ---- local workspace projects ------------------------------------------- */
+.localProjects {
+  border: 1px solid rgba(170, 122, 222, .34); border-radius: 11px;
+  background: linear-gradient(105deg, rgba(39, 20, 67, .6), rgba(16, 10, 30, .78));
+  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .08);
+}
+.localProjects summary {
+  min-height: 36px; padding: 8px 12px; color: #dcc7f5;
+  font-size: 11.5px; letter-spacing: .04em; cursor: pointer;
+}
+.localProjects summary:focus-visible { outline: 2px solid #d898ff; outline-offset: 2px; border-radius: 8px; }
+.localBody { display: grid; gap: 8px; padding: 0 12px 11px; }
+
+/* ---- bottom intelligence / action rail ----------------------------------- */
+/* One floating glass bar across the full width, framed by a warm amber plasma
+   edge so the eye lands on the single action it carries. */
+.rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  align-items: center; gap: clamp(12px, 1.8vw, 26px);
+  padding: clamp(15px, 1.9vh, 20px) clamp(18px, 1.9vw, 28px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(100deg, rgba(19, 11, 55, .68) 0%, rgba(12, 8, 40, .74) 50%, rgba(6, 4, 26, .82) 100%),
+    linear-gradient(90deg, rgba(245, 158, 11, .6), rgba(168, 85, 247, .5) 48%, rgba(151, 132, 255, .44)) border-box;
+  background-clip: padding-box, border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(240, 232, 255, .06),
+    0 14px 34px rgba(3, 1, 8, .5),
+    0 0 30px rgba(147, 51, 234, .2),
+    0 0 40px rgba(245, 158, 11, .14);
+  backdrop-filter: blur(24px);
+}
+.rail::before {
+  content: '';
+  position: absolute;
+  inset: -30px;
+  border-radius: 999px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 40% 70% at 10% 50%, rgba(245, 158, 11, .22), transparent 72%),
+    radial-gradient(ellipse 46% 70% at 92% 50%, rgba(168, 85, 247, .26), transparent 72%);
+  filter: blur(22px);
+}
+.railLead { display: flex; align-items: center; gap: 11px; margin: 0; min-width: 0; }
+.railIcon {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
+  border: 1px solid rgba(240, 196, 106, .5); border-radius: 50%;
+  background: rgba(240, 196, 106, .12); color: var(--hub-gold); font-size: 14px;
+  box-shadow: 0 0 14px var(--hub-gold-soft);
+}
+.railLead strong { display: block; color: #ffe9bd; font-size: 12.5px; font-weight: 650; letter-spacing: .005em; }
+.railLead small { display: block; color: #c3b0d7; font-size: 10.5px; line-height: 1.35; }
+.railFacts {
+  display: flex; flex-wrap: wrap; align-items: center; gap: clamp(10px, 1.4vw, 22px);
+  margin: 0; padding: 0; list-style: none; min-width: 0;
+}
+.railFacts li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px;
+  align-items: baseline; min-width: 0;
+  padding-inline-start: clamp(10px, 1.4vw, 20px);
+  border-inline-start: 1px solid rgba(216, 180, 254, .2);
+}
+.railFacts li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+.railFacts span { grid-row: 1 / span 2; color: #b78fe0; font-size: 12px; }
+.railFacts strong { color: #efe6fa; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.railFacts small { color: #a98cc9; font-size: 9.5px; line-height: 1.3; }
+.railCta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 42px; flex: none; padding: 0 clamp(16px, 1.6vw, 24px);
+  border: 1px solid rgba(255, 226, 150, .82); border-radius: 999px;
+  background: linear-gradient(135deg, #f6d37a, #e0a53c 58%, #c8862c);
+  color: #231403; font-size: 13px; font-weight: 700; letter-spacing: .01em;
+  text-decoration: none; white-space: nowrap;
+  box-shadow: 0 0 24px var(--hub-gold-soft), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.railCta:hover { translate: 0 -2px; box-shadow: 0 0 32px rgba(240, 196, 106, .48), inset 0 1px 0 rgba(255, 255, 255, .58); }
+.railCta:focus-visible { outline: 2px solid #fff3d6; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .page:not([data-reduced]) .railCta { transition: box-shadow 200ms ease, translate 200ms ease; }
+}
+
+/* ---- narrow viewports: one zone at a time, still inside the shell -------- */
+@media (max-width: 1100px) {
+  .zoneSwitch {
+    display: flex; gap: 6px; justify-content: center;
+    grid-column: 1 / -1;
+  }
+  .zoneSwitch button {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 38px; padding: 0 18px;
+    border: 1px solid rgba(190, 160, 226, .38); border-radius: 999px;
+    background: rgba(22, 14, 38, .78); color: #cbb9e6;
+    font-size: 12px; cursor: pointer;
+  }
+  .zoneSwitch button[aria-pressed='true'] {
+    border-color: rgba(240, 196, 106, .8);
+    background: linear-gradient(135deg, rgba(246, 211, 122, .94), rgba(224, 165, 60, .94));
+    color: #241503; font-weight: 650;
+    box-shadow: 0 0 16px var(--hub-gold-soft);
+  }
+  .zoneSwitch button:focus-visible { outline: 2px solid #d898ff; outline-offset: 2px; }
+  .hubMain { grid-template-columns: minmax(0, 1fr); }
+  .hubMain > .toolsDrawer { display: none; }
+  .hub[data-zone='orbit'] .hubMain > .toolsDrawer { display: grid; }
+  .hubMain > .registryPane { display: none; }
+  .hub[data-zone='registry'] .hubMain > .registryPane { display: grid; }
+  .registryPane { grid-template-rows: auto auto minmax(120px, 1.05fr) minmax(170px, .95fr); }
+  .rail { grid-template-columns: minmax(0, 1fr) auto; border-radius: 20px; }
+  .railFacts { grid-column: 1 / -1; }
+}
+
+@media (max-width: 980px) {
+  .orbitStage { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid #76589252; }
+  .connectors { display: none; }
+  .core { position: static; transform: none; grid-column: 1 / -1; justify-self: center; width: 168px; margin-bottom: 6px; }
+  :global([dir='rtl']) .core { transform: none; }
+  .core::after { display: none; }
+  /* The smoke halo is inset -64% with a 24px blur, which is larger than the
+     stacked stage itself; it produced the last horizontal overflow at 390px. */
+  .core::before { display: none; }
+  /* The desktop layout rides the stations along an offset-path ellipse. In the
+     stacked layout they are ordinary grid items, so the path has to be cleared
+     explicitly: offset-path still displaces a static element, which pushed the
+     right-hand stations past the viewport edge at 390px. */
+  .station { position: static; z-index: 2; transform: none; width: auto; offset-path: none; offset-rotate: 0deg; inset-inline-start: auto; top: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
+  :global([dir='rtl']) .station { transform: none; offset-path: none; }
+  .stationText small { -webkit-line-clamp: unset; display: block; }
+  .stationOpen { justify-self: auto; align-self: center; }
+  .toolsDrawer { height: auto; }
+  /* The ambient halos are inset -42px/-16px on desktop, where the panel has
+     room around it. In the stacked layout the panel already sits inside the
+     24px content padding, so the same inset breaks the viewport edge; a tight
+     inset keeps the violet/gold aura without spilling. */
+  .toolsDrawer::before { inset: -12px; }
+  .toolsDrawer::after { inset: -8px; }
+  .hub { height: auto; }
+  .hubMain { align-content: start; }
+}
+
+@media (max-width: 620px) {
+  .orbitStage { grid-template-columns: minmax(0, 1fr); }
+  .registryHead { grid-template-columns: auto minmax(0, 1fr); }
+  .registryCount { grid-column: 2; }
+  .rail { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .railCta { width: 100%; box-sizing: border-box; }
+  .productRow { grid-template-columns: 30px minmax(0, 1fr); grid-template-areas: 'glyph body' 'glyph state' 'glyph action'; row-gap: 6px; }
+  .rowState, .rowAction { justify-self: start; }
+}

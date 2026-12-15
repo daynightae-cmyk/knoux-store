@@ -36,6 +36,14 @@ for (const width of widths) {
         // The Providers stage fills the shell content area, so the shared crumb
         // is intentionally hidden via CSS on that route.
         await expect(page.locator('.dev-crumb')).toBeHidden();
+      } else if (route === '/build/apps') {
+        // The Application Hub carries its breadcrumb inline in the shell's top
+        // bar (KNOUX / ENGINEERING ENVIRONMENT / Apps / Application Hub), so the
+        // shared standalone crumb is intentionally hidden via CSS on that route
+        // to keep one location line instead of two.
+        await expect(page.locator('.dev-crumb')).toBeHidden();
+        if (width > 1100) await expect(page.locator('.dev-shell__trail')).toBeVisible();
+        else await expect(page.locator('.dev-shell__trail')).toBeHidden();
       } else {
         await expect(page.locator('.dev-crumb')).toBeVisible();
       }
@@ -54,7 +62,7 @@ for (const width of widths) {
 
 test('Composer compiles real categories and the registry remains interactive', async ({ page }) => {
   await page.goto('/build');
-  await page.getByRole('button', { name: /^DESKTOP APP\b/ }).click();
+  await page.getByRole('button', { name: 'DESKTOP APP', exact: true }).click();
   await expect(page.getByLabel('Describe what you want to build', { exact: true })).toBeFocused();
   await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
   await expect(page.locator('.dev-intent-reading')).toContainText('DESKTOP');
@@ -91,7 +99,7 @@ test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) 
 });
 
 test('Entry gate compiles intent, contains keyboard focus and launches projects', async ({ page }) => {
-  await page.goto('/build?intro=1');
+  await page.goto('/build?gate=1');
   const gate = page.getByRole('dialog', { name: 'What are you here to build?' });
   await expect(gate).toBeVisible();
   await page.getByLabel('Your intent', { exact: true }).fill('Build a web app');
@@ -99,6 +107,7 @@ test('Entry gate compiles intent, contains keyboard focus and launches projects'
   expect(await page.evaluate(() => !!document.activeElement?.closest('.dev-entry'))).toBe(true);
   await page.getByRole('button', { name: 'Enter workspace' }).click();
   await expect(gate).toHaveCount(0);
+  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'BUILD' }).click();
   await expect(page.locator('.dev-intent-reading')).toContainText('WEB');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
