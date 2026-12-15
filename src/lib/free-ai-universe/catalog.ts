@@ -60,9 +60,11 @@ function offer(
     evidence: evidenceRecords,
     modelId: null,
     accessScope: 'MODEL_ACCESS',
-    apiIncluded: true,
-    cardRequired: false,
-    billingActivationRequired: false,
+    // Facts stay null unless the cited source states them. A default of "API
+    // included / no card" is a claim the catalogue did not substantiate (WP-C7).
+    apiIncluded: null,
+    cardRequired: null,
+    billingActivationRequired: null,
     requestsPerMinute: null,
     requestsPerDay: null,
     requestsPerMonth: null,

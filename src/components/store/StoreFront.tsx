@@ -49,6 +49,80 @@ function nextKeySuffix(): string {
   return keySuffix.toString(36);
 }
 
+/**
+ * The unresolved checkout attempt, kept across reloads.
+ *
+ * A key is per attempt, and an attempt is the exact payload that was sent. The
+ * signature makes that explicit: editing the cart or the address starts a new
+ * attempt with a new key, while retrying the same payload reuses the key — so
+ * the server can return the order the first request created instead of making
+ * a second one.
+ */
+const CHECKOUT_ATTEMPT_KEY = 'knoux.store.checkout-attempt.v1';
+
+type CheckoutAttempt = { key: string; signature: string };
+
+function readCheckoutAttempt(): CheckoutAttempt | null {
+  try {
+    const raw = window.localStorage.getItem(CHECKOUT_ATTEMPT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CheckoutAttempt> | null;
+    return typeof parsed?.key === 'string' && typeof parsed?.signature === 'string'
+      ? { key: parsed.key, signature: parsed.signature }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCheckoutAttempt(attempt: CheckoutAttempt | null): void {
+  try {
+    if (attempt) window.localStorage.setItem(CHECKOUT_ATTEMPT_KEY, JSON.stringify(attempt));
+    else window.localStorage.removeItem(CHECKOUT_ATTEMPT_KEY);
+  } catch {
+    /* storage disabled: the attempt lives for this page only */
+  }
+}
+
+type ReconciledOrder = { reference: string; status: string; paymentStatus: string };
+type ReconcileOutcome =
+  | { kind: 'found'; order: ReconciledOrder }
+  | { kind: 'absent' }
+  | { kind: 'unavailable' };
+
+/**
+ * Ask the server what the attempt's key produced.
+ *
+ * `absent` is a real answer ("no order"), not a guess, and it is the only
+ * answer that permits telling the buyer nothing was charged.
+ */
+async function reconcileCheckout(idempotencyKey: string): Promise<ReconcileOutcome> {
+  try {
+    const response = await fetch('/api/store/checkout/reconcile', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ idempotencyKey }),
+    });
+    if (!response.ok) return { kind: 'unavailable' };
+    const data = (await response.json().catch(() => null)) as
+      | { found?: boolean; order?: Partial<ReconciledOrder> | null }
+      | null;
+    if (data?.found && typeof data.order?.reference === 'string') {
+      return {
+        kind: 'found',
+        order: {
+          reference: data.order.reference,
+          status: typeof data.order.status === 'string' ? data.order.status : 'unknown',
+          paymentStatus: typeof data.order.paymentStatus === 'string' ? data.order.paymentStatus : 'unknown',
+        },
+      };
+    }
+    return { kind: 'absent' };
+  } catch {
+    return { kind: 'unavailable' };
+  }
+}
+
 function moneyText(value: { amountMinor: number; currency: string }): string {
   return formatMoney({ amountMinor: value.amountMinor, currency: value.currency });
 }
@@ -90,6 +164,7 @@ export function StoreFront() {
   const [note, setNote] = useState('');
   const [placing, setPlacing] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [reconciled, setReconciled] = useState<ReconciledOrder | null>(null);
   const [placed, setPlaced] = useState<{ order: OrderRecord; payment: PaymentStart } | null>(null);
 
   const quoteToken = useRef(0);
@@ -193,31 +268,90 @@ export function StoreFront() {
   const placeOrder = useCallback(async () => {
     setPlacing(true);
     setCheckoutError(null);
-    const idempotencyKey = globalThis.crypto?.randomUUID?.() ?? `key-${Date.now().toString(36)}-${nextKeySuffix()}`;
+    setReconciled(null);
+
+    const payload = {
+      email,
+      lines: cart,
+      shippingAddress: address,
+      shippingMethodId: shippingMethodId || undefined,
+      couponCode: couponCode || undefined,
+      note: note || undefined,
+    };
+    const signature = JSON.stringify(payload);
+    const stored = readCheckoutAttempt();
+    const idempotencyKey =
+      stored && stored.signature === signature
+        ? stored.key
+        : globalThis.crypto?.randomUUID?.() ?? `key-${Date.now().toString(36)}-${nextKeySuffix()}`;
+    writeCheckoutAttempt({ key: idempotencyKey, signature });
+
+    const resolveUnknownOutcome = async (key: string) => {
+      const outcome = await reconcileCheckout(key);
+      if (outcome.kind === 'found') {
+        setReconciled(outcome.order);
+        return;
+      }
+      if (outcome.kind === 'absent') {
+        setCheckoutError(
+          'The checkout did not reach the order service, so no order exists and nothing was charged. Retry when ready.',
+        );
+        return;
+      }
+      setCheckoutError(
+        'The checkout outcome could not be confirmed. If a payment page was shown, do not pay again — retry this checkout, which reuses the same key and returns the same order.',
+      );
+    };
+
     try {
       const response = await fetch('/api/store/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ idempotencyKey, email, lines: cart, shippingAddress: address, shippingMethodId: shippingMethodId || undefined, couponCode: couponCode || undefined, note: note || undefined }),
+        body: JSON.stringify({ idempotencyKey, ...payload }),
       });
-      const data = await response.json();
-      if (!response.ok || !data?.ok) {
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; order?: OrderRecord; payment?: PaymentStart }
+        | null;
+
+      if (response.ok && data?.ok && data.order) {
+        // The attempt is resolved; the next order must get its own key.
+        writeCheckoutAttempt(null);
+        setPlaced({
+          order: data.order,
+          payment:
+            data.payment ?? {
+              kind: 'error',
+              code: 'missing-payment-state',
+              message: 'The order was placed, but its payment state was not returned.',
+            },
+        });
+        setCart(EMPTY_CART);
+        setView('order');
+        try {
+          window.localStorage.setItem(ORDER_KEY, JSON.stringify({ reference: data.order.reference, email }));
+        } catch {
+          /* ignore */
+        }
+        if (data.payment?.kind === 'redirect' && typeof data.payment.url === 'string') {
+          window.location.assign(data.payment.url);
+        }
+        return;
+      }
+
+      if (response.status >= 400 && response.status < 500) {
+        // The server refused this attempt before or while pricing it; there is
+        // no order to reconcile. Clear the key so a corrected cart starts clean.
+        writeCheckoutAttempt(null);
         setCheckoutError(typeof data?.message === 'string' ? data.message : 'The order could not be placed.');
         return;
       }
-      setPlaced({ order: data.order as OrderRecord, payment: data.payment as PaymentStart });
-      setCart(EMPTY_CART);
-      setView('order');
-      try {
-        window.localStorage.setItem(ORDER_KEY, JSON.stringify({ reference: (data.order as OrderRecord).reference, email }));
-      } catch {
-        /* ignore */
-      }
-      if (data.payment?.kind === 'redirect' && typeof data.payment.url === 'string') {
-        window.location.assign(data.payment.url);
-      }
+
+      // A 5xx is not proof that nothing happened: the order may have been
+      // written before the failure. Ask the key what exists before saying
+      // anything about a charge.
+      await resolveUnknownOutcome(idempotencyKey);
     } catch {
-      setCheckoutError('The checkout could not be reached. No charge was made.');
+      await resolveUnknownOutcome(idempotencyKey);
     } finally {
       setPlacing(false);
     }
@@ -310,6 +444,7 @@ export function StoreFront() {
           quote={quote}
           placing={placing}
           error={checkoutError}
+          reconciled={reconciled}
           onPlace={placeOrder}
           onBack={() => setView('cart')}
         />
@@ -610,7 +745,7 @@ function CartView({ cart, quote, shippingMethods, shippingMethodId, setShippingM
   );
 }
 
-function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quote, placing, error, onPlace, onBack }: {
+function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quote, placing, error, reconciled, onPlace, onBack }: {
   email: string;
   setEmail: (value: string) => void;
   address: ShippingAddress;
@@ -620,6 +755,7 @@ function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quo
   quote: PricedCart | null;
   placing: boolean;
   error: string | null;
+  reconciled: ReconciledOrder | null;
   onPlace: () => void;
   onBack: () => void;
 }) {
@@ -632,6 +768,14 @@ function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quo
           <button type="button" className={`${styles.button} ${styles['button--ghost']}`} onClick={onBack}>\u2190 Cart</button>
         </div>
         {error ? <p className={`${styles.notice} ${styles['notice--warn']}`}>{error}</p> : null}
+        {reconciled ? (
+          <p className={`${styles.notice} ${styles['notice--warn']}`} role="status">
+            Order <strong className={styles.mono}>{reconciled.reference}</strong> already exists with status{' '}
+            <strong>{reconciled.status.replace('_', ' ')}</strong> and payment{' '}
+            <strong>{reconciled.paymentStatus}</strong>. This checkout will not create or charge a second one.{' '}
+            <Link href={`/store/order/${reconciled.reference}`}>Open the order</Link>.
+          </p>
+        ) : null}
         <div className={styles.field}>
           <label htmlFor="email">Email for the order</label>
           <input id="email" className={styles.input} type="email" required value={email} onChange={(event) => setEmail(event.target.value)} />
@@ -647,7 +791,7 @@ function CheckoutView({ email, setEmail, address, setAddress, note, setNote, quo
           <div className={styles.field}><label htmlFor="phone">Phone</label><input id="phone" className={styles.input} value={address.phone ?? ''} onChange={update('phone')} /></div>
         </div>
         <div className={styles.field}><label htmlFor="note">Order note</label><textarea id="note" className={styles.textarea} value={note} onChange={(event) => setNote(event.target.value)} /></div>
-        <button type="submit" className={`${styles.button} ${styles['button--primary']}`} disabled={placing}>{placing ? 'Placing order.' : 'Place order'}</button>
+        <button type="submit" className={`${styles.button} ${styles['button--primary']}`} disabled={placing || Boolean(reconciled)}>{placing ? 'Placing order.' : 'Place order'}</button>
       </form>
       <aside className={styles.panel}>
         <h2 className={styles.cardTitle}>Order total</h2>
@@ -666,12 +810,13 @@ function OrderView({ placed, onContinue }: { placed: { order: OrderRecord; payme
   const { order, payment } = placed;
   return (
     <div className={styles.stack}>
-      <div className={`${styles.notice} ${styles['notice--ok']}`}>
-        <h1 className={styles.heading} style={{ fontSize: 26 }}>Order placed</h1>
+      <div className={`${styles.notice} ${payment.kind === 'existing' && payment.paymentStatus === 'refunded' ? styles['notice--warn'] : styles['notice--ok']}`}>
+        <h1 className={styles.heading} style={{ fontSize: 26 }}>{payment.kind === 'existing' ? 'Existing order' : 'Order placed'}</h1>
         <p>Reference <strong className={styles.mono}>{order.reference}</strong> \u2014 total {moneyText(order.total)}</p>
       </div>
       {payment.kind === 'offline' ? <p className={`${styles.notice} ${styles['notice--warn']}`}>{payment.instructions}</p> : null}
       {payment.kind === 'redirect' ? <p className={styles.notice}>Complete payment with the provider to confirm this order.</p> : null}
+      {payment.kind === 'existing' ? <p className={styles.notice}>{payment.instructions}</p> : null}
       {payment.kind === 'error' ? <p className={`${styles.notice} ${styles['notice--warn']}`}>{payment.message}</p> : null}
       <dl className={styles.panel}>
         {order.items.map((item) => (

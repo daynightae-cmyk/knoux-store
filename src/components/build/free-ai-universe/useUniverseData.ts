@@ -71,8 +71,8 @@ export function useUniverseCatalogue(reloadKey: number): UniverseState {
       }
 
       const [modelsResult, osResult] = await Promise.allSettled([
-        fetch('/api/build/ai/models', { cache: 'no-store' }).then((response) => response.json()),
-        fetch('/api/build/provider-os', { cache: 'no-store' }).then((response) => response.json()),
+        fetch('/api/build/ai/models', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null)),
+        fetch('/api/build/provider-os', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null)),
       ]);
       if (cancelled) return;
       const catalogueModels = modelsResult.status === 'fulfilled' && Array.isArray(modelsResult.value?.providers)
@@ -93,36 +93,80 @@ export function useUniverseCatalogue(reloadKey: number): UniverseState {
   return state;
 }
 
+export type OwnerStateStatus = 'loading' | 'ready' | 'signed-out' | 'unavailable';
+
+type OwnerRead<T> = { status: Exclude<OwnerStateStatus, 'loading'>; rows: T[] };
+
+async function readOwnerRows<T>(url: string, key: string): Promise<OwnerRead<T>> {
+  const response = await fetch(url, { cache: 'no-store' });
+  // 401 is an answer: this browser has no session. Any other failure is not —
+  // collapsing 409/503 into "empty" is how an outage looks like an empty inbox.
+  if (response.status === 401) return { status: 'signed-out', rows: [] };
+  if (!response.ok) return { status: 'unavailable', rows: [] };
+  const body = (await response.json().catch(() => null)) as Record<string, unknown> | null;
+  const rows = Array.isArray(body?.[key]) ? (body[key] as T[]) : [];
+  return { status: 'ready', rows };
+}
+
 /**
  * Trials the visitor started and the notifications the server recorded for
- * them. Both endpoints refuse anonymous callers, so a signed-out visitor sees
- * an empty state rather than an error banner.
+ * them.
+ *
+ * The status is returned alongside the rows so a view can say "signed out" or
+ * "unavailable" instead of presenting an outage as an empty account.
  */
 export function useOwnerState(reloadKey: number) {
   const [trialActivations, setTrialActivations] = useState<TrialActivationRow[]>([]);
   const [notifications, setNotifications] = useState<NotificationRow[]>([]);
+  const [ownerStatus, setOwnerStatus] = useState<OwnerStateStatus>('loading');
 
   useEffect(() => {
     let cancelled = false;
 
     async function readOwnerState() {
       const [trials, notes] = await Promise.allSettled([
-        fetch('/api/build/free-ai-universe/trials', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : { activations: [] })),
-        fetch('/api/build/free-ai-universe/notifications', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : { notifications: [] })),
+        readOwnerRows<TrialActivationRow>('/api/build/free-ai-universe/trials', 'activations'),
+        readOwnerRows<NotificationRow>('/api/build/free-ai-universe/notifications', 'notifications'),
       ]);
       if (cancelled) return;
-      if (trials.status === 'fulfilled' && Array.isArray(trials.value?.activations)) setTrialActivations(trials.value.activations as TrialActivationRow[]);
-      if (notes.status === 'fulfilled' && Array.isArray(notes.value?.notifications)) setNotifications(notes.value.notifications as NotificationRow[]);
+
+      const trialRead: OwnerRead<TrialActivationRow> =
+        trials.status === 'fulfilled' ? trials.value : { status: 'unavailable', rows: [] };
+      const noteRead: OwnerRead<NotificationRow> =
+        notes.status === 'fulfilled' ? notes.value : { status: 'unavailable', rows: [] };
+
+      const status: OwnerStateStatus =
+        trialRead.status === 'unavailable' || noteRead.status === 'unavailable'
+          ? 'unavailable'
+          : trialRead.status === 'signed-out' && noteRead.status === 'signed-out'
+            ? 'signed-out'
+            : 'ready';
+
+      if (trialRead.status === 'ready') setTrialActivations(trialRead.rows);
+      if (noteRead.status === 'ready') setNotifications(noteRead.rows);
+      setOwnerStatus(status);
     }
 
     void readOwnerState();
     return () => { cancelled = true; };
   }, [reloadKey]);
 
-  const markRead = useCallback(async () => {
-    await fetch('/api/build/free-ai-universe/notifications', { method: 'POST', cache: 'no-store' });
-    setNotifications((current) => current.map((row) => (row.readAt === null ? { ...row, readAt: new Date().toISOString() } : row)));
+  /**
+   * Mark the recorded notifications read.
+   *
+   * Returns false when the server did not accept the receipt; the caller must
+   * not show a read badge on the strength of a request that failed.
+   */
+  const markRead = useCallback(async (): Promise<boolean> => {
+    try {
+      const response = await fetch('/api/build/free-ai-universe/notifications', { method: 'POST', cache: 'no-store' });
+      if (!response.ok) return false;
+      setNotifications((current) => current.map((row) => (row.readAt === null ? { ...row, readAt: new Date().toISOString() } : row)));
+      return true;
+    } catch {
+      return false;
+    }
   }, []);
 
-  return { trialActivations, setTrialActivations, notifications, markRead };
+  return { trialActivations, setTrialActivations, notifications, ownerStatus, markRead };
 }

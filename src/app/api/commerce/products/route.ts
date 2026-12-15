@@ -1,7 +1,7 @@
 import { type NextRequest } from 'next/server';
 import { noStore, requireCommerceOperator } from '@/lib/commerce/admin-guard';
 import { parseProductWrite, parseVariantWrite } from '@/lib/commerce/request';
-import { loadCatalogAll, loadShippingMethods, upsertProduct, upsertVariant } from '@/lib/commerce/repository';
+import { loadCatalogAll, loadShippingMethods, saveProduct } from '@/lib/commerce/repository';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,8 +48,7 @@ export async function POST(request: NextRequest) {
   if (!variants.length) return noStore({ error: 'variant-required' }, 422);
 
   try {
-    await upsertProduct(product);
-    await Promise.all(variants.map((variant) => upsertVariant(variant)));
+    await saveProduct(product, variants);
     return noStore({ ok: true, id: product.id, variants: variants.length }, 201);
   } catch {
     return noStore({ error: 'write-failed' }, 500);
