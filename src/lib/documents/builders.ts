@@ -169,7 +169,7 @@ export function buildInvoice(order: OrderRecord): DocumentModel {
     table: {
       columns: ['No.', 'Service', `Amount (${order.currency})`],
       lines: orderLines(order.items),
-      total: { label: paid ? 'Total paid' : 'Order total', value: total, caption: paid ? `Payment ${paymentMethod(order)}` : `Payment ${paymentMethod(order)}` },
+      total: { label: paid ? 'Total paid' : 'Order total', value: total, caption: `Payment ${paymentMethod(order)}` },
     },
     summary: {
       rows: summaryFor(order),
