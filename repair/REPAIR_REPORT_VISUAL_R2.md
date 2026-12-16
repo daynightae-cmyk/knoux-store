@@ -83,3 +83,12 @@ Live preview used for evidence: `http://127.0.0.1:3200` (existing Next.js proces
 - Runtime evidence (production Preview `http://127.0.0.1:3202`, Playwright): `/about` and `/signal` at 1672×941 and 390×844 — initial document contains no three chunk, canvas mounts (1672×940 desktop / 390×843 mobile on `/about`; 1567×816 desktop / 630×558 mobile on `/signal`), `/about` reaches `origin-room--ready` with 5 anchor buttons after ENTER, zero console/page errors. Screenshots: `visual-audit/visual-r2-three-dynamic/`.
 - `npm test`: 1434/1434 PASS. `npm run typecheck`, `npm run audit:colors` (465 files) and ESLint on the touched files: exit 0. The colour guard exception for the non-emissive black moved with the code to `components/AboutOriginRoomCanvas.tsx`.
 - Not changed: `ProjectCore` stays Canvas 2D by design, `orb-types.ts` uses `three` in type position only, and the already-dynamic mounts (Home, Auth, Labs, Product anatomy, Composer orb, Software universe runtime) were left as they are.
+
+## CI gate fixes found while delivering to `origin/main`
+
+**Status: PASS**
+
+- `AnchoredPopover` created its `document.body` portal during the hydration pass. The server renders nothing for it, so React saw an unexpected node inside `<body>` — a child of the `<html>` element it was hydrating — and failed the whole tree with minified error #418 on `/build/engineering` across all 12 matrix viewports. The portal is now created only after hydration through `useSyncExternalStore` (server snapshot `false`, client snapshot `true`).
+- Verified on the production preview: `/build/engineering` no longer throws #418; the selectors still open, position and close (`parentIsBody: true`, no overflow) on Desktop, Tablet and Mobile.
+- `src/components/wordpress/WordPressCosmicMark.tsx:52` returned the same colour for both branches of a conditional (`star ? 'var(--brand)' : 'var(--brand)'`), which failed the required SonarCloud "Reliability Rating on New Code" gate. The condition was removed and the stop colour is now the literal token.
+- `npm run lint`: exit 0. `npm test`: 1434/1434 PASS. `npm run typecheck`: exit 0. `npm run build`: exit 0.

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 interface Position {
@@ -39,6 +39,20 @@ export function AnchoredPopover({
   const popover = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   const [position, setPosition] = useState<Position | null>(null);
+  /**
+   * The portal is created only after hydration has finished.
+   *
+   * `createPortal` cannot run on the server, so the server renders nothing for
+   * this component. Creating the portal during the hydration pass appended an
+   * unexpected node to `document.body`, which is a child of the `<html>` element
+   * React is hydrating, and React failed the whole tree with error #418.
+   * `useSyncExternalStore` reports `false` while hydrating and `true` afterwards.
+   */
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     closeRef.current = onClose;
@@ -107,7 +121,7 @@ export function AnchoredPopover({
     };
   }, [open, getAnchor]);
 
-  if (typeof document === 'undefined') return null;
+  if (!mounted || typeof document === 'undefined') return null;
 
   const style: CSSProperties = {
     left: position?.left ?? 12,

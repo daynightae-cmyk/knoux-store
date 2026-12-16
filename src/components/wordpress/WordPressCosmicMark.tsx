@@ -49,7 +49,7 @@ export function WordPressCosmicMark({ className, label = 'KNOuX particle mark', 
           <stop offset="0" stopColor="var(--text-1)" />
           <stop offset="0.3" stopColor={star ? 'var(--text-1)' : 'var(--text-2)'} />
           <stop offset="0.58" stopColor={star ? 'var(--text-1)' : 'var(--brand)'} />
-          <stop offset="0.82" stopColor={star ? 'var(--brand)' : 'var(--brand)'} />
+          <stop offset="0.82" stopColor="var(--brand)" />
           <stop offset="1" stopColor={star ? 'var(--brand)' : 'var(--bg-2)'} />
         </radialGradient>
         <linearGradient id={rimId} x1="0" y1="0" x2="1" y2="1">
