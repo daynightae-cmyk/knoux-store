@@ -57,3 +57,16 @@ Live preview used for evidence: `http://127.0.0.1:3200` (existing Next.js proces
 - `npm run typecheck`: exit 0. `npm run audit:colors`: PASS. `npm run audit:css-integrity`: PASS (68 documents, 27 HTTP 200 stylesheets). `git diff --check`: exit 0.
 - Runtime evidence: `visual-audit/visual-r2-logical-css-after/` for `/`, `/build`, `/signal` at 1672×941, 820×1180 and 390×844; capture reported `ERRORS: none`.
 - DOM measurements at 1672×941 and 390×844 confirmed `lang=ar`, `dir=rtl`, `scrollWidth=innerWidth` on all three routes, visible H1 bounds within the viewport and zero console/page errors.
+
+## Urgent functional fix — Proof Lab entry and missing sections
+
+**Status: PASS for anonymous access and protected boundaries; OAuth completion was not simulated**
+
+- `/proof-lab` now opens `/build/proof-lab` instead of trapping anonymous visitors at the provider gate. The explicit `/proof-lab?sign-in=1` route retains the existing Google/GitHub gate and safe `next` handling.
+- Anonymous visitors now see the real Dashboard and all five workspace sections: Benchmark Workbench, Evidence Integrity, Model Comparison, Recent Activity and Capability Passport. Sign-in-required copy replaces misleading engine-offline or empty-record claims, and counters remain unmeasured (`—`).
+- The anonymous path returns before `loadDashboardData()` and never reads Proof Engine records. New/Runs/Details still use `requireProofLabUser`; `/api/build/proof-lab/state` still returns HTTP 401 anonymously. Authenticated users continue through the existing engine-backed Dashboard path.
+- Stopped the shared Proof Dashboard from requesting unrelated Project/Git/Environment/Integrations facts merely because it uses the Build shell. This removed four anonymous 401 console errors without changing those APIs or other Build routes.
+- Before evidence: `visual-audit/proof-lab-before/` (the entry and dashboard both showed only the sign-in gate). After evidence: `visual-audit/proof-lab-after/` at 1672×941, 820×1180 and 390×844; final capture reported `ERRORS: none` and shows the shared Build navigation plus all Dashboard sections.
+- Production Preview: `http://127.0.0.1:3202/build/proof-lab`. The former dev PID on 3200 logged `EPIPE` and Windows denied stopping it; port 3621 served an older tree, so neither was used as final evidence.
+- Playwright DOM QA on Desktop and Mobile confirmed all section headings, no missing sections, no console/page errors, no unexpected 401 responses and `scrollWidth=innerWidth`. `/build/proof-lab/new` redirected to the explicit sign-in gate with its deep link intact; the protected state API returned 401.
+- `npm run build`: exit 0 (143 generated static pages). Typecheck and ESLint on touched files: exit 0. Proof Lab contract tests: 10/10 PASS, including the new anonymous no-engine-read boundary.
