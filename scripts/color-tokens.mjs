@@ -21,7 +21,7 @@ const allowedHex = new Map(Object.entries({
   'components/proof-lab/icons.tsx': ['#ea4335', '#4285f4', '#fbbc05', '#34a853'],
   'components/wordpress/journeys/SiteIdentity.tsx': ['#a855f7', '#d8b4fe', '#0b0716'],
   'components/build/surfaces/PreviewSurface.tsx': ['#fff'],
-  'components/AboutOriginRoom.tsx': ['#000000'],
+  'components/AboutOriginRoomCanvas.tsx': ['#000000'],
   'app/layout.tsx': ['#08090a'],
 }).map(([file, colors]) => [file, new Set(colors)]));
 

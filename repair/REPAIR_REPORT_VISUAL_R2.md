@@ -70,3 +70,16 @@ Live preview used for evidence: `http://127.0.0.1:3200` (existing Next.js proces
 - Production Preview: `http://127.0.0.1:3202/build/proof-lab`. The former dev PID on 3200 logged `EPIPE` and Windows denied stopping it; port 3621 served an older tree, so neither was used as final evidence.
 - Playwright DOM QA on Desktop and Mobile confirmed all section headings, no missing sections, no console/page errors, no unexpected 401 responses and `scrollWidth=innerWidth`. `/build/proof-lab/new` redirected to the explicit sign-in gate with its deep link intact; the protected state API returned 401.
 - `npm run build`: exit 0 (143 generated static pages). Typecheck and ESLint on touched files: exit 0. Proof Lab contract tests: 10/10 PASS, including the new anonymous no-engine-read boundary.
+
+## WP-V4 — three.js loaded dynamically with `ssr: false`
+
+**Status: PASS**
+
+- Findings: `F-T09-005`, `F-T07-003` (720 KB chunk), `R-010`, `R-014`.
+- Before: `/about` and `/signal` statically imported their WebGL scenes, so the 720 KB `three` chunk (`1ti0a1ey-q2q3.js`) plus its 183 KB companion (`1d5fwzrb1ki5x.js`) were referenced by both routes' client-reference manifests and were part of their initial client payload.
+- `/about`: the three-dependent scene (`Line`, `ReferenceLamp`, `RoomArchitecture`, `AnchorTarget`, `Chamber`, R3F `Canvas`, `LivingParticleField`) moved into the new `AboutOriginRoomCanvas.tsx`; shared types/data/helpers moved into `about-origin-room-scene.ts`. The shell imports the canvas through `dynamic(() => import('./AboutOriginRoomCanvas'), { ssr: false })` and keeps the DOM room, HUD, entry, anchors and record panel server-rendered.
+- `/signal`: `SignalLookupClient` now imports `SignalGlobeScene` through `dynamic(..., { ssr: false })` with a `globeStage` placeholder that preserves the absolutely positioned stage geometry.
+- Acceptance: `npm run build` exit 0 (no SSR error). The three chunk is absent from `rootMainFiles`, from the `/about` and `/signal` client-reference manifests and from the initial HTML of both routes; it is requested only after hydration as an async chunk.
+- Runtime evidence (production Preview `http://127.0.0.1:3202`, Playwright): `/about` and `/signal` at 1672×941 and 390×844 — initial document contains no three chunk, canvas mounts (1672×940 desktop / 390×843 mobile on `/about`; 1567×816 desktop / 630×558 mobile on `/signal`), `/about` reaches `origin-room--ready` with 5 anchor buttons after ENTER, zero console/page errors. Screenshots: `visual-audit/visual-r2-three-dynamic/`.
+- `npm test`: 1434/1434 PASS. `npm run typecheck`, `npm run audit:colors` (465 files) and ESLint on the touched files: exit 0. The colour guard exception for the non-emissive black moved with the code to `components/AboutOriginRoomCanvas.tsx`.
+- Not changed: `ProjectCore` stays Canvas 2D by design, `orb-types.ts` uses `three` in type position only, and the already-dynamic mounts (Home, Auth, Labs, Product anatomy, Composer orb, Software universe runtime) were left as they are.
