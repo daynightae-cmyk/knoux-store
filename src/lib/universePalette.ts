@@ -14,30 +14,21 @@
 
 export const UNIVERSE_PALETTE = {
   /** Matches `--bg`. The field never sits on anything lighter. */
-  void: '#08090a',
-  panel: '#0b0c0e',
-  raised: '#121316',
-  text: '#f1eee8',
-  platinum: '#e6e2da',
-  silver: '#b8b5b4',
-  muted: '#9a9899',
-  /**
-   * Matches `--dim` in `globals.css`.
-   *
-   * The two must stay equal. This map is a mirror of the token set for code
-   * that draws to a canvas, where a CSS variable is not available — and it had
-   * drifted: the token was raised to `#8a8c8f` to clear 4.5:1 on the page
-   * background, and this copy stayed at the old `#6d6e70` (3.90:1). Anything
-   * rendering this map as text then failed contrast while the same colour
-   * beside it in HTML passed.
-   */
-  dim: '#8a8c8f',
-  graphite: '#17171a',
-  line: '#292a2d',
-  connector: '#51455b',
-  violet: '#a78bfa',
-  violetSoft: '#d8b4fe',
-  violetDeep: '#a5a0c8',
+  void: '#0a0714',
+  panel: '#0a0714',
+  raised: '#171030',
+  text: '#f4f0ff',
+  platinum: '#f4f0ff',
+  silver: '#b9b0d6',
+  muted: '#b9b0d6',
+  /** Matches `--dim`; the design-token test keeps this Canvas mirror aligned. */
+  dim: '#8a80ad',
+  graphite: '#171030',
+  line: '#1e1b27',
+  connector: '#8a80ad',
+  violet: '#b9b0d6',
+  violetSoft: '#b9b0d6',
+  violetDeep: '#8a80ad',
 } as const;
 
 export type UniverseNodePalette = keyof typeof UNIVERSE_PALETTE;

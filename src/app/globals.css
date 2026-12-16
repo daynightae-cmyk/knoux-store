@@ -180,7 +180,7 @@
   --muted: var(--text-2);
   --dim: var(--text-3);
   --line-soft: var(--glass);
-  --violet: var(--brand);
+  --violet: var(--violet-soft);
   --violet-dim: var(--text-3);
   --violet-soft: var(--text-2);
   --vivid: var(--brand);
