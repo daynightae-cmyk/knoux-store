@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Sans_Arabic } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -17,6 +18,14 @@ import './globals.css';
 import './visual-system-v2.css';
 import './visual-system-v3.css';
 import './ambient.css';
+
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-arabic',
+  display: 'swap',
+  preload: true,
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -59,18 +68,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // `data-ambient="calm"` ships in the markup on purpose: the opening is
     // never held hostage by an effect the host has not paid for yet. The
     // governor promotes it once the frame rate has been measured.
-    <html lang="en" data-ambient="calm" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={arabic.variable} data-ambient="calm" suppressHydrationWarning>
       <body style={motionTokens() as React.CSSProperties}>
         <StoreStarfieldProvider>
         <StoreStarfield />
         <AmbientDirector />
         <RevealObserver />
         {/* Reconciles <html lang>/<html dir> with the stored preference and
-            renders the localized skip link. The attributes above stay
-            `lang="en"` so the document is valid and correctly described before
-            any script runs. SiteLanguageDocument renders the skip link, so the
-            static anchor from the visual-system merge is intentionally absent
-            here to avoid shipping two skippers. */}
+            renders the localized skip link. Arabic is the server and first-visit
+            default, matching the attributes above before any script runs.
+            SiteLanguageDocument renders the skip link, so the static anchor from
+            the visual-system merge is intentionally absent to avoid duplicates. */}
         <SiteLanguageDocument />
         <SiteHeader />
         {children}

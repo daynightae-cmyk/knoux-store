@@ -22,10 +22,9 @@ export { useSiteLanguage };
  * Merging them also keeps the skip link unambiguously first: the effect cannot
  * reorder markup, and the anchor is the only node this component renders.
  *
- * The layout ships `lang="en"` so the document is valid and correctly described
- * before any script runs. The effect corrects both attributes once the stored
- * preference is read, which is also what makes Urdu render right-to-left instead
- * of inheriting a left-to-right box model.
+ * The layout ships Arabic `lang`/`dir` attributes so the document is valid and
+ * correctly described before any script runs. The effect reconciles both
+ * attributes once the stored preference is read, including Urdu and English.
  */
 export function SiteLanguageDocument() {
   const language = useSiteLanguage();
