@@ -3,10 +3,10 @@
    `.knoux-sentinel` surface and pointer owner. */
 
 .forge-sentinel {
-  --forge-accent: #c44d4d;
-  --forge-eye: #fff3e8;
-  --forge-frame: #e8b08c;
-  --forge-face: #08090a;
+  --forge-accent: var(--err);
+  --forge-eye: var(--text-1);
+  --forge-frame: var(--gold);
+  --forge-face: var(--bg-0);
   --ks-accent: var(--forge-accent);
   --ks-eye: var(--forge-eye);
   --ks-frame: var(--forge-frame);
@@ -16,7 +16,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.62));
+  filter: drop-shadow(0 20px 34px color-mix(in srgb, var(--bg-0) 62%, transparent));
   animation: forge-presence 6.8s ease-in-out infinite;
 }
 
@@ -28,12 +28,12 @@
 }
 
 .forge-sentinel .ks-frame {
-  fill: color-mix(in srgb, var(--forge-frame) 20%, #15151a);
+  fill: color-mix(in srgb, var(--forge-frame) 20%, var(--bg-1));
   stroke: var(--forge-frame);
 }
 
 .forge-sentinel .ks-rim {
-  stroke: color-mix(in srgb, var(--forge-frame) 54%, #ffffff);
+  stroke: color-mix(in srgb, var(--forge-frame) 54%, var(--text-1));
 }
 
 .forge-sentinel .ks-face {
@@ -45,7 +45,7 @@
 }
 
 .forge-sentinel .ks-mark__p {
-  fill: color-mix(in srgb, var(--forge-frame) 76%, #ffffff);
+  fill: color-mix(in srgb, var(--forge-frame) 76%, var(--text-1));
 }
 
 .forge-sentinel .ks-mark__p--violet {
@@ -57,12 +57,12 @@
 }
 
 .forge-sentinel .ks-crystal {
-  fill: color-mix(in srgb, var(--forge-accent) 52%, #141218);
+  fill: color-mix(in srgb, var(--forge-accent) 52%, var(--bg-1));
 }
 
 .forge-sentinel .ks-shard {
-  fill: color-mix(in srgb, var(--forge-frame) 60%, #7d7686);
-  stroke: #9d96a4;
+  fill: color-mix(in srgb, var(--forge-frame) 60%, var(--text-3));
+  stroke: var(--text-3);
 }
 
 .forge-sentinel .ks-shard[data-lit='true'] {
@@ -113,7 +113,7 @@
 }
 
 .forge-aperture__core {
-  fill: #fffaf0;
+  fill: var(--text-1);
   filter: drop-shadow(0 0 2.2px var(--forge-eye));
   animation: forge-core 3.4s ease-in-out infinite;
 }
@@ -165,8 +165,8 @@
 }
 
 .forge-sentinel[data-phase='error'] {
-  --forge-accent: var(--signal-red, #c98d7d);
-  --forge-eye: #efb5af;
+  --forge-accent: var(--signal-red, var(--err));
+  --forge-eye: var(--text-2);
 }
 
 .forge-shell {
@@ -203,7 +203,7 @@
 }
 
 .forge-mouth__throat {
-  fill: #040406;
+  fill: var(--bg-0);
 }
 
 .forge-mouth__glow {
@@ -497,9 +497,9 @@
   gap: 8px;
   padding: 6px 14px;
   border-radius: 20px;
-  background: color-mix(in srgb, #000 70%, transparent);
-  border: 1px solid color-mix(in srgb, #c4b4da 20%, transparent);
-  color: #e8deef;
+  background: color-mix(in srgb, var(--bg-0) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-2) 20%, transparent);
+  color: var(--text-1);
   font: 10px var(--font-mono, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -516,23 +516,23 @@
 }
 .forge-presence__name {
   font-weight: 600;
-  color: #c4b4da;
+  color: var(--text-2);
 }
 .forge-presence__state {
-  color: #e8deef;
+  color: var(--text-1);
 }
 
 /* Mood-reactive status colors */
 .forge-sentinel[data-status='answering'] .forge-presence {
-  border-color: color-mix(in srgb, #c4b4da 40%, transparent);
+  border-color: color-mix(in srgb, var(--text-2) 40%, transparent);
 }
 .forge-sentinel[data-status='holding'] .forge-presence {
-  border-color: color-mix(in srgb, #8ee8ad 35%, transparent);
-  color: #b7e8c7;
+  border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  color: var(--text-1);
 }
 .forge-sentinel[data-status='breaching'] .forge-presence {
-  border-color: color-mix(in srgb, #e89ad1 45%, transparent);
-  color: #f4cbf2;
+  border-color: color-mix(in srgb, var(--text-2) 45%, transparent);
+  color: var(--text-1);
   animation: forge-presence-pulse 2.4s ease-in-out infinite;
 }
 

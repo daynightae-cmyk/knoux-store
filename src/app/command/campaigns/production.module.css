@@ -7,7 +7,7 @@
  * small actions the Command Center header carries.
  */
 
-.demoLabel { color: #f7d99c; font-size: 12px; }
+.demoLabel { color: var(--gold); font-size: 12px; }
 
 .secondary {
   display: inline-flex;
@@ -16,28 +16,28 @@
   min-height: 42px;
   padding: 8px 13px;
   border-radius: 11px;
-  border: 1px solid #b285dfaa;
-  background: #26163fe3;
-  color: #f9edff;
+  border: 1px solid color-mix(in srgb, var(--text-3) 66.67%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 89.02%, transparent);
+  color: var(--text-1);
   font: inherit;
   font-size: 13px;
   text-decoration: none;
   cursor: pointer;
 }
 
-.secondary:hover { border-color: #a0efff; }
+.secondary:hover { border-color: var(--text-1); }
 
 .dialog {
   width: min(680px, calc(100% - 26px));
   max-height: min(86dvh, 850px);
   padding: 14px;
   overflow: auto;
-  border: 1px solid #b173ec;
+  border: 1px solid var(--brand);
   border-radius: 20px;
-  color: #f4e5ff;
-  background: #170d28;
-  box-shadow: 0 25px 80px #04000a;
+  color: var(--text-1);
+  background: var(--bg-2);
+  box-shadow: 0 25px 80px var(--bg-0);
 }
 
-.dialog::backdrop { background: #080414c4; backdrop-filter: blur(6px); }
+.dialog::backdrop { background: color-mix(in srgb, var(--bg-0) 76.86%, transparent); backdrop-filter: blur(6px); }
 .dialog > section { margin: 10px 0 0; }

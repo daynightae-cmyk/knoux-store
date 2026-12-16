@@ -17,7 +17,7 @@
      scroll gimmick, and the page below it still scrolls normally. */
   min-height: clamp(560px, 86vh, 940px);
   background:
-    radial-gradient(ellipse 120% 80% at 52% 46%, #0d0c11 0%, #08090a 62%, #060607 100%);
+    radial-gradient(ellipse 120% 80% at 52% 46%, var(--bg-0) 0%, var(--bg-0) 62%, var(--bg-0) 100%);
   border-top: 1px solid var(--bo-line);
   border-bottom: 1px solid var(--bo-line);
   overflow: hidden;
@@ -61,7 +61,7 @@
   gap: 14px;
   padding: 12px 22px;
   border-bottom: 1px solid var(--bo-line-faint);
-  background: color-mix(in srgb, #0a0b0d 72%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
   backdrop-filter: blur(3px);
   overflow-x: auto;
   scrollbar-width: none;
@@ -175,7 +175,7 @@
   /* The ghost word sits behind the centre, so the HUD needs its own ground to
      stay legible against it rather than fighting it with opacity. */
   padding: 18px 20px 18px 0;
-  background: linear-gradient(90deg, color-mix(in srgb, #060607 88%, transparent) 40%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg-0) 88%, transparent) 40%, transparent);
 }
 
 .sp-hud__eyebrow {
@@ -255,7 +255,7 @@
   padding: 18px 0 18px 20px;
   border-left: 1px solid var(--bo-line);
   /* The evidence sits over the ghost word, so it carries its own ground. */
-  background: linear-gradient(270deg, color-mix(in srgb, #060607 86%, transparent) 55%, transparent);
+  background: linear-gradient(270deg, color-mix(in srgb, var(--bg-0) 86%, transparent) 55%, transparent);
 }
 
 .sp-evidence__category {
@@ -457,7 +457,7 @@
   align-items: stretch;
   gap: 0;
   border-top: 1px solid var(--bo-line-faint);
-  background: color-mix(in srgb, #0a0b0d 82%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 82%, transparent);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -533,7 +533,7 @@
 
 .sp-domains__btn {
   appearance: none;
-  background: color-mix(in srgb, #0a0b0d 62%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 62%, transparent);
   border: 1px solid var(--bo-line);
   color: var(--bo-ink-4);
   font-family: var(--bo-mono);

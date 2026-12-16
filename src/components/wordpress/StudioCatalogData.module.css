@@ -23,7 +23,7 @@
   align-items: center;
   gap: 7px;
   min-width: 0;
-  color: #8e7aa8;
+  color: var(--text-3);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: .08em;
@@ -40,57 +40,57 @@
   min-width: 0;
   height: 26px;
   padding: 0 9px;
-  border: 1px solid rgba(196, 158, 245, .22);
+  border: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
   border-radius: 8px;
   outline: 0;
-  background: rgba(8, 5, 19, .64);
-  color: #f7efff;
+  background: color-mix(in srgb, var(--bg-0) 64%, transparent);
+  color: var(--text-1);
   font-size: 11px;
   font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
 }
 
-.catalogTag input::placeholder { color: #6f5c8a; }
+.catalogTag input::placeholder { color: var(--text-3); }
 
 .catalogTag input:focus {
-  border-color: rgba(232, 121, 249, .7);
-  box-shadow: 0 0 0 2px rgba(168, 85, 247, .14);
+  border-color: color-mix(in srgb, var(--text-2) 70%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 14%, transparent);
 }
 
 .catalogButton {
   height: 26px;
   padding: 0 9px;
-  border: 1px solid rgba(196, 158, 245, .25);
+  border: 1px solid color-mix(in srgb, var(--text-2) 25%, transparent);
   border-radius: 8px;
-  background: rgba(15, 9, 32, .72);
-  color: #e9d8ff;
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+  color: var(--text-1);
   font-size: 11px;
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
 
 .catalogButton:hover:not(:disabled) {
-  border-color: rgba(232, 121, 249, .55);
-  background: rgba(40, 20, 72, .82);
-  color: #fff4ff;
+  border-color: color-mix(in srgb, var(--text-2) 55%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 82%, transparent);
+  color: var(--text-1);
 }
 
 .catalogButton:disabled {
-  color: #6f5c8a;
+  color: var(--text-3);
   cursor: not-allowed;
   opacity: .6;
 }
 
 .catalogButton:focus-visible {
-  outline: 2px solid rgba(232, 121, 249, .75);
+  outline: 2px solid color-mix(in srgb, var(--text-2) 75%, transparent);
   outline-offset: 2px;
 }
 
 .catalogStatus {
   flex: 1 1 100%;
   margin: 0;
-  color: #8e7aa8;
+  color: var(--text-3);
   font-size: 10px;
   line-height: 1.35;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { buildMarkSamples, MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 import styles from './knoux-living-signature.module.css';
 
 export type KnouxLivingSignatureState = 'forming' | 'living' | 'held' | 'still' | 'gate';
@@ -116,6 +117,13 @@ export function KnouxLivingSignature({
     }
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const colors = {
+      held: readKnouxColor('--text-3'),
+      violet: readKnouxColor('--brand'),
+      neutral: readKnouxColor('--text-1'),
+      heldShadow: readKnouxColor('--text-3', 0.42),
+      shadow: readKnouxColor('--brand', 0.78),
+    };
     const cores = navigator.hardwareConcurrency || 8;
     const samples = buildMarkSamples(particleBudget(variant, window.innerWidth, cores));
     // The retired wordmark's pointer yield and lifting sparks live on here,
@@ -183,7 +191,7 @@ export function KnouxLivingSignature({
       // A per-particle shadow is the most expensive part of the frame, so the
       // blur stays small and the bloom is carried by the container's filter.
       context.shadowBlur = variant === 'inline' ? 3 : 6;
-      context.shadowColor = held ? 'rgba(177,164,190,.42)' : 'rgba(185,125,255,.78)';
+      context.shadowColor = held ? colors.heldShadow : colors.shadow;
 
       for (let index = 0; index < samples.length; index += 1) {
         const particle = samples[index];
@@ -222,7 +230,7 @@ export function KnouxLivingSignature({
         if (alpha <= 0.005) continue;
         const size = Math.max(0.6, particle.size * scale * SIZE_FACTOR[variant] * contourPulse);
         context.globalAlpha = alpha;
-        context.fillStyle = held ? '#b6acbd' : particle.violet ? '#c68aff' : '#f7f0ff';
+        context.fillStyle = held ? colors.held : particle.violet ? colors.violet : colors.neutral;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
 
@@ -238,7 +246,7 @@ export function KnouxLivingSignature({
           const y = height * (0.92 - progress * ember.travel);
           const size = ember.size * 2.2;
           context.globalAlpha = alpha;
-          context.fillStyle = ember.violet ? '#c68aff' : '#f7f0ff';
+          context.fillStyle = ember.violet ? colors.violet : colors.neutral;
           context.fillRect(x - size / 2, y - size / 2, size, size);
         }
       }
@@ -336,9 +344,9 @@ export function KnouxLivingSignature({
       <svg className={styles.mark} viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false">
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#ffffff" />
-            <stop offset="0.48" stopColor="#e3d2ff" />
-            <stop offset="1" stopColor="#a855f7" />
+            <stop offset="0" stopColor="var(--text-1)" />
+            <stop offset="0.48" stopColor="var(--text-2)" />
+            <stop offset="1" stopColor="var(--brand)" />
           </linearGradient>
         </defs>
         {MARK_PATHS.map((path) => (
@@ -355,9 +363,9 @@ export function KnouxLivingSignature({
         >
           <defs>
             <linearGradient id={`${gradientId}r`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.48" stopColor="#e3d2ff" />
-              <stop offset="1" stopColor="#a855f7" />
+              <stop offset="0" stopColor="var(--text-1)" />
+              <stop offset="0.48" stopColor="var(--text-2)" />
+              <stop offset="1" stopColor="var(--brand)" />
             </linearGradient>
           </defs>
           {MARK_PATHS.map((path) => (

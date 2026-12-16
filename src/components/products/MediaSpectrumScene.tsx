@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface MediaSpectrumSceneProps {
   seed: number;
@@ -23,6 +24,11 @@ export function MediaSpectrumScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const text2 = readKnouxRgb('--text-2').join(',');
+    const ok = readKnouxRgb('--ok').join(',');
     const rand = seeded(seed);
     const layers = buildLayers(rand);
     let width = 0;
@@ -45,7 +51,7 @@ export function MediaSpectrumScene({
 
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08090a';
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       assembly = Math.min(1, assembly + dt * 0.2);
@@ -64,7 +70,7 @@ export function MediaSpectrumScene({
         if (alpha <= 0.02) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(190,168,224,${alpha})`;
+        ctx.fillStyle = `rgba(${text2},${alpha})`;
         ctx.fill();
       }
 
@@ -78,14 +84,14 @@ export function MediaSpectrumScene({
         // Outer ring
         ctx.beginPath();
         ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(161,138,203,${0.22 * eased})`;
+        ctx.strokeStyle = `rgba(${brand},${0.22 * eased})`;
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
         // Inner decode ring
         ctx.beginPath();
         ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(161,138,203,${0.14 * eased})`;
+        ctx.strokeStyle = `rgba(${brand},${0.14 * eased})`;
         ctx.lineWidth = 0.7;
         ctx.stroke();
 
@@ -94,7 +100,7 @@ export function MediaSpectrumScene({
           const progress = (t * 0.07) % 1;
           ctx.beginPath();
           ctx.arc(cx, cy, outerR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-          ctx.strokeStyle = `rgba(169,209,142,${0.6 * eased})`;
+          ctx.strokeStyle = `rgba(${ok},${0.6 * eased})`;
           ctx.lineWidth = 2.5;
           ctx.lineCap = 'round';
           ctx.stroke();
@@ -111,7 +117,7 @@ export function MediaSpectrumScene({
             const isMajor = m % 3 === 0;
             ctx.beginPath();
             ctx.arc(mx, my, isMajor ? 2.2 : 1.2, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(232,229,238,${(isMajor ? 0.45 : 0.22) * mA})`;
+            ctx.fillStyle = `rgba(${text1},${(isMajor ? 0.45 : 0.22) * mA})`;
             ctx.fill();
           }
         }
@@ -133,12 +139,12 @@ export function MediaSpectrumScene({
           const liveH = (0.15 + 0.85 * (0.5 + 0.5 * Math.sin(t * freq + b * 0.6))) * maxH * specA;
 
           // Bar
-          ctx.fillStyle = `rgba(161,138,203,${0.35 * specA})`;
+          ctx.fillStyle = `rgba(${brand},${0.35 * specA})`;
           ctx.fillRect(bx - bandW * 0.32, eqY - liveH, bandW * 0.64, liveH);
 
           // Peak marker (decays slowly)
           const peakH = liveH * 1.1;
-          ctx.fillStyle = `rgba(178,150,214,${0.55 * specA})`;
+          ctx.fillStyle = `rgba(${text2},${0.55 * specA})`;
           ctx.fillRect(bx - bandW * 0.32, eqY - peakH - 2, bandW * 0.64, 1.5);
         }
       }
@@ -156,7 +162,7 @@ export function MediaSpectrumScene({
           ctx.beginPath();
           ctx.moveTo(cx - tw, ty);
           ctx.lineTo(cx + tw, ty);
-          ctx.strokeStyle = `rgba(161,138,203,${0.1 * trackA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.1 * trackA})`;
           ctx.lineWidth = 1;
           ctx.stroke();
 
@@ -170,9 +176,9 @@ export function MediaSpectrumScene({
               if (segA < 0.15 || segX + sw > cx + tw) break;
               ctx.beginPath();
               ctx.roundRect(segX + 3, ty - 6, sw, 12, 3);
-              ctx.fillStyle = `rgba(161,138,203,${0.18 * segA})`;
+              ctx.fillStyle = `rgba(${brand},${0.18 * segA})`;
               ctx.fill();
-              ctx.strokeStyle = `rgba(161,138,203,${0.25 * segA})`;
+              ctx.strokeStyle = `rgba(${brand},${0.25 * segA})`;
               ctx.lineWidth = 0.6;
               ctx.stroke();
               segX += sw + 8;
@@ -194,7 +200,7 @@ export function MediaSpectrumScene({
           // Slight ring shift
           ctx.beginPath();
           ctx.arc(cx + parallaxX, cy + parallaxY, outerR * 0.08, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(161,138,203,${0.15 * ringA})`;
+          ctx.fillStyle = `rgba(${brand},${0.15 * ringA})`;
           ctx.fill();
         }
       }
@@ -205,11 +211,11 @@ export function MediaSpectrumScene({
         const pulse = 1 + Math.sin(t * 3.2) * 0.07 * cA;
         ctx.beginPath();
         ctx.arc(cx, cy, 5 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(169,209,142,${0.55 * cA})`;
+        ctx.fillStyle = `rgba(${ok},${0.55 * cA})`;
         ctx.fill();
         ctx.beginPath();
         ctx.arc(cx, cy, 10 * pulse, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(169,209,142,${0.2 * cA})`;
+        ctx.strokeStyle = `rgba(${ok},${0.2 * cA})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }

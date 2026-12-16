@@ -7,10 +7,28 @@ import * as THREE from 'three';
 import { LivingParticleField } from '@/components/three/LivingParticleMark';
 import { qualityEvent, type QualityTier } from '@/components/QualityControl';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 import styles from './AboutOriginRoom.module.css';
 
 type AnchorId = 'identity' | 'build' | 'work' | 'method' | 'founder';
 type Phase = 'closed' | 'waking' | 'ready';
+
+function readOriginRoomColors() {
+  return {
+    bg0: readKnouxColor('--bg-0'),
+    bg1: readKnouxColor('--bg-1'),
+    bg2: readKnouxColor('--bg-2'),
+    text1: readKnouxColor('--text-1'),
+    text2: readKnouxColor('--text-2'),
+    text3: readKnouxColor('--text-3'),
+    brand: readKnouxColor('--brand'),
+  };
+}
+
+type OriginRoomColors = ReturnType<typeof readOriginRoomColors>;
+
+// Neutral lines must not emit light; replacing this black would change the render.
+const NON_EMISSIVE_BLACK = '#000000';
 
 const anchors: ReadonlyArray<{
   id: AnchorId;
@@ -93,18 +111,20 @@ function anchorPosition(id: AnchorId, mobile: boolean): [number, number, number]
 function Line({
   position,
   scale,
+  colors,
   violet = false,
 }: {
   position: [number, number, number];
   scale: [number, number, number];
+  colors: OriginRoomColors;
   violet?: boolean;
 }) {
   return (
     <mesh position={position} scale={scale}>
       <boxGeometry args={[1, 1, 1]} />
       <meshStandardMaterial
-        color={violet ? '#84758f' : '#5e6068'}
-        emissive={violet ? '#1c1622' : '#000000'}
+        color={violet ? colors.text2 : colors.text3}
+        emissive={violet ? colors.bg2 : NON_EMISSIVE_BLACK}
         metalness={0.16}
         roughness={0.74}
       />
@@ -115,47 +135,49 @@ function Line({
 function ReferenceLamp({
   mobile,
   bulb,
+  colors,
 }: {
   mobile: boolean;
   bulb: React.RefObject<THREE.MeshStandardMaterial | null>;
+  colors: OriginRoomColors;
 }) {
   const scale = mobile ? 0.82 : 1.14;
   return (
     <group position={mobile ? [-1.75, -1.78, -0.9] : [-2.65, -1.47, -1.0]} scale={scale}>
       <mesh position={[0, 0.04, 0]}>
         <cylinderGeometry args={[0.22, 0.28, 0.08, 24]} />
-        <meshStandardMaterial color="#35363c" metalness={0.72} roughness={0.28} />
+        <meshStandardMaterial color={colors.bg2} metalness={0.72} roughness={0.28} />
       </mesh>
       <mesh position={[0, 0.11, 0]}>
         <cylinderGeometry args={[0.12, 0.2, 0.08, 20]} />
-        <meshStandardMaterial color="#8c8e96" metalness={0.82} roughness={0.23} />
+        <meshStandardMaterial color={colors.text2} metalness={0.82} roughness={0.23} />
       </mesh>
       <mesh position={[0, 0.5, 0]}>
         <cylinderGeometry args={[0.025, 0.04, 0.78, 12]} />
-        <meshStandardMaterial color="#777a83" metalness={0.78} roughness={0.3} />
+        <meshStandardMaterial color={colors.text3} metalness={0.78} roughness={0.3} />
       </mesh>
       <mesh position={[0, 0.88, 0]}>
         <sphereGeometry args={[0.07, 14, 10]} />
-        <meshStandardMaterial color="#9b9da6" metalness={0.72} roughness={0.32} />
+        <meshStandardMaterial color={colors.text2} metalness={0.72} roughness={0.32} />
       </mesh>
       <mesh position={[0, 1.12, 0]}>
         <cylinderGeometry args={[0.022, 0.03, 0.42, 12]} />
-        <meshStandardMaterial color="#777a83" metalness={0.78} roughness={0.3} />
+        <meshStandardMaterial color={colors.text3} metalness={0.78} roughness={0.3} />
       </mesh>
       <mesh position={[0, 1.38, 0]}>
         <cylinderGeometry args={[0.19, 0.46, 0.5, 32, 1, true]} />
-        <meshStandardMaterial color="#d8d6dc" side={THREE.DoubleSide} roughness={0.82} metalness={0.02} />
+        <meshStandardMaterial color={colors.text1} side={THREE.DoubleSide} roughness={0.82} metalness={0.02} />
       </mesh>
       <mesh position={[0, 1.15, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.46, 0.012, 8, 32]} />
-        <meshStandardMaterial color="#8b8d94" metalness={0.5} roughness={0.38} />
+        <meshStandardMaterial color={colors.text2} metalness={0.5} roughness={0.38} />
       </mesh>
       <mesh position={[0, 1.22, 0]}>
         <sphereGeometry args={[0.09, 16, 12]} />
         <meshStandardMaterial
           ref={bulb}
-          color="#d9d5df"
-          emissive="#eeeaf4"
+          color={colors.text1}
+          emissive={colors.text1}
           emissiveIntensity={0}
           roughness={0.28}
         />
@@ -163,7 +185,7 @@ function ReferenceLamp({
       <mesh position={[0, 0.68, 0]} rotation={[0, 0, 0]} scale={[1, 1.8, 1]}>
         <coneGeometry args={[0.6, 1.5, 28, 1, true]} />
         <meshBasicMaterial
-          color="#d9d3e4"
+          color={colors.text2}
           transparent
           opacity={0.018}
           depthWrite={false}
@@ -175,36 +197,36 @@ function ReferenceLamp({
   );
 }
 
-function RoomArchitecture({ mobile }: { mobile: boolean }) {
+function RoomArchitecture({ mobile, colors }: { mobile: boolean; colors: OriginRoomColors }) {
   const tableX = mobile ? -1.7 : -2.55;
   return (
     <group>
       <mesh position={[0, -2.75, -0.2]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[18, 16]} />
-        <meshStandardMaterial color="#272136" roughness={0.4} metalness={0.38} />
+        <meshStandardMaterial color={colors.bg2} roughness={0.4} metalness={0.38} />
       </mesh>
       <mesh position={[0, 0.35, -5.55]}>
         <planeGeometry args={[18, 8.2]} />
-        <meshStandardMaterial color="#231a34" roughness={0.74} />
+        <meshStandardMaterial color={colors.bg1} roughness={0.74} />
       </mesh>
       {[-5.8, -2.9, 0, 2.9, 5.8].map((x) => (
         <group key={x} position={[x, 0, -5.35]}>
           <mesh scale={[0.035, 5.4, 0.04]}>
             <boxGeometry />
-            <meshBasicMaterial color={x === 0 ? '#ac78ee' : '#5a3d7c'} />
+            <meshBasicMaterial color={x === 0 ? colors.brand : colors.text3} />
           </mesh>
-          <Line position={[0, -2.69, 4.5]} scale={[0.032, 0.018, 9]} violet />
+          <Line colors={colors} position={[0, -2.69, 4.5]} scale={[0.032, 0.018, 9]} violet />
         </group>
       ))}
       {!mobile && (
         <>
           <mesh position={[-7.1, 0, -1.6]} rotation={[0, Math.PI / 2, 0]}>
             <planeGeometry args={[8, 7.2]} />
-            <meshStandardMaterial color="#07080a" roughness={1} />
+            <meshStandardMaterial color={colors.bg0} roughness={1} />
           </mesh>
           <mesh position={[7.1, 0, -1.6]} rotation={[0, -Math.PI / 2, 0]}>
             <planeGeometry args={[8, 7.2]} />
-            <meshStandardMaterial color="#07080a" roughness={1} />
+            <meshStandardMaterial color={colors.bg0} roughness={1} />
           </mesh>
         </>
       )}
@@ -212,7 +234,7 @@ function RoomArchitecture({ mobile }: { mobile: boolean }) {
       <group position={[tableX, 0, -1.15]}>
         <mesh position={[0, -1.55, 0]}>
           <boxGeometry args={[mobile ? 2.9 : 3.7, 0.15, 1.48]} />
-          <meshStandardMaterial color="#343740" emissive="#0b0c10" emissiveIntensity={0.34} metalness={0.34} roughness={0.64} />
+          <meshStandardMaterial color={colors.bg2} emissive={colors.bg0} emissiveIntensity={0.34} metalness={0.34} roughness={0.64} />
         </mesh>
         {[-1, 1].flatMap((sx) =>
           [-1, 1].map((sz) => (
@@ -221,23 +243,23 @@ function RoomArchitecture({ mobile }: { mobile: boolean }) {
               position={[sx * (mobile ? 1.15 : 1.55), -2.15, sz * 0.5]}
             >
               <boxGeometry args={[0.08, 1.2, 0.08]} />
-              <meshStandardMaterial color="#3e4148" metalness={0.55} roughness={0.5} />
+              <meshStandardMaterial color={colors.bg1} metalness={0.55} roughness={0.5} />
             </mesh>
           )),
         )}
-        <Line position={[0, -1.45, 0.73]} scale={[mobile ? 2.3 : 3.0, 0.018, 0.02]} violet />
+        <Line colors={colors} position={[0, -1.45, 0.73]} scale={[mobile ? 2.3 : 3.0, 0.018, 0.02]} violet />
       </group>
 
       <group position={mobile ? [2.2, -0.72, -3.05] : [3.55, -0.72, -3.05]}>
         <mesh>
           <boxGeometry args={[mobile ? 2.0 : 2.65, 3.45, 0.62]} />
-          <meshStandardMaterial color="#292c34" emissive="#0b0c10" emissiveIntensity={0.28} metalness={0.16} roughness={0.78} />
+          <meshStandardMaterial color={colors.bg2} emissive={colors.bg0} emissiveIntensity={0.28} metalness={0.16} roughness={0.78} />
         </mesh>
         {[-1.05, -0.35, 0.35, 1.05].map((y, index) => (
           <group key={y} position={[0, y, 0.33]}>
-            <Line position={[0, 0, 0]} scale={[mobile ? 1.7 : 2.3, 0.018, 0.02]} />
-            <Line position={[-0.72, 0.17, 0.01]} scale={[0.08, 0.08, 0.02]} violet={index === 1} />
-            <Line position={[-0.2, 0.17, 0.01]} scale={[0.72, 0.012, 0.018]} />
+            <Line colors={colors} position={[0, 0, 0]} scale={[mobile ? 1.7 : 2.3, 0.018, 0.02]} />
+            <Line colors={colors} position={[-0.72, 0.17, 0.01]} scale={[0.08, 0.08, 0.02]} violet={index === 1} />
+            <Line colors={colors} position={[-0.2, 0.17, 0.01]} scale={[0.72, 0.012, 0.018]} />
           </group>
         ))}
       </group>
@@ -247,34 +269,34 @@ function RoomArchitecture({ mobile }: { mobile: boolean }) {
           <group position={[-4.15, 1.15, -5.1]}>
             <mesh>
               <boxGeometry args={[2.65, 1.72, 0.1]} />
-              <meshStandardMaterial color="#272a31" emissive="#090a0d" emissiveIntensity={0.25} roughness={0.84} metalness={0.14} />
+              <meshStandardMaterial color={colors.bg1} emissive={colors.bg0} emissiveIntensity={0.25} roughness={0.84} metalness={0.14} />
             </mesh>
-            <Line position={[-0.82, 0.52, 0.06]} scale={[0.58, 0.016, 0.012]} />
-            <Line position={[0.25, 0.52, 0.06]} scale={[1.2, 0.016, 0.012]} violet />
-            <Line position={[0.15, -0.52, 0.06]} scale={[1.4, 0.014, 0.012]} />
+            <Line colors={colors} position={[-0.82, 0.52, 0.06]} scale={[0.58, 0.016, 0.012]} />
+            <Line colors={colors} position={[0.25, 0.52, 0.06]} scale={[1.2, 0.016, 0.012]} violet />
+            <Line colors={colors} position={[0.15, -0.52, 0.06]} scale={[1.4, 0.014, 0.012]} />
             {[-0.68, -0.2, 0.28, 0.76].map((x) => (
               <mesh key={x} position={[x, -0.02, 0.07]}>
                 <boxGeometry args={[0.16, 0.16, 0.02]} />
-                <meshStandardMaterial color="#6f6678" emissive="#17131b" />
+                <meshStandardMaterial color={colors.text3} emissive={colors.bg2} />
               </mesh>
             ))}
           </group>
           <group position={[4.15, 1.2, -5.05]}>
             <mesh>
               <boxGeometry args={[1.75, 2.35, 0.11]} />
-              <meshStandardMaterial color="#272a31" emissive="#090a0d" emissiveIntensity={0.25} roughness={0.86} metalness={0.16} />
+              <meshStandardMaterial color={colors.bg1} emissive={colors.bg0} emissiveIntensity={0.25} roughness={0.86} metalness={0.16} />
             </mesh>
-            <Line position={[-0.48, 0.82, 0.065]} scale={[0.38, 0.02, 0.012]} violet />
-            <Line position={[0, 0.25, 0.065]} scale={[1.05, 0.014, 0.012]} />
-            <Line position={[-0.15, -0.05, 0.065]} scale={[0.72, 0.012, 0.012]} />
-            <Line position={[0, -0.8, 0.065]} scale={[1.05, 0.012, 0.012]} />
+            <Line colors={colors} position={[-0.48, 0.82, 0.065]} scale={[0.38, 0.02, 0.012]} violet />
+            <Line colors={colors} position={[0, 0.25, 0.065]} scale={[1.05, 0.014, 0.012]} />
+            <Line colors={colors} position={[-0.15, -0.05, 0.065]} scale={[0.72, 0.012, 0.012]} />
+            <Line colors={colors} position={[0, -0.8, 0.065]} scale={[1.05, 0.012, 0.012]} />
           </group>
         </>
       )}
 
       <mesh position={[0.85, -2.48, -1.75]}>
         <cylinderGeometry args={[0.82, 0.95, 0.16, 40]} />
-        <meshStandardMaterial color="#15171b" metalness={0.48} roughness={0.52} />
+        <meshStandardMaterial color={colors.bg0} metalness={0.48} roughness={0.52} />
       </mesh>
     </group>
   );
@@ -285,6 +307,7 @@ function AnchorTarget({
   selected,
   hovered,
   mobile,
+  colors,
   onSelect,
   onHover,
 }: {
@@ -292,6 +315,7 @@ function AnchorTarget({
   selected: boolean;
   hovered: boolean;
   mobile: boolean;
+  colors: OriginRoomColors;
   onSelect: (id: AnchorId) => void;
   onHover: (id: AnchorId | null) => void;
 }) {
@@ -317,7 +341,7 @@ function AnchorTarget({
       <mesh position={[0, -size[1] * 0.36, 0.5]} visible={active}>
         <ringGeometry args={[0.1, 0.15, 24]} />
         <meshBasicMaterial
-          color="#b6a9c4"
+          color={colors.text2}
           transparent
           opacity={selected ? 0.92 : 0.58}
           side={THREE.DoubleSide}
@@ -337,6 +361,7 @@ function Chamber({
   onReady,
   budget,
   mobile,
+  colors,
 }: {
   phase: Phase;
   reduced: boolean;
@@ -346,8 +371,9 @@ function Chamber({
   onReady: () => void;
   budget: number;
   mobile: boolean;
+  colors: OriginRoomColors;
 }) {
-  const { camera } = useThree();
+  const { camera, gl } = useThree();
   const [hovered, setHovered] = useState<AnchorId | null>(null);
   const pointer = useRef(new THREE.Vector3(999, 999, 0));
   const hovering = useRef(0);
@@ -361,6 +387,10 @@ function Chamber({
   const ambient = useRef<THREE.AmbientLight>(null);
   const coolFill = useRef<THREE.DirectionalLight>(null);
   const bulb = useRef<THREE.MeshStandardMaterial>(null);
+
+  useEffect(() => {
+    gl.setClearColor(colors.bg0);
+  }, [gl, colors.bg0]);
 
   const select = useCallback(
     (id: AnchorId) => {
@@ -413,7 +443,7 @@ function Chamber({
       <pointLight
         ref={lampLight}
         position={mobile ? [-1.75, -0.5, -0.7] : [-2.65, -0.15, -0.8]}
-        color="#ece9f2"
+        color={colors.text1}
         intensity={0}
         distance={7.4}
         decay={2}
@@ -422,20 +452,20 @@ function Chamber({
       <directionalLight
         ref={coolFill}
         position={[4.2, 5.5, 5]}
-        color="#bf9fef"
+        color={colors.text2}
         intensity={0.04}
       />
       <pointLight
         ref={markFill}
         position={[1.1, 0.25, -0.7]}
-        color="#a77aff"
+        color={colors.brand}
         intensity={0}
         distance={5.5}
         decay={2}
       />
 
-      <RoomArchitecture mobile={mobile} />
-      <ReferenceLamp mobile={mobile} bulb={bulb} />
+      <RoomArchitecture mobile={mobile} colors={colors} />
+      <ReferenceLamp mobile={mobile} bulb={bulb} colors={colors} />
 
       <group position={mobile ? [0.5, -0.08, -1.7] : [0.85, -0.08, -1.7]} scale={mobile ? 0.5 : 0.64}>
         <LivingParticleField
@@ -454,6 +484,7 @@ function Chamber({
           key={anchor.id}
           id={anchor.id}
           mobile={mobile}
+          colors={colors}
           selected={selected === anchor.id}
           hovered={hovered === anchor.id}
           onSelect={select}
@@ -475,6 +506,7 @@ export function AboutOriginRoom() {
   const [supported, setSupported] = useState<boolean | null>(null);
   const [visible, setVisible] = useState(true);
   const [mobile, setMobile] = useState(false);
+  const [colors, setColors] = useState<OriginRoomColors | null>(null);
   const selectedIndex = anchors.findIndex((anchor) => anchor.id === selected);
   const selectedAnchor = anchors[selectedIndex];
 
@@ -487,6 +519,19 @@ export function AboutOriginRoom() {
     setCameraFocus(null);
     anchorButtons.current[selectedIndex]?.focus({ preventScroll: true });
   }, [selectedIndex]);
+
+  useEffect(() => {
+    const sync = () => setColors(readOriginRoomColors());
+    const observer = new MutationObserver(sync);
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    sync();
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    scheme.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      scheme.removeEventListener('change', sync);
+    };
+  }, []);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -578,7 +623,7 @@ export function AboutOriginRoom() {
   return (
     <section ref={host} className={classes} aria-labelledby="origin-title">
       <div className="origin-room__scene" aria-hidden="true">
-        {supported && (
+        {supported && colors && (
           <Canvas
             camera={{ position: [0.3, 0.45, mobile ? 12.2 : 11.6], fov: 42, near: 0.1, far: 80 }}
             dpr={tier === 'high' && !mobile ? [1, 1.5] : [1, 1.2]}
@@ -588,7 +633,6 @@ export function AboutOriginRoom() {
               alpha: false,
               powerPreference: tier === 'low' ? 'low-power' : 'high-performance',
             }}
-            onCreated={({ gl }) => gl.setClearColor('#0a0616')}
           >
             <Chamber
               phase={phase}
@@ -599,6 +643,7 @@ export function AboutOriginRoom() {
               onReady={() => setPhase('ready')}
               budget={budget}
               mobile={mobile}
+              colors={colors}
             />
           </Canvas>
         )}

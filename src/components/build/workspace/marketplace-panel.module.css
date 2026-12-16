@@ -65,7 +65,7 @@
   border-radius: 12px;
   padding: 20px 28px;
   border: 1px solid var(--border-subtle);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--bg-0) 8%, transparent);
   margin-bottom: 16px;
   overflow: hidden;
 }

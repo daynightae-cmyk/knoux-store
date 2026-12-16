@@ -78,9 +78,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(88, 28, 135, 0.1) 45%,
-    rgba(251, 191, 36, 0.15) 50%,
-    rgba(88, 28, 135, 0.1) 55%,
+    color-mix(in srgb, var(--bg-2) 10%, transparent) 45%,
+    color-mix(in srgb, var(--gold) 15%, transparent) 50%,
+    color-mix(in srgb, var(--bg-2) 10%, transparent) 55%,
     transparent 100%
   );
   transform: translateX(-100%);

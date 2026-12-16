@@ -26,6 +26,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { CreativeMaterialDiscipline } from '@/data/services-field';
+import { readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 /* ─── Seeded pseudo-random (deterministic, no Math.random) ──────────────── */
 
@@ -125,13 +126,12 @@ function drawFrame(
   t: number,
   pointer: { x: number; y: number; active: boolean },
   reduced: boolean,
+  palette: { violet: string; silver: string; dim: string },
 ): void {
   ctx.clearRect(0, 0, w, h);
 
   const pts = g.points;
-  const violet = 'rgba(161,138,203,';
-  const silver = 'rgba(200,196,210,';
-  const dim = 'rgba(120,115,130,';
+  const { violet, silver, dim } = palette;
 
   // Subtle background grid — architectural texture
   if (!reduced) {
@@ -386,6 +386,11 @@ function useAtelierCanvas(
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const palette = {
+      violet: `rgba(${readKnouxRgb('--brand').join(',')},`,
+      silver: `rgba(${readKnouxRgb('--text-2').join(',')},`,
+      dim: `rgba(${readKnouxRgb('--text-3').join(',')},`,
+    };
     let running = false;
     let lastTs = 0;
 
@@ -404,7 +409,7 @@ function useAtelierCanvas(
       if (ts - lastTs > 100) lastTs = ts - 16; // handle tab sleep
       const w = canvas.clientWidth || 400;
       const h = canvas.clientHeight || 400;
-      drawFrame(ctx, w, h, grammar, t, pointerRef.current, reduced);
+      drawFrame(ctx, w, h, grammar, t, pointerRef.current, reduced, palette);
       rafRef.current = requestAnimationFrame(tick);
     };
 
@@ -424,7 +429,7 @@ function useAtelierCanvas(
     layout();
 
     // Draw a single static frame immediately (visible in reduced-motion mode too)
-    drawFrame(ctx, canvas.clientWidth || 400, canvas.clientHeight || 400, grammar, 0, pointerRef.current, true);
+    drawFrame(ctx, canvas.clientWidth || 400, canvas.clientHeight || 400, grammar, 0, pointerRef.current, true, palette);
 
     if (!reduced) {
       // Intersection observer — only animate when visible
@@ -471,7 +476,7 @@ function useAtelierCanvas(
       // Reduced motion — one static frame only, resize support
       const ro = new ResizeObserver(() => {
         layout();
-        drawFrame(ctx, canvas.clientWidth || 400, canvas.clientHeight || 400, grammar, 0, pointerRef.current, true);
+        drawFrame(ctx, canvas.clientWidth || 400, canvas.clientHeight || 400, grammar, 0, pointerRef.current, true, palette);
       });
       ro.observe(canvas);
       return () => ro.disconnect();

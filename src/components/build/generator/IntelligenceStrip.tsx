@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, type ReactElement } from 'react';
+import { useId, useRef, useState, type ReactElement } from 'react';
 import type { NormalizedModel, ProviderHealth } from '@/lib/ai/types';
 import type { GenerationProfile } from '@/lib/build/profile';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { ComposerModelPicker } from './ComposerModelPicker';
+import { AnchoredPopover } from './AnchoredPopover';
 import { MarketplaceControls } from '../workspace/MarketplaceControls';
 import styles from './intelligence-strip.module.css';
 
@@ -42,6 +43,9 @@ export function IntelligenceStrip({
   const language = useSiteLanguage();
   const t = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
   const [activePanel, setActivePanel] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const panelId = useId();
+  const panelTriggers = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const selectedModel = state.ai.modelId && state.ai.providerId
     ? { providerId: state.ai.providerId, modelId: state.ai.modelId }
@@ -101,9 +105,17 @@ export function IntelligenceStrip({
           <div key={control.id} className={styles['intelligence-control']}>
             <label className={styles['intelligence-control__label']}>{t(control.label[0], control.label[1])}</label>
             <button
+              ref={(node) => { panelTriggers.current[control.id] = node; }}
               type="button"
               className={styles['intelligence-control__button']}
-              onClick={() => setActivePanel(activePanel === control.id ? null : control.id)}
+              data-selector={control.id}
+              aria-haspopup="dialog"
+              aria-expanded={panelOpen && activePanel === control.id}
+              aria-controls={activePanel === control.id ? `${panelId}-${control.id}` : undefined}
+              onClick={() => {
+                if (activePanel !== control.id) setActivePanel(control.id);
+                setPanelOpen(activePanel === control.id ? !panelOpen : true);
+              }}
             >
               {control.value() ?? t(control.fallback[0], control.fallback[1])}
             </button>
@@ -111,11 +123,22 @@ export function IntelligenceStrip({
         ))}
       </div>
 
-      {/* Expandable Panels */}
+      {/* One shared viewport-bound overlay; selections stay in canonical state. */}
       {activePanel && (
-        <div className={styles['intelligence-panel']}>
+        <AnchoredPopover
+          open={panelOpen}
+          getAnchor={() => panelTriggers.current[activePanel] ?? null}
+          onClose={() => setPanelOpen(false)}
+          id={`${panelId}-${activePanel}`}
+          label={t(MARKET_CONTROLS.find((control) => control.id === activePanel)?.label[0] ?? 'Selection', 'الاختيار')}
+          className={styles['intelligence-panel']}
+          preferredWidth={720}
+        >
+          <button type="button" className={styles['intelligence-panel__close']} onClick={() => setPanelOpen(false)}>
+            {t('Close selector', 'إغلاق المحدد')}
+          </button>
           <SectionedMarketplace {...(marketplaceSupportsSection ? { section: PANEL_SECTION[activePanel] } : {})} />
-        </div>
+        </AnchoredPopover>
       )}
     </div>
   );

@@ -90,9 +90,9 @@ function KnouxMark({ className }: { className?: string }) {
     <svg className={className} viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} aria-hidden="true">
       <defs>
         <linearGradient id="knoux-dash-mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.5" stopColor="#d9c2ff" />
-          <stop offset="1" stopColor="#a855f7" />
+          <stop offset="0" stopColor="var(--text-1)" />
+          <stop offset="0.5" stopColor="var(--text-2)" />
+          <stop offset="1" stopColor="var(--brand)" />
         </linearGradient>
       </defs>
       {MARK_PATHS.map((path) => (

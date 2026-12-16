@@ -125,29 +125,29 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
         <div className={s.field}>
           <span className={s.beam} aria-hidden="true" />
           <svg className={s.orbits} data-orbits="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
-            <g fill="none" stroke="#bb8ef2" strokeWidth="1">
+            <g fill="none" stroke="var(--brand)" strokeWidth="1">
               <ellipse data-ring="outer" cx="700" cy="310" rx="760" ry="292" opacity=".12" transform="rotate(2 700 310)" />
               <ellipse data-ring="wide" cx="700" cy="310" rx="640" ry="238" opacity=".24" />
               <ellipse data-ring="major" cx="700" cy="310" rx="500" ry="176" opacity=".34" transform="rotate(-4 700 310)" />
               <ellipse data-ring="minor" cx="700" cy="310" rx="330" ry="106" opacity=".3" transform="rotate(5 700 310)" />
               <ellipse data-ring="inner" cx="700" cy="310" rx="224" ry="72" opacity=".22" transform="rotate(-9 700 310)" />
             </g>
-            <g fill="none" stroke="#e2c4ff" strokeWidth="1.4" opacity=".44">
+            <g fill="none" stroke="var(--text-2)" strokeWidth="1.4" opacity=".44">
               <ellipse data-travel="a" cx="700" cy="310" rx="500" ry="176" transform="rotate(-4 700 310)" />
               <ellipse data-travel="b" cx="700" cy="310" rx="640" ry="238" />
               <ellipse data-travel="c" cx="700" cy="310" rx="760" ry="292" transform="rotate(2 700 310)" opacity=".3" />
             </g>
-            <g stroke="#c9a2ff" strokeWidth="1.1" opacity=".5" fill="none">
+            <g stroke="var(--brand)" strokeWidth="1.1" opacity=".5" fill="none">
               <path d="M700 92v92M700 436v92M236 310h132M1032 310h132" />
             </g>
             {NODES.map(([x, y], i) => (
               <g key={`${x}-${y}`} data-node="">
                 {/* The reference's brightest junctions carry a four-point flare. */}
                 {i % 3 === 0 && (
-                  <path d={`M${x - 13} ${y}h26M${x} ${y - 13}v26`} stroke="#e9d5ff" strokeWidth=".9" opacity=".55" />
+                  <path d={`M${x - 13} ${y}h26M${x} ${y - 13}v26`} stroke="var(--text-1)" strokeWidth=".9" opacity=".55" />
                 )}
-                <circle cx={x} cy={y} r="5.5" fill="#c07cff" opacity=".85" />
-                <circle cx={x} cy={y} r="2.4" fill="#fff" />
+                <circle cx={x} cy={y} r="5.5" fill="var(--brand)" opacity=".85" />
+                <circle cx={x} cy={y} r="2.4" fill="var(--text-1)" />
               </g>
             ))}
           </svg>
@@ -165,18 +165,18 @@ export function OnePlatformPage({ onEnter, registryCount }: Readonly<{ onEnter?:
           <svg className={s.orbitFront} data-orbit-front="" viewBox="0 0 1400 620" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="one-front-a" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stopColor="#8b5cf6" stopOpacity="0" />
-                <stop offset=".22" stopColor="#c9a2ff" stopOpacity=".85" />
-                <stop offset=".5" stopColor="#f5ecff" stopOpacity=".95" />
-                <stop offset=".78" stopColor="#c9a2ff" stopOpacity=".85" />
-                <stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--brand)" stopOpacity="0" />
+                <stop offset=".22" stopColor="var(--brand)" stopOpacity=".85" />
+                <stop offset=".5" stopColor="var(--text-1)" stopOpacity=".95" />
+                <stop offset=".78" stopColor="var(--brand)" stopOpacity=".85" />
+                <stop offset="1" stopColor="var(--brand)" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="one-front-b" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stopColor="#a855f7" stopOpacity="0" />
-                <stop offset=".3" stopColor="#e9d5ff" stopOpacity=".55" />
-                <stop offset=".5" stopColor="#ffffff" stopOpacity=".8" />
-                <stop offset=".7" stopColor="#e9d5ff" stopOpacity=".55" />
-                <stop offset="1" stopColor="#a855f7" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--brand)" stopOpacity="0" />
+                <stop offset=".3" stopColor="var(--text-1)" stopOpacity=".55" />
+                <stop offset=".5" stopColor="var(--text-1)" stopOpacity=".8" />
+                <stop offset=".7" stopColor="var(--text-1)" stopOpacity=".55" />
+                <stop offset="1" stopColor="var(--brand)" stopOpacity="0" />
               </linearGradient>
             </defs>
             <path d="M96 318 Q700 622 1304 318" fill="none" stroke="url(#one-front-a)" strokeWidth="1.4" />
