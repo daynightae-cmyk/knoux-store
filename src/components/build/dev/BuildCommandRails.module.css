@@ -18,7 +18,7 @@
     gap: clamp(12px, 1.1vw, 18px);
     width: 100%;
     min-width: 0;
-    text-align: left;
+    text-align: start;
   }
 }
 
@@ -157,7 +157,7 @@
     inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent),
     0 16px 40px color-mix(in srgb, var(--bg-0) 52%, transparent);
   backdrop-filter: blur(10px);
-  text-align: left;
+  text-align: start;
 }
 
 .statusBarBrand {
@@ -218,7 +218,7 @@
   align-self: center;
   width: 3px;
   height: 3px;
-  margin-right: 3px;
+  margin-inline-end: 3px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--text-2) 55%, transparent);
 }

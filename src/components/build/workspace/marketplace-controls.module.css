@@ -35,7 +35,7 @@
   color: var(--text);
   cursor: pointer;
   font: inherit;
-  text-align: left;
+  text-align: start;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
@@ -261,7 +261,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--status-connected);
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 
 .tools-list {
@@ -317,7 +317,7 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .empty-state {

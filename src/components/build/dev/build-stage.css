@@ -61,7 +61,7 @@
 }
 .knoux-stage__limb {
   position: absolute; z-index: -2; pointer-events: none;
-  left: -14%; right: -14%; bottom: -34%; height: 56%;
+  inset-inline-start: -14%; inset-inline-end: -14%; bottom: -34%; height: 56%;
   border-radius: 50% 50% 0 0 / 18% 18% 0 0;
   border-top: 2px solid color-mix(in srgb, var(--text-1) 86%, transparent);
   background:

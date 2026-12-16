@@ -244,7 +244,7 @@
    edge light instead of drawing a second, competing indicator. */
 .dev-cinematic .dev-nav-link--active::before {
   inset-inline-start: 1px;
-  left: auto;
+  inset-inline-start: auto;
   top: 22%;
   bottom: 22%;
   width: 2px;
@@ -652,10 +652,10 @@ html[data-build-boot='armed'] .dev-boot {
   animation-delay: calc(var(--gate-index) * 110ms);
 }
 .dev-boot__destinations span:nth-child(1) { top: 15%; left: 50%; transform: translateX(-50%); }
-.dev-boot__destinations span:nth-child(2) { top: 34%; left: 12%; }
-.dev-boot__destinations span:nth-child(3) { bottom: 24%; left: 17%; }
-.dev-boot__destinations span:nth-child(4) { top: 34%; right: 12%; }
-.dev-boot__destinations span:nth-child(5) { right: 17%; bottom: 24%; }
+.dev-boot__destinations span:nth-child(2) { top: 34%; inset-inline-start: 12%; }
+.dev-boot__destinations span:nth-child(3) { bottom: 24%; inset-inline-start: 17%; }
+.dev-boot__destinations span:nth-child(4) { top: 34%; inset-inline-end: 12%; }
+.dev-boot__destinations span:nth-child(5) { inset-inline-end: 17%; bottom: 24%; }
 .dev-boot__core {
   position: relative;
   display: grid;
@@ -706,7 +706,7 @@ html[data-build-boot='armed'] .dev-boot {
   left: 50%;
   width: 5px;
   height: 5px;
-  margin-left: -2.5px;
+  margin-inline-start: -2.5px;
   border-radius: 50%;
   background: var(--signal-amber, var(--gold));
   box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 90%, transparent), 0 0 26px color-mix(in srgb, var(--gold) 50%, transparent);

@@ -186,7 +186,8 @@
 }
 .promotePreview {
   position: absolute;
-  inset: auto 8px 8px auto;
+  inset-block: auto 8px;
+  inset-inline: 8px auto;
   z-index: 1;
   font-size: 17px;
 }
@@ -205,7 +206,7 @@
 @keyframes panelIn { from { opacity: 0; transform: translateY(16px); } }
 @media (max-width: 650px) {
   .studio { padding-inline: 12px; }
-  .orbitCard { left: 1%; right: 24%; }
+  .orbitCard { inset-inline-start: 1%; inset-inline-end: 24%; }
   .orbit { --orbit-peek-x: 42%; margin-block: 16px 10px; }
   .promotePreview { padding-inline: 12px; font-size: 16px; }
   .orbitActions { gap: 6px; }
@@ -483,7 +484,8 @@
   align-content: start;
   gap: 8px;
   margin: 0;
-  padding: 2px 5px 8px 1px;
+  padding-block: 2px 8px;
+  padding-inline: 5px 1px;
   overflow-y: auto;
   overscroll-behavior: contain;
   list-style: none;
@@ -1094,7 +1096,7 @@
   opacity: .65;
 }
 .orbitalDeviceDock {
-  position: absolute; z-index: 5; inset: auto auto 13px 50%; transform: translateX(-50%);
+  position: absolute; z-index: 5; inset-block: auto 13px; inset-inline: auto 50%; transform: translateX(-50%);
   margin: 0; padding: 4px; gap: 5px;
   border-color: rgba(var(--cockpit-orbit-rgb), .65);
   background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 90.98%, transparent), color-mix(in srgb, var(--bg-1) 96.08%, transparent) 70%);
@@ -1314,7 +1316,7 @@
 .asideOrbitMark::after {
   content: '';
   position: absolute;
-  right: -13px;
+  inset-inline-end: -13px;
   bottom: -5px;
   width: 18px;
   height: 22px;

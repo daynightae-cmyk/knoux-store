@@ -5,7 +5,7 @@
 .page { --svc-glow: color-mix(in srgb, var(--brand) 39.61%, transparent); min-width: 0; }
 
 .operationsDeck { position: relative; display: grid; gap: 16px; margin: 8px 0 26px; padding: clamp(16px, 2.4vw, 28px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--text-2) 35.29%, transparent); border-radius: 26px; background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--brand) 20.78%, transparent), transparent 50%), linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 90.98%, transparent), color-mix(in srgb, var(--bg-0) 94.9%, transparent) 72%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 15.29%, transparent), 0 20px 55px color-mix(in srgb, var(--bg-0) 43.92%, transparent); }
-.operationsDeck::after { content: ''; position: absolute; z-index: 0; left: -8%; right: -8%; bottom: -190px; height: 260px; border: 1px solid color-mix(in srgb, var(--text-2) 50.98%, transparent); border-radius: 50%; box-shadow: 0 -14px 40px color-mix(in srgb, var(--brand) 26.67%, transparent); pointer-events: none; }
+.operationsDeck::after { content: ''; position: absolute; z-index: 0; inset-inline-start: -8%; inset-inline-end: -8%; bottom: -190px; height: 260px; border: 1px solid color-mix(in srgb, var(--text-2) 50.98%, transparent); border-radius: 50%; box-shadow: 0 -14px 40px color-mix(in srgb, var(--brand) 26.67%, transparent); pointer-events: none; }
 .operationsDeck > * { position: relative; z-index: 1; }
 .operationsDeck > header { text-align: center; }
 .operationsDeck h2 { margin: 7px 0; color: var(--text-1); font-size: clamp(22px, 3vw, 34px); }
@@ -69,7 +69,7 @@
   position: absolute;
   z-index: 3;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: min(300px, 42%);
   padding: 14px 16px;
   border: 1px solid color-mix(in srgb, var(--text-2) 45.1%, transparent);
@@ -140,8 +140,8 @@
   content: '';
   position: absolute;
   z-index: 0;
-  left: -26px;
-  right: 4%;
+  inset-inline-start: -26px;
+  inset-inline-end: 4%;
   top: 52%;
   height: 1px;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 40%, transparent) 12%, color-mix(in srgb, var(--text-2) 20%, transparent) 88%, transparent);
@@ -169,7 +169,7 @@
 .cardTitle { display: grid; gap: 2px; min-width: 0; }
 .cardTitle strong { color: var(--text-1); font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 .cardTitle small { color: var(--text-2); font: 10px var(--font-mono, monospace); letter-spacing: .12em; }
-.cardState { margin-left: auto; flex: none; color: var(--text-2); font: 9px var(--font-mono, monospace); letter-spacing: .14em; padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--text-2) 30.2%, transparent); border-radius: 999px; }
+.cardState { margin-inline-start: auto; flex: none; color: var(--text-2); font: 9px var(--font-mono, monospace); letter-spacing: .14em; padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--text-2) 30.2%, transparent); border-radius: 999px; }
 .card p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.55; max-width: 72ch; }
 .cardStatement { color: var(--text-2) !important; font-size: 12.5px !important; }
 .card footer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--text-1) 7.06%, transparent); }
@@ -199,7 +199,7 @@
 .runningPanel { max-width: 860px; padding: clamp(18px, 2.6vw, 30px); border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent); border-radius: 14px; background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 86.67%, transparent), color-mix(in srgb, var(--bg-0) 96.08%, transparent) 68%); box-shadow: 0 12px 35px color-mix(in srgb, var(--bg-0) 47.45%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 11.37%, transparent); }
 .runningPanel h2 { margin: 0 0 12px; color: var(--text-1); font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
 .runningPanel p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.7; }
-.policyList { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 14px; line-height: 1.8; }
+.policyList { margin: 0; padding-inline-start: 20px; color: var(--text-2); font-size: 14px; line-height: 1.8; }
 .policyList li + li { margin-top: 8px; }
 .runningActions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
 .runningActions a { color: var(--text-2) !important; font-size: 13px; text-decoration: none !important; border-bottom: 1px solid color-mix(in srgb, var(--text-2) 30.2%, transparent); padding-bottom: 2px; }
@@ -225,7 +225,7 @@
   .rowCards::before { display: none; }
 }
 @media (max-width: 600px) {
-  .mastheadScene { position: absolute; z-index: 0; top: -14px; right: 0; width: 58%; min-height: 0; height: 230px; opacity: .34; }
+  .mastheadScene { position: absolute; z-index: 0; top: -14px; inset-inline-end: 0; width: 58%; min-height: 0; height: 230px; opacity: .34; }
   .mastheadText, .registry { position: relative; z-index: 2; }
   .toolbar { gap: 10px; }
   .search { flex-basis: 100%; }

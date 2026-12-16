@@ -32,7 +32,7 @@
   position:absolute;
   z-index:6;
   top:22px;
-  left:24px;
+  inset-inline-start:24px;
   max-width:420px;
   pointer-events:none;
 }
@@ -111,7 +111,7 @@
   position:absolute;
   z-index:5;
   top:22px;
-  right:24px;
+  inset-inline-end:24px;
   display:flex;
   gap:24px;
   font:8px var(--font-mono,monospace);
@@ -166,7 +166,7 @@
   padding:0 12px;
   color:var(--text-2);
   font:9px var(--font-mono,monospace);
-  border-right:1px solid color-mix(in srgb, var(--text-1) 8%, transparent);
+  border-inline-end:1px solid color-mix(in srgb, var(--text-1) 8%, transparent);
   outline:none;
 }
 
@@ -248,10 +248,10 @@
   min-width:140px;
   padding:8px 10px;
   border:0;
-  border-left:1px solid color-mix(in srgb, var(--text-2) 36%, transparent);
+  border-inline-start:1px solid color-mix(in srgb, var(--text-2) 36%, transparent);
   background:linear-gradient(90deg,color-mix(in srgb, var(--bg-1) 58%, transparent),color-mix(in srgb, var(--bg-0) 10%, transparent));
   color:inherit;
-  text-align:left;
+  text-align:start;
   text-shadow:0 1px 8px var(--bg-0);
   cursor:pointer;
   pointer-events:auto;
@@ -290,20 +290,20 @@
 .orbitLabel[data-kind="public"]{border-color:color-mix(in srgb, var(--text-2) 48%, transparent)}
 .orbitLabel[data-kind="reputation"]{border-color:color-mix(in srgb, var(--text-3) 58%, transparent)}
 
-.orbitLabel:nth-child(1){left:7%;top:28%}
-.orbitLabel:nth-child(2){right:7%;top:25%}
-.orbitLabel:nth-child(3){left:10%;bottom:25%}
-.orbitLabel:nth-child(4){right:9%;bottom:28%}
-.orbitLabel:nth-child(5){left:24%;top:15%}
-.orbitLabel:nth-child(6){right:22%;bottom:15%}
-.orbitLabel:nth-child(7){right:24%;top:16%}
-.orbitLabel:nth-child(8){left:22%;bottom:14%}
+.orbitLabel:nth-child(1){inset-inline-start:7%;top:28%}
+.orbitLabel:nth-child(2){inset-inline-end:7%;top:25%}
+.orbitLabel:nth-child(3){inset-inline-start:10%;bottom:25%}
+.orbitLabel:nth-child(4){inset-inline-end:9%;bottom:28%}
+.orbitLabel:nth-child(5){inset-inline-start:24%;top:15%}
+.orbitLabel:nth-child(6){inset-inline-end:22%;bottom:15%}
+.orbitLabel:nth-child(7){inset-inline-end:24%;top:16%}
+.orbitLabel:nth-child(8){inset-inline-start:22%;bottom:14%}
 
 .inspector{
   position:absolute;
   z-index:8;
   top:70px;
-  right:18px;
+  inset-inline-end:18px;
   bottom:70px;
   width:min(34vw,390px);
   padding:24px;
@@ -317,7 +317,7 @@
 .inspectorClose{
   position:absolute;
   top:12px;
-  right:12px;
+  inset-inline-end:12px;
   width:32px;
   height:32px;
   border:1px solid color-mix(in srgb, var(--text-1) 10%, transparent);
@@ -327,7 +327,8 @@
 }
 
 .inspector h2{
-  margin:18px 40px 28px 0;
+  margin-block:18px 28px;
+  margin-inline:40px 0;
   font-size:clamp(22px,2.5vw,36px);
   line-height:1.02;
   letter-spacing:-.045em;
@@ -425,11 +426,11 @@
   border-bottom:1px solid var(--bg-2);
   background:transparent;
   color:inherit;
-  text-align:left;
+  text-align:start;
   cursor:pointer;
 }
 
-.ledgerList button:nth-child(odd){border-right:1px solid var(--bg-2)}
+.ledgerList button:nth-child(odd){border-inline-end:1px solid var(--bg-2)}
 
 .ledgerList button:hover,.ledgerList button:focus-visible{
   background:var(--bg-0);
@@ -490,14 +491,14 @@
 
 .contract span{
   padding:13px 10px;
-  border-right:1px solid var(--bg-2);
+  border-inline-end:1px solid var(--bg-2);
   font:8px var(--font-mono,monospace);
   letter-spacing:.12em;
   color:var(--text-3);
   text-align:center;
 }
 
-.contract span:last-child{border-right:0}
+.contract span:last-child{border-inline-end:0}
 
 /* Secondary Signal routes: precise management surfaces, not another app shell. */
 .hero{
@@ -531,7 +532,7 @@
 }
 
 .hero nav li{border-bottom:1px solid var(--bg-2)}
-.hero nav li:nth-child(odd){border-right:1px solid var(--bg-2)}
+.hero nav li:nth-child(odd){border-inline-end:1px solid var(--bg-2)}
 
 .hero nav a{
   display:block;
@@ -545,13 +546,13 @@
 .hero nav a:hover,.hero nav a:focus-visible{background:var(--bg-0);outline:none}
 @media(max-width:760px){
   .page{padding:70px 15px 86px}
-  .experienceIntro{top:17px;left:14px}
+  .experienceIntro{top:17px;inset-inline-start:14px}
   .experienceIntro h1{font-size:20px}
   .experienceIntro p{font-size:7px}
 
   .signalScene{height:74svh;min-height:560px}
   .globeStage{inset:-1% -38%}
-  .sceneStatus{top:18px;right:14px}
+  .sceneStatus{top:18px;inset-inline-end:14px}
   .sceneStatus span:first-child{display:none}
 
   .search{width:calc(100% - 24px)}
@@ -565,8 +566,8 @@
 
   .inspector{
     top:auto;
-    left:10px;
-    right:10px;
+    inset-inline-start:10px;
+    inset-inline-end:10px;
     bottom:10px;
     width:auto;
     max-height:48%;
@@ -577,16 +578,16 @@
   .ledgerHeader{align-items:start;flex-direction:column}
   .ledgerFacts{justify-content:flex-start}
   .ledgerList{grid-template-columns:1fr}
-  .ledgerList button:nth-child(odd){border-right:0}
+  .ledgerList button:nth-child(odd){border-inline-end:0}
 
   .contract{grid-template-columns:1fr 1fr}
-  .contract span:nth-child(2){border-right:0}
+  .contract span:nth-child(2){border-inline-end:0}
   .contract span:nth-child(-n+2){border-bottom:1px solid var(--bg-2)}
 
   .hero{padding-top:24px}
   .hero>h1{font-size:clamp(42px,13vw,68px)}
   .hero nav ul{grid-template-columns:1fr}
-  .hero nav li:nth-child(odd){border-right:0}
+  .hero nav li:nth-child(odd){border-inline-end:0}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -702,7 +703,7 @@
   border-bottom:1px solid var(--bg-2);
 }
 
-.childNav a:nth-child(odd){border-right:1px solid var(--bg-2)}
+.childNav a:nth-child(odd){border-inline-end:1px solid var(--bg-2)}
 
 .childNav a:hover,.childNav a:focus-visible{
   background:var(--bg-0);
@@ -755,7 +756,7 @@
   border-bottom:1px solid var(--bg-2);
 }
 
-.field:nth-child(odd){border-right:1px solid var(--bg-2)}
+.field:nth-child(odd){border-inline-end:1px solid var(--bg-2)}
 
 .field label,.fieldLegend{
   color:var(--text-3);
@@ -829,10 +830,10 @@
 
 .metric{
   padding:20px 16px;
-  border-right:1px solid var(--bg-2);
+  border-inline-end:1px solid var(--bg-2);
 }
 
-.metric:last-child{border-right:0}
+.metric:last-child{border-inline-end:0}
 .metric span{display:block;color:var(--text-3);font:8px var(--font-mono,monospace);letter-spacing:.1em}
 .metric strong{display:block;margin-top:8px;font-size:28px;font-weight:520}
 
@@ -861,11 +862,11 @@
   .managementHeader{grid-template-columns:1fr;gap:20px;padding:46px 0 30px}
   .managementHeader h1{font-size:clamp(44px,14vw,68px)}
   .childNav{grid-template-columns:1fr}
-  .childNav a:nth-child(odd){border-right:0}
+  .childNav a:nth-child(odd){border-inline-end:0}
   .managementForm{grid-template-columns:1fr}
-  .field:nth-child(odd){border-right:0}
+  .field:nth-child(odd){border-inline-end:0}
   .metricGrid{grid-template-columns:1fr 1fr}
-  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(2){border-inline-end:0}
   .metric:nth-child(-n+2){border-bottom:1px solid var(--bg-2)}
 }
 

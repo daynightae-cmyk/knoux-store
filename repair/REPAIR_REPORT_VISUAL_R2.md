@@ -44,3 +44,16 @@ Live preview used for evidence: `http://127.0.0.1:3200` (existing Next.js proces
 - Raw scan after conversion: zero HEX in CSS and zero numeric rgb/rgba in TSX. Remaining TSX HEX values are limited to official Google marks, user-owned WordPress colour data, non-emissive rendering, generated-document neutral canvas, browser metadata and a source comment.
 - `npm run typecheck`: exit 0. ESLint on the changed runtime/Canvas/selector files: exit 0. `git diff --check`: exit 0.
 - Runtime route capture after conversion: `visual-audit/visual-r2-colors-after/` for `/`, `/build`, `/build/free-ai-universe` on Desktop/Tablet/Mobile; script reported `ERRORS: none`. Universe crowding/background treatment remains assigned to WP-V9 rather than being hidden by this colour package.
+
+## WP-V3 — logical CSS for RTL
+
+**Status: PASS**
+
+- Findings: `F-T09-004`, `R-013`.
+- Converted 960 declarations across 59 stylesheets with PostCSS: physical margins, padding, borders, border radii, positional layout properties, alignment/float/clear values and asymmetric four-value shorthands now use logical equivalents.
+- Added `npm run audit:logical-css` and included it in `npm run verify`. The guard parses all 99 source stylesheets and rejects new physical directional declarations outside explicit coordinate exceptions.
+- Documented exceptions are limited to physical centring (`50%` with translation), runtime `--*-x` coordinates, named physical `data-side` artwork, explicit bidi overrides, keyframe coordinates and safe-area environment values. These remain physical to preserve their actual geometry rather than being mirrored blindly.
+- `npm run audit:logical-css`: PASS, 99 stylesheets; 117 centred, 4 runtime, 10 named-side, 7 explicit-bidi, 7 keyframe and 7 safe-area exceptions. Raw physical margin/padding/border/text-align scans returned zero matches.
+- `npm run typecheck`: exit 0. `npm run audit:colors`: PASS. `npm run audit:css-integrity`: PASS (68 documents, 27 HTTP 200 stylesheets). `git diff --check`: exit 0.
+- Runtime evidence: `visual-audit/visual-r2-logical-css-after/` for `/`, `/build`, `/signal` at 1672×941, 820×1180 and 390×844; capture reported `ERRORS: none`.
+- DOM measurements at 1672×941 and 390×844 confirmed `lang=ar`, `dir=rtl`, `scrollWidth=innerWidth` on all three routes, visible H1 bounds within the viewport and zero console/page errors.

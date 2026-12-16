@@ -70,7 +70,7 @@
   z-index: 1;
   width: 128vw;
   height: 76vw;
-  left: -46vw;
+  inset-inline-start: -46vw;
   top: -69vw;
   border: 1px solid color-mix(in srgb, var(--brand) 36%, transparent);
   border-radius: 50%;
@@ -115,8 +115,8 @@
 
 .horizon {
   z-index: 3;
-  left: 8%;
-  right: 8%;
+  inset-inline-start: 8%;
+  inset-inline-end: 8%;
   top: 59%;
   height: 1px;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 25%, transparent) 15%, color-mix(in srgb, var(--text-2) 90%, transparent) 50%, color-mix(in srgb, var(--brand) 25%, transparent) 85%, transparent);
@@ -130,8 +130,8 @@
 
 .floor {
   z-index: 0;
-  left: 8%;
-  right: 8%;
+  inset-inline-start: 8%;
+  inset-inline-end: 8%;
   top: 59%;
   height: 34%;
   background:
@@ -145,8 +145,8 @@
 .meta {
   position: absolute;
   z-index: 5;
-  left: max(5.3vw, 24px);
-  right: max(5.3vw, 24px);
+  inset-inline-start: max(5.3vw, 24px);
+  inset-inline-end: max(5.3vw, 24px);
   bottom: 28px;
   display: flex;
   align-items: center;
@@ -210,13 +210,13 @@
   .arc {
     width: 180vw;
     height: 130vw;
-    left: -96vw;
+    inset-inline-start: -96vw;
     top: -108vw;
   }
 
   .horizon {
-    left: 3%;
-    right: 3%;
+    inset-inline-start: 3%;
+    inset-inline-end: 3%;
     top: 59%;
   }
 

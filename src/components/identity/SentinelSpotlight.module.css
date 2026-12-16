@@ -36,17 +36,17 @@
 }
 .spotlight::before {
   top: -1px;
-  left: -1px;
-  border-right: 0;
+  inset-inline-start: -1px;
+  border-inline-end: 0;
   border-bottom: 0;
-  border-top-left-radius: 10px;
+  border-start-start-radius: 10px;
 }
 .spotlight::after {
-  right: -1px;
+  inset-inline-end: -1px;
   bottom: -1px;
-  border-left: 0;
+  border-inline-start: 0;
   border-top: 0;
-  border-bottom-right-radius: 10px;
+  border-end-end-radius: 10px;
 }
 /* The single electric-cyan scan sweep. Runs once, then stops. */
 .spotlight span {

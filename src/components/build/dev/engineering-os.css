@@ -7,7 +7,7 @@
 .dev-plan-context dd{font-size:14px;line-height:1.6;margin:0;color:var(--text-1)}
 .dev-plan-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
 .dev-plan-sections article{padding:16px 0;border-top:1px solid color-mix(in srgb, var(--text-1) 7.06%, transparent)}
-.dev-plan-sections ul{padding-left:18px;margin:14px 0 0;color:var(--text-1);font-size:15px;line-height:1.75}
+.dev-plan-sections ul{padding-inline-start:18px;margin:14px 0 0;color:var(--text-1);font-size:15px;line-height:1.75}
 .dev-plan-sections li+li{margin-top:8px}
 .dev-plan-review{margin-top:32px;padding:24px;background:color-mix(in srgb, var(--text-2) 4.71%, transparent);border:1px solid color-mix(in srgb, var(--text-2) 20%, transparent);border-radius:10px;font-size:15px;line-height:1.7}
 .dev-plan-review a{display:inline-block;margin:18px;color:var(--text-2);text-decoration:underline}
@@ -49,15 +49,15 @@
     radial-gradient(ellipse 42% 58% at 82% 6%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%);
 }
 .dev-engineering-banner__vignette { position: absolute; z-index: 0; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg-0) 90%, transparent) 0%, color-mix(in srgb, var(--bg-0) 50%, transparent) 46%, color-mix(in srgb, var(--bg-0) 2%, transparent) 100%); pointer-events: none; }
-.dev-engineering-banner__orbit { position: absolute; z-index: 0; left: 34%; right: -18%; top: 48%; height: 74%; border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent); border-radius: 50%; transform: rotate(-9deg); box-shadow: 0 0 26px color-mix(in srgb, var(--brand) 24%, transparent), inset 0 0 12px color-mix(in srgb, var(--brand) 10%, transparent); pointer-events: none; }
+.dev-engineering-banner__orbit { position: absolute; z-index: 0; inset-inline-start: 34%; inset-inline-end: -18%; top: 48%; height: 74%; border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent); border-radius: 50%; transform: rotate(-9deg); box-shadow: 0 0 26px color-mix(in srgb, var(--brand) 24%, transparent), inset 0 0 12px color-mix(in srgb, var(--brand) 10%, transparent); pointer-events: none; }
 /* Two bright node stars ride the orbit, echoing the reference's lit points. */
 .dev-engineering-banner__orbit::before,
 .dev-engineering-banner__orbit::after { content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--text-1); box-shadow: 0 0 12px 3px color-mix(in srgb, var(--text-2) 85%, transparent); pointer-events: none; }
-.dev-engineering-banner__orbit::before { left: 12%; top: 14%; }
-.dev-engineering-banner__orbit::after { right: 8%; bottom: 10%; }
+.dev-engineering-banner__orbit::before { inset-inline-start: 12%; top: 14%; }
+.dev-engineering-banner__orbit::after { inset-inline-end: 8%; bottom: 10%; }
 /* The planet is a wide circle whose apex sits in the lower-right quadrant, so
    the lit rim crosses the banner at 58–67% of its height the way 82230 does. */
-.dev-engineering-banner__limb { position: absolute; z-index: 0; left: 20%; top: 63%; width: 120%; aspect-ratio: 1; border-radius: 50%; border-top: 2px solid color-mix(in srgb, var(--text-1) 92%, transparent); background: radial-gradient(ellipse 60% 30% at 50% 0%, color-mix(in srgb, var(--brand) 42%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent) 58%); box-shadow: 0 -26px 110px color-mix(in srgb, var(--brand) 55%, transparent), inset 0 2px 0 color-mix(in srgb, var(--text-1) 40%, transparent); pointer-events: none; }
+.dev-engineering-banner__limb { position: absolute; z-index: 0; inset-inline-start: 20%; top: 63%; width: 120%; aspect-ratio: 1; border-radius: 50%; border-top: 2px solid color-mix(in srgb, var(--text-1) 92%, transparent); background: radial-gradient(ellipse 60% 30% at 50% 0%, color-mix(in srgb, var(--brand) 42%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent) 58%); box-shadow: 0 -26px 110px color-mix(in srgb, var(--brand) 55%, transparent), inset 0 2px 0 color-mix(in srgb, var(--text-1) 40%, transparent); pointer-events: none; }
 /* The sunrise on the planet's shoulder: the reference's one strong light. */
 .dev-engineering-banner__limb::after { content: ''; position: absolute; left: 50%; top: 0; width: 34%; height: 16%; translate: -50% -50%; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--text-1) 70%, transparent), color-mix(in srgb, var(--text-2) 36%, transparent) 30%, color-mix(in srgb, var(--brand) 18%, transparent) 58%, transparent 76%); filter: blur(10px); mix-blend-mode: screen; }
 .dev-engineering-banner__signature { position: absolute; z-index: 1; inset-block-start: 5%; inset-inline-end: 9%; opacity: .44; transform: scale(.72); transform-origin: top right; }
@@ -72,7 +72,7 @@
   .dev-engineering-banner { aspect-ratio: auto; min-height: 390px; }
   .dev-engineering-banner__title { max-width: 70%; }
   .dev-engineering-banner__signature { inset-inline-end: 3%; opacity: .25; }
-  .dev-engineering-banner__orbit { left: 40%; }
+  .dev-engineering-banner__orbit { inset-inline-start: 40%; }
 }
 @media (max-width: 600px) {
   .dev-engineering-banner { min-height: 370px; padding-block: 24px; }
@@ -80,7 +80,7 @@
   .dev-engineering-banner__title h1 { font-size: clamp(30px, 9vw, 42px); }
   .dev-engineering-banner__title p { font-size: 12px; }
   .dev-engineering-banner__signature { inset-block-start: 12%; transform: scale(.56); opacity: .2; }
-  .dev-engineering-banner__limb { left: 8%; top: 68%; width: 170%; }
+  .dev-engineering-banner__limb { inset-inline-start: 8%; top: 68%; width: 170%; }
 }
 /* An unread host is an alert, not a red slab: amber boundary, plain title,
    the measured message and the rule that keeps every other reading honest. */
@@ -125,8 +125,8 @@
 /* KNOUX product modes — PRO first, Standard second. Glassy selector cards in
    the existing violet observatory palette; pressed state is luminous, never
    a fabricated availability claim. */
-.dev-knoux-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;text-align:left}
-.dev-knoux-mode{position:relative;isolation:isolate;display:grid;gap:6px;align-content:start;padding:14px 16px;min-height:44px;border:1px solid color-mix(in srgb, var(--brand) 34%, var(--text-2));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb, var(--bg-2) 82%, transparent),color-mix(in srgb, var(--bg-0) 88%, transparent)) padding-box,linear-gradient(120deg,color-mix(in srgb, var(--brand) 68%, transparent),color-mix(in srgb, var(--gold) 40%, transparent),color-mix(in srgb, var(--brand) 54%, transparent)) border-box;backdrop-filter:blur(14px);color:var(--text-1);cursor:pointer;box-shadow:0 0 18px color-mix(in srgb, var(--brand) 10%, transparent),inset 0 1px color-mix(in srgb, var(--text-1) 8%, transparent);transition:border-color .2s ease,box-shadow .2s ease,translate .2s ease;text-align:left}
+.dev-knoux-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;text-align:start}
+.dev-knoux-mode{position:relative;isolation:isolate;display:grid;gap:6px;align-content:start;padding:14px 16px;min-height:44px;border:1px solid color-mix(in srgb, var(--brand) 34%, var(--text-2));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb, var(--bg-2) 82%, transparent),color-mix(in srgb, var(--bg-0) 88%, transparent)) padding-box,linear-gradient(120deg,color-mix(in srgb, var(--brand) 68%, transparent),color-mix(in srgb, var(--gold) 40%, transparent),color-mix(in srgb, var(--brand) 54%, transparent)) border-box;backdrop-filter:blur(14px);color:var(--text-1);cursor:pointer;box-shadow:0 0 18px color-mix(in srgb, var(--brand) 10%, transparent),inset 0 1px color-mix(in srgb, var(--text-1) 8%, transparent);transition:border-color .2s ease,box-shadow .2s ease,translate .2s ease;text-align:start}
 .dev-knoux-mode:hover:not(:disabled),.dev-knoux-mode:focus-visible{border-color:color-mix(in srgb, var(--gold) 58%, var(--brand));box-shadow:0 0 26px color-mix(in srgb, var(--brand) 24%, transparent),0 0 12px color-mix(in srgb, var(--gold) 14%, transparent),inset 0 1px color-mix(in srgb, var(--text-1) 12%, transparent);translate:0 -1px;outline:none}
 .dev-knoux-mode:active:not(:disabled){translate:0 1px;box-shadow:0 0 12px color-mix(in srgb, var(--brand) 18%, transparent),inset 0 2px 8px color-mix(in srgb, var(--bg-0) 50%, transparent)}
 .dev-knoux-mode:disabled{opacity:.55;cursor:default}
@@ -142,7 +142,7 @@
 .dev-execution select:hover,.dev-execution select:focus-visible{border-color:color-mix(in srgb,var(--gold) 58%,var(--brand));box-shadow:0 0 20px color-mix(in srgb,var(--brand) 20%,transparent),0 0 10px color-mix(in srgb,var(--gold) 12%,transparent);outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:600px){.dev-knoux-modes{grid-template-columns:1fr}}
 /* PRO role ledger — only real terminal measurements are rendered. */
-.dev-pro-ledger{margin:14px 0;padding:16px 18px;border:1px solid color-mix(in srgb, var(--text-2) 14.9%, transparent);border-radius:12px;background:color-mix(in srgb, var(--bg-1) 85.1%, transparent);backdrop-filter:blur(8px);text-align:left}
+.dev-pro-ledger{margin:14px 0;padding:16px 18px;border:1px solid color-mix(in srgb, var(--text-2) 14.9%, transparent);border-radius:12px;background:color-mix(in srgb, var(--bg-1) 85.1%, transparent);backdrop-filter:blur(8px);text-align:start}
 .dev-pro-ledger ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .dev-pro-ledger li{display:grid;grid-template-columns:minmax(90px,auto) auto 1fr;gap:4px 14px;align-items:baseline;padding:8px 10px;border:1px solid color-mix(in srgb, var(--text-1) 7.06%, transparent);border-radius:8px;background:color-mix(in srgb, var(--text-1) 1.96%, transparent);font-size:12px}
 .dev-pro-ledger li[data-status=COMPLETE]{border-color:color-mix(in srgb, var(--ok) 25.1%, transparent)}
@@ -157,13 +157,13 @@
 .dev-pro-ledger__error{grid-column:1/-1;color:var(--text-2);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:600px){.dev-pro-ledger li{grid-template-columns:1fr auto}.dev-pro-ledger__runtime{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.dev-knoux-mode{transition:none}.dev-knoux-mode:hover:not(:disabled),.dev-knoux-mode:active:not(:disabled){translate:none}}
-.dev-composer-routing{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:16px;text-align:left}
+.dev-composer-routing{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:16px;text-align:start}
 .dev-composer-routing label{display:grid;gap:6px;color:var(--text-2);font-size:11px;flex:1;min-width:140px}
 .dev-composer-routing select,.dev-composer-routing button{padding:10px;border:1px solid color-mix(in srgb, var(--text-1) 14.51%, transparent);background:var(--bg-1);color:var(--text-1);border-radius:6px;font-size:12px;max-width:100%}
-@media(max-width:768px){.dev-plan-context,.dev-plan-sections{grid-template-columns:1fr}.dev-plan-review{padding:16px}.dev-engineering-plan{margin-top:16px}.dev-cinematic .dev-hud{position:static;text-align:left;display:none}.dev-cinematic .dev-universe{min-height:540px}.dev-cinematic .dev-status-rail{padding:12px}}
+@media(max-width:768px){.dev-plan-context,.dev-plan-sections{grid-template-columns:1fr}.dev-plan-review{padding:16px}.dev-engineering-plan{margin-top:16px}.dev-cinematic .dev-hud{position:static;text-align:start;display:none}.dev-cinematic .dev-universe{min-height:540px}.dev-cinematic .dev-status-rail{padding:12px}}
 .dev-engineering-plan{border:0;border-radius:0;background:linear-gradient(120deg,color-mix(in srgb, var(--bg-1) 86.27%, transparent),color-mix(in srgb, var(--bg-0) 72.16%, transparent));padding-inline:clamp(18px,3vw,40px)}
 .dev-plan-sections article{border:0}
-.dev-plan-review{border:0;border-left:2px solid color-mix(in srgb, var(--text-2) 40%, transparent);border-radius:0;background:transparent}
+.dev-plan-review{border:0;border-inline-start:2px solid color-mix(in srgb, var(--text-2) 40%, transparent);border-radius:0;background:transparent}
 .dev-worktree-list,.dev-agent-profiles{display:flex;flex-direction:column;gap:36px}
 .dev-worktree-list article,.dev-agent-profiles article{border:0;border-top:1px solid color-mix(in srgb, var(--text-1) 7.84%, transparent);border-radius:0;padding:24px 0 0}
 .dev-engineering-console .dev-panel{border:0;background:transparent}

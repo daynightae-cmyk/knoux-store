@@ -278,7 +278,8 @@
 .banner::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0 0;
+  inset-inline: auto 0;
   width: 3px;
   background: linear-gradient(180deg, transparent, var(--kpl-gold), transparent);
   box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 60%, transparent);
@@ -317,7 +318,8 @@
 
 .bannerArt {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset-block: 0 0;
+  inset-inline: 0 auto;
   width: 56%;
   overflow: hidden;
   pointer-events: none;
@@ -325,7 +327,7 @@
 
 .bannerGlow {
   position: absolute;
-  right: -6%;
+  inset-inline-end: -6%;
   top: -70%;
   width: 480px;
   height: 300px;
@@ -336,7 +338,7 @@
 
 .bannerGrid {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: -14px;
   width: 300px;
   height: 110px;
@@ -349,7 +351,7 @@
 
 .bannerShield {
   position: absolute;
-  right: 122px;
+  inset-inline-end: 122px;
   top: 50%;
   transform: translateY(-50%) rotate(-7deg);
   color: var(--text-2);
@@ -359,7 +361,7 @@
 
 .bannerFlask {
   position: absolute;
-  right: 34px;
+  inset-inline-end: 34px;
   top: 50%;
   transform: translateY(-46%) rotate(6deg);
   color: var(--brand);
@@ -500,8 +502,8 @@
 .stages::before {
   content: '';
   position: absolute;
-  left: 7.5%;
-  right: 7.5%;
+  inset-inline-start: 7.5%;
+  inset-inline-end: 7.5%;
   top: 25px;
   height: 1px;
   background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 50%, transparent), color-mix(in srgb, var(--brand) 34%, transparent) 28%, color-mix(in srgb, var(--brand) 16%, transparent));
@@ -743,7 +745,7 @@
 .currentFailure {
   margin: 8px 0 0;
   padding: 6px 9px;
-  border-left: 2px solid var(--err);
+  border-inline-start: 2px solid var(--err);
   background: color-mix(in srgb, var(--bg-2) 16%, transparent);
   color: var(--text-2);
   font-size: 10.5px;
@@ -791,7 +793,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--kpl-gold);
   font-size: 9.5px;
   letter-spacing: 0.06em;
@@ -849,7 +851,8 @@
 
 .orbitCore {
   position: absolute;
-  inset: 50% auto auto 50%;
+  inset-block: 50% auto;
+  inset-inline: auto 50%;
   display: grid;
   place-items: center;
   width: 74px;
@@ -899,7 +902,7 @@
 
 .orbitBadge {
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   bottom: 8px;
   display: grid;
   place-items: center;
@@ -1251,7 +1254,8 @@
 
 .passportShine {
   position: absolute;
-  inset: -30% -10% auto auto;
+  inset-block: -30% auto;
+  inset-inline: -10% auto;
   width: 110px;
   height: 110px;
   border-radius: 50%;
@@ -1374,7 +1378,7 @@
 }
 
 .offline .ghostCta {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .provenance {
@@ -1598,7 +1602,7 @@
   }
 
   .verifiedNote {
-    margin-left: 0;
+    margin-inline-start: 0;
     width: 100%;
   }
 
@@ -1623,7 +1627,7 @@
   }
 
   .offline .ghostCta {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .provenance {

@@ -54,7 +54,7 @@
 .textButton{background:transparent;border:0;color:var(--text-2);font-size:11px}
 .sectionLabel{display:block;margin:14px 16px 8px}
 .detailNote{color:var(--text-3);font-size:11px;line-height:1.55}
-.bulletList{margin:12px 0 16px;padding-left:18px;display:grid;gap:6px;color:var(--text-2);font-size:12px}
+.bulletList{margin:12px 0 16px;padding-inline-start:18px;display:grid;gap:6px;color:var(--text-2);font-size:12px}
 .primaryAction{display:inline-flex;align-items:center;gap:6px;justify-self:start;border:1px solid var(--brand);background:linear-gradient(135deg,var(--brand),var(--bg-2));color:var(--text-1);padding:10px 14px;border-radius:10px;font-size:11px;text-decoration:none;box-shadow:0 0 20px color-mix(in srgb, var(--brand) 35%, transparent)}
 .cardAction{justify-self:start;border:1px solid var(--brand);background:var(--bg-2);color:var(--text-1);padding:8px 12px;border-radius:9px;font-size:11px}
 .cardAction:disabled{opacity:.5;border-color:var(--bg-2);background:var(--bg-2)}
@@ -72,7 +72,7 @@
 /* Fact lists ------------------------------------------------------------ */
 .factList{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 0}
 .factList dt{color:var(--text-3);font-size:10px}
-.factList dd{margin:0;color:var(--text-1);font-size:10px;text-align:right}
+.factList dd{margin:0;color:var(--text-1);font-size:10px;text-align:end}
 
 /* Orbit mark (decorative, never a provider logo) ------------------------ */
 .orbitMark{position:relative;display:inline-grid;place-items:center;flex:none}
@@ -148,7 +148,7 @@
 .cardTagline{color:var(--text-2);font-size:11px;margin:0}
 .miniFacts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .miniFacts li{font-size:10px;color:var(--text-2)}
-.miniFacts li:before{content:'•';color:var(--brand);margin-right:7px}
+.miniFacts li:before{content:'•';color:var(--brand);margin-inline-end:7px}
 .providerCardFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
 
 /* Search ---------------------------------------------------------------- */
@@ -187,7 +187,7 @@
 .evidenceList small{display:block;color:var(--text-3);font-size:10px}
 .linkList{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .linkList a{color:var(--text-2);font-size:11px}
-.steps{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--text-2);font-size:12px}
+.steps{margin:0;padding-inline-start:18px;display:grid;gap:8px;color:var(--text-2);font-size:12px}
 .steps a,.stepsNumbered a{color:var(--text-2)}
 .quickConnect{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--bg-2);border-radius:12px;padding:12px}
 .quickConnect span{display:block;font-size:12px;color:var(--text-1)}
@@ -250,7 +250,7 @@
 /* Agents ---------------------------------------------------------------- */
 .agentsGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 280px;gap:12px;align-items:start}
 .agentsGrid .card{padding-bottom:16px}
-.agentsGrid .card .detailNote,.agentsGrid .card .agentTextarea,.agentsGrid .card .toggleList,.agentsGrid .card .pillList,.agentsGrid .card .pipeline,.agentsGrid .card .agentList,.agentsGrid .card .logPanel,.agentsGrid .card .spark,.agentsGrid .card .sparkEmpty,.agentsGrid .card .primaryAction,.agentsGrid .card .empty{margin-left:16px;margin-right:16px}
+.agentsGrid .card .detailNote,.agentsGrid .card .agentTextarea,.agentsGrid .card .toggleList,.agentsGrid .card .pillList,.agentsGrid .card .pipeline,.agentsGrid .card .agentList,.agentsGrid .card .logPanel,.agentsGrid .card .spark,.agentsGrid .card .sparkEmpty,.agentsGrid .card .primaryAction,.agentsGrid .card .empty{margin-inline-start:16px;margin-inline-end:16px}
 .agentTextarea{width:calc(100% - 32px);min-height:96px;border:1px solid var(--bg-2);border-radius:12px;background:var(--bg-0);color:var(--text-1);padding:12px;font-size:12px;margin-top:12px;resize:vertical}
 .agentList{list-style:none;margin:12px 16px 0;padding:0;display:grid;gap:8px}
 .agentList li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--bg-2);padding-bottom:8px}

@@ -8,15 +8,15 @@
 .dev-shell :focus-visible,.dev-entry :focus-visible{outline-offset:3px;outline:2px solid var(--text-2)}
 .dev-shell__top{border-bottom:1px solid var(--dev-border);background:var(--bg);justify-content:space-between;align-items:center;gap:16px;min-height:57px;padding:0 25px;display:flex}
 .dev-shell__identity{letter-spacing:-.07em;align-items:center;gap:7px;font-size:17px;font-weight:800;display:flex}
-.dev-shell__identity strong{color:var(--brand);letter-spacing:.08em;border:1px solid var(--brand);margin-left:5px;padding:3px 5px;font-size:10px}
+.dev-shell__identity strong{color:var(--brand);letter-spacing:.08em;border:1px solid var(--brand);margin-inline-start:5px;padding:3px 5px;font-size:10px}
 .dev-dot{background:var(--brand);border-radius:50%;flex:none;width:9px;height:9px;display:inline-block;box-shadow:0 0 15px color-mix(in srgb, var(--brand) 54.9%, transparent)}
 .dev-shell__descriptor,.dev-mini-label,.dev-crumb,.dev-entry__eyebrow,.dev-entry__top,.dev-entry__bottom{font-family:var(--font-mono,monospace);letter-spacing:.15em;font-size:10px}
 .dev-shell__descriptor{color:var(--text-3)}
 .dev-menu-button{color:var(--text-1);background:var(--bg-2);border:1px solid var(--bg-2);border-radius:5px;padding:8px 11px;display:none}
 .dev-shell__grid{grid-template-columns:224px minmax(0,1fr);max-width:1920px;min-height:calc(100vh - 57px);margin:auto;display:grid}
-.dev-sidebar{background:var(--panel-2);border-right:1px solid var(--line);flex-direction:column;align-self:stretch;gap:22px;padding:15px 10px;display:flex}
+.dev-sidebar{background:var(--panel-2);border-inline-end:1px solid var(--line);flex-direction:column;align-self:stretch;gap:22px;padding:15px 10px;display:flex}
 .dev-sidebar__brand{letter-spacing:-.055em;border-bottom:1px solid var(--bg-2);align-items:center;gap:10px;padding:5px 9px 10px;font-size:19px;display:flex}
-.dev-sidebar__brand small{font:9px var(--font-mono,monospace);letter-spacing:.1em;color:var(--text-3);margin-left:auto}
+.dev-sidebar__brand small{font:9px var(--font-mono,monospace);letter-spacing:.1em;color:var(--text-3);margin-inline-start:auto}
 .dev-sidebar nav{gap:3px;display:grid}
 .dev-nav-link{border:1px solid transparent;border-radius:5px;align-items:center;gap:12px;min-height:36px;padding:8px 10px;font-size:12px;transition:background .2s,color .2s;display:flex;color:var(--text-2)!important}
 .dev-nav-link span{color:var(--text-2);text-align:center;width:18px;font-size:16px}
@@ -24,30 +24,30 @@
 .dev-sidebar__projects{border-top:1px solid var(--bg-2);gap:12px;padding:15px 9px;display:grid}
 .dev-mini-label{color:var(--text-2)}
 .dev-sidebar__projects a{color:var(--text-2);text-overflow:ellipsis;white-space:nowrap;font-size:11px;overflow:hidden}
-.dev-sidebar__projects a:before{content:"•";color:var(--violet);margin-right:10px}
+.dev-sidebar__projects a:before{content:"•";color:var(--violet);margin-inline-end:10px}
 .dev-sidebar__foot{font:9px var(--font-mono,monospace);letter-spacing:.08em;color:var(--text-2);border-top:1px solid var(--bg-2);margin-top:auto;padding:12px 9px}
-.dev-status-dot{background:var(--ok);border-radius:50%;width:6px;height:6px;margin-right:7px;display:inline-block}
+.dev-status-dot{background:var(--ok);border-radius:50%;width:6px;height:6px;margin-inline-end:7px;display:inline-block}
 .dev-shell__content{min-width:0;padding:0 18px 60px}
 .dev-crumb{color:var(--text-2);border-bottom:1px solid var(--bg-2);align-items:center;gap:7px;height:38px;display:flex;min-width:0}
 .dev-crumb span{color:var(--muted)}
 .dev-crumb__path{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dev-crumb__right{white-space:nowrap;text-overflow:ellipsis;margin-left:auto;font-size:9px;overflow:hidden;flex:none;max-width:110px}
+.dev-crumb__right{white-space:nowrap;text-overflow:ellipsis;margin-inline-start:auto;font-size:9px;overflow:hidden;flex:none;max-width:110px}
 .dev-entry{z-index:150;color:var(--text);background:var(--bg);flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,56px);display:flex;position:fixed;inset:0;overflow:auto}
 .dev-entry:before{content:"";pointer-events:none;opacity:.045;background-image:radial-gradient(var(--text-dim) 1px,transparent 1px);background-size:28px 28px;position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,var(--bg-0) 45%,transparent);mask-image:linear-gradient(transparent,var(--bg-0) 45%,transparent)}
 .dev-entry__top,.dev-entry__bottom{color:var(--text-3);justify-content:space-between;display:flex;position:relative}
 .dev-entry__top strong{color:var(--text-1);letter-spacing:-.07em;font:700 25px Arial,sans-serif}
-.dev-entry__top strong span{color:var(--brand);letter-spacing:.12em;margin-left:8px;font-size:11px}
+.dev-entry__top strong span{color:var(--brand);letter-spacing:.12em;margin-inline-start:8px;font-size:11px}
 .dev-entry__center{text-align:center;align-self:center;width:min(780px,100%);position:relative}
 .dev-entry__eyebrow{color:var(--violet);margin-bottom:24px}
 .dev-entry :is(h1,h2){letter-spacing:-.08em;margin:0;font-size:clamp(42px,7vw,100px);font-weight:800;line-height:.95}
 .dev-entry :is(h1,h2) em,.dev-dashboard__lead em,.dev-machine__title em{color:var(--text-2);font-style:normal}
 .dev-entry__center>p{color:var(--text-dim);max-width:530px;margin:24px auto 40px;font-size:14px;line-height:1.6}
-.dev-entry form{text-align:left}
+.dev-entry form{text-align:start}
 .dev-entry form label,.dev-compose label,.dev-search-label{color:var(--muted);font:10px var(--font-mono,monospace);letter-spacing:.12em;margin-bottom:10px;display:block}
 .dev-entry__field{background:var(--panel);border:1px solid var(--dim);border-radius:5px;padding:7px;display:flex;box-shadow:none}
 .dev-entry__field input{color:var(--text-1);background:0 0;border:0;outline:0;flex:1;min-width:0;padding:13px 15px;font-size:15px}
 .dev-entry__field button,.dev-compose button{color:var(--bg);white-space:nowrap;background:var(--text);border:0;border-radius:3px;padding:0 17px;font-size:11px;font-weight:800}
-.dev-entry__field button span{margin-left:9px}
+.dev-entry__field button span{margin-inline-start:9px}
 .dev-entry__field button[aria-disabled="true"]{cursor:not-allowed;opacity:.48}
 .dev-hero{background:radial-gradient(at 52% 53%,var(--surface-2) 0%,var(--panel) 52%,var(--bg) 80%);flex-direction:column;justify-content:space-between;min-height:390px;margin:0 -18px;display:flex;position:relative;overflow:hidden}
 .dev-hero:before{content:"";opacity:.2;background-image:radial-gradient(var(--text-1) 1px,transparent 1px);background-size:27px 27px;position:absolute;inset:0;-webkit-mask-image:radial-gradient(var(--bg-0),transparent 68%);mask-image:radial-gradient(var(--bg-0),transparent 68%)}
@@ -66,7 +66,7 @@
 .dev-panel{border:1px solid var(--dev-border);background:var(--surface);border-radius:6px;min-width:0;overflow:hidden}
 .dev-panel__head{border-bottom:1px solid var(--bg-2);justify-content:space-between;align-items:center;gap:10px;min-height:37px;padding:9px 12px;display:flex}
 .dev-panel__head h2{margin:0;font-size:12px;font-weight:700}
-.dev-panel__head h2 span{color:var(--text-2);margin-right:5px}
+.dev-panel__head h2 span{color:var(--text-2);margin-inline-end:5px}
 .dev-panel__head a{color:var(--text-2);white-space:nowrap;font-size:10px}
 .dev-panel__body{padding:11px}
 /* The approved workspace reference (`references/dev/qa/02-dev-workspace.png`)
@@ -94,7 +94,7 @@
 .dev-compose button{min-height:28px}
 .dev-compose__result{color:var(--text-2);border-top:1px solid var(--bg-2);margin-bottom:0;padding-top:8px;font-size:11px}
 .dev-list{display:grid}
-.dev-list>a,.dev-list>div,.dev-list>button{text-align:left;color:var(--text-1);background:0 0;border:0;border-bottom:1px solid var(--bg-2);justify-content:space-between;align-items:center;gap:8px;width:100%;min-width:0;min-height:32px;padding:7px 4px;font-size:11px;display:flex}
+.dev-list>a,.dev-list>div,.dev-list>button{text-align:start;color:var(--text-1);background:0 0;border:0;border-bottom:1px solid var(--bg-2);justify-content:space-between;align-items:center;gap:8px;width:100%;min-width:0;min-height:32px;padding:7px 4px;font-size:11px;display:flex}
 .dev-list>a:hover,.dev-list>button:hover,.dev-list--selected{background:var(--surface-2)!important}
 /* A list row is a flex line, so each child needs `min-width: 0` before it is
    allowed to shrink below its content width. Without it a repository path such
@@ -156,7 +156,7 @@
    run of text — "KNOuX / PRODUCT SYSTEM07 REGISTERED" — and sat wherever the
    flow put them. The reference carries the label at the left edge of the orbit
    and the count at the right, which is what space-between across the top gives. */
-.dev-machine__device-head{color:var(--text-3);justify-content:space-between;gap:16px;left:0;right:0;font:9px var(--font-mono,monospace);letter-spacing:.14em;position:absolute;top:0;display:flex}
+.dev-machine__device-head{color:var(--text-3);justify-content:space-between;gap:16px;inset-inline-start:0;inset-inline-end:0;font:9px var(--font-mono,monospace);letter-spacing:.14em;position:absolute;top:0;display:flex}
 /* The registry is a positioning context for the nodes and nothing else; the
    nodes themselves are absolutely placed from `--node-x` / `--node-y`. */
 .dev-machine__registry{position:static}
@@ -199,7 +199,7 @@
 .dev-app-detail h3{color:var(--text-2);margin:23px 0 7px;font-size:12px}
 .dev-app-detail p,.dev-app-detail li{color:var(--text-2);font-size:12px;line-height:1.65}
 .dev-app-detail li{margin-bottom:7px}
-.dev-app-detail ul{padding-left:19px}
+.dev-app-detail ul{padding-inline-start:19px}
 .dev-doc-meta{font:10px var(--font-mono,monospace);color:var(--text-2);margin-bottom:10px}
 .dev-doc-content{font:11px/1.6 var(--font-mono,monospace);color:var(--text-dim);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);max-height:65vh;padding:15px;overflow:auto}
 .dev-search{color:var(--text);background:var(--panel);border:1px solid var(--dim);border-radius:3px;width:100%;margin-bottom:10px;padding:9px 10px}
@@ -333,7 +333,7 @@
 .dev-entry :is(h1,h2) { max-width: 1050px; margin: 0; font-size: clamp(42px, 5vw, 76px); line-height: 1.03; letter-spacing: -.065em; }
 .dev-entry__lede { color: var(--text-dim); max-width: 680px; margin: 24px 0 42px; font-size: 15px; line-height: 1.6; }
 .dev-entry form { width: 100%; }
-.dev-entry__foot { display: flex; justify-content: space-between; gap: 20px; color: var(--text-2); position: absolute; left: clamp(24px, 5vw, 64px); right: clamp(24px, 5vw, 64px); bottom: 32px; font: 10px var(--font-mono, monospace); letter-spacing: .13em; }
+.dev-entry__foot { display: flex; justify-content: space-between; gap: 20px; color: var(--text-2); position: absolute; inset-inline-start: clamp(24px, 5vw, 64px); inset-inline-end: clamp(24px, 5vw, 64px); bottom: 32px; font: 10px var(--font-mono, monospace); letter-spacing: .13em; }
 
 /* The gate is the first thing a visitor meets, so it states what the
    workspace will actually do with the sentence instead of presenting one input
@@ -385,5 +385,5 @@
 .dev-facts__row{border-bottom:1px solid var(--bg-2);justify-content:space-between;gap:8px;padding:7px 0;font-size:11px;display:flex}
 .dev-facts__row:last-child{border-bottom:0}
 .dev-facts__row dt{color:var(--text-3);margin:0}
-.dev-facts__row dd{color:var(--text-1);margin:0;overflow-wrap:anywhere;text-align:right}
+.dev-facts__row dd{color:var(--text-1);margin:0;overflow-wrap:anywhere;text-align:end}
 @media (max-width:760px){.dev-terminal-toolbar{font-size:9px}}

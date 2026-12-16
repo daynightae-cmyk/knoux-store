@@ -1,6 +1,6 @@
 .dev-living-mark {position:absolute;inset:0;z-index:-1;opacity:.6;pointer-events:none;contain:strict;mask-image:radial-gradient(circle at 70% 42%, color-mix(in srgb, var(--bg-0) 92%, transparent) 0%, color-mix(in srgb, var(--bg-0) 85%, transparent) 24%, color-mix(in srgb, var(--bg-0) 35%, transparent) 50%, transparent 78%);mix-blend-mode:screen;filter:drop-shadow(0 0 72px color-mix(in srgb, var(--text-3) 24%, transparent)) drop-shadow(0 0 22px color-mix(in srgb, var(--text-1) 12%, transparent));}
 .dev-living-mark canvas {width:100%;height:100%;display:block;pointer-events:none;background:radial-gradient(circle at 68% 46%, color-mix(in srgb, var(--text-2) 22%, transparent), transparent 24%), radial-gradient(circle at 58% 28%, color-mix(in srgb, var(--text-3) 12%, transparent), transparent 34%), linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 18%, transparent), transparent);}
-.dev-cinematic button.dev-sidebar__action {color:var(--text-1);font:inherit;text-align:left;cursor:pointer;}
+.dev-cinematic button.dev-sidebar__action {color:var(--text-1);font:inherit;text-align:start;cursor:pointer;}
 .dev-dialog {width:min(780px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:28px;background:var(--bg-0);color:var(--text-1);border:1px solid color-mix(in srgb, var(--text-3) 33.33%, transparent);border-radius:14px;box-shadow:0 20px 100px color-mix(in srgb, var(--bg-0) 60%, transparent);overflow:auto;font-size:13px;}
 .dev-dialog::backdrop {background:color-mix(in srgb, var(--bg-0) 78.82%, transparent);backdrop-filter:blur(8px);}
 .dev-dialog header {display:flex;justify-content:space-between;align-items:center;}
@@ -15,7 +15,7 @@
 .dev-check {display:flex;align-items:center;gap:10px;margin:14px 0;font-size:11px;color:var(--text-2);}
 .dev-check input {width:auto;}
 .dev-command-list {display:grid;gap:8px;}
-.dev-command-list button {width:100%;display:flex;justify-content:space-between;font-size:13px;text-align:left;}
+.dev-command-list button {width:100%;display:flex;justify-content:space-between;font-size:13px;text-align:start;}
 .dev-command-list small {display:block;padding:7px 12px;color:var(--text-2);font-size:11px;line-height:1.5;}
 .dev-activity {list-style:none;padding:0;}
 .dev-activity li {display:flex;gap:18px;padding:14px 0;border-bottom:1px solid color-mix(in srgb, var(--text-1) 7.06%, transparent);line-height:1.6;}
@@ -35,7 +35,7 @@
 .dev-viewport-constellation {padding:16px 0;border-bottom:1px solid color-mix(in srgb, var(--text-1) 7.06%, transparent);background:radial-gradient(ellipse,color-mix(in srgb, var(--text-3) 3.53%, transparent),transparent);}
 .dev-viewport-constellation > div {margin:8px 0;}
 .dev-route-atlas {display:flex;flex-wrap:wrap;gap:12px;padding:20px 0;}
-.dev-route-atlas button {text-align:left;display:grid;gap:12px;}
+.dev-route-atlas button {text-align:start;display:grid;gap:12px;}
 .dev-route-atlas small {font:8px var(--font-mono,monospace);max-width:160px;color:var(--text-2);}
 .dev-responsive-sweep {display:flex;flex-wrap:wrap;gap:18px;padding:20px 0;}
 .dev-responsive-sweep strong {font:10px var(--font-mono,monospace);display:block;margin-bottom:12px;}
@@ -48,5 +48,5 @@
 .bo-preview__frame,.bo-preview__scaled,.bo-preview iframe {transition:width .28s ease,height .28s ease;}
 .dev-shell--compact .dev-cinematic .dev-nav-link {min-height:29px;padding-top:4px;padding-bottom:4px;}
 .dev-status-rail {flex-shrink:0;}
-@media(max-width:600px){.dev-dialog{padding:18px;}.dev-dialog-tabs button{flex:1;font-size:8px;}.dev-responsive-sweep>div{max-width:100%;}.dev-cinematic .dev-shell__content{--dev-content-pad:14px;padding-left:var(--dev-content-pad);padding-right:var(--dev-content-pad);}.dev-settings-list label{gap:12px;flex-wrap:wrap;}.dev-integration-ledger .dev-kv{grid-template-columns:1fr;}.dev-input-label input{font-size:16px;}.dev-dialog h2{font-size:22px;}}
+@media(max-width:600px){.dev-dialog{padding:18px;}.dev-dialog-tabs button{flex:1;font-size:8px;}.dev-responsive-sweep>div{max-width:100%;}.dev-cinematic .dev-shell__content{--dev-content-pad:14px;padding-inline-start:var(--dev-content-pad);padding-inline-end:var(--dev-content-pad);}.dev-settings-list label{gap:12px;flex-wrap:wrap;}.dev-integration-ledger .dev-kv{grid-template-columns:1fr;}.dev-input-label input{font-size:16px;}.dev-dialog h2{font-size:22px;}}
 @media(prefers-reduced-motion:reduce){.bo-preview__frame,.bo-preview__scaled,.bo-preview iframe{transition:none;}}

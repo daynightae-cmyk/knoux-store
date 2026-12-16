@@ -10,7 +10,7 @@
 .auth-divider__label,.auth-provider__label,.auth-identity__code{font-size:12px;color:var(--text-dim)}
 .auth-provider{min-height:52px}
 .atelier-lab{grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);min-height:0;border-color:color-mix(in srgb, var(--text-2) 16.86%, transparent);background:var(--bg-1)}
-.atelier-lab__index{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:18px;border-right:0;border-bottom:1px solid color-mix(in srgb, var(--text-2) 16.86%, transparent);overflow:visible}
+.atelier-lab__index{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:18px;border-inline-end:0;border-bottom:1px solid color-mix(in srgb, var(--text-2) 16.86%, transparent);overflow:visible}
 .atelier-lab__index-label{grid-column:1/-1;padding:0 10px 10px;font-size:12px;color:var(--text-2)}
 .atelier-lab__item{padding:12px;min-height:58px;border:1px solid transparent;border-radius:5px;font-size:14px;gap:5px}
 .atelier-lab__item small{font-size:12px;color:var(--text-2)}
@@ -40,7 +40,7 @@
 .process-architecture__index{font:12px var(--mono);color:var(--violet)}
 .process-architecture strong{font-size:26px;letter-spacing:-.025em;font-weight:400}
 .process-architecture li p{font-size:14px;line-height:1.65;color:var(--text-dim);margin:0}
-.process-architecture__open{position:absolute;right:24px;top:24px;color:var(--text-2)}
+.process-architecture__open{position:absolute;inset-inline-end:24px;top:24px;color:var(--text-2)}
 .wp-operations-console{margin:40px 0 0;padding:clamp(24px,4vw,48px);border:1px solid color-mix(in srgb, var(--text-2) 20%, transparent);background:var(--bg-1)}
 .wp-operations-console h3{font-size:clamp(30px,4vw,50px);font-weight:400;letter-spacing:-.045em;margin:20px 0}
 .wp-operations-console p,.domain-registration-review p{font-size:15px;line-height:1.75;color:var(--text-2)}
@@ -58,7 +58,7 @@
 .dev-provider-detail summary{cursor:pointer;color:var(--text-2)}
 .dev-living-mark[data-engineering-stage=GENERATING]{opacity:.85}
 @media(max-width:1024px){.atelier-lab{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr)}.atelier-lab__field{min-height:560px}.atelier-lab__spec{padding:24px}.process-architecture ol{grid-template-columns:repeat(2,minmax(0,1fr))}.process-architecture>header{gap:24px}}
-@media(max-width:768px){.page-intro-body>p{font-size:15px}.page-intro h1{font-size:clamp(54px,12vw,92px)}.atelier-lab{grid-template-columns:1fr}.atelier-lab__index{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:14px;scrollbar-width:thin}.atelier-lab__index-label{display:none}.atelier-lab__item{min-width:150px;flex:none}.atelier-lab__field{min-height:460px;border-right:0;border-bottom:1px solid color-mix(in srgb, var(--text-2) 16.86%, transparent)}.atelier-lab__spec{padding:28px}.atelier-lab__story{padding:48px 24px 24px}.process-architecture>header{grid-template-columns:1fr}.process-architecture h2{max-width:15ch}.process-architecture li a{padding:22px;min-height:230px;gap:20px}.process-architecture strong{font-size:22px}.wp-operation-fields{grid-template-columns:1fr}.wp-operation-review,.wp-operation-receipt,.domain-registration-review{padding:18px}.auth-form__statement,.auth-providers__note{font-size:13px}}
+@media(max-width:768px){.page-intro-body>p{font-size:15px}.page-intro h1{font-size:clamp(54px,12vw,92px)}.atelier-lab{grid-template-columns:1fr}.atelier-lab__index{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:14px;scrollbar-width:thin}.atelier-lab__index-label{display:none}.atelier-lab__item{min-width:150px;flex:none}.atelier-lab__field{min-height:460px;border-inline-end:0;border-bottom:1px solid color-mix(in srgb, var(--text-2) 16.86%, transparent)}.atelier-lab__spec{padding:28px}.atelier-lab__story{padding:48px 24px 24px}.process-architecture>header{grid-template-columns:1fr}.process-architecture h2{max-width:15ch}.process-architecture li a{padding:22px;min-height:230px;gap:20px}.process-architecture strong{font-size:22px}.wp-operation-fields{grid-template-columns:1fr}.wp-operation-review,.wp-operation-receipt,.domain-registration-review{padding:18px}.auth-form__statement,.auth-providers__note{font-size:13px}}
 @media(max-width:390px){.process-architecture ol{grid-template-columns:1fr}.process-architecture li a{min-height:170px}.atelier-lab__field{min-height:420px}}
 @media(prefers-reduced-motion:reduce){.process-architecture li a{transition:none}}
 
@@ -100,17 +100,17 @@
 .process-architecture ol{display:flex;flex-wrap:wrap;gap:44px 36px;background:transparent;position:relative;padding:20px 0 0}
 .process-architecture li{flex:1 1 calc(25% - 36px);min-width:180px;background:transparent;position:relative}
 .process-architecture li:nth-child(even){padding-top:48px}
-.process-architecture li a{padding:0 10px 20px 0;min-height:190px;gap:18px;background:transparent}
+.process-architecture li a{padding-block:0 20px;padding-inline:10px 0;min-height:190px;gap:18px;background:transparent}
 .process-architecture li a:hover{background:transparent}
 .process-architecture__index{display:flex;align-items:center;gap:14px}
 .process-architecture__index::before{content:'';width:9px;height:9px;flex:none;border-radius:50%;background:var(--brand);box-shadow:0 0 24px color-mix(in srgb, var(--brand) 50%, transparent)}
-.process-architecture li:not(:last-child)::after{content:'';position:absolute;left:35px;right:-18px;top:6px;height:40px;border-top:1px solid color-mix(in srgb, var(--text-2) 21.18%, transparent);border-radius:50%;pointer-events:none}
+.process-architecture li:not(:last-child)::after{content:'';position:absolute;inset-inline-start:35px;inset-inline-end:-18px;top:6px;height:40px;border-top:1px solid color-mix(in srgb, var(--text-2) 21.18%, transparent);border-radius:50%;pointer-events:none}
 .process-architecture li:nth-child(even)::after{top:54px;transform:scaleY(-1)}
-.process-architecture__open{right:12px;top:0}
+.process-architecture__open{inset-inline-end:12px;top:0}
 .wp-operations-console{border:1px solid color-mix(in srgb, var(--brand) 25%, transparent);border-radius:24px;background:linear-gradient(115deg,color-mix(in srgb, var(--brand) 8%, transparent),transparent 68%);padding-inline:clamp(0px,2vw,28px);box-shadow:inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent),0 18px 50px -24px color-mix(in srgb, var(--bg-2) 55%, transparent)}
-.wp-operation-review,.wp-operation-receipt{border:0;border-left:2px solid color-mix(in srgb, var(--text-2) 40%, transparent);background:transparent}
+.wp-operation-review,.wp-operation-receipt{border:0;border-inline-start:2px solid color-mix(in srgb, var(--text-2) 40%, transparent);background:transparent}
 .dev-provider-detail{border:0;border-top:1px solid color-mix(in srgb, var(--text-2) 14.12%, transparent);border-radius:0;padding-inline:0}
 @media(max-width:1024px){.process-architecture li{flex-basis:calc(50% - 36px)}.atelier-lab{gap:0 28px}}
-@media(max-width:768px){.atelier-lab{gap:24px}.atelier-lab__index{padding:14px 0}.atelier-lab__spec{padding:12px 0 28px}.atelier-lab__field{border:0}.process-architecture li{min-width:0;flex-basis:calc(50% - 36px)}.process-architecture li a{padding:0 8px 20px 0;min-height:210px}.process-architecture__open{right:0}}
-@media(max-width:480px){.process-architecture ol{display:block;padding-left:24px;border-left:1px solid color-mix(in srgb, var(--text-2) 21.18%, transparent);margin-left:5px}.process-architecture li,.process-architecture li:nth-child(even){padding:0;margin:0 0 32px}.process-architecture li a{min-height:0;padding:0 0 14px}.process-architecture li::after{display:none}.process-architecture__index::before{position:absolute;left:-29px}.atelier-lab__field{border-radius:40% 40% 6% 6% / 10% 10% 3% 3%}}
+@media(max-width:768px){.atelier-lab{gap:24px}.atelier-lab__index{padding:14px 0}.atelier-lab__spec{padding:12px 0 28px}.atelier-lab__field{border:0}.process-architecture li{min-width:0;flex-basis:calc(50% - 36px)}.process-architecture li a{padding-block:0 20px;padding-inline:8px 0;min-height:210px}.process-architecture__open{inset-inline-end:0}}
+@media(max-width:480px){.process-architecture ol{display:block;padding-inline-start:24px;border-inline-start:1px solid color-mix(in srgb, var(--text-2) 21.18%, transparent);margin-inline-start:5px}.process-architecture li,.process-architecture li:nth-child(even){padding:0;margin:0 0 32px}.process-architecture li a{min-height:0;padding:0 0 14px}.process-architecture li::after{display:none}.process-architecture__index::before{position:absolute;inset-inline-start:-29px}.atelier-lab__field{border-radius:40% 40% 6% 6% / 10% 10% 3% 3%}}
 @media(prefers-reduced-motion:reduce){.product-card,.dossier-card,.related-card{transition:none}}

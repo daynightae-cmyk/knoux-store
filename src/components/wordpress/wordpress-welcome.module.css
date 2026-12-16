@@ -92,7 +92,7 @@
 .planet {
   position: absolute;
   z-index: -2;
-  left: 6%;
+  inset-inline-start: 6%;
   top: 26%;
   width: clamp(64px, 7vw, 128px);
   aspect-ratio: 1;
@@ -105,7 +105,7 @@
 .moon {
   position: absolute;
   z-index: -2;
-  right: 7%;
+  inset-inline-end: 7%;
   top: 34%;
   width: clamp(26px, 2.8vw, 48px);
   aspect-ratio: 1;
@@ -239,7 +239,7 @@
 }
 
 .library {
-  left: clamp(0px, 2.2vw, 44px);
+  inset-inline-start: clamp(0px, 2.2vw, 44px);
   top: clamp(-76px, -7vh, -40px);
   width: clamp(246px, 17.4vw, 300px);
   padding: clamp(18px, 1.6vw, 26px) clamp(16px, 1.4vw, 24px) clamp(14px, 1.2vw, 20px);
@@ -313,7 +313,7 @@
 }
 
 .monitor {
-  right: clamp(0px, 1.8vw, 38px);
+  inset-inline-end: clamp(0px, 1.8vw, 38px);
   top: clamp(-72px, -6.2vh, -32px);
   width: clamp(252px, 17.2vw, 298px);
   padding: clamp(16px, 1.4vw, 22px);
@@ -498,8 +498,8 @@
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--text-2) 12%, transparent);
   border-top-color: color-mix(in srgb, var(--text-1) 85%, transparent);
-  border-right-color: color-mix(in srgb, var(--text-2) 34%, transparent);
-  border-left-color: color-mix(in srgb, var(--text-2) 26%, transparent);
+  border-inline-end-color: color-mix(in srgb, var(--text-2) 34%, transparent);
+  border-inline-start-color: color-mix(in srgb, var(--text-2) 26%, transparent);
   box-shadow: 0 0 30px color-mix(in srgb, var(--brand) 26%, transparent), inset 0 0 40px color-mix(in srgb, var(--brand) 18%, transparent);
   pointer-events: none;
 }
@@ -607,8 +607,8 @@
 .gateInner::after {
   content: '';
   position: absolute;
-  left: 9%;
-  right: 9%;
+  inset-inline-start: 9%;
+  inset-inline-end: 9%;
   bottom: 3%;
   height: 15%;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -661,22 +661,23 @@
 .pylon::before {
   content: '';
   position: absolute;
-  inset: 12% 30% 8% 38%;
+  inset-block: 12% 8%;
+  inset-inline: 30% 38%;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--text-1) 50%, transparent) 42%, transparent 92%);
   filter: blur(2px);
 }
 .pylon::after {
   content: '';
   position: absolute;
-  left: 34%;
+  inset-inline-start: 34%;
   top: 12%;
   width: 2px;
   height: 74%;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--text-1) 70%, transparent), transparent);
   box-shadow: 0 0 12px color-mix(in srgb, var(--text-2) 80%, transparent);
 }
-.pylonLeft { left: -13%; rotate: -4deg; }
-.pylonRight { right: -13%; rotate: 4deg; scale: -1 1; }
+.pylonLeft { inset-inline-start: -13%; rotate: -4deg; }
+.pylonRight { inset-inline-end: -13%; rotate: 4deg; scale: -1 1; }
 
 .stairs {
   position: absolute;
@@ -695,8 +696,8 @@
 .stairs::before {
   content: '';
   position: absolute;
-  left: -18%;
-  right: -18%;
+  inset-inline-start: -18%;
+  inset-inline-end: -18%;
   bottom: 0;
   height: 30%;
   background: radial-gradient(ellipse 50% 100% at 50% 100%, color-mix(in srgb, var(--text-1) 95%, transparent), color-mix(in srgb, var(--brand) 50%, transparent) 48%, transparent 78%);
@@ -748,8 +749,8 @@
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--text-1), transparent);
 }
-.flareLeft { left: -9%; }
-.flareRight { right: -9%; }
+.flareLeft { inset-inline-start: -9%; }
+.flareRight { inset-inline-end: -9%; }
 
 .satellite {
   position: absolute;
@@ -805,15 +806,15 @@
   box-shadow: 0 0 26px color-mix(in srgb, var(--text-2) 55%, transparent), inset 0 0 12px color-mix(in srgb, var(--text-2) 45%, transparent);
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--text-2) 70%, transparent));
 }
-.satelliteLeft { left: 22%; }
-.satelliteRight { right: 22%; }
+.satelliteLeft { inset-inline-start: 22%; }
+.satelliteRight { inset-inline-end: 22%; }
 
 /* --------------------------------------------------------------- floor ---- */
 .floor {
   position: absolute;
   z-index: 0;
-  left: -8%;
-  right: -8%;
+  inset-inline-start: -8%;
+  inset-inline-end: -8%;
   bottom: 0;
   height: 29.8%;
   overflow: hidden;
@@ -822,8 +823,8 @@
 .floor::before {
   content: '';
   position: absolute;
-  left: 6%;
-  right: 6%;
+  inset-inline-start: 6%;
+  inset-inline-end: 6%;
   top: 0;
   height: 3px;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 55%, transparent) 14%, var(--text-1) 50%, color-mix(in srgb, var(--text-2) 55%, transparent) 86%, transparent);
@@ -869,8 +870,8 @@
     radial-gradient(ellipse 36% 42% at 58% 80%, color-mix(in srgb, var(--text-2) 46%, transparent), transparent 68%),
     radial-gradient(ellipse 28% 34% at 78% 60%, color-mix(in srgb, var(--text-1) 42%, transparent), transparent 70%);
 }
-.cloudsLeft { left: -8%; }
-.cloudsRight { right: -8%; transform: scaleX(-1); }
+.cloudsLeft { inset-inline-start: -8%; }
+.cloudsRight { inset-inline-end: -8%; transform: scaleX(-1); }
 
 /* ------------------------------------------------------------ actions ---- */
 .enter {
@@ -1073,8 +1074,8 @@
 .limb {
   position: absolute;
   z-index: 1;
-  left: -24%;
-  right: -24%;
+  inset-inline-start: -24%;
+  inset-inline-end: -24%;
   bottom: -52%;
   height: 62%;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -1116,7 +1117,7 @@
   .scene { min-height: calc(100svh - var(--wp-masthead, 78px)); }
   .stage { display: contents; }
   .header { order: 0; padding-bottom: clamp(6px, 1.6vh, 14px); }
-  .gateway { position: relative; order: 2; left: auto; bottom: auto; translate: none; width: min(80vw, 460px); height: auto; margin: clamp(4px, 1vh, 12px) auto 0; }
+  .gateway { position: relative; order: 2; inset-inline-start: auto; bottom: auto; translate: none; width: min(80vw, 460px); height: auto; margin: clamp(4px, 1vh, 12px) auto 0; }
   .enter { order: 3; width: min(430px, 100%); }
   .pillars { order: 3; width: min(680px, 100%); margin-top: clamp(10px, 1.6vh, 16px); }
   .features { order: 4; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(680px, 100%); margin-top: clamp(10px, 1.6vh, 16px); }
@@ -1125,7 +1126,7 @@
   .library {
     position: relative;
     order: 5;
-    left: auto;
+    inset-inline-start: auto;
     top: auto;
     width: min(680px, 100%);
     margin: clamp(14px, 2.2vh, 22px) 0 clamp(18px, 3vh, 30px);

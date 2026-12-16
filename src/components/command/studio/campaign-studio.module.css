@@ -518,7 +518,8 @@
   position: relative;
   display: grid;
   gap: 3px;
-  padding: 11px 26px 11px 24px;
+  padding-block: 11px 11px;
+  padding-inline: 26px 24px;
   text-align: start;
   border: 1px solid color-mix(in srgb, var(--brand) 25.1%, transparent);
   border-radius: 0;
@@ -530,7 +531,8 @@
 }
 
 :global([dir='rtl']) .step {
-  padding: 11px 24px 11px 26px;
+  padding-block: 11px 11px;
+  padding-inline: 24px 26px;
   clip-path: polygon(15px 0, 100% 0, 100% 100%, 15px 100%, 0 50%);
 }
 

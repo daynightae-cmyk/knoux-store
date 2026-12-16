@@ -45,7 +45,7 @@
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.1em;
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 
 /* --- Archive shell ---------------------------------------------------- */
@@ -106,14 +106,15 @@
   scrollbar-width: thin;
   scrollbar-color: var(--text-3) transparent;
   margin: 20px 0 0;
-  padding: 4px 8px 4px 16px;
+  padding-block: 4px 4px;
+  padding-inline: 8px 16px;
 }
 /* The audit spine: a hairline that the case markers hang from, so the rail
    reads as an index into one archive rather than a list of links. */
 .dossiers :global(.engineering-context-nav)::before {
   content: '';
   position: absolute;
-  left: 4px;
+  inset-inline-start: 4px;
   top: 8px;
   bottom: 8px;
   width: 1px;
@@ -141,8 +142,8 @@
 .dossiers :global(.engineering-context-nav a[aria-current='true']) {
   background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 22%, transparent), transparent 82%);
   color: var(--text-1);
-  border-left: 2px solid var(--brand);
-  padding-left: 10px;
+  border-inline-start: 2px solid var(--brand);
+  padding-inline-start: 10px;
 }
 .dossiers :global(.engineering-context-nav a[aria-current='true'] span) {
   color: var(--text-1);
@@ -214,19 +215,19 @@
 }
 .dossiers :global(.engineering-dossier__readout span) {
   position: relative;
-  padding-left: 14px;
+  padding-inline-start: 14px;
 }
 .dossiers :global(.engineering-dossier__readout span::before) {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.62em;
   width: 6px;
   border-top: 1px solid var(--text-3);
 }
 .dossiers :global(.engineering-dossier__grid section:last-child) {
-  border-left: 1px solid var(--bg-2);
-  padding-left: 24px;
+  border-inline-start: 1px solid var(--bg-2);
+  padding-inline-start: 24px;
 }
 
 /* --- Evidence ledger -------------------------------------------------- */
@@ -265,8 +266,8 @@
   position: relative;
   grid-template-columns: minmax(160px, 0.52fr) minmax(0, 1.48fr);
   gap: 18px;
-  padding-left: 30px;
-  border-left: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
+  padding-inline-start: 30px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
   font-size: 15px;
   line-height: 1.75;
   color: var(--text-2);
@@ -275,7 +276,7 @@
   counter-increment: source;
   content: counter(source, decimal-leading-zero);
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.1em;
   font-family: var(--mono);
   font-size: 12px;
@@ -384,9 +385,9 @@
     grid-template-columns: 1fr;
   }
   .dossiers :global(.engineering-dossier__grid section:last-child) {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--bg-2);
-    padding-left: 0;
+    padding-inline-start: 0;
     padding-top: 24px;
   }
   .dossiers :global(.engineering-dossier__evidence > div) {
@@ -429,7 +430,7 @@
     padding: 18px 16px;
   }
   .dossiers :global(.engineering-dossier__evidence li) {
-    padding-left: 26px;
+    padding-inline-start: 26px;
   }
 }
 

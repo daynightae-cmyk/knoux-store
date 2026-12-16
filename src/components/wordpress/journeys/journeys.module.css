@@ -401,7 +401,7 @@
   content: '';
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -786,7 +786,7 @@
   content: '';
   position: absolute;
   top: 6%;
-  left: 12%;
+  inset-inline-start: 12%;
   width: 6px;
   height: 6px;
   border-radius: 50%;

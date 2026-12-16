@@ -358,8 +358,8 @@
 .nucleus::before {
   content: '';
   position: absolute;
-  left: 13%;
-  right: 13%;
+  inset-inline-start: 13%;
+  inset-inline-end: 13%;
   bottom: -1px;
   height: 28%;
   border-radius: 50%;
@@ -417,7 +417,8 @@
   gap: 8px;
   min-height: 40px;
   max-width: 166px;
-  padding: 5px 11px 5px 6px;
+  padding-block: 5px 5px;
+  padding-inline: 11px 6px;
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--node-accent, var(--text-2)) 38%, color-mix(in srgb, var(--text-3) 33.33%, transparent));
   background: linear-gradient(155deg, color-mix(in srgb, var(--bg-2) 82%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
@@ -978,8 +979,8 @@
 .decisionBody > * { position: relative; z-index: 1; }
 .decisionWave {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   height: 108px;
   width: 100%;
@@ -989,7 +990,7 @@
 .outcome { min-width: 0; overflow-wrap: anywhere; }
 .outcome > p { padding: 16px; }
 
-.reasonList { margin: 7px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.reasonList { margin: 7px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; }
 .reasonList li { font-size: 12px; line-height: 1.45; color: var(--text-1); }
 
 .selectedStrip {

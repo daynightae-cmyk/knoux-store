@@ -96,8 +96,8 @@ html:has(.wp-experience__studio[open]) { overflow: hidden; }
    Build shell's drawn limb, tuned quieter so long-form content stays calm. */
 .wp-cosmos__limb {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   width: 100%;
   bottom: -3%;
   height: 18%;

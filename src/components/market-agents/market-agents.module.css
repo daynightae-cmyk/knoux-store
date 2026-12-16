@@ -822,7 +822,7 @@
 .agentFit .heroCompact { padding: 16px 22px; }
 .agentFit .heroCopy { gap: 10px; }
 .agentFit .heroTitle { font-size: clamp(25px, 2.7vw, 36px); }
-.agentFit .columns > aside { overflow: auto; padding-right: 2px; scrollbar-width: thin; }
+.agentFit .columns > aside { overflow: auto; padding-inline-end: 2px; scrollbar-width: thin; }
 .agentFit .heroStats { margin-top: 2px; }
 .agentFit .heroStats li { padding: 4px 9px; }
 .agentFit .heroArtWrap { min-height: 0; }
@@ -850,7 +850,7 @@
   left: 50%;
   width: 6px;
   height: 6px;
-  margin-left: -3px;
+  margin-inline-start: -3px;
   border-radius: 50%;
   background: var(--mg-gold);
   box-shadow: 0 0 14px 3px color-mix(in srgb, var(--gold) 70%, transparent);

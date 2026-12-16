@@ -126,7 +126,8 @@
   z-index: 2;
   float: inline-end;
   min-height: 36px;
-  margin: 0 0 10px 12px;
+  margin-block: 0 10px;
+  margin-inline: 0 12px;
   padding: 7px 12px;
   border: 1px solid color-mix(in srgb, var(--text-2) 30%, transparent);
   border-radius: 8px;

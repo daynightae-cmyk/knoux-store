@@ -98,7 +98,7 @@
 /* The lit horizon under the orbital field. */
 .orbitStage::after {
   content: '';
-  position: absolute; z-index: 0; left: 12%; right: 12%; bottom: -46px;
+  position: absolute; z-index: 0; inset-inline-start: 12%; inset-inline-end: 12%; bottom: -46px;
   height: 130px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--text-2) 28%, transparent), color-mix(in srgb, var(--brand) 8%, transparent) 52%, transparent 74%);
   filter: blur(14px);

@@ -211,7 +211,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   background: color-mix(in srgb, var(--bg-0) 66%, transparent);
-  text-align: left;
+  text-align: start;
 }
 .stats strong { font-size: 20px; font-weight: 700; line-height: 1.1; }
 .stats span { color: var(--dim); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
@@ -289,7 +289,7 @@
   background: color-mix(in srgb, var(--bg-0) 60%, transparent);
   color: var(--ink);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
@@ -703,7 +703,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  padding-right: 4px;
+  padding-inline-end: 4px;
   padding-bottom: 18px;
 }
 
@@ -740,7 +740,7 @@
   background: color-mix(in srgb, var(--bg-0) 62%, transparent);
   color: var(--ink);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 .catalogCard:hover { border-color: color-mix(in srgb, var(--brand) 60%, transparent); }

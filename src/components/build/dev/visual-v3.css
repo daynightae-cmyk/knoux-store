@@ -1,17 +1,17 @@
 /* Engineering space: open hierarchy, a stateful identity and one input plane. */
-.dev-cinematic{background:var(--bg-0);padding:16px 20px 16px 0}
+.dev-cinematic{background:var(--bg-0);padding-block:16px 16px;padding-inline:20px 0}
 .dev-cinematic .dev-shell__stage{border:0;border-radius:0;background:transparent;box-shadow:none}
 .dev-cinematic .dev-shell__content{--dev-content-pad:32px;padding:0 var(--dev-content-pad) 32px}
 .dev-cinematic .dev-nav-link{font-size:13px}
 .dev-cinematic .dev-mini-label{font-size:11px;color:var(--text-2)}
 .dev-context-rail{position:relative;z-index:3;margin:4px 0 20px}
 .dev-context-rail>summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;cursor:pointer;list-style:none;font-size:12px;color:var(--text-2);padding:14px 0}
-.dev-context-rail>summary span+span:before{content:'/';margin-right:16px;color:var(--text-3)}
-.dev-context-rail b{margin-left:auto;font-weight:400;color:var(--text-1)}
+.dev-context-rail>summary span+span:before{content:'/';margin-inline-end:16px;color:var(--text-3)}
+.dev-context-rail b{margin-inline-start:auto;font-weight:400;color:var(--text-1)}
 .dev-context-rail .dev-home-context{padding:20px 0;border:0;grid-template-columns:repeat(3,minmax(0,1fr))}
 .dev-context-rail dd{font-size:13px}
 .dev-cinematic .dev-universe{min-height:620px;padding:20px 0 70px;overflow:visible}
-.dev-cinematic .dev-build-center{width:min(760px,100%);margin:0;text-align:left}
+.dev-cinematic .dev-build-center{width:min(760px,100%);margin:0;text-align:start}
 .dev-cinematic .dev-build-center__eyebrow{font:11px var(--mono,monospace);letter-spacing:.18em;color:var(--text-2);margin-bottom:16px}
 .dev-cinematic .dev-build-center h1{font-size:clamp(38px,4.6vw,66px);max-width:16ch;color:var(--text-1);letter-spacing:-.055em;line-height:1.04;margin:0}
 .dev-engine{position:relative;height:160px;isolation:isolate;text-align:center}
@@ -31,7 +31,7 @@
 .dev-cinematic .dev-composer-routing select{font-size:13px;min-height:44px;background:var(--bg-1);border:0;border-bottom:1px solid color-mix(in srgb, var(--text-2) 31.37%, transparent);border-radius:0;max-width:100%}
 .dev-cinematic .dev-quick-intents{justify-content:flex-start;gap:8px 20px}
 .dev-cinematic .dev-quick-intents button{background:none;border:0;border-radius:0;font-size:11px;min-height:44px;padding:6px 0}
-.dev-cinematic .dev-compiler-note,.dev-cinematic .dev-intent-reading{font-size:12px;text-align:left;margin:14px 0}
+.dev-cinematic .dev-compiler-note,.dev-cinematic .dev-intent-reading{font-size:12px;text-align:start;margin:14px 0}
 .dev-cinematic .dev-universe__caption{font-size:10px}
 .dev-cinematic .dev-access-note{font-size:13px;flex-wrap:wrap}
 .dev-cinematic .dev-status-rail{font-size:10px;border:0;background:color-mix(in srgb, var(--bg-0) 93%, transparent);gap:10px 18px;padding:10px 20px;line-height:1.35;color:var(--text-2)}
@@ -75,14 +75,14 @@
    keeping it in the rail preserves both hit targets without hiding either. */
 .dev-cinematic .dev-status-rail{padding-inline-end:88px}
 body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){
-  left:auto;top:auto;right:18px;bottom:max(12px,env(safe-area-inset-bottom));transform:none!important;
+  inset-inline-start:auto;top:auto;inset-inline-end:18px;bottom:max(12px,env(safe-area-inset-bottom));transform:none!important;
 }
 @media(max-width:1024px){
-  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){inset-inline-end:12px;bottom:max(12px,env(safe-area-inset-bottom))}
 }
 @media(max-width:640px){
   .dev-cinematic .dev-status-rail{padding-inline-end:78px}
-  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){right:8px;bottom:max(6px,env(safe-area-inset-bottom));width:48px;height:60px}
+  body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']:not([data-expanded='true']){inset-inline-end:8px;bottom:max(6px,env(safe-area-inset-bottom));width:48px;height:60px}
 }
 /* Nav labels wrap at 200-218px (Docs & Knowledge is two lines). The index
    belongs to the first line, not the middle of the wrapped block. */
@@ -123,7 +123,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
 .dev-cinematic .dev-route :is(input,textarea,select):focus-visible{outline:2px solid var(--text-2);outline-offset:3px}
 .dev-cinematic .dev-dialog-tabs button{border:0;border-radius:0;background:transparent;min-height:44px;font-size:12px}
 .dev-cinematic .dev-dialog-tabs button[aria-pressed=true]{border-bottom:2px solid var(--brand)}
-.dev-cinematic .dev-empty{padding:28px 0;text-align:left}
+.dev-cinematic .dev-empty{padding:28px 0;text-align:start}
 .dev-cinematic .dev-page-heading h1{font-size:clamp(38px,4vw,62px);letter-spacing:-.05em}
 .dev-cinematic .dev-page-heading p,.dev-cinematic .dev-note,.dev-cinematic .dev-kv{font-size:14px;line-height:1.7}
 .dev-cinematic .dev-integration-ledger{display:block}
@@ -135,14 +135,14 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
 .dev-plan-sections details{border-bottom:1px solid color-mix(in srgb, var(--text-1) 12.55%, transparent);padding:20px 0;scroll-margin-top:30px}
 .dev-plan-sections summary{display:flex;align-items:center;gap:24px;cursor:pointer}
 .dev-plan-sections summary>span{font:12px var(--mono,monospace);color:var(--text-2)}
-.dev-plan-sections summary>span:last-child{margin-left:auto}
+.dev-plan-sections summary>span:last-child{margin-inline-start:auto}
 .dev-plan-sections h3{font-size:clamp(19px,2.3vw,30px);font-weight:400;margin:0;letter-spacing:-.025em}
-.dev-plan-sections ul{font-size:15px;line-height:1.85;padding-left:48px;max-width:85ch}
+.dev-plan-sections ul{font-size:15px;line-height:1.85;padding-inline-start:48px;max-width:85ch}
 .dev-cinematic :is(a,button,summary):focus-visible{outline:2px solid var(--text-2);outline-offset:4px}
 .dev-cinematic button:active:not(.dev-machine__node){transform:translateY(1px)}
 .dev-cinematic button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:1024px){.dev-cinematic{padding:0}.dev-cinematic .dev-shell__content{--dev-content-pad:28px;padding:0 var(--dev-content-pad) 30px}.dev-context-rail>summary{gap:8px 12px}.dev-cinematic .dev-universe{min-height:600px}.dev-cinematic .dev-shell__top{background:var(--bg-0)}}
-@media(max-width:600px){.dev-cinematic .dev-shell__content{--dev-content-pad:20px;padding:0 var(--dev-content-pad) 32px}.dev-stage-head{gap:8px}.dev-stage-views button{padding:8px;font-size:10px}.dev-stage-head>.dev-mini-label{max-width:13ch}.dev-context-rail>summary{font-size:11px;gap:9px}.dev-context-rail>summary span:nth-child(2),.dev-context-rail>summary span:nth-child(3),.dev-context-rail>summary span:nth-child(4){display:none}.dev-context-rail>summary span+span:before{margin-right:9px}.dev-context-rail b{margin-left:0}.dev-context-rail .dev-home-context{grid-template-columns:1fr}.dev-cinematic .dev-universe{padding:12px 0 60px;min-height:0}.dev-cinematic .dev-build-center h1{font-size:42px;max-width:13ch;margin:0}.dev-engine{height:150px}.dev-cinematic .dev-floating-compose{padding:16px}.dev-cinematic .dev-floating-compose textarea{font-size:16px}.dev-cinematic .dev-status-rail{position:static}.dev-plan-sections summary{gap:12px}.dev-plan-sections ul{padding-left:24px}.dev-cinematic .dev-plan-context{grid-template-columns:1fr}}
+@media(max-width:600px){.dev-cinematic .dev-shell__content{--dev-content-pad:20px;padding:0 var(--dev-content-pad) 32px}.dev-stage-head{gap:8px}.dev-stage-views button{padding:8px;font-size:10px}.dev-stage-head>.dev-mini-label{max-width:13ch}.dev-context-rail>summary{font-size:11px;gap:9px}.dev-context-rail>summary span:nth-child(2),.dev-context-rail>summary span:nth-child(3),.dev-context-rail>summary span:nth-child(4){display:none}.dev-context-rail>summary span+span:before{margin-inline-end:9px}.dev-context-rail b{margin-inline-start:0}.dev-context-rail .dev-home-context{grid-template-columns:1fr}.dev-cinematic .dev-universe{padding:12px 0 60px;min-height:0}.dev-cinematic .dev-build-center h1{font-size:42px;max-width:13ch;margin:0}.dev-engine{height:150px}.dev-cinematic .dev-floating-compose{padding:16px}.dev-cinematic .dev-floating-compose textarea{font-size:16px}.dev-cinematic .dev-status-rail{position:static}.dev-plan-sections summary{gap:12px}.dev-plan-sections ul{padding-inline-start:24px}.dev-cinematic .dev-plan-context{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dev-cinematic *, .dev-cinematic *::before,.dev-cinematic *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .dev-cinematic .dev-console--blocked{min-height:0;border:0;background:none;border-radius:0;padding-bottom:24px}
 /* A blocked runtime console still reads as a terminal instrument: the frame
@@ -182,7 +182,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
   opacity:.55;
   pointer-events:none;
 }
-.dev-cinematic .dev-universe__orbit{width:100%;left:0;top:85%;height:15%;border:0;border-radius:50% 50% 0 0;box-shadow:none}
+.dev-cinematic .dev-universe__orbit{width:100%;inset-inline-start:0;top:85%;height:15%;border:0;border-radius:50% 50% 0 0;box-shadow:none}
 .dev-machine__ring{pointer-events:none}
 .dev-cinematic .dev-panel__head{border:0;padding:18px 0}
 .dev-cinematic .dev-panel__body{padding:14px 0}
@@ -237,7 +237,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
 .dev-constellations {
   position: absolute;
   top: 20%;
-  right: 24%;
+  inset-inline-end: 24%;
   width: min(280px, 28%);
   opacity: .78;
   filter: drop-shadow(0 0 5px var(--brand));
@@ -247,7 +247,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
   content: '';
   position: absolute;
   top: 38%;
-  right: 3%;
+  inset-inline-end: 3%;
   width: 30%;
   height: 18%;
   transform: rotate(-18deg);
@@ -313,7 +313,8 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
 
 .dev-figure-energy {
   position: absolute;
-  inset: 12% 5% auto auto;
+  inset-block: 12% auto;
+  inset-inline: 5% auto;
   width: min(31%, 340px);
   height: 76%;
   transform: translate(var(--figure-x, 0px), var(--figure-y, 0px));
@@ -363,7 +364,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
 .dev-cinematic .dev-engineering-plan h2 { color: var(--text-1); text-shadow: 0 0 22px color-mix(in srgb, var(--brand) 40%, transparent); }
 .dev-cinematic .dev-plan-review {
   border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
-  border-left: 2px solid var(--brand);
+  border-inline-start: 2px solid var(--brand);
   border-radius: 12px;
   background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 50%, transparent), color-mix(in srgb, var(--bg-0) 70%, transparent));
   box-shadow: inset 0 0 24px color-mix(in srgb, var(--brand) 8%, transparent);
@@ -409,7 +410,7 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
  */
 @media(max-width:400px){
   .dev-context-rail>summary{gap:7px 9px;font-size:10.5px}
-  .dev-context-rail>summary span+span:before{margin-right:8px}
+  .dev-context-rail>summary span+span:before{margin-inline-end:8px}
 }
 
 /* Docs & Knowledge rejoin the same luminous instrument system. The generic

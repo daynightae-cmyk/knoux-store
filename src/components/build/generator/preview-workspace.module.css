@@ -11,14 +11,14 @@
 }
 .workspace::before {
   top: -12%;
-  left: -7%;
+  inset-inline-start: -7%;
   width: 48%;
   height: 46%;
   background: radial-gradient(ellipse at 28% 18%, color-mix(in srgb, var(--brand) 36%, transparent), transparent 68%);
 }
 .workspace::after {
   top: -14%;
-  right: -7%;
+  inset-inline-end: -7%;
   width: 46%;
   height: 50%;
   background: radial-gradient(ellipse at 72% 14%, color-mix(in srgb, var(--gold) 24%, transparent), transparent 62%),
@@ -244,7 +244,8 @@
     content: '';
     position: absolute;
     pointer-events: none;
-    inset: 12px auto 12px -10px;
+    inset-block: 12px 12px;
+    inset-inline: auto -10px;
     width: 2px;
     border-radius: 2px;
     background: linear-gradient(transparent, color-mix(in srgb, var(--brand) 45.49%, transparent) 35%, var(--text-1) 52%, color-mix(in srgb, var(--brand) 45.49%, transparent) 66%, transparent);
@@ -507,7 +508,8 @@
 /* ---- preview studio head ---- */
 .workspace .preview :global(.bo-pane__head) {
   min-height: 44px;
-  padding: 8px 12px 8px 14px;
+  padding-block: 8px 8px;
+  padding-inline: 12px 14px;
   gap: 8px;
   border-bottom: 1px solid color-mix(in srgb, var(--text-2) 16.08%, transparent);
   background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 72.16%, transparent), color-mix(in srgb, var(--bg-2) 65.1%, transparent));

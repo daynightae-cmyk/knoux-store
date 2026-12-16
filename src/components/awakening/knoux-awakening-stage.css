@@ -328,7 +328,7 @@
 
 .shout-orb {
   position: absolute;
-  left: var(--ox);
+  inset-inline-start: var(--ox);
   top: var(--oy);
   width: var(--os);
   aspect-ratio: 1;
@@ -564,7 +564,8 @@
   top: 42%;
   width: var(--ss);
   height: var(--ss);
-  margin: calc(var(--ss) / -2) 0 0 calc(var(--ss) / -2);
+  margin-block: calc(var(--ss) / -2) 0;
+  margin-inline: 0 calc(var(--ss) / -2);
   border-radius: 50%;
   background: var(--text-1);
   box-shadow: 0 0 10px color-mix(in srgb, var(--text-2) 90%, transparent);
@@ -602,7 +603,7 @@
 
 .shout-word {
   position: absolute;
-  left: var(--wx);
+  inset-inline-start: var(--wx);
   top: var(--wy);
   display: block;
   max-width: 92vw;
@@ -974,7 +975,7 @@
 
 .awakening-fracture__impacts span {
   position: absolute;
-  left: var(--ix);
+  inset-inline-start: var(--ix);
   top: var(--iy);
   width: calc(48px + var(--ipower) * 120px);
   aspect-ratio: 1;
@@ -1521,7 +1522,7 @@
 }
 
 [dir='rtl'] .shout-final__products a {
-  text-align: right;
+  text-align: end;
 }
 
 [dir='rtl'] .shout-foot__meta {

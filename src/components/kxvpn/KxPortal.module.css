@@ -26,7 +26,7 @@
 .visual:before{content:'';position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb, var(--brand) 30.2%, transparent) 0%,color-mix(in srgb, var(--brand) 10.59%, transparent) 33%,transparent 65%);filter:blur(8px)}
 .orbitOuter,.orbitInner{position:absolute;border:1px solid color-mix(in srgb, var(--text-2) 28%, transparent);border-radius:50%;transform:rotate(-25deg)}
 .orbitOuter{inset:4%;box-shadow:inset 0 0 30px color-mix(in srgb, var(--brand) 6.27%, transparent),0 0 50px color-mix(in srgb, var(--brand) 10.98%, transparent)}
-.orbitOuter:after,.orbitInner:after{content:'';position:absolute;inset:-1px;border:2px solid transparent;border-top-color:var(--text-2);border-right-color:var(--text-3);border-radius:50%;animation:spin 16s linear infinite}
+.orbitOuter:after,.orbitInner:after{content:'';position:absolute;inset:-1px;border:2px solid transparent;border-top-color:var(--text-2);border-inline-end-color:var(--text-3);border-radius:50%;animation:spin 16s linear infinite}
 .orbitInner{inset:22%;border-style:dashed}
 .orbitInner:after{animation-direction:reverse;animation-duration:22s}
 .beam{position:absolute;inset:15%;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 9deg,color-mix(in srgb, var(--text-2) 8%, transparent) 10deg 10.3deg,transparent 12deg 23deg);mask-image:radial-gradient(transparent 35%,black 55%,transparent 76%)}
@@ -76,7 +76,7 @@
 .spotlight{width:min(1330px,calc(100% - 48px));margin:clamp(42px,5vw,72px) auto;border:1px solid color-mix(in srgb, var(--text-3) 36%, transparent);background:radial-gradient(circle at 93% 28%,color-mix(in srgb, var(--brand) 26%, transparent),transparent 38%),linear-gradient(118deg,var(--bg-2),var(--bg-1));border-radius:13px;padding:clamp(25px,4vw,58px);display:flex;justify-content:space-between;align-items:end;gap:32px;box-shadow:0 30px 80px color-mix(in srgb, var(--bg-0) 26.67%, transparent)}
 .spotlight>div{max-width:760px}
 .spotlight h2{color:var(--text-1);font-size:clamp(26px,4.3vw,56px);font-weight:550;line-height:1;letter-spacing:-.045em;margin-bottom:22px}
-.spotlight h2 span{font-size:12px;vertical-align:top;margin-left:5px;color:var(--text-2)}
+.spotlight h2 span{font-size:12px;vertical-align:top;margin-inline-start:5px;color:var(--text-2)}
 .spotlight p{font-size:14px;line-height:1.8;color:var(--text-2);max-width:650px;margin-bottom:0}
 .spotlight>a{flex:none;border:1px solid color-mix(in srgb, var(--text-2) 50%, transparent);padding:16px 19px;color:var(--text-1);font-weight:700;font-size:11px;letter-spacing:.08em;display:flex;align-items:center;gap:22px;transition:background .2s}
 .spotlight>a:hover{background:color-mix(in srgb, var(--brand) 18%, transparent)}

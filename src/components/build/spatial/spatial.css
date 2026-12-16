@@ -154,7 +154,8 @@
   grid-template-rows: 1fr;
   /* The right padding reserves the spine's own column, so the evidence panel
      can never be overlapped or clipped by it. */
-  padding: 20px 74px 62px 20px;
+  padding-block: 20px 62px;
+  padding-inline: 74px 20px;
   pointer-events: none;
 }
 
@@ -174,7 +175,8 @@
   gap: 10px;
   /* The ghost word sits behind the centre, so the HUD needs its own ground to
      stay legible against it rather than fighting it with opacity. */
-  padding: 18px 20px 18px 0;
+  padding-block: 18px 18px;
+  padding-inline: 20px 0;
   background: linear-gradient(90deg, color-mix(in srgb, var(--bg-0) 88%, transparent) 40%, transparent);
 }
 
@@ -252,8 +254,9 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px 0 18px 20px;
-  border-left: 1px solid var(--bo-line);
+  padding-block: 18px 18px;
+  padding-inline: 0 20px;
+  border-inline-start: 1px solid var(--bo-line);
   /* The evidence sits over the ghost word, so it carries its own ground. */
   background: linear-gradient(270deg, color-mix(in srgb, var(--bg-0) 86%, transparent) 55%, transparent);
 }
@@ -311,7 +314,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--bo-ink-4);
-  padding: 6px 12px 6px 0;
+  padding-block: 6px 6px;
+  padding-inline: 12px 0;
   border-bottom: 1px solid var(--bo-line-faint);
   white-space: nowrap;
 }
@@ -330,7 +334,7 @@
 
 .sp-spine {
   position: absolute;
-  right: 18px;
+  inset-inline-end: 18px;
   top: 56px;
   bottom: 70px;
   z-index: 5;
@@ -349,7 +353,7 @@
 .sp-spine__trackline,
 .sp-spine__fill {
   position: absolute;
-  left: 15px;
+  inset-inline-start: 15px;
   top: 0;
   bottom: 0;
   width: 3px;
@@ -367,7 +371,7 @@
 
 .sp-spine__tick {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   transform: translateY(-50%);
   appearance: none;
   background: none;
@@ -394,7 +398,7 @@
 
 .sp-spine__label {
   position: absolute;
-  right: 40px;
+  inset-inline-end: 40px;
   white-space: nowrap;
   font-family: var(--bo-mono);
   font-size: 9px;
@@ -434,7 +438,7 @@
 
 .sp-spine__indicator {
   position: absolute;
-  left: 11px;
+  inset-inline-start: 11px;
   width: 11px;
   height: 11px;
   margin-top: -5px;
@@ -449,8 +453,8 @@
 
 .sp-rail {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   z-index: 4;
   display: flex;
@@ -470,7 +474,7 @@
   appearance: none;
   background: none;
   border: 0;
-  border-right: 1px solid var(--bo-line-faint);
+  border-inline-end: 1px solid var(--bo-line-faint);
   color: var(--bo-ink-4);
   font-family: var(--bo-mono);
   font-size: 9px;
@@ -496,10 +500,10 @@
 
 .sp-rail__open {
   appearance: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   background: none;
   border: 0;
-  border-left: 1px solid var(--bo-line-bright);
+  border-inline-start: 1px solid var(--bo-line-bright);
   color: var(--bo-ink-2);
   font-family: var(--bo-mono);
   font-size: 9px;
@@ -521,7 +525,7 @@
 
 .sp-domains {
   position: absolute;
-  left: 22px;
+  inset-inline-start: 22px;
   top: 22px;
   z-index: 5;
   display: flex;
@@ -543,7 +547,7 @@
   cursor: pointer;
   min-height: 28px;
   width: 100%;
-  text-align: left;
+  text-align: start;
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
@@ -594,7 +598,7 @@
     grid-column: 1;
     justify-self: stretch;
     max-width: none;
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--bo-line);
     padding: 16px 0 0;
   }
@@ -611,8 +615,8 @@
   }
   .sp-spine__trackline,
   .sp-spine__fill {
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     top: 25px;
     bottom: auto;
     width: auto;
@@ -621,13 +625,13 @@
   .sp-spine__tick {
     top: auto !important;
     bottom: 0;
-    left: auto;
+    inset-inline-start: auto;
     transform: none;
     flex-direction: column;
     gap: 4px;
     padding: 0 2px;
   }
-  .sp-spine__tick:nth-of-type(1) { left: 0; }
+  .sp-spine__tick:nth-of-type(1) { inset-inline-start: 0; }
   .sp-spine__tick[data-active='true'] .sp-spine__label,
   .sp-spine__tick:hover .sp-spine__label,
   .sp-spine__tick:focus-visible .sp-spine__label {

@@ -40,7 +40,7 @@
   position: relative; transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .prefList input[type='checkbox']::before {
-  content: ''; position: absolute; top: 50%; left: 3px; translate: 0 -50%;
+  content: ''; position: absolute; top: 50%; inset-inline-start: 3px; translate: 0 -50%;
   width: 17px; height: 17px; border-radius: 50%; background: var(--text-3);
   box-shadow: 0 1px 4px color-mix(in srgb, var(--bg-0) 62.75%, transparent); transition: translate .2s cubic-bezier(.2,.72,.24,1), background .2s ease;
 }

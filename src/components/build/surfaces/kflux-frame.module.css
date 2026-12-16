@@ -65,22 +65,22 @@
 
 .kflux-anchor--tl {
   top: -6px;
-  left: -6px;
+  inset-inline-start: -6px;
 }
 
 .kflux-anchor--tr {
   top: -6px;
-  right: -6px;
+  inset-inline-end: -6px;
 }
 
 .kflux-anchor--bl {
   bottom: -6px;
-  left: -6px;
+  inset-inline-start: -6px;
 }
 
 .kflux-anchor--br {
   bottom: -6px;
-  right: -6px;
+  inset-inline-end: -6px;
 }
 
 /* Neural connection points */

@@ -280,7 +280,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px 4px 6px;
+  padding-block: 4px 4px;
+  padding-inline: 10px 6px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
   background: color-mix(in srgb, var(--bg-2) 68%, transparent);
@@ -384,10 +385,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.heroGlyph[data-g='windows'] { top: 4%; left: 0%; }
-.heroGlyph[data-g='android'] { top: 0%; right: 2%; }
-.heroGlyph[data-g='web'] { bottom: 8%; right: 0%; }
-.heroGlyph[data-g='term'] { bottom: 2%; left: 3%; }
+.heroGlyph[data-g='windows'] { top: 4%; inset-inline-start: 0%; }
+.heroGlyph[data-g='android'] { top: 0%; inset-inline-end: 2%; }
+.heroGlyph[data-g='web'] { bottom: 8%; inset-inline-end: 0%; }
+.heroGlyph[data-g='term'] { bottom: 2%; inset-inline-start: 3%; }
 
 /* ----------------------------------------------------------- build journey */
 
@@ -986,7 +987,7 @@
   color: var(--text-2);
 }
 .assistantPing {
-  margin-left: auto;
+  margin-inline-start: auto;
   width: 8px;
   height: 8px;
   border-radius: 50%;

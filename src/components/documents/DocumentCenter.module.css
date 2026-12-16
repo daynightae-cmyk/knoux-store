@@ -5,7 +5,7 @@
 
 .root {
   position: fixed;
-  left: 22px;
+  inset-inline-start: 22px;
   bottom: 22px;
   z-index: 120;
   display: flex;
@@ -17,7 +17,7 @@
 /* The Build workspace keeps its own 74px rail on the left; the hub steps
    past it instead of sitting under it. */
 .root[data-rail='true'] {
-  left: calc(var(--rail, 74px) + 20px);
+  inset-inline-start: calc(var(--rail, 74px) + 20px);
 }
 
 /* Development only: Next.js pins its status badge to this exact corner with
@@ -104,7 +104,7 @@
 .fabDot {
   position: absolute;
   top: 9px;
-  right: 10px;
+  inset-inline-end: 10px;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -150,7 +150,7 @@
 .sheet {
   position: fixed;
   z-index: 231;
-  left: 22px;
+  inset-inline-start: 22px;
   bottom: 22px;
   width: min(452px, calc(100vw - 32px));
   max-height: min(720px, calc(100vh - 44px));
@@ -268,7 +268,7 @@
 
 .offer {
   width: 100%;
-  text-align: left;
+  text-align: start;
   display: grid;
   grid-template-columns: 34px 1fr;
   align-items: center;
@@ -385,7 +385,7 @@
 .hint {
   font-size: 10px;
   color: var(--dim, var(--text-3));
-  text-align: right;
+  text-align: end;
   line-height: 1.4;
 }
 
@@ -544,11 +544,11 @@
 
 @media (max-width: 640px) {
   .root {
-    left: 14px;
+    inset-inline-start: 14px;
     bottom: 14px;
   }
   .root[data-rail='true'] {
-    left: 14px;
+    inset-inline-start: 14px;
     bottom: 76px;
   }
   .fab {
@@ -559,8 +559,8 @@
     display: none;
   }
   .sheet {
-    left: 10px;
-    right: 10px;
+    inset-inline-start: 10px;
+    inset-inline-end: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     width: auto;
     max-height: calc(100dvh - 24px);

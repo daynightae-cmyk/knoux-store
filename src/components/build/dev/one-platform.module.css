@@ -29,7 +29,7 @@
 @media (max-width: 1120px) {
   .scene { height: auto; min-height: calc(100dvh - 60px); min-width: 0; overflow-x: clip; overflow-y: visible; }
   /* html/body/shell sizing lives in dev-companion-overrides.css (global). */
-  .scene > :global(footer[data-build-status-bar]) { position: static; left: auto; bottom: auto; transform: none; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin-top: 18px; }
+  .scene > :global(footer[data-build-status-bar]) { position: static; inset-inline-start: auto; bottom: auto; transform: none; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin-top: 18px; }
 }
 
 /* --------------------------------------------------------------- sky ---- */
@@ -134,8 +134,8 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 55%, transparent));
 }
-.flourish::before { left: 0; }
-.flourish::after { right: 0; transform: scaleX(-1); }
+.flourish::before { inset-inline-start: 0; }
+.flourish::after { inset-inline-end: 0; transform: scaleX(-1); }
 .flourish i {
   position: absolute;
   left: 50%;
@@ -225,8 +225,8 @@
    below are percentages measured against reference 82227. */
 .field { position: relative; z-index: 1; width: min(1560px, 100%); flex: 1; min-height: 520px; margin-top: 16px; }
 .sidePanel { position: relative; z-index: 4; display: grid; gap: 9px; width: clamp(205px, 17vw, 250px); padding: 15px; border: 1px solid color-mix(in srgb, var(--text-2) 43.92%, transparent); border-radius: 19px; background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 92.94%, transparent), color-mix(in srgb, var(--bg-0) 94.9%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 12px 32px color-mix(in srgb, var(--bg-0) 53.33%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 20%, transparent); text-align: start; color: var(--text-1); }
-.platformStatus { left: 0; }
-.runtimeStatus { right: 0; }
+.platformStatus { inset-inline-start: 0; }
+.runtimeStatus { inset-inline-end: 0; }
 .sidePanel > strong { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--text-2) 29.02%, transparent); font-size: 13px; }
 .panelArrow { color: var(--text-2); font-size: 11px; font-weight: 400; }
 .sidePanel > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-1); font-size: 11px; text-transform: capitalize; }
@@ -270,8 +270,8 @@
 .daisRim::after {
   content: '';
   position: absolute;
-  left: 14%;
-  right: 14%;
+  inset-inline-start: 14%;
+  inset-inline-end: 14%;
   top: 26%;
   height: 46%;
   border-radius: 50%;
@@ -280,8 +280,8 @@
 }
 .daisGlow {
   position: absolute;
-  left: 14%;
-  right: 14%;
+  inset-inline-start: 14%;
+  inset-inline-end: 14%;
   top: 30%;
   height: 26px;
   border-radius: 50%;
@@ -347,8 +347,8 @@
 .core::before {
   content: '';
   position: absolute;
-  left: 13%;
-  right: 13%;
+  inset-inline-start: 13%;
+  inset-inline-end: 13%;
   bottom: -1px;
   height: 28%;
   border-radius: 50%;
@@ -389,7 +389,7 @@
 }
 .coreSheen {
   position: absolute;
-  left: 13%;
+  inset-inline-start: 13%;
   top: 6%;
   width: 46%;
   height: 30%;
@@ -458,7 +458,7 @@
 /* The brand mark reads as a lit crystal inside the sphere, so its facets are
    drawn brighter than the shared particle mark. */
 .mark path { stroke-width: 5; stroke-dasharray: 3 4; }
-.coreLabel { position: absolute; bottom: 13%; left: 0; right: 0; text-align: center; color: var(--text-1); font-size: clamp(13px, 1.25vw, 17px); font-weight: 700; letter-spacing: .06em; }
+.coreLabel { position: absolute; bottom: 13%; inset-inline-start: 0; inset-inline-end: 0; text-align: center; color: var(--text-1); font-size: clamp(13px, 1.25vw, 17px); font-weight: 700; letter-spacing: .06em; }
 .coreLabel small { font-weight: 400; letter-spacing: .26em; color: var(--text-2); }
 
 /* --------------------------------------------------------- orbit ring ---- */
@@ -556,7 +556,7 @@
 .cardState {
   position: absolute;
   top: 16px;
-  right: 16px;
+  inset-inline-end: 16px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -572,12 +572,12 @@
 /* Ring geometry read off the approved hub: eight doors on an ellipse around
    the planet, mirrored left/right, Control at the base above the entry dais. */
 .apps { left: 50%; top: 10%; }
-.discovery { left: 24%; top: 27%; }
-.routing { left: 76%; top: 27%; }
-.providers { left: 16%; top: 49%; }
-.docs { left: 84%; top: 49%; }
-.services { left: 24%; top: 73%; }
-.deployments { left: 76%; top: 73%; }
+.discovery { inset-inline-start: 24%; top: 27%; }
+.routing { inset-inline-start: 76%; top: 27%; }
+.providers { inset-inline-start: 16%; top: 49%; }
+.docs { inset-inline-start: 84%; top: 49%; }
+.services { inset-inline-start: 24%; top: 73%; }
+.deployments { inset-inline-start: 76%; top: 73%; }
 .control { left: 50%; top: 89%; }
 
 .fieldNote {
@@ -622,8 +622,8 @@
 .limb {
   position: absolute;
   z-index: -1;
-  left: -18%;
-  right: -18%;
+  inset-inline-start: -18%;
+  inset-inline-end: -18%;
   /* A shallow, very wide arc: the crest sits around 86% of the viewport like
      reference 82227, with the night side filling the foot of the frame. */
   bottom: -4vh;
@@ -643,8 +643,8 @@
 }
 .limbRim {
   position: absolute;
-  left: 2%;
-  right: 2%;
+  inset-inline-start: 2%;
+  inset-inline-end: 2%;
   top: -1px;
   height: 46px;
   border-radius: 50%;
@@ -682,8 +682,8 @@
 }
 .limbCities {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   top: 0;
   height: 72px;
   pointer-events: none;
@@ -698,8 +698,8 @@
 .limbSurface::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   top: 0;
   height: 40%;
   background-image:
@@ -782,10 +782,10 @@
   .measurements { position: static; inset: auto; flex-direction: column; align-items: stretch; width: min(100%, 560px); margin-top: 12px; padding-top: 0; pointer-events: auto; }
   .panelStack { width: 100%; }
   .sidePanel { width: 100%; }
-  .dais { position: relative; left: auto; bottom: auto; translate: none; width: min(420px, 80%); height: 74px; margin-top: 10px; }
-  .createCta { position: relative; left: auto; bottom: auto; translate: none; margin-top: -26px; max-width: 100%; box-sizing: border-box; white-space: normal; justify-content: center; }
+  .dais { position: relative; inset-inline-start: auto; bottom: auto; translate: none; width: min(420px, 80%); height: 74px; margin-top: 10px; }
+  .createCta { position: relative; inset-inline-start: auto; bottom: auto; translate: none; margin-top: -26px; max-width: 100%; box-sizing: border-box; white-space: normal; justify-content: center; }
   .orbits { inset: 0; opacity: .8; }
-  .core { position: relative; left: auto; top: auto; translate: none; animation: none; width: clamp(170px, 20vw, 200px); flex: none; }
+  .core { position: relative; inset-inline-start: auto; top: auto; translate: none; animation: none; width: clamp(170px, 20vw, 200px); flex: none; }
   .cards {
     position: static;
     display: grid;
@@ -796,8 +796,8 @@
   }
   .cards li { position: static; width: auto; translate: none; }
   .apps, .discovery, .routing, .providers, .docs, .services, .deployments, .control {
-    left: auto;
-    right: auto;
+    inset-inline-start: auto;
+    inset-inline-end: auto;
     top: auto;
     translate: none;
     grid-column: auto;
@@ -807,7 +807,7 @@
   .tile svg { width: 22px; height: 22px; }
   .cardTitle { font-size: 14.5px; white-space: normal; }
   .cardBody { font-size: 11px; }
-  .cardState { top: 11px; right: 11px; }
+  .cardState { top: 11px; inset-inline-end: 11px; }
   .fieldNote { display: none; }
 }
 
@@ -837,7 +837,7 @@
      destination grid, so every card can be read by scrolling. */
   .scene > :global(footer[data-build-status-bar]) {
     position: static;
-    left: auto;
+    inset-inline-start: auto;
     bottom: auto;
     transform: none;
     width: 100%;
@@ -855,7 +855,7 @@
   .cardBody { font-size: 10.5px; }
   /* On phones the ring is stacked into cards, so the limb belongs to the
      foot of the whole scene, never across the destination grid. */
-  .limb { left: -40%; right: -40%; top: auto; bottom: -40px; height: clamp(200px, 26vh, 280px); }
+  .limb { inset-inline-start: -40%; inset-inline-end: -40%; top: auto; bottom: -40px; height: clamp(200px, 26vh, 280px); }
   .fieldNote { margin-top: 12px; }
   .vapor { opacity: .8; }
 }
@@ -889,7 +889,7 @@
   /* The entry action hangs below the ring so it never lands on a door. */
   .dais { bottom: -56px; }
   .createCta { bottom: -56px; }
-  .scene > :global(footer[data-build-status-bar]) { position: static; left: auto; bottom: auto; transform: none; width: 100%; margin-top: 64px; }
+  .scene > :global(footer[data-build-status-bar]) { position: static; inset-inline-start: auto; bottom: auto; transform: none; width: 100%; margin-top: 64px; }
 }
 /* Short laptops still keep five vertical ring levels. The cards lose their
    padding and icon size instead of colliding; nothing is clipped or hidden. */
@@ -903,5 +903,5 @@
   .tile svg { width: 20px; height: 20px; }
   .cardTitle { font-size: 14px; }
   .cardBody { font-size: 10.5px; line-height: 1.32; }
-  .cardState { top: 10px; right: 10px; }
+  .cardState { top: 10px; inset-inline-end: 10px; }
 }

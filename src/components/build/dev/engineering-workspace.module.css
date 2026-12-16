@@ -793,7 +793,7 @@
   content: '';
   position: absolute;
   inset-block: 12px;
-  left: 6px;
+  inset-inline-start: 6px;
   width: 2px;
   border-radius: 2px;
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--brand) 80%, transparent) 20%, var(--gold) 50%, color-mix(in srgb, var(--brand) 80%, transparent) 80%, transparent);
@@ -802,7 +802,7 @@
 .splitDivider span {
   position: absolute;
   top: 50%;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 10px;
   height: 34px;
   translate: 0 -50%;
@@ -834,7 +834,7 @@
 .jumpLatest {
   position: sticky;
   bottom: 4px;
-  float: right;
+  float: inline-end;
   min-height: 28px;
   padding: 4px 9px;
   border: 1px solid var(--gold);
