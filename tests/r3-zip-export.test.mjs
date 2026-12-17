@@ -17,8 +17,18 @@ import { bundleBuffers } from '../src/lib/build/generated-project-executor.ts';
  *   1. `makeZip` (browser port) and `bundleBuffers` (the repository's existing
  *      server-side ZIP tool) produce byte-identical archives for the same input,
  *      so the export cannot drift from the tool the project already trusts.
- *   2. An independent extractor (PowerShell `Expand-Archive`, on Windows) can
- *      read the archive and byte-for-byte reproduce every source file.
+ *   2. An independent extractor (the platform's own .NET ZIP reader,
+ *      `[System.IO.Compression.ZipFile]::ExtractToDirectory`, driven through
+ *      Windows PowerShell) can read the archive and byte-for-byte reproduce
+ *      every source file.
+ *
+ *      Why not `Expand-Archive`: on this host Microsoft.PowerShell.Archive in
+ *      Windows PowerShell 5.1 resolves no `ExtractToDirectory` overload with
+ *      three arguments when launched as a non-interactive child process, and
+ *      then "succeeds" (exit 0) while extracting nothing — reproduced against
+ *      a PS-native `Compress-Archive` zip as well, so the module, not this
+ *      archive, is at fault (VISUAL_R4 gate, 2026-12-17). The .NET ZipFile
+ *      reader in the same child process lists and extracts every entry.
  *   3. The archive carries a real CRC32 per entry and a real end-of-central
  *      directory, i.e. it is a ZIP, not a renamed blob.
  */
@@ -96,14 +106,22 @@ test('§2.4 an independent extractor reproduces every file byte-for-byte', async
   await fs.writeFile(zipPath, archive);
 
   const target = path.join(root, 'out');
+  // Locate a real Windows host. Without one the check is Unverified, never a
+  // fabricated pass. With one, a failed extraction fails the test: swallowing
+  // extractor errors here would hide genuine archive corruption.
+  let powershell;
   try {
-    execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command',
-      `Expand-Archive -LiteralPath '${zipPath}' -DestinationPath '${target}' -Force`],
-    { stdio: 'pipe' });
-  } catch (error) {
-    t.diagnostic(`Expand-Archive unavailable: ${error.message}`);
-    return; // Unverified on this host rather than a fabricated pass.
+    powershell = execFileSync('where', ['powershell'], { encoding: 'utf8' }).split(/\r?\n/)[0].trim();
+  } catch {
+    powershell = '';
   }
+  if (!powershell) {
+    t.diagnostic('No Windows PowerShell on this host; extraction check Unverified here.');
+    return;
+  }
+  execFileSync(powershell, ['-NoProfile', '-NonInteractive', '-Command',
+    `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zipPath}', '${target}')`],
+  { stdio: 'pipe' });
 
   for (const source of SOURCES) {
     const original = await fs.readFile(path.join(REPO, source));
