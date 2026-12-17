@@ -106,22 +106,26 @@ test('§2.4 an independent extractor reproduces every file byte-for-byte', async
   await fs.writeFile(zipPath, archive);
 
   const target = path.join(root, 'out');
-  // Locate a real Windows host. Without one the check is Unverified, never a
-  // fabricated pass. With one, a failed extraction fails the test: swallowing
-  // extractor errors here would hide genuine archive corruption.
-  let powershell;
-  try {
-    powershell = execFileSync('where', ['powershell'], { encoding: 'utf8' }).split(/\r?\n/)[0].trim();
-  } catch {
-    powershell = '';
-  }
-  if (!powershell) {
-    t.diagnostic('No Windows PowerShell on this host; extraction check Unverified here.');
+  // The extractor is Windows PowerShell's .NET bridge. Off Windows (CI runs
+  // on Linux) the check is Unverified, never a fabricated pass. On Windows a
+  // missing powershell binary is likewise Unverified (ENOENT), but any real
+  // extraction failure must fail the test: swallowing extractor errors here
+  // would hide genuine archive corruption.
+  if (process.platform !== 'win32') {
+    t.diagnostic('Non-Windows host; extraction check Unverified here.');
     return;
   }
-  execFileSync(powershell, ['-NoProfile', '-NonInteractive', '-Command',
-    `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zipPath}', '${target}')`],
-  { stdio: 'pipe' });
+  try {
+    execFileSync('powershell', ['-NoProfile', '-NonInteractive', '-Command',
+      `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${zipPath}', '${target}')`],
+    { stdio: 'pipe' });
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      t.diagnostic('powershell not available on this host; extraction check Unverified here.');
+      return;
+    }
+    throw error;
+  }
 
   for (const source of SOURCES) {
     const original = await fs.readFile(path.join(REPO, source));
