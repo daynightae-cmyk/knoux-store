@@ -37,13 +37,13 @@ export const DEV_DESTINATIONS = [
   { label: 'Terminal', ar: 'الطرفية', href: BUILD_ROUTES.terminal, code: '08', icon: '▸' },
   { label: 'PowerShell', ar: 'باورشل', href: BUILD_ROUTES.powershell, code: '09', icon: '▷' },
   { label: 'Providers', ar: 'المزودون', href: BUILD_ROUTES.providers, code: '10', icon: '✣' },
-  { label: 'Free AI Universe', ar: 'كون الذكاء الحر', href: BUILD_ROUTES.freeAiUniverse, code: '10A', icon: '◉' },
-  { label: 'Models', ar: 'النماذج', href: BUILD_ROUTES.models, code: '11', icon: '◈' },
-  { label: 'Model Routing', ar: 'توجيه النماذج', href: BUILD_ROUTES.modelRouting, code: '12', icon: '⧉' },
-  { label: 'Proof Lab', ar: 'مختبر الإثبات', href: BUILD_ROUTES.proofLab, code: '13', icon: '⚗' },
-  { label: 'Settings', ar: 'الإعدادات', href: BUILD_ROUTES.settings, code: '14', icon: '⚙' },
-  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '15', icon: '⚙' },
-  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '16', icon: '⚙' },
+  { label: 'Free AI Universe', ar: 'كون الذكاء الحر', href: BUILD_ROUTES.freeAiUniverse, code: '11', icon: '◉' },
+  { label: 'Models', ar: 'النماذج', href: BUILD_ROUTES.models, code: '12', icon: '◈' },
+  { label: 'Model Routing', ar: 'توجيه النماذج', href: BUILD_ROUTES.modelRouting, code: '13', icon: '⧉' },
+  { label: 'Proof Lab', ar: 'مختبر الإثبات', href: BUILD_ROUTES.proofLab, code: '14', icon: '⚗' },
+  { label: 'Settings', ar: 'الإعدادات', href: BUILD_ROUTES.settings, code: '15', icon: '⚙' },
+  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '16', icon: '⚙' },
+  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '17', icon: '⚙' },
 ] as const;
 
 /**

@@ -126,10 +126,12 @@ test('the live dashboard endpoint is authenticated and exposes only a ledger fin
   assert.doesNotMatch(route, /KNOUX_PROOF_LAB_ENGINE_KEY|x-api-key/);
 });
 
-test('Proof Lab is the thirteenth destination and its sub-routes stay active', () => {
+test('Proof Lab is the fourteenth destination and its sub-routes stay active', () => {
   const shell = read('src/components/build/dev/DevWorkspaceShell.tsx');
-  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '13'/);
-  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '14'/);
+  // Connected 01–17 numbering (VISUAL_R4 §3): FAU took 11 after Providers 10,
+  // so Proof Lab is the fourteenth destination and Settings the fifteenth.
+  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '14'/);
+  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '15'/);
   assert.match(shell, /export function isDestinationActive/);
   assert.match(shell, /pathname\.startsWith\('\/build\/proof-lab\/'\)/);
   assert.match(shell, /isDestinationActive\(pathname, item\.href\)/);
