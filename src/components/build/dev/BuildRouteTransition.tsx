@@ -31,7 +31,7 @@ function intendedAnchor(event: MouseEvent) {
   return destination;
 }
 
-export function BuildRouteTransition({ label, code }: Readonly<{ label?: string; code?: string }>) {
+export function BuildRouteTransition({ label, code: _code }: Readonly<{ label?: string; code?: string }>) {
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
   const first = useRef(true);

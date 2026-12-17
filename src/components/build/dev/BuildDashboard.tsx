@@ -129,19 +129,6 @@ function useFitBudget(ref: RefObject<HTMLDivElement | null>, max: number) {
   return budget;
 }
 
-/** §1.3: the Assistant becomes a drawer below 1366px instead of being clipped. */
-function useCompactAssistant() {
-  const [compact, setCompact] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia('(max-width: 1365px)');
-    const sync = () => setCompact(query.matches);
-    sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
-  }, []);
-  return compact;
-}
-
 export function BuildDashboard({ templates, journey, platforms, platformsNote, targets, activity, facts, intents, projects, assistant, onOpenLauncher, onOpenProject, onQuickIntent, disabled }: Readonly<BuildDashboardProps>) {
   const compactAssistant = true; // VISUAL_R3 §1.3: the Assistant is a drawer; a launcher stays in the rail at every width.
   const [assistantOpen, setAssistantOpen] = useState(false);

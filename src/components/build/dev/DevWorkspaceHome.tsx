@@ -1,68 +1,34 @@
 'use client';
 
-import { GeneratedProjectExecution } from '../generator/GeneratedProjectExecution';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { useRef, useState, type CSSProperties, type FormEvent, useEffect, useLayoutEffect } from 'react';
+import { useRef, useState, type FormEvent, useEffect, useLayoutEffect } from 'react';
 import type { NormalizedModel } from '@/lib/ai/types';
 import type { BuildIntent } from '@/lib/build/types';
 import type { EngineeringSession } from '@/lib/build/engineering-plan';
-import { summariseIntent } from '@/lib/build/intent-summary';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
-import { BuildWorkspaceHeader } from '../workspace/BuildWorkspaceHeader';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { workspaceFacts } from './workspace-facts';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { ComposerModelPicker } from '../generator/ComposerModelPicker';
-import { GenerationProfileRail } from '../generator/GenerationProfileRail';
-import { ModelControlsPanel } from '../generator/ModelControlsPanel';
-import { SplitView } from '../generator/SplitView';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
-import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
-import type { DashboardActivity } from './BuildDashboard';
-import { IntelligenceStrip } from '../generator/IntelligenceStrip';
-import { PreviewGuideDialog, usePreviewGuide } from '../generator/PreviewOnboarding';
+import { generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
 import previewStyles from '../generator/preview-workspace.module.css';
 import { profileToControls } from '@/lib/build/profile';
-import styles from '../generator/generator.module.css';
-import { consumePlanStream, parseEngineeringPlan, canFallbackPlanError, PlanStreamError, ENGINEERING_PLAN_SYSTEM, PLAN_SECTIONS, planPrompt, type EngineeringPlan, type EngineeringStage } from '@/lib/build/engineering-plan';
-import { KNOUX_BUILD_MODES, KNOUX_MODE_LABELS, KNOUX_MODE_DESCRIPTIONS, PRO_ROLES, proRoleSystem, proRolePrompt, initialProRoleRuns, aggregateProRuns, assertFinalProPlan, type ProRoleRun } from '@/lib/build/knoux-modes';
+import { consumePlanStream, parseEngineeringPlan, canFallbackPlanError, PlanStreamError, ENGINEERING_PLAN_SYSTEM, planPrompt, type EngineeringPlan } from '@/lib/build/engineering-plan';
+import { PRO_ROLES, proRoleSystem, proRolePrompt, initialProRoleRuns, aggregateProRuns, assertFinalProPlan, type ProRoleRun } from '@/lib/build/knoux-modes';
 import { QUICK_INTENTS } from './quick-intents';
-import { ExecutionModeControl } from '../workspace/ExecutionModeControl';
-import { PREFERENCES_KEY } from '@/lib/build/preferences';
 import { BuildStudio } from '../r3/BuildStudio';
 import { BuildDashboard, type DashboardPlatform, type DashboardStage, type DashboardTarget, type DashboardTemplate, type DashboardTone } from './BuildDashboard';
 import { currentWorkspaceVerificationChecks } from './verification-results';
 import dashStyles from './build-dashboard.module.css';
 
-const Preview = dynamic(() => import('../surfaces/PreviewSurface').then((mod) => mod.PreviewSurface));
 const Code = dynamic(() => import('../surfaces/CodeSurface').then((mod) => mod.CodeSurface));
 const Registry = dynamic(() => import('./ProductMachine').then((mod) => mod.ProductMachine));
-const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
 
-const INTENT_ICON_PATHS: Record<string, string> = {
-  'WEB APP': 'M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16',
-  'DESKTOP APP': 'M3 5h18v11H3zM9 20h6M12 16v4',
-  ANDROID: 'M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 9a5 5 0 0 1 10 0M4 10v5M20 10v5M9 19v2M15 19v2',
-  'SYSTEM TOOL': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1',
-};
 
-/** The workspace modes, in the language of the site. */
-const VIEW_LABELS: Record<'build' | 'preview' | 'code' | 'registry', readonly [string, string]> = {
-  build: ['BUILD', 'بناء'],
-  preview: ['PREVIEW', 'معاينة'],
-  code: ['CODE', 'شفرة'],
-  registry: ['REGISTRY', 'السجل'],
-};
 
-function IntentIcon({ label }: { label: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={INTENT_ICON_PATHS[label] ?? INTENT_ICON_PATHS['WEB APP']} />
-    </svg>
-  );
-}
 
 type GenerationRequest = { id: string; scope: string; controller: AbortController };
 
@@ -298,112 +264,11 @@ export async function generateProProposal({ request, requirement, intent, contex
    Each panel renders real workspace state; nothing is fabricated.
    ======================================================================== */
 
-function relativeTime(iso: string): string {
-  const then = Date.parse(iso);
-  if (!Number.isFinite(then)) return 'TIME UNKNOWN';
-  const seconds = Math.max(0, Math.round((Date.now() - then) / 1000));
-  if (seconds < 60) return `${seconds}s ago`;
-  const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.round(hours / 24)}d ago`;
-}
-
-function ConsolePanel({ t, streamText, characters, selection }: {
-  t: (english: string, arabic: string) => string;
-  streamText: string;
-  characters: number;
-  selection: { providerId?: string | null; modelId?: string | null; reasons?: string[] } | null;
-}) {
-  const hasOutput = streamText.trim().length > 0 || characters > 0;
-  return (
-    <section className={previewStyles.studioPanel} aria-label={t('Console output', 'مخرجات وحدة التحكم')}>
-      <div className={previewStyles.panelBody}>
-        {hasOutput ? (
-          <div className={previewStyles.consoleOutput}>
-            <pre aria-live="polite">{streamText || 'No provider stream received yet. Start a plan to see output here.'}</pre>
-            {characters > 0 && <span className={previewStyles.consoleMeta}>{characters.toLocaleString()} characters received · routed to {selection?.providerId ?? '—'} / {selection?.modelId ?? '—'}</span>}
-          </div>
-        ) : (
-          <div className={previewStyles.consoleEmpty}>
-            <span aria-hidden="true">▧</span>
-            <p>Console output appears here during planning.</p>
-            <p className={previewStyles.consoleHint}>Provider stream, plan characters and routing evidence are captured live.</p>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function ArtifactsPanel({ t, plan, onReview }: { t: (english: string, arabic: string) => string; plan: EngineeringPlan | null; onReview: () => void }) {
-  const visibleSections = plan ? PLAN_SECTIONS.filter((section) => plan[section].length) : [];
-  const generatedProject = plan?.generatedProject;
-  return (
-    <section className={previewStyles.studioPanel} aria-label={t('Plan artifacts', 'مقتطفات الخطة')}>
-      <div className={previewStyles.panelBody}>
-        {plan ? (
-          <div className={previewStyles.artifactsContent}>
-            <p className={previewStyles.artifactsSummary}>{visibleSections.length} validated sections · {visibleSections.slice(0, 3).map((s) => `${s.replaceAll('_', ' ')} (${plan[s].length} items)`).join(' · ')}</p>
-            {generatedProject ? (
-              <div className={previewStyles.artifactsProject}>
-                <strong>Untitled project</strong>
-                <p>{generatedProject.files.length} proposed files · {generatedProject.files.reduce((sum, file) => sum + new TextEncoder().encode(file.content).byteLength, 0)} bytes</p>
-                {generatedProject.files.slice(0, 8).map((file) => (
-                  <div key={file.path} className={previewStyles.artifactsFile}>
-                    <span>{file.path}</span>
-                    <span className={previewStyles.artifactsFileSize}>{new TextEncoder().encode(file.content).byteLength} bytes</span>
-                  </div>
-                ))}
-                {(generatedProject.files.length ?? 0) > 8 && <span className={previewStyles.artifactsMore}>+ {generatedProject.files.length - 8} more files</span>}
-              </div>
-            ) : null}
-            <button type="button" className={previewStyles.artifactsReview} onClick={onReview}>
-              {t('Review full plan', 'راجع الخطة الكاملة')}
-            </button>
-          </div>
-        ) : (
-          <div className={previewStyles.artifactsEmpty}>
-            <span aria-hidden="true">⌘</span>
-            <p>No engineering proposal has been generated yet.</p>
-            <p className={previewStyles.artifactsHint}>Use the composer below to generate a plan, then its artifacts appear here.</p>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function LogsPanel({ t, activity }: { t: (english: string, arabic: string) => string; activity: readonly DashboardActivity[] }) {
-  return (
-    <section className={previewStyles.studioPanel} aria-label={t('Activity log', 'سجل الأنشطة')}>
-      <div className={previewStyles.panelBody}>
-        {activity.length ? (
-          <ul className={previewStyles.logsList}>
-            {activity.slice(0, 20).map((entry) => (
-              <li key={entry.id} className={previewStyles.logItem}>
-                <span className={previewStyles.logTime}>{relativeTime(entry.at)}</span>
-                <span className={previewStyles.logMessage}>{entry.message}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className={previewStyles.logsEmpty}>
-            <span aria-hidden="true">▫</span>
-            <p>No activity has been recorded in this session.</p>
-            <p className={previewStyles.logsHint}>Events appear only after a real workspace read, route or request.</p>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
 
 export function DevWorkspaceHome({ registryCount, templates = [] }: { registryCount?: number; templates?: readonly DashboardTemplate[] }) {
   const { state, dispatch } = useBuildWorkspace();
   const [draftOverride, setDraftOverride] = useState<string | null>(null);
-  const [launcherOpen, setLauncherOpen] = useState(false);
+  const [_launcherOpen, setLauncherOpen] = useState(false);
   // The R3 shell's "New build" button is docked in the sidebar, so it opens
   // this same real launcher through one explicit event.
   useEffect(() => {
@@ -415,18 +280,15 @@ export function DevWorkspaceHome({ registryCount, templates = [] }: { registryCo
   const view = surface === 'preview' || surface === 'code' ? surface : surface === 'data' ? 'registry' : 'build';
   const setView = (view: 'build' | 'preview' | 'code' | 'registry') => dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
   const input = useRef<HTMLTextAreaElement>(null);
-  const planPanel = useRef<HTMLElement>(null);
   const draft = draftOverride ?? state.intent?.rawInput ?? '';
 const facts = workspaceFacts(state, { registryCount });
   const language = useSiteLanguage();
   const translate = (english: string, arabic: string) => resolveRouteCopy(language, english, arabic);
-  const previewGuide = usePreviewGuide(view === 'preview');
   const scope = generationCheckoutScope(state);
   const currentScope = useRef(scope);
   const [requests] = useState(createGenerationRequestLock);
   const engineering = scopedEngineeringSession(state);
-  const { stage, plan, draftPlan, streamText, requested, error: planError, selection, characters, measurement } = engineering;
-  const setStage = (stage: EngineeringStage) => { if (engineering.requestId) dispatch({ type: 'engineering/update', requestId: engineering.requestId, patch: { stage } }); };
+  const { stage, plan, draftPlan, streamText, error: planError, characters } = engineering;
   /**
    * The checkout scope guards the request, and it must not fire on the
    * workspace's own first measurement.
@@ -470,15 +332,10 @@ const facts = workspaceFacts(state, { registryCount });
     dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
   }
   const intelligence = useCanonicalModels();
-  const chosenModel = intelligence.models.find((model) => model.providerId === (selection?.providerId ?? state.ai.providerId) && model.modelId === (selection?.modelId ?? state.ai.modelId)) ?? null;
   const planning = ['RESOLVING', 'ROUTING', 'GENERATING'].includes(stage);
 
-  const [showSplitView, setShowSplitView] = useState(false);
-  const [expandedPreview, setExpandedPreview] = useState(false);
-  const [previewWidth, setPreviewWidth] = useState(45);
   const [_compactPanel, _setCompactPanel] = useState<'preview' | 'generation'>('preview');
   const [_workspaceTool, _setWorkspaceTool] = useState<'generation' | 'source'>('generation');
-  const [studioPanel, setStudioPanel] = useState<'source' | 'console' | 'artifacts' | 'logs'>('source');
 
   const handleModelSelect = (model: NormalizedModel) => {
     dispatch({ type: 'ai/routing-mode', mode: 'manual' });
@@ -581,12 +438,6 @@ const facts = workspaceFacts(state, { registryCount });
     target.style.height = 'auto';
     target.style.height = `${Math.max(target.scrollHeight, 72)}px`;
   }, [draft, planning, view]);
-
-  function reviewFromPreview() {
-    setStage('REVIEWING');
-    setView('build');
-    requestAnimationFrame(() => planPanel.current?.focus());
-  }
 
   async function compile(event: FormEvent<HTMLFormElement>, revision?: { text: string; previousPlan: EngineeringPlan }) {
     event.preventDefault();

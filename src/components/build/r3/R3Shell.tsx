@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from '../dev/workspace-facts';
 import { DEV_DESTINATIONS, isDestinationActive } from '../dev/DevWorkspaceShell';
@@ -56,26 +56,13 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const [searchOpen, setSearchOpen] = useState(false);
 
   /* VISUAL_R3 C5 — Sigil Warp. Only the content region changes: the header,
-     sidebar, footer and smoke stay mounted. Exit 120ms, enter 160ms, one
-     violet→gold light path in the reading direction. Reduced motion collapses
-     to a 120ms fade (CSS). */
-  const [shownView, setShownView] = useState<R3View>(view);
-  const [warp, setWarp] = useState<'idle' | 'exit' | 'enter'>('idle');
-  const lastChildren = useRef(children);
-  if (view === shownView) lastChildren.current = children;
-  useEffect(() => {
-    if (view === shownView) return;
-    setWarp('exit');
-    const timer = window.setTimeout(() => { setShownView(view); setWarp('enter'); }, 120);
-    return () => window.clearTimeout(timer);
-  }, [view, shownView]);
-  useEffect(() => {
-    if (warp !== 'enter') return;
-    const timer = window.setTimeout(() => setWarp('idle'), 160);
-    return () => window.clearTimeout(timer);
-  }, [warp]);
-  const displayed = view === shownView ? children : lastChildren.current;
-  const current = DEV_DESTINATIONS.find((item) => isDestinationActive(pathname, item.href));
+     sidebar, footer and smoke stay mounted. The content subtree is keyed by
+     the active view so React mounts it fresh and the CSS `enter` keyframe runs
+     (102%→100% + fade 160ms, one violet→gold beam in the reading direction).
+     Reduced motion collapses to a 120ms fade (CSS). No ref reads during
+     render and no setState inside an effect: the transition is driven by the
+     key change + CSS only. */
+  const displayed = children;
   const title = view === 'preview' || view === 'code' ? copy('Knoux Build Studio', 'استوديو بناء KNOuX') : copy('KNOuX Build OS', 'نظام KNOuX للبناء');
   const subtitle = state.intent ? copy('Intent compiled', 'تمت ترجمة النية') : copy('Project workspace', 'مساحة عمل المشاريع');
   const devServer = state.runtime.status === 'running';
@@ -149,7 +136,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         </div>
       </aside>
       <main id="main-content" tabIndex={-1} className="r3-main" data-region="content">
-        <div className="r3-warp" data-warp={warp} key={shownView + warp}>
+        <div className="r3-warp" data-warp="enter" key={view}>
           <span className="r3-warp__beam" aria-hidden="true" />
           {displayed}
         </div>
