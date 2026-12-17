@@ -98,7 +98,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}>⌕</button>
         <button type="button" className="r3-icon" aria-label={copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}>♢<b className="r3-badge">{notifications}</b></button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
-        <button type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
+        <button type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>{copy('Details', 'تفاصيل')}</summary>
           <div className="r3-details__pop" role="group" aria-label={copy('Workspace details', 'تفاصيل مساحة العمل')}>

@@ -38,6 +38,8 @@ const workspace = read('src/components/build/workspace/KnouxBuildWorkspace.tsx')
 const entry = read('src/components/build/dev/BuildEntry.tsx');
 const gate = read('src/components/build/dev/BuildEntryGate.tsx');
 const home = read('src/components/build/dev/DevWorkspaceHome.tsx');
+/* R3: the fixed 56px header and the registry count moved to R3Shell. */
+const shellR3 = read('src/components/build/r3/R3Shell.tsx');
 const facts = read('src/components/build/dev/workspace-facts.ts');
 const footer = read('src/components/SiteFooter.tsx');
 const requestForm = read('src/components/RequestForm.tsx');
@@ -147,8 +149,12 @@ test('the Build landing reads the registry count from the server', () => {
   assert.match(read('src/app/build/layout.tsx'), /softwareProducts\.slice\(0, 4\)/);
   assert.match(entry, /registryCount/);
   assert.match(home, /registryCount/);
-  // And it never claims a count it did not measure.
-  assert.match(home, /facts\.registryCount === null/);
+  // R3: the header that renders the registry count is R3Shell.
+  assert.match(shellR3, /registryCount\?: number/);
+  assert.match(shellR3, /facts\.registryCount/);
+  // And it never claims a count it did not measure (workspaceFacts returns
+  // options.registryCount ?? null; R3Shell renders UNREAD for a null).
+  assert.match(facts, /registryCount: options\.registryCount \?\? null/);
 });
 
 test('the workspace does not import the intent compiler', () => {

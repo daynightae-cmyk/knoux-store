@@ -167,7 +167,10 @@ test('production routes, deep links, sitemap and honest contact delivery', async
   // requires the visible word inside the name.
   assert.match(home, /class="mobile-toggle"[\s\S]{0,300}?aria-label="القائمة — فتح القائمة"/, 'the mobile navigation toggle must keep a labelled control');
   const build = await (await fetch(origin + '/build')).text();
-  assert.match(build, /dev-menu-button[\s\S]{0,300}?aria-label="MENU — فتح تنقل مساحة العمل"/, 'the workspace navigation toggle must keep a labelled control');
+  // R3 shell: the workspace toggle is `r3-menu` (the legacy dev-menu-button
+  // stays on the other Build routes). Either control must keep a
+  // label-in-name aria-label that leads with the visible MENU wording.
+  assert.match(build, /(?:dev-menu-button|r3-menu)[\s\S]{0,300}?aria-label="MENU — فتح تنقل مساحة العمل"/, 'the workspace navigation toggle must keep a labelled control');
 
   // Signal-rail links are inside a horizontally scrolling rail. Their hidden
   // label spans must be positioned against the link itself, otherwise the
