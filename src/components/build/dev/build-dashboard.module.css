@@ -1286,7 +1286,7 @@
 .projectsHead h2, .hubBottom h2, .overviewPanel h2 { margin: 0; color: var(--text-1); font-size: 14px; }
 .projectSearch { flex: 1 1 180px; min-width: 150px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-0) 56%, transparent); color: var(--text-3); }
 .projectSearch svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
-.projectSearch input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-1); font: 12px/1.4 inherit; }
+.projectSearch input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-1); font-family: inherit; font-size: 12px; line-height: 1.4; }
 .projectSearch:focus-within { outline: 2px solid var(--text-2); outline-offset: 2px; }
 .projectSearch input::placeholder { color: var(--text-3); }
 .projectFilters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }

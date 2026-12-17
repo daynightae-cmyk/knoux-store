@@ -117,7 +117,7 @@
 .composerState[data-phase='planning'], .composerState[data-phase='writing'], .composerState[data-phase='building'] { color: var(--gold); border-color: var(--gold); }
 .composerState[data-phase='error'] { color: var(--err); border-color: var(--err); }
 .composerForm { display: grid; gap: 7px; min-height: 0; }
-.composerForm textarea { min-height: 56px; max-height: 120px; resize: none; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-0) 70%, transparent); color: var(--text-1); font: 13px/1.5 inherit; }
+.composerForm textarea { min-height: 56px; max-height: 120px; resize: none; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-0) 70%, transparent); color: var(--text-1); font-family: inherit; font-size: 13px; line-height: 1.5; }
 .composerForm textarea:focus { outline: 0; border-color: var(--line-strong, var(--brand)); box-shadow: 0 0 0 1px var(--brand), 0 0 22px color-mix(in srgb, var(--brand) 40%, transparent); }
 .composerTools { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .composerTools button { font-size: 12px; padding: 6px 8px; border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent); border-radius: 7px; color: var(--text-2); white-space: nowrap; }
