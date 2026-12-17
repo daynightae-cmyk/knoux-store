@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { visualProfileFor, resolveProductLogo } from '@/data/product-visuals';
 import type { SoftwareProduct } from '@/data/software';
+import { readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 const STAGE_DURATION = 900;
 const TOTAL_STAGES = 5;
@@ -86,6 +87,7 @@ export function ProductArrival({ product, onComplete }: ProductArrivalProps) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const brand = readKnouxRgb('--brand').join(',');
     const PARTICLE_COUNT = 60;
     const rand = makePrng(seed);
 
@@ -117,7 +119,7 @@ export function ProductArrival({ product, onComplete }: ProductArrivalProps) {
       for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(161,138,203,${p.opacity})`;
+        ctx.fillStyle = `rgba(${brand},${p.opacity})`;
         ctx.fill();
         // Drift upward slowly and wrap
         p.y -= p.speed;

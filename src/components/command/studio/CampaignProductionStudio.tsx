@@ -299,8 +299,8 @@ export function CampaignProductionStudio({
                         aria-hidden="true"
                         style={
                           {
-                            '--mark-a': client.brand.colors[0] ?? '#2b1a4a',
-                            '--mark-b': client.brand.colors[1] ?? '#7a4fd0',
+                            '--mark-a': client.brand.colors[0] ?? 'var(--bg-2)',
+                            '--mark-b': client.brand.colors[1] ?? 'var(--brand)',
                           } as CSSProperties
                         }
                       >
@@ -512,8 +512,8 @@ export function CampaignProductionStudio({
                           aria-hidden="true"
                           style={
                             {
-                              '--asset-a': activeClient.brand.colors[0] ?? '#2b1a4a',
-                              '--asset-b': activeClient.brand.colors[1] ?? '#7a4fd0',
+                              '--asset-a': activeClient.brand.colors[0] ?? 'var(--bg-2)',
+                              '--asset-b': activeClient.brand.colors[1] ?? 'var(--brand)',
                             } as CSSProperties
                           }
                         >

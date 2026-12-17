@@ -72,12 +72,12 @@ export function SignatureBoot({ compact = false }: { compact?: boolean } = {}) {
 
       {/* Decorative rings only — aria-hidden, no controls or text inside. */}
       <svg className={s.rings} viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-        <g fill="none" stroke="#bb8ef2" strokeWidth="1.1">
+        <g fill="none" stroke="var(--brand)" strokeWidth="1.1">
           <ellipse cx="600" cy="180" rx="560" ry="100" opacity=".45" />
           <ellipse cx="600" cy="200" rx="380" ry="60" opacity=".35" transform="rotate(-3 600 200)" />
         </g>
         {[[140, 150], [420, 110], [780, 110], [1060, 150], [300, 240], [900, 240]].map(([x, y]) => (
-          <g key={`${x}-${y}`}><circle cx={x} cy={y} r="4.5" fill="#c07cff" opacity=".85" /><circle cx={x} cy={y} r="2" fill="#fff" /></g>
+          <g key={`${x}-${y}`}><circle cx={x} cy={y} r="4.5" fill="var(--brand)" opacity=".85" /><circle cx={x} cy={y} r="2" fill="var(--text-1)" /></g>
         ))}
       </svg>
       <div className={s.limb} aria-hidden="true" />

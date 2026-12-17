@@ -1,0 +1,405 @@
+{
+  "generatedAt": "2026-12-16T23:45:50.791Z",
+  "canvas": {
+    "w": 1672,
+    "h": 941
+  },
+  "screens": {
+    "hub": {
+      "canvas": {
+        "w": 1672,
+        "h": 941
+      },
+      "referenceFile": null,
+      "referenceAvailability": "The named Hub reference (KNOUX Build OS Project Hub.png) and the three fallback candidates are NOT present in this repository. Region geometry below is the owner-written §1 composition (hero, 4 KPI, quick actions, My Projects, right rail, bottom cards); it is a spec-derived map, not a copy of a missing bitmap. SSIM is therefore Unverified for Hub.",
+      "regionMeanIoU": 0.8028822170373318,
+      "threshold": {
+        "desktop": 0.98,
+        "compact": 0.95
+      },
+      "ssim": null,
+      "ssimThreshold": 0.9,
+      "ssimStatus": "Unverified",
+      "table": [
+        {
+          "region": "header",
+          "reference": {
+            "x": 0,
+            "y": 0,
+            "w": 1672,
+            "h": 56
+          },
+          "live": {
+            "x": 0,
+            "y": 0,
+            "w": 1672,
+            "h": 56
+          },
+          "iou": 1,
+          "verdict": "PASS",
+          "reason": "composition within 2% IoU"
+        },
+        {
+          "region": "sidebar",
+          "reference": {
+            "x": 1424,
+            "y": 56,
+            "w": 248,
+            "h": 857
+          },
+          "live": {
+            "x": 1424,
+            "y": 56,
+            "w": 248,
+            "h": 857
+          },
+          "iou": 1,
+          "verdict": "PASS",
+          "reason": "composition within 2% IoU"
+        },
+        {
+          "region": "footer",
+          "reference": {
+            "x": 0,
+            "y": 913,
+            "w": 1672,
+            "h": 28
+          },
+          "live": {
+            "x": 0,
+            "y": 913,
+            "w": 1672,
+            "h": 28
+          },
+          "iou": 1,
+          "verdict": "PASS",
+          "reason": "composition within 2% IoU"
+        },
+        {
+          "region": "project-hub",
+          "reference": {
+            "x": 20,
+            "y": 56,
+            "w": 1404,
+            "h": 857
+          },
+          "live": {
+            "x": 20,
+            "y": 76,
+            "w": 1365.609375,
+            "h": 762.609375
+          },
+          "iou": 0.8655271585791643,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "hub-main",
+          "reference": {
+            "x": 20,
+            "y": 76,
+            "w": 1040,
+            "h": 790
+          },
+          "live": {
+            "x": 20,
+            "y": 76,
+            "w": 1004.609375,
+            "h": 762.609375
+          },
+          "iou": 0.9324787336756215,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "hub-rail",
+          "reference": {
+            "x": 1088,
+            "y": 76,
+            "w": 316,
+            "h": 790
+          },
+          "live": {
+            "x": 1045.609375,
+            "y": 76,
+            "w": 340,
+            "h": 762.609375
+          },
+          "iou": 0.8049144284075076,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "hub-hero",
+          "reference": {
+            "x": 20,
+            "y": 76,
+            "w": 1040,
+            "h": 92
+          },
+          "live": {
+            "x": 20,
+            "y": 76,
+            "w": 1004.609375,
+            "h": 77.421875
+          },
+          "iou": 0.8129049065121041,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "hub-quick",
+          "reference": {
+            "x": 20,
+            "y": 274,
+            "w": 1040,
+            "h": 120
+          },
+          "live": {
+            "x": 20,
+            "y": 348.921875,
+            "w": 1004.609375,
+            "h": 116.109375
+          },
+          "iou": 0.23086366443916279,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "hub-projects",
+          "reference": {
+            "x": 20,
+            "y": 410,
+            "w": 1040,
+            "h": 280
+          },
+          "live": {
+            "x": 20,
+            "y": 486.03125,
+            "w": 1004.609375,
+            "h": 185.734375
+          },
+          "iou": 0.6407640603872445,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "hub-bottom",
+          "reference": {
+            "x": 20,
+            "y": 706,
+            "w": 1040,
+            "h": 160
+          },
+          "live": {
+            "x": 20,
+            "y": 692.765625,
+            "w": 1004.609375,
+            "h": 145.84375
+          },
+          "iou": 0.7413692183725125,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        }
+      ]
+    },
+    "studio": {
+      "canvas": {
+        "w": 1672,
+        "h": 941
+      },
+      "referenceFile": "references/build V3/Neon KNOUX App Generation Dashboard-3.png",
+      "referenceAvailability": "Exact owner-named V-REF-01 (engine-image-00c1ac90…) is NOT present in this repository, so SSIM against the required reference is Unverified. The file named here is ID 32 of references/build V3/KNOUX_BUILD_V3_REFERENCE_INDEX.md, the index's declared primary for the Preview surface; it is used for an informational SSIM only. It is an English/LTR, left-rail generation dashboard (phone mockup + code console), i.e. a different design system from the RTL/right-rail §2.1 target, so its SSIM is a structural-mismatch reading, not a parity verdict. Region geometry below is taken from the written §2.1 grid, not from invented pixel reads.",
+      "regionMeanIoU": 0.7685673015230379,
+      "threshold": {
+        "desktop": 0.98,
+        "compact": 0.95
+      },
+      "ssim": 0.08777803242284671,
+      "ssimThreshold": 0.9,
+      "ssimStatus": "Verified FAIL",
+      "table": [
+        {
+          "region": "header",
+          "reference": {
+            "x": 0,
+            "y": 0,
+            "w": 1672,
+            "h": 56
+          },
+          "live": {
+            "x": 0,
+            "y": 0,
+            "w": 1672,
+            "h": 56
+          },
+          "iou": 1,
+          "verdict": "PASS",
+          "reason": "composition within 2% IoU"
+        },
+        {
+          "region": "sidebar",
+          "reference": {
+            "x": 1424,
+            "y": 56,
+            "w": 248,
+            "h": 857
+          },
+          "live": {
+            "x": 1424,
+            "y": 56,
+            "w": 248,
+            "h": 857
+          },
+          "iou": 1,
+          "verdict": "PASS",
+          "reason": "composition within 2% IoU"
+        },
+        {
+          "region": "footer",
+          "reference": {
+            "x": 0,
+            "y": 913,
+            "w": 1672,
+            "h": 28
+          },
+          "live": {
+            "x": 0,
+            "y": 913,
+            "w": 1672,
+            "h": 28
+          },
+          "iou": 1,
+          "verdict": "PASS",
+          "reason": "composition within 2% IoU"
+        },
+        {
+          "region": "project-preview",
+          "reference": {
+            "x": 528,
+            "y": 56,
+            "w": 896,
+            "h": 667
+          },
+          "live": {
+            "x": 572.640625,
+            "y": 76,
+            "w": 812.96875,
+            "h": 565.4375
+          },
+          "iou": 0.7691740361595848,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "studio-tools",
+          "reference": {
+            "x": 20,
+            "y": 56,
+            "w": 492,
+            "h": 667
+          },
+          "live": {
+            "x": 20.015625,
+            "y": 76,
+            "w": 534.234375,
+            "h": 565.4375
+          },
+          "iou": 0.7901816906811855,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "model-runtime",
+          "reference": {
+            "x": 20,
+            "y": 66,
+            "w": 492,
+            "h": 64
+          },
+          "live": {
+            "x": 20.015625,
+            "y": 76,
+            "w": 534.234375,
+            "h": 60
+          },
+          "iou": 0.7185185560815317,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "prompt-composer",
+          "reference": {
+            "x": 20,
+            "y": 560,
+            "w": 492,
+            "h": 150
+          },
+          "live": {
+            "x": 20.015625,
+            "y": 442.4375,
+            "w": 534.234375,
+            "h": 199
+          },
+          "iou": 0.2860901977684154,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "generated-files",
+          "reference": {
+            "x": 20,
+            "y": 210,
+            "w": 492,
+            "h": 280
+          },
+          "live": {
+            "x": 20.015625,
+            "y": 203.78125,
+            "w": 534.234375,
+            "h": 220.265625
+          },
+          "iou": 0.7014633910243027,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "neon-tube-rail",
+          "reference": {
+            "x": 20,
+            "y": 723,
+            "w": 1404,
+            "h": 190
+          },
+          "live": {
+            "x": 20.015625,
+            "y": 659.828125,
+            "w": 1365.59375,
+            "h": 178.78125
+          },
+          "iou": 0.4472048520827753,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        },
+        {
+          "region": "content",
+          "reference": {
+            "x": 20,
+            "y": 56,
+            "w": 1404,
+            "h": 857
+          },
+          "live": {
+            "x": 0,
+            "y": 56,
+            "w": 1405.609375,
+            "h": 857
+          },
+          "iou": 0.9730402914325843,
+          "verdict": "FAIL",
+          "reason": "composition differs from the written §1/§2.1 geometry"
+        }
+      ]
+    }
+  }
+}

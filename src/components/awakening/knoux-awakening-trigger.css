@@ -30,10 +30,10 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(161, 38, 38, 0.16);
+  border: 1px solid color-mix(in srgb, var(--text-3) 16%, transparent);
   box-shadow:
-    inset 0 0 80px rgba(161, 38, 38, 0.08),
-    0 0 120px rgba(161, 38, 38, 0.06);
+    inset 0 0 80px color-mix(in srgb, var(--text-3) 8%, transparent),
+    0 0 120px color-mix(in srgb, var(--text-3) 6%, transparent);
   pointer-events: none;
 }
 
@@ -42,7 +42,7 @@
   content: '';
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(214, 209, 220, 0.12);
+  border: 1px dashed color-mix(in srgb, var(--text-1) 12%, transparent);
 }
 
 .awakening-dock__orbit::before {
@@ -53,7 +53,7 @@
 .awakening-dock__orbit::after {
   inset: 22%;
   border-style: solid;
-  border-color: rgba(161, 38, 38, 0.1);
+  border-color: color-mix(in srgb, var(--text-3) 10%, transparent);
   animation: awakening-orbit 28s linear infinite reverse;
 }
 
@@ -68,10 +68,10 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(161, 138, 203, 0.14);
+  border: 1px solid color-mix(in srgb, var(--text-3) 14%, transparent);
   box-shadow:
-    inset 0 0 60px rgba(161, 138, 203, 0.055),
-    0 0 80px rgba(161, 138, 203, 0.045);
+    inset 0 0 60px color-mix(in srgb, var(--text-3) 5.5%, transparent),
+    0 0 80px color-mix(in srgb, var(--text-3) 4.5%, transparent);
   pointer-events: none;
 }
 
@@ -80,7 +80,7 @@
   content: '';
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(214, 209, 220, 0.09);
+  border: 1px dashed color-mix(in srgb, var(--text-1) 9%, transparent);
 }
 
 .awakening-dock__orbit::before {
@@ -91,7 +91,7 @@
 .awakening-dock__orbit::after {
   inset: 26%;
   border-style: solid;
-  border-color: rgba(161, 138, 203, 0.1);
+  border-color: color-mix(in srgb, var(--text-3) 10%, transparent);
   animation: awakening-orbit 28s linear infinite reverse;
 }
 
@@ -111,8 +111,8 @@
   transform: translateY(0);
   transition: transform 420ms cubic-bezier(0.16, 0.84, 0.34, 1);
   filter:
-    drop-shadow(0 18px 26px rgba(0, 0, 0, 0.62))
-    drop-shadow(0 0 20px rgba(161, 138, 203, 0.18));
+    drop-shadow(0 18px 26px color-mix(in srgb, var(--bg-0) 62%, transparent))
+    drop-shadow(0 0 20px color-mix(in srgb, var(--text-3) 18%, transparent));
 }
 
 .awakening-dock:hover .awakening-dock__figure {
@@ -134,8 +134,8 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   filter:
-    drop-shadow(0 26px 36px rgba(0, 0, 0, 0.6))
-    drop-shadow(0 0 40px rgba(161, 38, 38, 0.25));
+    drop-shadow(0 26px 36px color-mix(in srgb, var(--bg-0) 60%, transparent))
+    drop-shadow(0 0 40px color-mix(in srgb, var(--text-3) 25%, transparent));
   transition: transform 180ms ease, filter 220ms ease;
 }
 
@@ -144,7 +144,7 @@
   z-index: -1;
   inset: -40%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(161, 38, 38, 0.34), transparent 66%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--text-3) 34%, transparent), transparent 66%);
   opacity: 0.6;
   animation: awakening-halo 3.2s ease-in-out infinite;
   pointer-events: none;
@@ -166,13 +166,13 @@
   position: absolute;
   inset: 0;
   border-radius: 28px;
-  border: 2px solid #5a2d2d;
-  background: linear-gradient(180deg, #3e2f2f 0%, #221a1a 52%, #0a0707 100%);
+  border: 2px solid var(--bg-2);
+  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-2) 52%, var(--bg-0) 100%);
   box-shadow:
-    0 10px 0 #030202,
-    0 24px 40px rgba(0, 0, 0, 0.66),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.88);
+    0 10px 0 var(--bg-0),
+    0 24px 40px color-mix(in srgb, var(--bg-0) 66%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 30%, transparent),
+    inset 0 -2px 6px color-mix(in srgb, var(--bg-0) 88%, transparent);
   transition: box-shadow 200ms ease, border-color 200ms ease;
 }
 
@@ -186,11 +186,11 @@
   gap: 4px;
   border-radius: 20px;
   background:
-    radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.22), transparent 48%),
-    linear-gradient(180deg, #362626 0%, #1f1313 72%, #140a0a 100%);
+    radial-gradient(circle at 50% 6%, color-mix(in srgb, var(--text-1) 22%, transparent), transparent 48%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 72%, var(--bg-0) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    inset 0 -10px 16px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent),
+    inset 0 -10px 16px color-mix(in srgb, var(--bg-0) 60%, transparent);
   transition: transform 150ms ease, box-shadow 200ms ease, background 220ms ease;
 }
 
@@ -199,8 +199,8 @@
   font-size: 26px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #f5e8e8;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 16px rgba(161, 38, 38, 0.3);
+  color: var(--text-1);
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 0 16px color-mix(in srgb, var(--text-3) 30%, transparent);
 }
 
 .awakening-key__sub {
@@ -209,7 +209,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #c99b9b;
+  color: var(--text-2);
 }
 
 .awakening-key__cursor {
@@ -218,45 +218,45 @@
   inset-inline-end: 10px;
   font-size: 14px;
   line-height: 1;
-  color: #b38d8d;
+  color: var(--text-3);
   opacity: 0.8;
 }
 
 .awakening-key:hover .awakening-key__rim,
 .awakening-key:focus-visible .awakening-key__rim {
-  border-color: #b54d4d;
+  border-color: var(--err);
   box-shadow:
-    0 10px 0 #030202,
-    0 26px 44px rgba(0, 0, 0, 0.64),
-    0 0 40px rgba(161, 38, 38, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.88);
+    0 10px 0 var(--bg-0),
+    0 26px 44px color-mix(in srgb, var(--bg-0) 64%, transparent),
+    0 0 40px color-mix(in srgb, var(--text-3) 30%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 32%, transparent),
+    inset 0 -2px 6px color-mix(in srgb, var(--bg-0) 88%, transparent);
 }
 
 .awakening-key:hover .awakening-key__surface {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -10px 16px rgba(0, 0, 0, 0.56),
-    0 0 24px rgba(161, 38, 38, 0.18);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 24%, transparent),
+    inset 0 -10px 16px color-mix(in srgb, var(--bg-0) 56%, transparent),
+    0 0 24px color-mix(in srgb, var(--text-3) 18%, transparent);
 }
 
 .awakening-key:active {
   transform: translateY(6px);
   filter:
-    drop-shadow(0 14px 20px rgba(0, 0, 0, 0.6))
-    drop-shadow(0 0 20px rgba(161, 38, 38, 0.2));
+    drop-shadow(0 14px 20px color-mix(in srgb, var(--bg-0) 60%, transparent))
+    drop-shadow(0 0 20px color-mix(in srgb, var(--text-3) 20%, transparent));
 }
 
 .awakening-key:active .awakening-key__rim {
   box-shadow:
-    0 4px 0 #030202,
-    0 10px 18px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 3px rgba(0, 0, 0, 0.84);
+    0 4px 0 var(--bg-0),
+    0 10px 18px color-mix(in srgb, var(--bg-0) 56%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 30%, transparent),
+    inset 0 -1px 3px color-mix(in srgb, var(--bg-0) 84%, transparent);
 }
 
 .awakening-key:focus-visible {
-  outline: 2px solid #ffb3b3;
+  outline: 2px solid var(--text-2);
   outline-offset: 8px;
   border-radius: 28px;
 }
@@ -336,15 +336,15 @@
   width: 23px;
   height: 23px;
   border-radius: 5px;
-  border: 1px solid #414248;
-  background: linear-gradient(180deg, #292a30, #101114);
+  border: 1px solid var(--bg-2);
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
   box-shadow:
-    0 2px 0 #050607,
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 2px 0 var(--bg-0),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 18%, transparent);
   font-family: var(--mono);
   font-size: 10px;
   line-height: 1;
-  color: #f1eee8;
+  color: var(--text-1);
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
@@ -362,22 +362,22 @@
 
 .awakening-header:hover .awakening-header__key,
 .awakening-header:focus-visible .awakening-header__key {
-  border-color: color-mix(in srgb, var(--violet) 66%, #414248);
+  border-color: color-mix(in srgb, var(--violet) 66%, var(--bg-2));
   box-shadow:
-    0 2px 0 #050607,
-    0 0 18px rgba(161, 138, 203, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 2px 0 var(--bg-0),
+    0 0 18px color-mix(in srgb, var(--text-3) 22%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 22%, transparent);
 }
 
 .awakening-header:active .awakening-header__key {
   transform: translateY(2px);
   box-shadow:
-    0 0 0 #050607,
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 0 0 var(--bg-0),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent);
 }
 
 .awakening-header:focus-visible {
-  outline: 2px solid #e5c9ff;
+  outline: 2px solid var(--text-2);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -418,7 +418,7 @@
 }
 
 .awakening-menu:focus-visible {
-  outline: 2px solid #e5c9ff;
+  outline: 2px solid var(--text-2);
   outline-offset: 4px;
 }
 

@@ -15,6 +15,7 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { BUILD_ROUTES } from '@/lib/build/routes';
+import { R3Shell } from '../r3/R3Shell';
 
 const LivingMark = dynamic(() => import('./BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
@@ -125,8 +126,14 @@ export function DevWorkspaceShell({
   registryCount?: number;
 }) {
   const pathname = usePathname();
-  const { state } = useBuildWorkspace();
+  const { state, dispatch } = useBuildWorkspace();
   const facts = workspaceFacts(state, { registryCount });
+
+  const shellSurface = state.workspace.activeSurface;
+  const shellView = shellSurface === 'preview' || shellSurface === 'code' ? shellSurface : shellSurface === 'data' ? 'registry' : 'build';
+  function setShellView(view: 'build' | 'preview' | 'code' | 'registry') {
+    dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
+  }
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<UtilityKind>(null);
   /*
@@ -135,7 +142,16 @@ export function DevWorkspaceShell({
    * overlay, and the attribute is armed first so its effect runs the sequence.
    * The demo path never depends on a remembered session flag.
    */
-  const [bootNonce, setBootNonce] = useState(0);
+  /** The four Build surfaces, mirrored from DevWorkspaceHome so the shell row
+   stays in sync with the workspace's active surface without duplicating state. */
+const SHELL_VIEW_LABELS: Record<'build' | 'preview' | 'code' | 'registry', readonly [string, string]> = {
+  build: ['BUILD', 'بناء'],
+  preview: ['PREVIEW', 'معاينة'],
+  code: ['CODE', 'شفرة'],
+  registry: ['REGISTRY', 'السجل'],
+};
+
+const [bootNonce, setBootNonce] = useState(0);
   function replayArrival() {
     setBootNonce((value) => value + 1);
   }
@@ -255,6 +271,11 @@ export function DevWorkspaceShell({
   // shared particle mark rests there. Rendering both put a second animated mark
   // behind the constellation. The mark stays mounted (its own loop reports the
   // pause) rather than being removed, so nothing else in the shell changes shape.
+  /* VISUAL_R3: /build owns the two measured screens. It gets the fixed 100dvh
+     grid shell instead of the legacy scroll-and-clip stage; every other Build
+     route keeps its existing shell until its own phase is measured. */
+  if (pathname === '/build') return <R3Shell projects={projects} registryCount={registryCount}>{children}</R3Shell>;
+
   return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
@@ -262,10 +283,26 @@ export function DevWorkspaceShell({
         unchanged, so the existing layout rules that target `.dev-shell__top`
         and its children still apply to it. */}
     <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link>{applicationHub ? <nav className="dev-shell__trail" aria-label={copy('Workspace location', 'موقع مساحة العمل')}><span>KNOUX</span><span aria-hidden="true">/</span><span>ENGINEERING ENVIRONMENT</span><span aria-hidden="true">/</span><span>Apps</span><span aria-hidden="true">/</span><span className="dev-shell__trail-current">Application Hub</span></nav> : <span className="dev-mini-label">{surfaceLabel}</span>}{applicationHub ? <span className="dev-shell__status" role="status"><i aria-hidden="true" />{facts.environment} · {facts.runtime}</span> : null}<button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل') : copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">{copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}</span></button></header>
+    <nav className="dev-shell__views" role="navigation" aria-label={copy('Build surfaces', 'سطوح البناء')}>
+      {(['build', 'preview', 'code', 'registry'] as const).map((item) => {
+        const isActive = shellView === item;
+        return (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={isActive}
+            className={`dev-shell__view ${isActive ? 'dev-shell__view--active' : ''}`}
+            onClick={() => setShellView(item)}
+          >
+            {copy(SHELL_VIEW_LABELS[item][0], SHELL_VIEW_LABELS[item][1])}
+          </button>
+        );
+      })}
+    </nav>
     <div className="dev-shell__grid">
       {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>
-        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-sidebar__mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false"><defs><linearGradient id="knoux-rail-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#ddc9ff" /><stop offset="1" stopColor="#a855f7" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#knoux-rail-mark)" />)}</svg></span>KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
+        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-sidebar__mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false"><defs><linearGradient id="knoux-rail-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--text-1)" /><stop offset="0.55" stopColor="var(--text-2)" /><stop offset="1" stopColor="var(--brand)" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#knoux-rail-mark)" />)}</svg></span>KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
         <button type="button" className="dev-sidebar__action" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav ref={destinations} aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item, index) => <Link key={item.href} href={item.href} style={{ '--rail-index': index } as CSSProperties} className={`dev-nav-link ${isDestinationActive(pathname, item.href) ? 'dev-nav-link--active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{copy(item.label, item.ar)}</Link>)}</nav>
         <div className="dev-sidebar__projects"><div className="dev-mini-label">{copy('PROJECTS', 'المشاريع')} <button type="button" onClick={openLauncher} aria-label={copy('Add or open project', 'إضافة أو فتح مشروع')}>+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>

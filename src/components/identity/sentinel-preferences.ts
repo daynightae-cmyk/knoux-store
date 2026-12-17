@@ -19,11 +19,11 @@ export function subscribeSentinelQuiet(callback: () => void) {
   return () => { window.removeEventListener(SENTINEL_PREFERENCES_EVENT, callback); window.removeEventListener('storage', callback); };
 }
 
-let sessionLanguage: GuideLanguage = 'en';
+let sessionLanguage: GuideLanguage = 'ar';
 export function readSentinelLanguage(): GuideLanguage {
   // Normalising on read means a value written by an older build, or a full BCP 47
   // tag such as `ur-PK`, resolves to a real supported language instead of being
-  // silently dropped back to English.
+  // silently dropped back to the session default.
   try { const stored=localStorage.getItem('knoux.sentinel.language');return stored===null?sessionLanguage:normalizeGuideLanguage(stored,sessionLanguage); } catch { return sessionLanguage; }
 }
 export function saveSentinelLanguage(language: GuideLanguage) {
@@ -42,10 +42,10 @@ export function readSentinelOptions(): SentinelOptions {
   } catch { return options; }
 }
 export function sentinelPreferenceSnapshot() { return JSON.stringify({ ...readSentinelOptions(), quiet: isSentinelQuiet(), language: readSentinelLanguage() }); }
-export const sentinelServerSnapshot = () => JSON.stringify({ ...DEFAULT_SENTINEL_OPTIONS, quiet: false, language: 'en' });
+export const sentinelServerSnapshot = () => JSON.stringify({ ...DEFAULT_SENTINEL_OPTIONS, quiet: false, language: 'ar' });
 export function setSentinelOptions(next: Partial<SentinelOptions>) {
   options = { ...readSentinelOptions(), ...next };
   try { localStorage.setItem('knoux.sentinel.options',JSON.stringify(options)); } catch { /* Session fallback. */ }
   window.dispatchEvent(new Event(SENTINEL_PREFERENCES_EVENT));
 }
-export function resetSentinelPreferences() { setSentinelOptions(DEFAULT_SENTINEL_OPTIONS); setSentinelQuiet(false); saveSentinelLanguage('en'); }
+export function resetSentinelPreferences() { setSentinelOptions(DEFAULT_SENTINEL_OPTIONS); setSentinelQuiet(false); saveSentinelLanguage('ar'); }

@@ -1,0 +1,19 @@
+{
+  "screen": "studio",
+  "basis": "VISUAL_R3 §2.1 V-REF-01 grid, 1672x941, RTL composition",
+  "referenceFile": "references/build V3/Neon KNOUX App Generation Dashboard-3.png",
+  "referenceAvailability": "Exact owner-named V-REF-01 (engine-image-00c1ac90…) is NOT present in this repository, so SSIM against the required reference is Unverified. The file named here is ID 32 of references/build V3/KNOUX_BUILD_V3_REFERENCE_INDEX.md, the index's declared primary for the Preview surface; it is used for an informational SSIM only. It is an English/LTR, left-rail generation dashboard (phone mockup + code console), i.e. a different design system from the RTL/right-rail §2.1 target, so its SSIM is a structural-mismatch reading, not a parity verdict. Region geometry below is taken from the written §2.1 grid, not from invented pixel reads.",
+  "canvas": { "w": 1672, "h": 941 },
+  "regions": {
+    "header": { "x": 0, "y": 0, "w": 1672, "h": 56 },
+    "sidebar": { "x": 1424, "y": 56, "w": 248, "h": 857 },
+    "footer": { "x": 0, "y": 913, "w": 1672, "h": 28 },
+    "project-preview": { "x": 528, "y": 56, "w": 896, "h": 667 },
+    "studio-tools": { "x": 20, "y": 56, "w": 492, "h": 667 },
+    "model-runtime": { "x": 20, "y": 66, "w": 492, "h": 64 },
+    "prompt-composer": { "x": 20, "y": 560, "w": 492, "h": 150 },
+    "generated-files": { "x": 20, "y": 210, "w": 492, "h": 280 },
+    "neon-tube-rail": { "x": 20, "y": 723, "w": 1404, "h": 190 },
+    "content": { "x": 20, "y": 56, "w": 1404, "h": 857 }
+  }
+}

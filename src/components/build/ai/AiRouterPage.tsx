@@ -657,14 +657,14 @@ export function AiRouterPage({
                     <path
                       d="M0 96 C 40 96 44 44 78 44 C 110 44 112 88 142 88 C 176 88 180 24 214 24 C 248 24 252 78 284 78 C 320 78 326 34 360 34 C 380 34 388 56 400 62"
                       fill="none"
-                      stroke="#c084fc"
+                      stroke="var(--brand)"
                       strokeWidth="1.4"
                       opacity=".7"
                     />
                     <path
                       d="M0 104 C 46 104 52 70 92 70 C 132 70 138 96 176 96 C 214 96 222 48 258 48 C 296 48 302 88 340 88 C 366 88 382 70 400 76"
                       fill="none"
-                      stroke="#a855f7"
+                      stroke="var(--brand)"
                       strokeWidth="1"
                       opacity=".45"
                     />

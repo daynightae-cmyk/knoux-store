@@ -82,3 +82,43 @@ Every screen-specific prompt must repeat these seven rules in its own acceptance
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+## VISUAL_R3 — permanent constitution (owner instruction, 2026-12-16)
+
+This section supersedes the rejected VISUAL_R2 visual PASS claims for the two
+primary screens: Project Hub and Build Studio / Preview on `/build`.
+
+- **C1 — Zero scroll, zero silent clipping.** No page, section or major panel
+  scrolls. Distribute with `grid`, `fr`, `clamp()` and container queries. Under
+  pressure: 3→2→1 columns, reduced padding, tabs/rail/drawer for secondary
+  surfaces, and pagination for lists. Never delete a primary element and never
+  shrink text below 12px. `overflow:hidden` is never used to hide live content.
+- **C2 — Violet/gold edge smoke on every page and section.** Implemented by
+  `src/components/build/r3/EdgeSmoke.tsx`: pre-composed static gradients, one
+  static turbulence grain at ≤12% opacity, `contain:paint`, `pointer-events:none`,
+  optional 24–40s transform/opacity drift, fully stopped under reduced motion.
+  Panels use a 1px brand border, 24px/80px brand shadows and a 10% inset text
+  highlight; the primary panel adds a 30% gold touch.
+- **C3 — Reference composition ≥98% (composition, not pixels).** Each screen has
+  a region map in `qa/visual-parity/region-maps/`. Every live region carries
+  `data-region`. Score = mean IoU of matching regions; SSIM is measured on a
+  418×235 blurred copy. Missing reference bitmaps are reported Unverified —
+  never silently substituted or scored as a PASS.
+- **C4 — Data truth.** All numbers and names in references are decorative. The
+  live UI reads the adapter, Git, activity, receipts and registries. Zero states
+  are shown honestly; no invented file, stage, sha, progress or success.
+- **C5 — Sigil Warp between surfaces.** Header, sidebar, footer and background
+  remain mounted; only the content region changes. Exit 120ms fade+98%, enter
+  160ms 102%→100%, one violet→gold light path in the reading direction, 220–
+  320ms total when warm. A real load keeps a panel-sized skeleton with a small
+  label beside the Sigil. The "SECTION N / KNOuX" box is removed. Reduced motion
+  is a 120ms fade only.
+- **C6 — The seven owner laws above remain in force.** Visible shared sidebar,
+  ≥16px panel gaps, cosmic canvas, reference as foreground guidance only,
+  visible edge glow, full-viewport evidence, reference facts are not truth.
+- **C7 — No claim without measurement.** Every claim is `Verified` (measurement
+  file attached) or `Unverified`. `PASS` means an empty violations list from
+  `qa/visual-parity/audit-r3.mjs` on both screens at all eight sizes.
+
+**Instrument.** `node qa/visual-parity/audit-r3.mjs <outDir>` writes screenshots
+and `_results.json`; exit 0 is the only permitted visual PASS. The R2 report's
+PASS for these two screens is void.

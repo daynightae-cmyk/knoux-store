@@ -6,6 +6,7 @@ import { modelPriceLabel, providerState, searchModels } from '@/lib/build/model-
 import styles from './generator.module.css';
 import { providerMark } from '../providers/provider-marks';
 import { cueAtmosphere } from '../dev/living-atmosphere';
+import { AnchoredPopover } from './AnchoredPopover';
 
 /**
  * ComposerModelPicker — OpenCode-style model selector embedded in the composer.
@@ -39,14 +40,11 @@ export function ComposerModelPicker({
   error,
 }: Props) {
   const [open, setOpen] = useState(false);
-  const [placement, setPlacement] = useState<'top' | 'bottom'>('top');
-  const [room, setRoom] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [providerFilter, setProviderFilter] = useState('');
   const [active, setActive] = useState(0);
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const root = useRef<HTMLDivElement>(null);
   const id = useId();
 
   const eligible = (model: NormalizedModel) =>
@@ -71,13 +69,7 @@ export function ComposerModelPicker({
   const close = () => { setOpen(false); trigger.current?.focus(); };
 
   useEffect(() => {
-    if (!open) return;
-    input.current?.focus();
-    const dismiss = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
+    if (open) input.current?.focus();
   }, [open]);
 
   const key = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -103,31 +95,10 @@ export function ComposerModelPicker({
     close();
   };
 
-  /**
-   * The picker is used in two very different places: at the bottom of the
-   * composer (where opening upwards is right) and at the top of the
-   * intelligence strip (where upwards renders off-screen). Pick the side with
-   * more room each time it opens instead of hard-coding one.
-   */
-  const toggle = () => {
-    if (!open) {
-      const rect = trigger.current?.getBoundingClientRect();
-      if (rect) {
-        const next = window.innerHeight - rect.bottom > rect.top ? 'bottom' : 'top';
-        setPlacement(next);
-        // Cap the sheet to the room actually left on the chosen side. A 70dvh
-        // sheet opened upwards on a 320x800 phone started 34px above the
-        // viewport; the cap is the smaller of the design ceiling and that room.
-        const available = (next === 'bottom' ? window.innerHeight - rect.bottom : rect.top) - 16;
-        const factor = window.matchMedia('(max-width: 640px)').matches ? 0.7 : 0.72;
-        setRoom(Math.max(180, Math.min(620, Math.floor(window.innerHeight * factor), Math.floor(available))));
-      }
-    }
-    setOpen((value) => !value);
-  };
+  const toggle = () => setOpen((value) => !value);
 
   return (
-    <div ref={root} className={styles.composerPicker} data-placement={placement}>
+    <div className={styles.composerPicker}>
       <button
         ref={trigger}
         type="button"
@@ -148,8 +119,15 @@ export function ComposerModelPicker({
       {loading && <p className={styles.note}>Reading canonical model metadata…</p>}
       {error && !loading && <p className={styles.note}>{error}</p>}
 
-      {open ? (
-        <div className={styles.composerPickerPopover} id={`${id}-popover`} role="dialog" aria-label="Choose model" style={room ? { maxHeight: room } : undefined}>
+      <AnchoredPopover
+          open={open}
+          getAnchor={() => trigger.current}
+          onClose={close}
+          id={`${id}-popover`}
+          label="Choose model"
+          className={styles.composerPickerPopover}
+          preferredWidth={560}
+        >
           <div className={styles.composerPickerSection}>
             <button
               type="button"
@@ -289,8 +267,7 @@ export function ComposerModelPicker({
           <button type="button" className={styles.textButton} onClick={close}>
             Close model picker
           </button>
-        </div>
-      ) : null}
+      </AnchoredPopover>
     </div>
   );
 }

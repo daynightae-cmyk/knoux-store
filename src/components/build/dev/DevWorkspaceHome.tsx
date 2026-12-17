@@ -20,6 +20,7 @@ import { ModelControlsPanel } from '../generator/ModelControlsPanel';
 import { SplitView } from '../generator/SplitView';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
 import { GenerationMonitor, GenerationLifecycleRail, generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
+import type { DashboardActivity } from './BuildDashboard';
 import { IntelligenceStrip } from '../generator/IntelligenceStrip';
 import { PreviewGuideDialog, usePreviewGuide } from '../generator/PreviewOnboarding';
 import previewStyles from '../generator/preview-workspace.module.css';
@@ -30,6 +31,7 @@ import { KNOUX_BUILD_MODES, KNOUX_MODE_LABELS, KNOUX_MODE_DESCRIPTIONS, PRO_ROLE
 import { QUICK_INTENTS } from './quick-intents';
 import { ExecutionModeControl } from '../workspace/ExecutionModeControl';
 import { PREFERENCES_KEY } from '@/lib/build/preferences';
+import { BuildStudio } from '../r3/BuildStudio';
 import { BuildDashboard, type DashboardPlatform, type DashboardStage, type DashboardTarget, type DashboardTemplate, type DashboardTone } from './BuildDashboard';
 import { currentWorkspaceVerificationChecks } from './verification-results';
 import dashStyles from './build-dashboard.module.css';
@@ -291,10 +293,124 @@ export async function generateProProposal({ request, requirement, intent, contex
   }
 }
 
+/* ========================================================================
+   Build Studio panels — Source / Console / Artifacts / Logs.
+   Each panel renders real workspace state; nothing is fabricated.
+   ======================================================================== */
+
+function relativeTime(iso: string): string {
+  const then = Date.parse(iso);
+  if (!Number.isFinite(then)) return 'TIME UNKNOWN';
+  const seconds = Math.max(0, Math.round((Date.now() - then) / 1000));
+  if (seconds < 60) return `${seconds}s ago`;
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+}
+
+function ConsolePanel({ t, streamText, characters, selection }: {
+  t: (english: string, arabic: string) => string;
+  streamText: string;
+  characters: number;
+  selection: { providerId?: string | null; modelId?: string | null; reasons?: string[] } | null;
+}) {
+  const hasOutput = streamText.trim().length > 0 || characters > 0;
+  return (
+    <section className={previewStyles.studioPanel} aria-label={t('Console output', 'مخرجات وحدة التحكم')}>
+      <div className={previewStyles.panelBody}>
+        {hasOutput ? (
+          <div className={previewStyles.consoleOutput}>
+            <pre aria-live="polite">{streamText || 'No provider stream received yet. Start a plan to see output here.'}</pre>
+            {characters > 0 && <span className={previewStyles.consoleMeta}>{characters.toLocaleString()} characters received · routed to {selection?.providerId ?? '—'} / {selection?.modelId ?? '—'}</span>}
+          </div>
+        ) : (
+          <div className={previewStyles.consoleEmpty}>
+            <span aria-hidden="true">▧</span>
+            <p>Console output appears here during planning.</p>
+            <p className={previewStyles.consoleHint}>Provider stream, plan characters and routing evidence are captured live.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function ArtifactsPanel({ t, plan, onReview }: { t: (english: string, arabic: string) => string; plan: EngineeringPlan | null; onReview: () => void }) {
+  const visibleSections = plan ? PLAN_SECTIONS.filter((section) => plan[section].length) : [];
+  const generatedProject = plan?.generatedProject;
+  return (
+    <section className={previewStyles.studioPanel} aria-label={t('Plan artifacts', 'مقتطفات الخطة')}>
+      <div className={previewStyles.panelBody}>
+        {plan ? (
+          <div className={previewStyles.artifactsContent}>
+            <p className={previewStyles.artifactsSummary}>{visibleSections.length} validated sections · {visibleSections.slice(0, 3).map((s) => `${s.replaceAll('_', ' ')} (${plan[s].length} items)`).join(' · ')}</p>
+            {generatedProject ? (
+              <div className={previewStyles.artifactsProject}>
+                <strong>Untitled project</strong>
+                <p>{generatedProject.files.length} proposed files · {generatedProject.files.reduce((sum, file) => sum + new TextEncoder().encode(file.content).byteLength, 0)} bytes</p>
+                {generatedProject.files.slice(0, 8).map((file) => (
+                  <div key={file.path} className={previewStyles.artifactsFile}>
+                    <span>{file.path}</span>
+                    <span className={previewStyles.artifactsFileSize}>{new TextEncoder().encode(file.content).byteLength} bytes</span>
+                  </div>
+                ))}
+                {(generatedProject.files.length ?? 0) > 8 && <span className={previewStyles.artifactsMore}>+ {generatedProject.files.length - 8} more files</span>}
+              </div>
+            ) : null}
+            <button type="button" className={previewStyles.artifactsReview} onClick={onReview}>
+              {t('Review full plan', 'راجع الخطة الكاملة')}
+            </button>
+          </div>
+        ) : (
+          <div className={previewStyles.artifactsEmpty}>
+            <span aria-hidden="true">⌘</span>
+            <p>No engineering proposal has been generated yet.</p>
+            <p className={previewStyles.artifactsHint}>Use the composer below to generate a plan, then its artifacts appear here.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function LogsPanel({ t, activity }: { t: (english: string, arabic: string) => string; activity: readonly DashboardActivity[] }) {
+  return (
+    <section className={previewStyles.studioPanel} aria-label={t('Activity log', 'سجل الأنشطة')}>
+      <div className={previewStyles.panelBody}>
+        {activity.length ? (
+          <ul className={previewStyles.logsList}>
+            {activity.slice(0, 20).map((entry) => (
+              <li key={entry.id} className={previewStyles.logItem}>
+                <span className={previewStyles.logTime}>{relativeTime(entry.at)}</span>
+                <span className={previewStyles.logMessage}>{entry.message}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className={previewStyles.logsEmpty}>
+            <span aria-hidden="true">▫</span>
+            <p>No activity has been recorded in this session.</p>
+            <p className={previewStyles.logsHint}>Events appear only after a real workspace read, route or request.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function DevWorkspaceHome({ registryCount, templates = [] }: { registryCount?: number; templates?: readonly DashboardTemplate[] }) {
   const { state, dispatch } = useBuildWorkspace();
   const [draftOverride, setDraftOverride] = useState<string | null>(null);
   const [launcherOpen, setLauncherOpen] = useState(false);
+  // The R3 shell's "New build" button is docked in the sidebar, so it opens
+  // this same real launcher through one explicit event.
+  useEffect(() => {
+    const onOpen = () => setLauncherOpen(true);
+    window.addEventListener('knoux:r3-launcher', onOpen);
+    return () => window.removeEventListener('knoux:r3-launcher', onOpen);
+  }, []);
   const surface = state.workspace.activeSurface;
   const view = surface === 'preview' || surface === 'code' ? surface : surface === 'data' ? 'registry' : 'build';
   const setView = (view: 'build' | 'preview' | 'code' | 'registry') => dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
@@ -360,8 +476,9 @@ const facts = workspaceFacts(state, { registryCount });
   const [showSplitView, setShowSplitView] = useState(false);
   const [expandedPreview, setExpandedPreview] = useState(false);
   const [previewWidth, setPreviewWidth] = useState(45);
-  const [compactPanel, setCompactPanel] = useState<'preview' | 'generation'>('preview');
-  const [workspaceTool, setWorkspaceTool] = useState<'generation' | 'source'>('generation');
+  const [_compactPanel, _setCompactPanel] = useState<'preview' | 'generation'>('preview');
+  const [_workspaceTool, _setWorkspaceTool] = useState<'generation' | 'source'>('generation');
+  const [studioPanel, setStudioPanel] = useState<'source' | 'console' | 'artifacts' | 'logs'>('source');
 
   const handleModelSelect = (model: NormalizedModel) => {
     dispatch({ type: 'ai/routing-mode', mode: 'manual' });
@@ -502,22 +619,29 @@ const facts = workspaceFacts(state, { registryCount });
     }
   }
 
+  const hubProjects = [
+    ...(state.project && (!state.projectRef || !state.recentProjects.some((project) => project.path === state.projectRef))
+      ? [{ name: state.project.name, path: state.projectRef ?? '', current: true }]
+      : []),
+    ...state.recentProjects.map((project) => ({ ...project, current: project.path === state.projectRef })),
+  ];
+function openHubProject(path: string | null) {
+    if (path) {
+      const project = state.recentProjects.find((item) => item.path === path);
+      if (!project) return;
+      dispatch({ type: 'project/activate', name: project.name, path: project.path });
+      dispatch({ type: 'activity/record', message: `Project opened in Build Studio: ${project.name}` });
+    }
+    setView('preview');
+  }
+
   return <>
     <section id="build-workspace" tabIndex={-1} className={`dev-observatory dev-observatory--${view} ${previewStyles.observatory}`} aria-label={translate('Build workspace', 'مساحة عمل البناء')} data-stage={stage}>
-      {/*
-        The workspace header is the reusable one, not a private one. The mode
-        controls go into its slot, so the identity, the modes and the measured
-        facts share one instrument bar and no surface has to restate them.
-      */}
-      <BuildWorkspaceHeader intentSummary={state.intent ? summariseIntent(state.intent) : null}>
-        <div className="dev-stage-views" role="group" aria-label={translate('Workspace view', 'عرض مساحة العمل')}>
-          {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-pressed={view === item} onClick={() => setView(item)}>{translate(VIEW_LABELS[item][0], VIEW_LABELS[item][1])}</button>)}
-        </div>
-      </BuildWorkspaceHeader>
-      <details className="dev-context-rail"><summary><span>{state.project?.name ?? 'Project not connected'}</span><span>{state.git?.branch ?? 'No branch'}</span><span>{state.engineering.host?.name ?? 'Host unmeasured'}</span><span>{KNOUX_MODE_LABELS[state.ai.buildMode]}</span><span>{selection?.modelId ?? state.ai.modelId ?? 'Model per request'}</span><span>{state.ai.routingMode.toUpperCase()}</span><b>Context ↓</b></summary><dl className="dev-home-context"><div><dt>PROJECT / WORKTREE</dt><dd>{state.project?.root ?? 'NOT CONNECTED'}</dd></div><div><dt>HOST</dt><dd>{state.engineering.host?.kind ?? facts.environment}</dd></div><div><dt>PROVIDER</dt><dd>{facts.provider}</dd></div><div><dt>AGENT / TOOLS</dt><dd>Logical planning profile · provider planning only</dd></div></dl></details>
-      {view === 'build' ? <div className="dev-universe">
-        <div className="dev-universe__orbit" aria-hidden="true" />
-        <div className={dashStyles.stage}>
+      {/* VISUAL_R3: the shell owns the single 56px header and the single tab
+          source. The old bo-head fact strip, context rail and dev-universe
+          setup column are not rendered here; their controls live in the
+          Studio's dedicated panels and the header's Details popover. */}
+      {view === 'build' ? <div className={dashStyles.stage}>
         <BuildDashboard
           templates={templates}
           journey={dashboardJourney}
@@ -527,113 +651,34 @@ const facts = workspaceFacts(state, { registryCount });
           activity={state.activity}
           facts={dashboardFacts}
           intents={assistantIntents}
+          projects={hubProjects}
           assistant={assistantComposer}
           onOpenLauncher={() => setLauncherOpen(true)}
+          onOpenProject={openHubProject}
           onQuickIntent={(text) => { setDraftOverride(text); input.current?.focus(); }}
           disabled={planning}
         />
-        <section className={dashStyles.setup} aria-label={translate('Build configuration and evidence', 'إعدادات البناء والأدلة')}>
-          <div className="dev-knoux-modes" role="group" aria-label="KNOUX build mode">
-            {KNOUX_BUILD_MODES.map((mode) => <button key={mode} type="button" className="dev-knoux-mode" data-mode={mode} aria-pressed={state.ai.buildMode === mode} disabled={planning} onClick={() => dispatch({ type: 'ai/build-mode', buildMode: mode })}><span className="dev-knoux-mode__name">{KNOUX_MODE_LABELS[mode]}</span><span className="dev-knoux-mode__desc">{KNOUX_MODE_DESCRIPTIONS[mode]}</span>{mode === 'PRO' ? <span className="dev-knoux-mode__roles" aria-hidden="true">{PRO_ROLES.join(' · ')}</span> : null}</button>)}
-          </div>
-          <ExecutionModeControl
-            mode={state.ai.executionMode}
-            providers={state.ai.providers}
-            providerId={state.ai.providerId}
-            defaultAgentId={state.ai.defaultAgentId}
-            disabled={planning}
-            onMode={(mode) => {
-              const next = { ...state.preferences, executionMode: mode };
-              dispatch({ type: 'ai/execution-mode', mode });
-              dispatch({ type: 'preferences/set', preferences: next });
-              try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next)); } catch { /* storage optional */ }
-            }}
-            onDefaultAgent={(agentId) => {
-              const next = { ...state.preferences, defaultAgentId: agentId };
-              dispatch({ type: 'ai/default-agent', agentId });
-              if (agentId) dispatch({ type: 'ai/selection', providerId: agentId, modelId: null });
-              dispatch({ type: 'preferences/set', preferences: next });
-              try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next)); } catch { /* storage optional */ }
-            }}
-          />
-          <GenerationProfileRail value={state.ai.generationProfile} onChange={(profile) => dispatch({ type: 'ai/profile', profile })} model={chosenModel} disabled={planning} />
-          <ModelControlsPanel model={chosenModel} profile={state.ai.generationProfile} disabled={planning} />
-          <div className="dev-card-grid dev-card-grid--intents" role="group" aria-label="Intent suggestions">{QUICK_INTENTS.slice(0, 4).map((item) => <button type="button" key={item.label} className="dev-card dev-card--interactive dev-quick-card" onClick={() => { setDraftOverride(item.prompt); input.current?.focus(); }}><span className="dev-quick-card__icon"><IntentIcon label={item.label} /></span><span className="dev-quick-card__text"><span className="dev-quick-card__label">{item.label}</span><span className="dev-quick-card__desc">{item.prompt}…</span></span><span className="dev-quick-card__arrow" aria-hidden="true">→</span></button>)}</div>
-          <GenerationLifecycleRail state={state} session={engineering} />
-          <p className="dev-compiler-note" aria-live="off">{stage}{planning ? ` · ${characters.toLocaleString()} characters received` : ''} · {selection ? `${selection.providerId} / ${selection.modelId}` : 'Canonical runtime · planning only'} · {KNOUX_MODE_LABELS[state.ai.buildMode]}</p>
-          {engineering.proRuns?.length ? <div className="dev-pro-ledger" aria-label="KNOUX PRO role evidence"><p className="dev-mini-label">KNOUX PRO · MEASURED ROLE PASSES</p><ol>{engineering.proRuns.map((run) => <li key={run.role} data-status={run.status}><span className="dev-pro-ledger__role">{run.role}</span><span className="dev-pro-ledger__state">{run.status}</span><span className="dev-pro-ledger__runtime">{run.providerId ? `${run.providerId} / ${run.modelId}` : 'UNRESOLVED'}</span><span className="dev-pro-ledger__measure">{run.latencyMs != null ? `${run.latencyMs} ms` : 'latency UNKNOWN'} · in {run.usage?.inputTokens ?? 'UNKNOWN'} / out {run.usage?.outputTokens ?? 'UNKNOWN'}</span>{run.error ? <span className="dev-pro-ledger__error" role="status">{run.error}</span> : null}</li>)}</ol></div> : null}
-          {requested ? <div className={styles.runtimeReading} aria-label="Requested and actual intelligence"><p>Requested: {requested.mode.toUpperCase()} · {requested.profile} · {requested.providerId ? `${requested.providerId} / ${requested.modelId}` : 'RouterV2 eligible selection'}</p><p>Routed endpoint: {selection ? `${selection.providerId} / ${selection.modelId}` : 'UNRESOLVED'}</p><p>Actual: {measurement?.actualProviderId ?? 'UNKNOWN'} / {measurement?.actualModelId ?? 'UNKNOWN'} · latency {measurement?.latencyMs ?? 'UNKNOWN'} ms · TTFT {measurement?.ttftMs ?? 'UNKNOWN'} ms</p>{measurement?.controlsUsed ? <p>Applied controls: output {measurement.controlsUsed.maxOutputTokens ?? 'provider default'} · temperature {measurement.controlsUsed.temperature ?? 'provider default'}</p> : null}{selection?.reasons.length ? <details><summary>Routing and fallback evidence</summary><ul>{selection.reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul></details> : null}</div> : null}
-          {streamText && !plan ? <details className={styles.streamEvidence}><summary>Provider text received · {characters.toLocaleString()} characters · unvalidated</summary><pre aria-live="off">{streamText}</pre></details> : null}
-          <div className="dev-intent-reading" role="status">{state.intent ? summariseIntent(state.intent) : 'Describe your next system to compile its intent.'}</div>
-        </section>
-        <div className="dev-universe__caption"><span>PROJECT CONSTELLATION</span><button type="button" onClick={() => setView('registry')}>{facts.registryCount === null ? 'EXPLORE THE REGISTRY ↗' : `EXPLORE ${facts.registryCount} PRODUCTS ↗`}</button></div>
-        </div>
-        {launcherOpen ? <Launcher onClose={() => setLauncherOpen(false)} /> : null}
       </div> : view === 'preview' ? (
-        <div className={previewStyles.workspace} data-engineering-workspace data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
-          <header className={previewStyles.workspaceHeading}>
-            <div><span>KNOuX BUILD</span><h1>{translate('Project preview', 'معاينة المشروع')}</h1></div>
-            <div className={previewStyles.desktopControls}>
-              <button type="button" className={`bo-chip ${previewStyles.guideButton}`} data-invite={previewGuide.invite ? 'true' : undefined} onClick={() => previewGuide.open(previewGuide.invite ? 'tour' : 'guide')} aria-haspopup="dialog">
-                <span aria-hidden="true" className={previewStyles.guideGlyph}>?</span>
-                {previewGuide.invite ? translate('Take the tour', 'ابدأ الجولة') : translate('Guide', 'الدليل')}
-              </button>
-              {!expandedPreview && <label className={previewStyles.resizeControl}>
-                <span>{translate('Preview width', 'عرض المعاينة')} <output>{previewWidth}%</output></span>
-                <input type="range" min={36} max={64} value={previewWidth} onChange={(event) => setPreviewWidth(event.currentTarget.valueAsNumber)} aria-label={translate('Preview width', 'عرض المعاينة')} aria-valuetext={`${previewWidth}%`} />
-              </label>}
-              <button type="button" className="bo-chip" aria-pressed={expandedPreview} onClick={() => setExpandedPreview((expanded) => !expanded)}>
-                {expandedPreview ? translate('Show generation panel', 'إظهار لوحة التوليد') : translate('Expand preview', 'توسيع المعاينة')}
-              </button>
-            </div>
-          </header>
-          <div className={previewStyles.compactControls} role="group" aria-label={translate('Compact workspace panel', 'لوحة مساحة العمل المدمجة')}>
-            <button type="button" className="bo-chip" aria-pressed={compactPanel === 'preview'} onClick={() => setCompactPanel('preview')}>{translate('Preview', 'المعاينة')}</button>
-            <button type="button" className="bo-chip" aria-pressed={compactPanel === 'generation'} onClick={() => setCompactPanel('generation')}>{translate('Workbench', 'ورشة العمل')}</button>
-            <button type="button" className="bo-chip" data-invite={previewGuide.invite ? 'true' : undefined} onClick={() => previewGuide.open(previewGuide.invite ? 'tour' : 'guide')} aria-label={translate(previewGuide.invite ? 'Take the guided tour' : 'Open the workspace guide', previewGuide.invite ? 'ابدأ الجولة الموجّهة' : 'افتح دليل مساحة العمل')}><span aria-hidden="true">?</span></button>
-          </div>
-          <div className={previewStyles.layout} data-expanded={expandedPreview} data-compact-panel={compactPanel} style={{ '--preview-share': `${previewWidth}fr`, '--generation-share': `${100 - previewWidth}fr` } as CSSProperties}>
-            <section className={previewStyles.preview} aria-label={translate('Preview workspace', 'مساحة معاينة المشروع')}><Preview cinematic workspace /></section>
-            <div className={previewStyles.rightColumn}>
-              <IntelligenceStrip
-                models={intelligence.models}
-                providers={intelligence.providers}
-                loading={intelligence.loading}
-                error={intelligence.error}
-                onModelSelect={handleModelSelect}
-                onSetAuto={handleSetAuto}
-              />
-              <div className={previewStyles.workbench}>
-                <div className={previewStyles.workbenchControls} role="group" aria-label={translate('Workbench panel', 'لوحة ورشة العمل')}>
-                  <button type="button" className="bo-chip" aria-pressed={workspaceTool === 'generation'} onClick={() => setWorkspaceTool('generation')}><span className={previewStyles.tabGlyph} aria-hidden="true">⚙</span>{translate('Generation', 'التوليد')}</button>
-                  <button type="button" className="bo-chip" aria-pressed={workspaceTool === 'source'} onClick={() => setWorkspaceTool('source')}><span className={previewStyles.tabGlyph} aria-hidden="true">{'{ }'}</span>{translate('Source files', 'ملفات المصدر')}</button>
-                </div>
-                <div hidden={workspaceTool !== 'generation'}>
-                  <GenerationMonitor modelPicker={modelPicker} draft={draft} onDraft={setDraftOverride} onCompile={(event) => void compile(event)} planning={planning} engineering={engineering} onCancel={cancelPlanning} onReview={reviewFromPreview} onFollowUp={(event, text, previousPlan) => void compile(event, { text, previousPlan })} />
-                </div>
-                {workspaceTool === 'source' ? <Code /> : null}
-              </div>
-            </div>
-          </div>
-          <GenerationLifecycleRail state={state} session={engineering} />
-          <PreviewGuideDialog mode={previewGuide.mode} open={previewGuide.open} close={previewGuide.close} />
-        </div>
+        <BuildStudio
+          draft={draft}
+          onDraft={setDraftOverride}
+          onSubmit={(event) => void compile(event)}
+          onCancel={cancelPlanning}
+          planning={planning}
+          plan={plan}
+          streamText={streamText}
+          characters={characters}
+          templates={templates.map((item) => ({ name: item.name, slug: item.slug }))}
+        />
       ) : view === 'code' ? <div className={previewStyles.workspace}><header className={previewStyles.workspaceHeading}><div><span>BUILD / CHECKOUT</span><h1>Code Constellation</h1><p>Inspect the real source and file metadata for this checkout.</p></div></header><Code /></div>
         : <div className="dev-stage-surface"><h1 className="dev-surface-title">Product constellation</h1><Registry /></div>}
       {planError && view === 'build' ? <p className="dev-plan-error" role="alert">{planError} <Link href="/build/providers">Inspect providers ↗</Link></p> : null}
       {view === 'build' && !plan && draftPlan && Object.keys(draftPlan).length ? <PlanSystemMap plan={draftPlan} draft /> : null}
-      {plan && view === 'build' ? <>
-          <section ref={planPanel} tabIndex={-1} className="dev-engineering-plan" aria-label="Engineering plan">
-            <header><div><span className="dev-mini-label">ENGINEERING ARTIFACT / PROPOSAL</span><h2>From intent to architecture.</h2></div><div style={{display:'flex',gap:'12px',flexWrap:'wrap',alignItems:'center'}}><button type="button" className="dev-neon-btn dev-neon-btn--ghost" onClick={() => setStage('REVIEWING')}>Review plan</button><button type="button" className="dev-neon-btn dev-neon-btn--primary" onClick={() => setShowSplitView(true)}><span aria-hidden="true">▦</span> Open Preview & Code</button></div></header>
-            <dl className="dev-plan-context"><div><dt>Agent</dt><dd>{requested?.buildMode === 'PRO' ? 'KNOUX PRO · Architect → Coder → UI Designer → Debugger → Reviewer' : 'KNOuX Architect · logical planning profile'} · {KNOUX_MODE_LABELS[requested?.buildMode ?? state.ai.buildMode]}</dd></div><div><dt>Runtime / profile</dt><dd>{selection?.providerId} / {selection?.modelId} · {requested?.profile}</dd></div><div><dt>Worktree</dt><dd>{state.engineering.context?.worktree ?? 'No worktree connected'}</dd></div><div><dt>Measurements</dt><dd>{measurement?.latencyMs ?? 'UNKNOWN'} ms · input {measurement?.usage?.inputTokens ?? 'UNKNOWN'} / output {measurement?.usage?.outputTokens ?? 'UNKNOWN'} tokens · cost {measurement?.estimatedCost?.amount != null ? `${measurement.estimatedCost.basis} ${measurement.estimatedCost.amount} ${measurement.estimatedCost.currency}` : 'UNKNOWN'}</dd></div></dl>
-            <p className={styles.note}>Session-only proposal: retained while navigating Build; a new request or page reload clears it. No plan is stored on the server.</p>
-            <PlanSystemMap plan={plan} />
-            <nav className="dev-plan-index" aria-label="Plan architecture">{PLAN_SECTIONS.map((section, index) => <a key={section} href={`#plan-${index}`} onClick={() => { const detail = document.getElementById(`plan-${index}`); if (detail instanceof HTMLDetailsElement) detail.open = true; }}>{section.replaceAll('_', ' ')}</a>)}</nav>
-            <div className="dev-plan-sections">{PLAN_SECTIONS.map((section, index) => <details id={`plan-${index}`} key={section} open={index < 3}><summary><span>{String(index + 1).padStart(2, '0')}</span><h3>{section.replaceAll('_', ' ')}</h3><span>{plan[section].length} items</span></summary><ul>{plan[section].map((line, i) => <li key={i}>{line}</li>)}</ul></details>)}</div>
-            {stage === 'REVIEWING' || stage === 'EXECUTOR_NOT_CONNECTED' ? <aside className="dev-plan-review" aria-label="Execution review"><h3>Review before execution</h3><p>Proposed files and actions appear above. Planning has provider generation permission only; no shell, browser, Git write, MCP, plugin or skill tools were invoked. Execution risk is unverified until a trusted executor validates this proposal.</p><p>{selection?.reasons.join(' ')}</p>{plan.generatedProject ? <GeneratedProjectExecution artifact={plan.generatedProject} compact onReceipt={(execution) => { if (engineering.requestId) dispatch({ type: 'engineering/update', requestId: engineering.requestId, patch: { execution } }); }} /> : <><div style={{display:'flex',gap:'12px',flexWrap:'wrap',marginTop:'16px'}}><button type="button" className="dev-neon-btn dev-neon-btn--ghost" onClick={() => setStage('EXECUTOR_NOT_CONNECTED')}>Check execution availability</button><Link href="/build/pipeline" className="dev-neon-btn dev-neon-btn--success"><span aria-hidden="true">⌁</span> Inspect real verification ↗</Link></div>{stage === 'EXECUTOR_NOT_CONNECTED' ? <p role="status">EXECUTOR_NOT_CONNECTED · This proposal has no bounded write executor. Connect and approve a trusted execution environment. The public server cannot modify its deployed source.</p> : null}</>}</aside> : null}
-          </section>
-          {showSplitView && <SplitView plan={plan} onClose={() => setShowSplitView(false)} onBackToPlan={() => setShowSplitView(false)} />}
-        </> : null}
+      {/* VISUAL_R3: a completed proposal is a compact honest banner, not a
+          second page appended under the Hub. The real execution surface lives
+          in the Studio's Artifacts tab so its receipts drive the Neon Tube
+          Rail, the preview scanline and the ZIP export. */}
+      {plan && view === 'build' ? <div className="r3-plan-banner" role="status" data-region="plan-ready"><strong>{translate('Proposal ready', 'المقترح جاهز')}</strong><span>{translate('Open PREVIEW → Artifacts to review and execute the real generated project.', 'افتح معاينة → المقتطفات لمراجعة وتنفيذ المشروع المولَّد الحقيقي.')}</span><button type="button" onClick={() => setView('preview')}>{translate('Open Studio', 'افتح الاستوديو')}</button></div> : null}
       {state.access === 'refused' ? <div className="dev-access-note"><span>Project, provider and environment details require an account.</span><Link href="/login?next=%2Fbuild">SIGN IN TO INSPECT ↗</Link></div> : state.error ? <p className="dev-access-note" role="status">{state.error}</p> : null}
     </section>
   </>;
