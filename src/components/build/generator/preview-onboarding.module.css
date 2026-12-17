@@ -24,7 +24,7 @@
   background: color-mix(in srgb, var(--bg-0) 81.96%, transparent);
   backdrop-filter: blur(5px);
 }
-.dialog:focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; }
+.dialog:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 3px; }
 
 .head {
   display: flex;
@@ -195,8 +195,8 @@
   letter-spacing: .08em;
   cursor: pointer;
 }
-.ghost:hover { border-color: color-mix(in srgb, var(--text-2) 54.12%, transparent); color: var(--text-1); }
-.ghost:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.ghost:hover { border-color: color-mix(in srgb, var(--warm-4) 54.12%, transparent); color: var(--text-1); }
+.ghost:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 
 @media (max-width: 480px) {
   .head { padding: 14px 14px 11px; }

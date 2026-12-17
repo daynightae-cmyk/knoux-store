@@ -79,14 +79,14 @@
 .intelligence-control__select { color-scheme: dark; }
 .intelligence-control__select:hover,
 .intelligence-control__button:hover {
-  border-color: color-mix(in srgb, var(--gold) 42%, var(--brand));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, transparent), transparent 58%), var(--bg-2);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 16%, transparent), 0 0 8px color-mix(in srgb, var(--gold) 8%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--warm-4));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--warm-4) 10%, transparent), transparent 58%), var(--bg-2);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 16%, transparent), 0 0 8px color-mix(in srgb, var(--gold) 8%, transparent);
 }
 .intelligence-control__button:active:not(:disabled) { translate: 0 1px; }
 .intelligence-control__select:focus-visible,
 .intelligence-control__button:focus-visible {
-  outline: 2px solid var(--text-2);
+  outline: 2px solid var(--warm-4);
   outline-offset: 2px;
 }
 .intelligence-control__button[aria-expanded='true'] {
@@ -140,7 +140,7 @@
 .intelligence-panel__close:hover,
 .intelligence-panel__close:focus-visible {
   border-color: var(--gold);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 24%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-4) 24%, transparent);
   outline: none;
 }
 @keyframes selectorIn {

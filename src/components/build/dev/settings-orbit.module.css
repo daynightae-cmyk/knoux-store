@@ -27,8 +27,8 @@
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 9.02%, transparent), 0 8px 22px color-mix(in srgb, var(--bg-0) 27.84%, transparent);
   cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
 }
-.prefList > label:hover { border-color: color-mix(in srgb, var(--text-2) 36.08%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 12.16%, transparent), 0 10px 26px color-mix(in srgb, var(--bg-0) 32.94%, transparent), 0 0 20px color-mix(in srgb, var(--brand) 16.86%, transparent); }
-.prefList > label:has(input:focus-visible) { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.prefList > label:hover { border-color: color-mix(in srgb, var(--warm-4) 36.08%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 12.16%, transparent), 0 10px 26px color-mix(in srgb, var(--bg-0) 32.94%, transparent), 0 0 20px color-mix(in srgb, var(--warm-4) 16.86%, transparent); }
+.prefList > label:has(input:focus-visible) { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .prefList > label > span { display: grid; gap: 3px; min-width: 0; }
 .prefList strong { color: var(--text-1); font-size: 13.5px; font-weight: 600; }
 .prefList small { color: var(--text-2); font-size: 12px; line-height: 1.5; }
@@ -46,7 +46,7 @@
 }
 .prefList input[type='checkbox']:checked { background: var(--brand); border-color: var(--text-2); box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 18.82%, transparent); }
 .prefList input[type='checkbox']:checked::before { translate: 21px -50%; background: var(--text-1); box-shadow: 0 0 10px color-mix(in srgb, var(--text-1) 80%, transparent); }
-.prefList input[type='checkbox']:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.prefList input[type='checkbox']:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .prefList input[type='checkbox'], .prefList input[type='checkbox']::before { transition: none; }
 }
@@ -54,7 +54,7 @@
   min-height: 40px; min-width: 170px; padding: 0 12px;
   border: 1px solid color-mix(in srgb, var(--text-2) 37.25%, transparent); border-radius: 9px; background: var(--bg-2); color: var(--text-1); font-size: 12.5px;
 }
-.prefList select:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.prefList select:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .prefNote { margin: 12px 2px 0; color: var(--text-3); font-size: 12px; line-height: 1.6; }
 @media (max-width: 560px) { .prefList > label { flex-wrap: wrap; } .prefList select { flex: 1 1 100%; } }
 
@@ -95,14 +95,14 @@
   border: 1px solid color-mix(in srgb, var(--text-2) 34.9%, transparent); border-radius: 9px; background: var(--bg-2);
   color: var(--text-1); font: 12px var(--font-mono, monospace); letter-spacing: .1em; cursor: pointer;
 }
-.checkButton:not(:disabled):hover { background: color-mix(in srgb, var(--text-3) 41.96%, transparent); border-color: var(--text-2); }
+.checkButton:not(:disabled):hover { background: color-mix(in srgb, var(--text-3) 41.96%, transparent); border-color: var(--warm-4); }
 .checkButton:disabled { opacity: .55; cursor: wait; }
 
 .pairIntro { margin: 0 0 13px; color: var(--text-2); font-size: 12px; line-height: 1.6; }
 .pairField { display: grid; gap: 6px; margin-bottom: 12px; }
 .pairField > span { color: var(--text-2); font-size: 12px; }
 .pairInput { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 13px; border: 1px solid color-mix(in srgb, var(--text-2) 37.25%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--bg-1) 80%, transparent); color: var(--text-2); }
-.pairInput:focus-within { border-color: var(--text-2); box-shadow: 0 0 13px color-mix(in srgb, var(--brand) 30.2%, transparent); }
+.pairInput:focus-within { border-color: var(--warm-4); box-shadow: 0 0 13px color-mix(in srgb, var(--warm-4) 30.2%, transparent); }
 .pairInput svg { width: 15px; height: 15px; flex: none; }
 .pairInput input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text-1); font: 12.5px var(--font-mono, monospace); outline: none; }
 .pairButton {
@@ -113,7 +113,7 @@
   color: var(--text-1); font: 12px var(--font-mono, monospace); letter-spacing: .14em; cursor: pointer;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 30.2%, transparent);
 }
-.pairButton:not(:disabled):hover { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 25.1%, transparent), 0 0 26px color-mix(in srgb, var(--brand) 45.88%, transparent); }
+.pairButton:not(:disabled):hover { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 25.1%, transparent), 0 0 26px color-mix(in srgb, var(--warm-4) 45.88%, transparent); }
 .pairButton:disabled { opacity: .5; cursor: not-allowed; }
 .pairNote { margin: 12px 0 0; color: var(--text-3); font-size: 12px; line-height: 1.65; }
 

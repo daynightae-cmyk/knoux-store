@@ -57,10 +57,10 @@
 }
 .workbenchControls button { min-height: 44px; }
 .workbenchControls button[aria-pressed='true'] {
-  border-color: var(--text-2);
+  border-color: var(--warm-5);
   background: var(--bg-2);
   color: var(--text-1);
-  box-shadow: inset 0 0 12px color-mix(in srgb, var(--brand) 36.86%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-5) 36.86%, transparent);
 }
 .workspace .preview { border-color: color-mix(in srgb, var(--text-2) 58.43%, transparent); box-shadow: 0 14px 45px color-mix(in srgb, var(--bg-0) 68.63%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 28.24%, transparent); }
 .workspace .preview :global(.bo-pane) { border: 0; background: transparent; }
@@ -96,7 +96,7 @@
   color: var(--text-1);
   background: var(--bg-2);
 }
-.stage[data-active='true'] { border-color: var(--text-2); box-shadow: 0 0 20px color-mix(in srgb, var(--brand) 47.06%, transparent); }
+.stage[data-active='true'] { border-color: var(--warm-5); box-shadow: 0 0 20px color-mix(in srgb, var(--warm-5) 47.06%, transparent); }
 .compose { display: grid; gap: 7px; margin: 18px 0 12px; }
 .compose label { color: var(--text-2); font-size: 12px; }
 .compose textarea, .compose select {
@@ -110,7 +110,7 @@
   font: inherit;
 }
 .compose textarea { min-height: 78px; max-height: 260px; resize: vertical; }
-.compose :is(textarea, select):focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.compose :is(textarea, select):focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .composeActions { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px; }
 .composeActions label { display: grid; gap: 5px; }
 .composeActions button, .monitor :global(.bo-chip), .desktopControls button { min-height: 44px; color: var(--text-1); background: linear-gradient(130deg, var(--bg-2), var(--bg-2)); }
@@ -119,7 +119,7 @@
   border: 1px solid var(--text-2); border-radius: 9px; color: var(--text-1);
   background: linear-gradient(135deg, var(--bg-2), var(--bg-2)); font: 12px/1.4 var(--font-mono, monospace); cursor: pointer;
 }
-.cancelButton:focus-visible, .monitor button:focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; }
+.cancelButton:focus-visible, .monitor button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 3px; }
 .homeTools, .homeActions { flex-wrap: wrap; }
 .lifecycle { margin: 16px 0; text-align: start; min-width: 0; }
 .lifecycleHeading { margin: 0 0 5px; color: var(--text-1); font-size: 14px; font-weight: 550; }
@@ -204,7 +204,7 @@
   .compactControls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; margin-bottom: 12px; }
   .compactControls button { min-height: 44px; border: 1px solid color-mix(in srgb, var(--text-2) 39.22%, transparent); border-radius: 9px; background: var(--bg-1); }
   .compactControls button:last-child { flex: none; width: 46px; padding-inline: 0; }
-  .compactControls button[aria-pressed='true'] { border-color: var(--text-2); box-shadow: inset 0 0 15px color-mix(in srgb, var(--brand) 28.63%, transparent); color: var(--text-1); }
+  .compactControls button[aria-pressed='true'] { border-color: var(--warm-5); box-shadow: inset 0 0 15px color-mix(in srgb, var(--warm-5) 28.63%, transparent); color: var(--text-1); }
   .layout, .layout[data-expanded='true'] { display: block; }
   .layout[data-expanded] .workbench { display: block; }
   .layout[data-compact-panel='preview'] .rightColumn,
@@ -276,7 +276,7 @@
 .executionControls input[type='checkbox'] { margin-top: 2px; accent-color: var(--text-2); }
 .executionConfirm { display: grid; gap: 5px; }
 .executionConfirm input { min-height: 40px; padding: 8px 10px; color: var(--text-1); background: var(--bg-0); border: 1px solid color-mix(in srgb, var(--text-2) 43.14%, transparent); border-radius: 8px; font: 12px var(--font-mono, monospace); }
-.executionConfirm input:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.executionConfirm input:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .executionActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .executionActions button, .executionActions a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px;
@@ -446,10 +446,10 @@
 }
 .desktopControls button.bo-chip.guideButton::before { content: none; }
 .desktopControls button.bo-chip.guideButton:hover {
-  border-color: color-mix(in srgb, var(--text-2) 61.96%, transparent);
+  border-color: color-mix(in srgb, var(--warm-4) 61.96%, transparent);
   color: var(--text-1);
   background: linear-gradient(180deg, var(--bg-2), var(--bg-2));
-  box-shadow: inset 0 1px color-mix(in srgb, var(--text-1) 20%, transparent), 0 8px 20px color-mix(in srgb, var(--bg-0) 50.2%, transparent), 0 0 16px color-mix(in srgb, var(--brand) 18.04%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--text-1) 20%, transparent), 0 8px 20px color-mix(in srgb, var(--bg-0) 50.2%, transparent), 0 0 16px color-mix(in srgb, var(--warm-4) 18.04%, transparent);
 }
 .guideGlyph {
   display: inline-grid;
@@ -656,10 +656,10 @@
   white-space: nowrap;
 }
 .preview :global(.dev-preview-modes) button[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--text-2) 54.12%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 16.08%, transparent), color-mix(in srgb, var(--brand) 5.88%, transparent));
+  border-color: color-mix(in srgb, var(--warm-5) 54.12%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--warm-5) 16.08%, transparent), color-mix(in srgb, var(--warm-5) 5.88%, transparent));
   color: var(--text-1);
-  box-shadow: inset 0 1px color-mix(in srgb, var(--text-1) 23.92%, transparent), 0 0 12px color-mix(in srgb, var(--brand) 16.08%, transparent);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--text-1) 23.92%, transparent), 0 0 12px color-mix(in srgb, var(--warm-5) 16.08%, transparent);
 }
 .workspace .preview :global(.transfer) { gap: 4px; margin: 6px 0 2px; }
 .workspace .preview :global(.transfer) li {
@@ -811,8 +811,8 @@ display: inline-flex;
   white-space: nowrap;
   cursor: pointer;
 }
-.examples button:hover { border-color: color-mix(in srgb, var(--text-2) 54.12%, transparent); background: var(--bg-2); color: var(--text-1); }
-.examples button:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.examples button:hover { border-color: color-mix(in srgb, var(--warm-4) 54.12%, transparent); background: var(--bg-2); color: var(--text-1); }
+.examples button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .examples button:disabled { opacity: .55; cursor: not-allowed; }
 
 /* the primary action: reference gold, dark ink, calm glow */
@@ -1082,7 +1082,7 @@ display: inline-flex;
 }
 .instruments[open] > summary::before { transform: rotate(90deg); }
 .instruments > summary:hover { color: var(--text-1); }
-.instruments > summary:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.instruments > summary:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .instruments[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--text-3) 20%, transparent); }
 .instrumentBody {
   display: grid;
@@ -1430,7 +1430,7 @@ display: inline-flex;
   margin-bottom: 12px;
 }
 .surfaceTabs .bo-chip { font-size: 12px; padding: 6px 10px; }
-.surfaceTabs .bo-chip--active { background: color-mix(in srgb, var(--brand) 12%, transparent); border-color: var(--brand); color: var(--brand); }
+.surfaceTabs .bo-chip--active { background: color-mix(in srgb, var(--warm-5) 12%, transparent); border-color: var(--warm-5); color: var(--warm-5); }
 
 .studioColumn { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .composerWell { border-top: 1px solid var(--dev-border); padding-top: 10px; margin-top: 10px; }
@@ -1471,7 +1471,7 @@ display: inline-flex;
 .logsHint { font-size: 12px; margin-top: 4px; }
 
 /* Active chip state for Build Studio surface tabs */
-.bo-chip--active { box-shadow: inset 0 0 0 1px var(--brand); }
+.bo-chip--active { box-shadow: inset 0 0 0 1px var(--warm-5); }
 
 :global([dir='rtl']) .surfaceTabs { direction: rtl; }
 :global([dir='rtl']) .logItem { direction: rtl; }

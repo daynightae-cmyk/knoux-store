@@ -75,7 +75,7 @@
   min-height: 42px; padding-block: 11px; color: var(--text-1);
   font-size: 12.5px; letter-spacing: .04em; cursor: pointer;
 }
-.toolsDrawer summary:focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; border-radius: 8px; }
+.toolsDrawer summary:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 3px; border-radius: 8px; }
 
 .orbitStage {
   position: relative;
@@ -233,7 +233,7 @@
   border-color: var(--hub-gold);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--text-1) 26%, transparent),
-    inset 0 0 22px color-mix(in srgb, var(--brand) 30%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--warm-4) 30%, transparent),
     0 16px 34px color-mix(in srgb, var(--bg-0) 50%, transparent),
     0 0 26px var(--hub-gold-soft);
 }
@@ -244,7 +244,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .page:not([data-reduced]) .station { transition: box-shadow 220ms ease, border-color 220ms ease; }
-  .page:not([data-reduced]) .station:hover { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 26%, transparent), inset 0 0 22px color-mix(in srgb, var(--brand) 30%, transparent), 0 16px 34px color-mix(in srgb, var(--bg-0) 50%, transparent), 0 0 30px var(--hub-gold-soft); }
+  .page:not([data-reduced]) .station:hover { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 26%, transparent), inset 0 0 22px color-mix(in srgb, var(--warm-4) 30%, transparent), 0 16px 34px color-mix(in srgb, var(--bg-0) 50%, transparent), 0 0 30px var(--hub-gold-soft); }
   .page:not([data-reduced]) .core { animation: hub-breathe 5.5s ease-in-out infinite alternate; }
   .page:not([data-reduced]) .connectors circle[data-node] { animation: hub-node 2.6s ease-in-out infinite alternate; }
   .page:not([data-reduced]) .station { animation: hub-arrive 620ms cubic-bezier(.22, .8, .3, 1) backwards; }
@@ -361,8 +361,8 @@
   font-size: 12px; cursor: pointer; white-space: nowrap;
 }
 .tabs button span { color: var(--text-2); font-size: 12px; }
-.tabs button:hover { border-color: color-mix(in srgb, var(--text-2) 62%, transparent); color: var(--text-1); }
-.tabs button:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.tabs button:hover { border-color: color-mix(in srgb, var(--warm-4) 62%, transparent); color: var(--text-1); }
+.tabs button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .tabs button[aria-pressed='true'] {
   border-color: color-mix(in srgb, var(--gold) 82%, transparent);
   background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 94%, transparent), color-mix(in srgb, var(--gold) 94%, transparent));
@@ -384,14 +384,14 @@
   border: 0 !important; border-radius: 0 !important; padding: 0 !important; min-height: 0 !important;
   background: transparent; color: var(--text-1); font-size: 12px; outline: none;
 }
-.search:focus-within { border-color: var(--text-2); box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 30.2%, transparent); }
+.search:focus-within { border-color: var(--warm-4); box-shadow: 0 0 14px color-mix(in srgb, var(--warm-4) 30.2%, transparent); }
 .viewToggle { display: flex; flex: none; border: 1px solid color-mix(in srgb, var(--text-2) 37%, transparent); border-radius: 10px; overflow: hidden; }
 .viewToggle button {
   display: grid; place-items: center; width: 38px; min-height: 38px; border: 0;
   background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-2); cursor: pointer;
 }
-.viewToggle button[aria-pressed='true'] { background: color-mix(in srgb, var(--text-3) 42%, transparent); color: var(--text-1); box-shadow: inset 0 0 12px color-mix(in srgb, var(--brand) 30.2%, transparent); }
-.viewToggle button:focus-visible { outline: 2px solid var(--text-2); outline-offset: -2px; }
+.viewToggle button[aria-pressed='true'] { background: color-mix(in srgb, var(--text-3) 42%, transparent); color: var(--text-1); box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-5) 30.2%, transparent); }
+.viewToggle button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: -2px; }
 .viewToggle svg { width: 15px; height: 15px; }
 
 .registryHead {
@@ -415,7 +415,7 @@
   white-space: nowrap;
 }
 .inspectorToggle:hover { border-color: color-mix(in srgb, var(--text-1) 80%, transparent); color: var(--text-1); }
-.inspectorToggle:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.inspectorToggle:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 
 /* The registry owns its scroll: the pane, the page and the stage never do. */
 .registryScroll {
@@ -484,13 +484,13 @@
   border-color: color-mix(in srgb, var(--text-1) 80%, transparent);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 18%, transparent), 0 10px 24px color-mix(in srgb, var(--bg-0) 42%, transparent), 0 0 16px var(--hub-glow);
 }
-.productRow:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.productRow:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 /* Selection is a luminous violet edge plus one travelling gold rail: gold marks
    the active row without turning every surface gold. */
 .productRow[aria-pressed='true'] {
   border-color: color-mix(in srgb, var(--text-1) 84%, transparent);
   background: linear-gradient(143deg, color-mix(in srgb, var(--bg-2) 90%, transparent), color-mix(in srgb, var(--bg-1) 94%, transparent));
-  box-shadow: inset 0 0 20px color-mix(in srgb, var(--brand) 30%, transparent), 0 0 22px var(--hub-glow), 0 10px 24px color-mix(in srgb, var(--bg-0) 42%, transparent);
+  box-shadow: inset 0 0 20px color-mix(in srgb, var(--warm-5) 30%, transparent), 0 0 22px var(--hub-glow), 0 10px 24px color-mix(in srgb, var(--bg-0) 42%, transparent);
 }
 .productRow[aria-pressed='true']::after {
   content: ''; position: absolute; inset-block: 9px; inset-inline-start: -1px;
@@ -526,9 +526,9 @@
 .productCard strong { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
 .productCard small { color: var(--text-2); font-size: 12px; line-height: 1.45; }
 .productCard em { color: var(--text-3); font: 12px var(--font-mono, monospace); font-style: normal; letter-spacing: .1em; }
-.productCard[aria-pressed='true'] { border-color: color-mix(in srgb, var(--text-1) 84%, transparent); box-shadow: inset 0 0 18px color-mix(in srgb, var(--brand) 32%, transparent), 0 0 18px var(--hub-glow), 0 10px 24px color-mix(in srgb, var(--bg-0) 40%, transparent); }
+.productCard[aria-pressed='true'] { border-color: color-mix(in srgb, var(--text-1) 84%, transparent); box-shadow: inset 0 0 18px color-mix(in srgb, var(--warm-5) 32%, transparent), 0 0 18px var(--hub-glow), 0 10px 24px color-mix(in srgb, var(--bg-0) 40%, transparent); }
 .productCard:hover, .productCard:focus-visible { border-color: var(--text-1); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 12px 26px color-mix(in srgb, var(--bg-0) 45%, transparent), 0 0 16px var(--hub-glow); }
-.productCard:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.productCard:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   .page:not([data-reduced]) .productCard { transition: border-color 180ms ease, box-shadow 180ms ease, translate 180ms ease; }
   .page:not([data-reduced]) .productCard:hover { translate: 0 -2px; }
@@ -578,7 +578,7 @@
   min-height: 36px; padding: 8px 12px; color: var(--text-2);
   font-size: 12px; letter-spacing: .04em; cursor: pointer;
 }
-.localProjects summary:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; border-radius: 8px; }
+.localProjects summary:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; border-radius: 8px; }
 .localBody { display: grid; gap: 8px; padding: 0 12px 11px; }
 
 /* ---- bottom intelligence / action rail ----------------------------------- */

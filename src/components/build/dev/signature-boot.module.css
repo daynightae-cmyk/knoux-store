@@ -154,14 +154,14 @@
 }
 
 .door:hover:not([aria-disabled]) {
-  border-color: var(--text-2);
+  border-color: var(--warm-4);
   background: color-mix(in srgb, var(--bg-2) 90%, transparent);
   color: var(--text-1);
   transform: translateY(-1px);
 }
 
 .door:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--warm-4);
   outline-offset: 2px;
 }
 

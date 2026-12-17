@@ -198,8 +198,8 @@
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 15px; border: 1px solid color-mix(in srgb, var(--text-2) 25.1%, transparent); border-radius: 999px; background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 50.2%, transparent), color-mix(in srgb, var(--bg-1) 80%, transparent)); color: var(--text-2); font-size: 12.5px; letter-spacing: .04em; cursor: pointer; transition: border-color .25s ease, box-shadow .25s ease, color .25s ease; }
 .tabs button svg { width: 15px; height: 15px; color: var(--text-2); }
-.tabs button:hover { border-color: color-mix(in srgb, var(--text-2) 50.2%, transparent); color: var(--text-1); }
-.tabs button[aria-selected='true'] { border-color: var(--text-2); color: var(--text-1); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 0 16px color-mix(in srgb, var(--brand) 34.9%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-2) 90.2%, transparent)); }
+.tabs button:hover { border-color: color-mix(in srgb, var(--warm-4) 50.2%, transparent); color: var(--text-1); }
+.tabs button[aria-selected='true'] { border-color: var(--warm-5); color: var(--text-1); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 0 16px color-mix(in srgb, var(--warm-5) 34.9%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-2) 90.2%, transparent)); }
 .sectionHead { display: flex; align-items: center; gap: 10px; margin: 24px 0 14px; color: var(--text-1); font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -.01em; }
 .sectionHead span { color: var(--brand); font-weight: 400; }
 .stationField { position: relative; isolation: isolate; margin-top: 4px; }
@@ -233,9 +233,9 @@
 .station[data-observed='true'] .saucer i { border-color: var(--text-2); box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 50.2%, transparent), inset 0 0 12px color-mix(in srgb, var(--brand) 30.2%, transparent); }
 .stationFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; }
 .inspectStation { min-height: 44px; padding-inline: 14px; border: 1px solid color-mix(in srgb, var(--text-3) 40%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--bg-2) 70.2%, transparent); color: var(--text-1); font-size: 12px; letter-spacing: .03em; cursor: pointer; transition: border-color .22s ease, background .22s ease, box-shadow .22s ease; }
-.inspectStation:hover { border-color: color-mix(in srgb, var(--text-2) 60%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); }
-.inspectStation[aria-pressed='true'] { border-color: var(--text-2); background: var(--bg-2); box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 36.08%, transparent); }
-.inspectStation:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; }
+.inspectStation:hover { border-color: color-mix(in srgb, var(--warm-4) 60%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); }
+.inspectStation[aria-pressed='true'] { border-color: var(--warm-5); background: var(--bg-2); box-shadow: 0 0 12px color-mix(in srgb, var(--warm-5) 36.08%, transparent); }
+.inspectStation:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 3px; }
 .environmentEvidence { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px min(5vw, 48px); margin-block: 12px 10px; padding: 10px 18px; border: 1px solid var(--text-3); border-radius: 13px; background: linear-gradient(100deg, var(--bg-2), var(--bg-1)); color: var(--text-1); text-align: start; }
 .environmentEvidence h2, .environmentEvidence p { margin: 0; }
 .environmentEvidence h2 { color: var(--text-1); font-size: 15px; font-weight: 550; letter-spacing: .05em; }

@@ -95,13 +95,13 @@
 .dev-home-context dd{font-size:12px;line-height:1.6;overflow-wrap:anywhere;margin:0;color:var(--text-1)}
 @media(max-width:768px){.dev-home-context{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dev-home-context dd{font-size:12px}}
 .dev-engineering-tabs a{padding:10px 14px;border:1px solid color-mix(in srgb, var(--text-2) 16.08%, transparent);border-radius:8px;font-size:13px;text-transform:capitalize;transition:border-color .2s ease, background .2s ease, box-shadow .2s ease}
-.dev-engineering-tabs a[aria-current=page]{background:color-mix(in srgb, var(--text-2) 13.33%, transparent);color:var(--text-1);border-color:color-mix(in srgb, var(--text-2) 40%, transparent);box-shadow:0 0 18px color-mix(in srgb, var(--brand) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent)}
+.dev-engineering-tabs a[aria-current=page]{background:color-mix(in srgb, var(--text-2) 13.33%, transparent);color:var(--text-1);border-color:color-mix(in srgb, var(--warm-5) 40%, transparent);box-shadow:0 0 18px color-mix(in srgb, var(--warm-5) 18%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent)}
 .dev-engineering-console .dev-panel{margin:24px 0;background:color-mix(in srgb, var(--bg-1) 86.27%, transparent)}
 /* Measurement summary: four honest readings, never a score. Each cell mirrors
    a value the console actually measured, and says so in its caption. */
 .dev-evidence-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 4px;position:relative;z-index:2}
 .dev-evidence-strip>div{padding:12px 14px;border:1px solid color-mix(in srgb, var(--text-2) 18.04%, transparent);border-radius:12px;background:linear-gradient(150deg,color-mix(in srgb, var(--bg-2) 30.2%, transparent),color-mix(in srgb, var(--bg-1) 21.96%, transparent));box-shadow:inset 0 1px 0 color-mix(in srgb, var(--text-1) 8%, transparent), 0 6px 22px color-mix(in srgb, var(--bg-0) 30%, transparent);transition:border-color .2s ease, box-shadow .2s ease}
-.dev-evidence-strip>div:hover{border-color:color-mix(in srgb, var(--text-2) 33.33%, transparent);box-shadow:inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent), 0 8px 26px color-mix(in srgb, var(--bg-0) 36%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 12%, transparent)}
+.dev-evidence-strip>div:hover{border-color:color-mix(in srgb, var(--warm-4) 33.33%, transparent);box-shadow:inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent), 0 8px 26px color-mix(in srgb, var(--bg-0) 36%, transparent), 0 0 24px color-mix(in srgb, var(--warm-4) 12%, transparent)}
 .dev-evidence-strip span{display:block;color:var(--text-2);font:12px var(--font-mono,monospace);letter-spacing:.14em}
 .dev-evidence-strip strong{display:block;margin-top:6px;color:var(--text-1);font-size:14px;font-weight:500;overflow-wrap:anywhere}
 .dev-evidence-strip small{display:block;margin-top:4px;color:var(--text-3);font-size:12px;line-height:1.5}
@@ -127,7 +127,7 @@
    a fabricated availability claim. */
 .dev-knoux-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;text-align:start}
 .dev-knoux-mode{position:relative;isolation:isolate;display:grid;gap:6px;align-content:start;padding:14px 16px;min-height:44px;border:1px solid color-mix(in srgb, var(--brand) 34%, var(--text-2));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb, var(--bg-2) 82%, transparent),color-mix(in srgb, var(--bg-0) 88%, transparent)) padding-box,linear-gradient(120deg,color-mix(in srgb, var(--brand) 68%, transparent),color-mix(in srgb, var(--gold) 40%, transparent),color-mix(in srgb, var(--brand) 54%, transparent)) border-box;backdrop-filter:blur(14px);color:var(--text-1);cursor:pointer;box-shadow:0 0 18px color-mix(in srgb, var(--brand) 10%, transparent),inset 0 1px color-mix(in srgb, var(--text-1) 8%, transparent);transition:border-color .2s ease,box-shadow .2s ease,translate .2s ease;text-align:start}
-.dev-knoux-mode:hover:not(:disabled),.dev-knoux-mode:focus-visible{border-color:color-mix(in srgb, var(--gold) 58%, var(--brand));box-shadow:0 0 26px color-mix(in srgb, var(--brand) 24%, transparent),0 0 12px color-mix(in srgb, var(--gold) 14%, transparent),inset 0 1px color-mix(in srgb, var(--text-1) 12%, transparent);translate:0 -1px;outline:none}
+.dev-knoux-mode:hover:not(:disabled),.dev-knoux-mode:focus-visible{border-color:color-mix(in srgb, var(--gold) 58%, var(--warm-4));box-shadow:0 0 26px color-mix(in srgb, var(--warm-4) 24%, transparent),0 0 12px color-mix(in srgb, var(--gold) 14%, transparent),inset 0 1px color-mix(in srgb, var(--text-1) 12%, transparent);translate:0 -1px;outline:none}
 .dev-knoux-mode:active:not(:disabled){translate:0 1px;box-shadow:0 0 12px color-mix(in srgb, var(--brand) 18%, transparent),inset 0 2px 8px color-mix(in srgb, var(--bg-0) 50%, transparent)}
 .dev-knoux-mode:disabled{opacity:.55;cursor:default}
 .dev-knoux-mode[aria-pressed=true]{border-color:color-mix(in srgb, var(--gold) 68%, var(--brand));box-shadow:0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent),0 0 26px color-mix(in srgb, var(--brand) 26%, transparent),0 0 14px color-mix(in srgb, var(--gold) 15%, transparent),inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);background:linear-gradient(145deg,color-mix(in srgb, var(--brand) 17%, var(--bg-2)),color-mix(in srgb, var(--gold) 6%, var(--bg-0))) padding-box,linear-gradient(120deg,var(--brand),var(--gold),var(--brand)) border-box}
@@ -139,7 +139,7 @@
 .dev-execution .dev-knoux-modes{margin:0}
 .dev-execution>label{display:grid;gap:8px;color:var(--text-2);font-size:12px}
 .dev-execution select{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--brand) 42%,var(--text-2));border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 94%,transparent));color:var(--text-1);color-scheme:dark;box-shadow:0 0 16px color-mix(in srgb,var(--brand) 10%,transparent),inset 0 1px color-mix(in srgb,var(--text-1) 8%,transparent);transition:border-color .18s ease,box-shadow .18s ease}
-.dev-execution select:hover,.dev-execution select:focus-visible{border-color:color-mix(in srgb,var(--gold) 58%,var(--brand));box-shadow:0 0 20px color-mix(in srgb,var(--brand) 20%,transparent),0 0 10px color-mix(in srgb,var(--gold) 12%,transparent);outline:2px solid var(--gold);outline-offset:3px}
+.dev-execution select:hover,.dev-execution select:focus-visible{border-color:color-mix(in srgb,var(--gold) 58%,var(--warm-4));box-shadow:0 0 20px color-mix(in srgb,var(--warm-4) 20%,transparent),0 0 10px color-mix(in srgb,var(--gold) 12%,transparent);outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:600px){.dev-knoux-modes{grid-template-columns:1fr}}
 /* PRO role ledger — only real terminal measurements are rendered. */
 .dev-pro-ledger{margin:14px 0;padding:16px 18px;border:1px solid color-mix(in srgb, var(--text-2) 14.9%, transparent);border-radius:12px;background:color-mix(in srgb, var(--bg-1) 85.1%, transparent);backdrop-filter:blur(8px);text-align:start}
@@ -168,4 +168,4 @@
 .dev-worktree-list article,.dev-agent-profiles article{border:0;border-top:1px solid color-mix(in srgb, var(--text-1) 7.84%, transparent);border-radius:0;padding:24px 0 0}
 .dev-engineering-console .dev-panel{border:0;background:transparent}
 .dev-engineering-tabs a{border:0;border-radius:0;background:transparent;padding-inline:8px}
-.dev-engineering-tabs a[aria-current=page]{background:transparent;border-bottom:2px solid color-mix(in srgb, var(--text-2) 40%, transparent)}
+.dev-engineering-tabs a[aria-current=page]{background:transparent;border-bottom:2px solid color-mix(in srgb, var(--warm-5) 40%, transparent)}

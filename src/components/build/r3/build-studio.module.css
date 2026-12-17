@@ -37,7 +37,7 @@
 .previewSurface :global(.bo-preview) { flex: 1 1 auto; }
 .previewSurface :global(.dev-preview-modes) { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .previewSurface :global(.dev-preview-modes button) { font-size: 12px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; }
-.previewSurface :global(.dev-preview-modes button[aria-pressed='true']) { color: var(--bg-0); background: var(--brand); }
+.previewSurface :global(.dev-preview-modes button[aria-pressed='true']) { color: var(--bg-0); background: var(--warm-5); }
 /* Route and device selection are real controls in the R3 preview header; the legacy wrapped chip bars are hidden to protect the fixed frame. */
 .previewSurface :global(.bo-splitbar), .previewSurface :global(.dev-viewport-constellation) { display: none; }
 /* §4 #7 — the LTR/RTL flip sits in its own bar so the R3 Studio can keep the
@@ -46,7 +46,7 @@
    the direction was unreachable on this surface. */
 .previewSurface :global(.dev-dir-flip) { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 6px; }
 .previewSurface :global(.dev-dir-flip__label) { font-size: 12px; color: var(--text-3); letter-spacing: .06em; }
-.previewSurface :global(.dev-dir-flip button[aria-pressed='true']) { color: var(--bg-0); background: var(--brand); }
+.previewSurface :global(.dev-dir-flip button[aria-pressed='true']) { color: var(--bg-0); background: var(--warm-5); }
 .previewSurface :global(.dev-dir-flip button:disabled) { opacity: .5; }
 .previewSurface :global(.bo-chip), .previewSurface :global(.dev-actions button) { font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .previewSurface :global(.dev-preview-evidence), .previewSurface :global(.dev-preview-halo), .previewSurface :global(.dev-route-atlas), .previewSurface :global(.dev-reference-ghost) { display: none; }

@@ -544,8 +544,8 @@
 .quick:hover,
 .quick:focus-visible {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--text-2) 90%, transparent);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--brand) 50%, transparent), inset 0 0 20px color-mix(in srgb, var(--brand) 26%, transparent);
+  border-color: color-mix(in srgb, var(--warm-4) 90%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--warm-4) 50%, transparent), inset 0 0 20px color-mix(in srgb, var(--warm-4) 26%, transparent);
 }
 .quick:disabled {
   cursor: not-allowed;
@@ -621,8 +621,8 @@
 .templateCard:hover,
 .templateCard:focus-within {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--text-2) 80%, transparent);
-  box-shadow: 0 0 26px color-mix(in srgb, var(--brand) 40%, transparent);
+  border-color: color-mix(in srgb, var(--warm-4) 80%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 .templateArt {
   position: relative;
@@ -689,7 +689,7 @@
 .templateUse:hover,
 .templateUse:focus-visible {
   border-color: var(--text-1);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 45%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 45%, transparent);
 }
 
 /* ----------------------------------------------------------- build targets */
@@ -719,8 +719,8 @@
 .targetCard:hover,
 .targetCard:focus-visible {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--text-2) 70%, transparent);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--brand) 32%, transparent);
+  border-color: color-mix(in srgb, var(--warm-4) 70%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--warm-4) 32%, transparent);
 }
 .targetGlyph {
   display: grid;
@@ -959,8 +959,8 @@
 }
 .ghostButton:hover,
 .ghostButton:focus-visible {
-  border-color: var(--text-2);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 40%, transparent);
+  border-color: var(--warm-4);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 
 /* -------------------------------------------------------------- assistant */
@@ -1032,7 +1032,7 @@
 }
 .chip:hover,
 .chip:focus-visible {
-  border-color: var(--text-2);
+  border-color: var(--warm-4);
   color: var(--text-1);
 }
 .chip:disabled {
@@ -1063,7 +1063,7 @@
 }
 .composerShell :global(textarea:focus-visible) {
   border-color: var(--text-1);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--brand) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--warm-4) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
 }
 .composerShell :global(textarea::placeholder) {
   color: var(--text-3);
@@ -1287,15 +1287,15 @@
 .projectSearch { flex: 1 1 180px; min-width: 150px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-0) 56%, transparent); color: var(--text-3); }
 .projectSearch svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .projectSearch input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-1); font-family: inherit; font-size: 12px; line-height: 1.4; }
-.projectSearch:focus-within { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.projectSearch:focus-within { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .projectSearch input::placeholder { color: var(--text-3); }
 .projectFilters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .projectFilters button, .projectFooter button, .hubEmpty button { min-height: 30px; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--text-2) 25%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bg-1) 72%, transparent); color: var(--text-2); font: 600 12px/1 var(--font-mono, monospace); cursor: pointer; }
-.projectFilters button[aria-pressed='true'], .projectFooter button[aria-current='page'] { border-color: color-mix(in srgb, var(--text-2) 70%, transparent); background: color-mix(in srgb, var(--brand) 74%, transparent); color: var(--text-1); }
-.projectFilters button:hover, .projectFooter button:hover:not(:disabled), .hubEmpty button:hover { border-color: var(--text-2); color: var(--text-1); }
+.projectFilters button[aria-pressed='true'], .projectFooter button[aria-current='page'] { border-color: color-mix(in srgb, var(--warm-5) 70%, transparent); background: color-mix(in srgb, var(--warm-5) 74%, transparent); color: var(--text-1); }
+.projectFilters button:hover, .projectFooter button:hover:not(:disabled), .hubEmpty button:hover { border-color: var(--warm-4); color: var(--text-1); }
 .projectList { display: grid; gap: 6px; }
 .projectRow { display: grid; grid-template-columns: auto minmax(130px, 1.4fr) auto minmax(90px, .75fr) auto; align-items: center; gap: 12px; min-width: 0; padding: 8px 9px; border: 1px solid color-mix(in srgb, var(--text-2) 19%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--bg-0) 46%, transparent); }
-.projectRow:hover, .projectRow:focus-within { border-color: color-mix(in srgb, var(--text-2) 58%, transparent); background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.projectRow:hover, .projectRow:focus-within { border-color: color-mix(in srgb, var(--warm-4) 58%, transparent); background: color-mix(in srgb, var(--warm-4) 18%, transparent); }
 .projectGlyph { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid color-mix(in srgb, var(--text-2) 32%, transparent); border-radius: 10px; color: var(--text-2); background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 45%, transparent), color-mix(in srgb, var(--bg-1) 86%, transparent)); }
 .projectIdentity { min-width: 0; display: grid; gap: 2px; }
 .projectIdentity strong { overflow: hidden; color: var(--text-1); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
@@ -1307,7 +1307,7 @@
 .projectBranch { min-width: 0; display: flex; align-items: center; gap: 5px; overflow: hidden; color: var(--text-2); font: 12px/1.2 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
 .projectBranch svg { width: 13px; height: 13px; flex: none; }
 .projectOpen { min-height: 30px; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--brand) 54%, transparent); color: var(--text-1); font: 600 12px/1 var(--font-mono, monospace); cursor: pointer; }
-.projectOpen:hover, .projectOpen:focus-visible { border-color: var(--text-1); box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 44%, transparent); }
+.projectOpen:hover, .projectOpen:focus-visible { border-color: var(--text-1); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 44%, transparent); }
 .projectFooter { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--text-3); font: 12px/1.4 var(--font-mono, monospace); }
 .projectFooter nav { display: flex; gap: 4px; }
 .projectFooter button { min-width: 28px; min-height: 26px; padding: 4px 7px; }
@@ -1325,7 +1325,7 @@
 .libraryArt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; }
 .libraryItem strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .libraryItem small { overflow: hidden; color: var(--text-3); font: 12px/1.25 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
-.libraryItem:hover .libraryArt, .libraryItem:focus-visible .libraryArt { border-color: var(--text-2); box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 35%, transparent); }
+.libraryItem:hover .libraryArt, .libraryItem:focus-visible .libraryArt { border-color: var(--warm-4); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 35%, transparent); }
 .integrationGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
 .integrationItem { min-width: 0; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent); border-radius: 9px; color: var(--text-2); text-align: center; text-decoration: none; }
 .integrationItem > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--brand) 42%, transparent); color: var(--text-1); font: 700 12px/1 var(--font-mono, monospace); }
@@ -1860,8 +1860,8 @@
 .hubTabs button[aria-selected='true'],
 .railTabs button[aria-selected='true'] {
   color: var(--text-1);
-  border-color: color-mix(in srgb, var(--brand) 62%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 32%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 62%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-5) 32%, transparent);
 }
 
 /* Decorative pseudo-glows stay inside the Hub box: the document cannot grow

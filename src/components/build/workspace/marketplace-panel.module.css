@@ -37,12 +37,12 @@
 }
 
 .marketplace-panel-action:hover {
-  border-color: var(--violet);
+  border-color: var(--warm-4);
   color: var(--violet-soft);
 }
 
 .marketplace-panel-action:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid var(--warm-4);
   outline-offset: 3px;
 }
 

@@ -141,6 +141,35 @@
   --ok: rgb(52 211 153);
   --warn: var(--gold);
   --err: rgb(248 113 113);
+
+  /* --- Unified warm/cool rhythm ------------------------------------
+     Owner direction: a section must read as a *mix* of the two authored
+     pigments — violet (`--brand`) and gold (`--gold`) — not as violet
+     with gold sprinkled on top. And a card must answer the pointer in
+     gold: hover, focus and the selected state all acknowledge in the
+     warm end of the ramp, on every page, so the whole product carries
+     one colour rhythm instead of a different one per screen.
+
+     These are derived colours, not new pigments: `color-mix` over the
+     two values above. The palette keeps exactly two authored colours,
+     and the raw-hex gate still covers the entire surface because no
+     literal is introduced here.
+
+     Naming runs cool -> warm. `--warm-1` is 80% violet / 20% gold;
+     `--warm-5` is the gold itself. The midpoint (`--warm-3`) is the
+     hover pigment: it still carries the violet identity, so hovering
+     does not feel like leaving the product's palette, while reading
+     unmistakably warm next to an un-hovered card.
+     ------------------------------------------------------------------ */
+  --warm-1: color-mix(in srgb, var(--brand) 80%, var(--gold));
+  --warm-2: color-mix(in srgb, var(--brand) 60%, var(--gold));
+  --warm-3: color-mix(in srgb, var(--brand) 40%, var(--gold));
+  --warm-4: color-mix(in srgb, var(--brand) 20%, var(--gold));
+  --warm-5: var(--gold);
+  /* Selected labels and figures. Gold on `--bg-0` is 12.6:1, so this is a
+     safer text pigment than violet (4.3:1) — warmth improves the contrast
+     rather than trading it away. */
+  --warm-ink: var(--gold);
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;

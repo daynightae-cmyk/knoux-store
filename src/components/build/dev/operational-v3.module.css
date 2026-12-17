@@ -20,7 +20,7 @@
   border-bottom: 1px solid color-mix(in srgb, var(--text-2) 20.39%, transparent);
 }
 .page :global(.dev-panel__body) { padding: 16px; }
-.page :global(.dev-list--selected) { background: color-mix(in srgb, var(--text-3) 27.84%, transparent); box-shadow: inset 2px 0 var(--text-2), 0 0 12px var(--operational-glow); }
+.page :global(.dev-list--selected) { background: color-mix(in srgb, var(--text-3) 27.84%, transparent); box-shadow: inset 2px 0 var(--warm-5), 0 0 12px var(--operational-glow); }
 .page :global(.dev-kv) dd { overflow-wrap: anywhere; }
 .page :global(.dev-list) button { min-width: 0; }
 .page :global(.dev-list) strong { overflow-wrap: anywhere; }
@@ -46,7 +46,7 @@
   text-align: start; border: 1px solid color-mix(in srgb, var(--text-3) 36.08%, transparent); border-radius: 11px;
   background: linear-gradient(143deg,var(--bg-2),var(--bg-1)); color: var(--text-1);
 }
-.catalog button[aria-pressed='true'] { border-color: var(--text-2); box-shadow: inset 0 0 14px color-mix(in srgb, var(--brand) 37.65%, transparent), 0 0 13px var(--operational-glow); }
+.catalog button[aria-pressed='true'] { border-color: var(--warm-5); box-shadow: inset 0 0 14px color-mix(in srgb, var(--warm-5) 37.65%, transparent), 0 0 13px var(--operational-glow); }
 .catalog small { color: var(--text-2); }
 .catalog span { color: var(--text-2); font: 12px var(--font-mono,monospace); }
 
@@ -91,10 +91,10 @@
 }
 .agentDirectory small { color: var(--text-2); font: 12px var(--font-mono, monospace); }
 .agentDirectory button[aria-pressed='true'] {
-  border-color: var(--text-2);
-  box-shadow: inset 0 0 18px color-mix(in srgb, var(--brand) 26.67%, transparent);
+  border-color: var(--warm-5);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--warm-5) 26.67%, transparent);
 }
-.agentDirectory button:hover, .agentDirectory button:focus-visible { border-color: var(--text-2); }
+.agentDirectory button:hover, .agentDirectory button:focus-visible { border-color: var(--warm-4); }
 .agentProfile {
   padding: clamp(12px, 2vw, 22px);
   background: radial-gradient(ellipse at 90% 0, color-mix(in srgb, var(--bg-2) 45.88%, transparent), color-mix(in srgb, var(--bg-1) 74.9%, transparent) 75%);

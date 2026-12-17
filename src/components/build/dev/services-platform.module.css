@@ -43,7 +43,7 @@
   font-size: 14px;
   cursor: pointer;
 }
-.tabs button[aria-selected='true'] { color: var(--text-1); border-bottom-color: var(--text-2); box-shadow: 0 10px 16px -12px var(--brand); }
+.tabs button[aria-selected='true'] { color: var(--text-1); border-bottom-color: var(--text-2); box-shadow: 0 10px 16px -12px var(--warm-5); }
 .tabs button:hover { color: var(--text-1); }
 
 .mastheadScene { position: relative; z-index: 1; min-height: 252px; display: grid; place-items: end center; padding-bottom: 12px; pointer-events: none; background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 62%); }
@@ -101,7 +101,7 @@
   flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text-1); font-size: 14px; outline: none;
   border-radius: 0 !important; padding: 0 !important; min-height: 0 !important; width: 100%;
 }
-.search:focus-within { border-color: var(--text-2); box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 30.2%, transparent); }
+.search:focus-within { border-color: var(--warm-4); box-shadow: 0 0 14px color-mix(in srgb, var(--warm-4) 30.2%, transparent); }
 .select select {
   min-height: 46px;
   padding: 0 12px;
@@ -125,7 +125,7 @@
   text-decoration: none !important;
   box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 30.2%, transparent);
 }
-.register:hover, .register:focus-visible { box-shadow: 0 0 26px color-mix(in srgb, var(--brand) 50.2%, transparent); }
+.register:hover, .register:focus-visible { box-shadow: 0 0 26px color-mix(in srgb, var(--warm-4) 50.2%, transparent); }
 
 .rows { display: grid; gap: 34px; position: relative; }
 .row { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 34px); align-items: start; }
@@ -162,7 +162,7 @@
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 14.12%, transparent), inset 0 0 18px color-mix(in srgb, var(--brand) 12.16%, transparent), 0 12px 28px color-mix(in srgb, var(--bg-0) 45.1%, transparent);
   transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
 }
-.card:hover, .card:focus-within { border-color: var(--text-2); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 21.96%, transparent), inset 0 0 24px color-mix(in srgb, var(--brand) 18.82%, transparent), 0 0 26px color-mix(in srgb, var(--brand) 34.9%, transparent), 0 12px 28px color-mix(in srgb, var(--bg-0) 45.1%, transparent); transform: translateY(-2px); }
+.card:hover, .card:focus-within { border-color: var(--warm-4); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 21.96%, transparent), inset 0 0 24px color-mix(in srgb, var(--warm-4) 18.82%, transparent), 0 0 26px color-mix(in srgb, var(--warm-4) 34.9%, transparent), 0 12px 28px color-mix(in srgb, var(--bg-0) 45.1%, transparent); transform: translateY(-2px); }
 .card header { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .cardIcon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid color-mix(in srgb, var(--text-2) 34.9%, transparent); border-radius: 10px; background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 50.2%, transparent), color-mix(in srgb, var(--bg-2) 90.2%, transparent)); color: var(--text-1); }
 .cardIcon svg { width: 20px; height: 20px; }
@@ -187,7 +187,7 @@
   text-decoration: none !important;
   box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 34.9%, transparent);
 }
-.open:hover, .open:focus-visible { box-shadow: 0 0 22px color-mix(in srgb, var(--brand) 58.04%, transparent); }
+.open:hover, .open:focus-visible { box-shadow: 0 0 22px color-mix(in srgb, var(--warm-4) 58.04%, transparent); }
 .configure { color: var(--text-2) !important; font-size: 12.5px; text-decoration: none !important; border-bottom: 1px solid color-mix(in srgb, var(--text-2) 30.2%, transparent); padding-bottom: 2px; }
 .configure:hover, .configure:focus-visible { color: var(--text-1) !important; border-bottom-color: var(--text-2); }
 

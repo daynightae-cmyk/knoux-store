@@ -53,7 +53,7 @@
 .router :global(.dev-route) { position: relative; z-index: 1; padding-top: 4px; }
 .router :global(.dev-page-heading) > p { max-width: 68ch; }
 .router :global(.dev-tabs) { margin: 8px 0 12px; }
-.router :global(.dev-tab--active) { border-color: var(--text-2); box-shadow: 0 9px 18px -10px var(--brand); }
+.router :global(.dev-tab--active) { border-color: var(--warm-5); box-shadow: 0 9px 18px -10px var(--warm-5); }
 
 /* ---------------------------------------------------------------- panel base */
 .panel {
@@ -90,7 +90,7 @@
   border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   box-shadow:
     0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--warm-4) 26%, transparent),
     0 0 28px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
@@ -453,11 +453,11 @@
 .orbitNode:hover,
 .orbitNode:focus-visible {
   opacity: 1;
-  border-color: var(--node-accent, var(--text-2));
+  border-color: var(--node-accent, var(--warm-5));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent),
-    0 0 26px color-mix(in srgb, var(--node-accent, var(--text-2)) 60%, transparent),
-    inset 0 0 16px color-mix(in srgb, var(--node-accent, var(--text-2)) 26%, transparent),
+    0 0 26px color-mix(in srgb, var(--node-accent, var(--warm-5)) 60%, transparent),
+    inset 0 0 16px color-mix(in srgb, var(--node-accent, var(--warm-5)) 26%, transparent),
     0 12px 26px color-mix(in srgb, var(--bg-0) 50%, transparent);
 }
 
@@ -650,8 +650,8 @@
 }
 .providerLink:hover,
 .providerLink:focus-visible {
-  border-color: var(--text-2);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 40%, transparent);
+  border-color: var(--warm-4);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -765,7 +765,7 @@
 }
 .router .prompt textarea:focus-visible {
   border-color: var(--text-1);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--brand) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--warm-4) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
 }
 .router .prompt textarea::placeholder { color: var(--text-3); }
 
@@ -777,7 +777,7 @@
 }
 .router .prompt :global(.dev-field:focus-visible) {
   border-color: var(--text-1);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 32%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 32%, transparent);
 }
 
 /* The primary action is the Build dashboard's gold, not a violet outline. */
@@ -882,7 +882,7 @@
   cursor: pointer;
   transition: border-color .18s ease, background .18s ease;
 }
-.check:hover { border-color: color-mix(in srgb, var(--text-2) 60%, transparent); }
+.check:hover { border-color: color-mix(in srgb, var(--warm-4) 60%, transparent); }
 .check:has(:checked) {
   border-color: color-mix(in srgb, var(--gold) 60%, transparent);
   background: color-mix(in srgb, var(--bg-2) 50%, transparent);

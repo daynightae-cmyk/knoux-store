@@ -114,7 +114,7 @@
 .map{width:100%;height:auto;display:block}
 .mapLegend{font:12px var(--mono);color:var(--text-3);padding:0 14px 14px;margin:0}
 .mapEmpty{min-height:240px;display:grid;place-items:center;color:var(--text-3);font-size:12px;padding:24px;text-align:center}
-.marker{cursor:pointer;outline-offset:4px}.marker:focus-visible{outline:2px solid var(--text-2);outline-offset:3px;border-radius:4px}.marker:focus-visible .markerDot{filter:drop-shadow(0 0 10px var(--text-2))}
+.marker{cursor:pointer;outline-offset:4px}.marker:focus-visible{outline:2px solid var(--warm-4);outline-offset:3px;border-radius:4px}.marker:focus-visible .markerDot{filter:drop-shadow(0 0 10px var(--text-2))}
 .markerDot{filter:drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 95%, transparent))}
 .markerLabel{fill:var(--text-1);font-size:12px;font-family:var(--sans);pointer-events:none}
 .regionDetail{padding:16px;display:grid;gap:8px;align-content:start}
@@ -272,7 +272,7 @@
 .formField{display:grid;gap:6px;padding:10px 14px 4px;border:0;margin:0}
 .formField>label,.formField>legend{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);padding:0}
 .formField textarea{width:100%;box-sizing:border-box;border:1px solid var(--bg-2);border-radius:12px;background:var(--bg-0);color:var(--text-1);font:12px var(--sans);padding:10px 12px;resize:vertical}
-.formField textarea:focus-visible,.formField input:focus-visible{outline:2px solid var(--text-2);outline-offset:2px}
+.formField textarea:focus-visible,.formField input:focus-visible{outline:2px solid var(--warm-4);outline-offset:2px}
 .formField textarea::placeholder{color:var(--text-3)}
 
 /* =====================================================================
@@ -373,7 +373,7 @@
   border-color:color-mix(in srgb, var(--brand) 42%, transparent);color:var(--text-2);
   transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
 }
-.tab:hover,.sectionTab:hover,.filterPill:hover{transform:translateY(-1px);border-color:color-mix(in srgb, var(--text-2) 85%, transparent);color:var(--text-1)}
+.tab:hover,.sectionTab:hover,.filterPill:hover{transform:translateY(-1px);border-color:color-mix(in srgb, var(--warm-4) 85%, transparent);color:var(--text-1)}
 .tabActive,.sectionTabActive,.filterPillActive{
   background:linear-gradient(135deg,var(--brand),var(--bg-2) 70%);
   border-color:var(--text-1);color:var(--text-1);
@@ -386,8 +386,8 @@
 }
 .providerCard:hover,.modelCard:hover,.modelPick:hover{
   transform:translateY(-2px);
-  border-color:color-mix(in srgb, var(--text-2) 85%, transparent);
-  box-shadow:0 22px 50px color-mix(in srgb, var(--bg-0) 60%, transparent),0 0 30px color-mix(in srgb, var(--brand) 35%, transparent);
+  border-color:color-mix(in srgb, var(--warm-4) 85%, transparent);
+  box-shadow:0 22px 50px color-mix(in srgb, var(--bg-0) 60%, transparent),0 0 30px color-mix(in srgb, var(--warm-4) 35%, transparent);
 }
 
 /* Primary actions: reference violet with a bright rim. */
@@ -399,7 +399,7 @@
 }
 .primaryAction:hover,.cardAction:hover:not(:disabled),.syncButton:hover:not(:disabled){
   transform:translateY(-1px);
-  box-shadow:0 0 32px color-mix(in srgb, var(--brand) 70%, transparent),0 0 0 1px color-mix(in srgb, var(--text-1) 40%, transparent) inset;
+  box-shadow:0 0 32px color-mix(in srgb, var(--warm-4) 70%, transparent),0 0 0 1px color-mix(in srgb, var(--text-1) 40%, transparent) inset;
 }
 
 /* Map panel: brighter stage, room to breathe, internal fit. */

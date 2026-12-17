@@ -18,7 +18,7 @@
 .executionControls input[type='checkbox'] { margin-top: 2px; accent-color: var(--text-2); }
 .executionConfirm { display: grid; gap: 5px; }
 .executionConfirm input { min-height: 40px; padding: 8px 10px; color: var(--text-1); background: var(--bg-0); border: 1px solid color-mix(in srgb, var(--text-2) 43.14%, transparent); border-radius: 8px; font: 12px var(--font-mono, monospace); }
-.executionConfirm input:focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.executionConfirm input:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 .executionActions { display: flex; flex-wrap: wrap; gap: 8px; }
 .executionActions button, .executionActions a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px;

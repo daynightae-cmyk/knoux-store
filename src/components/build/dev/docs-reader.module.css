@@ -24,8 +24,8 @@
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
 .groups button em { font-style: normal; color: var(--text-3); }
-.groups button:hover { border-color: color-mix(in srgb, var(--text-2) 50.2%, transparent); color: var(--text-1); }
-.groups button[aria-pressed='true'] { border-color: var(--text-2); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-1); }
+.groups button:hover { border-color: color-mix(in srgb, var(--warm-4) 50.2%, transparent); color: var(--text-1); }
+.groups button[aria-pressed='true'] { border-color: var(--warm-5); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-1); }
 .groups button[aria-pressed='true'] em { color: var(--text-1); }
 .locked {
   display: grid;
@@ -67,13 +67,13 @@
   letter-spacing: .12em;
   text-decoration: none;
 }
-.locked a:hover { border-color: var(--text-1); box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 30.2%, transparent); }
+.locked a:hover { border-color: var(--text-1); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 30.2%, transparent); }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding-block-end: 8px; }
 .toolbar :global(.dev-doc-meta) { display: flex; flex-wrap: wrap; gap: 5px 12px; margin: 0; padding-block: 4px; color: var(--text-2); }
 .toolbar code { overflow-wrap: anywhere; }
 .modes { display: flex; gap: 5px; }
 .modes button { min-height: 42px; border: 1px solid var(--text-3); border-radius: 9px; background: var(--bg-2); color: var(--text-1); padding-inline: 12px; cursor: pointer; }
-.modes button[aria-pressed='true'] { border-color: var(--text-2); background: var(--bg-2); }
+.modes button[aria-pressed='true'] { border-color: var(--warm-5); background: var(--bg-2); }
 .document { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .35fr); align-items: start; gap: 12px; }
 .markdown { grid-column: 1 / -1; min-width: 0; padding: clamp(13px, 2vw, 26px); border: 1px solid var(--bg-2); border-radius: 11px; background: var(--bg-1); color: var(--text-1); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
 .document:has(.outline) .markdown { grid-column: 1; }
@@ -87,7 +87,7 @@
 .outline { display: grid; gap: 7px; border-inline-start: 1px solid var(--text-3); padding-inline-start: 10px; font-size: 13px; line-height: 1.5; }
 .outline a { overflow-wrap: anywhere; }
 .raw.raw { max-width: 100%; border-radius: 10px; padding: 12px; }
-.desk :where(button, input, a):focus-visible { outline: 2px solid var(--text-2); outline-offset: 2px; }
+.desk :where(button, input, a):focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 @media (max-width: 1040px) {
   .document { grid-template-columns: minmax(0, 1fr); }
   .outline { grid-row: 1; max-block-size: 130px; overflow: auto; }

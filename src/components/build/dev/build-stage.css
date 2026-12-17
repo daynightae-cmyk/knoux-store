@@ -137,8 +137,8 @@
   font-size: 12px; padding: 7px 11px; min-height: 34px; display: inline-flex; align-items: center;
 }
 .knoux-stage .dev-engineering-tabs a[aria-current='page'] {
-  background: color-mix(in srgb, var(--text-2) 20%, transparent); color: var(--text-1); border-color: color-mix(in srgb, var(--text-2) 50%, transparent);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  background: color-mix(in srgb, var(--text-2) 20%, transparent); color: var(--text-1); border-color: color-mix(in srgb, var(--warm-5) 50%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-5) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
 }
 .knoux-stage .dev-actions { margin: 0; }
 .knoux-stage .dev-kv { font-size: 12.5px; }
@@ -248,7 +248,7 @@
   color: var(--text-1); border-bottom: 1px solid color-mix(in srgb, var(--text-2) 28%, transparent);
 }
 .knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 7px 8px; font-size: 12px; }
-.knoux-stage[data-stage='ai'] .tableFrame tbody tr:hover { background: color-mix(in srgb, var(--brand) 22%, transparent); }
+.knoux-stage[data-stage='ai'] .tableFrame tbody tr:hover { background: color-mix(in srgb, var(--warm-4) 22%, transparent); }
 
 .knoux-stage[data-stage='ai'] .content { min-width: 0; max-width: 100%; }
 .knoux-stage[data-stage='ai'] .tableFrame { max-width: 100%; overflow-x: auto; scrollbar-gutter: stable; }
@@ -270,7 +270,7 @@
 .knoux-stage .knoux-table-frame table { width: 100%; }
 .knoux-stage .knoux-table-frame thead th { background: color-mix(in srgb, var(--bg-2) 94%, transparent); color: var(--text-1); }
 .knoux-stage .knoux-table-frame :is(th, td) { padding: 6px 7px; font-size: 12px; }
-.knoux-stage .knoux-table-frame tbody tr:hover { background: color-mix(in srgb, var(--brand) 22%, transparent); }
+.knoux-stage .knoux-table-frame tbody tr:hover { background: color-mix(in srgb, var(--warm-4) 22%, transparent); }
 
 /* One Platform: decorative vapor wisps extend past the frame; clip them so the
    section owns the viewport exactly like every other stage. */

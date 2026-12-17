@@ -5,7 +5,7 @@
 .dev-shell button,.dev-shell input,.dev-shell textarea{font:inherit}
 .dev-shell button{cursor:pointer}
 .dev-shell button:disabled{cursor:not-allowed;opacity:.48}
-.dev-shell :focus-visible,.dev-entry :focus-visible{outline-offset:3px;outline:2px solid var(--text-2)}
+.dev-shell :focus-visible,.dev-entry :focus-visible{outline-offset:3px;outline:2px solid var(--warm-4)}
 .dev-shell__top{border-bottom:1px solid var(--dev-border);background:var(--bg);justify-content:space-between;align-items:center;gap:16px;min-height:57px;padding:0 25px;display:flex}
 .dev-shell__identity{letter-spacing:-.07em;align-items:center;gap:7px;font-size:17px;font-weight:800;display:flex}
 .dev-shell__identity strong{color:var(--brand);letter-spacing:.08em;border:1px solid var(--brand);margin-inline-start:5px;padding:3px 5px;font-size:12px}
@@ -20,7 +20,7 @@
 .dev-sidebar nav{gap:3px;display:grid}
 .dev-nav-link{border:1px solid transparent;border-radius:5px;align-items:center;gap:12px;min-height:36px;padding:8px 10px;font-size:12px;transition:background .2s,color .2s;display:flex;color:var(--text-2)!important}
 .dev-nav-link span{color:var(--text-2);text-align:center;width:18px;font-size:16px}
-.dev-nav-link:hover,.dev-nav-link--active{background:var(--surface-2);border-color:var(--line-strong);color:var(--text)!important;box-shadow:inset 2px 0 var(--violet)}
+.dev-nav-link:hover,.dev-nav-link--active{background:var(--surface-2);border-color:var(--line-strong);color:var(--text)!important;box-shadow:inset 2px 0 var(--warm-4)}
 .dev-sidebar__projects{border-top:1px solid var(--bg-2);gap:12px;padding:15px 9px;display:grid}
 .dev-mini-label{color:var(--text-2)}
 .dev-sidebar__projects a{color:var(--text-2);text-overflow:ellipsis;white-space:nowrap;font-size:12px;overflow:hidden}
@@ -140,7 +140,7 @@
 .dev-machine__core strong{letter-spacing:-.07em;font-size:28px}
 .dev-machine__core span{font:12px var(--font-mono,monospace);letter-spacing:.12em;color:var(--text-2)}
 .dev-machine__node{left:var(--node-x);top:var(--node-y);color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:5px;width:95px;min-height:53px;position:absolute;transform:translate(-50%,-50%);box-shadow:none}
-.dev-machine__node--active{background:var(--surface-2);border-color:var(--violet);box-shadow:0 0 16px color-mix(in srgb, var(--text-3) 14.12%, transparent)}
+.dev-machine__node--active{background:var(--surface-2);border-color:var(--warm-5);box-shadow:0 0 16px color-mix(in srgb, var(--text-3) 14.12%, transparent)}
 .dev-machine__node span,.dev-machine__node strong{display:block}
 .dev-machine__node span{font:12px var(--font-mono,monospace);color:var(--text-3)}
 .dev-machine__node strong{margin-top:4px;font-size:12px}
@@ -269,7 +269,7 @@
 .dev-shell__views::-webkit-scrollbar{display:none}
 .dev-shell__view{flex:none;min-width:0;border:0;background:transparent;color:var(--text-2);font:700 12px/1 var(--font-mono,monospace);letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;cursor:pointer;white-space:nowrap;border-inline-end:1px solid color-mix(in srgb, var(--text-2) 12%, transparent)}
 .dev-shell__view:hover{color:var(--text-1);background:color-mix(in srgb, var(--bg-0) 40%, transparent)}
-.dev-shell__view--active{color:var(--brand);border-bottom:2px solid var(--brand);background:color-mix(in srgb, var(--brand) 12%, transparent)}
+.dev-shell__view--active{color:var(--warm-5);border-bottom:2px solid var(--warm-5);background:color-mix(in srgb, var(--warm-5) 12%, transparent)}
 @media (max-width:760px){.dev-shell__view{padding:8px 12px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.dev-shell *,.dev-entry *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
@@ -301,7 +301,7 @@
 .dev-app-filters > span { font: 12px var(--font-mono, monospace); color: var(--text-3); white-space: nowrap; padding-bottom: 12px; }
 .dev-app-tabs { display: flex; gap: 5px; border-bottom: 1px solid var(--bg-2); margin-bottom: 15px; }
 .dev-app-tabs button { border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; background: transparent; color: var(--text-3); font-size: 12px; }
-.dev-app-tabs button[aria-pressed="true"] { border-color: var(--brand); color: var(--text-1); }
+.dev-app-tabs button[aria-pressed="true"] { border-color: var(--warm-5); color: var(--text-1); }
 .dev-app-preview__stage { width: 100%; display: flex; justify-content: center; overflow: hidden; background: var(--bg-0); padding-top: 8px; }
 .dev-app-preview__stage > div { flex: none; overflow: hidden; }
 .dev-app-preview > a { display: inline-block; color: var(--text-2) !important; font-size: 12px; margin-top: 5px; }

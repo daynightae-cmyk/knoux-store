@@ -342,15 +342,15 @@
 }
 
 .sections button:hover {
-  border-color: color-mix(in srgb, var(--text-2) 60%, transparent);
+  border-color: color-mix(in srgb, var(--warm-4) 60%, transparent);
   color: var(--text-1);
 }
 
 .sections button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--brand), var(--brand));
+  background: linear-gradient(135deg, var(--warm-5), var(--warm-5));
   border-color: var(--text-1);
   color: var(--text-1);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 55%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-5) 55%, transparent);
 }
 
 /* The reference draws every workspace control with a line glyph. */
@@ -441,7 +441,7 @@
 .tool:hover {
   border-color: var(--text-1);
   color: var(--text-1);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 45%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-4) 45%, transparent);
 }
 
 .modeSwitch {
@@ -465,9 +465,9 @@
 }
 
 .modeSwitch button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--brand), var(--brand));
+  background: linear-gradient(135deg, var(--warm-5), var(--warm-5));
   color: var(--text-1);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 50%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--warm-5) 50%, transparent);
 }
 
 /* ── orbital stage ──────────────────────────────────────────────────────── */
@@ -546,7 +546,7 @@
 
 .node:hover {
   border-color: color-mix(in srgb, var(--text-1) 70%, transparent);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--brand) 50%, transparent), 0 12px 26px color-mix(in srgb, var(--bg-0) 42%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--warm-4) 50%, transparent), 0 12px 26px color-mix(in srgb, var(--bg-0) 42%, transparent);
   transform: translateY(-2px) rotateX(2.6deg);
 }
 
@@ -557,8 +557,8 @@
 
 .node[aria-pressed='true'] {
   border-color: var(--text-1);
-  background: linear-gradient(115deg, color-mix(in srgb, var(--brand) 94%, transparent), color-mix(in srgb, var(--bg-2) 94%, transparent));
-  box-shadow: 0 0 30px color-mix(in srgb, var(--brand) 60%, transparent), inset 0 0 20px color-mix(in srgb, var(--text-2) 18%, transparent);
+  background: linear-gradient(115deg, color-mix(in srgb, var(--warm-5) 94%, transparent), color-mix(in srgb, var(--bg-2) 94%, transparent));
+  box-shadow: 0 0 30px color-mix(in srgb, var(--warm-5) 60%, transparent), inset 0 0 20px color-mix(in srgb, var(--warm-5) 18%, transparent);
 }
 
 .node[data-dimmed='true'] {
@@ -940,10 +940,10 @@
 }
 
 .dossierTabs button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--brand), var(--brand));
+  background: linear-gradient(135deg, var(--warm-5), var(--warm-5));
   border-color: var(--text-1);
   color: var(--text-1);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 50%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-5) 50%, transparent);
 }
 
 .dossierBody {
@@ -1258,7 +1258,7 @@
 
 .dossierActions button:hover:not(:disabled) {
   border-color: var(--text-1);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 40%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 
 .dossierActions button:first-child {
@@ -1405,7 +1405,7 @@
 }
 
 .motionControl:hover {
-  border-color: color-mix(in srgb, var(--text-2) 60%, transparent);
+  border-color: color-mix(in srgb, var(--warm-4) 60%, transparent);
   color: var(--text-1);
 }
 
