@@ -40,222 +40,63 @@
   "ignoreBinaries": [],
   "ignoreExportsUsedInFile": true,
   "ignoreIssues": {
-    "src/components/build/dev/DevUI.tsx": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/verification.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/stages.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/tokenizer.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/workspace-state.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/knoux-modes.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/spatial.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/types.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/deployment.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/project-adapter.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/http/rate-limit.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/contact/intake-guard.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/security/headers.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/ai/context-manager.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/ai/cost.ts": [
-      "exports"
-    ],
-    "src/lib/wordpress/wordpress-org.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/wordpress/asset-policy.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/auth/redirect.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/navigation.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/growth.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/solutions.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/wordpress.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/services.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/capabilities.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/software.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/composer-rules.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/product-anatomy-data.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/product-visuals.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/entities.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/knouxMark.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/analytics.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/motion.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/model-router.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/intent.ts": [
-      "exports",
-      "types"
-    ],
-    "src/components/three/LivingParticleMark.tsx": [
-      "exports",
-      "types"
-    ],
-    "src/components/wordpress/ExternalMarketplace.tsx": [
-      "exports",
-      "types"
-    ],
-    "src/components/RequestForm.tsx": [
-      "exports",
-      "types"
-    ],
+    "src/components/build/dev/DevUI.tsx": ["exports", "types"],
+    "src/lib/build/verification.ts": ["exports", "types"],
+    "src/lib/build/stages.ts": ["exports", "types"],
+    "src/lib/build/tokenizer.ts": ["exports", "types"],
+    "src/lib/build/workspace-state.ts": ["exports", "types"],
+    "src/lib/build/knoux-modes.ts": ["exports", "types"],
+    "src/lib/build/spatial.ts": ["exports", "types"],
+    "src/lib/build/types.ts": ["exports", "types"],
+    "src/lib/build/deployment.ts": ["exports", "types"],
+    "src/lib/build/project-adapter.ts": ["exports", "types"],
+    "src/lib/http/rate-limit.ts": ["exports", "types"],
+    "src/lib/contact/intake-guard.ts": ["exports", "types"],
+    "src/lib/security/headers.ts": ["exports", "types"],
+    "src/lib/ai/context-manager.ts": ["exports", "types"],
+    "src/lib/ai/cost.ts": ["exports"],
+    "src/lib/wordpress/wordpress-org.ts": ["exports", "types"],
+    "src/lib/wordpress/asset-policy.ts": ["exports", "types"],
+    "src/lib/auth/redirect.ts": ["exports", "types"],
+    "src/data/navigation.ts": ["exports", "types"],
+    "src/data/growth.ts": ["exports", "types"],
+    "src/data/solutions.ts": ["exports", "types"],
+    "src/data/wordpress.ts": ["exports", "types"],
+    "src/data/services.ts": ["exports", "types"],
+    "src/data/capabilities.ts": ["exports", "types"],
+    "src/data/software.ts": ["exports", "types"],
+    "src/data/composer-rules.ts": ["exports", "types"],
+    "src/data/product-anatomy-data.ts": ["exports", "types"],
+    "src/data/product-visuals.ts": ["exports", "types"],
+    "src/lib/entities.ts": ["exports", "types"],
+    "src/lib/knouxMark.ts": ["exports", "types"],
+    "src/lib/analytics.ts": ["exports", "types"],
+    "src/lib/motion.ts": ["exports", "types"],
+    "src/lib/build/model-router.ts": ["exports", "types"],
+    "src/lib/build/intent.ts": ["exports", "types"],
+    "src/components/three/LivingParticleMark.tsx": ["exports", "types"],
+    "src/components/wordpress/ExternalMarketplace.tsx": ["exports", "types"],
+    "src/components/RequestForm.tsx": ["exports", "types"],
     "src/components/build/workspace/KnouxBuildWorkspace.tsx": [
       "exports",
       "types"
     ],
-    "src/components/build/dev/BuildEntryGate.tsx": [
-      "exports",
-      "types"
-    ],
-    "src/components/build/spatial/ProjectHud.tsx": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/providers.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/api-guard.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/bridge-protocol.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/bridge-keys.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/bridge-config.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/diagnostics.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/build/permissions.ts": [
-      "exports",
-      "types"
-    ],
-    "src/data/product-anatomy-layout.ts": [
-      "exports",
-      "types"
-    ],
-    "src/components/build/orb-icons.ts": [
-      "exports",
-      "types"
-    ],
-    "src/components/identity/knoux-sentinel.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/wordpress/external.ts": [
-      "exports",
-      "types"
-    ],
-    "src/lib/supabase/config.ts": [
-      "exports",
-      "types"
-    ],
-    "src/components/build/providers/UniversalProviderEngine.tsx": [
-      "exports"
-    ],
-    "src/lib/build/custom-provider.ts": [
-      "exports"
-    ],
-    "src/lib/build/knoux-build-mode.ts": [
-      "exports",
-      "types"
-    ]
+    "src/components/build/dev/BuildEntryGate.tsx": ["exports", "types"],
+    "src/components/build/spatial/ProjectHud.tsx": ["exports", "types"],
+    "src/lib/build/providers.ts": ["exports", "types"],
+    "src/lib/build/api-guard.ts": ["exports", "types"],
+    "src/lib/build/bridge-protocol.ts": ["exports", "types"],
+    "src/lib/build/bridge-keys.ts": ["exports", "types"],
+    "src/lib/build/bridge-config.ts": ["exports", "types"],
+    "src/lib/build/diagnostics.ts": ["exports", "types"],
+    "src/lib/build/permissions.ts": ["exports", "types"],
+    "src/data/product-anatomy-layout.ts": ["exports", "types"],
+    "src/components/build/orb-icons.ts": ["exports", "types"],
+    "src/components/identity/knoux-sentinel.ts": ["exports", "types"],
+    "src/lib/wordpress/external.ts": ["exports", "types"],
+    "src/lib/supabase/config.ts": ["exports", "types"],
+    "src/components/build/providers/UniversalProviderEngine.tsx": ["exports"],
+    "src/lib/build/custom-provider.ts": ["exports"],
+    "src/lib/build/knoux-build-mode.ts": ["exports", "types"]
   }
 }
