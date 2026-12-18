@@ -25,13 +25,13 @@ for (const width of widths) {
       expect(response?.status()).toBe(200);
       await expect(page.locator('#main-content h1')).toHaveCount(1);
       if (route === '/build') {
-        // The workspace header is the reusable instrument bar (`.bo-head`): the
-        // identity, the mode slot and the measured facts band. It replaced the
-        // route-private `.dev-stage-head`, so the modes are asserted here rather
-        // than on the old element.
-        await expect(page.locator('.bo-head')).toBeVisible();
-        await expect(page.locator('.bo-head__strip')).toBeAttached();
-        await expect(page.getByRole('group', { name: 'Workspace view' })).toBeVisible();
+        // VISUAL_R3: /build is the fixed R3 shell. `.r3-header` is the single
+        // instrument bar (identity + surface tabs + real fact pills) and the
+        // "Build surfaces" navigation is the one source of the view switcher.
+        // The legacy `.bo-head` / `.bo-head__strip` / "Workspace view" group no
+        // longer exist on this route (probe-confirmed absent).
+        await expect(page.locator('.r3-header')).toBeVisible();
+        await expect(page.getByRole('navigation', { name: 'Build surfaces' })).toBeVisible();
       } else if (route === '/build/providers') {
         // The Providers stage fills the shell content area, so the shared crumb
         // is intentionally hidden via CSS on that route.
@@ -47,7 +47,10 @@ for (const width of widths) {
       } else {
         await expect(page.locator('.dev-crumb')).toBeVisible();
       }
-      await expect(page.locator(`.dev-nav-link[href="${route}"]`)).toHaveAttribute('aria-current', 'page');
+      // R3 /build renders its destination rail as `.r3-nav-link`; every other
+      // Build route keeps the legacy shell's `.dev-nav-link` rail.
+      const navLink = route === '/build' ? '.r3-nav-link' : '.dev-nav-link';
+      await expect(page.locator(`${navLink}[href="${route}"]`)).toHaveAttribute('aria-current', 'page');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
       expect(await page.locator('#main-content').evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
       if (info.project.name === 'desktop' && (route === '/build' || width === 1440 && ['/build/terminal', '/build/powershell', '/build/apps'].includes(route))) {
@@ -119,7 +122,9 @@ test('Build shell and composer pass automated accessibility at desktop and mobil
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/build');
     await expect(page.locator('.dev-access-note')).toBeVisible();
-    const result = await new AxeBuilder({ page }).include('.dev-cinematic').analyze();
+    // VISUAL_R3: /build is the fixed R3 shell (`.r3-shell`); the legacy
+    // `.dev-cinematic` wrapper no longer exists on this route (probe-confirmed).
+    const result = await new AxeBuilder({ page }).include('.r3-shell').analyze();
     expect(result.violations).toEqual([]);
   }
 });
