@@ -1,0 +1,188 @@
+{
+  "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+  "task_id": "PL-022",
+  "task_version": 1,
+  "model_id": "openai/gpt-6.3-astra",
+  "provider_slug": "openrouter",
+  "endpoint_id": null,
+  "fixture_id": "FIX-PL-022",
+  "fixture_commit": "d1876db46edd1aa627719afe9c6839560af6ac61",
+  "model_version": null,
+  "execution_mode": "model_probe",
+  "params": {
+    "connection_id": "962646d6-7b86-4819-89da-a8071f1f9c65"
+  },
+  "image_digest": null,
+  "runner_image_digest": "sha256:dfadddb0a41c2902e2ce666c731238752e4e30129c754d35ceae7333e2141e56",
+  "state": "FAILED",
+  "budget_cap_usd": "0.010000",
+  "cost_usd": "0.000000000000",
+  "requested_by": "KNOUX Admin",
+  "requested_by_user": "36eb5197-b243-457f-8c1e-b73cb36f4991",
+  "workspace_id": "3d90a33c-89b3-4142-8d6e-2d01f02f5aa0",
+  "idempotency_key": null,
+  "correlation_id": null,
+  "attempt": 0,
+  "cancel_requested": false,
+  "failure_class": "AUTH_FAILURE",
+  "failure_detail": "{\"error\":{\"message\":\"invalid api key\",\"type\":\"authentication_error\"}}",
+  "started_at": "2026-12-12T04:29:33.435Z",
+  "finished_at": "2026-12-12T04:29:33.463Z",
+  "created_at": "2026-12-12T04:29:33.413Z",
+  "steps": [
+    {
+      "step_id": "158",
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "seq": 1,
+      "kind": "state",
+      "level": "info",
+      "message": "run accepted; validating task, fixture and budget",
+      "detail": {},
+      "recorded_at": "2026-12-12T04:29:33.423Z"
+    },
+    {
+      "step_id": "159",
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "seq": 2,
+      "kind": "state",
+      "level": "info",
+      "message": "scheduled on openai-chat-completions @ http://127.0.0.1:9911/v1",
+      "detail": {},
+      "recorded_at": "2026-12-12T04:29:33.434Z"
+    },
+    {
+      "step_id": "160",
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "seq": 3,
+      "kind": "policy",
+      "level": "info",
+      "message": "isolation: in_process (container isolation NOT_AVAILABLE on this host)",
+      "detail": {
+        "isolation": "in_process",
+        "container_isolation": false,
+        "runner_image_digest": "sha256:dfadddb0a41c2902e2ce666c731238752e4e30129c754d35ceae7333e2141e56"
+      },
+      "recorded_at": "2026-12-12T04:29:33.436Z"
+    },
+    {
+      "step_id": "161",
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "seq": 4,
+      "kind": "model_call",
+      "level": "info",
+      "message": "sample 1/1: openrouter/openai/gpt-6.3-astra",
+      "detail": {
+        "model": "openai/gpt-6.3-astra",
+        "sample": 0,
+        "endpoint": "http://127.0.0.1:9911/v1"
+      },
+      "recorded_at": "2026-12-12T04:29:33.440Z"
+    },
+    {
+      "step_id": "162",
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "seq": 5,
+      "kind": "model_call",
+      "level": "error",
+      "message": "provider error: AUTH_FAILURE",
+      "detail": {
+        "detail": "{\"error\":{\"message\":\"invalid api key\",\"type\":\"authentication_error\"}}",
+        "http_status": 401,
+        "classification": "AUTH_FAILURE"
+      },
+      "recorded_at": "2026-12-12T04:29:33.446Z"
+    },
+    {
+      "step_id": "163",
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "seq": 6,
+      "kind": "artifact",
+      "level": "info",
+      "message": "evidence registered and hash-verified (4 artifacts)",
+      "detail": {
+        "hashes": [
+          "43962efdb16292964b591dc4bbea5d19f8f889d4a23289f0c3169ec1188e8671",
+          "9548f9d02b94e4b5e71179bb271af8eacc5d1e946f827b2f69eff5035a534679",
+          "c5e8fd51d00a606a8120d285244b9b1bc48b9f996f81880f7fc49f9ec2d7734f",
+          "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814"
+        ]
+      },
+      "recorded_at": "2026-12-12T04:29:33.462Z"
+    }
+  ],
+  "measurements": [
+    {
+      "run_id": "80fd8ebd-299a-4947-bf74-8a8eecec3d79",
+      "sample_index": 0,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost_usd": null,
+      "cost_source": "UNAVAILABLE",
+      "ttft_ms": null,
+      "total_ms": 2,
+      "retries": 0,
+      "http_status": 401,
+      "provider_reported": {
+        "reported": false,
+        "inputTokens": null,
+        "totalTokens": null,
+        "outputTokens": null
+      },
+      "local_measured": {
+        "wall_ms": 1797049773443
+      },
+      "model_version": null,
+      "endpoint_url": "http://127.0.0.1:9911/v1/chat",
+      "measured_at": "2026-12-12T04:29:33.444Z",
+      "price_snapshot_id": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "5571a272-a480-41fb-be02-289ba19658bb",
+      "sha256": "43962efdb16292964b591dc4bbea5d19f8f889d4a23289f0c3169ec1188e8671",
+      "kind": "provider_responses",
+      "mime_type": "application/json",
+      "bytes": "577",
+      "storage_uri": "file:var/evidence/80fd8ebd-299a-4947-bf74-8a8eecec3d79/43962efdb16292964b591dc4bbea5d19f8f889d4a23289f0c3169ec1188e8671.json",
+      "registered_by": "kpl-verifier",
+      "created_at": "2026-12-12T04:29:33.452Z",
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    },
+    {
+      "evidence_id": "aacace9b-7016-48f4-9de8-4a58733fb0d9",
+      "sha256": "9548f9d02b94e4b5e71179bb271af8eacc5d1e946f827b2f69eff5035a534679",
+      "kind": "assertion_results",
+      "mime_type": "application/json",
+      "bytes": "1023",
+      "storage_uri": "file:var/evidence/80fd8ebd-299a-4947-bf74-8a8eecec3d79/9548f9d02b94e4b5e71179bb271af8eacc5d1e946f827b2f69eff5035a534679.json",
+      "registered_by": "kpl-verifier",
+      "created_at": "2026-12-12T04:29:33.452Z",
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    },
+    {
+      "evidence_id": "0c34c518-4d8e-44b5-98e0-5e7e7094e7d3",
+      "sha256": "c5e8fd51d00a606a8120d285244b9b1bc48b9f996f81880f7fc49f9ec2d7734f",
+      "kind": "measurements",
+      "mime_type": "application/json",
+      "bytes": "332",
+      "storage_uri": "file:var/evidence/80fd8ebd-299a-4947-bf74-8a8eecec3d79/c5e8fd51d00a606a8120d285244b9b1bc48b9f996f81880f7fc49f9ec2d7734f.json",
+      "registered_by": "kpl-verifier",
+      "created_at": "2026-12-12T04:29:33.452Z",
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    },
+    {
+      "evidence_id": "8a11c2e0-1ebc-400e-93de-1fa046005c84",
+      "sha256": "d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814",
+      "kind": "fixture_bundle",
+      "mime_type": "application/json",
+      "bytes": "953",
+      "storage_uri": "file:var/evidence/80fd8ebd-299a-4947-bf74-8a8eecec3d79/d1876db46edd1aa627719afe9c6839560af6ac61b1f48e85c9768a707fb29814.json",
+      "registered_by": "kpl-verifier",
+      "created_at": "2026-12-12T04:29:33.452Z",
+      "verified_at": "2026-12-12T04:29:33.455Z"
+    }
+  ],
+  "manifest": null,
+  "result": null
+}

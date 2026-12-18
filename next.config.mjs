@@ -39,6 +39,27 @@ const nextConfig = {
   // dev server without the two fighting over the same build directory.
   distDir: process.env.NEXT_DIST_DIR || '.next',
 
+  // WP-R9 (F-T07-002): no source maps in a production build. Browser maps are
+  // already off by default; the 1,096 `.map` files the audit found were the
+  // server/prerender maps, so the server and prerender phases are switched off
+  // explicitly as well.
+  productionBrowserSourceMaps: false,
+  enablePrerenderSourceMaps: false,
+  experimental: {
+    serverSourceMaps: false,
+    turbopackSourceMaps: false,
+  },
+
+  // WP-R12 (F-T14-002): provenance for /api/version. Vercel's git deployments
+  // provide VERCEL_GIT_COMMIT_SHA/REF at runtime; scripts/build.mjs fills the
+  // KNOUX_BUILD_* / BUILD_TIMESTAMP fallbacks for local and CLI builds and
+  // this `env` block inlines them into the server bundle at build time.
+  env: {
+    KNOUX_BUILD_COMMIT: process.env.VERCEL_GIT_COMMIT_SHA || process.env.KNOUX_BUILD_COMMIT || '',
+    KNOUX_BUILD_BRANCH: process.env.VERCEL_GIT_COMMIT_REF || process.env.KNOUX_BUILD_BRANCH || '',
+    BUILD_TIMESTAMP: process.env.BUILD_TIMESTAMP || '',
+  },
+
   /**
    * Worktrees created under a shared parent often reuse one installed
    * `node_modules` through a junction. Turbopack refuses to resolve a package

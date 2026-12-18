@@ -1,0 +1,20 @@
+[
+  {
+    "url": {
+      "host": "127.0.0.1:59743",
+      "pathname": "/textures/welcome-nebula.webp"
+    },
+    "contentType": "image/webp",
+    "bytes": 145884,
+    "sha256": "063906f28038345eddd1617fb018a5b400c8ea9d6bfddba37a347dbd17284dde"
+  },
+  {
+    "url": {
+      "host": "127.0.0.1:59743",
+      "pathname": "/textures/welcome-dust.webp"
+    },
+    "contentType": "image/webp",
+    "bytes": 7638,
+    "sha256": "5e1cf9e0a5a036d9332b12f43399fc50a6c494be5e65c7bb4ce88dd64d26d62e"
+  }
+]

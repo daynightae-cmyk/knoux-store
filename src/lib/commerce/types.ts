@@ -186,4 +186,10 @@ export type OrderRecord = {
 export type PaymentStart =
   | { kind: 'offline'; orderStatus: OrderStatus; paymentStatus: PaymentStatus; instructions: string }
   | { kind: 'redirect'; url: string; providerRef: string }
+  /**
+   * The key already owns an order, so this request is a replay. No payment was
+   * started: the order is returned in whatever state it is really in, and the
+   * buyer is pointed at that state instead of being charged again.
+   */
+  | { kind: 'existing'; orderStatus: OrderStatus; paymentStatus: PaymentStatus; instructions: string }
   | { kind: 'error'; code: string; message: string };

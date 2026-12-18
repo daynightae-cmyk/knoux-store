@@ -21,10 +21,11 @@ qa-*.png
 # Preserve the supplied design originals; generated browser evidence stays local.
 !/references/build V3/*.png
 !/references/nsis/originals/*.png
-# Preserve the five owner-approved FREE AI UNIVERSE references: the manifest
-# records their SHA-256, and the docs build against them, so they belong in Git
-# rather than only in one worktree.
-!/docs/free-ai-universe/references/*.png
+# Recovery 2026-12-16: unique Proof Lab references and Free AI Universe baseline
+# captures recovered from outside the repository. Explicit per-folder exceptions,
+# not a blanket un-ignore; see docs/recovery/2026-12-16-restored-material/README.md.
+!/references/proof-lab-standalone/*.png
+!/references/free-ai-universe-baseline-20261213/*.png
 /references/build V3/qa/
 
 # Accidental nested checkout of this same repository. It carries its own .git,
@@ -116,8 +117,6 @@ public/knoux-particles.bin
 /scripts/*
 !/scripts/css-integrity.mjs
 !/scripts/css-integrity-matrix.mjs
-# Chooses the production bundler when node_modules is a shared junction.
-!/scripts/build.mjs
 # Trusted child-process script spawned by the generated-project executor's preview stage.
 !/scripts/generated-preview-process.mjs
 !/scripts/signal/

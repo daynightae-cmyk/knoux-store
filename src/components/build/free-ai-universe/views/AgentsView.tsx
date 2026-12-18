@@ -19,7 +19,7 @@ const TOOL_OPTIONS = ['Web search', 'File operations', 'Code execution', 'Data a
 
 export function AgentsView({ providerOs }: Readonly<{ providerOs: AgentsSnapshot }>) {
   if (!providerOs) return <output className={styles.state}>Agent inventory unavailable.</output>;
-  if (providerOs.persistence === 'AUTH_REQUIRED') return <div className={styles.stack}><header className={styles.viewHeader}><div><Breadcrumb trail={['Free AI Universe', 'Coding Agents']} /><h1 className={styles.viewTitle}>KNOUX <span>Coding Agents</span></h1></div></header><div className={styles.state} aria-live="polite"><div><strong>Sign-in required</strong><p>Agent inventory is owner-scoped. Authenticate to view measured local agents.</p><Link className={styles.primaryAction} href="/login">Sign in →</Link></div></div></div>;
+  if (providerOs.persistence === 'AUTH_REQUIRED') return <div className={styles.stack}><header className={styles.viewHeader}><div><Breadcrumb trail={['Free AI Universe', 'Coding Agents']} /><h1 className={styles.viewTitle}>KNOUX <span>Coding Agents</span></h1></div></header><div className={styles.state} aria-live="polite"><div><strong>Sign-in required</strong><p>Agent inventory is owner-scoped. Authenticate to view measured local agents.</p><Link className={styles.primaryAction} href="/login?next=%2Fbuild%2Ffree-ai-universe">Sign in →</Link></div></div></div>;
 
   const agents = providerOs.agents ?? [];
   const inventory = providerOs.inventory ?? [];

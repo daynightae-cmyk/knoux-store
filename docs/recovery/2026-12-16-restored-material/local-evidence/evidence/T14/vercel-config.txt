@@ -1,0 +1,23 @@
+Vercel Configuration Check
+==========================
+
+vercel.json: NOT FOUND
+- Command: dir "K:\Knoux Projects\KNOuX Store\Base\vercel.json"
+- Result: Cannot find path - does not exist
+
+.vercel/ directory: EXISTS
+- Location: K:\Knoux Projects\KNOuX Store\Base\.vercel\
+- Contents:
+  - project.json (116 bytes)
+  - README.txt (520 bytes)
+
+.vercelignore: EXISTS
+- Location: K:\Knoux Projects\KNOuX Store\Base\.vercelignore (216 bytes)
+- Added in: studio-v2-base branch (commit visible at HEAD)
+- NOT present in: main branch
+
+Notes:
+- Deployment relies on Vercel's auto-detection for Next.js
+- No custom vercel.json configuration (build command, output directory, env vars, etc.)
+- .vercelignore added in studio-v2-base to control deployment artifacts
+- Supabase project in production (cnkddxxhcfceokxzaaot) differs from main branch project (lfelmkweywsfpatythyg)

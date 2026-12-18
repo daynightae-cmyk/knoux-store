@@ -1,0 +1,13 @@
+RLS Count Result
+================
+
+Command: Select-String -Path supabase\**\*.sql -Pattern 'ENABLE ROW LEVEL SECURITY' | Measure-Object
+
+Count    : 83
+Average  :
+Sum      :
+Maximum  :
+Minimum  :
+Property :
+
+Result: 83 occurrences of "ENABLE ROW LEVEL SECURITY" across all migration files.

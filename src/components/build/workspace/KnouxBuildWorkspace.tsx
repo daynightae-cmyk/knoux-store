@@ -38,6 +38,7 @@ import { summariseIntent } from '@/lib/build/intent-summary';
 import type { RoutingDecision } from '@/lib/build/types';
 import { parsePreferences, PREFERENCES_KEY } from '@/lib/build/preferences';
 import './build-os.css';
+import panelStyles from './marketplace-panel.module.css';
 
 /**
  * The workspace furniture is loaded on demand.
@@ -53,6 +54,23 @@ import './build-os.css';
  * They are loaded when the workspace that uses them is rendered.
  */
 const WorkspaceModeSwitcher = dynamic(() => import('./WorkspaceModeSwitcher').then((module) => module.WorkspaceModeSwitcher));
+
+// Marketplace panel wrapper component
+const MarketplacePanelWrapper = ({ children }: { children: ReactNode }) => (
+  <div className={panelStyles['marketplace-panel']}>
+    <div className={panelStyles['marketplace-panel-header']}>
+      <div className={panelStyles['marketplace-panel-title']}>Marketplace</div>
+      <div className={panelStyles['marketplace-panel-actions']}>
+        <button className={panelStyles['marketplace-panel-action']} onClick={() => window.open('/build/market', '_blank')}>Browse Marketplace</button>
+      </div>
+    </div>
+    {children}
+  </div>
+);
+
+// NEW: Marketplace-connected controls panel
+const MarketplaceControls = dynamic(() => import('./MarketplaceControls').then((module) => module.MarketplaceControls));
+
 const BuildWorkspaceHeader = dynamic(() => import('./BuildWorkspaceHeader').then((module) => module.BuildWorkspaceHeader));
 const WorkspaceCanvas = dynamic(() => import('./WorkspaceCanvas').then((module) => module.WorkspaceCanvas));
 const WorkspaceStatusRail = dynamic(() => import('./WorkspaceStatusRail').then((module) => module.WorkspaceStatusRail));
@@ -289,6 +307,14 @@ export function KnouxBuildWorkspace() {
         <div className="bo-body">
           <WorkspaceModeSwitcher />
           <div className="bo-canvas">
+            {/* Marketplace panel - positioned in right workbench for PREVIEW mode */}
+            {state.workspace.activeSurface === 'preview' && (
+              <div className={panelStyles['marketplace-panel-wrapper']}>
+                <MarketplacePanelWrapper>
+                  <MarketplaceControls />
+                </MarketplacePanelWrapper>
+              </div>
+            )}
             {state.workspace.activeSurface === 'overview' ? (
               <SpatialWorkspace />
             ) : state.workspace.activeSurface === 'genesis' ? (

@@ -1,0 +1,350 @@
+{
+  "capturedAt": "2026-12-13T08:11:45.527Z",
+  "base": "http://127.0.0.1:3000",
+  "viewport": {
+    "width": 1670,
+    "height": 941
+  },
+  "records": [
+    {
+      "route": "/build",
+      "base": "http://127.0.0.1:3000",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3000/build"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3000/build",
+        "origin": "http://127.0.0.1:3000",
+        "pathname": "/build",
+        "search": "",
+        "hash": "",
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": [
+          "KNOUX STORE"
+        ],
+        "active": [
+          {
+            "text": "▣01Getting Started",
+            "href": "/build",
+            "class": "dev-nav-link dev-nav-link--active"
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": [
+        {
+          "url": "http://127.0.0.1:3000/api/build/project",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/environment",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/git",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/integrations",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "route": "/build/pipeline",
+      "base": "http://127.0.0.1:3000",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3000/build/pipeline"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3000/build/pipeline",
+        "origin": "http://127.0.0.1:3000",
+        "pathname": "/build/pipeline",
+        "search": "",
+        "hash": "",
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": [
+          "Live Build Orchestration"
+        ],
+        "active": [
+          {
+            "text": "⌁03Build",
+            "href": "/build/pipeline",
+            "class": "dev-nav-link dev-nav-link--active"
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": [
+        {
+          "url": "http://127.0.0.1:3000/api/build/verify",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/project",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/environment",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/git",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/integrations",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "route": "/build/apps",
+      "base": "http://127.0.0.1:3000",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3000/build/apps"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3000/build/apps",
+        "origin": "http://127.0.0.1:3000",
+        "pathname": "/build/apps",
+        "search": "",
+        "hash": "",
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": [
+          "Application Hub"
+        ],
+        "active": [
+          {
+            "text": "⬡04Apps",
+            "href": "/build/apps",
+            "class": "dev-nav-link dev-nav-link--active"
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": [
+        {
+          "url": "http://127.0.0.1:3000/api/build/project",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/environment",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/git",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/integrations",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "route": "/build/engineering",
+      "base": "http://127.0.0.1:3000",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3000/build/engineering"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3000/build/engineering",
+        "origin": "http://127.0.0.1:3000",
+        "pathname": "/build/engineering",
+        "search": "",
+        "hash": "",
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": [
+          "Engineering Workspace"
+        ],
+        "active": [
+          {
+            "text": "◈02Engineering",
+            "href": "/build/engineering",
+            "class": "dev-nav-link dev-nav-link--active"
+          },
+          {
+            "text": "console",
+            "href": "/build/engineering?area=console",
+            "class": ""
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": [
+        {
+          "url": "http://127.0.0.1:3000/api/build/ai/models",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/ai/providers",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/context",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/project",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/environment",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/git",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/integrations",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "route": "/build/providers",
+      "base": "http://127.0.0.1:3000",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3000/build/providers"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3000/build/providers",
+        "origin": "http://127.0.0.1:3000",
+        "pathname": "/build/providers",
+        "search": "",
+        "hash": "",
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": [
+          "KNOUX Providers"
+        ],
+        "active": [
+          {
+            "text": "✣10Providers",
+            "href": "/build/providers",
+            "class": "dev-nav-link dev-nav-link--active"
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": [
+        {
+          "url": "http://127.0.0.1:3000/api/build/provider-os",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/project",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/environment",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/git",
+          "status": 401
+        },
+        {
+          "url": "http://127.0.0.1:3000/api/build/integrations",
+          "status": 401
+        }
+      ]
+    }
+  ]
+}

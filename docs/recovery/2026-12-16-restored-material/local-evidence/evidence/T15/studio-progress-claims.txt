@@ -1,0 +1,71 @@
+studio-v2-progress.md Claim Extraction & Verification
+======================================================
+
+File: docs/studio-v2-progress.md (untracked, committed in dfc9f09)
+Date: 2026-12-15
+
+CLAIMS EXTRACTED:
+
+1. "Phase 0 — audit before coding. Phase 1-9 NOT STARTED" (Lines 14-19)
+   - Explicitly stated, no interface work done
+   - VERDICT: ACCURATE
+
+2. "HEAD = 2548485" (Line 26)
+   - git rev-parse HEAD = 2548485
+   - VERDICT: ACCURATE
+
+3. "130 commits ahead of local main" (Line 33)
+   - git rev-list --count main..HEAD = 130
+   - VERDICT: ACCURATE
+
+4. "Typecheck PASS, Lint PASS, Build PASS, Unit tests 1426 pass" (Lines 90-96)
+   - Verified: all gates pass at HEAD 2548485
+   - VERDICT: ACCURATE
+
+5. "CSS integrity: 68 docs, 27 stylesheets, 15 route families" (Line 94)
+   - npm run audit:css-integrity output matches
+   - VERDICT: ACCURATE
+
+6. "Dead code: KNOWN ISSUE — oxc parser OOM on large codebase" (Line 95)
+   - npx knip OOMs (exit 134), not a code defect
+   - VERDICT: ACCURATE
+
+7. "E2E store tests: 5/5 pass" (Line 96)
+   - npx playwright test e2e/store.spec.ts --project=desktop --workers=1: 5 pass
+   - VERDICT: ACCURATE
+
+8. "9 branches merged into HEAD" (Lines 108-117)
+   - git log --merges --oneline: 9 merge commits listed
+   - VERDICT: ACCURATE
+
+9. "3 unmerged branches preserved" (Lines 132-138)
+   - fix/auth-callback-public-origin (6 commits)
+   - recover/catalog-on-main (1 commit)
+   - recovery/software-universe-bafc4ba (1 commit)
+   - All verified via git branch -a
+   - VERDICT: ACCURATE
+
+10. "Risk R1: Host RAM 11.9 GB with ~1.8 GB free" (Line 209)
+    - Not independently verified (no systeminfo output saved)
+    - VERDICT: UNVERIFIED
+
+11. "Risk R2: K: has ~1.6 GB free. Build writes ~220 MB" (Line 210)
+    - Not independently verified
+    - VERDICT: UNVERIFIED
+
+12. "Risk R4: Branch protection on main is active (confirmed)" (Line 212)
+    - gh api repos/daynightae-cmyk/knoux-store/branches/main/protection
+    - Response: HTTP 404 "Branch not protected"
+    - REALITY: main is NOT protected
+    - DELTA: CLAIM IS FALSE
+    - VERDICT: INACCURATE (CRITICAL)
+
+13. "Risk R5: 44 E2E tests failed in prior run" (Line 213)
+    - e2e/.artifacts-20704/.last-run.json exists with 44 failures
+    - VERDICT: ACCURATE
+
+14. "Next step: Finish Phase -1 steps 5-8: merge to main via PR, push, tag pre-studio-v2" (Lines 221-222)
+    - Accurate reflection of remaining work
+    - VERDICT: ACCURATE
+
+SUMMARY: 11 ACCURATE, 1 INACCURATE (CRITICAL), 2 UNVERIFIED

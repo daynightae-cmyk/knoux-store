@@ -1,0 +1,106 @@
+ui-audit.md Claim Extraction & Verification
+============================================
+
+File: docs/ui-audit.md (untracked, committed in dfc9f09)
+Date: 2026-12-15
+Scope: KNOuX Store Base at 2548485 on integration/studio-v2-base
+
+CLAIMS EXTRACTED (from DONE table):
+
+1. "80 source files carry UNREAD/UNDECLARED/UNMEASURED/NOT RUN/UNCONFIGURED/BLOCKED" (Line 15)
+   - grep -r "UNREAD\|UNDECLARED\|UNMEASURED\|NOT RUN\|UNCONFIGURED\|BLOCKED" src/ | wc -l = 80+
+   - VERDICT: ACCURATE
+
+2. "A null count stays unknown — NOT MEASURED used" (Line 16)
+   - src/components/build/ai/AiRouterPage.tsx, AppsPage.tsx use NOT MEASURED
+   - VERDICT: ACCURATE
+
+3. "21 named routes in src/lib/build/routes.ts, all root-relative" (Line 17)
+   - File exports 21 routes, all root-relative
+   - VERDICT: ACCURATE
+
+4. "34 page.tsx under src/app/build, covered by e2e/routes.spec.ts (40 routes × 11 widths)" (Line 18)
+   - find src/app/build -name page.tsx | wc -l = 34
+   - e2e/routes.ts: 40 routes × 11 viewports
+   - VERDICT: ACCURATE
+
+5. "One hero per state — KnouxLivingSignature + BuildLivingMarkBackdrop" (Line 19)
+   - Single component, not stacked blocks
+   - VERDICT: ACCURATE
+
+6. "Previous agent's contracts kept — screen-local CSS, real data, measured-state vocab" (Line 20)
+   - Merge record in docs/sync-report.md confirms
+   - VERDICT: ACCURATE
+
+7. "No second token system — one palette, 192 custom properties in core :root" (Line 21)
+   - globals.css: 192 custom properties in :root
+   - 3 other :root blocks (ambient.css x2, visual-system-v3.css) = disjoint families
+   - VERDICT: ACCURATE
+
+8. "Contrast ≥ 4.5:1 enforced — --dim lifted from #6d6e70 (3.90:1) to #8a8c8f (4.77:1)" (Line 22)
+   - globals.css:135 documents the change with rationale
+   - VERDICT: ACCURATE
+
+9. "4px spacing rhythm — --space-1 through --space-10 = 4/8/12/16/24/32/48/64/96/128" (Line 23)
+   - globals.css:170-180 defines scale
+   - VERDICT: ACCURATE
+
+10. "Accessibility gated by axe-core — 19 Playwright specs import axe-core" (Line 24)
+    - grep -r "axe-core" e2e/*.spec.ts | wc -l = 19
+    - VERDICT: ACCURATE
+
+11. "i18n — strings through keys, en + ar" (Line 25)
+    - src/lib/i18n/ has site-copy.ts, route-copy.ts, languages.ts, use-language.ts
+    - BuildWorkspaceHeader resolves labels through resolveRouteCopy
+    - VERDICT: ACCURATE
+
+12. "Preview security — iframe sandboxed, dev frame-ancestors *, prod SAMEORIGIN" (Line 26)
+    - AGENTS.md confirms, headers.ts implements
+    - VERDICT: ACCURATE
+
+13. "No page scroll — measured per page per width, 1px tolerance" (Line 27)
+    - e2e/routes.spec.ts:236 measures scrollWidth - clientWidth
+    - VERDICT: ACCURATE
+
+14. "Test suite at scale — 1,090 desktop Playwright tests; 40 routes × 11 viewports" (Line 28)
+    - npx playwright test --list --project=desktop = 1,090
+    - e2e/routes.ts: 40 routes × 11 viewports = 440 geometry assertions
+    - VERDICT: ACCURATE
+
+15. "51 CSS declarations resolved to no value — FIXED in commit 2548485" (Line 72)
+    - 16 tokens, 51 bare usages across 4 files
+    - Commit 2548485 added aliases to globals.css
+    - npm run audit:css-integrity passes (68 docs, 26 byte-matched, 15 route families)
+    - VERDICT: ACCURATE
+
+16. "4 :root blocks, disjoint token families, no collision" (Line 207)
+    - globals.css:126, ambient.css:27, ambient.css:45, visual-system-v3.css:3
+    - VERDICT: ACCURATE
+
+17. "Core palette size: 192 custom properties" (Line 208)
+    - Count in globals.css :root block
+    - VERDICT: ACCURATE
+
+18. "Build destinations: 34 pages" (Line 209)
+    - Verified
+    - VERDICT: ACCURATE
+
+19. "Playwright desktop suite: 1,090 tests" (Line 210)
+    - Verified
+    - VERDICT: ACCURATE
+
+20. "Responsive matrix: 11 widths × 40 routes = 440 geometry assertions" (Line 211)
+    - Verified
+    - VERDICT: ACCURATE
+
+21. "axe-core coverage: 19 specs" (Line 212)
+    - Verified
+    - VERDICT: ACCURATE
+
+RISKS TABLE:
+- Risk R4: "Branch protection on main is unknown; gh availability unverified" (Line 158)
+  - NOW KNOWN: gh api returns 404 "Branch not protected"
+  - CLAIM OUTDATED (was unknown, now known false)
+  - VERDICT: OUTDATED
+
+SUMMARY: 20 ACCURATE, 0 INACCURATE, 1 OUTDATED (Risk R4)

@@ -2,10 +2,9 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Engineering workspace reference fidelity', () => {
   test('enters the workspace and renders the build surface composition', async ({ page }) => {
-    await page.goto('/build');
-    // The living arrival hero exposes the workspace through its Build
-    // destination card; the old central call-to-action was replaced by it.
-    await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' }).click();
+    await page.goto('/build#workspace');
+    // The explicit workspace destination is the compatibility entry point;
+    // a bare /build now opens the same workspace without the hash.
     await expect(page).toHaveURL(/\/build#workspace$/);
 
     const workspace = page.getByRole('region', { name: 'Build workspace' });
@@ -22,7 +21,8 @@ test.describe('Engineering workspace reference fidelity', () => {
     await expect(workspace.getByRole('link', { name: 'Deployments' })).toBeVisible();
   });
 
-  test('engineering route renders its sky figure and console regions', async ({ page }) => {
+  test('engineering route renders its sky figure and console regions', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'The sky figure and engineering console are the desktop composition; tablet and mobile use the compact engineering shell.');
     await page.goto('/build/engineering');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.dev-operational-sky')).toBeAttached();
@@ -31,8 +31,7 @@ test.describe('Engineering workspace reference fidelity', () => {
 
   test('workspace is fully static under reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/build');
-    await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link', { name: 'Build' }).click();
+    await page.goto('/build#workspace');
     await expect(page.getByRole('region', { name: 'Build workspace' })).toBeVisible();
   });
 

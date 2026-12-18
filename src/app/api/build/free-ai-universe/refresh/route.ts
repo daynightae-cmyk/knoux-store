@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { guardBuildApi, resolveBuildOwnerId } from '@/lib/build/api-guard';
 import { checkRequestOrigin, publicRequestOrigin } from '@/lib/contact/intake-guard';
-import { FreeUniverseStorageError, latestScanRun, recordNotification, syncCatalogue } from '@/lib/free-ai-universe/repository';
+import { FreeUniverseStorageError, recordNotification, syncCatalogue } from '@/lib/free-ai-universe/repository';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,8 +23,7 @@ export async function POST(request: NextRequest) {
   if (denied) return denied;
 
   try {
-    const { state, counts } = await syncCatalogue();
-    const scan = await latestScanRun().catch(() => null);
+    const { state, counts, scan } = await syncCatalogue();
 
     /*
      * A completed sync is a real event, so it is the one place a notification is
@@ -37,8 +36,8 @@ export async function POST(request: NextRequest) {
       await recordNotification(ownerId, {
         event: 'CATALOGUE_SYNCED',
         subject: `Catalogue synced: ${counts.providers} providers, ${counts.offers} offers`,
-        body: `${counts.evidence} evidence records were upserted from the curated catalogue. ${scan?.status === 'SUCCEEDED' ? 'The scan run completed.' : 'The scan run status is unknown.'}`,
-        sourceEventAt: (scan?.finished_at as string | undefined) ?? new Date().toISOString(),
+        body: `${counts.evidence} evidence records were upserted from the curated catalogue. Scan run ${scan.id} completed.`,
+        sourceEventAt: scan.finished_at ?? new Date().toISOString(),
       }).catch(() => ({ created: false }));
     }
 

@@ -10,11 +10,11 @@ import { KnouxLivingSignature } from './KnouxLivingSignature';
 import { EngineeringWorkspace } from './EngineeringWorkspace';
 import styles from './operational-v3.module.css';
 
-const AREAS = ['workspace', 'overview', 'agents', 'worktrees', 'projects', 'host', 'capabilities', 'sessions', 'permissions', 'diagnostics'] as const;
+const AREAS = ['console', 'workspace', 'overview', 'agents', 'worktrees', 'projects', 'host', 'capabilities', 'sessions', 'permissions', 'diagnostics'] as const;
 const AGENT_PROFILES = ['Architect', 'Builder', 'UI', 'Research', 'Release'] as const;
 export type EngineeringArea = (typeof AREAS)[number];
 export function EngineeringConsole({ area }: { area: string }) {
-  const active: EngineeringArea = AREAS.includes(area as EngineeringArea) ? area as EngineeringArea : 'workspace';
+  const active: EngineeringArea = AREAS.includes(area as EngineeringArea) ? area as EngineeringArea : 'console';
   const { state } = useBuildWorkspace();
   const [inspectedAgent, setInspectedAgent] = useState<(typeof AGENT_PROFILES)[number]>('Architect');
   const planningAgent = inspectedAgent === 'Architect';
@@ -50,9 +50,9 @@ export function EngineeringConsole({ area }: { area: string }) {
     <BuildStage
       variant="engineering"
       className="dev-engineering-banner"
-      kicker="ENGINEERING / ACTIVE ENVIRONMENT"
-      title="Engineering Environment"
-      lede="Measured host and project facts, resolved capabilities, and explicit operating boundaries."
+      kicker="KNOUX / BUILD / ENGINEERING WORKSPACE"
+      title="Engineering Workspace"
+      lede="Build, test and deploy your AI-powered applications with KNOUX Store."
       stamp={context ? `Last checked ${context.measuredAt}` : busy ? 'MEASURING HOST' : 'HOST UNMEASURED'}
       decor={
         <>

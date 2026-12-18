@@ -26,7 +26,7 @@ try {
     page.on('request', (request) => { if (request.url().endsWith('/api/build/ai/stream')) streams++; if (request.url().endsWith('/api/build/ai/generate')) fallbacks++; });
     await page.goto(`${baseURL}/build`);
     await expect(page.getByText('Reading canonical model metadata…', { exact: true })).toHaveCount(0, { timeout: 15000 });
-    await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'LISTENING');
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'LISTENING');
     // Product invariant: KNOUX PRO is the default and renders first; this
     // contract measures the single-pass lifecycle, so it selects Standard
     // explicitly. The five-pass PRO chain is covered by the unit harness.
@@ -43,9 +43,9 @@ try {
     const homeTarget = await homeCancel.boundingBox();
     assert.ok(homeTarget.width >= 44 && homeTarget.height >= 44);
     await homeCancel.click();
-    await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'CANCELLED');
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'CANCELLED');
     releasePrepare();
-    await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage', 'CANCELLED');
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'CANCELLED');
     assert.equal(streams, 0);
     assert.equal(fallbacks, 0);
     await page.unroute('**/api/build/ai/prepare', blockedPrepare);

@@ -27,7 +27,7 @@ For any task implementing, modifying, reviewing, testing or activating the KNOUX
 4. `docs/free-ai-universe/IMPLEMENTATION_STAGES.md`
 5. `docs/free-ai-universe/REFERENCE_MANIFEST.json` and every approved image under `docs/free-ai-universe/references/`.
 
-**Execution ownership is unified:** one agent must deliver each complete vertical slice with its data/schema, server/API behavior, visual design, frontend interaction, real integration, responsive states and tests together. Do not split backend/coding and visual/UI into separate agents or leave a backend-only handoff.
+**Shared execution ownership:** Agents may collaborate directly in the same Base checkout and current branch. Delegate independent design, UI, backend, data, API, visual QA and test tasks as useful. Coordinate file ownership to avoid conflicting writes; an integration owner verifies the complete result.
 
 Preserve the existing KNOuX Store shell, canonical AI registry, Provider Catalog, Provider OS, encrypted credential vault, routing/runtime, authentication, all untracked work, previews, worktrees and reference evidence. Extend existing architecture; never create a competing provider/model registry, vault or application shell.
 
@@ -36,28 +36,49 @@ The five images are owner-approved design references only. Their visible provide
 Start from the real Preview and perform the preservation/Git audit described in the master brief. Do not claim PASS, working, live, free, 24/7 or production-ready without the relevant test/runtime evidence.
 
 
-## Isolated execution lock — KNOUX FREE AI UNIVERSE
+## Owner-wide visual rules — ALL screens, agents and prompts (2026-12-13)
 
-This repository is the isolated feature worktree. Before any feature work, read the root `ISOLATED_WORKSPACE_HANDOFF.md` and `QWENWORK_NEW_PROJECT_AND_TASK.md`, then all files under `docs/free-ai-universe/`.
+These are owner-mandated acceptance rules for every KNOUX Store screen, every agent/worktree implementing a screen, every screen-specific prompt, and every visual QA screenshot. They are not optional styling suggestions.
 
-The only authorized working root is:
-`K:\Knoux Projects\KNOuX Store\.worktrees\free-ai-universe-isolated`
+1. **The shared Build sidebar must be visible in every screen screenshot.** Desktop evidence must show the complete existing sidebar, including its brand/navigation context; never crop it out, hide it for a cleaner composition, place content over it, or replace it with a page-specific sidebar. At smaller widths, keep the existing responsive navigation visibly represented (compact rail or open drawer in the evidence). Do not redesign or duplicate the shared sidebar. Reserve its actual width before laying out page content. No page content may overflow beneath it, collide with it, or be clipped at either horizontal edge.
 
-The only authorized feature branch is:
-`feat/free-ai-universe-isolated`
+2. **Give panels and cards real breathing room.** Independent panels must not touch, overlap, merge visually, or look compressed. On desktop, target at least 16px between major panels/cards, 12–16px between stacked right-column sections, and 18–24px internal panel padding; use the established spacing scale and adjust responsively. In dense right columns (including registries, filters, inspector panels and status cards), use explicit grid/flex gaps, min-width: 0, safe wrapping and clear section hierarchy. Never solve crowding by shrinking text until it becomes unreadable.
 
-Do not edit or run builds from:
-- `K:\Knoux Projects\KNOuX Store\Base`
-- `K:\Knoux Projects\KNOuX Store\.worktrees\market-agents-integration`
-- `K:\Knoux Projects\KNOuX Store\Providers-QA`
-- any other worktree.
+3. **Keep the existing cosmic canvas visible.** Preserve the current section/page background and the surrounding cosmic/nebula atmosphere. The outer page/canvas must not become one large opaque card or boxed wrapper. Do not add a full-screen glass rectangle, full-page opaque gradient, or enclosing panel that masks the stars/nebula. Only individual content surfaces may use glass/panel backgrounds; maintain visible negative space between and around them.
 
-Port 3000 and port 3400 belong to existing work. Use only port 3411 for this feature Preview. Never stop/restart an existing task, scheduled task or preview.
+4. **Use references as foreground composition guidance, not replacement page backgrounds.** Never set an entire screenshot/reference image as the page background or use its opaque background to cover the existing KNOUX canvas. Rebuild/use only the relevant foreground composition (panels, cards, devices, illustrations, light trails and decorative details) over the existing section background. When a reference contains a local background that is genuinely part of one component, confine that treatment to that component's own region; do not replace the global canvas. Preserve the current background already implemented for the section.
 
-The node_modules directory is a junction to Base for space conservation. Do not run npm install/ci, mutate shared dependencies or update package files. Use installed dependencies only; report any unavoidable new dependency before changing it.
+5. **Make the violet-and-gold edge atmosphere unmistakably visible.** Around the outer edges of the page content and key panels, provide intentional, visible violet nebula/smoke and warm gold/amber flame-like light, embers or luminous trails. It must be perceptible at the target screenshot size without obscuring labels, controls or data. Use the approved KNOUX violet/gold tokens and opacity derivatives; keep the effects behind content, clipped/contained to appropriate edges, layered and premium rather than random neon. Static layered gradients/pseudo-elements are preferred. Do not introduce expensive WebGL, animated filter stacks or uncontrolled particle systems. Respect prefers-reduced-motion.
 
-Do not modify Qwen Work global model/provider/security preferences. This feature runs in its own Qwen Work personal project with exactly this working directory. Use This computer and task-level Default Permissions. Never register the Store parent or other worktrees as additional working directories.
+6. **Screen evidence must prove these rules.** Every desktop before/after screenshot and reference comparison must include the full sidebar, visible cosmic canvas, uncluttered panel spacing and the edge atmosphere. Capture the entire viewport; do not crop away failed edges or the sidebar. At minimum compare 1670/1672×941 and a responsive viewport. Any failure is a visual defect to fix, not a reason to waive the rule.
 
-One agent owns the complete implementation. Every feature slice includes design, frontend, backend, data, API wiring, responsive behavior and tests together. No separate backend/UI agent split.
+7. **Reference content is not product truth.** Use reference images for composition, layout and art direction only. Do not copy fictional names, URLs, branches, commits, counts, model labels, provider statuses, tests, connection states, timestamps or other sample facts into the live UI. Every displayed state must come from the actual repository, registry, API or runtime.
 
-Do not merge, cherry-pick or copy source files into Base while the existing Market/Agents task or PR #205 is active. Later integrate only after its merge is verified, using a separate PR and regression checks.
+### Mandatory instruction for every future screen prompt
+Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
+
+## Canonical execution — local main only (owner update 2026-12-16)
+
+- Canonical working root: `K:\Knoux Projects\KNOuX Store\Base`. The only coding checkout and branch is this existing checkout on local `main`.
+- Do not create, switch to, or continue coding on feature, integration, recovery, detached, or other branches; do not create additional worktrees, clones, or project copies.
+- Existing remote PR branches may be used only as delivery transport when repository protection requires a PR. Reuse the already-existing PR/ref; do not move day-to-day implementation into that ref or create another coding branch. Return to local `main`.
+- At task start, inspect the real Preview and its owning process, then perform a bounded task-scoped Git preflight: root, remote, local branch/HEAD, fetched `origin/main`, tracked and untracked changes, relevant stashes/worktrees, active agents touching the target, and relevant PR/CI state.
+- This is not an exhaustive startup lock. Do not freeze safe, non-conflicting work because unrelated historical branches, sessions, artifacts, or worktrees remain. Preserve and ledger them; continue work that does not overlap.
+- Treat every dirty, untracked, stashed, detached, or worktree-only contribution as valuable until content and ancestry comparisons prove otherwise. Never overwrite or copy an older isolated implementation over newer `main` source.
+- Keep the existing Build, Market, Proof Lab, Providers, and Free AI Universe implementations and their unique evidence. Do not delete old worktrees or raw evidence as part of this policy update.
+- Parallel agents may collaborate only with explicit, disjoint file ownership. Do not allow concurrent edits to the same files or duplicate work. Do not impose a repository-wide one-agent limit.
+- Stage exact reviewed paths only. Never use `git add -A`, `git reset --hard`, destructive `git clean`, mass restore, force-push, stash drop, branch/worktree deletion, reflog expiry, or object pruning as a shortcut.
+- Run the relevant real tests and capture exit codes. Commit on local `main`; push to `origin/main` when allowed. If protection requires a PR, use the smallest existing PR transport, wait for required checks, merge, fetch, and verify the remote SHA.
+- Cleanup only after the merged SHA and retained unique content are verified. Remove only task-specific regenerable caches/build outputs not used by a running process; preserve evidence, screenshots, raw captures, user files, and unresolved contributions.
+- Keep approval gates for destructive operations, credentials, paid services, deployments, migrations, and external side effects. Remove workflow friction, not security controls.
+- Keep facts honest: no mock success, no invented state, and no PASS/merged/production claims without direct evidence.
+- Preview processes owned by other projects or agents must not be stopped merely to free a port. Inspect ownership before any restart.
+
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

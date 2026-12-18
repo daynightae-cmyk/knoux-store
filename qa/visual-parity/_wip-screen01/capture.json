@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-13T10:27:01.463Z",
+  "base": "http://127.0.0.1:3311",
+  "viewport": {
+    "width": 1670,
+    "height": 941
+  },
+  "settleMs": 3600,
+  "records": [
+    {
+      "route": "/build/apps",
+      "base": "http://127.0.0.1:3311",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3311/build/apps"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3311/build/apps",
+        "origin": "http://127.0.0.1:3311",
+        "pathname": "/build/apps",
+        "search": "",
+        "hash": "",
+        "title": "KNOuX — Engineering Digital Systems",
+        "h1": [
+          "Application Hub"
+        ],
+        "active": [
+          {
+            "text": "⬡04Apps",
+            "href": "/build/apps",
+            "class": "dev-nav-link dev-nav-link--active"
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": []
+    }
+  ]
+}

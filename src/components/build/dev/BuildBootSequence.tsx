@@ -24,7 +24,7 @@
  *     every exit path so the boot can never loop.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { KnouxLivingSignature } from './KnouxLivingSignature';
 
 const SESSION_KEY = 'knoux-build-boot';
@@ -32,10 +32,12 @@ const HOLD_MS = 1650;
 const RELEASE_MS = 520;
 
 const PHASES = [
-  { at: 0, label: 'KNOUX BUILD' },
-  { at: 520, label: 'ENGINEERING ENVIRONMENT' },
+  { at: 0, label: 'KNOUX ORBIT GATE' },
+  { at: 520, label: 'BUILD DESTINATIONS' },
   { at: 1120, label: 'ENTERING WORKSPACE' },
 ] as const;
+
+const GATE_DESTINATIONS = ['APPS', 'ENGINEERING', 'PIPELINE', 'PROVIDERS', 'MODELS'] as const;
 
 function remember() {
   try {
@@ -131,13 +133,21 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
   }, []);
 
   return (
-    <div className="dev-boot" ref={overlay} aria-hidden="true" data-boot>
+    <div className="dev-boot" ref={overlay} aria-hidden="true" data-boot data-arrival="orbit-gate">
       <div className="dev-boot__stars" />
       <div className="dev-boot__halo" />
       <span className="dev-boot__corner dev-boot__corner--tl" />
       <span className="dev-boot__corner dev-boot__corner--tr" />
       <span className="dev-boot__corner dev-boot__corner--bl" />
       <span className="dev-boot__corner dev-boot__corner--br" />
+      <svg className="dev-boot__paths" viewBox="0 0 800 420" fill="none" aria-hidden="true">
+        <ellipse cx="400" cy="210" rx="330" ry="116" />
+        <ellipse cx="400" cy="210" rx="246" ry="174" />
+        <path d="M70 210h660M400 36v348" />
+      </svg>
+      <div className="dev-boot__destinations" aria-hidden="true">
+        {GATE_DESTINATIONS.map((destination, index) => <span key={destination} style={{ '--gate-index': index } as CSSProperties}>{destination}</span>)}
+      </div>
       <div className="dev-boot__core">
         <div className="dev-boot__orbit">
           <span className="dev-boot__satellite"><i /></span>
@@ -147,6 +157,7 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
         </div>
         <span className="dev-boot__word">KNOuX</span>
         <span className="dev-boot__sub">BUILD</span>
+        <span className="dev-boot__gate-label">KNOUX ORBIT GATE</span>
         <span className="dev-boot__line"><i /></span>
       </div>
       <div className="dev-boot__meta">

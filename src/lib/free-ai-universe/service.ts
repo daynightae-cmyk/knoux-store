@@ -1,5 +1,5 @@
 import { curatedProviders } from './catalog';
-import { effectiveClassification, normalizeRegion } from './classify';
+import { effectiveClassification, isConfirmedFree, normalizeRegion, offerVerification } from './classify';
 import type {
   CatalogProvider,
   FreeOffer,
@@ -29,6 +29,12 @@ export type ProviderConnectionInput = {
 export type UniverseInputs = {
   health?: ProviderHealthInput[];
   connections?: ProviderConnectionInput[];
+  /**
+   * Adapter ids present in the canonical registry. A provider is "registered"
+   * only when its id is in this list; the static catalogue flag is not trusted
+   * for that answer (WP-C6).
+   */
+  adapterIds?: string[];
   generatedAt?: string;
 };
 
@@ -61,7 +67,7 @@ function modelsOf(providers: CatalogProvider[], connectionByProvider: Map<string
         apiIncluded: offer.apiIncluded,
         contextWindow: offer.maxContextTokens,
         availability: connectionByProvider.get(provider.id)?.active ? 'CONNECTED' : 'CATALOG_ONLY',
-        verification: offer.evidence[0]?.status ?? 'UNVERIFIED',
+        verification: offerVerification(offer),
         capabilities: offer.accessScope === 'SELF_HOSTED' ? ['self-hosted'] : ['api'],
       });
     }
@@ -73,7 +79,7 @@ function modelsOf(providers: CatalogProvider[], connectionByProvider: Map<string
 function regionRollupOf(providers: CatalogProvider[]) {
   const regionMap = new Map<string, { providers: Set<string>; offers: number }>();
   for (const provider of providers) {
-    const freeOffers = provider.offers.filter((offer) => isPositiveFree(offer.classification)).length;
+    const freeOffers = provider.offers.filter((offer) => isPositiveFree(offer)).length;
     for (const fact of provider.geo) {
       const region = normalizeRegion(fact.region);
       if (!region) continue;
@@ -97,7 +103,12 @@ function metricsOf(
     providers: providers.length,
     offers: allOffers.length,
     knownFreeProviders: new Set(freeOffers.map((offer) => offer.providerId)).size,
-    freeModels: models.filter((model) => isPositiveFree(model.classification)).length,
+    freeModels: models.filter(
+      (model) =>
+        model.verification === 'VERIFIED' &&
+        model.classification !== 'PAID_ONLY' &&
+        model.classification !== 'UNKNOWN',
+    ).length,
     reviewRequired: allOffers.filter((offer) => offer.evidence.some((record) => record.status !== 'VERIFIED')).length,
     regions: regionMap.size,
   };
@@ -106,15 +117,20 @@ function metricsOf(
 export function buildUniverse(inputs: UniverseInputs = {}): UniverseSnapshot {
   const connectionByProvider = new Map((inputs.connections ?? []).map((row) => [row.providerId, row]));
 
+  const adapterIds = inputs.adapterIds ? new Set(inputs.adapterIds) : null;
   const providers: CatalogProvider[] = curatedProviders.map((provider) => ({
     ...provider,
     offers: provider.offers.map(sanitizeOffer),
     geo: [...provider.geo],
+    // Registration is a fact about the canonical registry, not a catalogue
+    // opinion. Without the registry list the honest answer is "not proven",
+    // which is false — never the static flag.
+    registeredAdapter: adapterIds ? adapterIds.has(provider.id) : false,
   }));
 
   const models = modelsOf(providers, connectionByProvider);
   const allOffers = providers.flatMap((provider) => provider.offers);
-  const freeOffers = allOffers.filter((offer) => isPositiveFree(offer.classification));
+  const freeOffers = allOffers.filter((offer) => isPositiveFree(offer));
   const regionMap = regionRollupOf(providers);
 
   return {
@@ -127,8 +143,16 @@ export function buildUniverse(inputs: UniverseInputs = {}): UniverseSnapshot {
   };
 }
 
-export function isPositiveFree(classification: FreeOfferClass): boolean {
-  return classification !== 'PAID_ONLY' && classification !== 'UNKNOWN';
+/**
+ * Whether an offer is CONFIRMED free.
+ *
+ * Kept under this name because it is the predicate the audit names, but its
+ * answer is now strict: a positive class whose evidence is still
+ * CURATED_REVIEW_REQUIRED or STALE is not confirmed. Views that render a
+ * claim use `hasFreeClaim` and show its verification state alongside it.
+ */
+export function isPositiveFree(offer: FreeOffer): boolean {
+  return isConfirmedFree(offer);
 }
 
 /** Provider detail assembled from the same source of truth as the list. */

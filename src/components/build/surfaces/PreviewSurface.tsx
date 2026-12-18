@@ -24,6 +24,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   const frame = useRef<HTMLIFrameElement>(null); const stage = useRef<HTMLDivElement>(null);
   const sweepFrames = useRef<(HTMLIFrameElement | null)[]>([]);
   const [availableWidth, setAvailableWidth] = useState(0);
+  const [availableHeight, setAvailableHeight] = useState(0);
   const [mode, setMode] = useState('LIVE PREVIEW'); const [inspecting, setInspecting] = useState(false);
   const [inspected, setInspected] = useState<Inspected | null>(null); const [frameLoad, setFrameLoad] = useState(0);
   const [ready, setReady] = useState(false); const [observations, setObservations] = useState<PreviewObservation[]>([]);
@@ -37,11 +38,15 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   const route = state.workspace.selectedRoute ?? '/';
   const target = state.runtime.url && !state.projectRef ? `${state.runtime.url}${route}` : null;
   const viewport = state.preview.viewport;
-  const scale = fit ? Math.min(1, (availableWidth || viewport.width) / viewport.width, 620 / viewport.height) : zoom;
+  // Fit to the canvas, not just to its width: the contained workspace gives the
+  // stage a real height, and a document measured only by width would be cropped.
+  // The 620px cap stays as the fallback until the observer reports a height.
+  const heightBudget = workspace && availableHeight > 0 ? Math.max(160, availableHeight - 4) : 620;
+  const scale = fit ? Math.min(1, (availableWidth || viewport.width) / viewport.width, heightBudget / viewport.height) : zoom;
   const routes = [...new Set(state.snapshot?.routes.map((r) => r.route) ?? [])].filter((r) => !r.includes('[') && !r.includes('*') && !/^\/build(?:\/|$)/.test(r) && !/^\/(?:login|register|reset-password|forgot-password)/.test(r)).sort((left, right) => left.localeCompare(right));
   useEffect(() => {
     const node = stage.current; if (!node) return;
-    const observer = new ResizeObserver(([entry]) => setAvailableWidth(entry.contentRect.width)); observer.observe(node); return () => observer.disconnect();
+    const observer = new ResizeObserver(([entry]) => { setAvailableWidth(entry.contentRect.width); setAvailableHeight(entry.contentRect.height); }); observer.observe(node); return () => observer.disconnect();
   }, [target, mode]);
   useEffect(() => {
     if (!ready) return;
@@ -106,7 +111,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
     if (!workspace) return <Pane title="Preview Studio"><Blocked title="NO ACTIVE RUNTIME" body={blocker} requirement="A real preview runtime is required." /></Pane>;
     const publicScale = Math.min(1, (availableWidth || 260) / publicViewport.width, 492 / publicViewport.height);
     const publicPortrait = publicViewport.height > publicViewport.width;
-    return <Pane title="Preview Studio" meta={<span>{showPublicStore ? 'PUBLIC STORE' : 'RUNTIME REQUIRED'}</span>}>
+    return <Pane title="Preview Studio" meta={<span className={styles.runtimeBadge} data-state={showPublicStore ? 'public' : 'required'}>{showPublicStore ? 'PUBLIC STORE · NOT YOUR RUNTIME' : 'RUNTIME REQUIRED'}</span>}>
       {showPublicStore ? <div className={styles.publicToolbar}>
         <Chips ariaLabel="Public preview device" options={[{ id: 'desktop', label: 'Desktop' }, { id: 'tablet', label: 'Tablet' }, { id: 'phone', label: 'Mobile' }]} value={publicViewport.id} onChange={(id) => {
           const selected = VIEWPORTS.find((viewport) => viewport.id === id);
@@ -119,10 +124,24 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
         {showPublicStore ? <div className={styles.publicScreen} data-portrait={publicPortrait} style={{ width: publicViewport.width * publicScale, height: publicViewport.height * publicScale }}>
             <iframe key={publicRefresh} src="/products" title="Public Store preview" sandbox="allow-same-origin" referrerPolicy="no-referrer" style={{ width: publicViewport.width, height: publicViewport.height, transform: `scale(${publicScale})` }} />
           </div>
-          : <div className={styles.phone}><div className={styles.phoneEmpty}>
-                <span aria-hidden="true" className={styles.phoneIcon}>▯</span>
+          : <div className={styles.phone}>
+              <div className={styles.phoneChrome} aria-hidden="true">
+                <span className={styles.phoneDots} />
+                <span className={styles.phoneUrl}>NO DOCUMENT LOADED</span>
+                <span className={styles.phoneSize}>{viewport.width}×{viewport.height}</span>
+              </div>
+              <div className={styles.phoneEmpty}>
+                <span aria-hidden="true" className={styles.phoneIcon}>
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4.5" y="7.5" width="39" height="27" rx="4" stroke="currentColor" strokeWidth="1.4" opacity=".85" />
+                    <path d="M4.5 13.5h39" stroke="currentColor" strokeWidth="1.1" opacity=".5" />
+                    <path d="M18 40.5h12M24 34.5v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity=".75" />
+                    <path d="M24 18l2.2 4.8L31 25l-4.8 2.2L24 32l-2.2-4.8L17 25l4.8-2.2z" fill="#fbbf24" opacity=".92" />
+                  </svg>
+                </span>
                 <Blocked title="NO ACTIVE RUNTIME" body={blocker} requirement="Connect a project runtime to preview its output." />
-              </div></div>}
+              </div>
+            </div>}
       </div>
       <div className={styles.studioFooter}>
         <button type="button" className="bo-chip" aria-pressed={showPublicStore} onClick={() => setShowPublicStore((open) => !open)}>
@@ -143,7 +162,11 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
       <li><strong>Bundle</strong><small>Unreported</small></li>
       <li data-state={ready ? 'ready' : undefined}><strong>Preview</strong><small>{ready ? 'Document loaded' : 'Waiting'}</small></li>
     </ol>;
-  return <Pane title="Preview Studio" meta={<span>{viewport.width}×{viewport.height} · {ready ? 'SAME-ORIGIN DOCUMENT LOADED' : 'LOAD UNMEASURED'}</span>} actions={<button className="bo-chip" type="button" aria-pressed={inspecting} disabled={!ready} title={!ready ? 'Inspection requires a loaded same-origin document.' : 'Arm DOM inspection'} onClick={() => setInspecting((value) => !value)}>INSPECT</button>}>
+  const haloEvidence = <>
+    <div className="dev-preview-halo"><span>VIEWPORT · {viewport.width}×{viewport.height}</span><span>CONSOLE ERRORS OBSERVED · {observations.filter((o) => o.kind === 'error').length}</span><span>RESOURCE FAILURES OBSERVED · {observations.filter((o) => o.kind === 'resource').length}</span><span>A11Y · {a11y ? 'DOM READ · AUDIT NOT RUN' : 'NOT MEASURED'}</span></div>
+    <details className="dev-preview-evidence"><summary>Runtime & preview evidence</summary><dl className="bo-kv"><dt>Runtime URL</dt><dd>{target}</dd><dt>Source</dt><dd>This deployment itself, independently of imported project runtime state.</dd><dt>Inspection</dt><dd>{ready ? 'Same-origin document readable' : 'Unavailable until loaded'}</dd><dt>Component source mapping</dt><dd>SOURCE MAPPING UNAVAILABLE</dd><dt>Verification</dt><dd>{currentChecks.map((c) => `${c.id}: ${c.status}`).join(', ') || 'NOT RUN FOR CURRENT CLEAN CHECKOUT'}</dd></dl></details>
+  </>;
+  return <Pane title="Preview Studio" meta={<span className={styles.runtimeBadge} data-state={ready ? 'ready' : 'pending'}>{viewport.width}×{viewport.height} · {ready ? 'SAME-ORIGIN LOADED' : 'LOAD UNMEASURED'}</span>} actions={<button className="bo-chip" type="button" aria-pressed={inspecting} disabled={!ready} title={!ready ? 'Inspection requires a loaded same-origin document.' : 'Arm DOM inspection'} onClick={() => setInspecting((value) => !value)}>INSPECT</button>}>
     {!workspace && studioTools}
     <div className={workspace ? styles.runtimeToolbar : 'bo-splitbar'}>
       {workspace ? <label>Preview route<select value={route} onChange={(event) => chooseRoute(event.currentTarget.value)}>
@@ -156,16 +179,21 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
     {!workspace && canvasControls}
     {mode === 'ROUTE ATLAS' ? <section className="dev-route-atlas" aria-label="Route atlas">{routes.map((item) => <button type="button" key={item} onClick={() => chooseRoute(item)} aria-pressed={route === item}><span>◌ {item}</span><small>{routeFacts[item] ?? 'NOT LOADED IN THIS SESSION'}</small></button>)}</section> : null}
     <div className="bo-preview"><div ref={stage} className="bo-preview__stage"><div className="bo-preview__scaled" data-portrait={viewport.height > viewport.width} style={{ width: viewport.width * scale, height: viewport.height * scale }}><div className="bo-preview__frame" style={{ width: viewport.width, height: viewport.height, transform: `scale(${scale})`, position: 'relative' }}><iframe key={`${target}-${state.preview.refreshKey}`} ref={frame} src={target} title={`Live preview of ${route}`} width={viewport.width} height={viewport.height} style={{ width: viewport.width, height: viewport.height }} sandbox="allow-same-origin allow-scripts allow-popups" referrerPolicy="no-referrer" onLoad={() => { let readable = false; try { const doc = frame.current?.contentDocument; readable = !!doc?.body && doc.location.origin === window.location.origin; } catch { /* browser origin restriction */ } setReady(readable); setFrameLoad((n) => n + 1); setInspected(null); setA11y(null); setObservations([]); setRouteFacts((old) => ({ ...old, [route]: readable ? 'SAME-ORIGIN LOADED · HTTP STATUS UNMEASURED' : 'INSPECTION BLOCKED BY ORIGIN POLICY' })); }} />{ghost && opacity > 0 ? <div className="dev-reference-ghost" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity, backgroundImage: `url(${ghost})`, backgroundSize: '100% 100%', mixBlendMode: difference ? 'difference' : 'normal' }} aria-label="Reference ghost overlay" /> : null}</div></div></div>
-      {transferEvidence}
-      {workspace && <div className={styles.inspectorControls}>{studioTools}{canvasControls}</div>}
+      {workspace ? <details className={styles.instruments}>
+        <summary>Studio states, canvas, zoom &amp; receipts</summary>
+        <div className={styles.instrumentBody}>
+          {transferEvidence}
+          <div className={styles.inspectorControls}>{studioTools}{canvasControls}</div>
+          {haloEvidence}
+        </div>
+      </details> : <>{transferEvidence}{workspace && <div className={styles.inspectorControls}>{studioTools}{canvasControls}</div>}</>}
       {mode === 'RESPONSIVE LAB' ? <Section label="Responsive sweep"><p className="bo-note">Three real same-origin documents. Route is synchronized; scroll synchronization uses relative document position.</p><button type="button" className="bo-chip" aria-pressed={syncScroll} onClick={() => setSyncScroll((v) => !v)}>SYNC SCROLL</button><span className="dev-tag">SYNC ROUTE · {route}</span><div className="dev-responsive-sweep">{[VIEWPORTS[1], VIEWPORTS[4], VIEWPORTS[6]].map((v, i) => <div key={`${v.id}-${state.preview.refreshKey}`}><strong>{v.label} · {v.width}</strong><div style={{ width: 260, height: v.height * (260 / v.width), position: 'relative', overflow: 'hidden' }}><iframe ref={(element) => { sweepFrames.current[i] = element; }} title={`Responsive sweep ${v.label}`} src={target} width={v.width} height={v.height} style={{ width: v.width, height: v.height, transform: `scale(${260 / v.width})`, transformOrigin: 'top left' }} sandbox="allow-same-origin allow-scripts" onLoad={() => setSweepLoad((n) => n + 1)} /></div></div>)}</div></Section> : null}
       {comparison ? <Section label="User-supplied baseline comparison"><p className="bo-note">Current above · baseline below. Baseline production status is unverified.</p><iframe title="User-supplied comparison baseline" src={comparison} width="100%" height={400} sandbox="allow-same-origin allow-scripts" /></Section> : null}
       {inspecting ? <Section label="DOM inspector">{inspected ? <dl className="bo-kv"><dt>Element</dt><dd>{inspected.tag}</dd><dt>Id</dt><dd>{inspected.id}</dd><dt>Classes</dt><dd>{inspected.classes}</dd><dt>Role</dt><dd>{inspected.role}</dd><dt>Accessible name approximation</dt><dd>{inspected.name || 'NONE'}</dd><dt>Box</dt><dd>{inspected.box}</dd>{inspected.styles.map((s) => <div key={s.property} style={{ display: 'contents' }}><dt>{s.property}</dt><dd>{s.value}</dd></div>)}</dl> : <p>Click an element in the loaded same-origin frame.</p>}<p className="bo-note">SOURCE MAPPING UNAVAILABLE · DOM facts only.</p></Section> : null}
       {mode === 'ACCESSIBILITY' ? <Section label="Accessibility lens"><button type="button" className="bo-chip" disabled={!ready} title="Requires same-origin access" onClick={() => { const doc = frame.current?.contentDocument; if (!doc) return; setA11y(Array.from(doc.querySelectorAll('h1,h2,h3,h4,h5,h6,main,nav,header,footer,[role],a[href],button,input,select,textarea,[tabindex]')).slice(0, 150).map((element) => ({ tag: element.tagName.toLowerCase(), role: domRole(element), name: domName(element) }))); }}>READ SEMANTIC DOM</button><p className="bo-note">Heading hierarchy, landmarks and focusable candidates · accessible names are DOM approximations. Automated axe has not run here. No pass/fail is claimed.</p>{a11y?.map((item, i) => <div key={i} className="dev-semantic-row"><code>{item.tag}</code><span>{item.role}</span><span>{item.name || 'NAME UNDECLARED'}</span></div>)}</Section> : null}
       {mode === 'CONSOLE' ? <Section label="Preview console & resource health"><p className="bo-note">{ready ? 'Listening since this document loaded. Earlier bootstrap messages and HTTP response codes are not observed.' : 'Same-origin console unavailable.'}</p><button type="button" className="bo-chip" disabled={!observations.length} title="No captured messages" onClick={() => setObservations([])}>CLEAR CAPTURED MESSAGES</button>{observations.length ? observations.map((entry, i) => <div key={`${entry.id}-${i}`} className="dev-console-line"><time>{entry.at}</time><strong>{entry.kind.toUpperCase()}</strong><span>{entry.message}</span></div>) : <p>No messages captured since instrumentation attached.</p>}</Section> : null}
       {mode === 'EVIDENCE' ? <Section label="Evidence capture"><button type="button" className="bo-chip" disabled={!ready || !state.preferences.evidence} title={!ready ? 'A loaded same-origin document is required.' : !state.preferences.evidence ? 'Enable evidence exports in settings.' : 'Download measured metadata as JSON'} onClick={captureFacts}>EXPORT EVIDENCE METADATA</button><button type="button" className="bo-chip" disabled title="No authenticated bridge screenshot writer is installed. Browser metadata export does not capture pixels.">CAPTURE SCREENSHOT TO PROJECT</button><p className="bo-note">Branch, SHA, route, viewport and observed DOM facts. Screenshots need a trusted capture adapter and dedicated evidence directory.</p></Section> : null}
-      <div className="dev-preview-halo"><span>VIEWPORT · {viewport.width}×{viewport.height}</span><span>CONSOLE ERRORS OBSERVED · {observations.filter((o) => o.kind === 'error').length}</span><span>RESOURCE FAILURES OBSERVED · {observations.filter((o) => o.kind === 'resource').length}</span><span>A11Y · {a11y ? 'DOM READ · AUDIT NOT RUN' : 'NOT MEASURED'}</span></div>
-      <details className="dev-preview-evidence"><summary>Runtime & preview evidence</summary><dl className="bo-kv"><dt>Runtime URL</dt><dd>{target}</dd><dt>Source</dt><dd>This deployment itself, independently of imported project runtime state.</dd><dt>Inspection</dt><dd>{ready ? 'Same-origin document readable' : 'Unavailable until loaded'}</dd><dt>Component source mapping</dt><dd>SOURCE MAPPING UNAVAILABLE</dd><dt>Verification</dt><dd>{currentChecks.map((c) => `${c.id}: ${c.status}`).join(', ') || 'NOT RUN FOR CURRENT CLEAN CHECKOUT'}</dd></dl></details>
+      {!workspace ? haloEvidence : null}
       {message ? <p role="status" className="bo-note">{message}</p> : null}
     </div>
   </Pane>;

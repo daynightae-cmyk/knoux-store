@@ -87,39 +87,63 @@ async function writeCatalogue(client: AdminClient, providers: CatalogProvider[])
   await upsertRows(client, 'knoux_provider_geo_facts', providers.flatMap((provider) => provider.geo.map(geoRowOf)));
 }
 
+export type ScanRun = {
+  id: string;
+  source: string;
+  status: string;
+  started_at: string | null;
+  finished_at: string | null;
+  provider_count: number | null;
+  offer_count: number | null;
+  evidence_count: number | null;
+  error: string | null;
+};
+
 /**
  * Idempotent, bounded catalogue sync.
  *
  * This upserts the curated source of truth into the additive FREE AI UNIVERSE
  * tables. It never deletes a record it did not itself write and never invents a
  * fact: the curated dataset is the only input.
+ *
+ * The returned scan run is the row THIS call created — not "the latest run" —
+ * so a concurrent sync cannot make this response describe another run (WP-C14).
  */
-export async function syncCatalogue(providers: CatalogProvider[] = curatedProviders): Promise<{ state: StorageState; counts: ScanCounts }> {
+export async function syncCatalogue(providers: CatalogProvider[] = curatedProviders): Promise<{ state: StorageState; counts: ScanCounts; scan: ScanRun }> {
   const client = admin();
   const counts = countsOf(providers);
 
-  const scan = await client.from('knoux_free_ai_scan_runs').insert({ source: 'CURATED_CATALOG', status: 'RUNNING' }).select('id').single();
-  const scanId = scan.data?.id ?? null;
+  const scan = await client.from('knoux_free_ai_scan_runs').insert({ source: 'CURATED_CATALOG', status: 'RUNNING' }).select('id,started_at').single();
+  if (scan.error || !scan.data) {
+    throw new FreeUniverseStorageError('BLOCKED', scan.error?.message ?? 'The scan run could not be recorded.');
+  }
+  const scanId = String(scan.data.id);
+  const startedAt = (scan.data.started_at as string | null) ?? null;
 
   try {
     await writeCatalogue(client, providers);
-    if (scanId) {
-      await client.from('knoux_free_ai_scan_runs').update({ status: 'SUCCEEDED', finished_at: new Date().toISOString(), provider_count: counts.providers, offer_count: counts.offers, evidence_count: counts.evidence }).eq('id', scanId);
-    }
-    return { state: 'AVAILABLE', counts };
+    const finishedAt = new Date().toISOString();
+    const updated = await client.from('knoux_free_ai_scan_runs').update({ status: 'SUCCEEDED', finished_at: finishedAt, provider_count: counts.providers, offer_count: counts.offers, evidence_count: counts.evidence }).eq('id', scanId);
+    if (updated.error) throw new FreeUniverseStorageError('BLOCKED', updated.error.message);
+    return {
+      state: 'AVAILABLE',
+      counts,
+      scan: {
+        id: scanId,
+        source: 'CURATED_CATALOG',
+        status: 'SUCCEEDED',
+        started_at: startedAt,
+        finished_at: finishedAt,
+        provider_count: counts.providers,
+        offer_count: counts.offers,
+        evidence_count: counts.evidence,
+        error: null,
+      },
+    };
   } catch (cause) {
-    if (scanId) {
-      await client.from('knoux_free_ai_scan_runs').update({ status: 'FAILED', finished_at: new Date().toISOString(), error: cause instanceof Error ? cause.message : 'unknown' }).eq('id', scanId);
-    }
+    await client.from('knoux_free_ai_scan_runs').update({ status: 'FAILED', finished_at: new Date().toISOString(), error: cause instanceof Error ? cause.message : 'unknown' }).eq('id', scanId);
     throw cause;
   }
-}
-
-export async function latestScanRun() {
-  const client = admin();
-  const result = await client.from('knoux_free_ai_scan_runs').select('id,source,status,started_at,finished_at,provider_count,offer_count,evidence_count,error').order('started_at', { ascending: false }).limit(1).maybeSingle();
-  if (result.error) throw new FreeUniverseStorageError('BLOCKED', result.error.message);
-  return result.data;
 }
 
 /**
@@ -132,10 +156,18 @@ export async function activateTrial(ownerId: string, offer: FreeOffer): Promise<
     throw new FreeUniverseStorageError('BLOCKED', 'This offer does not start its trial on activation.');
   }
   const client = admin();
-  const activatedAt = new Date().toISOString();
-  const result = await client.from('knoux_user_trial_activations').upsert({ owner_id: ownerId, offer_id: offer.id, activated_at: activatedAt }, { onConflict: 'owner_id,offer_id' }).select('offer_id,activated_at').single();
+  // Insert-once. A repeated activation returns the ORIGINAL timestamp: an
+  // upsert here would restart the trial clock on every submit, turning a fixed
+  // trial into an unlimited one (WP-C5).
+  const result = await client.rpc('knoux_free_trial_activate_once', {
+    p_owner_id: ownerId,
+    p_offer_id: offer.id,
+    p_activated_at: new Date().toISOString(),
+  });
   if (result.error) throw new FreeUniverseStorageError('BLOCKED', result.error.message);
-  return { offerId: String(result.data.offer_id), activatedAt: new Date(result.data.activated_at).toISOString() };
+  const row = (result.data ?? null) as { offer_id?: string; activated_at?: string } | null;
+  if (!row?.activated_at) throw new FreeUniverseStorageError('BLOCKED', 'Trial activation returned no timestamp.');
+  return { offerId: String(row.offer_id ?? offer.id), activatedAt: new Date(row.activated_at).toISOString() };
 }
 
 export async function listTrialActivations(ownerId: string): Promise<TrialActivation[]> {

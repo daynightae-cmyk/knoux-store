@@ -1,0 +1,51 @@
+{
+  "capturedAt": "2026-12-13T08:37:38.263Z",
+  "base": "http://127.0.0.1:3000",
+  "viewport": {
+    "width": 1670,
+    "height": 941
+  },
+  "settleMs": 450,
+  "records": [
+    {
+      "route": "/build",
+      "base": "http://127.0.0.1:3000",
+      "status": 200,
+      "navigationError": null,
+      "redirectChain": [
+        "http://127.0.0.1:3000/build"
+      ],
+      "metrics": {
+        "href": "http://127.0.0.1:3000/build",
+        "origin": "http://127.0.0.1:3000",
+        "pathname": "/build",
+        "search": "",
+        "hash": "",
+        "title": "Welcome to KNOUX STORE — KNOuX",
+        "h1": [
+          "KNOUX STORE"
+        ],
+        "active": [
+          {
+            "text": "▣01Getting Started",
+            "href": "/build",
+            "class": "dev-nav-link dev-nav-link--active"
+          }
+        ],
+        "document": {
+          "clientWidth": 1670,
+          "scrollWidth": 1670,
+          "clientHeight": 941,
+          "scrollHeight": 941,
+          "overflowX": 0,
+          "overflowY": 0
+        },
+        "boot": true
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "badResponses": []
+    }
+  ]
+}

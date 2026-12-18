@@ -9,6 +9,7 @@ const {
   computeOrbitalGeometry,
   deriveOrbitalStatus,
   providerIdentity,
+  resolveOrbitalLayout,
 } = await import('../src/lib/ai/router-orbit.ts');
 
 const sampleRegistry = [
@@ -75,5 +76,30 @@ test('provider identity accents and orbital geometry are deterministic and bound
     assert.ok(Number.isFinite(point.xPct) && point.xPct >= 0 && point.xPct <= 100);
     assert.ok(Number.isFinite(point.yPct) && point.yPct >= 0 && point.yPct <= 100);
     assert.ok(Number.isFinite(point.svgX) && Number.isFinite(point.svgY));
+  }
+});
+
+test('orbital layout keeps a typical provider set separated and inside its stage', () => {
+  const count = 15;
+  const width = 1000;
+  const height = 520;
+  const pillWidth = 132;
+  const pillHeight = 48;
+  const layout = resolveOrbitalLayout(
+    Array.from({ length: count }, (_, index) => computeOrbitalGeometry(index, count)),
+    { stageWidth: width, stageHeight: height, pillWidth, pillHeight },
+  );
+
+  assert.equal(layout.length, count);
+  for (const point of layout) {
+    assert.ok(point.x >= pillWidth / 2 && point.x <= width - pillWidth / 2);
+    assert.ok(point.y >= pillHeight / 2 && point.y <= height - pillHeight / 2);
+  }
+  for (let first = 0; first < layout.length; first += 1) {
+    for (let second = first + 1; second < layout.length; second += 1) {
+      const horizontalGap = Math.abs(layout[first].x - layout[second].x);
+      const verticalGap = Math.abs(layout[first].y - layout[second].y);
+      assert.ok(horizontalGap >= pillWidth + 6 || verticalGap >= pillHeight + 6);
+    }
   }
 });

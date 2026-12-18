@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>KNOUX capture frame</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05040a; }
+  #frame { overflow: hidden; }
+  #frame iframe { border: 0; display: block; }
+</style>
+</head>
+<body>
+  <div id="frame"><iframe id="app" title="KNOUX capture target"></iframe></div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var w = Number(params.get('w') || 1672);
+      var h = Number(params.get('h') || 941);
+      var requestedU = params.get('u') || '/build';
+      function sanitizeFramePath(value) {
+        if (typeof value !== 'string') return '/build';
+        // Allow only same-origin absolute paths like "/build?x=1#y"
+        if (value.charAt(0) !== '/' || value.indexOf('//') === 0) return '/build';
+        try {
+          var parsed = new URL(value, location.origin);
+          if (parsed.origin !== location.origin) return '/build';
+          return parsed.pathname + parsed.search + parsed.hash;
+        } catch (e) {
+          return '/build';
+        }
+      }
+      var u = sanitizeFramePath(requestedU);
+      var frame = document.getElementById('frame');
+      var app = document.getElementById('app');
+      frame.style.width = w + 'px';
+      frame.style.height = h + 'px';
+      app.width = w;
+      app.height = h;
+      app.style.width = w + 'px';
+      app.style.height = h + 'px';
+      app.src = u;
+      document.title = 'capture ' + w + 'x' + h + ' ' + u;
+    })();
+  </script>
+</body>
+</html>

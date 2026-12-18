@@ -13,7 +13,7 @@ for (const [width,height] of widths) test(`generator visual contract ${width}x${
   const directory = path.resolve('references/build-generator/qa', `${width}x${height}`); await mkdir(directory,{recursive:true});
   const shots: string[] = [];
   const capture = async (state: string) => { const file = path.join(directory, `${state}.png`); await page.screenshot({path:file}); shots.push(path.relative(process.cwd(),file).replaceAll('\\','/')); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true); };
-  await page.goto('/build'); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage','LISTENING'); await capture('idle-auto');
+  await page.goto('/build'); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage','LISTENING'); await capture('idle-auto');
   // Product invariant: KNOUX PRO is the default and renders first. This
   // contract measures the single-pass lifecycle, so it selects Standard
   // explicitly; the five-pass PRO chain is covered by the unit harness.
@@ -33,10 +33,10 @@ for (const [width,height] of widths) test(`generator visual contract ${width}x${
   await page.route('**/api/build/ai/prepare',async(route)=>{await preparing;await route.fulfill({json:{decision}});});
   const stream=await incrementalPlanFixture(page,product);
   try {
-    await generateContract(page,`Build a ${product}`); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage','RESOLVING'); await capture('resolving');
-    resolvePrepare(); await stream.ready; await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage','ROUTING'); await capture('routing'); stream.open(); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage','GENERATING'); await capture('generating-open');
+    await generateContract(page,`Build a ${product}`); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage','RESOLVING'); await capture('resolving');
+    resolvePrepare(); await stream.ready; await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage','ROUTING'); await capture('routing'); stream.open(); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage','GENERATING'); await capture('generating-open');
     stream.first(); await expect(page.getByRole('region',{name:'Draft architecture formation',exact:true})).toBeVisible(); await expect(page.getByRole('region',{name:'Engineering plan',exact:true})).toHaveCount(0); await capture('generating-draft');
-    stream.finish(); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage','PLANNED');
+    stream.finish(); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage','PLANNED');
     const map=page.getByRole('region',{name:'Plan system map',exact:true}); await map.getByRole('heading').scrollIntoViewIfNeeded(); await capture('planned-sections');
     await page.screenshot({path:path.join(directory,'map-sections.png')}); shots.push(`references/build-generator/qa/${width}x${height}/map-sections.png`);
     await map.getByRole('button',{name:'Product topology',exact:true}).click(); await capture('planned-product');
@@ -47,7 +47,7 @@ for (const [width,height] of widths) test(`generator visual contract ${width}x${
   } finally { await stream.close(); }
   for (const [state,status] of [['AUTH_REQUIRED',401],['CONFIG_REQUIRED',200],['PROVIDER_BLOCKED',200]] as const) {
     await page.route('**/api/build/ai/prepare',(route)=>route.fulfill({status,json:{state,decision:{selected:null,blocker:`Explicit ${state} contract fixture`}}}));
-    await generateContract(page); await expect(page.locator('.dev-engine')).toHaveAttribute('data-stage',state); await capture(state.toLowerCase());
+    await generateContract(page); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage',state); await capture(state.toLowerCase());
   }
   if(width<=820){await page.getByRole('button',{name:'Open workspace navigation'}).click();await capture('mobile-navigation');await page.locator('.dev-sidebar__close').click();}
   await writeFile(path.join(directory,'evidence.json'),JSON.stringify({kind:'EXPLICIT CONTRACT FIXTURE — not live provider proof',viewport:{width,height},product,focus,noHorizontalOverflow:true,productNodesDoNotOverlap:true,screenshots:shots},null,2));

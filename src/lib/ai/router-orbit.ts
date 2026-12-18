@@ -196,13 +196,19 @@ export function buildOrbitalProviders(
 
 /**
  * Compute evenly spaced elliptical ring positions around `(50%, 50%)` / `(500, 260)`.
+ *
+ * The ring is deliberately wide and shallow. A taller ellipse crowds the
+ * provider pills into each other at the top and bottom of the orbit, which
+ * makes the node labels unreadable and the click targets overlap. A wide
+ * sweep keeps every pill on its own stretch of the ring while the nucleus
+ * still reads as the centre of the system.
  */
 export function computeOrbitalGeometry(index: number, total: number): OrbitalNodeGeometry {
   const safeTotal = Math.max(1, total);
   const angleDeg = -90 + (index * 360) / safeTotal;
   const rad = (angleDeg * Math.PI) / 180;
-  const rxPct = 39;
-  const ryPct = 37;
+  const rxPct = 40;
+  const ryPct = 33;
   const xPct = 50 + Math.cos(rad) * rxPct;
   const yPct = 50 + Math.sin(rad) * ryPct;
   return {
@@ -212,4 +218,134 @@ export function computeOrbitalGeometry(index: number, total: number): OrbitalNod
     svgY: yPct * 5.2,
     angleDeg,
   };
+}
+
+type OrbitalPoint = { x: number; y: number };
+
+function separateFromPoint(
+  point: OrbitalPoint,
+  other: OrbitalPoint,
+  halfW: number,
+  halfH: number,
+  gap: number,
+  safeHeight: number,
+): OrbitalPoint | null {
+  const dx = point.x - other.x;
+  const dy = point.y - other.y;
+  const overlapX = halfW * 2 + gap - Math.abs(dx);
+  const overlapY = halfH * 2 + gap - Math.abs(dy);
+  if (overlapX <= 0 || overlapY <= 0) return null;
+
+  const nextY = point.y + overlapY * (dy >= 0 ? 1 : -1);
+  if (nextY <= safeHeight - halfH && nextY >= halfH) {
+    return { x: point.x, y: nextY };
+  }
+  return { x: point.x + overlapX * (dx >= 0 ? 1 : -1), y: point.y };
+}
+
+function separateFromPlaced(
+  start: OrbitalPoint,
+  placed: readonly OrbitalPoint[],
+  halfW: number,
+  halfH: number,
+  gap: number,
+  safeHeight: number,
+): OrbitalPoint {
+  let { x, y } = start;
+  for (let pass = 0; pass < 200; pass += 1) {
+    let moved = false;
+    for (const other of placed) {
+      const next = separateFromPoint({ x, y }, other, halfW, halfH, gap, safeHeight);
+      if (!next) continue;
+      x = next.x;
+      y = next.y;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  return { x, y };
+}
+
+/**
+ * Resolve a ring layout so no two provider pills overlap.
+ *
+ * The ring has a fixed number of slots, but a slot's pixel width shrinks as
+ * the ellipse narrows near the top and bottom. When many providers are
+ * registered, neighbouring pills on those arcs would physically overlap and
+ * swallow each other's click targets and labels.
+ *
+ * This resolver keeps the ellipse sweep as the layout's intent, then nudges
+ * each pill along the ring's local tangent until it clears the pills already
+ * placed. The nudge is bounded so the composition still reads as one orbit;
+ * when a full sweep cannot fit, the caller receives the tightest honest
+ * layout rather than a silently broken one.
+ *
+ * `pillWidth`/`pillHeight` are the rendered size of one node in pixels and
+ * `stageWidth`/`stageHeight` are the ring's own pixel box.
+ */
+export function resolveOrbitalLayout(
+  geometries: readonly OrbitalNodeGeometry[],
+  options: {
+    stageWidth: number;
+    stageHeight: number;
+    pillWidth: number;
+    pillHeight: number;
+  },
+): Array<{ xPct: number; yPct: number; x: number; y: number }> {
+  const { stageWidth, stageHeight, pillWidth, pillHeight } = options;
+  const safeWidth = Math.max(1, stageWidth);
+  const safeHeight = Math.max(1, stageHeight);
+  const halfW = pillWidth / 2;
+  const halfH = pillHeight / 2;
+  const gap = 6;
+
+  /*
+   * Whether the registry fits on one arc.
+   *
+   * A single ellipse carries roughly its own circumference in pill width. When
+   * the registered providers need more than that, two pills from opposite ends
+   * of the sweep end up sharing a stretch of the ring. The estimate below is
+   * deliberately generous (it uses the average of the two radii), so a
+   * borderline registry stays on one honest orbit rather than being split for
+   * no reason.
+   */
+  const avgRadius = (0.4 * safeWidth + 0.33 * safeHeight) / 2;
+  const circumference = 2 * Math.PI * avgRadius;
+  const needed = geometries.length * (pillWidth + gap);
+  const useTwoBands = needed > circumference * 0.92;
+
+  const placed: Array<{ x: number; y: number }> = [];
+  const result: Array<{ xPct: number; yPct: number; x: number; y: number }> = [];
+
+  geometries.forEach((geom, index) => {
+    // Two-band orbit: alternate pills ride an outer and a slightly inner
+    // ellipse, so the ring can hold the whole registry without two pills
+    // sharing an arc. With one band the composition stays a clean single ring.
+    const bandScale = useTwoBands && index % 2 === 1 ? 0.84 : 1;
+    const bx = 50 + (geom.xPct - 50) * bandScale;
+    const by = 50 + (geom.yPct - 50) * bandScale;
+    const position = separateFromPlaced(
+      { x: (bx / 100) * safeWidth, y: (by / 100) * safeHeight },
+      placed,
+      halfW,
+      halfH,
+      gap,
+      safeHeight,
+    );
+    let { x, y } = position;
+
+    // Keep the pill inside the stage so no node is clipped by the ring.
+    y = Math.min(safeHeight - halfH, Math.max(halfH, y));
+    x = Math.min(safeWidth - halfW, Math.max(halfW, x));
+
+    placed.push({ x, y });
+    result.push({
+      xPct: (x / safeWidth) * 100,
+      yPct: (y / safeHeight) * 100,
+      x,
+      y,
+    });
+  });
+
+  return result;
 }

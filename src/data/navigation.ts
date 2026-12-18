@@ -1,5 +1,6 @@
 import { divisions, type DivisionId } from '@/lib/entities';
 import type { CapabilityDivisionId } from '@/data/capabilities';
+import { BUILD_ROUTES } from '@/lib/build/routes';
 
 /**
  * Site navigation.
@@ -30,7 +31,7 @@ export const primaryNavigation: readonly NavItem[] = [
   { label: 'Growth', href: '/growth', code: '04' },
   { label: 'Creative', href: '/creative', code: '05' },
   { label: 'Solutions', href: '/solutions', code: '06' },
-  { label: 'Build', href: '/build', code: '07' },
+  { label: 'Build', href: BUILD_ROUTES.entry, code: '07' },
 ];
 
 export const institutionNavigation: readonly NavItem[] = [
