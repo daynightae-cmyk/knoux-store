@@ -79,10 +79,13 @@ test('Composer compiles real categories and the registry remains interactive', a
 test('Refused access stays honest in the cinematic preview', async ({ page }) => {
   await page.goto('/build');
   await expect(page.locator('.dev-access-note')).toContainText('require an account');
-  await expect(page.locator('.dev-sidebar__facts')).toContainText('SIGN IN REQUIRED');
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
-  await expect(page.locator('.bo-blocked__title')).toContainText('NO ACTIVE RUNTIME');
-  await expect(page.locator('.dev-stage-surface iframe')).toHaveCount(0);
+  // VISUAL_R3: the refusal is surfaced in the shell footer, not the old sidebar
+  // facts band (`.dev-sidebar__facts` no longer exists on /build).
+  await expect(page.locator('.r3-footer')).toContainText('Access refused');
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
+  // The R3 studio states honestly that no runtime is bound and creates no iframe.
+  await expect(page.getByText('No runtime connected')).toBeVisible();
+  await expect(page.locator('iframe[title^="Live preview"]')).toHaveCount(0);
 });
 
 test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) => {
