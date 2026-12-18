@@ -22,6 +22,7 @@ import { QUICK_INTENTS } from './quick-intents';
 import { BuildStudio } from '../r3/BuildStudio';
 import { BuildDashboard, type DashboardPlatform, type DashboardStage, type DashboardTarget, type DashboardTemplate, type DashboardTone } from './BuildDashboard';
 import { currentWorkspaceVerificationChecks } from './verification-results';
+import { ProjectLauncher } from './ProjectLauncher';
 import dashStyles from './build-dashboard.module.css';
 
 const Code = dynamic(() => import('../surfaces/CodeSurface').then((mod) => mod.CodeSurface));
@@ -268,9 +269,12 @@ export async function generateProProposal({ request, requirement, intent, contex
 export function DevWorkspaceHome({ registryCount, templates = [] }: { registryCount?: number; templates?: readonly DashboardTemplate[] }) {
   const { state, dispatch } = useBuildWorkspace();
   const [draftOverride, setDraftOverride] = useState<string | null>(null);
-  const [_launcherOpen, setLauncherOpen] = useState(false);
+  const [launcherOpen, setLauncherOpen] = useState(false);
   // The R3 shell's "New build" button is docked in the sidebar, so it opens
-  // this same real launcher through one explicit event.
+  // this same real launcher through one explicit event. The state is rendered
+  // below as the real <ProjectLauncher> dialog — previously it was written but
+  // never mounted, so every "New build" / "Create New Project" gesture was dead
+  // on R3 /build.
   useEffect(() => {
     const onOpen = () => setLauncherOpen(true);
     window.addEventListener('knoux:r3-launcher', onOpen);
@@ -532,5 +536,9 @@ function openHubProject(path: string | null) {
       {plan && view === 'build' ? <div className="r3-plan-banner" role="status" data-region="plan-ready"><strong>{translate('Proposal ready', 'المقترح جاهز')}</strong><span>{translate('Open PREVIEW → Artifacts to review and execute the real generated project.', 'افتح معاينة → المقتطفات لمراجعة وتنفيذ المشروع المولَّد الحقيقي.')}</span><button type="button" onClick={() => setView('preview')}>{translate('Open Studio', 'افتح الاستوديو')}</button></div> : null}
       {state.access === 'refused' ? <div className="dev-access-note"><span>Project, provider and environment details require an account.</span><Link href="/login?next=%2Fbuild">SIGN IN TO INSPECT ↗</Link></div> : state.error ? <p className="dev-access-note" role="status">{state.error}</p> : null}
     </section>
+    {/* One real launcher: the sidebar «New build» event, the dashboard CTA and
+        the templates all open this same dialog (WorkspaceDialog handles Escape
+        and focus restore). */}
+    {launcherOpen ? <ProjectLauncher onClose={() => setLauncherOpen(false)} /> : null}
   </>;
 }

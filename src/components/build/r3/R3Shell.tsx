@@ -92,7 +92,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   /* Owner R4 directive: a real activation gesture wakes the cosmic sky, exactly
      like the legacy shell (DevWorkspaceShell:169-173). cueAtmosphere coalesces
      wakes inside ACTIVATION_DURATION_MS, so repeated gestures never stack. */
-  const openLauncher = () => { cueAtmosphere('wake'); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); };
+  const openLauncher = () => { cueAtmosphere('wake'); setNavOpen(false); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); };
 
   return <div className="r3-shell" data-r3-view={view}>
     {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
