@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from '../dev/workspace-facts';
-import { DEV_DESTINATIONS, isDestinationActive } from '../dev/DevWorkspaceShell';
+import { DEV_DESTINATIONS, isDestinationActive, armNavFocusTrap } from '../dev/DevWorkspaceShell';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
@@ -51,6 +51,15 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     dispatch({ type: 'surface/active', surface: next === 'build' ? 'genesis' : next === 'registry' ? 'data' : next });
   };
   const [navOpen, setNavOpen] = useState(false);
+  const sidebarRef = useRef<HTMLElement | null>(null);
+  const menuRef = useRef<HTMLButtonElement | null>(null);
+  // VISUAL_R3 mobile drawer: trap focus, close on Escape and return focus to the
+  // toggle — the same contract the legacy shell provides, so the R3 sidebar is a
+  // real dialog while open instead of an untrapped panel.
+  useEffect(() => {
+    if (!navOpen) return;
+    return armNavFocusTrap(sidebarRef.current, menuRef.current, () => setNavOpen(false));
+  }, [navOpen]);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -101,7 +110,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}><span aria-hidden="true">⌕</span></button>
         <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
-        <button type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
+        <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>{copy('Details', 'تفاصيل')}</summary>
           <div className="r3-details__pop" role="group" aria-label={copy('Workspace details', 'تفاصيل مساحة العمل')}>
@@ -124,7 +133,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
 
     <div className="r3-body">
       {navOpen ? <button type="button" className="r3-backdrop" aria-label={copy('Close navigation', 'إغلاق التنقل')} onClick={() => setNavOpen(false)} /> : null}
-      <aside id="r3-sidebar" className={`r3-sidebar ${navOpen ? 'is-open' : ''}`} data-region="sidebar" aria-label={copy('Workspace navigation', 'تنقل مساحة العمل')}>
+      <aside ref={sidebarRef} id="r3-sidebar" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined} className={`r3-sidebar ${navOpen ? 'is-open' : ''}`} data-region="sidebar" aria-label={copy('Workspace navigation', 'تنقل مساحة العمل')}>
         <div className="r3-sidebar__brand"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>

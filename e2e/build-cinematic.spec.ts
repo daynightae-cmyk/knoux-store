@@ -93,13 +93,16 @@ test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) 
   await page.goto('/build');
   const toggle = page.getByRole('button', { name: 'Open workspace navigation' });
   await toggle.click();
-  await expect(page.getByRole('dialog', { name: 'KNOuX DEV workspace' })).toBeVisible();
+  // VISUAL_R3: the mobile drawer is the R3 sidebar, promoted to a dialog while
+  // open (role/aria-modal are set only when navOpen, so the desktop rail is
+  // unaffected). It traps focus, closes on Escape and returns focus to the toggle.
+  await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
   await page.keyboard.press('Shift+Tab');
-  expect(await page.evaluate(() => !!document.activeElement?.closest('#dev-sidebar'))).toBe(true);
+  expect(await page.evaluate(() => !!document.activeElement?.closest('#r3-sidebar'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   await toggle.click();
-  await page.locator('.dev-nav-link[href="/build/apps"]').click();
+  await page.locator('.r3-nav-link[href="/build/apps"]').click();
   await expect(page).toHaveURL(/\/build\/apps/);
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });

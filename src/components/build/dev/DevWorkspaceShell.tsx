@@ -88,7 +88,7 @@ function shellRouteState(pathname: string) {
  * focus to the toggle on teardown. Returns its own cleanup so the effect body
  * stays one call.
  */
-function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | null, onClose: () => void): () => void {
+export function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | null, onClose: () => void): () => void {
   const controls = () => Array.from(rail?.querySelectorAll<HTMLElement>('a, button:not(:disabled)') ?? []);
   controls()[0]?.focus();
   const onKey = (event: KeyboardEvent) => {
