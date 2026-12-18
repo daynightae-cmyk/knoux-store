@@ -100,9 +100,23 @@ export function WordPressWelcome({ active, themesLoaded, directoryState, journey
 
       <a href="#studio" className={s.enter} onClick={enterStudio} data-enter-studio><span><b>Enter WordPress Studio</b><small lang="ar">دخول إلى استوديو ووردبريس</small></span><i aria-hidden="true">→</i></a>
       <nav className={s.features} aria-label={ar ? 'اختصارات الاستوديو' : 'Studio shortcuts'}>
-        {FEATURES.map((item) => item.href.startsWith('#')
-          ? <a href={item.href} key={item.title} onClick={enterStudio}><WpIcon name={item.icon} /><span><b>{item.title}</b><small>{item.subtitle}</small></span></a>
-          : <Link href={item.href} key={item.title}><WpIcon name={item.icon} /><span><b>{item.title}</b><small>{item.subtitle}</small></span></Link>)}
+        {/*
+          Each shortcut carries an Arabic descriptor beside its English label,
+          exactly as the library tiles above it do. The descriptor replaces the
+          English subtitle instead of being added under it: this rail is one
+          line tall by design — `small` is `nowrap` inside an `overflow: hidden`
+          strip — so a second line would be clipped, not read.
+
+          The Arabic was already declared on every entry and rendered nowhere,
+          so an Arabic visitor was shown an English subtitle the component was
+          holding a translation for.
+        */}
+        {FEATURES.map((item) => {
+          const label = <span><b>{item.title}</b><small lang={ar ? 'ar' : undefined}>{ar ? item.ar : item.subtitle}</small></span>;
+          return item.href.startsWith('#')
+            ? <a href={item.href} key={item.title} onClick={enterStudio}><WpIcon name={item.icon} />{label}</a>
+            : <Link href={item.href} key={item.title}><WpIcon name={item.icon} />{label}</Link>;
+        })}
       </nav>
       <div className={s.limb} aria-hidden="true" />
     </section>
