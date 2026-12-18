@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
@@ -11,6 +12,13 @@ import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { EdgeSmoke } from './EdgeSmoke';
 import { BuildAtmosphere } from '../dev/BuildAtmosphere';
+import { BuildSound } from '../dev/BuildSound';
+import { cueAtmosphere } from '../dev/living-atmosphere';
+
+/* The particle subject mounts client-only with the exact contract the legacy
+   shell uses (DevWorkspaceShell:20), so /build keeps the canonical KNOuX mark
+   behind its content instead of losing it with the legacy shell. */
+const LivingMark = dynamic(() => import('../dev/BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 
 type R3View = 'build' | 'preview' | 'code' | 'registry';
 
@@ -81,11 +89,20 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   /** Reserved grid slots replace the old fixed floating buttons. */
   const openDocuments = () => window.dispatchEvent(new CustomEvent('knoux:document-hub', { detail: { open: true } }));
   const openGuide = () => window.dispatchEvent(new CustomEvent('knoux:sentinel-guide', { detail: { open: true } }));
-  const openLauncher = () => window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } }));
+  /* Owner R4 directive: a real activation gesture wakes the cosmic sky, exactly
+     like the legacy shell (DevWorkspaceShell:169-173). cueAtmosphere coalesces
+     wakes inside ACTIVATION_DURATION_MS, so repeated gestures never stack. */
+  const openLauncher = () => { cueAtmosphere('wake'); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); };
 
   return <div className="r3-shell" data-r3-view={view}>
-    {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build. BuildAtmosphere renders canvas.dev-cosmic-field behind content and below EdgeSmoke, with the legacy reduced-motion + suspend-when-hidden behavior. */}
+    {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
+        Layer order inside the isolated shell (all z-index:-1, painted in DOM
+        order): shell background → sky canvas → particle mark → edge smoke →
+        content. BuildAtmosphere keeps the legacy reduced-motion +
+        suspend-when-hidden behavior; LivingMark is the canonical KNOuX particle
+        subject the legacy stage carried (DevWorkspaceShell:314-315). */}
     <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
+    <LivingMark />
     <EdgeSmoke />
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">
@@ -140,7 +157,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <div className="r3-sidebar__brand"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>
-          {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => setNavOpen(false)}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
+          {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
           <details className="r3-nav-more"><summary>{copy('More destinations', 'وجهات أخرى')} +{DEV_DESTINATIONS.length - 9}</summary><div>{DEV_DESTINATIONS.slice(9).map((item) => <Link key={item.href} href={item.href} onClick={() => setNavOpen(false)}>{copy(item.label, item.ar)}</Link>)}</div></details>
         </nav>
         <div className="r3-sidebar__projects"><span className="r3-sidebar__caption">{copy('PROJECTS', 'المشاريع')}</span>{projects.length ? projects.map((project) => <Link key={project.id} href={`/build/apps?product=${project.slug}`}>{project.name}</Link>) : <span className="r3-sidebar__empty">{copy('No projects connected', 'لا توجد مشاريع متصلة')}</span>}</div>
@@ -165,7 +182,11 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
       <span className="r3-footer__status"><i aria-hidden="true" />{facts.runtime} · {facts.verification}</span>
       <span className="r3-footer__facts">{facts.environment} · {facts.adapter} · {facts.deployment}{state.access === 'refused' ? ` · ${copy('Access refused: sign in to inspect', 'الوصول مرفوض: سجّل الدخول للفحص')}` : ''}</span>
       <div className="r3-footer__actions">
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('knoux:r3-sound'))}>{copy('Sound', 'الصوت')}</button>
+        {/* The old «Sound» button dispatched 'knoux:r3-sound', which had no
+            listener anywhere in src — a dead control (owner R4 audit). The real
+            BuildSound component (aria-label "Build sound", Web Audio, persisted
+            mute) replaces it 1:1 in the same footer slot. */}
+        <BuildSound />
         <button type="button" onClick={() => setNoticeOpen(true)}>{copy('Activity', 'النشاط')} · {notifications}</button>
         <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('knoux:r3-commands'))}>{copy('Commands', 'الأوامر')}</button>
       </div>

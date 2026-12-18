@@ -47,11 +47,15 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-smoke {
   position: absolute; inset: 0; z-index: -1;
   pointer-events: none; contain: paint; overflow: hidden;
+  /* No opaque base fill (owner R4 / D-37): .r3-shell already paints var(--bg-0)
+     beneath this layer, and the cosmic sky (canvas.dev-cosmic-field) + the
+     LivingMark particle subject mount between that background and the smoke.
+     An opaque colour layer here would hide them — the sky must stay visible
+     below EdgeSmoke, so the smoke contributes gradients only. */
   background:
     radial-gradient(ellipse 46% 38% at 100% 0%, color-mix(in srgb, var(--brand) 45%, transparent), transparent 72%),
     radial-gradient(ellipse 40% 42% at 0% 100%, color-mix(in srgb, color-mix(in srgb, var(--brand) 72%, var(--bg-0)) 38%, transparent), transparent 76%),
-    radial-gradient(ellipse 65% 22% at 50% 118%, color-mix(in srgb, var(--gold) 25%, transparent), transparent 74%),
-    var(--bg-0);
+    radial-gradient(ellipse 65% 22% at 50% 118%, color-mix(in srgb, var(--gold) 25%, transparent), transparent 74%);
 }
 .r3-smoke__glow { position: absolute; display: block; border-radius: 50%; }
 .r3-smoke__glow--start { inset-block-start: 0; inset-inline-end: 0; width: 52%; height: 62%; background: radial-gradient(circle, color-mix(in srgb, var(--brand) 44%, transparent), transparent 68%); }
