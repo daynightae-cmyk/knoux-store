@@ -95,8 +95,11 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
       <span className={`r3-devserver ${devServer ? 'is-on' : ''}`} role="status"><i aria-hidden="true" />{copy('Dev Server', 'خادم التطوير')} · {state.runtime.status.toUpperCase()}</span>
 
       <div className="r3-header__actions">
-        <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}>⌕</button>
-        <button type="button" className="r3-icon" aria-label={copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}>♢<b className="r3-badge">{notifications}</b></button>
+        {/* Decorative glyph + count are aria-hidden so the accessible name (the
+            aria-label) is not a label-content-name-mismatch; the visible text is
+            not required inside the name once it is hidden from AT. */}
+        <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}><span aria-hidden="true">⌕</span></button>
+        <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span><b className="r3-badge" aria-hidden="true">{notifications}</b></button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
         <button type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
@@ -131,8 +134,10 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <div className="r3-sidebar__projects"><span className="r3-sidebar__caption">{copy('PROJECTS', 'المشاريع')}</span>{projects.length ? projects.map((project) => <Link key={project.id} href={`/build/apps?product=${project.slug}`}>{project.name}</Link>) : <span className="r3-sidebar__empty">{copy('No projects connected', 'لا توجد مشاريع متصلة')}</span>}</div>
         {/* Reserved lower sidebar corner: the old fixed FABs live here now. */}
         <div className="r3-sidebar__dock">
-          <button type="button" onClick={openDocuments} aria-label={copy('Open the document hub', 'افتح مركز الوثائق')}>{copy('Documents', 'الوثائق')} ▤</button>
-          <button type="button" onClick={openGuide} aria-label={copy('Open the Sentinel guide', 'افتح دليل Sentinel')}>{copy('Sigil', 'الشعار')} ◈</button>
+          {/* The glyph is decorative (aria-hidden); the accessible name carries
+              the visible word so it is not a label-content-name-mismatch. */}
+          <button type="button" onClick={openDocuments} aria-label={copy('Open the Documents hub', 'افتح مركز الوثائق')}>{copy('Documents', 'الوثائق')} <span aria-hidden="true">▤</span></button>
+          <button type="button" onClick={openGuide} aria-label={copy('Sigil — Sentinel guide', 'الشعار — دليل Sentinel')}>{copy('Sigil', 'الشعار')} <span aria-hidden="true">◈</span></button>
         </div>
       </aside>
       <main id="main-content" tabIndex={-1} className="r3-main" data-region="content">
