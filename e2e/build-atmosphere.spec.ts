@@ -10,10 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('shared atmosphere is bounded, click-through, static in reduced motion and suspended when hidden', async ({ page }) => {
-  // VISUAL_R3: /build is the R3 shell (EdgeSmoke atmosphere). The legacy cosmic
-  // field (BuildAtmosphere/canvas.dev-cosmic-field) is mounted by the non-/build
-  // Build shell, so this proves the shared atmosphere on the route that carries it.
-  await page.goto('/build/apps');
+  await page.goto('/build');
   const sky = page.locator('canvas.dev-cosmic-field');
   await expect(sky).toHaveAttribute('data-motion', 'stable');
   await expect(sky).toHaveCSS('pointer-events', 'none');
@@ -127,9 +124,7 @@ test('native Web Audio requires trusted activation, suspends hidden audio and pe
       constructor(options?: AudioContextOptions) { super(options); contexts.push(this); }
     };
   });
-  // VISUAL_R3: the legacy Build shell route carries BuildAtmosphere + BuildSound;
-  // R3 /build uses EdgeSmoke + its own sound control.
-  await page.goto('/build/apps');
+  await page.goto('/build');
   await expect(page.locator('canvas.dev-cosmic-field')).toHaveAttribute('data-motion', 'stable');
   const sound = page.getByRole('button', { name: 'Build sound', exact: true });
   await expect(sound).toHaveAttribute('aria-pressed', 'false');
