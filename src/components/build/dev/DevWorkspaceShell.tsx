@@ -327,7 +327,11 @@ const [bootNonce, setBootNonce] = useState(0);
           <div className="dev-scroll-scrim" aria-hidden="true" />
         </main>
         <footer className="dev-status-rail" aria-label="Workspace status">
-          <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button><button type="button" className="dev-utility-replay" onClick={replayArrival} aria-label={copy('Replay the KNOUX arrival', 'إعادة تشغيل وصول كنوكس')}>{copy('ARRIVAL', 'الوصول')} <span aria-hidden="true">↺</span></button><BuildSound /></div>
+          <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button>{/* The aria-label must contain the visible text verbatim in both languages
+    (axe label-content-name-mismatch, serious): visible «الوصول» / «ARRIVAL».
+    The old labels («إعادة تشغيل وصول كنوكس», «Replay the KNOUX arrival»)
+    failed the automated accessibility suite on every workspace route. */}
+<button type="button" className="dev-utility-replay" onClick={replayArrival} aria-label={copy('Replay the KNOUX ARRIVAL', 'إعادة تشغيل الوصول')}>{copy('ARRIVAL', 'الوصول')} <span aria-hidden="true">↺</span></button><BuildSound /></div>
           <div className="dev-status-rail__facts">
             <span><i aria-hidden="true" />{facts.runtime}</span>
             <Link href="/build/pipeline">{facts.verification}</Link>

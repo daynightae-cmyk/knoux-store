@@ -806,17 +806,23 @@
   text-transform: none;
 }
 
-.ccPlatformFacebook { background: var(--brand); }
+/* The initials sit on a solid brand/ok/err/muted chip, so the foreground is the
+   dark canvas token wherever the chip is mid-light: light text on these chips
+   measured 1.7–3.8:1 and failed the WCAG AA 4.5:1 the Command suite enforces
+   (axe flagged `.ccPlatformLinkedin` at 3.24:1 on /command/connections). Dark
+   ink on a coloured chip is already the established pattern here (Snapchat,
+   Whatsapp), so the mark keeps its platform colour and only the ink changes. */
+.ccPlatformFacebook { background: var(--brand); color: var(--bg-0); }
 .ccPlatformInstagram { background: linear-gradient(135deg, var(--gold) 0%, var(--err) 50%, var(--brand) 100%); }
-.ccPlatformMetaAds { background: var(--brand); }
-.ccPlatformGoogleAds { background: var(--brand); }
-.ccPlatformGoogleBusiness { background: var(--ok); }
-.ccPlatformGa4 { background: var(--err); }
-.ccPlatformSearchConsole { background: var(--brand); }
-.ccPlatformYoutube { background: var(--err); }
+.ccPlatformMetaAds { background: var(--brand); color: var(--bg-0); }
+.ccPlatformGoogleAds { background: var(--brand); color: var(--bg-0); }
+.ccPlatformGoogleBusiness { background: var(--ok); color: var(--bg-0); }
+.ccPlatformGa4 { background: var(--err); color: var(--bg-0); }
+.ccPlatformSearchConsole { background: var(--brand); color: var(--bg-0); }
+.ccPlatformYoutube { background: var(--err); color: var(--bg-0); }
 .ccPlatformWhatsapp { background: var(--ok); color: var(--bg-2); }
 .ccPlatformTiktok { background: var(--bg-0); border: 1px solid var(--cc-line-bright); }
-.ccPlatformLinkedin { background: var(--text-3); }
+.ccPlatformLinkedin { background: var(--text-3); color: var(--bg-0); }
 .ccPlatformSnapchat { background: var(--gold); color: var(--bg-0); }
 
 /* --------------------------------------------------------------- timeline */

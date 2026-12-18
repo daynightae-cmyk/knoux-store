@@ -91,7 +91,6 @@ function auditPage() {
     const r = el.getBoundingClientRect();
     return { x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 };
   };
-  const box = (r) => ({ x: r.left, y: r.top, w: r.width, h: r.height });
   const visible = (el) => {
     if (!(el instanceof Element)) return false;
     const r = el.getBoundingClientRect();

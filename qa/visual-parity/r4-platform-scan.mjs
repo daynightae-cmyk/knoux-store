@@ -11,7 +11,7 @@
  * Output: qa/visual-parity/r4-scan/_results.json + per-route screenshots
  */
 import { chromium } from '@playwright/test';
-import { mkdirSync, writeFileSync, appendFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, appendFileSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const BASE = (process.argv[2] ?? 'http://localhost:4323').replace(/\/$/, '');
@@ -53,14 +53,17 @@ const results = [];
 let idx = 0;
 
 /* Resume support: keep completed (viewport, route) pairs from a previous,
-   interrupted run so a restart never re-shoots finished pages. */
+   interrupted run so a restart never re-shoots finished pages.
+   The read is attempted directly instead of gated on existsSync: a
+   check-then-read pair is a file system race (CodeQL high alert on this
+   file), and ENOENT simply means "no previous run". */
 const jsonlPath = join(outDir, '_results.jsonl');
 const done = new Set();
-if (existsSync(jsonlPath)) {
-  for (const line of readFileSync(jsonlPath, 'utf8').split('\n')) {
-    if (!line.trim()) continue;
-    try { const e = JSON.parse(line); done.add(`${e.viewport}|${e.route}`); } catch { /* skip torn line */ }
-  }
+let previous = '';
+try { previous = readFileSync(jsonlPath, 'utf8'); } catch { /* no previous run */ }
+for (const line of previous.split('\n')) {
+  if (!line.trim()) continue;
+  try { const e = JSON.parse(line); done.add(`${e.viewport}|${e.route}`); } catch { /* skip torn line */ }
 }
 if (done.size) console.log(`RESUME: ${done.size} page-loads already recorded, skipping them.`);
 

@@ -7,18 +7,19 @@ test.describe('Engineering workspace reference fidelity', () => {
     // a bare /build now opens the same workspace without the hash.
     await expect(page).toHaveURL(/\/build#workspace$/);
 
+    // VISUAL_R3: /build renders inside the fixed R3 shell. The workspace region
+    // is the real studio composition, not a replayed landing gate.
     const workspace = page.getByRole('region', { name: 'Build workspace' });
     await expect(workspace).toBeVisible();
 
-    // The reference composition: the view switcher and the live preview region
-    // are the real workspace, not a replayed landing gate.
-    const views = workspace.getByRole('group', { name: 'Workspace view' });
+    // The one source of Build surface tabs is the shell header navigation; the
+    // old in-workspace "Workspace view" group became this navigation.
+    const views = page.getByRole('navigation', { name: 'Build surfaces' });
     await expect(views).toBeVisible();
-    await expect(workspace.getByRole('region', { name: 'Preview workspace' })).toBeVisible();
 
-    // Switching to the build view reveals the orbital destination pills.
-    await views.getByRole('button', { name: 'BUILD' }).click();
-    await expect(workspace.getByRole('link', { name: 'Deployments' })).toBeVisible();
+    // #workspace selects the Preview surface, so the studio's Project Preview
+    // pane is the live region — proof the workspace rendered, not the gate.
+    await expect(workspace.getByRole('region', { name: 'Project Preview' })).toBeVisible();
   });
 
   test('engineering route renders its sky figure and console regions', async ({ page }, testInfo) => {

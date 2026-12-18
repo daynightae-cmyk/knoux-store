@@ -116,7 +116,12 @@ function useFitBudget(ref: RefObject<HTMLDivElement | null>, max: number) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [ref, max]);
-  // Runs after every paint; converges because the budget only ever decreases.
+  // Re-measures after every budget change; converges because the budget only
+  // ever decreases. `[ref, budget]` is the dependency set the linter asks for:
+  // the effect reads `ref.current` and the current `budget`, and each
+  // `setBudget(budget - 1)` re-runs it until the last child fits. A geometry
+  // change from any other source re-enters this loop through the container
+  // ResizeObserver above, which resets the budget and restarts the search.
   useEffect(() => {
     const node = ref.current;
     if (!node || budget <= 1) return;
@@ -125,7 +130,7 @@ function useFitBudget(ref: RefObject<HTMLDivElement | null>, max: number) {
     const limit = node.getBoundingClientRect().bottom;
     const below = children.some((child) => child.getBoundingClientRect().bottom > limit + 1);
     if (below) setBudget(budget - 1);
-  });
+  }, [ref, budget]);
   return budget;
 }
 
