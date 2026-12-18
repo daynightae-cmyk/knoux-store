@@ -1,6 +1,12 @@
 {
   "updated": "2026-12-18",
-  "head": "9c93f01 — REVERTS DONE: a85e95d reverted atmosphere retarget (2a0d758); 9c93f01 reverted test-7 retarget (21b3c79). D-35=407da4a landed. build-atmosphere tests 1/2/3 + build-cinematic test 7 are BACK on /build (OBSERVED). Tree clean except generated next-env.d.ts + untracked CHECKPOINT.json.",
+  "head": "632062e — REVERTS DONE (a85e95d, 9c93f01; tests 1/2/3 + test 7 back on /build). R3Shell fix (a) DONE: BuildAtmosphere mounted behind content below EdgeSmoke (632062e, build/test verification PENDING). Tree clean except generated next-env.d.ts.",
+  "r3shell_fix_progress": {
+    "a_buildAtmosphere": "DONE (632062e) — import + <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} /> before <EdgeSmoke />. VERIFY: rebuild + confirm canvas.dev-cosmic-field present on /build, behind content, no scroll, reduced-motion/suspend work.",
+    "b_sound": "PENDING — grep 'knoux:r3-sound' listener; R3 footer Sound button dispatches that event. If NO listener => dead button => replace with real <BuildSound /> (aria-label 'Build sound'), import it. Do NOT add a new button.",
+    "c_cueAndPhase": "PENDING — re-fire cueAtmosphere('wake') on Getting Started link activation + launcher open in R3Shell; restore data-cosmic-phase on R3's real stage element (identify actual class/id; update the atmosphere test to that element, not an invented selector).",
+    "d_tests": "PENDING — after a/b/c: rebuild, run build-atmosphere tests 1/2/3 on /build; record real pass/fail. Do NOT retarget."
+  },
   "branch": "main",
   "ahead_of_origin_main": 25,
   "origin_main": "35aa180",
