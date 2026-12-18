@@ -119,12 +119,12 @@ function SystemFieldSVG({
     >
       <defs>
         <radialGradient id="sfCoreGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#c5a2e4" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#c5a2e4" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--brand)" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="var(--brand)" stopOpacity="0" />
         </radialGradient>
         <radialGradient id="sfCoreFill" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#1e1826" />
-          <stop offset="100%" stopColor="#0e0d12" />
+          <stop offset="0%" stopColor="var(--bg-1)" />
+          <stop offset="100%" stopColor="var(--bg-0)" />
         </radialGradient>
         <filter id="sfGlow" x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="3" result="blur" />

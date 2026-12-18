@@ -35,19 +35,19 @@
   color: var(--text);
   cursor: pointer;
   font: inherit;
-  text-align: left;
+  text-align: start;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .control-card:hover,
 .control-card.selected,
 .control-card.connected {
-  border-color: var(--violet);
+  border-color: var(--warm-5);
   background: color-mix(in srgb, var(--violet-soft) 8%, var(--panel));
 }
 
 .control-card:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid var(--warm-4);
   outline-offset: 3px;
 }
 
@@ -66,7 +66,7 @@
 .tag,
 .tool-permission {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -124,7 +124,7 @@
   justify-content: space-between;
   gap: 8px;
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .tool-name {
@@ -150,7 +150,7 @@
   background: var(--surface-primary);
   border-radius: 12px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--bg-0) 8%, transparent);
   border: 1px solid var(--border-subtle);
 }
 
@@ -186,7 +186,7 @@
 
 .control-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--bg-0) 12%, transparent);
   border-color: var(--primary-main);
 }
 
@@ -211,7 +211,7 @@
   color: var(--badge-info-text);
   padding: 4px 8px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -251,7 +251,7 @@
   color: var(--tag-text);
   padding: 4px 8px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -261,7 +261,7 @@
   height: 8px;
   border-radius: 50%;
   background: var(--status-connected);
-  margin-right: 8px;
+  margin-inline-end: 8px;
 }
 
 .tools-list {
@@ -277,12 +277,12 @@
 }
 
 .tool-name {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-primary);
 }
 
 .tool-permission {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-secondary);
   text-transform: uppercase;
 }
@@ -317,7 +317,7 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .empty-state {
@@ -345,4 +345,39 @@
   .controls-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Selector-portal density and selection evidence share the KNOUX light system. */
+.marketplace-controls {
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.marketplace-section {
+  margin: 0;
+  padding: 12px;
+  border-color: color-mix(in srgb, var(--brand) 24%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-0) 34%, transparent);
+}
+.control-card {
+  border-radius: 10px;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease, translate 160ms ease;
+}
+.control-card:hover {
+  border-color: color-mix(in srgb, var(--gold) 42%, var(--warm-4));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 18%, transparent);
+  translate: 0 -1px;
+}
+.control-card:active:not(:disabled) { translate: 0 1px; }
+.control-card.selected {
+  border-color: color-mix(in srgb, var(--gold) 62%, var(--warm-5));
+  background: linear-gradient(125deg, color-mix(in srgb, var(--warm-5) 22%, var(--bg-2)), color-mix(in srgb, var(--gold) 8%, var(--bg-1)));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--warm-5) 22%, transparent), inset 3px 0 var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-card { transition: none; }
+  .control-card:hover, .control-card:active:not(:disabled) { translate: none; }
 }

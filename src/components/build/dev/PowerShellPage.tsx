@@ -16,6 +16,23 @@ import {
 } from '@/lib/build/terminal-transport';
 import { PtyPreloadBuffer } from '@/lib/build/pty-preload';
 import type { BridgeProfile, Handshake, ShellProfile } from '@/lib/build/bridge-protocol';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
+
+function readTerminalTheme() {
+  return {
+    background: readKnouxColor('--bg-0'),
+    foreground: readKnouxColor('--text-1'),
+    cursor: readKnouxColor('--brand'),
+    cursorAccent: readKnouxColor('--bg-0'),
+    selectionBackground: readKnouxColor('--brand', 0.3),
+    selectionInactiveBackground: readKnouxColor('--brand', 0.1),
+  };
+}
+
+function readTerminalFontFamily(): string {
+  const configured = getComputedStyle(document.documentElement).getPropertyValue('--mono').trim();
+  return configured || 'ui-monospace, "Cascadia Mono", Consolas, monospace';
+}
 
 // Formatters
 function formatLatency(ms: number | null): string {
@@ -64,7 +81,7 @@ export function PowerShellPage() {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const transportRef = useRef<TerminalTransport | null>(null);
-  const termRef = useRef<{ write: (d: string) => void; dispose: () => void; getSelection?: () => string } | null>(null);
+  const termRef = useRef<{ write: (d: string) => void; dispose: () => void; getSelection?: () => string; refreshTheme: () => void } | null>(null);
   /**
    * Genuine PTY output that arrived before xterm finished loading.
    *
@@ -218,6 +235,18 @@ export function PowerShellPage() {
     };
   }, []);
 
+  useEffect(() => {
+    const sync = () => termRef.current?.refreshTheme();
+    const observer = new MutationObserver(sync);
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    scheme.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      scheme.removeEventListener('change', sync);
+    };
+  }, []);
+
   const clearTerminal = useCallback(() => {
     termRef.current?.write('\x1bc');
   }, []);
@@ -256,19 +285,12 @@ export function PowerShellPage() {
 
         try {
           const terminal = new Terminal({
-            fontFamily: 'var(--mono)',
+            fontFamily: readTerminalFontFamily(),
             fontSize: 13,
             lineHeight: 1.2,
             cursorBlink: true,
             cursorStyle: 'block',
-            theme: {
-              background: '#07070a',
-              foreground: '#e6e4eb',
-              cursor: '#a18acb',
-              cursorAccent: '#07070a',
-              selectionBackground: 'rgba(161, 138, 203, 0.3)',
-              selectionInactiveBackground: 'rgba(161, 138, 203, 0.1)',
-            },
+            theme: readTerminalTheme(),
             allowProposedApi: true,
           });
 
@@ -311,6 +333,7 @@ export function PowerShellPage() {
             // `window.getSelection()` would copy nothing no matter what the
             // operator highlighted inside the terminal.
             getSelection: () => terminal.getSelection(),
+            refreshTheme: () => { terminal.options.theme = readTerminalTheme(); },
             dispose: () => {
               resizeObserver.disconnect();
               terminal.dispose();

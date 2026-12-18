@@ -6,6 +6,7 @@ import type { StoreStarfieldPhase } from '@/lib/build/generator-state';
 import { paintPlanet } from '@/components/cosmic/planet';
 import { listenAtmosphere } from '@/components/build/dev/living-atmosphere';
 import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 /** One continuous night sky across routes; independent, slow stellar scintillation. */
 export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) {
@@ -24,6 +25,10 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
     const element = canvas.current;
     const context = element?.getContext('2d');
     if (!element || !context) return;
+    const edgeColors = {
+      blocked: readKnouxColor('--text-3', 0.035),
+      active: readKnouxColor('--text-2', 0.075),
+    };
 
     let seed = 719;
     const random = () => {
@@ -145,7 +150,7 @@ export function StoreStarfield({ phase }: { phase?: StoreStarfieldPhase } = {}) 
       }
       if (semantic.phase !== 'ambient') {
         const edges = semantic.phase === 'routing' ? [{ from: '0', to: '1' }, { from: '1', to: '2' }] : semantic.edges;
-        context.strokeStyle = semantic.phase === 'blocked' ? 'rgba(190,175,194,0.035)' : 'rgba(194,187,217,0.075)';
+        context.strokeStyle = semantic.phase === 'blocked' ? edgeColors.blocked : edgeColors.active;
         context.lineWidth = 0.6;
         for (const edge of edges) {
           const from = positions.get(edge.from), to = positions.get(edge.to);

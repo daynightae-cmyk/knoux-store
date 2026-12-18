@@ -24,7 +24,7 @@
  * reduced motion, and DPR capped at 1.5.
  */
 
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   coreAmplitude,
   coreField,
@@ -37,6 +37,7 @@ import {
   type RingInput,
 } from '@/lib/build/spatial';
 import type { ProjectGraph, ProjectNodeDomain, VerificationStatus } from '@/lib/build/types';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 const DPR_CAP = 1.5;
 const POINT_BUDGET = 150;
@@ -52,10 +53,21 @@ type Props = {
   revision: number;
 };
 
-function readVar(element: HTMLElement, name: string, fallback: string): string {
-  const value = getComputedStyle(element).getPropertyValue(name).trim();
-  return value.length > 0 ? value : fallback;
+function readCoreColors() {
+  const line = readKnouxColor('--text-3');
+  return {
+    accent: readKnouxColor('--brand'),
+    line,
+    violetSoft: readKnouxColor('--text-2'),
+    ink: readKnouxColor('--text-1'),
+    pass: readKnouxColor('--ok'),
+    fail: readKnouxColor('--err'),
+    warning: readKnouxColor('--gold'),
+    transparent: readKnouxColor('--bg-0', 0),
+  };
 }
+
+type CoreColors = ReturnType<typeof readCoreColors>;
 
 export function ProjectCore({
   graph,
@@ -68,6 +80,19 @@ export function ProjectCore({
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
+  const [colors, setColors] = useState<CoreColors | null>(null);
+  useEffect(() => {
+    const sync = () => setColors(readCoreColors());
+    const observer = new MutationObserver(sync);
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    sync();
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    scheme.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      scheme.removeEventListener('change', sync);
+    };
+  }, []);
   // The loop reads these through a ref so a state change never recreates the
   // frame callback, which would restart the loop on every render. The ref is
   // written in an effect, not during render, because writing a ref during
@@ -100,7 +125,7 @@ export function ProjectCore({
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
     const host = hostRef.current;
-    if (!canvas || !host) return;
+    if (!canvas || !host || !colors) return;
 
     const rect = host.getBoundingClientRect();
     if (rect.width < 8 || rect.height < 8) return;
@@ -128,9 +153,6 @@ export function ProjectCore({
     // through the lifecycle is legible in the shape itself.
     const tighten = 1 - (input.stageIndex / Math.max(1, input.stageCount - 1)) * 0.22;
     const spin = reduced ? 0 : timeRef.current * 0.12;
-    const accent = readVar(host, '--bo-violet', '#a18acb');
-    const lineBright = readVar(host, '--bo-line-bright', '#3d3e43');
-    const violetSoft = readVar(host, '--bo-violet-soft', '#c2b5d8');
 
     for (let i = 0; i < field.length; i += 1) {
       const p = field[i];
@@ -140,7 +162,7 @@ export function ProjectCore({
       const y = cy + Math.sin(a * 1.13) * radius * 0.58;
       const emphasis = selectedEmphasis(p.id, input.selectedDomain);
       ctx.beginPath();
-      ctx.fillStyle = p.id > 0.86 ? violetSoft : accent;
+      ctx.fillStyle = p.id > 0.86 ? colors.violetSoft : colors.accent;
       // Wide enough that the field reads as a body of structure rather than
       // dust. It is the subject of the centre, not a background texture.
       ctx.globalAlpha = (0.12 + p.id * 0.4) * (0.45 + emphasis * 0.55);
@@ -163,9 +185,7 @@ export function ProjectCore({
       ctx.lineWidth = ring.width;
       // Lifted so a present domain is unmistakably a ring rather than a hint.
       ctx.globalAlpha = Math.min(1, ring.emphasis * 1.5);
-      ctx.strokeStyle = ring.stroke.startsWith('var(')
-        ? resolveVar(host, ring.stroke, lineBright)
-        : ring.stroke;
+      ctx.strokeStyle = resolveCoreColor(ring.stroke, colors);
       ctx.arc(cx, cy, unit * ring.radius * tighten, 0, Math.PI * 2);
       ctx.stroke();
     }
@@ -179,7 +199,7 @@ export function ProjectCore({
     ctx.setLineDash(outer.dash ?? []);
     ctx.lineWidth = outer.width;
     ctx.globalAlpha = Math.min(1, outer.emphasis * 1.6);
-    ctx.strokeStyle = resolveVar(host, outer.stroke, lineBright);
+    ctx.strokeStyle = resolveCoreColor(outer.stroke, colors);
     if (input.verification === 'fail') {
       ctx.arc(cx, cy, outerRadius, 0.45, Math.PI * 1.55);
       ctx.moveTo(cx + outerRadius, cy);
@@ -197,7 +217,7 @@ export function ProjectCore({
       ctx.beginPath();
       ctx.lineWidth = 1;
       ctx.globalAlpha = 0.1 + pulse * 0.16;
-      ctx.strokeStyle = accent;
+      ctx.strokeStyle = colors.accent;
       ctx.arc(cx, cy, unit * (0.12 + pulse * 0.05), 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = 1;
@@ -206,19 +226,19 @@ export function ProjectCore({
     // KNOuX Core: the canonical dot, so the centre is the real mark node.
     const coreRadius = unit * 0.055;
     const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius * 3.4);
-    gradient.addColorStop(0, violetSoft);
-    gradient.addColorStop(1, 'rgba(0,0,0,0)');
+    gradient.addColorStop(0, colors.violetSoft);
+    gradient.addColorStop(1, colors.transparent);
     ctx.globalAlpha = 0.75 + amplitude * 0.25;
     ctx.fillStyle = gradient;
     ctx.beginPath();
     ctx.arc(cx, cy, coreRadius * 3.4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = readVar(host, '--bo-ink', '#f1eee8');
+    ctx.fillStyle = colors.ink;
     ctx.beginPath();
     ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
-  }, [counts, field, peak, posture]);
+  }, [colors, counts, field, peak, posture]);
 
   const timeRef = useRef(0);
 
@@ -328,8 +348,14 @@ function selectedEmphasis(id: number, selected: ProjectNodeDomain | null): numbe
   return id > 0.72 ? 1 : 0.25;
 }
 
-function resolveVar(host: HTMLElement, token: string, fallback: string): string {
-  const match = /^var\((--[a-z-]+)\)$/.exec(token.trim());
-  if (!match) return token;
-  return readVar(host, match[1], fallback);
+function resolveCoreColor(stroke: string, colors: CoreColors): string {
+  switch (stroke) {
+    case 'var(--bo-violet)': return colors.accent;
+    case 'var(--bo-green)': return colors.pass;
+    case 'var(--bo-red)': return colors.fail;
+    case 'var(--bo-amber)': return colors.warning;
+    case 'var(--bo-ink-4)':
+    case 'var(--bo-line-bright)':
+    default: return colors.line;
+  }
 }

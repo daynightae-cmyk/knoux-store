@@ -88,7 +88,7 @@ export default function GrowthPage() {
           </p>
         </div>
         <details className="evidence-disclosure"><summary>VIEW SERVICE MODULE REGISTRY</summary><div className="registry" style={{ marginTop: 34 }}>
-          <div className="registry-row" style={{ gridTemplateColumns: '44px minmax(0,1fr) minmax(0,1.2fr) 90px', borderBottomColor: '#3d3e43' }}>
+          <div className="registry-row" style={{ gridTemplateColumns: '44px minmax(0,1fr) minmax(0,1.2fr) 90px', borderBottomColor: 'var(--line-strong)' }}>
             <span className="registry-row__id">ID</span>
             <span className="registry-row__name">Module</span>
             <span className="registry-row__purpose">Involves</span>

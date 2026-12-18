@@ -208,3 +208,29 @@ visual-audit/
 # Reproducible from the running build, and the maintained visual-parity
 # capture entrypoints live under qa/visual-parity/ instead.
 /qa/build-parity/
+
+# VISUAL_R4 (2026-12-17, D-06/D-07/D-17/D-18): relocated archives, moved
+# scratch scripts and regenerable audit-run outputs. The ZIPs never belong in
+# Git (§1.3); the scratch probes are preserved here instead of deleted; the
+# run directories are overwritten by the next audit run and are reproducible
+# from their scripts. Evidence referenced by tracked reports (r3-pass6,
+# r3-region-parity.json, region-maps/, warp-frames/) and the platform-scan
+# measurement (r4-scan/_results.jsonl) stay tracked and are not matched below.
+/qa/archive/
+/qa/scripts-archive/
+/qa/visual-parity/r2-before/
+/qa/visual-parity/r2-current/
+/qa/visual-parity/r2-current-mobile/
+/qa/visual-parity/r2-hub/
+/qa/visual-parity/r3-after/
+/qa/visual-parity/r3-before/
+/qa/visual-parity/r3-final/
+/qa/visual-parity/r3-pass2/
+/qa/visual-parity/r3-pass3/
+/qa/visual-parity/r3-pass4/
+/qa/visual-parity/r3-pass5/
+/qa/visual-parity/r3-production/
+/qa/visual-parity/r3-verify/
+/qa/visual-parity/r4-warm/
+/qa/visual-parity/warm-rhythm/
+/qa/visual-parity/warm-rhythm-prod/

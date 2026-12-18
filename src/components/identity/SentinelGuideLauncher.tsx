@@ -67,6 +67,13 @@ export function SentinelGuideLauncher({ registry }: { registry: RegistryRead }) 
     const observer=new MutationObserver(()=>{const active=toggle.getAttribute('aria-expanded')==='true';setMenuOpen(active);if(active){stop();setComposerKey('');}});
     observer.observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});return ()=>observer.disconnect();
   },[stop]);
+  // VISUAL_R3: the Sentinel's floating mark no longer sits over the Build
+  // workspace. Its launch control is docked in the sidebar's lower corner.
+  useEffect(()=>{
+    const onOpen=(e:Event)=>{const detail=(e as CustomEvent<{open?:boolean}>).detail;if(detail?.open!==false)setOpen(true);};
+    window.addEventListener('knoux:sentinel-guide',onOpen);
+    return ()=>window.removeEventListener('knoux:sentinel-guide',onOpen);
+  },[]);
   useEffect(()=>{
     let alive=true;
     loadCatalog().then(entries=>{if(alive)setCatalog(entries);}).catch(()=>{});

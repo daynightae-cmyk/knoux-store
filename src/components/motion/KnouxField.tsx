@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { buildMarkField, buildStarField, MARK_WORLD_HEIGHT, type MarkFieldParticle, type Star } from '@/lib/knouxField';
+import { readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 /**
  * KNOuX field.
@@ -57,6 +58,9 @@ export function KnouxField({
     const context = canvas.getContext('2d');
     if (!context) return;
 
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const text2 = readKnouxRgb('--text-2').join(',');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fine = window.matchMedia('(pointer: fine)');
 
@@ -129,7 +133,7 @@ export function KnouxField({
 
         context.beginPath();
         context.arc(x, y, star.radius, 0, Math.PI * 2);
-        context.fillStyle = star.violet ? `rgba(190,168,224,${alpha})` : `rgba(226,224,231,${alpha})`;
+        context.fillStyle = star.violet ? `rgba(${text2},${alpha})` : `rgba(${text1},${alpha})`;
         context.fill();
       }
     };
@@ -153,7 +157,7 @@ export function KnouxField({
         if (alpha <= 0.02) continue;
         context.beginPath();
         context.arc(x, y, radius, 0, Math.PI * 2);
-        context.fillStyle = particle.violet ? `rgba(178,150,214,${alpha})` : `rgba(232,229,238,${alpha})`;
+        context.fillStyle = particle.violet ? `rgba(${brand},${alpha})` : `rgba(${text1},${alpha})`;
         context.fill();
       }
     };

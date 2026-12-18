@@ -29,7 +29,7 @@ export default function MarketLibraryPage() {
             <Link className={styles.button} href="/build/market/catalog"><MgIcon name="compass" size={16} /> Browse the catalogue</Link>
           </div>
         </div>
-        <div className={styles.heroArtWrap} style={{ display: 'grid', placeItems: 'center', background: 'radial-gradient(ellipse 60% 60% at 50% 40%, rgba(168,85,247,.22), transparent 70%), rgba(6,4,13,.7)' }}>
+        <div className={styles.heroArtWrap} style={{ display: 'grid', placeItems: 'center', background: 'radial-gradient(ellipse 60% 60% at 50% 40%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%), color-mix(in srgb, var(--bg-0) 70%, transparent)' }}>
           <span className={styles.artFallback} style={{ position: 'relative', inset: 'auto', width: '100%', height: '100%', background: 'transparent' }}>
             <MgIcon name="layers" size={30} />
             <b>0</b>

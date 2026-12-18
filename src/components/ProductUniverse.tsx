@@ -228,13 +228,13 @@ export function ProductUniverse() {
                     cy="50"
                     r={r}
                     fill="none"
-                    stroke="#1b1c21"
+                    stroke="var(--line)"
                     strokeWidth="0.12"
                     strokeDasharray="0.6 1.1"
                   />
                 ))}
-                <line x1="2" y1="50" x2="98" y2="50" stroke="#17181c" strokeWidth="0.1" />
-                <line x1="50" y1="2" x2="50" y2="98" stroke="#17181c" strokeWidth="0.1" />
+                <line x1="2" y1="50" x2="98" y2="50" stroke="var(--line)" strokeWidth="0.1" />
+                <line x1="50" y1="2" x2="50" y2="98" stroke="var(--line)" strokeWidth="0.1" />
                 {relatedEdges.map((edge) => {
                   const a = layout.get(edge.from);
                   const b = layout.get(edge.to);
@@ -247,7 +247,7 @@ export function ProductUniverse() {
                       y1={a.y}
                       x2={b.x}
                       y2={b.y}
-                      stroke={lit ? '#a18acb' : '#23242a'}
+                      stroke={lit ? 'var(--brand)' : 'var(--line)'}
                       strokeWidth={lit ? 0.22 : 0.1}
                       style={{ transition: 'stroke 260ms, stroke-width 260ms' }}
                     />
@@ -264,7 +264,7 @@ export function ProductUniverse() {
                       y1={CORE.y}
                       x2={point.x}
                       y2={point.y}
-                      stroke={activeId === product.id ? '#a18acb' : '#1d1e23'}
+                      stroke={activeId === product.id ? 'var(--brand)' : 'var(--line)'}
                       strokeWidth={activeId === product.id ? 0.24 : 0.1}
                       opacity={dimmed ? 0.3 : 1}
                       style={{ transition: 'stroke 260ms, stroke-width 260ms, opacity 260ms' }}

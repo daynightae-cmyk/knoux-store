@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface GuardedClipboardSceneProps {
   seed: number;
@@ -23,6 +24,11 @@ export function GuardedClipboardScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const ok = readKnouxRgb('--ok').join(',');
+    const err = readKnouxRgb('--err').join(',');
     const rand = seeded(seed);
     const layers = buildLayers(rand);
     let width = 0;
@@ -50,7 +56,7 @@ export function GuardedClipboardScene({
       ctx.beginPath();
       ctx.moveTo(x, y - size * 0.5);
       ctx.lineTo(x, y + size * 0.5);
-      ctx.strokeStyle = `rgba(239,68,68,${0.6 * alpha})`;
+      ctx.strokeStyle = `rgba(${err},${0.6 * alpha})`;
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.beginPath();
@@ -61,7 +67,7 @@ export function GuardedClipboardScene({
 
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08090a';
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       assembly = Math.min(1, assembly + dt * 0.18);
@@ -81,7 +87,7 @@ export function GuardedClipboardScene({
         if (alpha <= 0.02) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226,224,231,${alpha})`;
+        ctx.fillStyle = `rgba(${text1},${alpha})`;
         ctx.fill();
       }
 
@@ -93,14 +99,14 @@ export function GuardedClipboardScene({
         ctx.beginPath();
         ctx.moveTo(cx - scanW, scanY);
         ctx.lineTo(cx + scanW, scanY);
-        ctx.strokeStyle = `rgba(161,138,203,${0.25 * scanA})`;
+        ctx.strokeStyle = `rgba(${brand},${0.25 * scanA})`;
         ctx.lineWidth = 1;
         ctx.stroke();
         // Scan glow
         const scanGrad = ctx.createLinearGradient(cx - scanW, scanY, cx + scanW, scanY);
-        scanGrad.addColorStop(0, 'rgba(161,138,203,0)');
-        scanGrad.addColorStop(0.5, `rgba(161,138,203,${0.08 * scanA})`);
-        scanGrad.addColorStop(1, 'rgba(161,138,203,0)');
+        scanGrad.addColorStop(0, `rgba(${brand},0)`);
+        scanGrad.addColorStop(0.5, `rgba(${brand},${0.08 * scanA})`);
+        scanGrad.addColorStop(1, `rgba(${brand},0)`);
         ctx.fillStyle = scanGrad;
         ctx.fillRect(cx - scanW, scanY - 8, scanW * 2, 16);
       }
@@ -114,7 +120,7 @@ export function GuardedClipboardScene({
         // Outer frame
         ctx.beginPath();
         ctx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, 6);
-        ctx.strokeStyle = `rgba(161,138,203,${0.22 * boundaryA})`;
+        ctx.strokeStyle = `rgba(${brand},${0.22 * boundaryA})`;
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -130,7 +136,7 @@ export function GuardedClipboardScene({
             const pulse = 1 + Math.sin(t * 3.5 + c.x * 0.01) * 0.2 * boundaryA;
             ctx.beginPath();
             ctx.arc(c.x, c.y, 3 * pulse, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(161,138,203,${0.4 * boundaryA})`;
+            ctx.fillStyle = `rgba(${brand},${0.4 * boundaryA})`;
             ctx.fill();
           }
         }
@@ -142,7 +148,7 @@ export function GuardedClipboardScene({
           ctx.moveTo(cx - bw / 2 + 8, scanY);
           ctx.lineTo(cx + bw / 2 - 8, scanY);
           ctx.setLineDash([6, 4]);
-          ctx.strokeStyle = `rgba(169,209,142,${0.35 * boundaryA})`;
+          ctx.strokeStyle = `rgba(${ok},${0.35 * boundaryA})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
           ctx.setLineDash([]);
@@ -187,18 +193,18 @@ export function GuardedClipboardScene({
           let cardFill: string;
           let cardBorder: string;
           if (passed) {
-            cardFill = `rgba(169,209,142,${0.22 * alpha})`;
-            cardBorder = `rgba(169,209,142,${0.55 * alpha})`;
+            cardFill = `rgba(${ok},${0.22 * alpha})`;
+            cardBorder = `rgba(${ok},${0.55 * alpha})`;
           } else if (inBoundary && card.isSensitive) {
             // Blocked/sensitive — brief red tint only when explicitly blocked
-            cardFill = `rgba(200,60,60,${0.15 * alpha})`;
-            cardBorder = `rgba(200,60,60,${0.45 * alpha})`;
+            cardFill = `rgba(${err},${0.15 * alpha})`;
+            cardBorder = `rgba(${err},${0.45 * alpha})`;
           } else if (inBoundary) {
-            cardFill = `rgba(161,138,203,${0.12 * alpha})`;
-            cardBorder = `rgba(161,138,203,${0.5 * alpha})`;
+            cardFill = `rgba(${brand},${0.12 * alpha})`;
+            cardBorder = `rgba(${brand},${0.5 * alpha})`;
           } else {
-            cardFill = `rgba(232,229,238,${0.07 * alpha})`;
-            cardBorder = `rgba(161,138,203,${0.28 * alpha})`;
+            cardFill = `rgba(${text1},${0.07 * alpha})`;
+            cardBorder = `rgba(${brand},${0.28 * alpha})`;
           }
 
           ctx.fillStyle = cardFill;
@@ -216,8 +222,8 @@ export function GuardedClipboardScene({
               ctx.moveTo(fx - lw / 2, ly);
               ctx.lineTo(fx + lw / 2, ly);
               ctx.strokeStyle = passed
-                ? `rgba(169,209,142,${0.4 * alpha})`
-                : `rgba(232,229,238,${0.25 * alpha})`;
+                ? `rgba(${ok},${0.4 * alpha})`
+                : `rgba(${text1},${0.25 * alpha})`;
               ctx.lineWidth = 1.2;
               ctx.stroke();
             }
@@ -246,9 +252,9 @@ export function GuardedClipboardScene({
           const pulse = 1 + Math.sin(t * 3 + g * 1.5) * 0.18 * gateA;
           ctx.beginPath();
           ctx.arc(gt.x, gt.y, 4 * pulse, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(161,138,203,${0.35 * gateA})`;
+          ctx.fillStyle = `rgba(${brand},${0.35 * gateA})`;
           ctx.fill();
-          ctx.strokeStyle = `rgba(161,138,203,${0.55 * gateA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.55 * gateA})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
@@ -259,13 +265,13 @@ export function GuardedClipboardScene({
         const vaultA = Math.min(1, (assembly - 0.5) * 2.5);
         ctx.beginPath();
         ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(161,138,203,${0.3 * vaultA})`;
+        ctx.strokeStyle = `rgba(${brand},${0.3 * vaultA})`;
         ctx.lineWidth = 1;
         ctx.stroke();
         // Keyhole shape (simple representation)
         ctx.beginPath();
         ctx.arc(cx, cy - 1, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(161,138,203,${0.25 * vaultA})`;
+        ctx.fillStyle = `rgba(${brand},${0.25 * vaultA})`;
         ctx.fill();
       }
     };

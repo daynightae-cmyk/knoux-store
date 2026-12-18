@@ -120,6 +120,7 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
               key={skill.id}
               type="button"
               className={`${styles['control-card']} ${state.marketplace.selectedSkill?.id === skill.id ? styles['selected'] : ''}`}
+              aria-pressed={state.marketplace.selectedSkill?.id === skill.id}
               onClick={() => handleSkillSelect(skill)}
             >
               <div className={styles['card-header']}>
@@ -155,6 +156,7 @@ export function MarketplaceControls({ section }: { section?: 'agents' | 'skills'
               key={agent.id}
               type="button"
               className={`${styles['control-card']} ${state.marketplace.selectedAgent?.id === agent.id ? styles['selected'] : ''}`}
+              aria-pressed={state.marketplace.selectedAgent?.id === agent.id}
               onClick={() => handleAgentSelect(agent)}
             >
               <div className={styles['card-header']}>

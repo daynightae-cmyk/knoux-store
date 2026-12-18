@@ -202,6 +202,19 @@ export function DocumentCenter() {
     }
   }, []);
 
+  // VISUAL_R3: the floating FAB is no longer drawn over the Build workspace.
+  // The hub's Documents control lives in a reserved sidebar dock slot and
+  // opens this same real sheet through a small, explicit event.
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      setOpen(detail?.open ?? true);
+      if (orderState === 'idle') void loadOrder();
+    };
+    window.addEventListener('knoux:document-hub', onOpen);
+    return () => window.removeEventListener('knoux:document-hub', onOpen);
+  }, [loadOrder, orderState]);
+
   useEffect(() => {
     if (!open) return;
     const timer = window.setTimeout(() => closeRef.current?.focus(), 30);

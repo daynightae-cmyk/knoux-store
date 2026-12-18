@@ -45,7 +45,7 @@
   --bo-violet-soft: var(--violet-soft);
   --bo-green: var(--signal-green);
   --bo-amber: var(--signal-amber);
-  --bo-red: #c98d7d;
+  --bo-red: var(--err);
   --bo-mono: var(--mono);
   --bo-sans: var(--sans);
   --bo-rail: 76px;
@@ -72,7 +72,7 @@
   align-items: stretch;
   gap: 0;
   border-bottom: 1px solid var(--bo-line);
-  background: linear-gradient(180deg, #0c0d0f 0%, var(--panel) 100%);
+  background: linear-gradient(180deg, var(--bg-0) 0%, var(--panel) 100%);
   position: relative;
   z-index: 4;
 }
@@ -112,7 +112,7 @@
 
 .bo-head__sub {
   font-family: var(--bo-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--bo-ink-4);
   text-transform: uppercase;
@@ -177,14 +177,14 @@
   justify-content: center;
   gap: 4px;
   padding: 9px 16px;
-  border-left: 1px solid var(--bo-line-faint);
+  border-inline-start: 1px solid var(--bo-line-faint);
   min-width: 104px;
   flex: none;
 }
 
 .bo-fact__k {
   font-family: var(--bo-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--bo-ink-4);
@@ -223,7 +223,7 @@
   top: 57px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid var(--bo-line);
+  border-inline-end: 1px solid var(--bo-line);
   background: color-mix(in srgb, var(--panel) 80%, transparent);
   min-height: calc(70vh - 57px);
 }
@@ -235,7 +235,7 @@
   border-bottom: 1px solid var(--bo-line-faint);
   color: var(--bo-ink-4);
   font-family: var(--bo-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 13px 4px;
@@ -263,7 +263,7 @@
 .bo-rail__btn[aria-current='true']::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -326,11 +326,11 @@
 
 .bo-split[data-split='horizontal'] > * + *,
 .bo-split[data-split='vertical'] > * + * {
-  border-left: 1px solid var(--bo-line);
+  border-inline-start: 1px solid var(--bo-line);
 }
 
 .bo-split[data-split='vertical'] > * + * {
-  border-left: 0;
+  border-inline-start: 0;
   border-top: 1px solid var(--bo-line);
 }
 
@@ -354,16 +354,16 @@
 
 .bo-pane__title {
   font-family: var(--bo-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--bo-ink-2);
 }
 
 .bo-pane__meta {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--bo-mono);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--bo-ink-4);
   display: flex;
   align-items: center;
@@ -383,7 +383,7 @@
    focus stop this project already fixed once. Inset, because the body is
    scrollable and an outset ring would be clipped by its own overflow. */
 .bo-pane__body:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid var(--warm-4);
   outline-offset: -2px;
 }
 
@@ -411,10 +411,10 @@
   appearance: none;
   background: none;
   border: 0;
-  border-right: 1px solid var(--bo-line);
+  border-inline-end: 1px solid var(--bo-line);
   color: var(--bo-ink-4);
   font-family: var(--bo-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 6px 11px;
@@ -424,7 +424,7 @@
 }
 
 .bo-seg button:last-child {
-  border-right: 0;
+  border-inline-end: 0;
 }
 
 .bo-seg button:hover {
@@ -447,7 +447,7 @@
 
 .bo-label {
   font-family: var(--bo-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--bo-ink-4);
@@ -487,7 +487,7 @@
 
 .bo-kv dt {
   font-family: var(--bo-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--bo-ink-4);
@@ -500,7 +500,8 @@
   margin: 0;
   font-size: 12px;
   color: var(--bo-ink-2);
-  padding: 9px 0 9px 16px;
+  padding-block: 9px 9px;
+  padding-inline: 0 16px;
   border-bottom: 1px solid var(--bo-line-faint);
   overflow-wrap: anywhere;
 }
@@ -509,7 +510,7 @@
 
 .bo-status {
   font-family: var(--bo-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -544,7 +545,7 @@
 
 .bo-blocked__title {
   font-family: var(--bo-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--bo-amber);
@@ -562,11 +563,11 @@
 
 .bo-blocked__req {
   font-family: var(--bo-mono);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.7;
   color: var(--bo-ink-4);
-  border-left: 2px solid var(--bo-line-bright);
-  padding-left: 12px;
+  border-inline-start: 2px solid var(--bo-line-bright);
+  padding-inline-start: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -576,17 +577,18 @@
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
   font-family: var(--bo-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.62;
-  background: #07080a;
+  background: var(--bg-0);
 }
 
 .bo-code__gutter {
-  text-align: right;
-  padding: 12px 8px 12px 0;
+  text-align: end;
+  padding-block: 12px 12px;
+  padding-inline: 8px 0;
   color: color-mix(in srgb, var(--bo-ink-4) 60%, transparent);
   user-select: none;
-  border-right: 1px solid var(--bo-line-faint);
+  border-inline-end: 1px solid var(--bo-line-faint);
   font-variant-numeric: tabular-nums;
 }
 
@@ -630,11 +632,11 @@
 
 /* Syntax. Restrained: platinum type, violet for structure, no rainbow. */
 .tok-key { color: var(--bo-violet-soft); }
-.tok-str { color: #9fb8a4; }
-.tok-num { color: #cbb28a; }
+.tok-str { color: var(--text-2); }
+.tok-num { color: var(--text-2); }
 .tok-com { color: color-mix(in srgb, var(--bo-ink-4) 78%, transparent); font-style: italic; }
 .tok-tag { color: var(--bo-violet); }
-.tok-attr { color: #b9c4cc; }
+.tok-attr { color: var(--text-2); }
 
 /* --------------------------------------------------------------- tables */
 
@@ -642,12 +644,12 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--bo-mono);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .bo-table th {
-  text-align: left;
-  font-size: 9px;
+  text-align: start;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--bo-ink-4);
@@ -678,7 +680,7 @@
   border: 0;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   width: 100%;
   padding: 0;
   cursor: pointer;
@@ -698,7 +700,7 @@
   border: 1px solid var(--bo-line);
   padding: 3px 9px;
   font-family: var(--bo-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--bo-ink-3);
@@ -706,6 +708,22 @@
   cursor: pointer;
   min-height: 24px;
   transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+/* VISUAL_R3: a grouped pair of chips (LTR | RTL) reads as one control. */
+.bo-chipset {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+}
+.bo-chipset > .bo-chip { border-radius: 0; }
+.bo-chipset > .bo-chip:first-child { border-start-start-radius: 6px; border-end-start-radius: 6px; }
+.bo-chipset > .bo-chip:last-child { border-start-end-radius: 6px; border-end-end-radius: 6px; margin-inline-start: -1px; }
+.bo-chipset > .bo-chip[aria-pressed='true'] {
+  color: var(--bo-ink);
+  border-color: var(--bo-line-bright);
+  background: color-mix(in srgb, var(--bo-ink) 8%, transparent);
 }
 
 .bo-chip:hover:not(:disabled) {
@@ -737,9 +755,9 @@
 .bo-select,
 .bo-textarea {
   font-family: var(--bo-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--bo-ink);
-  background: #07080a;
+  background: var(--bg-0);
   border: 1px solid var(--bo-line);
   padding: 9px 11px;
   width: 100%;
@@ -773,7 +791,7 @@
 
 .bo-field__label {
   font-family: var(--bo-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--bo-ink-4);
@@ -787,7 +805,7 @@
   border: 1px solid var(--bo-line-bright);
   color: var(--bo-ink-2);
   font-family: var(--bo-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 9px 15px;
@@ -836,7 +854,7 @@
 
 .bo-preview__frame {
   border: 1px solid var(--bo-line);
-  background: #000;
+  background: var(--bg-0);
   overflow: hidden;
   position: relative;
   transform-origin: top left;
@@ -848,7 +866,7 @@
 .bo-preview__frame iframe {
   display: block;
   border: 0;
-  background: #000;
+  background: var(--bg-0);
 }
 
 /* --------------------------------------------------------------- ledger */
@@ -857,21 +875,21 @@
   width: 100%;
   border-collapse: collapse;
   font-family: var(--bo-mono);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .bo-ledger th,
 .bo-ledger td {
   border-bottom: 1px solid var(--bo-line-faint);
   padding: 7px 8px;
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
 }
 
 .bo-ledger th {
   color: var(--bo-ink-4);
   font-weight: 400;
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -916,13 +934,13 @@
   border: 1px solid var(--bo-line);
   padding: 5px 9px;
   font-family: var(--bo-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--bo-ink-2);
-  background: color-mix(in srgb, #0e0f12 80%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 80%, transparent);
   max-width: 100%;
   overflow-wrap: anywhere;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   appearance: none;
   min-height: 24px;
 }
@@ -943,8 +961,8 @@
 
 .bo-node__src {
   color: var(--bo-ink-4);
-  font-size: 8.5px;
-  margin-left: 6px;
+  font-size: 12px;
+  margin-inline-start: 6px;
 }
 
 /* --------------------------------------------------------------- health */
@@ -989,16 +1007,16 @@
 
 .bo-cap__name {
   font-family: var(--bo-mono);
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--bo-ink-3);
   letter-spacing: 0.06em;
   min-width: 148px;
 }
 
 .bo-cap__value {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--bo-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -1017,7 +1035,7 @@
 
 .bo-genesis__left {
   padding: 40px 34px 46px;
-  border-right: 1px solid var(--bo-line-faint);
+  border-inline-end: 1px solid var(--bo-line-faint);
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -1030,7 +1048,7 @@
   flex-direction: column;
   gap: 16px;
   min-width: 0;
-  background: color-mix(in srgb, #0b0c0e 55%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 55%, transparent);
   /* Self-aligns to the top of its own column rather than the row. */
   align-self: stretch;
 }
@@ -1052,7 +1070,7 @@
   font-family: var(--sans);
   font-size: 12.5px;
   line-height: 1.6;
-  text-align: left;
+  text-align: start;
   padding: 12px 2px;
   cursor: pointer;
   display: flex;
@@ -1073,7 +1091,7 @@
 
 .bo-example__go {
   color: var(--bo-ink-4);
-  font-size: 11px;
+  font-size: 12px;
   flex: none;
   padding-top: 2px;
 }
@@ -1089,7 +1107,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .bo-genesis__left {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--bo-line-faint);
     padding: 30px 22px;
   }
@@ -1101,7 +1119,7 @@
     grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   }
   .bo-split[data-split='horizontal'] > * + * {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--bo-line);
   }
 }
@@ -1116,7 +1134,7 @@
     flex-direction: row;
     overflow-x: auto;
     min-height: 0;
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--bo-line);
     scrollbar-width: none;
   }
@@ -1125,15 +1143,15 @@
   }
   .bo-rail__btn {
     border-bottom: 0;
-    border-right: 1px solid var(--bo-line-faint);
+    border-inline-end: 1px solid var(--bo-line-faint);
     flex: none;
     min-width: 66px;
     padding: 9px 6px;
     min-height: 48px;
   }
   .bo-rail__btn[aria-current='true']::before {
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     top: auto;
     bottom: 0;
     width: auto;
@@ -1156,14 +1174,14 @@
     border-top: 0;
   }
   .bo-fact:first-child {
-    border-left: 0;
-    padding-left: 12px;
+    border-inline-start: 0;
+    padding-inline-start: 12px;
   }
   .bo-kv {
     grid-template-columns: minmax(0, 1fr);
   }
   .bo-kv dd {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -1212,7 +1230,7 @@
   .bo-ledger th,
   .bo-ledger td {
     padding: 6px 5px;
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 

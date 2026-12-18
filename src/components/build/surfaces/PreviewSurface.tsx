@@ -7,6 +7,7 @@ import { domName, domRole, observePreview, type PreviewObservation } from '@/lib
 import type { PreviewViewport } from '@/lib/build/types';
 import { artifactFromPlan } from '@/lib/build/generated-artifact';
 import { currentWorkspaceVerificationChecks } from '../dev/verification-results';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 import styles from '../generator/preview-workspace.module.css';
 const VIEWPORTS: PreviewViewport[] = [
   { id: 'desktop', label: 'DESKTOP', width: 1600, height: 1000 }, { id: 'laptop', label: 'LAPTOP', width: 1440, height: 900 },
@@ -16,7 +17,7 @@ const VIEWPORTS: PreviewViewport[] = [
 ];
 type Inspected = { tag: string; id: string; classes: string; role: string; name: string; box: string; styles: { property: string; value: string }[] };
 const MODES = ['LIVE PREVIEW', 'ROUTE ATLAS', 'RESPONSIVE LAB', 'ACCESSIBILITY', 'CONSOLE', 'EVIDENCE'];
-export function PreviewSurface({ cinematic = false, workspace = false }: { cinematic?: boolean; workspace?: boolean }) {
+export function PreviewSurface({ cinematic = false, workspace = false, compactFit = false }: { cinematic?: boolean; workspace?: boolean; compactFit?: boolean }) {
   const { state, dispatch } = useBuildWorkspace();
   const [showPublicStore, setShowPublicStore] = useState(false);
   const [publicViewport, setPublicViewport] = useState(VIEWPORTS[6]);
@@ -31,6 +32,12 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   const [a11y, setA11y] = useState<{ tag: string; role: string; name: string }[] | null>(null);
   const [routeFacts, setRouteFacts] = useState<Record<string, string>>({});
   const [fit, setFit] = useState(true); const [zoom, setZoom] = useState(1);
+  /**
+   * VISUAL_R3 §4 #7 — Arabic-first RTL Flip. The chosen direction is written
+   * onto the real previewed document (documentElement.dir), so the mirroring
+   * is observable and reversible instead of being a wrapper pretend-flip.
+   */
+  const [docDir, setDocDir] = useState<'ltr' | 'rtl'>('ltr');
   const [dimensions, setDimensions] = useState({ width: 1440, height: 900 });
   const [ghost, setGhost] = useState<string | null>(null); const [opacity, setOpacity] = useState(0.5); const [difference, setDifference] = useState(false);
   const [comparison, setComparison] = useState<string | null>(null); const [comparisonInput, setComparisonInput] = useState('');
@@ -43,6 +50,11 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   // The 620px cap stays as the fallback until the observer reports a height.
   const heightBudget = workspace && availableHeight > 0 ? Math.max(160, availableHeight - 4) : 620;
   const scale = fit ? Math.min(1, (availableWidth || viewport.width) / viewport.width, heightBudget / viewport.height) : zoom;
+  /* VISUAL_R3: in the fixed Studio frame the iframe is laid out at its fitted
+     size instead of being transform-scaled inside a full-size box. Nothing is
+     clipped and no scrollable overflow is left behind. */
+  const frameW = compactFit ? Math.max(1, Math.round(viewport.width * scale)) : viewport.width;
+  const frameH = compactFit ? Math.max(1, Math.round(viewport.height * scale)) : viewport.height;
   const routes = [...new Set(state.snapshot?.routes.map((r) => r.route) ?? [])].filter((r) => !r.includes('[') && !r.includes('*') && !/^\/build(?:\/|$)/.test(r) && !/^\/(?:login|register|reset-password|forgot-password)/.test(r)).sort((left, right) => left.localeCompare(right));
   useEffect(() => {
     const node = stage.current; if (!node) return;
@@ -56,6 +68,26 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
     return () => { stop(); dispatch({ type: 'preview/console', consoleState: 'idle' }); };
   }, [ready, frameLoad, dispatch]);
   useEffect(() => {
+    if (!ready) return;
+    let root: HTMLElement | null = null;
+    try { root = frame.current?.contentDocument?.documentElement ?? null; } catch { root = null; }
+    if (!root) return;
+    /* VISUAL_R3 §4 #7. Setting the attribute once is not enough: the previewed
+       page is itself a React app whose hydration re-writes <html dir> from the
+       server-rendered layout. Measured on this deployment — the attribute was
+       set on load, then reverted to "rtl" and stayed there for the whole
+       session, so the control appeared to do nothing. The observer re-asserts
+       the chosen direction and stops the moment the value already matches, so
+       it converges instead of oscillating between the two writers. */
+    const apply = () => {
+      try { if (root && root.getAttribute('dir') !== docDir) root.setAttribute('dir', docDir); } catch { /* the frame navigated away */ }
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    try { observer.observe(root, { attributes: true, attributeFilter: ['dir'] }); } catch { /* the frame navigated away */ }
+    return () => observer.disconnect();
+  }, [docDir, ready, frameLoad]);
+  useEffect(() => {
     if (!inspecting || !ready) return;
     const doc = frame.current?.contentDocument; if (!doc) return;
     let highlighted: HTMLElement | null = null; let originalOutline = '';
@@ -63,7 +95,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
       const element = event.target as HTMLElement; if (!element?.getBoundingClientRect || !doc.defaultView) return;
       event.preventDefault(); event.stopPropagation();
       if (highlighted) highlighted.style.outline = originalOutline;
-      highlighted = element; originalOutline = element.style.outline; element.style.outline = '2px solid #b8afca';
+      highlighted = element; originalOutline = element.style.outline; element.style.outline = `2px solid ${readKnouxColor('--text-2')}`;
       const rect = element.getBoundingClientRect(); const style = doc.defaultView.getComputedStyle(element);
       setInspected({ tag: element.tagName.toLowerCase(), id: element.id || 'NONE', classes: element.className || 'NONE', role: domRole(element), name: domName(element), box: `${Math.round(rect.width)}×${Math.round(rect.height)} at ${Math.round(rect.left)}, ${Math.round(rect.top)}`, styles: ['color', 'background-color', 'font-size', 'display', 'padding', 'margin', 'border-width', 'box-sizing', 'border-radius'].map((property) => ({ property, value: style.getPropertyValue(property) })) });
     };
@@ -92,6 +124,8 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   // output cannot reach the application's storage or DOM.
   const generatedArtifact = artifactFromPlan(state.engineering.plan?.generatedProject);
   if (generatedArtifact) {
+    // The sandboxed artifact owns its isolated neutrals, including the white
+    // iframe canvas. Do not replace them with the surrounding KNOUX theme.
     return <Pane
       title="Preview Studio"
       meta={<span>{viewport.width}×{viewport.height} · GENERATED ARTIFACT · rev {generatedArtifact.revision}</span>}
@@ -136,7 +170,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
                     <rect x="4.5" y="7.5" width="39" height="27" rx="4" stroke="currentColor" strokeWidth="1.4" opacity=".85" />
                     <path d="M4.5 13.5h39" stroke="currentColor" strokeWidth="1.1" opacity=".5" />
                     <path d="M18 40.5h12M24 34.5v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity=".75" />
-                    <path d="M24 18l2.2 4.8L31 25l-4.8 2.2L24 32l-2.2-4.8L17 25l4.8-2.2z" fill="#fbbf24" opacity=".92" />
+                    <path d="M24 18l2.2 4.8L31 25l-4.8 2.2L24 32l-2.2-4.8L17 25l4.8-2.2z" fill="var(--gold)" opacity=".92" />
                   </svg>
                 </span>
                 <Blocked title="NO ACTIVE RUNTIME" body={blocker} requirement="Connect a project runtime to preview its output." />
@@ -168,6 +202,16 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   </>;
   return <Pane title="Preview Studio" meta={<span className={styles.runtimeBadge} data-state={ready ? 'ready' : 'pending'}>{viewport.width}×{viewport.height} · {ready ? 'SAME-ORIGIN LOADED' : 'LOAD UNMEASURED'}</span>} actions={<button className="bo-chip" type="button" aria-pressed={inspecting} disabled={!ready} title={!ready ? 'Inspection requires a loaded same-origin document.' : 'Arm DOM inspection'} onClick={() => setInspecting((value) => !value)}>INSPECT</button>}>
     {!workspace && studioTools}
+    {/* VISUAL_R3 §4 #7. The direction control lives in its own visible bar, not
+        inside the wrapped chip bars: the R3 Studio hides those (`display:none`
+        on .bo-splitbar) to protect the fixed frame, which had left the flip
+        reachable only in the legacy split view. It is rendered in every layout
+        so the control exists wherever a preview exists. */}
+    <div className="dev-dir-flip" role="group" aria-label="Preview document direction">
+      <span className="dev-dir-flip__label">DOCUMENT DIRECTION</span>
+      <button type="button" className="bo-chip" aria-pressed={docDir === 'ltr'} disabled={!ready} title={!ready ? 'A loaded same-origin document is required.' : 'Render the previewed document left-to-right'} onClick={() => { setDocDir('ltr'); dispatch({ type: 'activity/record', message: 'Preview document direction: LTR' }); }}>LTR</button>
+      <button type="button" className="bo-chip" aria-pressed={docDir === 'rtl'} disabled={!ready} title={!ready ? 'A loaded same-origin document is required.' : 'Render the previewed document right-to-left'} onClick={() => { setDocDir('rtl'); dispatch({ type: 'activity/record', message: 'Preview document direction: RTL' }); }}>RTL</button>
+    </div>
     <div className={workspace ? styles.runtimeToolbar : 'bo-splitbar'}>
       {workspace ? <label>Preview route<select value={route} onChange={(event) => chooseRoute(event.currentTarget.value)}>
         {!routes.includes(route) && <option value={route}>{route}</option>}
@@ -178,7 +222,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
     <div className="dev-viewport-constellation"><Chips ariaLabel="Preview viewport" options={(cinematic ? VIEWPORTS.filter((v) => ['desktop', 'tablet', 'phone'].includes(v.id)) : VIEWPORTS).map((v) => ({ id: v.id, label: v.id === 'phone' && cinematic ? 'MOBILE' : v.label }))} value={viewport.id} onChange={(id) => { const found = VIEWPORTS.find((v) => v.id === id); if (found) chooseViewport(found); }} />{cinematic ? <Chips ariaLabel="Additional preview viewports" options={VIEWPORTS.filter((v) => !['desktop', 'tablet', 'phone'].includes(v.id)).map((v) => ({ id: v.id, label: `${v.width}` }))} value={viewport.id} onChange={(id) => { const found = VIEWPORTS.find((v) => v.id === id); if (found) chooseViewport(found); }} /> : null}</div>
     {!workspace && canvasControls}
     {mode === 'ROUTE ATLAS' ? <section className="dev-route-atlas" aria-label="Route atlas">{routes.map((item) => <button type="button" key={item} onClick={() => chooseRoute(item)} aria-pressed={route === item}><span>◌ {item}</span><small>{routeFacts[item] ?? 'NOT LOADED IN THIS SESSION'}</small></button>)}</section> : null}
-    <div className="bo-preview"><div ref={stage} className="bo-preview__stage"><div className="bo-preview__scaled" data-portrait={viewport.height > viewport.width} style={{ width: viewport.width * scale, height: viewport.height * scale }}><div className="bo-preview__frame" style={{ width: viewport.width, height: viewport.height, transform: `scale(${scale})`, position: 'relative' }}><iframe key={`${target}-${state.preview.refreshKey}`} ref={frame} src={target} title={`Live preview of ${route}`} width={viewport.width} height={viewport.height} style={{ width: viewport.width, height: viewport.height }} sandbox="allow-same-origin allow-scripts allow-popups" referrerPolicy="no-referrer" onLoad={() => { let readable = false; try { const doc = frame.current?.contentDocument; readable = !!doc?.body && doc.location.origin === window.location.origin; } catch { /* browser origin restriction */ } setReady(readable); setFrameLoad((n) => n + 1); setInspected(null); setA11y(null); setObservations([]); setRouteFacts((old) => ({ ...old, [route]: readable ? 'SAME-ORIGIN LOADED · HTTP STATUS UNMEASURED' : 'INSPECTION BLOCKED BY ORIGIN POLICY' })); }} />{ghost && opacity > 0 ? <div className="dev-reference-ghost" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity, backgroundImage: `url(${ghost})`, backgroundSize: '100% 100%', mixBlendMode: difference ? 'difference' : 'normal' }} aria-label="Reference ghost overlay" /> : null}</div></div></div>
+    <div className="bo-preview"><div ref={stage} className="bo-preview__stage"><div className="bo-preview__scaled" data-portrait={viewport.height > viewport.width} style={{ width: viewport.width * scale, height: viewport.height * scale }}><div className="bo-preview__frame" style={{ width: frameW, height: frameH, transform: compactFit ? undefined : `scale(${scale})`, position: 'relative' }}><iframe key={`${target}-${state.preview.refreshKey}`} ref={frame} src={target} title={`Live preview of ${route}`} width={compactFit ? frameW : viewport.width} height={compactFit ? frameH : viewport.height} style={{ width: compactFit ? frameW : viewport.width, height: compactFit ? frameH : viewport.height }} sandbox="allow-same-origin allow-scripts allow-popups" referrerPolicy="no-referrer" onLoad={() => { let readable = false; try { const doc = frame.current?.contentDocument; readable = !!doc?.body && doc.location.origin === window.location.origin; } catch { /* browser origin restriction */ } setReady(readable); setFrameLoad((n) => n + 1); setInspected(null); setA11y(null); setObservations([]); setRouteFacts((old) => ({ ...old, [route]: readable ? 'SAME-ORIGIN LOADED · HTTP STATUS UNMEASURED' : 'INSPECTION BLOCKED BY ORIGIN POLICY' })); }} />{ghost && opacity > 0 ? <div className="dev-reference-ghost" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity, backgroundImage: `url(${ghost})`, backgroundSize: '100% 100%', mixBlendMode: difference ? 'difference' : 'normal' }} aria-label="Reference ghost overlay" /> : null}</div></div></div>
       {workspace ? <details className={styles.instruments}>
         <summary>Studio states, canvas, zoom &amp; receipts</summary>
         <div className={styles.instrumentBody}>

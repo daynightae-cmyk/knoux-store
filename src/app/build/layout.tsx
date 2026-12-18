@@ -12,6 +12,9 @@ import '@/components/build/dev/landing-v3.css';
 import '@/components/build/dev/build-signature.css';
 import '@/components/build/dev/build-stage.css';
 import '@/components/build/dev/dev-companion-overrides.css';
+/* VISUAL_R3 is loaded last: the 100dvh grid shell, compact header and edge
+   smoke are the measured composition for /build (Hub + Build Studio). */
+import '@/components/build/r3/visual-r3.css';
 
 export const dynamic = 'force-dynamic';
 

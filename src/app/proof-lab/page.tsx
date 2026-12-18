@@ -33,14 +33,14 @@ function requestedDestination(candidate: string | undefined): string {
 /**
  * The Proof Lab gate.
  *
- * This route deliberately does not open the workspace or read the evaluation
- * engine. An anonymous visitor sees the gate and nothing else; the dashboard,
- * its run ledger and every engine call live behind `/build/proof-lab`.
+ * The default entry opens the read-only workspace sections. The explicit
+ * `sign-in=1` variant renders this provider gate without reading the engine;
+ * private records and every engine call remain behind the verified session.
  */
 export default async function ProofLabGatePage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string | string[] }>;
+  searchParams: Promise<{ next?: string | string[]; 'sign-in'?: string | string[] }>;
 }) {
   const params = await searchParams;
   const rawNext = Array.isArray(params.next) ? params.next[0] : params.next;
@@ -53,6 +53,7 @@ export default async function ProofLabGatePage({
   ]);
 
   if (data.user) redirect(next);
+  if (!params['sign-in']) redirect(PROOF_LAB_ENTRY);
 
   return <ProofGate capabilities={capabilities} next={next} />;
 }

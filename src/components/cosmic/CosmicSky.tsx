@@ -32,6 +32,7 @@ import {
   seededRandom, type ActivationPhase, type AtmosphereCue, type LightningPoint,
 } from '@/components/build/dev/living-atmosphere';
 import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 type Star = { x: number; y: number; depth: number; phase: number; cadence: number; spectrum: number };
 type Planet = { x: number; y: number; depth: number; radius: number; tone: [number, number, number]; ring: boolean; drift: number; phase: number };
@@ -163,14 +164,13 @@ function lightning(ctx: CanvasRenderingContext2D, sky: Sky, visibleSeconds: numb
   if (flash <= .02) return;
   const x = sky.width * sky.cloudX, y = sky.height * sky.cloudY, radius = Math.min(sky.width * .27, 290);
   const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  glow.addColorStop(0, `rgba(143,100,241,${flash * .44})`);
-  glow.addColorStop(.45, `rgba(108,105,241,${flash * .15})`);
-  glow.addColorStop(1, '#8660ed00');
+  glow.addColorStop(0, readKnouxColor('--brand', flash * .44));
+  glow.addColorStop(.45, readKnouxColor('--brand', flash * .15));
+  glow.addColorStop(1, readKnouxColor('--brand', 0));
   ctx.fillStyle = glow; ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
   ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius); ctx.lineWidth = 1 / radius;
   for (const [index, branch] of sky.branches.entries()) {
-    const color = index === 0 ? '225,213,255' : '155,150,255';
-    ctx.strokeStyle = `rgba(${color},${flash * .8})`;
+    ctx.strokeStyle = readKnouxColor(index === 0 ? '--text-1' : '--text-2', flash * .8);
     ctx.beginPath(); ctx.moveTo(...branch[0]);
     for (const point of branch.slice(1)) ctx.lineTo(...point);
     ctx.stroke();
@@ -211,7 +211,7 @@ function activation(ctx: CanvasRenderingContext2D, sky: Sky, phase: ActivationPh
   if (!phase || phase === 'prepare') return;
   const x = sky.width * .52, y = sky.height * .36;
   const radius = Math.min(sky.width * .42, 430);
-  ctx.save(); ctx.strokeStyle = `rgba(200,164,255,${energy * .12})`;
+  ctx.save(); ctx.strokeStyle = readKnouxColor('--text-2', energy * .12);
   ctx.beginPath(); ctx.ellipse(x, y, radius, radius * .18, -.12, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 }
 
