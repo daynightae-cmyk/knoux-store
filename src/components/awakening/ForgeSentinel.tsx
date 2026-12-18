@@ -80,9 +80,9 @@ export function ForgeSentinel({
             <stop offset="100%" stopColor="var(--forge-accent)" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`${uid}-aperture`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fff8ec" />
+            <stop offset="0%" stopColor="var(--text-1)" />
             <stop offset="48%" stopColor="var(--forge-accent)" />
-            <stop offset="100%" stopColor="#5e4b80" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="var(--brand)" stopOpacity="0.35" />
           </linearGradient>
           <filter id={`${uid}-glow`} x="-80%" y="-80%" width="260%" height="260%">
             <feGaussianBlur stdDeviation="1.15" result="blur" />

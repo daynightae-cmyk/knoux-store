@@ -9,27 +9,27 @@
 }
 
 :global(body):has(.gate) {
-  background: #05020b;
+  background: var(--bg-0);
   overflow-x: hidden;
 }
 
 .gate {
   --gate-pad: clamp(22px, 6.3vw, 112px);
-  --gate-violet: #a855f7;
-  --gate-gold: #fbbf24;
-  --gate-ink: #f7f3ff;
-  --gate-muted: #bdb1d4;
-  --gate-dim: #8f7da9;
+  --gate-violet: var(--brand);
+  --gate-gold: var(--gold);
+  --gate-ink: var(--text-1);
+  --gate-muted: var(--text-2);
+  --gate-dim: var(--text-3);
   position: relative;
   min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   color: var(--gate-ink);
   background:
-    radial-gradient(ellipse 52% 60% at 12% 4%, rgba(88, 28, 135, 0.48), transparent 68%),
-    radial-gradient(ellipse 46% 44% at 88% 0%, rgba(126, 34, 206, 0.2), transparent 70%),
-    radial-gradient(ellipse 60% 48% at 52% 112%, rgba(109, 40, 217, 0.22), transparent 70%),
-    linear-gradient(158deg, #0c0517 0%, #07030f 46%, #04020a 100%);
+    radial-gradient(ellipse 52% 60% at 12% 4%, color-mix(in srgb, var(--bg-2) 48%, transparent), transparent 68%),
+    radial-gradient(ellipse 46% 44% at 88% 0%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 60% 48% at 52% 112%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    linear-gradient(158deg, var(--bg-0) 0%, var(--bg-0) 46%, var(--bg-0) 100%);
   font-family: 'Segoe UI Variable Display', 'Segoe UI', Inter, Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -48,31 +48,31 @@
   position: absolute;
   display: block;
   border-radius: 50%;
-  border: 1px solid rgba(168, 85, 247, 0.11);
+  border: 1px solid color-mix(in srgb, var(--brand) 11%, transparent);
 }
 
 .arcOne {
   width: min(1180px, 80vw);
   aspect-ratio: 1;
-  left: -16%;
+  inset-inline-start: -16%;
   top: -52%;
-  box-shadow: inset 0 0 120px rgba(124, 58, 237, 0.04);
+  box-shadow: inset 0 0 120px color-mix(in srgb, var(--brand) 4%, transparent);
 }
 
 .arcTwo {
   width: min(1580px, 110vw);
   aspect-ratio: 1;
-  right: -46%;
+  inset-inline-end: -46%;
   top: -28%;
-  border-color: rgba(192, 132, 252, 0.09);
+  border-color: color-mix(in srgb, var(--brand) 9%, transparent);
 }
 
 .arcThree {
   width: min(920px, 66vw);
   aspect-ratio: 1;
-  right: -14%;
+  inset-inline-end: -14%;
   bottom: -62%;
-  border-color: rgba(251, 191, 36, 0.07);
+  border-color: color-mix(in srgb, var(--gold) 7%, transparent);
 }
 
 .stars {
@@ -80,31 +80,31 @@
   inset: 0;
   opacity: 0.65;
   background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, rgba(233, 213, 255, 0.8) 98%, transparent),
-    radial-gradient(1px 1px at 24% 62%, rgba(255, 255, 255, 0.7) 98%, transparent),
-    radial-gradient(1.4px 1.4px at 38% 8%, rgba(240, 171, 252, 0.8) 98%, transparent),
-    radial-gradient(1px 1px at 55% 24%, rgba(255, 255, 255, 0.55) 98%, transparent),
-    radial-gradient(1.1px 1.1px at 68% 9%, rgba(233, 213, 255, 0.7) 98%, transparent),
-    radial-gradient(1.3px 1.3px at 82% 30%, rgba(255, 255, 255, 0.6) 98%, transparent),
-    radial-gradient(1px 1px at 93% 12%, rgba(240, 171, 252, 0.6) 98%, transparent),
-    radial-gradient(1.2px 1.2px at 7% 44%, rgba(255, 255, 255, 0.5) 98%, transparent);
+    radial-gradient(1.2px 1.2px at 12% 18%, color-mix(in srgb, var(--text-1) 80%, transparent) 98%, transparent),
+    radial-gradient(1px 1px at 24% 62%, color-mix(in srgb, var(--text-1) 70%, transparent) 98%, transparent),
+    radial-gradient(1.4px 1.4px at 38% 8%, color-mix(in srgb, var(--text-2) 80%, transparent) 98%, transparent),
+    radial-gradient(1px 1px at 55% 24%, color-mix(in srgb, var(--text-1) 55%, transparent) 98%, transparent),
+    radial-gradient(1.1px 1.1px at 68% 9%, color-mix(in srgb, var(--text-1) 70%, transparent) 98%, transparent),
+    radial-gradient(1.3px 1.3px at 82% 30%, color-mix(in srgb, var(--text-1) 60%, transparent) 98%, transparent),
+    radial-gradient(1px 1px at 93% 12%, color-mix(in srgb, var(--text-2) 60%, transparent) 98%, transparent),
+    radial-gradient(1.2px 1.2px at 7% 44%, color-mix(in srgb, var(--text-1) 50%, transparent) 98%, transparent);
 }
 
 .floorGrid {
   position: absolute;
-  left: -20%;
-  right: -20%;
+  inset-inline-start: -20%;
+  inset-inline-end: -20%;
   bottom: -8%;
   height: 52%;
   opacity: 0.32;
   background-image:
-    linear-gradient(rgba(168, 85, 247, 0.26) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168, 85, 247, 0.26) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--brand) 26%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--brand) 26%, transparent) 1px, transparent 1px);
   background-size: 64px 44px;
   transform: perspective(720px) rotateX(64deg);
   transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 4%, rgba(0, 0, 0, 0.55) 36%, transparent 78%);
-  mask-image: linear-gradient(to top, #000 4%, rgba(0, 0, 0, 0.55) 36%, transparent 78%);
+  -webkit-mask-image: linear-gradient(to top, var(--bg-0) 4%, color-mix(in srgb, var(--bg-0) 55%, transparent) 36%, transparent 78%);
+  mask-image: linear-gradient(to top, var(--bg-0) 4%, color-mix(in srgb, var(--bg-0) 55%, transparent) 36%, transparent 78%);
 }
 
 .frame {
@@ -137,7 +137,7 @@
   width: 27px;
   height: 47px;
   flex: none;
-  filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.55));
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--brand) 55%, transparent));
 }
 
 .brandWord {
@@ -145,18 +145,18 @@
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1;
-  color: #fbf8ff;
+  color: var(--text-1);
 }
 
 .buildChip {
   display: inline-flex;
   align-items: center;
   padding: 6px 9px;
-  border: 1px solid rgba(168, 85, 247, 0.42);
+  border: 1px solid color-mix(in srgb, var(--brand) 42%, transparent);
   border-radius: 5px;
-  background: linear-gradient(180deg, rgba(88, 28, 135, 0.36), rgba(49, 17, 82, 0.3));
-  box-shadow: inset 0 1px 0 rgba(240, 171, 252, 0.12);
-  color: #ddd1f2;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 36%, transparent), color-mix(in srgb, var(--bg-2) 30%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-2) 12%, transparent);
+  color: var(--text-1);
   font-size: 8.5px;
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -165,8 +165,8 @@
 .crumbRule {
   width: 1px;
   height: 22px;
-  background: rgba(196, 164, 255, 0.28);
-  margin-left: 2px;
+  background: color-mix(in srgb, var(--text-2) 28%, transparent);
+  margin-inline-start: 2px;
 }
 
 .crumb {
@@ -174,7 +174,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #b7a6d2;
+  color: var(--text-2);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.19em;
@@ -182,7 +182,7 @@
 }
 
 .crumb span {
-  color: #86739f;
+  color: var(--text-3);
 }
 
 .crumb strong {
@@ -215,7 +215,7 @@
   align-items: center;
   gap: 12px;
   margin: 0 0 clamp(14px, 1.6vh, 22px);
-  color: #b9a6df;
+  color: var(--text-2);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.21em;
@@ -226,30 +226,30 @@
   display: block;
   width: 26px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0.9), rgba(251, 191, 36, 0));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 90%, transparent), transparent);
 }
 
 .title {
   margin: 0 0 clamp(16px, 2vh, 24px);
-  color: #fbf8ff;
+  color: var(--text-1);
   font-size: clamp(52px, 5.42vw, 90px);
   font-weight: 660;
   line-height: 0.98;
   letter-spacing: -0.048em;
   text-wrap: balance;
-  text-shadow: 0 0 80px rgba(168, 85, 247, 0.15);
+  text-shadow: 0 0 80px color-mix(in srgb, var(--brand) 15%, transparent);
 }
 
 .title em {
   font-style: normal;
   color: var(--gate-gold);
-  text-shadow: 0 0 38px rgba(251, 191, 36, 0.24);
+  text-shadow: 0 0 38px color-mix(in srgb, var(--gold) 24%, transparent);
 }
 
 .lede {
   max-width: 640px;
   margin: 0 0 clamp(16px, 2.1vh, 26px);
-  color: #c7bbdc;
+  color: var(--text-2);
   font-size: clamp(15px, 1.18vw, 19px);
   font-weight: 400;
   line-height: 1.58;
@@ -271,7 +271,7 @@
   width: 3px;
   height: 1.55em;
   background: var(--gate-gold);
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.8);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 80%, transparent);
 }
 
 /* ------------------------------------------------------------------ scene */
@@ -288,7 +288,7 @@
   position: absolute;
   inset: 12% 4% 2%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 62%, rgba(168, 85, 247, 0.25), rgba(109, 40, 217, 0.08) 42%, transparent 68%);
+  background: radial-gradient(ellipse at 50% 62%, color-mix(in srgb, var(--brand) 25%, transparent), color-mix(in srgb, var(--brand) 8%, transparent) 42%, transparent 68%);
   filter: blur(28px);
 }
 
@@ -298,17 +298,17 @@
   top: 56%;
   width: 114%;
   aspect-ratio: 2.05;
-  border: 1px solid rgba(168, 85, 247, 0.16);
+  border: 1px solid color-mix(in srgb, var(--brand) 16%, transparent);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-7deg);
-  box-shadow: 0 0 90px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 90px color-mix(in srgb, var(--brand) 12%, transparent);
 }
 
 .sceneOrbit::after {
   content: '';
   position: absolute;
   inset: 11%;
-  border: 1px dashed rgba(192, 132, 252, 0.12);
+  border: 1px dashed color-mix(in srgb, var(--brand) 12%, transparent);
   border-radius: 50%;
 }
 
@@ -318,7 +318,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 28px 38px rgba(0, 0, 0, 0.36));
+  filter: drop-shadow(0 28px 38px color-mix(in srgb, var(--bg-0) 36%, transparent));
 }
 
 .network {
@@ -327,7 +327,7 @@
 }
 
 .nodes circle {
-  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.8));
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 80%, transparent));
 }
 
 .tileLeftOuter {
@@ -347,7 +347,7 @@
 }
 
 .tileIcon {
-  filter: drop-shadow(0 0 9px rgba(216, 180, 254, 0.24));
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--text-2) 24%, transparent));
 }
 
 .shieldFloat {
@@ -431,14 +431,14 @@
   width: 100%;
   max-width: 632px;
   padding: clamp(26px, 3vw, 44px) clamp(22px, 3.2vw, 58px) clamp(22px, 2.2vw, 32px);
-  border: 1px solid rgba(168, 85, 247, 0.36);
+  border: 1px solid color-mix(in srgb, var(--brand) 36%, transparent);
   border-radius: 24px;
   background:
-    linear-gradient(168deg, rgba(31, 17, 55, 0.85) 0%, rgba(17, 9, 33, 0.92) 46%, rgba(10, 5, 21, 0.96) 100%);
+    linear-gradient(168deg, color-mix(in srgb, var(--bg-2) 85%, transparent) 0%, color-mix(in srgb, var(--bg-1) 92%, transparent) 46%, color-mix(in srgb, var(--bg-0) 96%, transparent) 100%);
   box-shadow:
-    0 38px 100px rgba(0, 0, 0, 0.55),
-    0 0 90px rgba(168, 85, 247, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    0 38px 100px color-mix(in srgb, var(--bg-0) 55%, transparent),
+    0 0 90px color-mix(in srgb, var(--brand) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 7%, transparent);
   text-align: center;
   backdrop-filter: blur(22px) saturate(1.15);
   -webkit-backdrop-filter: blur(22px) saturate(1.15);
@@ -450,8 +450,8 @@
   inset: 0;
   border-radius: inherit;
   background:
-    radial-gradient(ellipse 70% 38% at 50% -8%, rgba(192, 132, 252, 0.17), transparent 70%),
-    radial-gradient(ellipse 100% 50% at 50% 112%, rgba(88, 28, 135, 0.12), transparent 70%);
+    radial-gradient(ellipse 70% 38% at 50% -8%, color-mix(in srgb, var(--brand) 17%, transparent), transparent 70%),
+    radial-gradient(ellipse 100% 50% at 50% 112%, color-mix(in srgb, var(--bg-2) 12%, transparent), transparent 70%);
   pointer-events: none;
 }
 
@@ -459,7 +459,7 @@
   content: '';
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(216, 180, 254, 0.045);
+  border: 1px solid color-mix(in srgb, var(--text-2) 4.5%, transparent);
   border-radius: 18px;
   pointer-events: none;
 }
@@ -470,7 +470,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  color: #f1e9ff;
+  color: var(--text-1);
   font-size: clamp(14px, 1vw, 17px);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -485,10 +485,10 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid rgba(192, 132, 252, 0.3);
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(88, 28, 135, 0.36), rgba(20, 9, 36, 0.5));
-  box-shadow: inset 0 1px 0 rgba(240, 171, 252, 0.12), 0 0 20px rgba(168, 85, 247, 0.16);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 36%, transparent), color-mix(in srgb, var(--bg-1) 50%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-2) 12%, transparent), 0 0 20px color-mix(in srgb, var(--brand) 16%, transparent);
 }
 
 .cardMark svg {
@@ -499,13 +499,13 @@
 .cardRule {
   height: 1px;
   margin: 20px -8px 22px;
-  background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.24) 18%, rgba(192, 132, 252, 0.24) 82%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 24%, transparent) 18%, color-mix(in srgb, var(--brand) 24%, transparent) 82%, transparent);
 }
 
 .authCard h2 {
   position: relative;
   margin: 0 0 8px;
-  color: #fcfaff;
+  color: var(--text-1);
   font-size: clamp(36px, 2.7vw, 46px);
   font-weight: 660;
   letter-spacing: -0.045em;
@@ -515,7 +515,7 @@
 .cardLede {
   position: relative;
   margin: 0;
-  color: #b9abc9;
+  color: var(--text-2);
   font-size: clamp(13px, 0.98vw, 15.5px);
   line-height: 1.55;
 }
@@ -524,14 +524,14 @@
   width: 60px;
   height: 2px;
   margin: 22px auto 18px;
-  background: linear-gradient(90deg, rgba(251, 191, 36, 0), #fbbf24 24%, #fbbf24 76%, rgba(251, 191, 36, 0));
-  box-shadow: 0 0 14px rgba(251, 191, 36, 0.5);
+  background: linear-gradient(90deg, transparent, var(--gold) 24%, var(--gold) 76%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 50%, transparent);
 }
 
 .prompt {
   position: relative;
   margin: 0 0 20px;
-  color: #d7cbe7;
+  color: var(--text-2);
   font-size: clamp(12px, 0.93vw, 14px);
   line-height: 1.5;
 }
@@ -554,19 +554,19 @@
   width: 100%;
   min-height: 60px;
   padding: 12px 20px;
-  border: 1px solid rgba(168, 85, 247, 0.5);
+  border: 1px solid color-mix(in srgb, var(--brand) 50%, transparent);
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(30, 16, 54, 0.72), rgba(14, 7, 27, 0.72));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  color: #f8f4ff;
-  text-align: left;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 72%, transparent), color-mix(in srgb, var(--bg-1) 72%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 4%, transparent);
+  color: var(--text-1);
+  text-align: start;
   transition: border-color 180ms ease, background 180ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .providerButton:hover:not(:disabled) {
-  border-color: rgba(216, 180, 254, 0.85);
-  background: linear-gradient(180deg, rgba(49, 26, 84, 0.82), rgba(20, 10, 38, 0.82));
-  box-shadow: 0 0 28px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--text-2) 85%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 82%, transparent), color-mix(in srgb, var(--bg-1) 82%, transparent));
+  box-shadow: 0 0 28px color-mix(in srgb, var(--brand) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 8%, transparent);
   transform: translateY(-1px);
 }
 
@@ -611,8 +611,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #fbbf24;
-  box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+  background: var(--gold);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 80%, transparent);
   animation: gateProviderPulse 1s ease-in-out infinite;
 }
 
@@ -625,14 +625,14 @@
 .status {
   min-height: 17px;
   margin: 0;
-  color: #b9a6df;
+  color: var(--text-2);
   font-size: 11px;
   letter-spacing: 0.06em;
 }
 
 .providerNote {
   margin: 14px 0 0;
-  color: #8f7da9;
+  color: var(--text-3);
   font-size: 11px;
   line-height: 1.55;
 }
@@ -640,10 +640,10 @@
 .error {
   margin: 10px 0 0;
   padding: 9px 12px;
-  border: 1px solid rgba(248, 163, 173, 0.28);
+  border: 1px solid color-mix(in srgb, var(--text-2) 28%, transparent);
   border-radius: 8px;
-  background: rgba(76, 19, 35, 0.4);
-  color: #ffc4cb;
+  background: color-mix(in srgb, var(--bg-2) 40%, transparent);
+  color: var(--text-1);
   font-size: 11.5px;
   line-height: 1.5;
 }
@@ -652,22 +652,22 @@
   position: relative;
   margin: 22px 0 0;
   padding-top: 18px;
-  border-top: 1px solid rgba(196, 164, 255, 0.12);
-  color: #8d7ea5;
+  border-top: 1px solid color-mix(in srgb, var(--text-2) 12%, transparent);
+  color: var(--text-3);
   font-size: 11px;
   line-height: 1.5;
 }
 
 .productLine {
   margin: 8px 0 0;
-  color: #6f6089;
+  color: var(--text-3);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.2em;
 }
 
 .productLine strong {
-  color: #fbbf24;
+  color: var(--gold);
   font-weight: 700;
 }
 
@@ -680,8 +680,8 @@
   gap: 20px;
   flex: none;
   padding-top: 13px;
-  border-top: 1px solid rgba(168, 85, 247, 0.11);
-  color: #77668f;
+  border-top: 1px solid color-mix(in srgb, var(--brand) 11%, transparent);
+  color: var(--text-3);
   font-size: 8.5px;
   letter-spacing: 0.17em;
   text-transform: uppercase;
@@ -691,16 +691,16 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  color: #a997c3;
+  color: var(--text-2);
   transition: color 180ms ease;
 }
 
 .footLink:hover {
-  color: #f1e9ff;
+  color: var(--text-1);
 }
 
 .footMeta {
-  color: #63547b;
+  color: var(--text-3);
 }
 
 /* ------------------------------------------------------------- responsive */
@@ -715,8 +715,8 @@
   }
 
   .authCard {
-    padding-left: clamp(22px, 2.6vw, 38px);
-    padding-right: clamp(22px, 2.6vw, 38px);
+    padding-inline-start: clamp(22px, 2.6vw, 38px);
+    padding-inline-end: clamp(22px, 2.6vw, 38px);
   }
 }
 

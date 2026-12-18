@@ -4,19 +4,19 @@
    catches pointer input after close, or creates a second navigation system. */
 
 .awakening-stage {
-  --awake-violet: #a18acb;
-  --awake-lilac: #d9c8f2;
-  --awake-cream: #f3eee3;
-  --awake-hot: #fff8ea;
-  --awake-line: rgba(217, 200, 242, 0.16);
-  --awake-faint: rgba(214, 209, 220, 0.44);
-  --awake-panel: rgba(10, 11, 14, 0.82);
+  --awake-violet: var(--text-3);
+  --awake-lilac: var(--text-2);
+  --awake-cream: var(--text-1);
+  --awake-hot: var(--text-1);
+  --awake-line: color-mix(in srgb, var(--text-2) 16%, transparent);
+  --awake-faint: color-mix(in srgb, var(--text-1) 44%, transparent);
+  --awake-panel: color-mix(in srgb, var(--bg-0) 82%, transparent);
   position: fixed;
   inset: 0;
   z-index: 90;
   overflow: hidden;
   color: var(--text);
-  background: #050608;
+  background: var(--bg-0);
   isolation: isolate;
   contain: layout paint style;
 }
@@ -34,8 +34,8 @@
   pointer-events: none;
   opacity: 0.45;
   background-image:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.008) 0 1px, transparent 1px 4px);
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--text-1) 1.4%, transparent) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--text-1) 0.8%, transparent) 0 1px, transparent 1px 4px);
   mix-blend-mode: soft-light;
 }
 
@@ -45,8 +45,8 @@
   z-index: 55;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 86% 84% at 50% 44%, transparent 42%, rgba(2, 2, 4, 0.62) 100%),
-    linear-gradient(180deg, rgba(2, 2, 4, 0.72) 0%, transparent 16%, transparent 80%, rgba(2, 2, 4, 0.68) 100%);
+    radial-gradient(ellipse 86% 84% at 50% 44%, transparent 42%, color-mix(in srgb, var(--bg-0) 62%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 72%, transparent) 0%, transparent 16%, transparent 80%, color-mix(in srgb, var(--bg-0) 68%, transparent) 100%);
 }
 
 .shout-backdrop {
@@ -56,9 +56,9 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 56% 52% at 50% 38%, #5635937a 0%, transparent 72%),
-    radial-gradient(ellipse 38% 34% at 50% 40%, #b184f340 0%, transparent 74%),
-    linear-gradient(180deg, #080713 0%, #0b0818 56%, #05040b 100%);
+    radial-gradient(ellipse 56% 52% at 50% 38%, color-mix(in srgb, var(--brand) 47.84%, transparent) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 34% at 50% 40%, color-mix(in srgb, var(--brand) 25.1%, transparent) 0%, transparent 74%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-0) 56%, var(--bg-0) 100%);
   animation: shout-backdrop-in 900ms ease-out both;
 }
 
@@ -71,16 +71,16 @@
 
 .shout-backdrop::before {
   inset: 67% -18% -65%;
-  border-block-start: 2px solid #b991f6;
-  background: radial-gradient(ellipse at 50% 0, #4f3685 0%, #201336 16%, #0b0816 53%);
-  box-shadow: 0 -6px 42px #a165ff60, inset 0 9px 28px #c194ff48;
+  border-block-start: 2px solid var(--text-2);
+  background: radial-gradient(ellipse at 50% 0, var(--bg-2) 0%, var(--bg-2) 16%, var(--bg-0) 53%);
+  box-shadow: 0 -6px 42px color-mix(in srgb, var(--brand) 37.65%, transparent), inset 0 9px 28px color-mix(in srgb, var(--text-2) 28.24%, transparent);
 }
 
 .shout-backdrop::after {
   inset: 23% 15% 21%;
   transform: rotate(-14deg);
-  border: 1px solid #a77adc60;
-  box-shadow: 0 0 18px #9469e140, inset 0 0 12px #9469e12f;
+  border: 1px solid color-mix(in srgb, var(--text-3) 37.65%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 25.1%, transparent), inset 0 0 12px color-mix(in srgb, var(--brand) 18.43%, transparent);
 }
 
 @keyframes shout-backdrop-in {
@@ -104,8 +104,8 @@
   gap: 20px;
   height: 66px;
   padding: 0 clamp(16px, 3vw, 40px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
-  background: linear-gradient(180deg, rgba(5, 6, 8, 0.82), rgba(5, 6, 8, 0));
+  border-bottom: 1px solid color-mix(in srgb, var(--text-1) 5.5%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 82%, transparent), transparent);
 }
 
 .shout-bar__brand {
@@ -129,7 +129,7 @@
 }
 
 .shout-bar__slash {
-  color: rgba(217, 200, 242, 0.35);
+  color: color-mix(in srgb, var(--text-2) 35%, transparent);
 }
 
 .shout-bar__title {
@@ -181,9 +181,9 @@
   align-items: center;
   gap: 7px;
   padding: 8px 10px;
-  border: 1px solid rgba(217, 200, 242, 0.14);
+  border: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
   border-radius: 3px;
-  background: rgba(10, 11, 14, 0.5);
+  background: color-mix(in srgb, var(--bg-0) 50%, transparent);
   color: var(--awake-faint);
   font-family: var(--mono);
   font-size: 8.5px;
@@ -205,12 +205,12 @@
 .shout-control:hover,
 .shout-control:focus-visible {
   color: var(--awake-cream);
-  border-color: rgba(217, 200, 242, 0.36);
-  background: rgba(20, 20, 26, 0.72);
+  border-color: color-mix(in srgb, var(--text-2) 36%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
 }
 
 .shout-control:focus-visible {
-  outline: 2px solid #e5c9ff;
+  outline: 2px solid var(--text-2);
   outline-offset: 3px;
 }
 
@@ -245,7 +245,7 @@
   transform: translate(-50%, -50%) scale(0.48);
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgba(255, 250, 240, 0.34) 0%, rgba(207, 167, 231, 0.24) 18%, rgba(140, 102, 180, 0.16) 38%, transparent 68%);
+    radial-gradient(circle, color-mix(in srgb, var(--text-1) 34%, transparent) 0%, color-mix(in srgb, var(--text-2) 24%, transparent) 18%, color-mix(in srgb, var(--text-3) 16%, transparent) 38%, transparent 68%);
   filter: blur(6px);
   opacity: 0.4;
   transition: transform 900ms cubic-bezier(0.16, 0.84, 0.34, 1), opacity 900ms ease;
@@ -272,11 +272,11 @@
   border-radius: 50%;
   background: repeating-conic-gradient(
     from 8deg at 50% 50%,
-    rgba(233, 220, 255, 0.1) 0deg 0.7deg,
+    color-mix(in srgb, var(--text-1) 10%, transparent) 0deg 0.7deg,
     transparent 0.7deg 8deg
   );
-  mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 18%, transparent 58%);
-  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 18%, transparent 58%);
+  mask-image: radial-gradient(circle, var(--bg-0) 0%, color-mix(in srgb, var(--bg-0) 70%, transparent) 18%, transparent 58%);
+  -webkit-mask-image: radial-gradient(circle, var(--bg-0) 0%, color-mix(in srgb, var(--bg-0) 70%, transparent) 18%, transparent 58%);
   opacity: 0;
   animation: shout-rays-turn 36s linear infinite;
   transition: opacity 800ms ease;
@@ -298,8 +298,8 @@
   aspect-ratio: 4 / 5;
   transform: translate(-50%, -50%);
   filter:
-    drop-shadow(0 30px 44px rgba(0, 0, 0, 0.58))
-    drop-shadow(0 0 26px rgba(161, 138, 203, 0.24));
+    drop-shadow(0 30px 44px color-mix(in srgb, var(--bg-0) 58%, transparent))
+    drop-shadow(0 0 26px color-mix(in srgb, var(--text-3) 24%, transparent));
   transition: width 700ms cubic-bezier(0.16, 0.84, 0.34, 1), top 700ms ease;
 }
 
@@ -328,14 +328,14 @@
 
 .shout-orb {
   position: absolute;
-  left: var(--ox);
+  inset-inline-start: var(--ox);
   top: var(--oy);
   width: var(--os);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    radial-gradient(circle, rgba(255, 250, 240, 0.9) 0%, rgba(217, 200, 242, 0.55) 16%, rgba(161, 138, 203, 0.28) 34%, transparent 66%);
+    radial-gradient(circle, color-mix(in srgb, var(--text-1) 90%, transparent) 0%, color-mix(in srgb, var(--text-2) 55%, transparent) 16%, color-mix(in srgb, var(--text-3) 28%, transparent) 34%, transparent 66%);
   filter: blur(3px);
   opacity: 0;
   animation: shout-orb-pulse 2.4s var(--odelay) ease-in-out infinite;
@@ -370,8 +370,8 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px solid rgba(230, 216, 255, 0.5);
-  box-shadow: 0 0 24px rgba(161, 138, 203, 0.18);
+  border: 1.5px solid color-mix(in srgb, var(--text-1) 50%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--text-3) 18%, transparent);
   animation: shout-wave 2.2s cubic-bezier(0.16, 0.84, 0.34, 1) infinite;
 }
 
@@ -421,13 +421,13 @@
 
 .shout-card__body {
   padding: 11px 12px 9px;
-  border: 1px solid rgba(217, 200, 242, 0.14);
+  border: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
   border-radius: 4px;
   background:
-    linear-gradient(180deg, rgba(22, 22, 28, 0.9), rgba(9, 10, 13, 0.88));
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 90%, transparent), color-mix(in srgb, var(--bg-0) 88%, transparent));
   box-shadow:
-    0 24px 40px rgba(0, 0, 0, 0.44),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    0 24px 40px color-mix(in srgb, var(--bg-0) 44%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 4.5%, transparent);
   backdrop-filter: blur(7px);
   animation: shout-card-float 7.2s ease-in-out infinite alternate;
 }
@@ -474,9 +474,9 @@
   width: 32px;
   height: 32px;
   flex: 0 0 auto;
-  border: 1px solid rgba(217, 200, 242, 0.16);
+  border: 1px solid color-mix(in srgb, var(--text-2) 16%, transparent);
   border-radius: 4px;
-  background: rgba(4, 5, 7, 0.8);
+  background: color-mix(in srgb, var(--bg-0) 80%, transparent);
   overflow: hidden;
 }
 
@@ -507,7 +507,7 @@
   font-family: var(--mono);
   font-size: 7.5px;
   letter-spacing: 0.09em;
-  color: rgba(217, 200, 242, 0.48);
+  color: color-mix(in srgb, var(--text-2) 48%, transparent);
 }
 
 .shout-card__bead {
@@ -527,7 +527,7 @@
   margin: 9px 0 8px;
   font-size: 10.5px;
   line-height: 1.45;
-  color: rgba(237, 233, 224, 0.66);
+  color: color-mix(in srgb, var(--text-1) 66%, transparent);
 }
 
 .shout-card__foot {
@@ -536,16 +536,16 @@
   justify-content: space-between;
   gap: 8px;
   padding-top: 7px;
-  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  border-top: 1px solid color-mix(in srgb, var(--text-1) 5.5%, transparent);
   font-family: var(--mono);
   font-size: 7px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(217, 200, 242, 0.4);
+  color: color-mix(in srgb, var(--text-2) 40%, transparent);
 }
 
 .shout-card__foot span:last-child {
-  color: rgba(217, 200, 242, 0.66);
+  color: color-mix(in srgb, var(--text-2) 66%, transparent);
 }
 
 /* -------------------------------------------------------------------- sparks */
@@ -564,17 +564,18 @@
   top: 42%;
   width: var(--ss);
   height: var(--ss);
-  margin: calc(var(--ss) / -2) 0 0 calc(var(--ss) / -2);
+  margin-block: calc(var(--ss) / -2) 0;
+  margin-inline: 0 calc(var(--ss) / -2);
   border-radius: 50%;
-  background: #e8dcff;
-  box-shadow: 0 0 10px rgba(217, 200, 242, 0.9);
+  background: var(--text-1);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--text-2) 90%, transparent);
   opacity: 0;
   animation: shout-spark-fly var(--sd) var(--sdelay) ease-out infinite;
 }
 
 .shout-spark--hot {
   background: var(--awake-hot);
-  box-shadow: 0 0 14px rgba(255, 248, 234, 0.9);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--text-1) 90%, transparent);
 }
 
 @keyframes shout-spark-fly {
@@ -602,7 +603,7 @@
 
 .shout-word {
   position: absolute;
-  left: var(--wx);
+  inset-inline-start: var(--wx);
   top: var(--wy);
   display: block;
   max-width: 92vw;
@@ -614,10 +615,10 @@
   color: var(--awake-cream);
   text-align: center;
   text-shadow:
-    0 2px 0 #0a0a0c,
-    0 5px 0 #0a0a0c,
-    0 8px 18px rgba(0, 0, 0, 0.72),
-    0 0 50px rgba(217, 200, 242, 0.16);
+    0 2px 0 var(--bg-0),
+    0 5px 0 var(--bg-0),
+    0 8px 18px color-mix(in srgb, var(--bg-0) 72%, transparent),
+    0 0 50px color-mix(in srgb, var(--text-2) 16%, transparent);
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--wr)) scale(0.4);
   animation: shout-word-hit 1.75s cubic-bezier(0.16, 0.84, 0.34, 1) var(--wd) both;
@@ -657,10 +658,10 @@
   font-size: clamp(88px, 17vw, 252px);
   color: var(--awake-hot);
   text-shadow:
-    0 3px 0 #08080a,
-    0 8px 0 #08080a,
-    0 14px 26px rgba(0, 0, 0, 0.7),
-    0 0 80px rgba(217, 200, 242, 0.34);
+    0 3px 0 var(--bg-0),
+    0 8px 0 var(--bg-0),
+    0 14px 26px color-mix(in srgb, var(--bg-0) 70%, transparent),
+    0 0 80px color-mix(in srgb, var(--text-2) 34%, transparent);
   animation: shout-word-break-hit 2.8s cubic-bezier(0.16, 0.84, 0.34, 1) var(--wd) both;
 }
 
@@ -726,7 +727,7 @@
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(circle at 50% 40%, #ffffff 0%, rgba(245, 231, 255, 0.9) 14%, rgba(161, 138, 203, 0.42) 36%, transparent 70%);
+    radial-gradient(circle at 50% 40%, var(--text-1) 0%, color-mix(in srgb, var(--text-1) 90%, transparent) 14%, color-mix(in srgb, var(--text-3) 42%, transparent) 36%, transparent 70%);
 }
 
 /* The fracture flash belongs to the scene, while BREAK! is a stage-level
@@ -746,16 +747,16 @@
   max-width: min(92vw, 720px);
   margin: 0;
   padding: 8px 16px;
-  border: 1px solid rgba(217, 200, 242, 0.16);
+  border: 1px solid color-mix(in srgb, var(--text-2) 16%, transparent);
   border-radius: 3px;
-  background: rgba(5, 6, 8, 0.74);
+  background: color-mix(in srgb, var(--bg-0) 74%, transparent);
   font-family: var(--mono);
   font-size: clamp(8.5px, 0.72vw, 10px);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: center;
   color: var(--awake-cream);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--bg-0) 40%, transparent);
   backdrop-filter: blur(6px);
 }
 
@@ -939,7 +940,7 @@
 .awakening-fracture__cracks path,
 .awakening-fracture__rings path {
   fill: none;
-  stroke: rgba(241, 235, 255, 0.92);
+  stroke: color-mix(in srgb, var(--text-1) 92%, transparent);
   stroke-width: calc(var(--stroke) * 1px);
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
@@ -950,7 +951,7 @@
 }
 
 .awakening-fracture__rings path {
-  stroke: rgba(191, 159, 230, 0.66);
+  stroke: color-mix(in srgb, var(--text-2) 66%, transparent);
 }
 
 @keyframes shout-crack-draw {
@@ -974,14 +975,14 @@
 
 .awakening-fracture__impacts span {
   position: absolute;
-  left: var(--ix);
+  inset-inline-start: var(--ix);
   top: var(--iy);
   width: calc(48px + var(--ipower) * 120px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background:
-    radial-gradient(circle, #ffffff 0%, rgba(255, 250, 234, 0.94) 12%, rgba(217, 200, 242, 0.5) 32%, transparent 68%);
+    radial-gradient(circle, var(--text-1) 0%, color-mix(in srgb, var(--text-1) 94%, transparent) 12%, color-mix(in srgb, var(--text-2) 50%, transparent) 32%, transparent 68%);
   filter: blur(1px);
   opacity: 0;
   animation: shout-impact 800ms var(--idelay) ease-out both;
@@ -1019,11 +1020,11 @@
 .awakening-shard__face {
   display: block;
   background:
-    linear-gradient(128deg, rgba(255, 255, 255, 0.24), rgba(161, 138, 203, 0.14) 32%, rgba(12, 13, 17, 0.6) 58%, rgba(255, 255, 255, 0.08) 100%);
-  border: 1px solid rgba(236, 229, 255, 0.32);
+    linear-gradient(128deg, color-mix(in srgb, var(--text-1) 24%, transparent), color-mix(in srgb, var(--text-3) 14%, transparent) 32%, color-mix(in srgb, var(--bg-0) 60%, transparent) 58%, color-mix(in srgb, var(--text-1) 8%, transparent) 100%);
+  border: 1px solid color-mix(in srgb, var(--text-1) 32%, transparent);
   box-shadow:
-    inset 0 0 18px rgba(255, 255, 255, 0.12),
-    0 0 22px rgba(161, 138, 203, 0.12);
+    inset 0 0 18px color-mix(in srgb, var(--text-1) 12%, transparent),
+    0 0 22px color-mix(in srgb, var(--text-3) 12%, transparent);
   clip-path: polygon(0 0, 100% 10%, 82% 100%, 6% 84%);
 }
 
@@ -1123,7 +1124,7 @@
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.04em;
-  color: #e8deef;
+  color: var(--text-1);
   max-width: 620px;
 }
 
@@ -1144,20 +1145,20 @@
   gap: 8px;
   min-width: clamp(150px, 20vw, 210px);
   padding: 14px 12px;
-  border: 1px solid color-mix(in srgb, #c4b4da 25%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-2) 25%, transparent);
   border-radius: 14px;
-  background: color-mix(in srgb, #111319 70%, transparent);
-  color: #e8deef;
+  background: color-mix(in srgb, var(--bg-1) 70%, transparent);
+  color: var(--text-1);
   text-decoration: none;
   transition: border-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
 }
 
 .shout-breach__system:hover,
 .shout-breach__system:focus-visible {
-  border-color: color-mix(in srgb, #e89ad1 45%, transparent);
+  border-color: color-mix(in srgb, var(--text-2) 45%, transparent);
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-  outline: 2px solid #dabfed;
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--bg-0) 50%, transparent);
+  outline: 2px solid var(--text-2);
   outline-offset: 4px;
 }
 
@@ -1166,8 +1167,8 @@
   height: 48px;
   border-radius: 10px;
   overflow: hidden;
-  background: #0a0a10;
-  border: 1px solid color-mix(in srgb, #c4b4da 15%, transparent);
+  background: var(--bg-0);
+  border: 1px solid color-mix(in srgb, var(--text-2) 15%, transparent);
 }
 
 .shout-breach__logo Image {
@@ -1188,19 +1189,19 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #f4f1ea;
+  color: var(--text-1);
 }
 
 .shout-breach__id span {
   font: 10px var(--font-mono, monospace);
   letter-spacing: 0.14em;
-  color: #c3bbcf;
+  color: var(--text-2);
   text-transform: uppercase;
 }
 
 .shout-breach__arrow {
   font-size: 16px;
-  color: #c4b4da;
+  color: var(--text-2);
 }
 
 /* --------------------------------------------------------------------- final */
@@ -1223,7 +1224,7 @@
   width: clamp(78px, 8vw, 108px);
   height: clamp(98px, 10vw, 136px);
   margin-bottom: 12px;
-  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 22px 40px color-mix(in srgb, var(--bg-0) 60%, transparent));
   animation: shout-final-float 5.4s ease-in-out infinite;
 }
 
@@ -1259,7 +1260,7 @@
 .shout-final__title em {
   font-style: normal;
   color: transparent;
-  background: linear-gradient(92deg, #f6f0e4 4%, #d9c8f2 44%, #a18acb 74%, #7c629f 100%);
+  background: linear-gradient(92deg, var(--text-1) 4%, var(--text-2) 44%, var(--text-3) 74%, var(--text-3) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -1269,7 +1270,7 @@
   margin: 24px 0 0;
   font-size: clamp(12px, 1.2vw, 15px);
   line-height: 1.7;
-  color: rgba(237, 233, 224, 0.72);
+  color: color-mix(in srgb, var(--text-1) 72%, transparent);
   text-wrap: balance;
 }
 
@@ -1291,7 +1292,7 @@
   border: 1px solid color-mix(in srgb, var(--awake-violet) 62%, transparent);
   border-radius: 3px;
   background: var(--awake-cream);
-  color: #0a0a0c;
+  color: var(--bg-0);
   font-family: var(--mono);
   font-size: 9.5px;
   letter-spacing: 0.12em;
@@ -1311,18 +1312,18 @@
 .shout-action--quiet {
   background: transparent;
   color: var(--awake-cream);
-  border-color: rgba(217, 200, 242, 0.26);
+  border-color: color-mix(in srgb, var(--text-2) 26%, transparent);
 }
 
 .shout-action--quiet:hover,
 .shout-action--quiet:focus-visible {
-  background: rgba(217, 200, 242, 0.1);
+  background: color-mix(in srgb, var(--text-2) 10%, transparent);
   color: var(--awake-cream);
-  border-color: rgba(217, 200, 242, 0.46);
+  border-color: color-mix(in srgb, var(--text-2) 46%, transparent);
 }
 
 .shout-action:focus-visible {
-  outline: 2px solid #e5c9ff;
+  outline: 2px solid var(--text-2);
   outline-offset: 4px;
 }
 
@@ -1343,9 +1344,9 @@
   gap: 10px;
   width: 186px;
   padding: 9px 11px;
-  border: 1px solid rgba(217, 200, 242, 0.14);
+  border: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
   border-radius: 3px;
-  background: rgba(11, 12, 15, 0.58);
+  background: color-mix(in srgb, var(--bg-0) 58%, transparent);
   color: var(--text);
   text-decoration: none;
   text-align: start;
@@ -1355,12 +1356,12 @@
 .shout-final__products a:hover,
 .shout-final__products a:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(217, 200, 242, 0.4);
-  background: rgba(20, 20, 26, 0.8);
+  border-color: color-mix(in srgb, var(--text-2) 40%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 80%, transparent);
 }
 
 .shout-final__products a:focus-visible {
-  outline: 2px solid #e5c9ff;
+  outline: 2px solid var(--text-2);
   outline-offset: 3px;
 }
 
@@ -1371,9 +1372,9 @@
   height: 34px;
   flex: 0 0 auto;
   overflow: hidden;
-  border: 1px solid rgba(217, 200, 242, 0.16);
+  border: 1px solid color-mix(in srgb, var(--text-2) 16%, transparent);
   border-radius: 3px;
-  background: rgba(4, 5, 7, 0.8);
+  background: color-mix(in srgb, var(--bg-0) 80%, transparent);
 }
 
 .shout-final__logo img {
@@ -1402,7 +1403,7 @@
   font-size: 7px;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  color: rgba(217, 200, 242, 0.44);
+  color: color-mix(in srgb, var(--text-2) 44%, transparent);
 }
 
 .shout-final__arrow {
@@ -1418,7 +1419,7 @@
   font-size: 7.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(217, 200, 242, 0.34);
+  color: color-mix(in srgb, var(--text-2) 34%, transparent);
 }
 
 .shout-reduced-note {
@@ -1427,7 +1428,7 @@
   font-size: 8px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(217, 200, 242, 0.4);
+  color: color-mix(in srgb, var(--text-2) 40%, transparent);
 }
 
 /* --------------------------------------------------------------------- error */
@@ -1440,9 +1441,9 @@
   width: min(90vw, 520px);
   padding: 28px;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(217, 200, 242, 0.2);
+  border: 1px solid color-mix(in srgb, var(--text-2) 20%, transparent);
   border-radius: 4px;
-  background: rgba(10, 11, 14, 0.86);
+  background: color-mix(in srgb, var(--bg-0) 86%, transparent);
   text-align: center;
 }
 
@@ -1476,22 +1477,22 @@
   padding: 14px clamp(16px, 3vw, 40px) 16px;
   pointer-events: none;
   font-family: var(--mono);
-  color: rgba(217, 200, 242, 0.32);
-  background: linear-gradient(0deg, rgba(4, 5, 7, 0.62), transparent);
+  color: color-mix(in srgb, var(--text-2) 32%, transparent);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--bg-0) 62%, transparent), transparent);
 }
 
 .shout-foot__rail {
   display: block;
   width: min(22vw, 180px);
   height: 1px;
-  background: rgba(217, 200, 242, 0.14);
+  background: color-mix(in srgb, var(--text-2) 14%, transparent);
 }
 
 .shout-foot__rail > span {
   display: block;
   height: 100%;
   background: var(--awake-violet);
-  box-shadow: 0 0 12px rgba(161, 138, 203, 0.5);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--text-3) 50%, transparent);
   transition: width 500ms ease;
 }
 
@@ -1521,7 +1522,7 @@
 }
 
 [dir='rtl'] .shout-final__products a {
-  text-align: right;
+  text-align: end;
 }
 
 [dir='rtl'] .shout-foot__meta {

@@ -6,6 +6,7 @@ import { softwareProducts, softwareAuditDate } from '@/data/software';
 import { track } from '@/lib/analytics';
 import { buildStarField, type Star } from '@/lib/knouxField';
 import { qualityEvent, type QualityTier } from '@/components/QualityControl';
+import { readKnouxColor, withKnouxAlpha } from '@/lib/knoux-runtime-colors';
 import {
   NODE_RADIUS,
   UNIVERSE_CORE_ID,
@@ -20,12 +21,7 @@ import {
   type UniverseEdge,
   type UniverseNode,
 } from '@/lib/universeGraph';
-import {
-  UNIVERSE_DENSITY,
-  UNIVERSE_DUST,
-  UNIVERSE_NODE_INK,
-  UNIVERSE_PALETTE,
-} from '@/lib/universePalette';
+import { UNIVERSE_DENSITY, UNIVERSE_NODE_INK } from '@/lib/universePalette';
 
 /**
  * KNOuX Universe.
@@ -102,17 +98,6 @@ type Painter = {
 /** A world point projected into the scene, in plane pixels. */
 type Projected = { screenX: number; screenY: number; scale: number; depth: number };
 
-/** Convert a 6-digit hex token into a valid rgba() canvas colour. */
-function hexWithAlpha(hex: string, alpha: number): string {
-  const value = hex.replace('#', '');
-  if (!/^[0-9a-fA-F]{6}$/.test(value)) return hex;
-  const parsed = Number.parseInt(value, 16);
-  const r = (parsed >> 16) & 255;
-  const g = (parsed >> 8) & 255;
-  const b = parsed & 255;
-  return `rgba(${r}, ${g}, ${b}, ${Math.max(0, Math.min(1, alpha))})`;
-}
-
 /** A node's offset from the centre, as a fraction of the oversized scene plane. */
 function planeFraction(offset: number, extent: number): number {
   return 0.5 + offset / (extent * PLANE_SCALE);
@@ -171,6 +156,18 @@ function buildPainter(
   if (!context) {
     return { step: () => {}, still: () => {}, retune: () => {}, measure: () => {} };
   }
+
+  const palette = {
+    violet: readKnouxColor('--brand'),
+    violetSoft: readKnouxColor('--text-2'),
+    connector: readKnouxColor('--text-3'),
+  };
+  const dust = { neutral: readKnouxColor('--text-1'), violet: palette.violet };
+  const nodeInk: typeof UNIVERSE_NODE_INK = {
+    core: { ...UNIVERSE_NODE_INK.core, body: readKnouxColor('--text-1'), rim: readKnouxColor('--text-1'), accent: palette.violet },
+    product: { ...UNIVERSE_NODE_INK.product, body: readKnouxColor('--bg-2'), rim: palette.violet, accent: palette.violetSoft },
+    capability: { ...UNIVERSE_NODE_INK.capability, body: readKnouxColor('--bg-1'), rim: palette.connector, accent: palette.violetSoft },
+  };
 
   let tier = initialTier;
   let stars: Star[] = [];
@@ -250,7 +247,7 @@ function buildPainter(
       if (alpha <= 0.03) continue;
       context.beginPath();
       context.arc(x, y, star.radius, 0, Math.PI * 2);
-      context.fillStyle = `${star.violet ? UNIVERSE_DUST.violet : UNIVERSE_DUST.neutral}${alpha.toFixed(3)})`;
+      context.fillStyle = withKnouxAlpha(star.violet ? dust.violet : dust.neutral, alpha);
       context.fill();
     }
   };
@@ -271,7 +268,7 @@ function buildPainter(
         else context.lineTo(point.screenX, point.screenY);
       }
       context.closePath();
-      context.strokeStyle = `rgba(41,42,45,${(0.8 * reveal).toFixed(3)})`;
+      context.strokeStyle = withKnouxAlpha(palette.connector, 0.8 * reveal);
       context.stroke();
     }
     context.setLineDash([]);
@@ -313,8 +310,8 @@ function buildPainter(
       context.quadraticCurveTo(control.x, control.y, b.screenX, b.screenY);
       context.lineWidth = active ? 1.3 : 0.8;
       context.strokeStyle = active
-        ? `${UNIVERSE_PALETTE.violet}${(alpha * 1.75).toFixed(3)})`
-        : `${UNIVERSE_PALETTE.connector}${(alpha * 0.9).toFixed(3)})`;
+        ? withKnouxAlpha(palette.violet, alpha * 1.75)
+        : withKnouxAlpha(palette.connector, alpha * 0.9);
       context.stroke();
 
       // A signal travels a relationship only while that relationship is part of
@@ -324,7 +321,7 @@ function buildPainter(
         const travel = pointOnCurve(at(a), control, at(b), (edge.phase + seconds * 0.2) % 1);
         context.beginPath();
         context.arc(travel.x, travel.y, 1.8, 0, Math.PI * 2);
-        context.fillStyle = `${UNIVERSE_PALETTE.violetSoft}0.9)`;
+        context.fillStyle = withKnouxAlpha(palette.violetSoft, 0.9);
         context.fill();
       }
     }
@@ -333,7 +330,7 @@ function buildPainter(
   const drawNodes = (composition: Composition, reveal: number) => {
     for (const node of graph.nodes) {
       if (!composition.visible.has(node.id)) continue;
-      const ink = UNIVERSE_NODE_INK[node.layer];
+      const ink = nodeInk[node.layer];
       const point = project(node);
       const selected = node.id === composition.selectedId;
       const engaged = node.id === composition.focusId;
@@ -355,9 +352,9 @@ function buildPainter(
             point.screenY,
             halo,
           );
-          glow.addColorStop(0, hexWithAlpha(ink.accent, 0.19 * present * reveal));
-          glow.addColorStop(0.55, hexWithAlpha(ink.accent, 0.05 * present * reveal));
-          glow.addColorStop(1, hexWithAlpha(ink.accent, 0));
+          glow.addColorStop(0, withKnouxAlpha(ink.accent, 0.19 * present * reveal));
+          glow.addColorStop(0.55, withKnouxAlpha(ink.accent, 0.05 * present * reveal));
+          glow.addColorStop(1, withKnouxAlpha(ink.accent, 0));
           context.fillStyle = glow;
           context.beginPath();
           context.arc(point.screenX, point.screenY, halo, 0, Math.PI * 2);
@@ -374,7 +371,7 @@ function buildPainter(
       context.fill();
       context.lineWidth = selected ? 1.7 : 1;
       context.strokeStyle = selected
-        ? UNIVERSE_PALETTE.violetSoft
+        ? palette.violetSoft
         : engaged
           ? ink.accent
           : ink.rim;
@@ -386,7 +383,7 @@ function buildPainter(
         context.beginPath();
         context.arc(point.screenX, point.screenY, radius * (node.layer === 'core' ? 2 : 2.5), 0, Math.PI * 2);
         context.lineWidth = 0.8;
-        context.strokeStyle = UNIVERSE_PALETTE.connector;
+        context.strokeStyle = palette.connector;
         context.globalAlpha = 0.26 * present * reveal;
         context.stroke();
         context.globalAlpha = 1;

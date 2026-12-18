@@ -7,6 +7,7 @@ import { domName, domRole, observePreview, type PreviewObservation } from '@/lib
 import type { PreviewViewport } from '@/lib/build/types';
 import { artifactFromPlan } from '@/lib/build/generated-artifact';
 import { currentWorkspaceVerificationChecks } from '../dev/verification-results';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 import styles from '../generator/preview-workspace.module.css';
 const VIEWPORTS: PreviewViewport[] = [
   { id: 'desktop', label: 'DESKTOP', width: 1600, height: 1000 }, { id: 'laptop', label: 'LAPTOP', width: 1440, height: 900 },
@@ -63,7 +64,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
       const element = event.target as HTMLElement; if (!element?.getBoundingClientRect || !doc.defaultView) return;
       event.preventDefault(); event.stopPropagation();
       if (highlighted) highlighted.style.outline = originalOutline;
-      highlighted = element; originalOutline = element.style.outline; element.style.outline = '2px solid #b8afca';
+      highlighted = element; originalOutline = element.style.outline; element.style.outline = `2px solid ${readKnouxColor('--text-2')}`;
       const rect = element.getBoundingClientRect(); const style = doc.defaultView.getComputedStyle(element);
       setInspected({ tag: element.tagName.toLowerCase(), id: element.id || 'NONE', classes: element.className || 'NONE', role: domRole(element), name: domName(element), box: `${Math.round(rect.width)}×${Math.round(rect.height)} at ${Math.round(rect.left)}, ${Math.round(rect.top)}`, styles: ['color', 'background-color', 'font-size', 'display', 'padding', 'margin', 'border-width', 'box-sizing', 'border-radius'].map((property) => ({ property, value: style.getPropertyValue(property) })) });
     };
@@ -92,6 +93,8 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
   // output cannot reach the application's storage or DOM.
   const generatedArtifact = artifactFromPlan(state.engineering.plan?.generatedProject);
   if (generatedArtifact) {
+    // The sandboxed artifact owns its isolated neutrals, including the white
+    // iframe canvas. Do not replace them with the surrounding KNOUX theme.
     return <Pane
       title="Preview Studio"
       meta={<span>{viewport.width}×{viewport.height} · GENERATED ARTIFACT · rev {generatedArtifact.revision}</span>}
@@ -136,7 +139,7 @@ export function PreviewSurface({ cinematic = false, workspace = false }: { cinem
                     <rect x="4.5" y="7.5" width="39" height="27" rx="4" stroke="currentColor" strokeWidth="1.4" opacity=".85" />
                     <path d="M4.5 13.5h39" stroke="currentColor" strokeWidth="1.1" opacity=".5" />
                     <path d="M18 40.5h12M24 34.5v6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity=".75" />
-                    <path d="M24 18l2.2 4.8L31 25l-4.8 2.2L24 32l-2.2-4.8L17 25l4.8-2.2z" fill="#fbbf24" opacity=".92" />
+                    <path d="M24 18l2.2 4.8L31 25l-4.8 2.2L24 32l-2.2-4.8L17 25l4.8-2.2z" fill="var(--gold)" opacity=".92" />
                   </svg>
                 </span>
                 <Blocked title="NO ACTIVE RUNTIME" body={blocker} requirement="Connect a project runtime to preview its output." />

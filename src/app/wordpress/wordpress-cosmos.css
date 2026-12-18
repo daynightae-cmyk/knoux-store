@@ -47,7 +47,7 @@ body:has(.wp-experience) .knoux-sentinel { display: none; }
   background: transparent;
   color: inherit;
 }
-.wp-experience__studio::backdrop { background: rgba(8, 4, 20, .28); }
+.wp-experience__studio::backdrop { background: color-mix(in srgb, var(--bg-0) 28%, transparent); }
 .wp-cosmos:has(.wp-experience__studio[open]) > header,
 body:has(.wp-experience__studio[open]) .skip-link { visibility: hidden; }
 html:has(.wp-experience__studio[open]) { overflow: hidden; }
@@ -65,13 +65,13 @@ html:has(.wp-experience__studio[open]) { overflow: hidden; }
   overflow: hidden;
   /* The canvas paints nebula, stars and worlds; this base tone follows the
      same real-clock phase through --cosmic-glow (1 at night, ~.55 at day). */
-  background: linear-gradient(180deg, #0d0a1c 0%, #0a0716 55%, #070510 100%);
+  background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 55%, var(--bg-0) 100%);
 }
 .wp-cosmos__field::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(30, 34, 66, .5), rgba(18, 20, 42, .34) 60%, rgba(10, 10, 24, .2));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 50%, transparent), color-mix(in srgb, var(--bg-2) 34%, transparent) 60%, color-mix(in srgb, var(--bg-0) 20%, transparent));
   opacity: calc(1 - var(--cosmic-glow, 1));
   transition: opacity 2s ease;
 }
@@ -85,29 +85,29 @@ html:has(.wp-experience__studio[open]) { overflow: hidden; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 30% 18% at 8% 6%, rgba(168, 85, 247, .22), transparent 68%),
-    radial-gradient(ellipse 26% 16% at 92% 8%, rgba(217, 70, 239, .16), transparent 70%),
-    radial-gradient(ellipse 22% 30% at 100% 44%, rgba(147, 51, 234, .14), transparent 68%),
-    radial-gradient(ellipse 30% 18% at 2% 64%, rgba(109, 40, 217, .12), transparent 70%),
-    radial-gradient(ellipse 70% 24% at 50% 108%, rgba(88, 48, 168, .2), transparent 64%);
+    radial-gradient(ellipse 30% 18% at 8% 6%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 68%),
+    radial-gradient(ellipse 26% 16% at 92% 8%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 22% 30% at 100% 44%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 68%),
+    radial-gradient(ellipse 30% 18% at 2% 64%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 24% at 50% 108%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 64%);
 }
 
 /* The planet limb along the bottom edge — same geometry language as the
    Build shell's drawn limb, tuned quieter so long-form content stays calm. */
 .wp-cosmos__limb {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   width: 100%;
   bottom: -3%;
   height: 18%;
   min-height: 120px;
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  border-top: 2px solid rgba(245, 236, 255, .5);
+  border-top: 2px solid color-mix(in srgb, var(--text-1) 50%, transparent);
   background:
-    radial-gradient(ellipse 46% 62% at 50% 0%, rgba(196, 164, 247, .32), transparent 74%),
-    radial-gradient(ellipse 100% 100% at 50% -14%, rgba(61, 31, 122, .42), rgba(7, 5, 14, .9) 60%);
-  box-shadow: 0 -12px 44px rgba(217, 184, 255, .28), inset 0 18px 50px rgba(168, 85, 247, .12);
+    radial-gradient(ellipse 46% 62% at 50% 0%, color-mix(in srgb, var(--text-2) 32%, transparent), transparent 74%),
+    radial-gradient(ellipse 100% 100% at 50% -14%, color-mix(in srgb, var(--bg-2) 42%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent) 60%);
+  box-shadow: 0 -12px 44px color-mix(in srgb, var(--text-2) 28%, transparent), inset 0 18px 50px color-mix(in srgb, var(--brand) 12%, transparent);
 }
 .wp-cosmos__limb::after {
   content: '';
@@ -116,25 +116,25 @@ html:has(.wp-experience__studio[open]) { overflow: hidden; }
   border-radius: inherit;
   opacity: .65;
   background:
-    radial-gradient(circle 2px at 24% 34%, rgba(255, 190, 140, .7), transparent),
-    radial-gradient(circle 1.6px at 36% 52%, rgba(255, 170, 120, .6), transparent),
-    radial-gradient(circle 2.2px at 48% 26%, rgba(255, 200, 150, .75), transparent),
-    radial-gradient(circle 1.4px at 58% 44%, rgba(255, 180, 130, .6), transparent),
-    radial-gradient(circle 2px at 68% 30%, rgba(255, 190, 140, .65), transparent),
-    radial-gradient(circle 1.6px at 78% 48%, rgba(255, 170, 120, .55), transparent);
+    radial-gradient(circle 2px at 24% 34%, color-mix(in srgb, var(--gold) 70%, transparent), transparent),
+    radial-gradient(circle 1.6px at 36% 52%, color-mix(in srgb, var(--gold) 60%, transparent), transparent),
+    radial-gradient(circle 2.2px at 48% 26%, color-mix(in srgb, var(--gold) 75%, transparent), transparent),
+    radial-gradient(circle 1.4px at 58% 44%, color-mix(in srgb, var(--gold) 60%, transparent), transparent),
+    radial-gradient(circle 2px at 68% 30%, color-mix(in srgb, var(--gold) 65%, transparent), transparent),
+    radial-gradient(circle 1.6px at 78% 48%, color-mix(in srgb, var(--gold) 55%, transparent), transparent);
 }
 
 /* Existing WordPress surfaces painted an opaque page background; on the
    cosmos they become translucent glass so the living sky reads through.
    Content, contrast and layout are untouched. */
-.wp-cosmos .eco-hero { background: rgba(10, 7, 20, .55); }
+.wp-cosmos .eco-hero { background: color-mix(in srgb, var(--bg-0) 55%, transparent); }
 .wp-cosmos .eco-hero__sky { opacity: .5; }
 .wp-cosmos .eco-hero__horizon { opacity: .85; }
 .wp-cosmos .page-intro {
   background:
-    radial-gradient(ellipse 44% 36% at 10% -6%, rgba(168, 85, 247, .18), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 94% 2%, rgba(217, 70, 239, .1), transparent 70%),
-    linear-gradient(180deg, rgba(17, 10, 34, .72) 0%, rgba(11, 7, 22, .5) 58%, transparent 100%);
+    radial-gradient(ellipse 44% 36% at 10% -6%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 94% 2%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 72%, transparent) 0%, color-mix(in srgb, var(--bg-0) 50%, transparent) 58%, transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -151,15 +151,15 @@ html:has(.wp-experience__studio[open]) { overflow: hidden; }
 .wp-catalogue-intro > svg {
   width: clamp(42px, 6vw, 82px);
   max-height: 86px;
-  filter: drop-shadow(0 0 24px #b476ff86);
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--brand) 52.55%, transparent));
 }
 .wp-catalogue-intro h1 {
   margin: 0;
   font-size: clamp(32px, 4.6vw, 68px);
   line-height: 1.05;
-  text-shadow: 0 0 28px #a86ae873;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--brand) 45.1%, transparent);
 }
-.wp-catalogue-intro p { max-width: 62ch; margin: 0; color: #dfd6ed; }
+.wp-catalogue-intro p { max-width: 62ch; margin: 0; color: var(--text-1); }
 
 .mp--studio-catalogue .mp__split {
   display: flex;
@@ -173,7 +173,7 @@ html:has(.wp-experience__studio[open]) { overflow: hidden; }
   max-width: 90ch;
 }
 .mp--studio-catalogue .mp-controls { margin-top: 12px; }
-.mp--studio-catalogue .command-bar { border-color: #9d70cf88; background: #1c102f; border-radius: 12px; }
+.mp--studio-catalogue .command-bar { border-color: color-mix(in srgb, var(--text-3) 53.33%, transparent); background: var(--bg-2); border-radius: 12px; }
 .mp--studio-catalogue aside { scroll-margin-top: calc(var(--wp-masthead) + 12px); }
 
 .wp-cosmos main > .wp-layout-library { padding-top: 0; margin-block: 24px 40px; }

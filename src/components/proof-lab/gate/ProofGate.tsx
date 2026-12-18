@@ -41,9 +41,9 @@ export function ProofGate({
             >
               <defs>
                 <linearGradient id="proof-gate-mark" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#f0abfc" />
-                  <stop offset="0.55" stopColor="#c084fc" />
-                  <stop offset="1" stopColor="#8b5cf6" />
+                  <stop offset="0" stopColor="var(--text-2)" />
+                  <stop offset="0.55" stopColor="var(--brand)" />
+                  <stop offset="1" stopColor="var(--brand)" />
                 </linearGradient>
               </defs>
               {MARK_PATHS.map((path) => (
@@ -91,8 +91,8 @@ export function ProofGate({
                 >
                   <defs>
                     <linearGradient id="proof-gate-card-mark" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor="#f5d0fe" />
-                      <stop offset="1" stopColor="#a855f7" />
+                      <stop offset="0" stopColor="var(--text-1)" />
+                      <stop offset="1" stopColor="var(--brand)" />
                     </linearGradient>
                   </defs>
                   {MARK_PATHS.map((path) => (

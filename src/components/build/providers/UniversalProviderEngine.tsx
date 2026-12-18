@@ -81,9 +81,9 @@ export default function UniversalProviderEngine() {
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <defs>
                   <linearGradient id="upe-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#c997ff" />
-                    <stop offset="50%" stopColor="#7c3aed" />
-                    <stop offset="100%" stopColor="#4f46e5" />
+                    <stop offset="0%" stopColor="var(--text-2)" />
+                    <stop offset="50%" stopColor="var(--brand)" />
+                    <stop offset="100%" stopColor="var(--brand)" />
                   </linearGradient>
                 </defs>
                 <path
@@ -93,11 +93,11 @@ export default function UniversalProviderEngine() {
                 <path
                   d="M100 40 Q130 70 160 100 Q130 130 100 160 Q70 130 40 100 Q70 70 100 40 Z"
                   fill="none"
-                  stroke="white"
+                  stroke="var(--text-1)"
                   strokeWidth="3"
                   strokeDasharray="8 6"
                 />
-                <text x="100" y="115" fontFamily="monospace" fontSize="10" fill="white" textAnchor="middle" letterSpacing="2" opacity="0.7">K N O U X</text>
+                <text x="100" y="115" fontFamily="monospace" fontSize="10" fill="var(--text-1)" textAnchor="middle" letterSpacing="2" opacity="0.7">K N O U X</text>
               </svg>
             </div>
             <span className={styles.coreLabel}>Engine Core</span>
@@ -175,7 +175,7 @@ function ProviderMark({ mark, size = 28 }: ProviderMarkProps) {
       height={size}
       loading="eager"
       className={styles.markImg}
-      style={{ filter: 'invert(1) drop-shadow(0 0 10px rgba(201,151,255,0.45))' }}
+      style={{ filter: 'invert(1) drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 45%, transparent))' }}
     />
   );
 }

@@ -40,8 +40,8 @@
  * otherwise render dark text on the header's near-black surface.
  */
 .picker option {
-  background: #17171a;
-  color: #fff;
+  background: var(--bg-1);
+  color: var(--text-1);
 }
 
 .picker select:focus-visible {

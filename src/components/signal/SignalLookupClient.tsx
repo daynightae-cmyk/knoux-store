@@ -1,8 +1,8 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { SignalEvidenceInspector } from '@/components/signal/SignalEvidenceInspector';
-import { SignalGlobeScene } from '@/components/signal/SignalGlobeScene';
 import { placementMap, type EvidenceNode } from '@/lib/signal/evidenceLayout';
 import { normalizeSignalPhone } from '@/lib/signal/phone';
 import { phaseStatusCopy, visualModeForPhase, type SignalPhase } from '@/lib/signal/sceneState';
@@ -10,6 +10,16 @@ import type { SignalLookupResponse } from '@/lib/signal/types';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import styles from '@/app/signal/signal.module.css';
+
+/**
+ * The globe is a bounded instrument, not a page background, so it loads on
+ * demand: `three`, React Three Fiber and the icon atlas stay out of this
+ * route's initial chunks and out of the server render.
+ */
+const SignalGlobeScene = dynamic(
+  () => import('@/components/signal/SignalGlobeScene').then((module) => module.SignalGlobeScene),
+  { ssr: false, loading: () => <div className={styles.globeStage} aria-hidden="true" /> },
+);
 /**
  * Route copy resolved against the site language.
  *

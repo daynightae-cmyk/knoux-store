@@ -13,7 +13,7 @@ const WordPressStudio = dynamic(
   () => import('./WordPressStudio').then((module) => module.WordPressStudio),
   {
     loading: () => (
-      <div role="status" style={{ minHeight: 320, padding: 48, color: '#e9ddf6', background: '#09070e' }}>
+      <div role="status" style={{ minHeight: 320, padding: 48, color: 'var(--text-1)', background: 'var(--bg-0)' }}>
         <span id="wordpress-studio-title">KNOuX Studio</span>
         <p>Opening the Studio…</p>
       </div>

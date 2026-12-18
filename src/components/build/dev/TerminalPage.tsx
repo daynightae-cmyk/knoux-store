@@ -35,6 +35,15 @@ import {
   type TerminalTimings,
 } from '@/lib/build/terminal-transport';
 import type { BridgeProfile, Handshake, ShellProfile } from '@/lib/build/bridge-protocol';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
+
+function readTerminalTheme() {
+  return {
+    background: readKnouxColor('--bg-0'),
+    foreground: readKnouxColor('--text-1'),
+    cursor: readKnouxColor('--brand'),
+  };
+}
 
 type BridgeState =
   | { kind: 'checking' }
@@ -104,6 +113,7 @@ export function TerminalPage() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const transportRef = useRef<TerminalTransport | null>(null);
   const termRef = useRef<{ write: (d: string) => void; dispose: () => void } | null>(null);
+  const themeRef = useRef<(() => void) | null>(null);
   const fitRef = useRef<{ fit: () => void; proposeDimensions: () => { cols: number; rows: number } | undefined } | null>(null);
   const searchRef = useRef<{ findNext: (q: string) => boolean; findPrevious: (q: string) => boolean } | null>(null);
   const statsTimer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -173,8 +183,21 @@ export function TerminalPage() {
       termRef.current?.dispose();
       transportRef.current = null;
       termRef.current = null;
+      themeRef.current = null;
     };
   }, [stopStatsPoll]);
+
+  useEffect(() => {
+    const sync = () => themeRef.current?.();
+    const observer = new MutationObserver(sync);
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+    scheme.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      scheme.removeEventListener('change', sync);
+    };
+  }, []);
 
   const openSession = useCallback(async () => {
     if (bridge.kind !== 'ready' || openingRef.current) return;
@@ -204,7 +227,7 @@ export function TerminalPage() {
           cursorBlink: true,
           fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace',
           fontSize: 13,
-          theme: { background: '#0a0a12', foreground: '#d6d3e2', cursor: '#c3b2e2' },
+          theme: readTerminalTheme(),
         });
         const fit = new FitAddon();
         const links = new WebLinksAddon();
@@ -214,6 +237,7 @@ export function TerminalPage() {
         term.loadAddon(search);
         term.open(mount);
         termRef.current = term;
+        themeRef.current = () => { term.options.theme = readTerminalTheme(); };
         fitRef.current = fit;
         searchRef.current = search;
 

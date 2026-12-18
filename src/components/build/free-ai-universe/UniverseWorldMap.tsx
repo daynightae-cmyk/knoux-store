@@ -102,9 +102,9 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.map} aria-label={`World map with ${markers.length} provider headquarters markers`} preserveAspectRatio="xMidYMid slice">
       <defs>
         <radialGradient id="knouxUniverseGlow" cx="50%" cy="40%" r="70%">
-          <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.34" />
-          <stop offset="60%" stopColor="#5b21b6" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#08090a" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--brand)" stopOpacity="0.34" />
+          <stop offset="60%" stopColor="var(--brand)" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="var(--bg-0)" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect x="0" y="0" width={WIDTH} height={HEIGHT} fill="url(#knouxUniverseGlow)" />
@@ -116,7 +116,7 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
           cx={dot.x}
           cy={dot.y}
           r={phase === 0 ? 1.35 : 1.05}
-          fill={phase === 0 ? '#d8b4fe' : '#a78bfa'}
+          fill={phase === 0 ? 'var(--text-2)' : 'var(--brand)'}
           className={cls}
         />;
       })}</g>
@@ -143,9 +143,9 @@ export function UniverseWorldMap({ markers, selectedId, onSelect }: Readonly<{
          * activate on Space.
          */
         return <a key={cluster.key} href={`#provider-${target}`} className={styles.marker} aria-label={ariaLabel} aria-current={active ? 'true' : undefined} data-universe-marker={target} onClick={(event) => { event.preventDefault(); onSelect(target); }} onKeyDown={(event) => { if (event.key === ' ') { event.preventDefault(); onSelect(target); } }}>
-          <circle cx={x} cy={y} r={active ? 20 : 13} fill="none" stroke={active ? '#e9d5ff' : '#a78bfa'} strokeWidth={1.2} className={styles.markerHalo} data-active={active ? 'true' : undefined} />
-          <circle cx={x} cy={y} r={active ? 14 : 9} fill="#ffffff" opacity={0.08} />
-          <circle cx={x} cy={y} r={dotRadius} fill={active ? '#e9d5ff' : '#c084fc'} className={styles.markerDot} />
+          <circle cx={x} cy={y} r={active ? 20 : 13} fill="none" stroke={active ? 'var(--text-1)' : 'var(--brand)'} strokeWidth={1.2} className={styles.markerHalo} data-active={active ? 'true' : undefined} />
+          <circle cx={x} cy={y} r={active ? 14 : 9} fill="var(--text-1)" opacity={0.08} />
+          <circle cx={x} cy={y} r={dotRadius} fill={active ? 'var(--text-1)' : 'var(--brand)'} className={styles.markerDot} />
           {count > 1 ? <text x={x + 10} y={y + 4} className={styles.markerLabel}>{label}</text> : null}
           {single && active ? <text x={x + 10} y={y + 4} className={styles.markerLabel}>{label}</text> : null}
         </a>;
