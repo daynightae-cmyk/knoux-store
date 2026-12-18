@@ -136,12 +136,7 @@ test('Build shell and composer pass automated accessibility at desktop and mobil
 });
 
 test('Reduced motion paints a stable, nonempty KNOuX particle subject', async ({ page }) => {
-  // VISUAL_R3: /build is the R3 shell and no longer mounts the legacy LivingMark
-  // particle canvas (it uses EdgeSmoke). The KNOuX living-mark particle still
-  // renders on the legacy Build routes, which mount the same shell backdrop, so
-  // the reduced-motion stability claim is proven on /build/apps — the real
-  // component, not a fabricated /build element.
-  await page.goto('/build/apps');
+  await page.goto('/build');
   const particles = page.locator('.dev-living-mark canvas');
   const signature = () => particles.evaluate((element) => {
     const canvas = element as HTMLCanvasElement;
