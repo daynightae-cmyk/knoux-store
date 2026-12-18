@@ -1,0 +1,55 @@
+{
+  "updated": "2026-12-18",
+  "head": "9c93f01 — REVERTS DONE: a85e95d reverted atmosphere retarget (2a0d758); 9c93f01 reverted test-7 retarget (21b3c79). D-35=407da4a landed. build-atmosphere tests 1/2/3 + build-cinematic test 7 are BACK on /build (OBSERVED). Tree clean except generated next-env.d.ts + untracked CHECKPOINT.json.",
+  "branch": "main",
+  "ahead_of_origin_main": 25,
+  "origin_main": "35aa180",
+  "pr": "#224 r4/consolidate-visual-r3 @ 673cbab (local commits NOT pushed)",
+
+  "owner_correction_2026_12_18": {
+    "rejected": "Retargeting /build tests to legacy routes. Passing on /build/apps proves nothing about /build; a failure must NOT be closed by changing the test target.",
+    "governing_law": "Cosmic backdrop must stay visible on /build (owner visual rule). VISUAL_R3 EdgeSmoke is an edge layer BEHIND content, NOT a replacement for the cosmic sky. Its absence on /build is a DEFECT until the owner says otherwise in writing.",
+    "directive": "Fix R3Shell, not the tests."
+  },
+
+  "to_revert": [
+    "2a0d758 — build-atmosphere tests 1+3 retarget to /build/apps (git revert, NOT reset)",
+    "21b3c79 — build-cinematic test 7 (LivingMark particle) retarget to /build/apps — review by the SAME criterion: if LivingMark is also a required backdrop on /build, fix R3Shell to mount it; if it was deliberately removed by a WRITTEN owner decision, mark OWNER_DECISION_REQUIRED and do NOT close it"
+  ],
+
+  "r3shell_fix_plan": {
+    "a_buildAtmosphere": "Remount BuildAtmosphere (canvas.dev-cosmic-field) inside R3Shell BEHIND content and BELOW EdgeSmoke; must not cover text, must not cause scroll; keep reduced-motion + suspend-when-hidden behavior identical to legacy (BuildAtmosphere takes `reduced` prop; CosmicSky handles data-motion/data-paints/visibility).",
+    "b_sound": "grep for a listener on 'knoux:r3-sound'. If none exists the R3 footer Sound button is dead — replace it with the real BuildSound component (aria-label 'Build sound'), NOT a new button.",
+    "c_cueAndPhase": "Re-fire cueAtmosphere('wake') on Getting Started link activation AND on launcher open in R3Shell. Restore data-cosmic-phase on R3's stage element (identify its real class/id — do NOT invent a selector; if R3's stage element name differs, change the test to use the real element and state why).",
+    "d_tests": "Restore build-atmosphere tests 1,2,3 to /build and run. They pass via real behavior OR remain failing and get recorded. Do not retarget."
+  },
+
+  "legacy_tests_policy": "Any legacy-route atmosphere tests are retained ONLY as clearly-named additional coverage (e.g. 'legacy shell atmosphere ...'), never as a /build substitute, and never counted toward the fix count.",
+
+  "owner_decision_required": "If evidence shows an element was deliberately removed by a written owner decision, name it OWNER_DECISION_REQUIRED and leave it open.",
+
+  "work_discipline": "Max 3 tools before each decision. No monologue. 2-line decision in DECISIONS_R4.md then execute. Write CHECKPOINT.json after every commit.",
+
+  "next_steps_in_order": [
+    "0. Confirm D-35 commit landed (git log) — do NOT poll the backgrounded shell; verify via a fresh git state read when executing.",
+    "1. git revert 2a0d758 (no reset). Review 21b3c79 (test 7) by same criterion; revert or OWNER_DECISION_REQUIRED.",
+    "2. Fix R3Shell per a/b/c (BuildAtmosphere mount, real BuildSound, cueAtmosphere + data-cosmic-phase on the real R3 stage element).",
+    "3. Restore build-atmosphere tests 1/2/3 to /build; run; record real results.",
+    "4. CHECKPOINT.json after each commit.",
+    "5. THEN return to gate G1 (Hub + Studio: zero scroll, zero clip, >=12px). No new tests before G1."
+  ],
+
+  "still_open_blockers": {
+    "visual_parity_hub": "Reference 'KNOUX Build OS Project Hub.png' NOT_AVAILABLE in repo or 'the last ref' — Hub SSIM UNVERIFIED. Studio V-REF-01 external. Do not fabricate.",
+    "production": "No Vercel CLI/.vercel; prod at 35aa180 (13 behind) — live UNVERIFIED.",
+    "web_starter_wordpress_arrival": "REAL failures (pass-isolation re-run still fail) on the WordPress/Web-starter 'comparison' dialog ('Show Starting layout'/'Switch preview'). NOT /build, NOT R3 drift — root cause uninvestigated.",
+    "command50_sentinel_guide": "command:50 + sentinel-guide-recovery PASS in isolation => timing instability under 1.2h suite load, not regressions (re-verify under full suite)."
+  },
+
+  "verified_so_far": {
+    "lint": "EXIT 0",
+    "build": "EXIT 0 (.next-r4merge)",
+    "build_cinematic": "routes-fit x5 + refused-access + drawer + a11y GREEN (10/12 instances); test 7 retarget was committed but is now UNDER OWNER REVIEW (revert candidate)",
+    "atmosphere": "tests 1+3 retarget committed (2a0d758) but REJECTED by owner — revert pending"
+  }
+}
