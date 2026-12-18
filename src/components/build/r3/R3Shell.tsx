@@ -99,7 +99,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
             aria-label) is not a label-content-name-mismatch; the visible text is
             not required inside the name once it is hidden from AT. */}
         <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}><span aria-hidden="true">⌕</span></button>
-        <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span><b className="r3-badge" aria-hidden="true">{notifications}</b></button>
+        <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
         <button type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
