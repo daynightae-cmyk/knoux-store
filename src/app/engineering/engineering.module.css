@@ -20,10 +20,10 @@
 .dossiers :global(.engineering-dossier__grid section){min-width:0}
 .dossiers :global(.engineering-dossier__grid section:last-child){border-left:1px solid #493950;padding-left:24px}
 .dossiers :global(.engineering-dossier__evidence p),.dossiers :global(.engineering-dossier__evidence li){font-size:15px;line-height:1.75;color:#c1b6cc}
-.dossiers :global(.engineering-dossier__evidence code){font-size:13px;line-height:1.7;color:#d3b5ee}
-.dossiers :global(.engineering-dossier__relations a){font-size:12px;min-height:44px;display:flex;align-items:center;padding:10px}
+.dossiers :global(.engineering-dossier__evidence code){font-size:14px;line-height:1.7;color:#d3b5ee;background:#1a1420;padding:2px 6px;border-radius:4px}
+.dossiers :global(.engineering-dossier__relations a){font-size:13px;min-height:44px;display:flex;align-items:center;padding:10px}
 .dossiers :global(.engineering-context-nav a){font-size:14px;min-height:44px;align-items:center;flex-shrink:0}
-.dossiers :global(.engineering-dossier__footer a){font-size:12px;min-height:44px;display:flex;align-items:center}
+.dossiers :global(.engineering-dossier__footer a){font-size:13px;min-height:44px;display:flex;align-items:center}
 .closing{padding-bottom:64px}.next{margin-top:32px}
 @media(max-width:1050px){.dossiers :global(.archive-shell--engineering){grid-template-columns:220px minmax(0,1fr);gap:24px}.dossiers :global(.engineering-dossier__head){grid-template-columns:1fr}.dossiers :global(.engineering-dossier__head .signature-field){display:none}.dossiers :global(.engineering-dossier__grid){grid-template-columns:1fr}.dossiers :global(.engineering-dossier__grid section:last-child){border-left:0;border-top:1px solid #493950;padding-left:0;padding-top:24px}.dossiers :global(.engineering-dossier__evidence>div){grid-template-columns:1fr;gap:10px}.dossiers :global(.engineering-dossier__evidence li){grid-template-columns:1fr;gap:6px}}
 @media(max-width:700px){.dossiers :global(.archive-shell--engineering){grid-template-columns:1fr}.dossiers :global(.archive-context--engineering){position:static;max-height:none}.dossiers :global(.engineering-context-nav){max-height:276px}.dossiers :global(.archive-context--engineering>.signature-field){display:none}.dossiers :global(.engineering-context-nav){display:grid;grid-template-columns:1fr 1fr;gap:4px}.dossiers :global(.engineering-dossier__head h2){font-size:36px}.dossiers :global(.engineering-dossier){scroll-margin-top:84px}.dossiers :global(.specialist-intro__head p){font-size:14px}}

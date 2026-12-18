@@ -1,0 +1,244 @@
+{
+  "head": "547788ab194d724847635a24ee4679b3c988cccb",
+  "phase": "after",
+  "buildId": "-tsE4xiPpVL5qreqIxyk6",
+  "provenance": {
+    "pid": 4000,
+    "startedAt": "2026-12-01T00:34:19.001Z",
+    "root": "K:\\Knoux Projects\\_Integration\\knoux-store-visual",
+    "port": 4514,
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "entry": "K:\\Knoux Projects\\_Integration\\knoux-store-visual\\node_modules\\next\\dist\\bin\\next",
+    "head": "547788ab194d724847635a24ee4679b3c988cccb",
+    "observed": {
+      "pid": 4000,
+      "startedAt": "2026-12-01T00:34:19.0059720Z",
+      "commandLine": "\"C:\\Program Files\\nodejs\\node.exe\" \"K:\\Knoux Projects\\_Integration\\knoux-store-visual\\node_modules\\next\\dist\\bin\\next\" start -H 127.0.0.1 -p 4514",
+      "owner": 4000
+    }
+  },
+  "records": [
+    {
+      "width": 1440,
+      "height": 900,
+      "status": 200,
+      "errors": [],
+      "geometry": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "height": 12448,
+        "starfields": 1,
+        "regions": [
+          {
+            "class": "shell EngineeringExperience-module__Q2ajra__experience",
+            "top": 0,
+            "height": 1161.078125,
+            "width": 1440
+          },
+          {
+            "class": "shell specialist-intro engineering-module__CB_Lva__dossiers",
+            "top": 1161.078125,
+            "height": 9816.375,
+            "width": 1440
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 1300.640625,
+            "height": 1378.21875,
+            "width": 923.96875
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 2678.859375,
+            "height": 1444.21875,
+            "width": 923.96875
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 4123.078125,
+            "height": 1585.03125,
+            "width": 923.96875
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 5708.109375,
+            "height": 1260.1875,
+            "width": 923.96875
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 6968.296875,
+            "height": 1307.875,
+            "width": 923.96875
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 8276.171875,
+            "height": 1248.0625,
+            "width": 923.96875
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 9524.234375,
+            "height": 1405.21875,
+            "width": 923.96875
+          },
+          {
+            "class": "shell engineering-module__CB_Lva__closing",
+            "top": 10977.453125,
+            "height": 424.421875,
+            "width": 1440
+          }
+        ]
+      }
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "status": 200,
+      "errors": [],
+      "geometry": {
+        "width": 820,
+        "scrollWidth": 820,
+        "height": 14716,
+        "starfields": 1,
+        "regions": [
+          {
+            "class": "shell EngineeringExperience-module__Q2ajra__experience",
+            "top": 0,
+            "height": 1348.859375,
+            "width": 820
+          },
+          {
+            "class": "shell specialist-intro engineering-module__CB_Lva__dossiers",
+            "top": 1348.859375,
+            "height": 11735.6875,
+            "width": 820
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 1513.609375,
+            "height": 1662.1875,
+            "width": 489.09375
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 3175.796875,
+            "height": 1848.1875,
+            "width": 489.09375
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 5023.984375,
+            "height": 1748.28125,
+            "width": 489.09375
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 6772.265625,
+            "height": 1542.6875,
+            "width": 489.09375
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 8314.953125,
+            "height": 1459.125,
+            "width": 489.09375
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 9774.078125,
+            "height": 1519.28125,
+            "width": 489.09375
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 11293.359375,
+            "height": 1743.1875,
+            "width": 489.09375
+          },
+          {
+            "class": "shell engineering-module__CB_Lva__closing",
+            "top": 13084.546875,
+            "height": 348.53125,
+            "width": 820
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "errors": [],
+      "geometry": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 17785,
+        "starfields": 1,
+        "regions": [
+          {
+            "class": "shell EngineeringExperience-module__Q2ajra__experience",
+            "top": 0,
+            "height": 1982.171875,
+            "width": 390
+          },
+          {
+            "class": "shell specialist-intro engineering-module__CB_Lva__dossiers",
+            "top": 1982.171875,
+            "height": 14110.140625,
+            "width": 390
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 2691.515625,
+            "height": 1957.640625,
+            "width": 342
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 4649.15625,
+            "height": 2095.296875,
+            "width": 342
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 6744.453125,
+            "height": 2155.140625,
+            "width": 342
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 8899.59375,
+            "height": 1735.796875,
+            "width": 342
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 10635.390625,
+            "height": 1705.484375,
+            "width": 342
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 12340.875,
+            "height": 1713.140625,
+            "width": 342
+          },
+          {
+            "class": "engineering-dossier",
+            "top": 14054.015625,
+            "height": 1990.296875,
+            "width": 342
+          },
+          {
+            "class": "shell engineering-module__CB_Lva__closing",
+            "top": 16092.3125,
+            "height": 439.4375,
+            "width": 390
+          }
+        ]
+      }
+    }
+  ]
+}
