@@ -13,8 +13,8 @@ Format: `INSPECT → REPRODUCE → FIX → TEST → REVIEW DIFF → COMMIT → P
 | 6 | Real ProjectLauncher dialog on R3 `/build` (dead state fixed) + drawer close on launcher | DONE + VERIFIED | `0e31097`; `r4-r3shell-focused2.log` 4 passed |
 | 7 | Lint full (working tree incl. R3Shell edits) | PASS EXIT 0 | `sh_28953…out` (`LINT_EXIT=0`); targeted eslint after launcher fix EXIT 0 |
 | 8 | Production build with NEXT_DIST_DIR=.next-r4merge | PASS EXIT 0 | `D:\Temp\opencode\r4-rebuild-r3shell2.log` (BUILD_EXIT=0) |
-| 9 | Unit tests after R3Shell changes | RUNNING/BACKGROUND → log `D:\Temp\opencode\r4-unit-after-r3shell.log` | verify exit |
-| 10 | State docs (MERGE_STATE, SPEC_CHANGE_AUDIT, CI_FAILURES, OWNER_DECISION_REQUIRED, DEFERRED, …) | DONE — committing | this commit |
+| 9 | Unit tests after R3Shell changes | PASS 1438/1438 EXIT 0 (`NEXT_DIST_DIR=.next-r4merge`); plain `npm test` had 14 env failures (`.next` has no build; spawned `next start`) | `D:\Temp\opencode\r4-unit-after-r3shell-env.log` (+ first run log) |
+| 10 | State docs (MERGE_STATE, SPEC_CHANGE_AUDIT, CI_FAILURES, OWNER_DECISION_REQUIRED, DEFERRED, …) + CHECKPOINT | DONE — committed `d34284c` | git log |
 | 11 | Push candidate to PR #224 branch (fast-forward, no force) | NEXT | `git push origin main:refs/heads/r4/consolidate-visual-r3` |
 | 12 | Required checks on exact candidate SHA (7) | PENDING CI | GitHub Actions Verification on PR #224 |
 | 13 | Squash merge PR #224 → origin/main + verify remote SHA | PENDING | after 7 green |

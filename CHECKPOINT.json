@@ -28,7 +28,7 @@
   "lint": "eslint . EXIT 0 (pre-0a13730 full) + targeted eslint on changed files EXIT 0 after launcher fix",
   "unit": {
     "run1": "npm test without NEXT_DIST_DIR: 1438 tests, 1424 pass, 14 fail - ALL 14 are tests/auth.test.mjs + tests/site.test.mjs spawning `next start` against `.next` (no production BUILD_ID in `.next`; env artifact, not product). Log D:\\Temp\\opencode\\r4-unit-after-r3shell.log",
-    "run2": "npm test with NEXT_DIST_DIR=.next-r4merge in progress -> log D:\\Temp\\opencode\\r4-unit-after-r3shell-env.log"
+    "run2": "npm test with NEXT_DIST_DIR=.next-r4merge: EXIT 0 - 1438 tests / 1438 pass / 0 fail (63.4s) -> log D:\\Temp\\opencode\\r4-unit-after-r3shell-env.log (confirms run1 14 fails were solely the missing .next production build)"
   },
   "docs_written": [
     "MERGE_STATE.md", "SPEC_CHANGE_AUDIT.md", "CI_FAILURES.md", "OWNER_DECISION_REQUIRED.md",
