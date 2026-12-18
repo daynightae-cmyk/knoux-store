@@ -10,6 +10,7 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { EdgeSmoke } from './EdgeSmoke';
+import { BuildAtmosphere } from '../dev/BuildAtmosphere';
 
 type R3View = 'build' | 'preview' | 'code' | 'registry';
 
@@ -83,6 +84,8 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const openLauncher = () => window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } }));
 
   return <div className="r3-shell" data-r3-view={view}>
+    {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build. BuildAtmosphere renders canvas.dev-cosmic-field behind content and below EdgeSmoke, with the legacy reduced-motion + suspend-when-hidden behavior. */}
+    <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
     <EdgeSmoke />
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">
