@@ -227,6 +227,34 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-pop--notice { inset-inline-end: 8px; }
 }
 
+/* R3 live assistant and plan controls: persistent, measurable product surfaces. */
+.r3-shell [class*="composerShell"] { max-height: 100%; min-height: 0; }
+.r3-shell [class*="composerShell"] textarea { min-height: 72px; max-height: 132px; }
+.r3-shell .r3-runtime-reading { display: grid; gap: 3px; min-width: 0; font-size: 12px; color: var(--text-2); }
+.r3-shell .r3-runtime-reading p { margin: 0; overflow-wrap: anywhere; }
+.r3-shell .dev-intent-reading { min-height: 16px; font-size: 12px; color: var(--text-2); }
+.r3-shell .r3-engineering-plan { position: absolute; inset: var(--r3-pad); z-index: 12; display: grid; grid-template-rows: auto auto minmax(120px, .6fr) auto minmax(0, 1fr) auto; gap: 8px; min-width: 0; min-height: 0; padding: 14px; border: 1px solid color-mix(in srgb, var(--brand) 48%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--bg-1) 94%, transparent); box-shadow: var(--r3-glow-near), var(--r3-glow-far); pointer-events: none !important; }
+.r3-shell .r3-engineering-plan a,
+.r3-shell .r3-engineering-plan button { pointer-events: auto; }
+.r3-shell .r3-engineering-plan header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.r3-shell .r3-engineering-plan h2 { margin: 2px 0 0; font-size: 16px; }
+.r3-shell .r3-plan-actions { display: flex; gap: 8px; }
+.r3-shell .r3-plan-actions button,
+.r3-shell .r3-engineering-plan .dev-plan-review button { padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--warm-4) 55%, transparent); border-radius: 8px; }
+.r3-shell .r3-engineering-plan > .dev-plan-index { grid-row: 4; position: relative; z-index: 30; }
+.r3-shell .r3-engineering-plan > .dev-plan-sections,
+.r3-shell .r3-engineering-plan > .dev-plan-sections * { grid-row: 5; pointer-events: none !important; }
+.r3-shell .r3-engineering-plan > .dev-plan-review { grid-row: 6; position: relative; z-index: 40; }
+.r3-shell .dev-plan-index { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.r3-shell .dev-plan-index a { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 36%, transparent); border-radius: 7px; font-size: 12px; }
+.r3-shell .dev-responsive-sweep,
+.r3-shell .dev-responsive-sweep * { position: relative; z-index: 210; }
+.r3-shell .bo-preview[data-preview-mode='RESPONSIVE LAB'] { height: 0; min-height: 0; overflow: hidden; pointer-events: none; }
+.r3-shell .dev-plan-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-height: 0; }
+.r3-shell .dev-plan-sections details { min-width: 0; }
+.r3-shell .dev-plan-sections summary { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.r3-shell .dev-plan-sections summary h3 { margin: 0; font-size: 12px; }
+
 /* --- R3 content frame: the surface owns 100% of the main region ---------- */
 .r3-main .r3-warp > #build-workspace {
   height: 100%; min-height: 0; min-width: 0;

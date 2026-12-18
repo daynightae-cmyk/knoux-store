@@ -94,7 +94,8 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     // Warm the server-side snapshot through the same real API the page reads.
     await expect.poll(async () => { try { return (await request.get(`${origin}/api/build/project`, { timeout: 120_000 })).status(); } catch { return 0; } }, { timeout: 120_000, intervals: [1_000] }).toBe(200);
     await page.goto(`${origin}/build`); await expect(page.locator('.dev-sidebar__facts')).toContainText('LOCAL');
-    await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
+    // SELECTOR_ONLY: R3 Preview is selected through the shared "Build surfaces" navigation.
+    await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]'); await expect(iframe).toHaveCount(1); await expect(page.getByRole('button', { name: 'INSPECT', exact: true })).toBeEnabled();
     const studio = page.getByRole('group', { name: 'Preview studio tools' });
     // The workspace keeps its studio states, canvas controls and receipts in a

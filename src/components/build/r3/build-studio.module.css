@@ -11,6 +11,8 @@
 
 /* --- Project Preview (cols 1–7) ---------------------------------------- */
 .previewPane {
+  position: relative;
+  z-index: 100;
   grid-column: 1; grid-row: 1;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -19,7 +21,7 @@
   min-height: 0;
   min-width: 0;
 }
-.previewHead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.previewHead { position: relative; z-index: 50; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .previewHead strong { font-size: 14px; white-space: nowrap; }
 .live { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); border-radius: 12px; padding: 3px 8px; }
 .live i { width: 6px; height: 6px; border-radius: 50%; background: var(--text-2); }
@@ -28,12 +30,20 @@
 .url { flex: 1; min-width: 0; font-size: 12px; color: var(--text-2); white-space: nowrap; }
 .headSelect { font-size: 12px; padding: 5px 6px; max-width: 110px; border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); border-radius: 7px; background: var(--bg-1); color: var(--text-1); }
 .headButton { font-size: 12px; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); border-radius: 7px; white-space: nowrap; }
+.viewportRow { display: flex; gap: 4px; align-items: center; }
+.viewportRow button { min-height: 28px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent); border-radius: 6px; font-size: 12px; }
+.viewportRow button[aria-pressed='true'] { color: var(--bg-0); background: var(--warm-5); }
+.deviceRow { display: flex; gap: 6px; align-items: center; }
+.deviceRow button { min-height: 28px; padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--brand) 38%, transparent); border-radius: 7px; }
+.deviceRow button[aria-pressed='true'] { color: var(--bg-0); background: var(--warm-5); }
 .previewBody { position: relative; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--bg-0) 62%, transparent); }
 .previewSurface { min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
 .previewSurface :global(.bo-pane) { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 8px; background: transparent; border: 0; box-shadow: none; }
 .previewSurface :global(.bo-pane__head) { display: none; }
 .previewSurface :global(.bo-pane__body) { min-height: 0; display: flex !important; flex-direction: column; padding: 0; overflow: visible !important; }
 .previewSurface :global(.bo-pane__body) > * { flex: none; }
+.previewSurface :global(.bo-preview__stage) { position: relative; z-index: 100; }
+.previewSurface :global(.bo-preview) { position: relative; }
 .previewSurface :global(.bo-preview) { flex: 1 1 auto; }
 .previewSurface :global(.dev-preview-modes) { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .previewSurface :global(.dev-preview-modes button) { font-size: 12px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; }
@@ -72,7 +82,7 @@
 .errorBadge { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; font-size: 12px; padding: 5px 9px; border-radius: 7px; color: var(--err); border: 1px solid color-mix(in srgb, var(--err) 60%, transparent); background: color-mix(in srgb, var(--bg-0) 90%, transparent); }
 
 /* --- Right column ------------------------------------------------------- */
-.rightPane { grid-column: 2; grid-row: 1; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--r3-gap); min-height: 0; min-width: 0; }
+.rightPane { position: relative; z-index: 1; grid-column: 2; grid-row: 1; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: var(--r3-gap); min-height: 0; min-width: 0; }
 .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--bg-1) 76%, transparent); box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 22%, transparent); }
 .strip > span { display: grid; gap: 3px; min-width: 0; }
 .strip small { font-size: 12px; color: var(--text-2); white-space: nowrap; }

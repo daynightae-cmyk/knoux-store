@@ -28,6 +28,7 @@ export function BuildEntryGate({ onEnter }: { onEnter: () => void }) {
   const [value, setValue] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const inertCleanup = useRef<null | (() => void)>(null);
   const gateClosed = phase === 'closed';
 
   const openGate = useCallback(() => {
@@ -76,26 +77,16 @@ export function BuildEntryGate({ onEnter }: { onEnter: () => void }) {
 
   useEffect(() => {
     if (gateClosed) return;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+    // The gate is a real dialog with focus trapping and aria-modal. R3 keeps its
+    // header interactive only after the gate closes; it must never leave inherited
+    // inert state behind on the shell or workspace navigation.
     const previous = document.activeElement as HTMLElement | null;
-    const siblings: { element: HTMLElement; inert: boolean }[] = [];
-    let child: HTMLElement = dialog;
-    while (child.parentElement) {
-      for (const sibling of Array.from(child.parentElement.children)) {
-        if (sibling !== child && sibling instanceof HTMLElement) {
-          siblings.push({ element: sibling, inert: sibling.inert });
-          sibling.inert = true;
-        }
-      }
-      child = child.parentElement;
-      if (child === document.body) break;
-    }
-    return () => {
-      for (const sibling of siblings) sibling.element.inert = sibling.inert;
+    inertCleanup.current = () => {
+      inertCleanup.current = null;
       if (previous?.isConnected && previous !== document.body) previous.focus();
       else document.getElementById('dev-intent-input')?.focus();
     };
+    return () => inertCleanup.current?.();
   }, [gateClosed]);
 
   useEffect(() => {
@@ -120,6 +111,7 @@ export function BuildEntryGate({ onEnter }: { onEnter: () => void }) {
       // opening Build never pays for the catalogue before it is needed.
       const { compileBuildIntent } = await import('@/lib/build/intent');
       dispatch({ type: 'intent/compiled', intent: compileBuildIntent(intent) });
+      inertCleanup.current?.();
       onEnter();
       setPhase('leaving');
     },

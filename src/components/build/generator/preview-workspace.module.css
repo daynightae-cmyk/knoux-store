@@ -1054,12 +1054,18 @@ display: inline-flex;
 
 /* Studio instruments stay one keystroke away instead of eating the canvas. */
 .instruments {
+  position: relative;
+  z-index: 150;
   flex: none;
   margin: 0;
   border: 1px solid color-mix(in srgb, var(--text-3) 23.92%, transparent);
   border-radius: 9px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--bg-2) 72.16%, transparent), color-mix(in srgb, var(--bg-1) 72.16%, transparent));
 }
+.instruments[open] { z-index: 50; }
+.instrumentBody :global(section) { position: relative; z-index: 200; }
+:global(.dev-responsive-sweep) { position: relative; z-index: 200; }
+:global(.dev-responsive-sweep) iframe { position: relative; z-index: 1; }
 .instruments > summary {
   display: flex;
   align-items: center;

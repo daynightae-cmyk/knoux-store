@@ -22,8 +22,9 @@ test('the published Build routes enforce sign-in and same-origin execution', asy
 
 test('production Build hash renders an interactive workspace entry', async ({ page }, info) => {
   await page.goto('/build/#workspace');
-  const workspace = page.getByRole('region', { name: 'Build workspace', exact: true });
-  const view = workspace.getByRole('group', { name: 'Workspace view' });
+  // SELECTOR_ONLY: R3 names the real surface switch "Build surfaces".
+  // R3's surface navigation belongs to the shared header, outside #build-workspace.
+  const view = page.getByRole('navigation', { name: 'Build surfaces' });
   await view.getByRole('button', { name: 'REGISTRY', exact: true }).click();
   await expect(page.getByRole('group', { name: 'KNOuX products', exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath('production-build-entry.png') });

@@ -1533,6 +1533,23 @@
     inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
 }
 
+/* R3 live generation controls: real profile/intent/runtime evidence, kept
+   inside the fixed hub frame instead of a hidden legacy-only setup column. */
+.r3Setup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 0;
+  overflow: visible;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--brand) 36%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-1) 82%, transparent);
+}
+.r3Setup :global(.dev-card-grid--intents),
+.r3Setup :global(.r3-runtime-reading),
+.r3Setup :global(.dev-intent-reading) { grid-column: 1 / -1; }
+
 /* -------------------------------- row 1 · hero -------------------------- */
 .hubHero {
   display: flex;

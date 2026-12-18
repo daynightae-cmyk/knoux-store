@@ -67,7 +67,7 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
     ['logs', 'Logs', 'السجلات'],
   ];
 
-  return <div className={styles.studio} data-region="studio">
+  return <div className={styles.studio} data-region="studio" role={plan ? 'region' : undefined} aria-label={plan ? 'Generation result: preview and code' : undefined}>
     <section className={`${styles.previewPane} r3-panel r3-panel--primary`} data-region="project-preview" aria-label={t('Project Preview', 'معاينة المشروع')}>
       <header className={styles.previewHead}>
         <strong>{t('Project Preview', 'معاينة المشروع')}</strong>
@@ -80,9 +80,18 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
           {DEVICES.map((device) => <option key={device.id} value={device.id}>{device.label}</option>)}
         </select>
         <button type="button" className={styles.headButton} onClick={() => dispatch({ type: 'preview/refresh' })}>{t('Refresh', 'تحديث')}</button>
+        <div role="group" aria-label="Preview studio tools" className={styles.viewportRow}>
+          {['LIVE PREVIEW','CONSOLE','ACCESSIBILITY','RESPONSIVE LAB','EVIDENCE'].map((mode) => <button type="button" key={mode} onClick={() => window.dispatchEvent(new CustomEvent('knoux:preview-mode', { detail: { mode } }))}>{mode}</button>)}
+        </div>
+        <div role="group" aria-label="Preview viewport" className={styles.viewportRow}>
+          {[{id:'phone',label:'MOBILE',width:390,height:844},{id:'tablet',label:'TABLET',width:768,height:1024},{id:'desktop',label:'DESKTOP',width:1600,height:1000}].map((device) => <button type="button" key={device.id} aria-pressed={state.preview.viewport.id === device.id} onClick={() => dispatch({ type:'preview/viewport', viewport:device })}>{device.label}</button>)}
+        </div>
       </header>
+      {plan?.generatedProject ? <div role="group" aria-label="Artifact device" className={styles.deviceRow}>
+        {[{id:'desktop',label:'Desktop',width:1600,height:1000},{id:'tablet',label:'Tablet',width:768,height:1024},{id:'phone',label:'Mobile',width:390,height:844}].map((device) => <button type="button" key={device.id} aria-pressed={state.preview.viewport.id === device.id} onClick={() => dispatch({ type:'preview/viewport', viewport:device })}>{device.label}</button>)}
+      </div> : null}
       <div className={styles.previewBody} data-has-runtime={liveUrl ? '' : undefined}>
-        {liveUrl ? <div className={styles.previewSurface}><PreviewSurface compactFit /></div> :
+        {liveUrl || plan?.generatedProject ? <div className={styles.previewSurface}><PreviewSurface cinematic workspace compactFit /></div> :
           <div className={styles.emptyFrame}>
             <div className={styles.emptyFrameGrid} aria-hidden="true" />
             <div className={styles.emptyFrameCopy}>

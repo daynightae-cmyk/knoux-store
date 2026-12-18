@@ -10,7 +10,8 @@ test('navigator is reachable in AUTO and keyboard selection explicitly enters MA
   await trigger.click();
   await expect(page.getByRole('list', { name: 'Provider runtime states' })).toContainText('CONFIG REQUIRED');
   await expect(page.getByRole('list', { name: 'Provider runtime states' })).toContainText('BLOCKED');
-  expect((await new AxeBuilder({ page }).include('.dev-cinematic').analyze()).violations).toEqual([]);
+  // R3 route contract: the legacy .dev-cinematic selector no longer exists on /build.
+  expect((await new AxeBuilder({ page }).include('.r3-shell').analyze()).violations).toEqual([]);
   const search = page.getByRole('combobox', { name: 'Search model or provider' });
   await search.fill('gemini thinking');
   await expect(page.getByRole('listbox', { name: 'Canonical models' }).getByRole('option')).toHaveCount(1);
@@ -73,7 +74,8 @@ test('plan map preserves fourteen sections, one keyboard stop and verbatim evide
   await page.getByRole('button', { name: 'Check execution availability', exact: true }).click();
   await expect(page.getByLabel('Execution review', { exact: true })).toContainText('EXECUTOR_NOT_CONNECTED');
   await expect(page.locator('#build-workspace')).not.toHaveAttribute('data-stage', /EXECUTING|VERIFYING|COMPLETE/);
-  const result = await new AxeBuilder({ page }).include('.dev-cinematic').analyze();
+  // R3 route contract: Axe targets the real fixed shell, not the removed legacy wrapper.
+  const result = await new AxeBuilder({ page }).include('.r3-shell').analyze();
   expect(result.violations).toEqual([]);
 });
 

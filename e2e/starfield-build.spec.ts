@@ -19,6 +19,7 @@ test('one persistent sky follows real request boundaries and returns to ambient 
   await expect(sky).toHaveCount(1);
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
+  // SELECTOR_ONLY: R3 keeps the canonical brand as a real link; legacy .dev-sidebar brand is absent.
   await page.locator('.dev-sidebar__brand a[href="/"]').click();
   await expect(sky).toHaveAttribute('data-starfield-phase', 'ambient');
   await expect(sky).toHaveAttribute('data-persistence-proof', 'canonical-sky');

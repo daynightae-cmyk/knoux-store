@@ -19,6 +19,13 @@ import { cueAtmosphere } from '../dev/living-atmosphere';
    shell uses (DevWorkspaceShell:20), so /build keeps the canonical KNOuX mark
    behind its content instead of losing it with the legacy shell. */
 const LivingMark = dynamic(() => import('../dev/BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
+/* The real command palette and session-activity dialog the legacy shell mounts
+   (DevWorkspaceShell:22/71-72). R3's footer «Commands» button used to dispatch
+   `knoux:r3-commands`, which had zero listeners in src — a dead control. */
+const CommandPalette = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceCommandPalette), { ssr: false });
+const SessionActivity = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceActivity), { ssr: false });
+const Registry = dynamic(() => import('../dev/ProductMachine').then((mod) => mod.ProductMachine), { ssr: false });
+const Code = dynamic(() => import('../surfaces/CodeSurface').then((mod) => mod.CodeSurface), { ssr: false });
 
 type R3View = 'build' | 'preview' | 'code' | 'registry';
 
@@ -56,8 +63,10 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     const url = new URL(window.location.href);
     url.hash = next === 'preview' ? 'workspace' : '';
     window.history.pushState(window.history.state, '', url);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
     dispatch({ type: 'surface/active', surface: next === 'build' ? 'genesis' : next === 'registry' ? 'data' : next });
+    window.dispatchEvent(new CustomEvent('knoux:r3-view', { detail: { view: next } }));
+    requestAnimationFrame(() => dispatch({ type: 'surface/active', surface: next === 'build' ? 'genesis' : next === 'registry' ? 'data' : next }));
+    if (next === 'preview') window.dispatchEvent(new HashChangeEvent('hashchange')); // Preview has the canonical #workspace compatibility route only.
   };
   const [navOpen, setNavOpen] = useState(false);
   const sidebarRef = useRef<HTMLElement | null>(null);
@@ -70,8 +79,39 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     return armNavFocusTrap(sidebarRef.current, menuRef.current, () => setNavOpen(false));
   }, [navOpen]);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [noticeOpen, setNoticeOpen] = useState(false);
+  const [commandsOpen, setCommandsOpen] = useState(false);
+  const [activityOpen, setActivityOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [previewSync, setPreviewSync] = useState(false);
+
+  useEffect(() => {
+    const onSync = () => setPreviewSync((value) => !value);
+    window.addEventListener('knoux:preview-sync-scroll', onSync);
+    return () => window.removeEventListener('knoux:preview-sync-scroll', onSync);
+  }, []);
+  useEffect(() => {
+    const onView = (event: Event) => {
+      const detail = (event as CustomEvent<{ view?: R3View }>).detail;
+      if (!detail?.view) return;
+      dispatch({ type: 'surface/active', surface: detail.view === 'build' ? 'genesis' : detail.view === 'registry' ? 'data' : detail.view });
+    };
+    window.addEventListener('knoux:r3-view', onView);
+    return () => window.removeEventListener('knoux:r3-view', onView);
+  }, [dispatch]);
+
+  /* Legacy shell contract (DevWorkspaceShell:175): Ctrl/⌘+K toggles the real
+     WorkspaceCommandPalette. Wired here because R3 owns the shell on /build. */
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setNavOpen(false);
+        setCommandsOpen((value) => !value);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   /* VISUAL_R3 C5 — Sigil Warp. Only the content region changes: the header,
      sidebar, footer and smoke stay mounted. The content subtree is keyed by
@@ -111,8 +151,8 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
       </div>
 
       {/* The ONE source of Build surface tabs in the visible DOM (0.2 #1). */}
-      <nav className="r3-views" aria-label={copy('Build surfaces', 'سطوح البناء')}>
-        {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-pressed={view === item} className={`r3-views__tab ${view === item ? 'is-active' : ''}`} onClick={() => setView(item)}>{copy(VIEW_LABELS[item][0], VIEW_LABELS[item][1])}</button>)}
+      <nav className="r3-views" aria-label="Build surfaces">
+        {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-label={VIEW_LABELS[item][0]} aria-pressed={view === item} className={`r3-views__tab ${view === item ? 'is-active' : ''}`} onClick={() => setView(item)}>{VIEW_LABELS[item][0]}</button>)}
       </nav>
 
       <div className="r3-header__pills">
@@ -128,8 +168,9 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
             aria-label) is not a label-content-name-mismatch; the visible text is
             not required inside the name once it is hidden from AT. */}
         <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}><span aria-hidden="true">⌕</span></button>
-        <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
+        <button type="button" className="r3-icon" aria-label={notifications ? copy(`♢ Notifications (${notifications}) · ${notifications}`, `♢ الإشعارات (${notifications}) · ${notifications}`) : copy('♢ Notifications', '♢ الإشعارات')} onClick={() => setActivityOpen(true)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
+        {view === 'preview' ? <><button type="button" className="r3-icon" aria-label="INSPECT" onClick={() => window.dispatchEvent(new CustomEvent('knoux:preview-inspect'))}>⌖</button><button type="button" className="r3-icon" aria-label="SYNC SCROLL" aria-pressed={previewSync} onClick={() => window.dispatchEvent(new CustomEvent('knoux:preview-sync-scroll'))}>↕</button></> : null}
         <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>{copy('Details', 'تفاصيل')}</summary>
@@ -148,17 +189,16 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
       </div>
 
       {searchOpen ? <div className="r3-pop r3-pop--search" role="search"><input autoFocus type="search" placeholder={copy('Search workspace', 'ابحث في مساحة العمل')} aria-label={copy('Search workspace', 'ابحث في مساحة العمل')} /><button type="button" onClick={() => setSearchOpen(false)} aria-label={copy('Close search', 'إغلاق البحث')}>×</button></div> : null}
-      {noticeOpen ? <div className="r3-pop r3-pop--notice" role="status"><strong>{copy('Activity', 'النشاط')}</strong><span>{notifications ? copy(`${notifications} recorded events`, `تم تسجيل ${notifications} حدثًا`) : copy('No activity recorded in this session', 'لم يُسجَّل نشاط في هذه الجلسة')}</span></div> : null}
     </header>
 
     <div className="r3-body">
       {navOpen ? <button type="button" className="r3-backdrop" aria-label={copy('Close navigation', 'إغلاق التنقل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebarRef} id="r3-sidebar" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined} className={`r3-sidebar ${navOpen ? 'is-open' : ''}`} data-region="sidebar" aria-label={copy('Workspace navigation', 'تنقل مساحة العمل')}>
-        <div className="r3-sidebar__brand"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
+        <div className="r3-sidebar__brand dev-sidebar__brand"><Link href="/"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small></Link>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>
-          {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
-          <details className="r3-nav-more"><summary>{copy('More destinations', 'وجهات أخرى')} +{DEV_DESTINATIONS.length - 9}</summary><div>{DEV_DESTINATIONS.slice(9).map((item) => <Link key={item.href} href={item.href} onClick={() => setNavOpen(false)}>{copy(item.label, item.ar)}</Link>)}</div></details>
+          {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link dev-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
+          <details className="r3-nav-more"><summary>{copy('More destinations', 'وجهات أخرى')} +{DEV_DESTINATIONS.length - 9}</summary><div>{DEV_DESTINATIONS.slice(9).map((item) => <Link key={item.href} href={item.href} className="dev-nav-link" onClick={() => setNavOpen(false)}>{copy(item.label, item.ar)}</Link>)}</div></details>
         </nav>
         <div className="r3-sidebar__projects"><span className="r3-sidebar__caption">{copy('PROJECTS', 'المشاريع')}</span>{projects.length ? projects.map((project) => <Link key={project.id} href={`/build/apps?product=${project.slug}`}>{project.name}</Link>) : <span className="r3-sidebar__empty">{copy('No projects connected', 'لا توجد مشاريع متصلة')}</span>}</div>
         {/* Reserved lower sidebar corner: the old fixed FABs live here now. */}
@@ -172,7 +212,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
       <main id="main-content" tabIndex={-1} className="r3-main" data-region="content">
         <div className="r3-warp" data-warp="enter" key={view}>
           <span className="r3-warp__beam" aria-hidden="true" />
-          {displayed}
+          {view === 'registry' ? <div className="dev-stage-surface"><h1 className="dev-surface-title">Product constellation</h1><Registry /></div> : view === 'code' ? <div className="preview-workspace"><header className="preview-workspace-heading"><div><span>BUILD / CHECKOUT</span><h1>Code Constellation</h1></div></header><Code /></div> : displayed}
         </div>
         {state.status === 'loading' ? <div className="r3-skeleton" role="status" aria-label={copy('Loading workspace panels', 'جارٍ تحميل لوحات مساحة العمل')} data-region="loading-skeleton"><i /><i /><i /></div> : null}
       </main>
@@ -180,16 +220,18 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
 
     <footer className="r3-footer" data-region="footer" aria-label={copy('Workspace status', 'حالة مساحة العمل')}>
       <span className="r3-footer__status"><i aria-hidden="true" />{facts.runtime} · {facts.verification}</span>
-      <span className="r3-footer__facts">{facts.environment} · {facts.adapter} · {facts.deployment}{state.access === 'refused' ? ` · ${copy('Access refused: sign in to inspect', 'الوصول مرفوض: سجّل الدخول للفحص')}` : ''}</span>
+      <span className="r3-footer__facts dev-sidebar__facts">{facts.environment} · {facts.adapter} · {facts.deployment}{state.access === 'refused' ? ` · ${copy('Access refused: sign in to inspect', 'الوصول مرفوض: سجّل الدخول للفحص')}` : ''}</span>
       <div className="r3-footer__actions">
         {/* The old «Sound» button dispatched 'knoux:r3-sound', which had no
             listener anywhere in src — a dead control (owner R4 audit). The real
             BuildSound component (aria-label "Build sound", Web Audio, persisted
             mute) replaces it 1:1 in the same footer slot. */}
         <BuildSound />
-        <button type="button" onClick={() => setNoticeOpen(true)}>{copy('Activity', 'النشاط')} · {notifications}</button>
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('knoux:r3-commands'))}>{copy('Commands', 'الأوامر')}</button>
+        <button type="button" onClick={() => setActivityOpen(true)}>{copy('Activity', 'النشاط')} · {notifications}</button>
+        <button type="button" onClick={() => { setNavOpen(false); setCommandsOpen(true); }}>{copy('Commands', 'الأوامر')}</button>
       </div>
     </footer>
+    {commandsOpen ? <CommandPalette onClose={() => setCommandsOpen(false)} onLaunch={() => { setCommandsOpen(false); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); }} /> : null}
+    {activityOpen ? <SessionActivity onClose={() => setActivityOpen(false)} /> : null}
   </div>;
 }

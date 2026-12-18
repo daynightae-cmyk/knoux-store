@@ -69,7 +69,8 @@ test('Composer compiles real categories and the registry remains interactive', a
   await expect(page.getByLabel('Describe what you want to build', { exact: true })).toBeFocused();
   await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
   await expect(page.locator('.dev-intent-reading')).toContainText('DESKTOP');
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'REGISTRY' }).click();
+  // SELECTOR_ONLY: R3 exposes the same surface switch under its real "Build surfaces" navigation.
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'REGISTRY' }).click();
   const products = page.getByRole('group', { name: 'KNOuX products' }).getByRole('button');
   await products.nth(1).click();
   await expect(products.nth(1)).toHaveAttribute('aria-pressed', 'true');
@@ -116,7 +117,8 @@ test('Entry gate compiles intent, contains keyboard focus and launches projects'
   expect(await page.evaluate(() => !!document.activeElement?.closest('.dev-entry'))).toBe(true);
   await page.getByRole('button', { name: 'Enter workspace' }).click();
   await expect(gate).toHaveCount(0);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'BUILD' }).click();
+  // SELECTOR_ONLY: R3's legacy-in-name view group is the real "Build surfaces" navigation.
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'BUILD' }).click();
   await expect(page.locator('.dev-intent-reading')).toContainText('WEB');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
@@ -167,7 +169,8 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
     // the workspace behind the central sphere.
     const entry = page.getByRole('link', { name: 'Enter engineering workspace' });
     if (await entry.isVisible()) await entry.click();
-    await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
+    // SELECTOR_ONLY: R3 Preview surface is selected by the real Build-surfaces tab.
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]');
     await expect(iframe).toHaveCount(1);
     await page.getByRole('group', { name: 'Preview viewport' }).getByRole('button', { name: 'MOBILE' }).click();
