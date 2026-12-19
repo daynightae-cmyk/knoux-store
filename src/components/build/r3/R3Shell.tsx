@@ -14,11 +14,14 @@ import { EdgeSmoke } from './EdgeSmoke';
 import { BuildAtmosphere } from '../dev/BuildAtmosphere';
 import { BuildSound } from '../dev/BuildSound';
 import { cueAtmosphere } from '../dev/living-atmosphere';
+import { OPEN_EVENT } from '@/components/CommandPalette';
 
 /* The particle subject mounts client-only with the exact contract the legacy
    shell uses (DevWorkspaceShell:20), so /build keeps the canonical KNOuX mark
    behind its content instead of losing it with the legacy shell. */
 const LivingMark = dynamic(() => import('../dev/BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
+const WorkspacePalette = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceCommandPalette));
+const WorkspaceActivity = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceActivity));
 
 type R3View = 'build' | 'preview' | 'code' | 'registry';
 
@@ -60,6 +63,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     dispatch({ type: 'surface/active', surface: next === 'build' ? 'genesis' : next === 'registry' ? 'data' : next });
   };
   const [navOpen, setNavOpen] = useState(false);
+  const [utility, setUtility] = useState<'palette' | 'activity' | null>(null);
   const sidebarRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLButtonElement | null>(null);
   // VISUAL_R3 mobile drawer: trap focus, close on Escape and return focus to the
@@ -69,9 +73,18 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     if (!navOpen) return;
     return armNavFocusTrap(sidebarRef.current, menuRef.current, () => setNavOpen(false));
   }, [navOpen]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
+      event.preventDefault();
+      setNavOpen(false);
+      setUtility((current) => current === 'palette' ? null : 'palette');
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   /* VISUAL_R3 C5 — Sigil Warp. Only the content region changes: the header,
      sidebar, footer and smoke stay mounted. The content subtree is keyed by
@@ -127,7 +140,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         {/* Decorative glyph + count are aria-hidden so the accessible name (the
             aria-label) is not a label-content-name-mismatch; the visible text is
             not required inside the name once it is hidden from AT. */}
-        <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} aria-expanded={searchOpen} onClick={() => setSearchOpen((v) => !v)}><span aria-hidden="true">⌕</span></button>
+        <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}><span aria-hidden="true">⌕</span></button>
         <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
         <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
@@ -147,7 +160,6 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         </details>
       </div>
 
-      {searchOpen ? <div className="r3-pop r3-pop--search" role="search"><input autoFocus type="search" placeholder={copy('Search workspace', 'ابحث في مساحة العمل')} aria-label={copy('Search workspace', 'ابحث في مساحة العمل')} /><button type="button" onClick={() => setSearchOpen(false)} aria-label={copy('Close search', 'إغلاق البحث')}>×</button></div> : null}
       {noticeOpen ? <div className="r3-pop r3-pop--notice" role="status"><strong>{copy('Activity', 'النشاط')}</strong><span>{notifications ? copy(`${notifications} recorded events`, `تم تسجيل ${notifications} حدثًا`) : copy('No activity recorded in this session', 'لم يُسجَّل نشاط في هذه الجلسة')}</span></div> : null}
     </header>
 
@@ -187,9 +199,11 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
             BuildSound component (aria-label "Build sound", Web Audio, persisted
             mute) replaces it 1:1 in the same footer slot. */}
         <BuildSound />
-        <button type="button" onClick={() => setNoticeOpen(true)}>{copy('Activity', 'النشاط')} · {notifications}</button>
-        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('knoux:r3-commands'))}>{copy('Commands', 'الأوامر')}</button>
+        <button type="button" onClick={() => setUtility('activity')}>{copy('Activity', 'النشاط')} · {notifications}</button>
+        <button type="button" onClick={() => setUtility('palette')}>{copy('Commands', 'الأوامر')}</button>
       </div>
     </footer>
+    {utility === 'palette' ? <WorkspacePalette onClose={() => setUtility(null)} onLaunch={openLauncher} /> : null}
+    {utility === 'activity' ? <WorkspaceActivity onClose={() => setUtility(null)} /> : null}
   </div>;
 }

@@ -74,8 +74,12 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
 
   const enterWorkspace = useCallback(() => {
     cueAtmosphere('wake');
-    const { pathname, search } = window.location;
-    window.history.pushState(window.history.state, '', `${pathname}${search}#workspace`);
+    const destination = new URL(window.location.href);
+    // `?gate=1` is a one-shot replay switch. Carrying it into the workspace
+    // can reopen the gate if the route segment remounts after the hash change.
+    destination.searchParams.delete('gate');
+    destination.hash = 'workspace';
+    window.history.pushState(window.history.state, '', destination);
     focusWorkspace.current = true;
     dispatch({ type: 'surface/active', surface: 'preview' });
     setPreviewMode(true);
