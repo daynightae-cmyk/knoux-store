@@ -1319,7 +1319,7 @@
 .projectSearch input::placeholder { color: var(--text-3); }
 .projectFilters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .projectFilters button, .projectFooter button, .hubEmpty button { min-height: 30px; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--text-2) 25%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bg-1) 72%, transparent); color: var(--text-2); font: 600 12px/1 var(--font-mono, monospace); cursor: pointer; }
-.projectFilters button[aria-pressed='true'], .projectFooter button[aria-current='page'] { border-color: color-mix(in srgb, var(--warm-5) 70%, transparent); background: color-mix(in srgb, var(--warm-5) 74%, transparent); color: var(--text-1); }
+.projectFilters button[aria-pressed='true'], .projectFooter button[aria-current='page'] { border-color: color-mix(in srgb, var(--warm-5) 70%, transparent); background: var(--warm-5); color: var(--bg-0); }
 .projectFilters button:hover, .projectFooter button:hover:not(:disabled), .hubEmpty button:hover { border-color: var(--warm-4); color: var(--text-1); }
 .projectList { display: grid; gap: 6px; }
 .projectRow { display: grid; grid-template-columns: auto minmax(130px, 1.4fr) auto minmax(90px, .75fr) auto; align-items: center; gap: 12px; min-width: 0; padding: 8px 9px; border: 1px solid color-mix(in srgb, var(--text-2) 19%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--bg-0) 46%, transparent); }
