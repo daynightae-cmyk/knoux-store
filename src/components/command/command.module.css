@@ -217,8 +217,8 @@
 
 .commandNavItem[aria-current='page'] {
   color: var(--cc-ink);
-  border-inline-start-color: var(--cc-violet);
-  background: color-mix(in srgb, var(--cc-violet) 8%, transparent);
+  border-inline-start-color: var(--warm-5);
+  background: color-mix(in srgb, var(--warm-5) 12%, transparent);
 }
 
 .commandNavCode {
@@ -281,8 +281,8 @@
 
 .commandClient[aria-pressed='true'] {
   color: var(--cc-ink);
-  border-color: color-mix(in srgb, var(--cc-violet) 40%, var(--cc-line));
-  background: color-mix(in srgb, var(--cc-violet) 7%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 55%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 10%, transparent);
 }
 
 .commandClientDot {

@@ -221,9 +221,9 @@
 .clientCard:hover { border-color: var(--text-2); }
 
 .clientCard[aria-pressed='true'] {
-  border-color: var(--text-2);
-  background: linear-gradient(150deg, var(--bg-2), var(--bg-2));
-  box-shadow: inset 0 0 12px color-mix(in srgb, var(--brand) 30.2%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 70%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--warm-5) 12%, var(--bg-2)), var(--bg-2));
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-5) 28%, transparent);
 }
 
 .clientMark {
@@ -369,9 +369,9 @@
 .asset:hover { border-color: var(--text-2); }
 
 .asset[aria-pressed='true'] {
-  border-color: var(--text-2);
-  background: linear-gradient(150deg, var(--bg-2), var(--bg-2));
-  box-shadow: inset 0 0 12px color-mix(in srgb, var(--brand) 30.2%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 70%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--warm-5) 12%, var(--bg-2)), var(--bg-2));
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-5) 28%, transparent);
 }
 
 .assetFormat { font: 10px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--text-3); }
@@ -421,9 +421,9 @@
 .placement:hover { border-color: var(--text-2); }
 
 .placement[aria-pressed='true'] {
-  border-color: var(--cyan);
+  border-color: var(--warm-5);
   background: var(--bg-2);
-  box-shadow: inset 0 0 12px color-mix(in srgb, var(--cyan) 30.2%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-5) 28%, transparent);
   color: var(--text-1);
 }
 
@@ -544,9 +544,9 @@
 }
 
 .step[data-state='active'] {
-  border-color: var(--text-2);
-  background: linear-gradient(140deg, var(--bg-2), var(--bg-2));
-  box-shadow: inset 0 0 16px color-mix(in srgb, var(--brand) 30.2%, transparent), 0 0 20px color-mix(in srgb, var(--brand) 25.1%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 70%, transparent);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--warm-5) 12%, var(--bg-2)), var(--bg-2));
+  box-shadow: inset 0 0 16px color-mix(in srgb, var(--warm-5) 26%, transparent), 0 0 20px color-mix(in srgb, var(--warm-5) 22%, transparent);
 }
 
 .step:disabled { cursor: not-allowed; opacity: 0.62; }
