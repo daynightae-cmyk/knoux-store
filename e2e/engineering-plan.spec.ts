@@ -35,7 +35,7 @@ test('main Build prompt calls the canonical stream and renders a reviewable prop
   await expect(page.locator('.dev-living-mark canvas')).toHaveAttribute('data-state', 'EXECUTOR_NOT_CONNECTED');
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
-  await page.locator('.dev-nav-link[href="/build/engineering"]').click();
+  await page.locator('.r3-nav-link[href="/build/engineering"]').click();
   if (await menu.isVisible()) await menu.click();
   await page.locator('.dev-nav-link[href="/build"]').click();
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();

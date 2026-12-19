@@ -10,6 +10,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import styles from './build-dashboard.module.css';
 
@@ -229,7 +230,7 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
 
       {compactAssistant ? <section className={styles.panel} data-region="hub-assistant-launcher" data-rail-active={railTab === 2 || undefined}><button type="button" className={styles.assistantLaunch} aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}><Icon name="bot" /> KNOuX Assistant <span>↗</span></button></section> :
         <section className={styles.panel} data-region="hub-assistant" data-rail-active={railTab === 2 || undefined}><div className={styles.assistant}><div className={styles.assistantTop}><span className={styles.assistantAvatar}><Icon name="bot" /></span><div><div className={styles.assistantName} id="dash-assistant">KNOuX Assistant</div><div className={styles.assistantHint}>Shared canonical planner</div></div></div><div className={styles.chips} role="group" aria-label="Suggested intents">{intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => onQuickIntent(intent.prompt)}>{intent.label}</button>)}</div>{assistant}</div></section>}
-      {compactAssistant && assistantOpen ? <div className={styles.assistantDrawer} role="dialog" aria-modal="true" aria-label="KNOuX Assistant"><div className={styles.assistantDrawerBody}><div className={styles.assistantDrawerHead}><strong>KNOuX Assistant</strong><button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button></div><div className={styles.chips} role="group" aria-label="Suggested intents">{intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => { onQuickIntent(intent.prompt); setAssistantOpen(false); }}>{intent.label}</button>)}</div>{assistant}</div></div> : null}
+      {compactAssistant && assistantOpen && typeof document !== 'undefined' ? createPortal(<div className={styles.assistantDrawer} role="dialog" aria-modal="true" aria-label="KNOuX Assistant"><div className={styles.assistantDrawerBody}><div className={styles.assistantDrawerHead}><strong>KNOuX Assistant</strong><button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button></div><div className={styles.chips} role="group" aria-label="Suggested intents">{intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => { onQuickIntent(intent.prompt); setAssistantOpen(false); }}>{intent.label}</button>)}</div>{assistant}</div></div>, document.body) : null}
     </aside>
   </div>;
 }

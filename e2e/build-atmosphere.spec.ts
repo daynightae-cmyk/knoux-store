@@ -246,7 +246,7 @@ for (const [width, height] of viewports) {
       const expectedCue = scene === 'engineering' ? 'ambient-storm' : 'activation-storm';
       await expect.poll(readCues, { timeout: scene === 'engineering' ? 40_000 : 5_000 }).toContain(expectedCue);
       if (scene === 'engineering') await page.waitForTimeout(1_000);
-      else await expect(page.locator('.dev-shell__stage')).not.toHaveAttribute('data-cosmic-energy', 'active', { timeout: 6_000 });
+      else await expect(page.locator('.r3-shell')).not.toHaveAttribute('data-cosmic-energy', 'active', { timeout: 6_000 });
       const cues = await readCues();
       const metrics = await page.locator('canvas.dev-cosmic-field').evaluate(element => ({ stars: Number((element as HTMLElement).dataset.stars), meanPaintMs: Number((element as HTMLElement).dataset.meanPaintMs) }));
       expect(metrics.stars).toBeLessThanOrEqual(width < 700 ? 48 : 120); expect(metrics.meanPaintMs).toBeLessThan(16);

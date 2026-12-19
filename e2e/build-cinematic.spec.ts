@@ -65,11 +65,21 @@ for (const width of widths) {
 
 test('Composer compiles real categories and the registry remains interactive', async ({ page }) => {
   await page.goto('/build');
-  await page.getByRole('button', { name: 'DESKTOP APP', exact: true }).click();
-  await expect(page.getByLabel('Describe what you want to build', { exact: true })).toBeFocused();
-  await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
-  await expect(page.locator('.dev-intent-reading')).toContainText('DESKTOP');
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'REGISTRY' }).click();
+  // VISUAL_R3: bare /build opens the Project Hub; the real composer lives in
+  // the explicitly opened Assistant drawer. The DESKTOP APP quick intent in the
+  // staged gate belongs to ?gate=1, so exercise the same deterministic compiler
+  // through the canonical drawer composer instead.
+  await page.getByRole('tab', { name: 'Assistant' }).click();
+  await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
+  const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+  const composer = assistant.getByLabel('Describe what you want to build', { exact: true });
+  await composer.fill('Build a desktop app');
+  await composer.focus();
+  await expect(composer).toBeFocused();
+  await assistant.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
+  await expect(assistant.locator('.dev-intent-reading')).toContainText('DESKTOP');
+  await assistant.getByRole('button', { name: 'Close assistant' }).click();
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'REGISTRY' }).click();
   const products = page.getByRole('group', { name: 'KNOuX products' }).getByRole('button');
   await products.nth(1).click();
   await expect(products.nth(1)).toHaveAttribute('aria-pressed', 'true');
@@ -116,8 +126,12 @@ test('Entry gate compiles intent, contains keyboard focus and launches projects'
   expect(await page.evaluate(() => !!document.activeElement?.closest('.dev-entry'))).toBe(true);
   await page.getByRole('button', { name: 'Enter workspace' }).click();
   await expect(gate).toHaveCount(0);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'BUILD' }).click();
-  await expect(page.locator('.dev-intent-reading')).toContainText('WEB');
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'BUILD' }).click();
+  await page.getByRole('tab', { name: 'Assistant' }).click();
+  await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
+  const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+  await expect(assistant.locator('.dev-intent-reading')).toContainText('WEB');
+  await assistant.getByRole('button', { name: 'Close assistant' }).click();
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Project launcher' })).toBeVisible();
@@ -156,18 +170,21 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
   test.setTimeout(180_000);
   const port = Number(process.env.KNOUX_E2E_PORT ?? 3311) + 1;
   const origin = `http://127.0.0.1:${port}`;
+  // The spawned server is a second origin: the shared storageState only covers
+  // baseURL, so this context chooses English explicitly for the same contract.
+  await page.addInitScript(() => { localStorage.setItem('knoux.sentinel.language', 'en'); });
   // The existing local access policy authorizes this developer-owned checkout.
   // No API interception or fabricated provider/project state is used.
   const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { cwd: process.cwd(), env: { ...process.env, KNOUX_BUILD_ENVIRONMENT: 'local' }, stdio: 'ignore' });
   try {
     await expect.poll(async () => { try { return (await request.get(`${origin}/build`)).status(); } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
     await page.goto(`${origin}/build`);
-    await expect(page.locator('.dev-sidebar__facts')).toContainText('LOCAL');
+    await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
     // The entry opens on the One Platform constellation; the studio lives in
     // the workspace behind the central sphere.
     const entry = page.getByRole('link', { name: 'Enter engineering workspace' });
     if (await entry.isVisible()) await entry.click();
-    await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
+    await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]');
     await expect(iframe).toHaveCount(1);
     await page.getByRole('group', { name: 'Preview viewport' }).getByRole('button', { name: 'MOBILE' }).click();

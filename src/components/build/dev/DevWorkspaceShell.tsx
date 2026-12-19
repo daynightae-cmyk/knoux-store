@@ -172,9 +172,14 @@ const [bootNonce, setBootNonce] = useState(0);
     setUtility('launcher');
   }
   useEffect(() => {
+    /* On `/build` the R3 shell owns Ctrl/⌘+K and its own palette. This legacy
+       listener stays mounted because hooks run before the R3 early return, so
+       it must stand down there: arming `utility` here would queue the legacy
+       palette behind R3 and surface it on the next legacy route. */
+    if (pathname === '/build') return;
     const key = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setNavOpen(false); setUtility((value) => value === 'palette' ? null : 'palette'); } };
     document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
-  }, []);
+  }, [pathname]);
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);

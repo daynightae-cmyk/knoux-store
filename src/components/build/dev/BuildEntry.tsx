@@ -39,7 +39,13 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
       dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
       if (atWorkspace) focusWorkspace.current = true;
     };
-    sync();
+    // Mount honours only the explicit `#workspace` deep link. A bare `/build`
+    // mount must NOT force `genesis`: the R3 shell keys its content warp by the
+    // active view, so every BUILD/PREVIEW/CODE/REGISTRY switch remounts this
+    // subtree, and a mount-time reset would immediately undo the operator's
+    // choice (measured: «Open Preview & Code» and the REGISTRY tab snapped back
+    // to BUILD). Hash changes keep the full back/forward contract.
+    if (window.location.hash === '#workspace') sync();
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
     return () => {
@@ -75,7 +81,13 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
   const enterWorkspace = useCallback(() => {
     cueAtmosphere('wake');
     const { pathname, search } = window.location;
-    window.history.pushState(window.history.state, '', `${pathname}${search}#workspace`);
+    // `?gate=1` is a one-shot replay request, not workspace state. R3 switches
+    // remount this subtree; preserving it here would reopen the modal, make the
+    // workspace inert again, and trap the operator immediately after entry.
+    const params = new URLSearchParams(search);
+    params.delete('gate');
+    const query = params.toString();
+    window.history.pushState(window.history.state, '', `${pathname}${query ? `?${query}` : ''}#workspace`);
     focusWorkspace.current = true;
     dispatch({ type: 'surface/active', surface: 'preview' });
     setPreviewMode(true);

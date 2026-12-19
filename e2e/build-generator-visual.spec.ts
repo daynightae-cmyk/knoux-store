@@ -49,6 +49,6 @@ for (const [width,height] of widths) test(`generator visual contract ${width}x${
     await page.route('**/api/build/ai/prepare',(route)=>route.fulfill({status,json:{state,decision:{selected:null,blocker:`Explicit ${state} contract fixture`}}}));
     await generateContract(page); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage',state); await capture(state.toLowerCase());
   }
-  if(width<=820){await page.getByRole('button',{name:'Open workspace navigation'}).click();await capture('mobile-navigation');await page.locator('.dev-sidebar__close').click();}
+  if(width<=820){await page.getByRole('button',{name:'Open workspace navigation'}).click();await capture('mobile-navigation');await page.keyboard.press('Escape');}
   await writeFile(path.join(directory,'evidence.json'),JSON.stringify({kind:'EXPLICIT CONTRACT FIXTURE — not live provider proof',viewport:{width,height},product,focus,noHorizontalOverflow:true,productNodesDoNotOverlap:true,screenshots:shots},null,2));
 });
