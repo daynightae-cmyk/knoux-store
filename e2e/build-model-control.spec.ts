@@ -10,7 +10,7 @@ test('navigator is reachable in AUTO and keyboard selection explicitly enters MA
   await trigger.click();
   await expect(page.getByRole('list', { name: 'Provider runtime states' })).toContainText('CONFIG REQUIRED');
   await expect(page.getByRole('list', { name: 'Provider runtime states' })).toContainText('BLOCKED');
-  expect((await new AxeBuilder({ page }).include('.dev-cinematic').analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({ page }).include('.r3-shell').analyze()).violations).toEqual([]);
   const search = page.getByRole('combobox', { name: 'Search model or provider' });
   await search.fill('gemini thinking');
   await expect(page.getByRole('listbox', { name: 'Canonical models' }).getByRole('option')).toHaveCount(1);
@@ -73,7 +73,7 @@ test('plan map preserves fourteen sections, one keyboard stop and verbatim evide
   await page.getByRole('button', { name: 'Check execution availability', exact: true }).click();
   await expect(page.getByLabel('Execution review', { exact: true })).toContainText('EXECUTOR_NOT_CONNECTED');
   await expect(page.locator('#build-workspace')).not.toHaveAttribute('data-stage', /EXECUTING|VERIFYING|COMPLETE/);
-  const result = await new AxeBuilder({ page }).include('.dev-cinematic').analyze();
+  const result = await new AxeBuilder({ page }).include('.r3-shell').analyze();
   expect(result.violations).toEqual([]);
 });
 
@@ -81,7 +81,7 @@ test('session-only plan survives native navigation and clears on reload', async 
   await planFixture(page); await page.goto('/build'); await generateContract(page);
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
-  await page.locator('.dev-nav-link[href="/build/engineering"]').click();
+  await page.locator('.r3-nav-link[href="/build/engineering"]').click();
   if (await menu.isVisible()) await menu.click();
   await page.locator('.dev-nav-link[href="/build"]').click();
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();

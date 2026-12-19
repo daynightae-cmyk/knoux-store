@@ -288,9 +288,16 @@ test.describe('composition', () => {
     await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Build a web app'));
     await page.goto('/build', { waitUntil: 'load' });
     await expect(page.locator('.dev-entry')).toHaveCount(0);
-    const assistant = page.getByRole('region', { name: 'KNOuX Assistant' });
+    const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+    // VISUAL_R3 §1.3: the Assistant is a drawer, and its launcher stays in the
+    // rail at every width. Open the real drawer before measuring the prompt.
+    const railTab = page.getByRole('tab', { name: 'Assistant' });
+    await expect(railTab).toBeVisible();
+    await railTab.click();
+    await launcher.click();
+    const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
     await expect(assistant).toBeVisible();
-    const stage = await page.locator('.dev-shell__stage').boundingBox();
+    const stage = await page.locator('.r3-shell').boundingBox();
     const composer = await assistant.boundingBox();
     expect(stage, 'the workspace stage is present').not.toBeNull();
     expect(composer, 'the assistant region has measurable geometry').not.toBeNull();
@@ -303,7 +310,7 @@ test.describe('composition', () => {
     expect(geometry.stage).toBeGreaterThan(1440 * .8);
     expect(geometry.composer).toBeGreaterThan(240);
     expect(geometry.inside).toBe(true);
-    const prompt = page.getByLabel('Describe what you want to build', { exact: true });
+    const prompt = assistant.getByLabel('Describe what you want to build', { exact: true });
     await expect(prompt).toBeEditable();
     await prompt.fill('Build a customer portal with authenticated project records');
     await expect(prompt).toHaveValue('Build a customer portal with authenticated project records');

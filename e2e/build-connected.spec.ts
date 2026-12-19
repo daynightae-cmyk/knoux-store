@@ -74,7 +74,11 @@ test('launcher, command palette and integration controls expose exact blockers w
 test('persistent mark survives route changes and settings apply and persist only display preferences', async ({ page }, info) => {
   await page.goto('/build'); const canvas = await page.locator('.dev-living-mark canvas').elementHandle(); await expect(page.locator('.dev-living-mark canvas')).toHaveAttribute('data-motion', 'stable');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
-  await page.locator('.dev-nav-link[href="/build/settings"]').click(); await expect(page).toHaveURL(/\/build\/settings/);
+  // Settings lives in the R3 rail's «More destinations» disclosure (the first
+  // nine destinations are the visible rail). Open the real disclosure first.
+  const moreDestinations = page.locator('details.r3-nav-more');
+  await moreDestinations.locator('summary').click();
+  await moreDestinations.locator('a[href="/build/settings"]').click(); await expect(page).toHaveURL(/\/build\/settings/);
   expect(await canvas!.evaluate((element) => element.isConnected)).toBe(true);
   await page.getByLabel('Compact lists & rail').check(); await expect(page.locator('html')).toHaveClass(/dev-shell--compact/);
   await page.getByLabel('Default viewport').selectOption('phone'); await page.getByLabel('Particle density').selectOption('low');
@@ -86,6 +90,9 @@ test('persistent mark survives route changes and settings apply and persist only
 
 test('real local Preview studio observes DOM, console, resource failures, responsive frames and evidence exports', async ({ page, request }, info) => {
   test.setTimeout(180_000); const port = Number(process.env.KNOUX_E2E_PORT ?? 3311) + 2; const origin = `http://127.0.0.1:${port}`;
+  // The spawned server is a second origin: the shared storageState only covers
+  // baseURL, so this context chooses English explicitly for the same contract.
+  await page.addInitScript(() => { localStorage.setItem('knoux.sentinel.language', 'en'); });
   const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { cwd: process.cwd(), env: { ...process.env, KNOUX_BUILD_ENVIRONMENT: 'local' }, stdio: 'ignore', windowsHide: true });
   try {
     await expect.poll(async () => { try { return (await request.get(`${origin}/build`)).status(); } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
@@ -93,8 +100,8 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     // on a cold filesystem cache this can exceed the default expect timeout.
     // Warm the server-side snapshot through the same real API the page reads.
     await expect.poll(async () => { try { return (await request.get(`${origin}/api/build/project`, { timeout: 120_000 })).status(); } catch { return 0; } }, { timeout: 120_000, intervals: [1_000] }).toBe(200);
-    await page.goto(`${origin}/build`); await expect(page.locator('.dev-sidebar__facts')).toContainText('LOCAL');
-    await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
+    await page.goto(`${origin}/build`); await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
+    await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]'); await expect(iframe).toHaveCount(1); await expect(page.getByRole('button', { name: 'INSPECT', exact: true })).toBeEnabled();
     const studio = page.getByRole('group', { name: 'Preview studio tools' });
     // The workspace keeps its studio states, canvas controls and receipts in a
@@ -135,7 +142,7 @@ test('animated canonical mark has bounded particles, reuses its pool and pauses 
   await page.evaluate(() => new Promise<void>((resolve) => { let frames = 0; const next = () => ++frames >= 60 ? resolve() : requestAnimationFrame(next); requestAnimationFrame(next); }));
   const measured = await canvas.evaluate((element) => ({ particles: Number((element as HTMLElement).dataset.particles), paints: Number((element as HTMLElement).dataset.paints), meanPaintMs: Number((element as HTMLElement).dataset.meanPaintMs), sampleMs: Number((element as HTMLElement).dataset.sampleMs) }));
   expect(measured.particles).toBeLessThanOrEqual(3600); expect(measured.paints - before.paints).toBeGreaterThan(10); expect(Number(before.sampleMs)).toBe(measured.sampleMs);
-  const handle = await canvas.elementHandle(); await page.locator('.dev-nav-link[href="/build/apps"]').click(); expect(await handle!.evaluate((element) => element.isConnected)).toBe(true); await expect(canvas).toHaveAttribute('data-sample-ms', before.sampleMs!);
+  const handle = await canvas.elementHandle(); await page.locator('.r3-nav-link[href="/build/apps"]').click(); expect(await handle!.evaluate((element) => element.isConnected)).toBe(true); await expect(canvas).toHaveAttribute('data-sample-ms', before.sampleMs!);
   // The mark's own inline style belongs to the product: the placement effect
   // rewrites it whenever the surface moves, so hiding the mark through it
   // races that effect and the mark can come back mid-measurement. The stage
