@@ -256,7 +256,7 @@
 
 .bo-rail__btn[aria-current='true'] {
   color: var(--bo-ink);
-  background: color-mix(in srgb, var(--bo-violet) 11%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 14%, transparent);
 }
 
 /* The active marker is a rule, not a glow. */
@@ -267,7 +267,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--bo-violet);
+  background: var(--warm-5);
 }
 
 .bo-rail__btn:disabled {
@@ -291,7 +291,7 @@
 }
 
 .bo-rail__btn[aria-current='true'] .bo-rail__dot {
-  background: var(--bo-violet);
+  background: var(--warm-5);
   opacity: 1;
 }
 
@@ -433,7 +433,7 @@
 
 .bo-seg button[aria-pressed='true'] {
   color: var(--bo-ink);
-  background: color-mix(in srgb, var(--bo-violet) 18%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 18%, transparent);
 }
 
 /* ----------------------------------------------------------------- rules */
@@ -670,7 +670,7 @@
 }
 
 .bo-table tr[data-selected='true'] td {
-  background: color-mix(in srgb, var(--bo-violet) 9%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 10%, transparent);
   color: var(--bo-ink);
 }
 
@@ -722,8 +722,8 @@
 .bo-chipset > .bo-chip:last-child { border-start-end-radius: 6px; border-end-end-radius: 6px; margin-inline-start: -1px; }
 .bo-chipset > .bo-chip[aria-pressed='true'] {
   color: var(--bo-ink);
-  border-color: var(--bo-line-bright);
-  background: color-mix(in srgb, var(--bo-ink) 8%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 55%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 13%, transparent);
 }
 
 .bo-chip:hover:not(:disabled) {
@@ -733,8 +733,8 @@
 
 .bo-chip[aria-pressed='true'] {
   color: var(--bo-ink);
-  border-color: color-mix(in srgb, var(--bo-violet) 55%, transparent);
-  background: color-mix(in srgb, var(--bo-violet) 13%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 55%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 13%, transparent);
 }
 
 .bo-chip:disabled {
