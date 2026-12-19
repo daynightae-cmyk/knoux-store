@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openAssistantDrawer, closeAssistantDrawer } from './fixtures/build-generator';
 
 const sections = ['GOAL', 'PRODUCT TYPE', 'ARCHITECTURE', 'STACK', 'ROUTES', 'DATA MODEL', 'AUTH', 'INTEGRATIONS', 'UI SYSTEM', 'FILES / MODULES', 'TEST PLAN', 'DEPLOYMENT PLAN', 'RISKS', 'EXECUTION PLAN'];
 
@@ -15,10 +16,11 @@ test('main Build prompt calls the canonical stream and renders a reviewable prop
     const artifact = Object.fromEntries(sections.map((section) => [section, [`Proposed ${section.toLowerCase()} for a customer portal.`]]));
     await route.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ delta: JSON.stringify(artifact), done: false })}\n\ndata: ${JSON.stringify({ delta: '', done: true, usage: { inputTokens: 12, outputTokens: 40 }, latencyMs: 10 })}\n\n` });
   });
-  await page.goto('/build');
+  await page.goto('/build'); await openAssistantDrawer(page);
   await page.getByLabel('Describe what you want to build').fill('Build a customer portal with React and TypeScript');
   await page.getByRole('button', { name: 'Generate engineering plan' }).click();
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();
+  await closeAssistantDrawer(page);
   await expect(page.getByText('PLANNED', { exact: false }).first()).toBeVisible();
   expect(requests[0]?.providerId).toBe('groq');
   expect(requests[0]?.modelId).toBe('contract-model');
@@ -45,7 +47,7 @@ test('main Build refuses to manufacture a plan when no provider is eligible', as
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ json: { state: 'CONFIG_REQUIRED', decision: { selected: null, blocker: 'No configured provider', fallbackChain: [] } } }));
   let streamCalled = false;
   await page.route('**/api/build/ai/stream', (route) => { streamCalled = true; return route.abort(); });
-  await page.goto('/build');
+  await page.goto('/build'); await openAssistantDrawer(page);
   await page.getByLabel('Describe what you want to build').fill('Build a portal');
   await page.getByRole('button', { name: 'Generate engineering plan' }).click();
   await expect(page.locator('.dev-plan-error[role="alert"]')).toContainText('No configured provider');
@@ -57,7 +59,7 @@ test('main Build refuses to manufacture a plan when no provider is eligible', as
 test('a provider error stream remains blocked without a success artifact', async ({ page }) => {
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ json: { state: 'ROUTING', decision: { selected: { providerId: 'deepseek', modelId: 'contract-model' }, reasons: [], fallbackChain: [] } } }));
   await page.route('**/api/build/ai/stream', (route) => route.fulfill({ contentType: 'text/event-stream', body: 'data: {"delta":"","done":true,"error":{"safeMessage":"Provider generation blocked"}}\n\n' }));
-  await page.goto('/build');
+  await page.goto('/build'); await openAssistantDrawer(page);
   await page.getByLabel('Describe what you want to build').fill('Build a portal');
   await page.getByRole('button', { name: 'Generate engineering plan' }).click();
   await expect(page.locator('.dev-plan-error[role="alert"]')).toContainText('Provider generation blocked');

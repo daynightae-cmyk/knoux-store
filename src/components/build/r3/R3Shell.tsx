@@ -13,7 +13,6 @@ import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { EdgeSmoke } from './EdgeSmoke';
 import { BuildAtmosphere } from '../dev/BuildAtmosphere';
 import { BuildSound } from '../dev/BuildSound';
-import { BuildRouteTransition } from '../dev/BuildRouteTransition';
 import { BuildBootSequence } from '../dev/BuildBootSequence';
 import { cueAtmosphere } from '../dev/living-atmosphere';
 
@@ -107,8 +106,6 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const subtitle = state.intent ? copy('Intent compiled', 'تمت ترجمة النية') : copy('Project workspace', 'مساحة عمل المشاريع');
   const devServer = state.runtime.status === 'running';
   const notifications = state.activity.length;
-  const currentDestination = DEV_DESTINATIONS.find((item) => isDestinationActive(pathname, item.href));
-  const surfaceLabel = currentDestination ? copy(currentDestination.label, currentDestination.ar) : copy('Workspace', 'مساحة العمل');
 
   /** Reserved grid slots replace the old fixed floating buttons. */
   const openDocuments = () => window.dispatchEvent(new CustomEvent('knoux:document-hub', { detail: { open: true } }));
@@ -129,10 +126,11 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     <LivingMark />
     <EdgeSmoke />
     {/* Same contracts the legacy shell mounts: the one-per-tab arrival (armed
-        by the layout script only for ?boot=1 or a fresh tab) and the mounted
-        Build-to-Build pending-navigation diagnostic ([data-route-transition]). */}
+        by the layout script only for ?boot=1 or a fresh tab). The Build
+        route-transition diagnostic ([data-route-transition]) now mounts once
+        in DevWorkspaceShell above both shells so its counter survives the
+        /build <-> sibling-route shell swap. */}
     <BuildBootSequence />
-    <BuildRouteTransition label={surfaceLabel} code={currentDestination?.code} />
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">
         <span className="r3-mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`}><defs><linearGradient id="r3-mark-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--text-1)" /><stop offset="1" stopColor="var(--brand)" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#r3-mark-grad)" />)}</svg></span>

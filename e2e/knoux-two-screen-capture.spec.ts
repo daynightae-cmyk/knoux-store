@@ -223,8 +223,8 @@ test.describe('KNOUX two-screen visual evidence', () => {
       const label = `${viewport.width}x${viewport.height}`;
       await page.setViewportSize(viewport);
       await page.goto('/build');
-      await expect(page.locator('[aria-labelledby="dash-hero-title"]')).toBeVisible({ timeout: 30_000 });
-      await page.locator('.dev-shell__content').evaluate((element) => {
+      await expect(page.locator('#project-hub-title')).toBeVisible({ timeout: 30_000 });
+      await page.locator('.r3-main').evaluate((element) => {
         element.scrollTop = 0;
       });
 
@@ -250,13 +250,14 @@ test.describe('KNOUX two-screen visual evidence', () => {
             clientHeight: doc.clientHeight,
             horizontalOverflow: doc.scrollWidth - doc.clientWidth,
           },
-          sidebar: rect(document.querySelector('.dev-sidebar')),
-          hero: rect(document.querySelector('[aria-labelledby="dash-hero-title"]')),
-          quickActions: rect(document.querySelector('[aria-label="Quick actions"]')),
-          templates: rect(document.querySelector('[aria-labelledby="dash-templates"]')),
-          plugins: rect(document.querySelector('[aria-labelledby="dash-plugins"]')),
-          status: rect(document.querySelector('[aria-labelledby="dash-status"]')),
-          assistant: rect(document.querySelector('[aria-labelledby="dash-assistant"]')),
+          sidebar: rect(document.querySelector('.r3-sidebar')),
+          hero: rect(document.querySelector('[aria-labelledby="project-hub-title"]')),
+          quickActions: rect(document.querySelector('[aria-labelledby="hub-quick-title"]')),
+          projects: rect(document.querySelector('[aria-labelledby="my-projects-title"]')),
+          templates: rect(document.querySelector('[aria-labelledby="hub-templates-title"]')),
+          plugins: rect(document.querySelector('[aria-labelledby="hub-integrations-title"]')),
+          status: rect(document.querySelector('[aria-labelledby="hub-deployment-title"]')),
+          assistant: rect(document.querySelector('[data-region="hub-assistant-launcher"]')),
           activity: rect(document.querySelector('[aria-labelledby="dash-activity"]')),
         };
       });

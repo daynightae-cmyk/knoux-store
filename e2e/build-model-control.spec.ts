@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { intelligenceFixture, planFixture, generateContract } from './fixtures/build-generator';
+import { intelligenceFixture, planFixture, generateContract, openAssistantDrawer, closeAssistantDrawer } from './fixtures/build-generator';
 
 test.beforeEach(async ({ page }) => { await intelligenceFixture(page); });
 
 test('navigator is reachable in AUTO and keyboard selection explicitly enters MANUAL', async ({ page }) => {
-  await page.goto('/build');
+  await page.goto('/build'); await openAssistantDrawer(page);
   const trigger = page.getByRole('button', { name: /^Choose model/ });
   await trigger.click();
   await expect(page.getByRole('list', { name: 'Provider runtime states' })).toContainText('CONFIG REQUIRED');
@@ -34,7 +34,7 @@ test('all profiles reach the canonical request with supported, capped controls',
   await planFixture(page);
   const requests: Record<string, unknown>[] = [];
   page.on('request', (request) => { if (request.url().endsWith('/api/build/ai/stream')) requests.push(request.postDataJSON()); });
-  await page.goto('/build');
+  await page.goto('/build'); await openAssistantDrawer(page);
   await page.getByRole('button', { name: /^Choose model/ }).click();
   const search = page.getByRole('combobox', { name: 'Search model or provider' });
   await search.fill('gemini'); await search.press('Enter');
@@ -52,7 +52,9 @@ test('all profiles reach the canonical request with supported, capped controls',
 });
 
 test('plan map preserves fourteen sections, one keyboard stop and verbatim evidence', async ({ page }) => {
-  await planFixture(page); await page.goto('/build'); await generateContract(page);
+  await planFixture(page); await page.goto('/build'); await openAssistantDrawer(page); await generateContract(page);
+  await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();
+  await closeAssistantDrawer(page);
   const map = page.getByRole('region', { name: 'Plan system map', exact: true });
   await expect(map).toBeVisible();
   const nodes = map.getByRole('list', { name: 'Plan section nodes' });
@@ -78,7 +80,9 @@ test('plan map preserves fourteen sections, one keyboard stop and verbatim evide
 });
 
 test('session-only plan survives native navigation and clears on reload', async ({ page }) => {
-  await planFixture(page); await page.goto('/build'); await generateContract(page);
+  await planFixture(page); await page.goto('/build'); await openAssistantDrawer(page); await generateContract(page);
+  await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();
+  await closeAssistantDrawer(page);
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
   await page.locator('.r3-nav-link[href="/build/engineering"]').click();
@@ -92,7 +96,7 @@ test('session-only plan survives native navigation and clears on reload', async 
 
 test('auth, configuration and partial output stay blocked without a success plan', async ({ page }) => {
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ status: 401, json: { message: 'Isolated auth boundary fixture' } }));
-  await page.goto('/build'); await generateContract(page);
+  await page.goto('/build'); await openAssistantDrawer(page); await generateContract(page);
   await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'AUTH_REQUIRED');
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ json: { state: 'CONFIG_REQUIRED', decision: { selected: null, blocker: 'Explicit fixture: no configured provider' } } }));
   await generateContract(page); await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'CONFIG_REQUIRED');

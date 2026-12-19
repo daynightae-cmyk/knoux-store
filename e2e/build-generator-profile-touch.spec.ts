@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { intelligenceFixture } from './fixtures/build-generator';
+import { intelligenceFixture, openAssistantDrawer } from './fixtures/build-generator';
 
 /**
  * Regression: generation-profile radios on the Build composer.
@@ -24,7 +24,7 @@ for (const [width, height] of viewports) {
     test.skip(info.project.name !== 'desktop', 'This test supplies its own exact viewports.');
     await page.setViewportSize({ width, height });
     await intelligenceFixture(page);
-    await page.goto('/build');
+    await page.goto('/build'); await openAssistantDrawer(page);
     await page.getByRole('group', { name: 'KNOUX build mode' }).locator('[data-mode="STANDARD"]').click();
     await page.getByRole('button', { name: /^Choose model/ }).click();
     const search = page.getByRole('combobox', { name: 'Search model or provider' });

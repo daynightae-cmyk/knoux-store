@@ -14,7 +14,10 @@ const ROUTE_CASES = [
   { path: '/labs', expectedTitle: 'Labs — KNOuX' },
   { path: '/products', expectedTitle: 'Software Universe — KNOuX' },
   { path: '/products/knoux-one', expectedTitle: 'KNOUX ONE — KNOuX' },
-  { path: '/proof-lab', expectedTitle: 'Proof Lab Sign In — KNOuX' },
+  // The default Proof Lab entry redirects an anonymous visitor to the
+  // read-only workspace dashboard; the sign-in gate renders only for the
+  // explicit `sign-in=1` variant (covered by its own test below).
+  { path: '/proof-lab', expectedTitle: 'Proof Lab — KNOuX' },
   { path: '/solutions', expectedTitle: 'Solutions — KNOuX' },
   { path: '/solutions/launch-a-new-product', expectedTitle: 'Launch a New Product — KNOuX' },
   { path: '/store', expectedTitle: 'Store — KNOuX' },
@@ -54,7 +57,29 @@ test('all 28 pageMetadata routes render exact single-branded document titles, so
     expect(head.description?.trim().length, `description for ${path}`).toBeGreaterThan(10);
     // The home page's canonical is the origin itself, with no trailing slash —
     // the form the root layout declares and the one this site emits. Every other
-    // route appends its path.
-    expect(head.canonical, `canonical for ${path}`).toBe(path === '/' ? 'https://knoux.store' : `https://knoux.store${path}`);
+    // route appends its path; the anonymous `/proof-lab` entry canonicalizes to
+    // the workspace dashboard it redirects to.
+    const canonicalPath = path === '/proof-lab' ? '/build/proof-lab' : path;
+    expect(head.canonical, `canonical for ${path}`).toBe(canonicalPath === '/' ? 'https://knoux.store' : `https://knoux.store${canonicalPath}`);
   }
+});
+
+test('the explicit Proof Lab sign-in gate keeps its own metadata and canonical', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'Metadata HTML head tags are viewport-independent.');
+  const response = await page.goto('/proof-lab?sign-in=1', { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveURL(/\/proof-lab\?sign-in=1$/);
+  const head = await page.evaluate(() => ({
+    title: document.title,
+    ogTitle: document.querySelector('meta[property="og:title"]')?.getAttribute('content') ?? null,
+    twitterTitle: document.querySelector('meta[name="twitter:title"]')?.getAttribute('content') ?? null,
+    description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? null,
+    canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
+  }));
+  const expectedTitle = 'Proof Lab Sign In — KNOuX';
+  expect(head.title).toBe(expectedTitle);
+  expect(head.ogTitle).toBe(expectedTitle);
+  expect(head.twitterTitle).toBe(expectedTitle);
+  expect(head.description?.trim().length).toBeGreaterThan(10);
+  expect(head.canonical).toBe('https://knoux.store/proof-lab');
 });

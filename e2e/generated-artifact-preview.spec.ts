@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { decision, intelligenceFixture } from './fixtures/build-generator';
+import { decision, intelligenceFixture, openAssistantDrawer, closeAssistantDrawer } from './fixtures/build-generator';
 
 /**
  * Generated Artifact Preview — real artifact, real sandbox, real viewport switch.
@@ -63,13 +63,17 @@ test('a generated artifact renders sandboxed and keeps its revision across viewp
   await page.goto('/build');
   await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'LISTENING', { timeout: 20000 });
 
-  // Standard single-pass mode so one stream answers the request.
-  const modes = page.getByRole('group', { name: 'KNOUX build mode' });
+  // Standard single-pass mode so one stream answers the request. VISUAL_R3:
+  // the real generator composer lives in the Assistant drawer.
+  const assistant = await openAssistantDrawer(page);
+  const modes = assistant.getByRole('group', { name: 'KNOUX build mode' });
   await modes.locator('[data-mode="STANDARD"]').click();
 
-  await page.getByLabel('Describe what you want to build', { exact: true }).fill('Artifact fixture: render a bounded static project');
-  await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
+  await assistant.getByLabel('Describe what you want to build', { exact: true }).fill('Artifact fixture: render a bounded static project');
+  await assistant.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible({ timeout: 20000 });
+  // The plan surface is behind the drawer; close it before using the header action.
+  await closeAssistantDrawer(page);
 
   // Open the Preview & Code surface; the artifact branch of PreviewSurface owns the frame.
   await page.getByRole('button', { name: 'Open Preview & Code' }).click();

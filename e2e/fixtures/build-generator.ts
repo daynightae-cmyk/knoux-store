@@ -22,6 +22,19 @@ export function completePlan(route: Route, product = 'delivery platform') {
   const body = route.request().postDataJSON();
   return route.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ delta: JSON.stringify(contractPlan(product)), done: false })}\n\ndata: ${JSON.stringify({ delta: '', done: true, actualProviderId: 'gemini', actualModelId: 'contract-thinking-version', controlsUsed: body.controls, usage: { inputTokens: 12, outputTokens: 40 }, latencyMs: 10, ttftMs: 3, estimatedCost: { amount: null, basis: 'UNKNOWN', currency: 'USD' } })}\n\n` });
 }
+export async function openAssistantDrawer(page: Page) {
+  const dialog = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+  if (await dialog.isVisible().catch(() => false)) return dialog;
+  await page.getByRole('tab', { name: 'Assistant' }).click();
+  await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
+  await dialog.waitFor({ state: 'visible' });
+  return dialog;
+}
+export async function closeAssistantDrawer(page: Page) {
+  const dialog = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+  if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button', { name: 'Close assistant' }).click();
+  await dialog.waitFor({ state: 'hidden' });
+}
 export async function generateContract(page: Page, prompt = 'Build a delivery portal') {
   await page.getByLabel('Describe what you want to build', { exact: true }).fill(prompt);
   await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();

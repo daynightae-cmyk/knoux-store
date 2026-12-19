@@ -279,9 +279,20 @@ const [bootNonce, setBootNonce] = useState(0);
   /* VISUAL_R3: /build owns the two measured screens. It gets the fixed 100dvh
      grid shell instead of the legacy scroll-and-clip stage; every other Build
      route keeps its existing shell until its own phase is measured. */
-  if (pathname === '/build') return <R3Shell projects={projects} registryCount={registryCount}>{children}</R3Shell>;
+  if (pathname === '/build') return <>
+    {/* The platform transition is mounted once per Build layout, above whichever
+        shell owns the current route. /build renders R3Shell and every sibling
+        Build route renders the legacy shell; when the overlay lived inside each
+        shell, crossing that boundary remounted it and threw away its measured
+        route counter (data-route-count stuck at 0). One instance at this
+        persistent level counts every real Build-to-Build commit exactly once. */}
+    <BuildRouteTransition label={surfaceLabel} code={current?.code} />
+    <R3Shell projects={projects} registryCount={registryCount}>{children}</R3Shell>
+  </>;
 
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
+  return <>
+    <BuildRouteTransition label={surfaceLabel} code={current?.code} />
+    <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is
@@ -319,12 +330,11 @@ const [bootNonce, setBootNonce] = useState(0);
         <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
         <LivingMark />
         <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
-        {/* BuildRouteTransition stays mounted: it is the platform transition the
-            suite measures (data-route-count, aria-hidden, no tab stop). The
-            K-Trace layer is preserved in the tree but not mounted until the
-            owner reviews it visually; two overlays on one click would double the
-            navigation animation. */}
-        <BuildRouteTransition label={surfaceLabel} code={current?.code} />
+        {/* BuildRouteTransition is mounted once by DevWorkspaceShell above the
+            shell switch so its data-route-count survives /build <-> sibling
+            Build routes. The K-Trace layer is preserved in the tree but not
+            mounted until the owner reviews it visually; two overlays on one
+            click would double the navigation animation. */}
         {pathname === '/build/engineering' && <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} />}
         <main id="main-content" tabIndex={0} className="dev-shell__content" ref={content}>
           {proofLab ? null : <div className="dev-crumb"><span className="dev-crumb__path" title={`${crumb} / ${surfaceLabel}`}><span>{crumb}</span> / {surfaceLabel}</span><span className="dev-crumb__right">{facts.environment}</span></div>}
@@ -347,5 +357,6 @@ const [bootNonce, setBootNonce] = useState(0);
       </div>
     </div>
     <UtilitySurface utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
-  </div>;
+  </div>
+  </>;
 }

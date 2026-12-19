@@ -103,3 +103,34 @@ test('orbital layout keeps a typical provider set separated and inside its stage
     }
   }
 });
+
+test('orbital layout stays collision-free on the wide, shallow live stage (1448x1086 / 1440x900)', () => {
+  // Regression: at the real desktop stage size (1115x320) with rendered pill
+  // widths up to 166px, pairwise nudges cycled between crowded neighbours at
+  // the lower arc and left two pills overlapping by ~42px.
+  for (const [width, height] of [[1115.0625, 320], [1107.21875, 320], [966, 320], [1034, 320]]) {
+    const count = 15;
+    const pillWidth = 166;
+    const pillHeight = 48.390625;
+    const layout = resolveOrbitalLayout(
+      Array.from({ length: count }, (_, index) => computeOrbitalGeometry(index, count)),
+      { stageWidth: width, stageHeight: height, pillWidth, pillHeight },
+    );
+
+    assert.equal(layout.length, count);
+    for (const point of layout) {
+      assert.ok(point.x >= pillWidth / 2 && point.x <= width - pillWidth / 2);
+      assert.ok(point.y >= pillHeight / 2 && point.y <= height - pillHeight / 2);
+    }
+    for (let first = 0; first < layout.length; first += 1) {
+      for (let second = first + 1; second < layout.length; second += 1) {
+        const horizontalGap = Math.abs(layout[first].x - layout[second].x);
+        const verticalGap = Math.abs(layout[first].y - layout[second].y);
+        assert.ok(
+          horizontalGap >= pillWidth + 6 || verticalGap >= pillHeight + 6,
+          `${width}x${height}: ${first} and ${second} overlap`,
+        );
+      }
+    }
+  }
+});

@@ -26,8 +26,13 @@ test('landing places the canonical signature in an orbital composition and freez
 
   const box = await signature.boundingBox();
   expect(box).not.toBeNull();
-  expect(box!.x + box!.width / 2).toBeGreaterThan(1440 * .43);
-  expect(box!.x + box!.width / 2).toBeLessThan(1440 * .57);
+  // VISUAL_R3: the signature composes inside the R3 content region (the shared
+  // sidebar reserves its own width), so the orbital centre is measured against
+  // the region that actually holds the hero rather than the raw viewport.
+  const mainBox = await page.locator('.r3-main').boundingBox();
+  expect(mainBox).not.toBeNull();
+  expect(box!.x + box!.width / 2).toBeGreaterThan(mainBox!.x + mainBox!.width * .43);
+  expect(box!.x + box!.width / 2).toBeLessThan(mainBox!.x + mainBox!.width * .57);
   expect(box!.y + box!.height / 2).toBeGreaterThan(900 * .43);
   expect(box!.y + box!.height / 2).toBeLessThan(900 * .68);
   await expect(page.locator('[data-scene="build-hero"] nav[aria-label="Build destinations"] a')).toHaveCount(5);
@@ -60,10 +65,13 @@ test('Engineering uses the wide left-title banner and a static held signature', 
   const titleBox = await title.boundingBox();
   expect(bannerBox).not.toBeNull();
   expect(titleBox).not.toBeNull();
-  // The reference IS the section: the banner is now the full-viewport stage and
-  // the engineering areas live inside it, so the stage owns the viewport and
-  // the tabs sit within the stage rather than beneath a banner block.
-  expect(bannerBox!.height).toBeGreaterThanOrEqual(900 * .9);
+  // The reference IS the section: the banner is now the full content-region
+  // stage and the engineering areas live inside it, so the stage fills the
+  // workspace main region (crumb and shell rows keep their own height) and the
+  // tabs sit within the stage rather than beneath a banner block.
+  const mainBox = await page.locator('#main-content').boundingBox();
+  expect(mainBox).not.toBeNull();
+  expect(bannerBox!.height).toBeGreaterThanOrEqual(mainBox!.height * .9);
   expect(titleBox!.x).toBeLessThan(bannerBox!.x + 100);
   const tabs = await page.locator('.dev-engineering-tabs').boundingBox();
   expect(tabs!.y).toBeGreaterThanOrEqual(bannerBox!.y);
@@ -123,11 +131,16 @@ test('mobile status and runtime controls remain bounded in LTR and RTL', async (
     expect(geometry.rows).toBeLessThanOrEqual(2);
     expect(geometry.height).toBeLessThanOrEqual(180);
     expect(geometry.contained).toBe(true);
+    // VISUAL_R3: at mobile widths the shared sidebar is an off-canvas drawer,
+    // so open it with its real menu control before measuring its targets.
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+    await expect(page.locator('.r3-sidebar__nav > a.r3-nav-link').first()).toBeVisible();
     const targets = await page.locator('.r3-sidebar__nav > a.r3-nav-link').evaluateAll((links) => links.map((link) => {
       const rect = link.getBoundingClientRect();
       return { width: rect.width, height: rect.height };
     }));
     for (const target of targets) expect(target.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press('Escape');
   }
 
   await page.goto('/build/terminal');
@@ -170,7 +183,10 @@ test('fast navigation stays clean while slow intent reveals one compact contextu
     await new Promise((resolve) => setTimeout(resolve, 650));
     await route.continue();
   });
-  await page.locator('.r3-nav-link[href="/build/services"]').click();
+  // /build/apps renders the legacy workspace shell while /build is R3; the
+  // shared sidebar link to the next sibling route therefore carries the legacy
+  // class. The hoisted transition still spans both shells.
+  await page.locator('.dev-nav-link[href="/build/services"]').click();
   await expect(overlay).toHaveClass(/is-active/, { timeout: 2500 });
   await expect(overlay).toHaveCSS('pointer-events', 'none');
   await expect(page).toHaveURL(/\/build\/services$/);
@@ -201,15 +217,14 @@ test('the living hero answers the pointer, lifts bounded sparks and mirrors onto
   expect(embers).toBeLessThanOrEqual(24);
 
   // The pointer yield must not strand the loop: paints keep advancing while
-  // the cursor sits on the mark.
+  // the cursor sits on the mark. Capture the baseline once, then wait for the
+  // counter to move — software-rendered particle frames can be slower than a
+  // fixed sampling window.
   const box = await signature.boundingBox();
   expect(box).not.toBeNull();
   await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
-  await expect.poll(async () => {
-    const before = Number(await signature.getAttribute('data-paints'));
-    await page.waitForTimeout(200);
-    return Number(await signature.getAttribute('data-paints')) - before;
-  }, { timeout: 5000 }).toBeGreaterThan(0);
+  const paintsBeforePointer = Number(await signature.getAttribute('data-paints'));
+  await expect.poll(async () => Number(await signature.getAttribute('data-paints')), { timeout: 15_000 }).toBeGreaterThan(paintsBeforePointer);
 
   // The floor mirror is a static copy below the mark, never a second engine.
   const reflection = signature.locator('[data-signature-reflection]');

@@ -266,6 +266,80 @@ function separateFromPlaced(
   return { x, y };
 }
 
+function collidesWithPlaced(
+  point: OrbitalPoint,
+  placed: readonly OrbitalPoint[],
+  halfW: number,
+  halfH: number,
+  gap: number,
+): boolean {
+  const needX = halfW * 2 + gap;
+  const needY = halfH * 2 + gap;
+  return placed.some(
+    (other) => Math.abs(point.x - other.x) < needX && Math.abs(point.y - other.y) < needY,
+  );
+}
+
+/**
+ * Find the nearest collision-free slot to `start` inside the stage.
+ *
+ * `separateFromPlaced` nudges one pill at a time and can cycle between two
+ * crowded neighbours, or have its final push clamped back into a neighbour at
+ * the stage edge. This bounded spiral over a 4px grid is the fallback: it
+ * preserves the pill's local region as closely as possible while guaranteeing
+ * the no-overlap contract whenever the stage can hold the registry.
+ */
+function findFreeSpot(
+  start: OrbitalPoint,
+  placed: readonly OrbitalPoint[],
+  halfW: number,
+  halfH: number,
+  gap: number,
+  safeWidth: number,
+  safeHeight: number,
+): OrbitalPoint {
+  const minX = halfW;
+  const maxX = safeWidth - halfW;
+  const minY = halfH;
+  const maxY = safeHeight - halfH;
+  if (minX > maxX || minY > maxY) return start;
+  const clamped = {
+    x: Math.min(maxX, Math.max(minX, start.x)),
+    y: Math.min(maxY, Math.max(minY, start.y)),
+  };
+  if (!collidesWithPlaced(clamped, placed, halfW, halfH, gap)) return clamped;
+
+  const step = 4;
+  const maxRing = Math.ceil(
+    Math.hypot(
+      Math.max(clamped.x - minX, maxX - clamped.x),
+      Math.max(clamped.y - minY, maxY - clamped.y),
+    ) / step,
+  );
+  for (let ring = 1; ring <= maxRing; ring += 1) {
+    const offsets: OrbitalPoint[] = [];
+    for (let ix = -ring; ix <= ring; ix += 1) {
+      for (const iy of [-ring, ring]) {
+        if (Math.max(Math.abs(ix), Math.abs(iy)) === ring) {
+          offsets.push({ x: ix * step, y: iy * step });
+        }
+      }
+    }
+    for (let iy = -ring + 1; iy <= ring - 1; iy += 1) {
+      for (const ix of [-ring, ring]) offsets.push({ x: ix * step, y: iy * step });
+    }
+    offsets.sort((a, b) => a.x * a.x + a.y * a.y - (b.x * b.x + b.y * b.y));
+    for (const offset of offsets) {
+      const candidate = { x: clamped.x + offset.x, y: clamped.y + offset.y };
+      if (candidate.x < minX || candidate.x > maxX || candidate.y < minY || candidate.y > maxY) {
+        continue;
+      }
+      if (!collidesWithPlaced(candidate, placed, halfW, halfH, gap)) return candidate;
+    }
+  }
+  return clamped;
+}
+
 /**
  * Resolve a ring layout so no two provider pills overlap.
  *
@@ -337,6 +411,15 @@ export function resolveOrbitalLayout(
     // Keep the pill inside the stage so no node is clipped by the ring.
     y = Math.min(safeHeight - halfH, Math.max(halfH, y));
     x = Math.min(safeWidth - halfW, Math.max(halfW, x));
+
+    // Pairwise nudges can cycle and stop on a still-overlapping point, or get
+    // clamped back into a neighbour at the edge. Fall back to the nearest free
+    // slot so the no-overlap contract holds whenever the stage has room.
+    if (collidesWithPlaced({ x, y }, placed, halfW, halfH, gap)) {
+      const free = findFreeSpot({ x, y }, placed, halfW, halfH, gap, safeWidth, safeHeight);
+      x = free.x;
+      y = free.y;
+    }
 
     placed.push({ x, y });
     result.push({
