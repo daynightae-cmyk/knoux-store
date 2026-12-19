@@ -118,6 +118,8 @@
   transition: visibility 0s linear 180ms;
   animation: selectorIn 180ms cubic-bezier(.2,.75,.3,1);
 }
+.intelligence-panel[data-placement='top']{transform-origin:bottom center}
+.intelligence-panel[data-placement='bottom']{transform-origin:top center}
 .intelligence-panel[data-state='open'] { visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .intelligence-panel[data-state='closed'] { animation: selectorOut 160ms ease both; }
 .intelligence-panel__close {
