@@ -205,6 +205,10 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-menu { display: inline-flex; }
   .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; z-index: 30; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
   .r3-sidebar.is-open > * { display: revert; }
+  /* The drawer is the only place the overflow destinations exist at this
+     width; hiding them here made eight real routes unreachable. */
+  .r3-sidebar.is-open .r3-nav-more { display: block; }
+  .r3-sidebar.is-open .r3-nav-link__code { display: inline; }
   .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; }
   .r3-sidebar.is-open .r3-nav-link > :last-child { display: revert; }
   .r3-backdrop { display: block; position: absolute; inset: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
