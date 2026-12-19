@@ -14,7 +14,7 @@
 .atelier-lab__index-label{grid-column:1/-1;padding:0 10px 10px;font-size:12px;color:var(--text-2)}
 .atelier-lab__item{padding:12px;min-height:58px;border:1px solid transparent;border-radius:5px;font-size:14px;gap:5px}
 .atelier-lab__item small{font-size:12px;color:var(--text-2)}
-.atelier-lab__item.is-active{border:1px solid color-mix(in srgb, var(--text-2) 31.37%, transparent);background:color-mix(in srgb, var(--text-2) 8.24%, transparent)}
+.atelier-lab__item.is-active{border:1px solid color-mix(in srgb, var(--warm-5) 55%, transparent);background:color-mix(in srgb, var(--warm-5) 10%, transparent)}
 .atelier-lab__field{min-height:630px;isolation:isolate;background:var(--bg-1)}
 .atelier-lab__art{object-fit:cover;object-position:center;z-index:-2}
 .atelier-lab__canvas{position:absolute;inset:0;min-height:0;opacity:.15;pointer-events:none;z-index:-1}
@@ -73,7 +73,7 @@
 .system-blueprint__diagram path{stroke-dasharray:none;opacity:.6}
 .mission-path__node{border:0;border-radius:50%;background:var(--brand);box-shadow:0 0 16px color-mix(in srgb, var(--brand) 55%, transparent)}
 .mission-path__station small,.mission-path__layers{font-size:12px}
-@media(max-width:768px){.mission-path__station{border:0;border-bottom:2px solid transparent;padding-inline:0;min-width:180px}.mission-path__station.is-active{border-bottom-color:var(--violet);transform:none}.mission-path__focus{border-top:0}}
+@media(max-width:768px){.mission-path__station{border:0;border-bottom:2px solid transparent;padding-inline:0;min-width:180px}.mission-path__station.is-active{border-bottom-color:var(--warm-5);transform:none}.mission-path__focus{border-top:0}}
 @media(max-width:768px){.system-blueprint__node{font-size:12px}}
 :is(.atelier-lab,.process-architecture,.ksu){scroll-margin-top:100px}
 .auth-panel::before,.auth-panel::after{border:0}
@@ -94,7 +94,7 @@
 .atelier-lab{border:1px solid color-mix(in srgb, var(--brand) 22%, transparent);background:linear-gradient(160deg,color-mix(in srgb, var(--bg-2) 35%, transparent),color-mix(in srgb, var(--bg-0) 72%, transparent));gap:0 40px;align-items:center;box-shadow:0 24px 70px color-mix(in srgb, var(--bg-0) 50%, transparent),0 0 42px color-mix(in srgb, var(--brand) 14%, transparent)}
 .atelier-lab__index{border:0;background:transparent;padding:18px 0 30px;gap:8px 20px}
 .atelier-lab__item,.atelier-lab__item.is-active{border:0;border-radius:0;background:transparent}
-.atelier-lab__item.is-active{color:var(--text-1);text-decoration:underline;text-decoration-color:var(--brand);text-underline-offset:8px}
+.atelier-lab__item.is-active{color:var(--text-1);text-decoration:underline;text-decoration-color:var(--warm-5);text-underline-offset:8px}
 .atelier-lab__field{border:0;border-radius:42% 42% 8% 8% / 14% 14% 4% 4%;box-shadow:0 40px 100px color-mix(in srgb, var(--bg-0) 33.33%, transparent);background:transparent}
 .atelier-lab__spec{padding-inline:0;border:0}
 .process-architecture ol{display:flex;flex-wrap:wrap;gap:44px 36px;background:transparent;position:relative;padding:20px 0 0}

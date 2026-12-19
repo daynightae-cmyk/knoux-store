@@ -97,7 +97,7 @@ body:has(.dev-cosmic-field) > .store-starfield[data-starfield-phase='ambient'] {
 .sys-field__record-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font:9px var(--mono);letter-spacing:.1em}
 .sys-field__record-meta>span{color:var(--dim)}
 .sys-field__fact{font:inherit;font-style:normal;color:var(--text-2);border:1px solid var(--bg-2);border-radius:2px;padding:3px 7px;letter-spacing:.09em;white-space:nowrap}
-.sys-field__record[data-active="true"] .sys-field__fact{border-color:var(--text-3);color:var(--text-1)}
+.sys-field__record[data-active="true"] .sys-field__fact{border-color:color-mix(in srgb, var(--warm-5) 60%, transparent);color:var(--text-1)}
 
 /* Mission stations: hover lifts, but selection is the only state that fills
    the node and draws the connector - the focus panel follows a choice. */
@@ -105,7 +105,7 @@ body:has(.dev-cosmic-field) > .store-starfield[data-starfield-phase='ambient'] {
 .mission-path__station:hover:not(.is-active) small{color:var(--text-2)}
 
 /* Division core reacts to an engaged wing without becoming a decoration. */
-.architecture-map[data-active]:not([data-active=""]) .architecture-map__core{border-color:var(--brand);box-shadow:0 30px 60px color-mix(in srgb, var(--bg-0) 40%, transparent),0 0 52px color-mix(in srgb, var(--brand) 35%, transparent);transition:border-color .4s,box-shadow .4s}
+.architecture-map[data-active]:not([data-active=""]) .architecture-map__core{border-color:var(--warm-5);box-shadow:0 30px 60px color-mix(in srgb, var(--bg-0) 40%, transparent),0 0 52px color-mix(in srgb, var(--warm-5) 35%, transparent);transition:border-color .4s,box-shadow .4s}
 .architecture-map__core{transition:border-color .4s,box-shadow .4s}
 
 /* Closing institutional columns: the index and the underline are the motion. */

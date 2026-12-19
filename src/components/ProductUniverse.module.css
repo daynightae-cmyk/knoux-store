@@ -36,7 +36,7 @@
 
 .planet img { object-fit: cover; border: 1px solid var(--text-3); border-radius: 50%; box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 45.1%, transparent); }
 .planet:focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; border-radius: 10px; }
-.planet[aria-pressed='true'] img { border-color: var(--text-2); box-shadow: 0 0 22px 3px var(--brand); }
+.planet[aria-pressed='true'] img { border-color: var(--warm-5); box-shadow: 0 0 22px 3px var(--warm-5); }
 
 .exhibition .exhibit {
   position: static;

@@ -10,7 +10,7 @@
 .room :global(.origin-room__anchors) { background: color-mix(in srgb, var(--bg-1) 86.27%, transparent); border: 1px solid var(--text-3); border-radius: 12px; }
 .room :global(.origin-room__anchors) button { text-align: start; }
 .room :global(.origin-room__anchors) button span { color: var(--text-2); }
-.room :global(.origin-room__anchors) button[aria-pressed='true'] { background: var(--bg-2); box-shadow: inset 0 2px var(--text-2); }
+.room :global(.origin-room__anchors) button[aria-pressed='true'] { background: color-mix(in srgb, var(--warm-4) 16%, var(--bg-2)); box-shadow: inset 0 2px var(--warm-5); }
 .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .controls button { min-height: 44px; border: 1px solid var(--text-3); border-radius: 8px; padding: 4px; background: var(--bg-2); color: var(--text-1); font-size: 12px; cursor: pointer; }
 .controls button:hover { border-color: var(--text-2); }

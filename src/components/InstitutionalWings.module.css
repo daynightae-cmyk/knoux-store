@@ -8,7 +8,7 @@
 .core svg { width: 32px; height: 50px; fill: var(--text-1); filter: drop-shadow(0 0 7px var(--text-2)); }
 .station { display: flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; color: var(--text-1); background: var(--bg-2); border: 1px solid var(--text-3); border-radius: 12px; cursor: pointer; font-size: 13px; }
 .station span { color: var(--text-2); font: 10px/1.2 var(--mono); }
-.station[aria-pressed='true'], .station:hover { color: white; border-color: var(--text-2); box-shadow: inset 0 0 13px color-mix(in srgb, var(--brand) 41.18%, transparent), 0 0 15px color-mix(in srgb, var(--brand) 52.16%, transparent); }
+.station[aria-pressed='true'], .station:hover { color: var(--warm-ink); border-color: var(--warm-5); box-shadow: inset 0 0 13px color-mix(in srgb, var(--warm-5) 28%, transparent), 0 0 15px color-mix(in srgb, var(--warm-5) 40%, transparent); }
 .station:focus-visible, .record a:focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; }
 .record { display: grid; align-content: center; justify-items: start; gap: 18px; padding: clamp(18px, 4vw, 52px); }
 .record h3 { font-size: clamp(25px, 4vw, 47px); letter-spacing: -.04em; line-height: 1.12; margin: 0; color: var(--text-1); }
