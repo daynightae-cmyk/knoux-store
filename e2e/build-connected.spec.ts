@@ -96,7 +96,10 @@ test('persistent mark survives route changes and settings apply and persist only
   const canvas = await page.locator('.dev-living-mark canvas').elementHandle();
   await expect(page.locator('.dev-living-mark canvas')).toHaveAttribute('data-motion', 'stable');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
-  // On /build (R3 shell), destination links are `.r3-nav-link`.
+  // Settings is destination 15, so it lives in the real "More destinations"
+  // disclosure. Open it before using the same `.r3-nav-link` contract as the
+  // first nine destinations; the drawer exposes the disclosure at narrow widths.
+  await page.locator('.r3-nav-more > summary').click();
   await page.locator('.r3-nav-link[href="/build/settings"]').click();
   await expect(page).toHaveURL(/\/build\/settings/);
   // The mark canvas persists across navigation (it's mounted at the shell level).
@@ -129,6 +132,9 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     // on a cold filesystem cache this can exceed the default expect timeout.
     // Warm the server-side snapshot through the same real API the page reads.
     await expect.poll(async () => { try { return (await request.get(`${origin}/api/build/project`, { timeout: 120_000 })).status(); } catch { return 0; } }, { timeout: 120_000, intervals: [1_000] }).toBe(200);
+    // The owned production server has a different origin than the suite's
+    // baseURL, so the seeded English preference must be repeated here.
+    await page.addInitScript(() => localStorage.setItem('knoux.sentinel.language', 'en'));
     await page.goto(`${origin}/build`);
     // On /build (R3 shell), environment facts are in the footer (.r3-footer__facts).
     await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
