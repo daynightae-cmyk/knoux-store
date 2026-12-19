@@ -72,7 +72,7 @@
   align-items: stretch;
   height: var(--cc-bar);
   border-bottom: 1px solid var(--cc-line);
-  background: linear-gradient(180deg, #0c0d0f 0%, var(--panel) 100%);
+  background: linear-gradient(180deg, var(--bg-0) 0%, var(--panel) 100%);
 }
 
 .commandIdent {
@@ -157,13 +157,13 @@
   align-items: start;
 }
 
-.navigationDialog { position: fixed; inset-block: 0; inset-inline: 0 auto; margin: 0; padding: 16px; width: min(360px, 92vw); height: 100dvh; max-height: 100dvh; border: 0; border-inline-end: 1px solid #514a5e; background: #121218; color: #eeeaf6; overflow-y: auto; z-index: 100; }
-.navigationDialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
-.closeNavigation { width: 100%; min-height: 48px; background: #292430; border: 1px solid #60566f; color: #eee; margin-bottom: 20px; cursor: pointer; }
+.navigationDialog { position: fixed; inset-block: 0; inset-inline: 0 auto; margin: 0; padding: 16px; width: min(360px, 92vw); height: 100dvh; max-height: 100dvh; border: 0; border-inline-end: 1px solid var(--text-3); background: var(--bg-1); color: var(--text-1); overflow-y: auto; z-index: 100; }
+.navigationDialog::backdrop { background: color-mix(in srgb, var(--bg-0) 73.33%, transparent); backdrop-filter: blur(5px); }
+.closeNavigation { width: 100%; min-height: 48px; background: var(--bg-2); border: 1px solid var(--text-3); color: var(--text-1); margin-bottom: 20px; cursor: pointer; }
 .commandIdent { max-width: 100%; }
 .commandIdentText { flex: 1; }
 .commandName, .commandSub { white-space: normal; overflow-wrap: anywhere; }
-.commandNavItem > svg { flex: none; color: #b2a6c6; }
+.commandNavItem > svg { flex: none; color: var(--text-2); }
 .commandNavItem > span:first-of-type { flex: 1; }
 
 .commandRail {
@@ -269,7 +269,7 @@
   color: var(--cc-ink-3);
   font: inherit;
   font-size: 14px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color 120ms linear, color 120ms linear;
 }
@@ -403,7 +403,7 @@
 .commandGrid2 > *,
 .commandGrid3 > *,
 .commandGrid4 > * {
-  border-right: 0;
+  border-inline-end: 0;
   border-bottom: 0;
   min-width: 0;
 }
@@ -438,7 +438,7 @@
   font-size: 0.4em;
   letter-spacing: 0.1em;
   color: var(--cc-ink-4);
-  margin-right: 0.5em;
+  margin-inline-end: 0.5em;
   vertical-align: 0.55em;
 }
 
@@ -464,7 +464,7 @@
 }
 
 .ccTable caption {
-  text-align: left;
+  text-align: start;
   font-family: var(--cc-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -480,7 +480,7 @@
   text-transform: uppercase;
   color: var(--cc-ink-4);
   font-weight: 400;
-  text-align: left;
+  text-align: start;
   padding: 8px 12px;
   border-bottom: 1px solid var(--cc-line);
   white-space: nowrap;
@@ -498,7 +498,7 @@
 }
 
 .ccTableNum {
-  text-align: right;
+  text-align: end;
   font-family: var(--cc-mono);
   font-size: 11.5px;
   white-space: nowrap;
@@ -621,7 +621,7 @@
   gap: 10px;
   padding: 10px 14px;
   border: 0;
-  border-left: 2px solid var(--cc-amber);
+  border-inline-start: 2px solid var(--cc-amber);
   background: color-mix(in srgb, var(--cc-amber) 5%, transparent);
   font-size: 11.5px;
   color: var(--cc-ink-3);
@@ -692,7 +692,7 @@
 
 .ccEmpty {
   padding: 22px 0;
-  text-align: left;
+  text-align: start;
   border: 0;
   display: flex;
   flex-direction: column;
@@ -802,22 +802,28 @@
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0;
-  color: #fff;
+  color: var(--text-1);
   text-transform: none;
 }
 
-.ccPlatformFacebook { background: #1877f2; }
-.ccPlatformInstagram { background: linear-gradient(135deg, #f9ce34 0%, #ee2a7b 50%, #6228d7 100%); }
-.ccPlatformMetaAds { background: #0084ff; }
-.ccPlatformGoogleAds { background: #4285f4; }
-.ccPlatformGoogleBusiness { background: #34a853; }
-.ccPlatformGa4 { background: #e8710a; }
-.ccPlatformSearchConsole { background: #1a73e8; }
-.ccPlatformYoutube { background: #ff0000; }
-.ccPlatformWhatsapp { background: #25d366; color: #06301a; }
-.ccPlatformTiktok { background: #000; border: 1px solid var(--cc-line-bright); }
-.ccPlatformLinkedin { background: #0a66c2; }
-.ccPlatformSnapchat { background: #fffc00; color: #000; }
+/* The initials sit on a solid brand/ok/err/muted chip, so the foreground is the
+   dark canvas token wherever the chip is mid-light: light text on these chips
+   measured 1.7–3.8:1 and failed the WCAG AA 4.5:1 the Command suite enforces
+   (axe flagged `.ccPlatformLinkedin` at 3.24:1 on /command/connections). Dark
+   ink on a coloured chip is already the established pattern here (Snapchat,
+   Whatsapp), so the mark keeps its platform colour and only the ink changes. */
+.ccPlatformFacebook { background: var(--brand); color: var(--bg-0); }
+.ccPlatformInstagram { background: linear-gradient(135deg, var(--gold) 0%, var(--err) 50%, var(--brand) 100%); }
+.ccPlatformMetaAds { background: var(--brand); color: var(--bg-0); }
+.ccPlatformGoogleAds { background: var(--brand); color: var(--bg-0); }
+.ccPlatformGoogleBusiness { background: var(--ok); color: var(--bg-0); }
+.ccPlatformGa4 { background: var(--err); color: var(--bg-0); }
+.ccPlatformSearchConsole { background: var(--brand); color: var(--bg-0); }
+.ccPlatformYoutube { background: var(--err); color: var(--bg-0); }
+.ccPlatformWhatsapp { background: var(--ok); color: var(--bg-2); }
+.ccPlatformTiktok { background: var(--bg-0); border: 1px solid var(--cc-line-bright); }
+.ccPlatformLinkedin { background: var(--text-3); color: var(--bg-0); }
+.ccPlatformSnapchat { background: var(--gold); color: var(--bg-0); }
 
 /* --------------------------------------------------------------- timeline */
 
@@ -880,7 +886,7 @@
   color: var(--cc-ink-3);
   font: inherit;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 }
 
 .ccDockHead:hover,
@@ -1062,14 +1068,14 @@
   text-transform: uppercase;
   color: var(--cc-ink-4);
   padding: 7px 8px;
-  border-right: 1px solid var(--cc-line-faint);
+  border-inline-end: 1px solid var(--cc-line-faint);
   border-bottom: 1px solid var(--cc-line);
 }
 
 .ccCalendarDay {
   min-height: 82px;
   padding: 6px 7px;
-  border-right: 1px solid var(--cc-line-faint);
+  border-inline-end: 1px solid var(--cc-line-faint);
   border-bottom: 1px solid var(--cc-line-faint);
   display: flex;
   flex-direction: column;
@@ -1095,8 +1101,8 @@
   font-size: 14px;
   line-height: 1.35;
   color: var(--cc-ink-3);
-  border-left: 2px solid var(--cc-line-bright);
-  padding-left: 5px;
+  border-inline-start: 2px solid var(--cc-line-bright);
+  padding-inline-start: 5px;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -1104,9 +1110,9 @@
   -webkit-box-orient: vertical;
 }
 
-.ccCalendarEntryApproval { border-left-color: var(--cc-amber); }
-.ccCalendarEntryScheduled { border-left-color: var(--cc-violet); }
-.ccCalendarEntryDraft { border-left-color: var(--cc-ink-4); }
+.ccCalendarEntryApproval { border-inline-start-color: var(--cc-amber); }
+.ccCalendarEntryScheduled { border-inline-start-color: var(--cc-violet); }
+.ccCalendarEntryDraft { border-inline-start-color: var(--cc-ink-4); }
 
 /* --------------------------------------------------------------- filters */
 
@@ -1196,7 +1202,7 @@
   .commandRail {
     position: static;
     height: auto;
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--cc-line);
   }
   .commandBody {
@@ -1215,7 +1221,7 @@
   }
   .commandStrip {
     width: 100%;
-    margin-left: 0;
+    margin-inline-start: 0;
     border-top: 1px solid var(--cc-line);
     overflow-x: auto;
   }
@@ -1233,8 +1239,8 @@
   .commandFilters,
   .ccDockBody,
   .ccDockHead {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-inline-start: 14px;
+    padding-inline-end: 14px;
   }
   .commandTitle {
     font-size: 18px;
@@ -1258,8 +1264,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .command {
-    background: #fff;
-    color: #000;
+    background: var(--text-1);
+    color: var(--bg-0);
     background-image: none;
   }
 }
@@ -1270,12 +1276,12 @@
 .commandFactValue{font-size:15px}
 .commandSection{padding-block:28px;border:0}
 .commandHead{padding-block:28px;border:0}
-.ccApproval{border:0;border-left:2px solid var(--cc-violet);background:linear-gradient(90deg,#b3a1c80d,transparent);padding:18px 22px}
+.ccApproval{border:0;border-inline-start:2px solid var(--cc-violet);background:linear-gradient(90deg,color-mix(in srgb, var(--text-2) 5.1%, transparent),transparent);padding:18px 22px}
 .ccApprovalRefusal,.ccFoot{font-size:13px;line-height:1.7}
 .commandNavItem{min-height:44px}
-.commandNavItem:focus-visible,.commandNavigationToggle:focus-visible{outline:2px solid #c7b4df;outline-offset:-4px}
+.commandNavItem:focus-visible,.commandNavigationToggle:focus-visible{outline:2px solid var(--text-2);outline-offset:-4px}
 @media(max-width:1024px){
- .commandNavigationToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:18px 20px;background:#16141a;color:var(--cc-ink);border:0;font-size:13px;text-align:left;min-height:54px}
+ .commandNavigationToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:18px 20px;background:var(--bg-1);color:var(--cc-ink);border:0;font-size:13px;text-align:start;min-height:54px}
  .commandNavigationToggle span{font-size:12px;color:var(--cc-ink-2)}
  .commandRailCollapsed{display:none}
  .commandTitle{font-size:36px}
@@ -1289,14 +1295,14 @@
 @media print{.commandNavigationToggle{display:none!important}}
 
 /* V4: connected records occupy open lanes; controls retain their boundaries. */
-.commandBar { background: #0c0d0fe8; backdrop-filter: blur(18px); }
-.commandRail { background: #0c0d0fb3; }
+.commandBar { background: color-mix(in srgb, var(--bg-0) 90.98%, transparent); backdrop-filter: blur(18px); }
+.commandRail { background: color-mix(in srgb, var(--bg-0) 70.2%, transparent); }
 .commandSub, .commandFactLabel, .commandRailLabel, .commandSwitchLabel,
 .commandNavCode, .commandEyebrow, .ccMetricLabel, .ccMetricMeta,
 .ccTable caption, .ccTable th, .ccTableNum, .ccPaneTitle,
 .ccState, .ccOriginLive, .ccDemoMark, .ccButtonSm,
 .ccCommunityWhere, .ccCommunityFacts, .ccTag { font-size: 12px; letter-spacing: .045em; }
-.command { --cc-ink-4: #a5a2af; }
+.command { --cc-ink-4: var(--text-2); }
 .ccPaneBody, .ccDemo { font-size: 14px; line-height: 1.7; }
 .ccStateDot { width: 6px; height: 6px; border-radius: 50%; }
 .ccCommunityTags { gap: 6px 16px; }
@@ -1323,38 +1329,38 @@
   .ccState { white-space: normal; overflow-wrap: anywhere; }
   .commandName { letter-spacing: .035em; }
 }
-@media print { .command { --cc-ink-4: #333; } .commandBar { backdrop-filter: none; } }
-@media(max-width:1080px){.commandRail{display:none}.commandNavigationToggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:16px 20px;background:#16141a;color:var(--cc-ink);border:0}}
+@media print { .command { --cc-ink-4: var(--bg-2); } .commandBar { backdrop-filter: none; } }
+@media(max-width:1080px){.commandRail{display:none}.commandNavigationToggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:16px 20px;background:var(--bg-1);color:var(--cc-ink);border:0}}
 
 .navigationDialog { padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); overscroll-behavior: contain; }
 
 .command[data-production] {
-  background: radial-gradient(ellipse at 70% 12%, #290e4c54, transparent 60%), #080516;
+  background: radial-gradient(ellipse at 70% 12%, color-mix(in srgb, var(--bg-2) 32.94%, transparent), transparent 60%), var(--bg-0);
 }
 .command[data-production] .commandBar {
   position: relative;
-  background: linear-gradient(100deg,#0c0621,#110921 62%,#16082c);
-  border-bottom-color: #c183ff56;
+  background: linear-gradient(100deg,var(--bg-1),var(--bg-1) 62%,var(--bg-2));
+  border-bottom-color: color-mix(in srgb, var(--brand) 33.73%, transparent);
 }
 .command[data-production] .commandBody { display: block; }
 .command[data-production] .commandNavigationToggle {
   display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 36px;
   margin: 8px clamp(16px, 2.2vw, 38px) 0; padding: 6px 10px;
-  border-radius: 9px; border: 1px solid #9e77da70; color: #f3ddff; background: #170c2d;
+  border-radius: 9px; border: 1px solid color-mix(in srgb, var(--text-3) 43.92%, transparent); color: var(--text-1); background: var(--bg-2);
 }
-.command[data-production] .commandNavigationToggle span { color: #cfb6f1; }
+.command[data-production] .commandNavigationToggle span { color: var(--text-2); }
 .command[data-production] .commandHead {
   position: relative; isolation: isolate; align-items: center; column-gap: 12px; row-gap: 7px;
   margin-top: -14px; padding: 15px clamp(16px, 2.2vw, 38px) 20px;
   border: 0; overflow: clip;
 }
 .command[data-production] .commandHead::before {
-  position: absolute; content: ''; z-index: -1; inset: 0 0 -100px 35%; pointer-events: none;
-  background: radial-gradient(ellipse at 83% 46%, #8737ef62, transparent 54%), url('/creative/build-v3-nebula.webp') center 81% / cover;
-  mask-image: linear-gradient(90deg,transparent 2%,#000 62%);
+  position: absolute; content: ''; z-index: -1; inset-block: 0 -100px; inset-inline: 0 35%; pointer-events: none;
+  background: radial-gradient(ellipse at 83% 46%, color-mix(in srgb, var(--brand) 38.43%, transparent), transparent 54%), url('/creative/build-v3-nebula.webp') center 81% / cover;
+  mask-image: linear-gradient(90deg,transparent 2%,var(--bg-0) 62%);
 }
-.command[data-production] .commandTitle { font-size: clamp(28px, 3.1vw, 50px); font-weight: 610; color: #f6edff; line-height: 1.06; }
-.command[data-production] .commandEyebrow { color: #dcc4f8; }
+.command[data-production] .commandTitle { font-size: clamp(28px, 3.1vw, 50px); font-weight: 610; color: var(--text-1); line-height: 1.06; }
+.command[data-production] .commandEyebrow { color: var(--text-2); }
 .command[data-production] .commandHeadActions { gap: 7px; }
 @media (max-width: 720px) {
   .command[data-production] .commandHead { margin-top: 0; padding-block: 12px; }

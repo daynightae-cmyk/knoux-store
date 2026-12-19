@@ -34,6 +34,7 @@ test('the gate resolves next through the shared same-origin resolver and falls b
   assert.match(page, /fallback: PROOF_LAB_ENTRY/);
   assert.match(page, /const PROOF_LAB_ENTRY = '\/build\/proof-lab'/);
   assert.match(page, /if \(data\.user\) redirect\(next\)/);
+  assert.match(page, /if \(!params\['sign-in'\]\) redirect\(PROOF_LAB_ENTRY\)/);
   assert.match(page, /getAuthCapabilities\(\)/);
   // The gate must not read the evaluation engine.
   assert.doesNotMatch(page, /proof-lab\/engine|getEngine/);
@@ -48,9 +49,16 @@ test('OAuth sign-in carries the requested destination into the callback', () => 
   assert.match(actions, /resolveRedirect\(read\(formData, 'next'\)/);
 });
 
-test('every Proof Lab page uses the verified-session guard with its own deep link', () => {
+test('the anonymous dashboard exposes sections without reading private engine data', () => {
+  const page = read('src/app/build/proof-lab/page.tsx');
+  assert.match(page, /getProofLabUser\(\)/);
+  assert.match(page, /if \(!user\) return <ProofLabDashboard data=\{ANONYMOUS_DASHBOARD\} authenticationRequired \/>/);
+  assert.match(page, /const data = await loadDashboardData\(\)/);
+  assert.ok(page.indexOf('if (!user)') < page.indexOf('loadDashboardData()'), 'the anonymous return must precede the engine read');
+});
+
+test('every privileged Proof Lab page uses the verified-session guard with its own deep link', () => {
   const pages = {
-    'src/app/build/proof-lab/page.tsx': "'/build/proof-lab'",
     'src/app/build/proof-lab/new/page.tsx': "'/build/proof-lab/new'",
     'src/app/build/proof-lab/runs/page.tsx': "'/build/proof-lab/runs'",
     'src/app/build/proof-lab/runs/[id]/page.tsx': '`/build/proof-lab/runs/${id}`',
@@ -118,10 +126,12 @@ test('the live dashboard endpoint is authenticated and exposes only a ledger fin
   assert.doesNotMatch(route, /KNOUX_PROOF_LAB_ENGINE_KEY|x-api-key/);
 });
 
-test('Proof Lab is the thirteenth destination and its sub-routes stay active', () => {
+test('Proof Lab is the fourteenth destination and its sub-routes stay active', () => {
   const shell = read('src/components/build/dev/DevWorkspaceShell.tsx');
-  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '13'/);
-  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '14'/);
+  // Connected 01–17 numbering (VISUAL_R4 §3): FAU took 11 after Providers 10,
+  // so Proof Lab is the fourteenth destination and Settings the fifteenth.
+  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '14'/);
+  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '15'/);
   assert.match(shell, /export function isDestinationActive/);
   assert.match(shell, /pathname\.startsWith\('\/build\/proof-lab\/'\)/);
   assert.match(shell, /isDestinationActive\(pathname, item\.href\)/);

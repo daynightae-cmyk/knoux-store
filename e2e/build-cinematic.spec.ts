@@ -25,13 +25,13 @@ for (const width of widths) {
       expect(response?.status()).toBe(200);
       await expect(page.locator('#main-content h1')).toHaveCount(1);
       if (route === '/build') {
-        // The workspace header is the reusable instrument bar (`.bo-head`): the
-        // identity, the mode slot and the measured facts band. It replaced the
-        // route-private `.dev-stage-head`, so the modes are asserted here rather
-        // than on the old element.
-        await expect(page.locator('.bo-head')).toBeVisible();
-        await expect(page.locator('.bo-head__strip')).toBeAttached();
-        await expect(page.getByRole('group', { name: 'Workspace view' })).toBeVisible();
+        // VISUAL_R3: /build is the fixed R3 shell. `.r3-header` is the single
+        // instrument bar (identity + surface tabs + real fact pills) and the
+        // "Build surfaces" navigation is the one source of the view switcher.
+        // The legacy `.bo-head` / `.bo-head__strip` / "Workspace view" group no
+        // longer exist on this route (probe-confirmed absent).
+        await expect(page.locator('.r3-header')).toBeVisible();
+        await expect(page.getByRole('navigation', { name: 'Build surfaces' })).toBeVisible();
       } else if (route === '/build/providers') {
         // The Providers stage fills the shell content area, so the shared crumb
         // is intentionally hidden via CSS on that route.
@@ -47,7 +47,10 @@ for (const width of widths) {
       } else {
         await expect(page.locator('.dev-crumb')).toBeVisible();
       }
-      await expect(page.locator(`.dev-nav-link[href="${route}"]`)).toHaveAttribute('aria-current', 'page');
+      // R3 /build renders its destination rail as `.r3-nav-link`; every other
+      // Build route keeps the legacy shell's `.dev-nav-link` rail.
+      const navLink = route === '/build' ? '.r3-nav-link' : '.dev-nav-link';
+      await expect(page.locator(`${navLink}[href="${route}"]`)).toHaveAttribute('aria-current', 'page');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
       expect(await page.locator('#main-content').evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
       if (info.project.name === 'desktop' && (route === '/build' || width === 1440 && ['/build/terminal', '/build/powershell', '/build/apps'].includes(route))) {
@@ -76,10 +79,13 @@ test('Composer compiles real categories and the registry remains interactive', a
 test('Refused access stays honest in the cinematic preview', async ({ page }) => {
   await page.goto('/build');
   await expect(page.locator('.dev-access-note')).toContainText('require an account');
-  await expect(page.locator('.dev-sidebar__facts')).toContainText('SIGN IN REQUIRED');
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
-  await expect(page.locator('.bo-blocked__title')).toContainText('NO ACTIVE RUNTIME');
-  await expect(page.locator('.dev-stage-surface iframe')).toHaveCount(0);
+  // VISUAL_R3: the refusal is surfaced in the shell footer, not the old sidebar
+  // facts band (`.dev-sidebar__facts` no longer exists on /build).
+  await expect(page.locator('.r3-footer')).toContainText('Access refused');
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
+  // The R3 studio states honestly that no runtime is bound and creates no iframe.
+  await expect(page.getByText('No runtime connected')).toBeVisible();
+  await expect(page.locator('iframe[title^="Live preview"]')).toHaveCount(0);
 });
 
 test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) => {
@@ -87,13 +93,16 @@ test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) 
   await page.goto('/build');
   const toggle = page.getByRole('button', { name: 'Open workspace navigation' });
   await toggle.click();
-  await expect(page.getByRole('dialog', { name: 'KNOuX DEV workspace' })).toBeVisible();
+  // VISUAL_R3: the mobile drawer is the R3 sidebar, promoted to a dialog while
+  // open (role/aria-modal are set only when navOpen, so the desktop rail is
+  // unaffected). It traps focus, closes on Escape and returns focus to the toggle.
+  await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
   await page.keyboard.press('Shift+Tab');
-  expect(await page.evaluate(() => !!document.activeElement?.closest('#dev-sidebar'))).toBe(true);
+  expect(await page.evaluate(() => !!document.activeElement?.closest('#r3-sidebar'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   await toggle.click();
-  await page.locator('.dev-nav-link[href="/build/apps"]').click();
+  await page.locator('.r3-nav-link[href="/build/apps"]').click();
   await expect(page).toHaveURL(/\/build\/apps/);
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
@@ -119,7 +128,9 @@ test('Build shell and composer pass automated accessibility at desktop and mobil
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/build');
     await expect(page.locator('.dev-access-note')).toBeVisible();
-    const result = await new AxeBuilder({ page }).include('.dev-cinematic').analyze();
+    // VISUAL_R3: /build is the fixed R3 shell (`.r3-shell`); the legacy
+    // `.dev-cinematic` wrapper no longer exists on this route (probe-confirmed).
+    const result = await new AxeBuilder({ page }).include('.r3-shell').analyze();
     expect(result.violations).toEqual([]);
   }
 });

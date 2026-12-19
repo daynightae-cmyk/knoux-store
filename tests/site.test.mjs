@@ -146,12 +146,12 @@ test('production routes, deep links, sitemap and honest contact delivery', async
 
   // The identity must be crawlable in the DOM, not only inside WebGL.
   assert.match(home, /<h1[^>]*>KNOuX/);
-  assert.match(home, /ENGINEERING DIGITAL SYSTEMS/);
+  assert.match(home, /هندسة الأنظمة الرقمية/);
   assert.match(home, /application\/ld\+json/);
   assert.match(home, /rel="canonical"/);
 
   // Divisions must be discoverable from the homepage in crawlable markup.
-  for (const division of ['Software', 'WordPress', 'Web', 'Growth', 'Creative', 'Solutions']) {
+  for (const division of ['البرمجيات', 'ووردپرس', 'الويب', 'النمو', 'الإبداع', 'الحلول']) {
     assert.ok(home.includes(division), `homepage must expose the ${division} division in the DOM`);
   }
   for (const product of ['KNOUX ONE', 'KNOuX Forge', 'KNOuX Repair', 'KNOuX SmartOrganizer', 'KNOuX REC']) {
@@ -160,14 +160,17 @@ test('production routes, deep links, sitemap and honest contact delivery', async
 
   // Command interface affordance must be reachable without a pointer, and its
   // accessible name must include the visible label (label-in-name).
-  assert.match(home, /class="header-search"[\s\S]{0,400}?visually-hidden">Open search</, 'a labelled search control must exist in the header');
+  assert.match(home, /class="header-search"[\s\S]{0,400}?visually-hidden">فتح البحث</, 'a labelled search control must exist in the header');
 
   // Navigation toggles keep an aria-label that leads with the visible wording:
   // reachability probes look for the attribute, and the label-in-name rule
   // requires the visible word inside the name.
-  assert.match(home, /class="mobile-toggle"[\s\S]{0,300}?aria-label="MENU — Open navigation"/, 'the mobile navigation toggle must keep a labelled control');
+  assert.match(home, /class="mobile-toggle"[\s\S]{0,300}?aria-label="القائمة — فتح القائمة"/, 'the mobile navigation toggle must keep a labelled control');
   const build = await (await fetch(origin + '/build')).text();
-  assert.match(build, /dev-menu-button[\s\S]{0,300}?aria-label="MENU — Open workspace navigation"/, 'the workspace navigation toggle must keep a labelled control');
+  // R3 shell: the workspace toggle is `r3-menu` (the legacy dev-menu-button
+  // stays on the other Build routes). Either control must keep a
+  // label-in-name aria-label that leads with the visible MENU wording.
+  assert.match(build, /(?:dev-menu-button|r3-menu)[\s\S]{0,300}?aria-label="MENU — فتح تنقل مساحة العمل"/, 'the workspace navigation toggle must keep a labelled control');
 
   // Signal-rail links are inside a horizontally scrolling rail. Their hidden
   // label spans must be positioned against the link itself, otherwise the

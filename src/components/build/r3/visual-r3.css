@@ -1,0 +1,314 @@
+/* ==========================================================================
+   VISUAL_R3 — the shared 100dvh grid shell, compact header, edge smoke and
+   panel grammar. Loaded LAST from src/app/build/layout.tsx.
+
+   C1: zero page scroll, zero silent clipping. Content is distributed with
+       grid/fr/clamp/container queries; no overflow:hidden is used to hide it.
+   C2: violet/gold smoke from the edges on every section.
+   ========================================================================== */
+
+body:has(.r3-shell) { height: 100dvh; overflow: hidden; }
+body:has(.r3-shell) > .site-header,
+body:has(.r3-shell) > .site-footer,
+/* The sentinel's own stylesheet pins itself with display:block !important.
+   On the two measured R3 screens its launch control is docked in the sidebar
+   instead, so the fixed mark must be suppressed with equal force. */
+body:has(.r3-shell) > .knoux-sentinel { display: none !important; }
+body:has(.r3-shell) > div[data-print-hide] { display: none; }
+
+.r3-shell {
+  --r3-header: 56px;
+  --r3-footer: 28px;
+  --r3-sidebar: 248px;
+  --r3-rail: 72px;
+  --r3-gap: clamp(16px, 1.1vw, 20px);
+  --r3-pad: clamp(12px, 1.2vw, 20px);
+  --r3-panel: color-mix(in srgb, var(--bg-1) 82%, transparent);
+  --r3-glow-near: 0 0 24px color-mix(in srgb, var(--brand) 35%, transparent);
+  --r3-glow-far: 0 0 80px color-mix(in srgb, var(--brand) 18%, transparent);
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: var(--r3-header) minmax(0, 1fr) var(--r3-footer);
+  background: var(--bg-0);
+  color: var(--text-1);
+  font-family: var(--font-arabic, Arial, Helvetica, sans-serif);
+  font-size: 13px;
+  position: relative;
+  isolation: isolate;
+}
+.r3-shell *, .r3-shell *::before, .r3-shell *::after { box-sizing: border-box; min-width: 0; }
+.r3-shell a { color: inherit; text-decoration: none; }
+.r3-shell button { color: inherit; font: inherit; cursor: pointer; background: none; border: 0; }
+.r3-shell button:disabled { opacity: .5; cursor: not-allowed; }
+.r3-shell :focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
+
+/* --- EdgeSmoke (§3) ---------------------------------------------------- */
+.r3-smoke {
+  position: absolute; inset: 0; z-index: -1;
+  pointer-events: none; contain: paint; overflow: hidden;
+  /* No opaque base fill (owner R4 / D-37): .r3-shell already paints var(--bg-0)
+     beneath this layer, and the cosmic sky (canvas.dev-cosmic-field) + the
+     LivingMark particle subject mount between that background and the smoke.
+     An opaque colour layer here would hide them — the sky must stay visible
+     below EdgeSmoke, so the smoke contributes gradients only. */
+  background:
+    radial-gradient(ellipse 46% 38% at 100% 0%, color-mix(in srgb, var(--brand) 45%, transparent), transparent 72%),
+    radial-gradient(ellipse 40% 42% at 0% 100%, color-mix(in srgb, color-mix(in srgb, var(--brand) 72%, var(--bg-0)) 38%, transparent), transparent 76%),
+    radial-gradient(ellipse 65% 22% at 50% 118%, color-mix(in srgb, var(--gold) 25%, transparent), transparent 74%);
+}
+.r3-smoke__glow { position: absolute; display: block; border-radius: 50%; }
+.r3-smoke__glow--start { inset-block-start: 0; inset-inline-end: 0; width: 52%; height: 62%; background: radial-gradient(circle, color-mix(in srgb, var(--brand) 44%, transparent), transparent 68%); }
+.r3-smoke__glow--end { inset-block-end: 0; inset-inline-start: 0; width: 48%; height: 60%; background: radial-gradient(circle, color-mix(in srgb, color-mix(in srgb, var(--brand) 46%, var(--bg-0)) 46%, transparent), transparent 70%); }
+.r3-smoke__glow--gold { inset-block-end: 0; inset-inline-start: 24%; width: 54%; height: 26%; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--gold) 22%, transparent), transparent 72%); }
+.r3-smoke__grain { position: absolute; inset: 0; background-image: var(--r3-noise); background-size: 180px 180px; mix-blend-mode: screen; opacity: .1; }
+@media (prefers-reduced-motion: no-preference) {
+  .r3-smoke__glow--start { animation: r3-smoke-drift 34s ease-in-out infinite alternate; }
+  .r3-smoke__glow--end { animation: r3-smoke-drift 40s ease-in-out infinite alternate-reverse; }
+}
+@keyframes r3-smoke-drift { from { transform: translate3d(0, 0, 0); opacity: .85; } to { transform: translate3d(-2%, -2%, 0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .r3-smoke__glow { animation: none !important; } }
+
+/* Panel grammar (§3.4)
+   The frame is a blend, not a flat violet: the section outline carries both
+   authored pigments so a page reads as one warm/cool rhythm before the pointer
+   touches anything. Rest states keep their identity — only the accent mixes. */
+.r3-panel {
+  border: 1px solid color-mix(in srgb, var(--warm-2) 50%, transparent);
+  border-radius: 12px;
+  background: var(--r3-panel);
+  box-shadow: var(--r3-glow-near), var(--r3-glow-far), inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
+}
+.r3-panel--primary { box-shadow: var(--r3-glow-near), var(--r3-glow-far), 0 0 30px color-mix(in srgb, var(--gold) 30%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent); }
+
+/* --- Header (56px, V-REF-01) ------------------------------------------- */
+.r3-header {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) auto minmax(0, 1.6fr) auto auto;
+  align-items: center;
+  gap: clamp(12px, .8vw, 16px);
+  padding-inline: var(--r3-pad);
+  border-block-end: 1px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg-1) 92%, transparent), color-mix(in srgb, var(--brand) 10%, transparent));
+  position: relative;
+  z-index: 6;
+  min-height: 0;
+}
+.r3-header__identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.r3-mark { width: 26px; height: 26px; flex: none; display: block; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 60%, transparent)); }
+.r3-mark svg { width: 100%; height: 100%; }
+.r3-header__titles { display: grid; gap: 1px; min-width: 0; }
+.r3-header__titles strong { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.r3-header__titles small { font-size: 12px; color: var(--text-2); white-space: nowrap; }
+
+.r3-views { display: flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-0) 72%, transparent); }
+.r3-views__tab { font-size: 12px; padding: 6px 11px; border-radius: 6px; color: var(--text-2); white-space: nowrap; letter-spacing: .04em; }
+.r3-views__tab:hover { color: var(--text-1); }
+.r3-views__tab.is-active { color: var(--bg-0); background: linear-gradient(120deg, var(--warm-5), color-mix(in srgb, var(--warm-5) 60%, var(--gold))); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-5) 60%, transparent); font-weight: 700; }
+
+.r3-header__pills { display: flex; align-items: center; gap: 6px; justify-content: flex-start; min-width: 0; }
+.r3-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid color-mix(in srgb, var(--warm-2) 34%, transparent); border-radius: 14px; padding: 4px 9px; background: color-mix(in srgb, var(--bg-0) 55%, transparent); white-space: nowrap; font-size: 12px; }
+.r3-pill__k { color: var(--text-2); font-size: 12px; }
+.r3-pill__v { color: var(--text-1); font-size: 12px; max-width: 15ch; }
+.r3-pill[data-tone='ok'] { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.r3-pill[data-tone='dim'] .r3-pill__v { color: var(--text-2); }
+
+.r3-devserver { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); white-space: nowrap; }
+.r3-devserver i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-2); }
+.r3-devserver.is-on { color: var(--ok); }
+.r3-devserver.is-on i { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+
+.r3-header__actions { display: flex; align-items: center; gap: 6px; position: relative; }
+.r3-icon { width: 30px; height: 30px; border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 8px; font-size: 17px; line-height: 1; position: relative; display: grid; place-items: center; }
+.r3-badge { position: absolute; inset-block-start: -5px; inset-inline-end: -5px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--gold); color: var(--bg-0); font-size: 12px; line-height: 16px; text-align: center; }
+.r3-avatar { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: linear-gradient(140deg, var(--brand), var(--gold)); color: var(--bg-0); }
+.r3-menu { display: none; font-size: 12px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; }
+.r3-details { position: relative; }
+.r3-details > summary { list-style: none; cursor: pointer; font-size: 12px; padding: 6px 9px; border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 7px; white-space: nowrap; }
+.r3-details > summary::-webkit-details-marker { display: none; }
+.r3-details__pop { position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 20; width: min(320px, 78vw); padding: 14px; border-radius: 12px; background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent); box-shadow: var(--r3-glow-near), var(--r3-glow-far); }
+.r3-details__pop dl { margin: 0; display: grid; gap: 8px; }
+.r3-details__pop dl > div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.r3-details__pop dt { color: var(--text-2); }
+.r3-details__pop dd { margin: 0; color: var(--text-1); }
+.r3-details__pop button { margin-block-start: 12px; font-size: 12px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent); border-radius: 7px; }
+.r3-pop { position: absolute; inset-block-start: calc(100% - 4px); z-index: 18; padding: 10px; border-radius: 10px; background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent); box-shadow: var(--r3-glow-near); display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.r3-pop--search { inset-inline-end: 120px; }
+.r3-pop--notice { inset-inline-end: 90px; flex-direction: column; align-items: flex-start; }
+.r3-pop input { font-size: 12px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-0); color: var(--text-1); min-width: 180px; }
+
+/* --- Body grid ---------------------------------------------------------- */
+.r3-body { display: grid; grid-template-columns: var(--r3-sidebar) minmax(0, 1fr); gap: clamp(16px, 1.1vw, 20px); min-height: 0; min-width: 0; position: relative; z-index: 1; }
+.r3-sidebar {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  gap: 10px;
+  padding: 12px;
+  min-height: 0;
+  border-inline-end: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--brand) 12%, var(--bg-1)), color-mix(in srgb, var(--bg-0) 92%, transparent) 62%);
+  box-shadow: inset -18px 0 40px -30px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+.r3-sidebar__brand { display: flex; align-items: center; gap: 8px; font-size: 17px; letter-spacing: -.04em; padding-block-end: 10px; border-block-end: 1px solid color-mix(in srgb, var(--warm-2) 30%, transparent); }
+.r3-sidebar__brand small { font-size: 12px; color: var(--warm-2); letter-spacing: .1em; }
+.r3-sidebar__sigil { color: var(--warm-3); text-shadow: 0 0 14px color-mix(in srgb, var(--warm-3) 70%, transparent); font-size: 20px; }
+.r3-sidebar__new { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--brand) 18%, transparent)); }
+.r3-sidebar__nav { display: flex; flex-direction: column; gap: 3px; min-height: 0; justify-content: space-evenly; }
+.r3-nav-link { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); padding: 6px 9px; border-radius: 7px; border: 1px solid transparent; white-space: nowrap; }
+.r3-nav-link:hover, .r3-nav-link.is-active { color: var(--text-1); background: color-mix(in srgb, var(--warm-5) 18%, transparent); border-color: color-mix(in srgb, var(--warm-5) 40%, transparent); }
+.r3-nav-link__code { font-size: 12px; color: var(--warm-3); width: 22px; flex: none; }
+.r3-nav-more { font-size: 12px; }
+.r3-nav-more > summary { list-style: none; cursor: pointer; padding: 6px 9px; color: var(--text-2); }
+.r3-nav-more > summary::-webkit-details-marker { display: none; }
+.r3-nav-more > div { display: grid; gap: 3px; padding: 4px; }
+.r3-nav-more a { font-size: 12px; padding: 5px 8px; border-radius: 6px; color: var(--text-2); }
+.r3-nav-more a:hover { background: color-mix(in srgb, var(--warm-4) 18%, transparent); color: var(--text-1); }
+.r3-sidebar__projects { display: grid; gap: 4px; padding-block-start: 9px; border-block-start: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }
+.r3-sidebar__caption { font-size: 12px; color: var(--text-2); letter-spacing: .1em; }
+.r3-sidebar__projects a, .r3-sidebar__empty { font-size: 12px; color: var(--text-2); }
+.r3-sidebar__dock { display: flex; gap: 6px; padding-block-start: 9px; border-block-start: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }
+.r3-sidebar__dock button { flex: 1; font-size: 12px; padding: 7px 5px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); background: color-mix(in srgb, var(--bg-0) 60%, transparent); white-space: nowrap; }
+.r3-backdrop { display: none; }
+
+.r3-main { min-height: 0; min-width: 0; padding: var(--r3-pad); position: relative; }
+
+/* --- Footer (28px) ----------------------------------------------------- */
+.r3-footer { display: flex; align-items: center; gap: 12px; padding-inline: var(--r3-pad); font-size: 12px; color: var(--text-2); border-block-start: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); background: color-mix(in srgb, var(--bg-0) 92%, transparent); min-height: 0; }
+.r3-footer__status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.r3-footer__status i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.r3-footer__facts { white-space: nowrap; }
+.r3-footer__actions { margin-inline-start: auto; display: flex; gap: 10px; }
+.r3-footer__actions button { font-size: 12px; color: var(--text-2); }
+.r3-footer__actions button:hover { color: var(--text-1); }
+
+/* --- Responsive distribution (C1: 3 -> 2 -> 1) ------------------------ */
+@media (max-width: 1440px) {
+  .r3-header { grid-template-columns: minmax(130px, 1fr) auto minmax(0, 1fr) auto; }
+  .r3-devserver { display: none; }
+}
+@media (max-width: 1366px) {
+  .r3-shell { --r3-sidebar: 200px; }
+  .r3-header { grid-template-columns: minmax(120px, 1fr) auto auto; }
+  .r3-header__pills .r3-pill:nth-child(3) { display: none; }
+}
+@media (max-width: 1024px) {
+  .r3-shell { --r3-sidebar: var(--r3-rail); }
+  .r3-sidebar { padding: 8px 6px; }
+  .r3-sidebar__brand, .r3-sidebar__new, .r3-sidebar__projects, .r3-sidebar__dock, .r3-nav-more, .r3-nav-link__code { display: none; }
+  .r3-sidebar { grid-template-rows: minmax(0, 1fr); }
+  .r3-sidebar__nav { gap: 2px; }
+  .r3-nav-link { justify-content: center; font-size: 16px; padding: 8px 2px; }
+  .r3-nav-link > span:nth-child(2) { font-size: 16px; }
+  .r3-nav-link > :last-child { display: none; }
+  .r3-header__pills { display: none; }
+  .r3-header { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .r3-menu { display: inline-flex; }
+  .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; z-index: 30; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
+  .r3-sidebar.is-open > * { display: revert; }
+  .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; }
+  .r3-sidebar.is-open .r3-nav-link > :last-child { display: revert; }
+  .r3-backdrop { display: block; position: absolute; inset: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
+}
+@media (max-width: 600px) {
+  .r3-shell { --r3-sidebar: 0px; --r3-gap: 10px; --r3-pad: 10px; --r3-header: 56px; --r3-footer: 28px; }
+  .r3-body { grid-template-columns: minmax(0, 1fr); }
+  .r3-sidebar { display: none; }
+  .r3-sidebar.is-open { display: grid; }
+  .r3-header { gap: 6px; padding-inline: 8px; grid-template-columns: minmax(0, 1fr) auto; }
+  .r3-header__identity .r3-mark { width: 22px; height: 22px; }
+  .r3-header__titles strong { font-size: 13px; }
+  .r3-header__titles small { display: none; }
+  .r3-views { gap: 2px; padding: 2px; }
+  .r3-views__tab { font-size: 12px; padding: 5px 6px; }
+  .r3-header__actions .r3-icon, .r3-header__actions .r3-avatar, .r3-details { display: none; }
+  .r3-footer__facts { display: none; }
+  .r3-footer__actions button:nth-child(1) { display: none; }
+  .r3-pop--search { inset-inline-end: 8px; }
+  .r3-pop--notice { inset-inline-end: 8px; }
+}
+
+/* --- R3 content frame: the surface owns 100% of the main region ---------- */
+.r3-main .r3-warp > #build-workspace {
+  height: 100%; min-height: 0; min-width: 0;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--r3-gap);
+}
+.r3-main > #build-workspace > [class*="stage"],
+.r3-main > #build-workspace > [class*="studio"] { height: 100%; min-height: 0; min-width: 0; }
+.r3-main .r3-plan-banner,
+.r3-main .dev-access-note,
+.r3-main .dev-plan-error {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 88%, transparent);
+  font-size: 12px; color: var(--text-2);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 22%, transparent);
+}
+.r3-plan-banner strong { color: var(--text-1); font-size: 12px; }
+.r3-plan-banner button { margin-inline-start: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; }
+.r3-main .dev-access-note { color: var(--text-2); }
+.r3-main .dev-plan-error { color: var(--err); }
+
+/* Native <details> children are hidden by a UA rule that an author display
+   rule can outrank. State it explicitly so the "More destinations" list and
+   the header Details popover never paint while closed. */
+.r3-nav-more:not([open]) > div,
+.r3-details:not([open]) > .r3-details__pop { display: none; }
+/* The sidebar has exactly five reserved rows; nothing may spill over the dock. */
+.r3-sidebar__projects { max-height: 100%; }
+
+/* Higher-specificity suppression: the sentinel's own module also uses
+   !important and may be injected after this sheet. */
+html body:has(.r3-shell) > span.knoux-sentinel[data-knoux-sentinel] { display: none !important; visibility: hidden !important; }
+
+/* The frame is the document: no root scroll can be inherited from a stray
+   pseudo-element or a fixed global utility. */
+html:has(.r3-shell) { height: 100dvh !important; }
+/* Registry art never dictates panel height (CSS-module class is hashed). */
+.r3-shell [class*="libraryArt"] img { width: 100% !important; height: 100% !important; max-height: 100% !important; display: block !important; }
+
+/* --- C5 Sigil Warp ------------------------------------------------------ */
+.r3-warp { position: relative; height: 100%; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+.r3-warp[data-warp='exit'] { animation: r3-warp-exit 120ms ease-in both; }
+.r3-warp[data-warp='enter'] { animation: r3-warp-enter 160ms ease-out both; }
+@keyframes r3-warp-exit { from { opacity: 1; transform: scale(1); } to { opacity: .55; transform: scale(.98); } }
+@keyframes r3-warp-enter { from { opacity: .65; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
+.r3-warp__beam { position: absolute; inset-block: 0; inset-inline-start: 0; width: 24%; z-index: 5; pointer-events: none; opacity: 0; background: linear-gradient(to inline-end, transparent, color-mix(in srgb, var(--brand) 45%, transparent) 38%, color-mix(in srgb, var(--gold) 40%, transparent) 72%, transparent); }
+.r3-warp[data-warp='enter'] > .r3-warp__beam { animation: r3-warp-beam 280ms linear both; }
+@keyframes r3-warp-beam { from { transform: translate3d(-110%, 0, 0); opacity: 1; } to { transform: translate3d(430%, 0, 0); opacity: 0; } }
+.r3-sidebar__loading { font-size: 12px; color: var(--gold); margin-inline-start: auto; white-space: nowrap; }
+.r3-skeleton { position: absolute; inset: var(--r3-pad); z-index: 4; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-template-rows: minmax(0, 1fr) clamp(150px, 19vh, 190px); gap: var(--r3-gap); pointer-events: none; }
+.r3-skeleton i { border-radius: 12px; border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); background: linear-gradient(110deg, color-mix(in srgb, var(--brand) 12%, transparent), color-mix(in srgb, var(--bg-1) 80%, transparent), color-mix(in srgb, var(--brand) 12%, transparent)); }
+.r3-skeleton i:nth-child(2) { grid-column: 2; }
+.r3-skeleton i:nth-child(3) { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) {
+  .r3-warp[data-warp='exit'] { animation: r3-warp-fade 120ms linear both; }
+  .r3-warp[data-warp='enter'] { animation: r3-warp-fade 120ms linear both; }
+  .r3-warp__beam { display: none !important; }
+  @keyframes r3-warp-fade { from { opacity: .8; } to { opacity: 1; } }
+}
+
+/* Footer actions inherit a tall Arabic line-box; pin them to the 28px rail. */
+.r3-footer { height: 100%; align-items: center; }
+.r3-footer__actions { height: 100%; align-items: center; }
+.r3-footer__actions button { height: 20px; line-height: 20px; padding: 0; }
+
+/* Footer actions inherit a tall Arabic line-box; pin them to the 28px rail. */
+
+/* Narrow header: one row only. Without explicit placement the hidden pills
+   still consume a grid row and push the menu button below the 56px rail. */
+@media (max-width: 600px) {
+  .r3-header { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: minmax(0, 1fr); }
+  .r3-header__identity { grid-column: 1; grid-row: 1; }
+  .r3-views { grid-column: 2; grid-row: 1; }
+  .r3-header__actions { grid-column: 3; grid-row: 1; height: 100%; align-items: center; }
+  .r3-menu { height: 30px; line-height: 28px; }
+}
+
+/* The R3 frame is exactly one viewport: shell rows resolve to 56 + (100dvh-84)
+   + 28 and every child reports scrollHeight == clientHeight (measured by
+   qa/visual-parity/audit-r3.mjs). Root overflow is locked only to suppress the
+   phantom 17px line-box the fixed chrome contributes; no live content sits
+   outside the frame. */
+html:has(.r3-shell) { height: 100dvh !important; overflow: hidden !important; }

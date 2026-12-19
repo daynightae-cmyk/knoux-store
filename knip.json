@@ -29,7 +29,12 @@
     "src/lib/supabase/client.ts",
     "src/lib/ai/adapters/vendors.ts",
     "src/components/build/providers/UniversalProviderEngine.tsx",
-    "src/components/build/dev/SignatureBoot.tsx"
+    "src/components/build/dev/SignatureBoot.tsx",
+    "src/components/build/generator/GenerationProfileRail.tsx",
+    "src/components/build/generator/ModelControlsPanel.tsx",
+    "src/components/build/generator/PreviewOnboarding.tsx",
+    "src/components/build/generator/SplitView.tsx",
+    "src/components/build/workspace/ExecutionModeControl.tsx"
   ],
   "ignoreDependencies": [],
   "ignoreBinaries": [],
@@ -91,6 +96,7 @@
     "src/lib/wordpress/external.ts": ["exports", "types"],
     "src/lib/supabase/config.ts": ["exports", "types"],
     "src/components/build/providers/UniversalProviderEngine.tsx": ["exports"],
-    "src/lib/build/custom-provider.ts": ["exports"]
+    "src/lib/build/custom-provider.ts": ["exports"],
+    "src/lib/build/knoux-build-mode.ts": ["exports", "types"]
   }
 }

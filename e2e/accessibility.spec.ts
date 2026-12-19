@@ -167,7 +167,11 @@ test.describe('keyboard', () => {
       const element = document.activeElement as HTMLElement | null;
       return element ? (element.textContent || '').trim() : '';
     });
-    expect(first.toLowerCase(), 'the skip link must be the first stop').toContain('skip');
+    // The document is Arabic-first, so the skip link reads «انتقل إلى
+    // المحتوى»; the English «Skip to content» stays valid for a switched
+    // session. The contract is "a skip link is first", not one language —
+    // the Enter→#main-content assertion below proves it is the real one.
+    expect(first.toLowerCase(), 'the skip link must be the first stop').toMatch(/skip|انتقل/);
 
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#main-content$/);

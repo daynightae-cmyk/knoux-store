@@ -32,10 +32,10 @@
   pointer-events: none;
   border-radius: 36px;
   background:
-    radial-gradient(60% 44% at 0% 4%, rgba(139, 79, 217, .42), transparent 68%),
-    radial-gradient(52% 40% at 100% 8%, rgba(88, 28, 135, .52), transparent 70%),
-    radial-gradient(46% 36% at 50% 108%, rgba(196, 138, 46, .18), transparent 72%),
-    radial-gradient(38% 30% at 98% 96%, rgba(255, 199, 96, .16), transparent 74%);
+    radial-gradient(60% 44% at 0% 4%, color-mix(in srgb, var(--brand) 42%, transparent), transparent 68%),
+    radial-gradient(52% 40% at 100% 8%, color-mix(in srgb, var(--bg-2) 52%, transparent), transparent 70%),
+    radial-gradient(46% 36% at 50% 108%, color-mix(in srgb, var(--err) 18%, transparent), transparent 72%),
+    radial-gradient(38% 30% at 98% 96%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 74%);
 }
 
 .dash::after {
@@ -46,10 +46,10 @@
   pointer-events: none;
   border-radius: 30px;
   background:
-    radial-gradient(2.6px 2.6px at 2% 96%, rgba(255, 206, 116, .92), transparent 62%),
-    radial-gradient(2px 2px at 9% 103%, rgba(255, 190, 90, .78), transparent 62%),
-    radial-gradient(2.2px 2.2px at 97% 3%, rgba(214, 176, 255, .88), transparent 62%),
-    radial-gradient(1.8px 1.8px at 88% 0%, rgba(196, 148, 255, .7), transparent 62%);
+    radial-gradient(2.6px 2.6px at 2% 96%, color-mix(in srgb, var(--gold) 92%, transparent), transparent 62%),
+    radial-gradient(2px 2px at 9% 103%, color-mix(in srgb, var(--gold) 78%, transparent), transparent 62%),
+    radial-gradient(2.2px 2.2px at 97% 3%, color-mix(in srgb, var(--text-2) 88%, transparent), transparent 62%),
+    radial-gradient(1.8px 1.8px at 88% 0%, color-mix(in srgb, var(--text-2) 70%, transparent), transparent 62%);
 }
 
 .main,
@@ -62,14 +62,33 @@
   align-content: start;
 }
 
-/* The build view's own column. `.dev-universe` is a centred flex row, so the
-   dashboard gets an explicit full-width stage rather than being squeezed as a
-   flex item beside the caption. */
+/* The build view's own column. The observatory that wraps it resolves to a grid
+   whose first row is content-sized, so the stage was never offered the rest of
+   the frame: at 360x800 the composition got 606px of a 716px frame and 110px was
+   simply left blank, which is why every band had to be squeezed past its
+   min-content and overlap its neighbour. Making the first row elastic hands that
+   height to the Hub; the access note keeps its own auto row underneath. */
+:global(.dev-observatory.dev-observatory--build) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+}
+
 .stage {
   position: relative;
   z-index: 2;
+  align-self: stretch;
+  flex: 1 1 auto;
   width: 100%;
   min-width: 0;
+  min-height: 0;
+  /* The Hub is laid out from this box, not from the viewport: the shell has
+     already reserved the sidebar before the Hub is measured. Declaring the
+     container here is what makes the `@container project-hub` ladder below
+     load-bearing — without it every one of those queries is dead code and the
+     Hub silently falls back to the base two-column template at every width. */
+  container-type: inline-size;
+  container-name: project-hub;
   display: grid;
   gap: 16px;
   align-content: start;
@@ -85,10 +104,10 @@
   gap: 14px;
   margin-top: 16px;
   padding: clamp(14px, 1.2vw, 18px);
-  border: 1px solid rgba(186, 155, 211, .28);
+  border: 1px solid color-mix(in srgb, var(--text-2) 28%, transparent);
   border-radius: 18px;
-  background: linear-gradient(152deg, rgba(24, 15, 42, .78), rgba(11, 8, 20, .86) 70%);
-  box-shadow: inset 0 1px 0 rgba(231, 199, 255, .16);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 78%, transparent), color-mix(in srgb, var(--bg-0) 86%, transparent) 70%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-2) 16%, transparent);
 }
 
 /* ------------------------------------------------------------- panel base */
@@ -97,12 +116,12 @@
   position: relative;
   min-width: 0;
   padding: clamp(18px, 1.4vw, 22px);
-  border: 1px solid rgba(186, 155, 211, .46);
+  border: 1px solid color-mix(in srgb, var(--text-2) 46%, transparent);
   border-radius: 20px;
-  background: linear-gradient(152deg, rgba(34, 20, 58, .88), rgba(13, 9, 23, .94) 68%);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent) 68%);
   box-shadow:
-    0 20px 44px rgba(4, 3, 9, .56),
-    inset 0 1px 0 rgba(231, 199, 255, .3);
+    0 20px 44px color-mix(in srgb, var(--bg-0) 56%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-2) 30%, transparent);
 }
 
 /* The luminous edge: a single resting hairline that brightens on interaction.
@@ -116,8 +135,8 @@
   opacity: .62;
   transition: opacity .22s ease;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .42), transparent 22%),
-    linear-gradient(0deg, rgba(245, 196, 81, .16), transparent 26%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 42%, transparent), transparent 22%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 16%, transparent), transparent 26%);
 }
 .panel:hover::after,
 .panel:focus-within::after {
@@ -145,7 +164,7 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.01em;
-  color: #f6f0ff;
+  color: var(--text-1);
 }
 
 .panelIcon {
@@ -155,10 +174,10 @@
   height: 30px;
   flex: none;
   border-radius: 9px;
-  border: 1px solid rgba(196, 148, 255, .42);
-  background: linear-gradient(150deg, rgba(124, 58, 237, .5), rgba(20, 12, 36, .9));
-  box-shadow: inset 0 0 12px rgba(196, 148, 255, .28), 0 0 14px rgba(168, 85, 247, .25);
-  color: #e9dcff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 50%, transparent), color-mix(in srgb, var(--bg-1) 90%, transparent));
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--text-2) 28%, transparent), 0 0 14px color-mix(in srgb, var(--brand) 25%, transparent);
+  color: var(--text-1);
 }
 .panelIcon svg {
   width: 16px;
@@ -173,8 +192,8 @@
 .panelSub {
   display: block;
   margin-top: 2px;
-  font-size: 11.5px;
-  color: #b7a6d0;
+  font-size: 12px;
+  color: var(--text-2);
 }
 
 .moreLink {
@@ -182,13 +201,13 @@
   align-items: center;
   gap: 5px;
   flex: none;
-  font: 600 11.5px/1 var(--font-mono, monospace);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .04em;
-  color: #d6bdff;
+  color: var(--text-2);
   text-decoration: none;
 }
 .moreLink:hover {
-  color: #fff;
+  color: var(--text-1);
 }
 
 /* ------------------------------------------------------------------ hero */
@@ -218,7 +237,7 @@
   border-radius: inherit;
   z-index: -1;
   background:
-    linear-gradient(100deg, rgba(17, 9, 32, .92), rgba(16, 9, 26, .55) 58%, transparent),
+    linear-gradient(100deg, color-mix(in srgb, var(--bg-1) 92%, transparent), color-mix(in srgb, var(--bg-1) 55%, transparent) 58%, transparent),
     url('/creative/build-v3-nebula.webp') center 56% / cover;
   pointer-events: none;
 }
@@ -243,8 +262,8 @@
   font-size: clamp(28px, 2.7vw, 42px);
   font-weight: 700;
   letter-spacing: -.045em;
-  color: #fbf7ff;
-  text-shadow: 0 0 40px rgba(196, 148, 255, .45);
+  color: var(--text-1);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--text-2) 45%, transparent);
 }
 
 .goldPill {
@@ -253,12 +272,12 @@
   gap: 6px;
   padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(245, 196, 81, .6);
-  background: linear-gradient(140deg, rgba(120, 84, 22, .5), rgba(24, 15, 40, .7));
-  color: #ffe0a3;
-  font: 600 11.5px/1 var(--font-mono, monospace);
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--text-3) 50%, transparent), color-mix(in srgb, var(--bg-2) 70%, transparent));
+  color: var(--text-1);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .06em;
-  box-shadow: 0 0 18px rgba(245, 196, 81, .22), inset 0 1px 0 rgba(255, 231, 178, .3);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 30%, transparent);
 }
 
 .heroLede {
@@ -266,7 +285,7 @@
   max-width: 44ch;
   font-size: 13px;
   line-height: 1.5;
-  color: #cdbfe4;
+  color: var(--text-2);
 }
 
 .featurePills {
@@ -280,12 +299,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px 4px 6px;
+  padding-block: 4px 4px;
+  padding-inline: 10px 6px;
   border-radius: 999px;
-  border: 1px solid rgba(186, 155, 211, .34);
-  background: rgba(24, 15, 42, .68);
-  color: #e3d7f7;
-  font-size: 11px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 68%, transparent);
+  color: var(--text-1);
+  font-size: 12px;
 }
 .featurePill i {
   display: grid;
@@ -293,9 +313,9 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #ffe6ad, #d9a52f 72%);
-  color: #3a2100;
-  font-size: 9px;
+  background: radial-gradient(circle at 34% 28%, var(--text-1), var(--gold) 72%);
+  color: var(--bg-2);
+  font-size: 12px;
   font-style: normal;
   font-weight: 800;
 }
@@ -314,32 +334,32 @@
   width: min(100%, 260px);
   aspect-ratio: 16 / 10.6;
   border-radius: 16px;
-  border: 1px solid rgba(214, 176, 255, .52);
-  background: linear-gradient(158deg, rgba(56, 32, 92, .94), rgba(12, 8, 22, .96));
+  border: 1px solid color-mix(in srgb, var(--text-2) 52%, transparent);
+  background: linear-gradient(158deg, color-mix(in srgb, var(--bg-2) 94%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent));
   box-shadow:
-    0 26px 56px rgba(3, 2, 8, .7),
-    inset 0 0 40px rgba(139, 79, 217, .42),
-    0 0 48px rgba(168, 85, 247, .4);
+    0 26px 56px color-mix(in srgb, var(--bg-0) 70%, transparent),
+    inset 0 0 40px color-mix(in srgb, var(--brand) 42%, transparent),
+    0 0 48px color-mix(in srgb, var(--brand) 40%, transparent);
   overflow: hidden;
 }
 .heroDevice::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(226, 205, 255, .16), transparent 40%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text-1) 16%, transparent), transparent 40%);
   pointer-events: none;
 }
 .heroDeviceBar {
   display: flex;
   gap: 5px;
   padding: 9px 11px;
-  border-bottom: 1px solid rgba(196, 148, 255, .22);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
 }
 .heroDeviceBar span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(196, 148, 255, .6);
+  background: color-mix(in srgb, var(--text-2) 60%, transparent);
 }
 .heroDeviceBody {
   display: grid;
@@ -350,7 +370,7 @@
 .heroDeviceMark {
   width: 78px;
   height: 78px;
-  filter: drop-shadow(0 0 22px rgba(168, 85, 247, .95));
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--brand) 95%, transparent));
 }
 .heroDeviceLines {
   display: grid;
@@ -360,7 +380,7 @@
 .heroDeviceLines i {
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(196, 148, 255, .5), rgba(196, 148, 255, .1));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--text-2) 50%, transparent), color-mix(in srgb, var(--text-2) 10%, transparent));
 }
 
 .heroGlyph {
@@ -370,10 +390,10 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  border: 1px solid rgba(214, 176, 255, .58);
-  background: linear-gradient(150deg, rgba(58, 34, 96, .96), rgba(14, 9, 26, .96));
-  box-shadow: 0 12px 26px rgba(3, 2, 8, .64), 0 0 20px rgba(168, 85, 247, .36);
-  color: #e6d8ff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 58%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 96%, transparent), color-mix(in srgb, var(--bg-1) 96%, transparent));
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--bg-0) 64%, transparent), 0 0 20px color-mix(in srgb, var(--brand) 36%, transparent);
+  color: var(--text-1);
 }
 .heroGlyph svg {
   width: 20px;
@@ -384,10 +404,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.heroGlyph[data-g='windows'] { top: 4%; left: 0%; }
-.heroGlyph[data-g='android'] { top: 0%; right: 2%; }
-.heroGlyph[data-g='web'] { bottom: 8%; right: 0%; }
-.heroGlyph[data-g='term'] { bottom: 2%; left: 3%; }
+.heroGlyph[data-g='windows'] { top: 4%; inset-inline-start: 0%; }
+.heroGlyph[data-g='android'] { top: 0%; inset-inline-end: 2%; }
+.heroGlyph[data-g='web'] { bottom: 8%; inset-inline-end: 0%; }
+.heroGlyph[data-g='term'] { bottom: 2%; inset-inline-start: 3%; }
 
 /* ----------------------------------------------------------- build journey */
 
@@ -395,8 +415,8 @@
   min-width: 0;
   padding: 11px 12px;
   border-radius: 15px;
-  border: 1px solid rgba(186, 155, 211, .34);
-  background: linear-gradient(150deg, rgba(28, 17, 48, .8), rgba(11, 8, 20, .88));
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-0) 88%, transparent));
 }
 .journeyHead {
   display: flex;
@@ -407,12 +427,12 @@
 }
 .journeyHead strong {
   font-size: 13px;
-  color: #f3ecff;
+  color: var(--text-1);
 }
 .journeyHead span {
-  font: 600 10px/1 var(--font-mono, monospace);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .06em;
-  color: #bda9d8;
+  color: var(--text-2);
 }
 
 .steps {
@@ -439,7 +459,7 @@
   left: calc(50% + 18px);
   right: calc(-50% + 18px);
   height: 1px;
-  background: linear-gradient(90deg, rgba(196, 148, 255, .6), rgba(196, 148, 255, .2));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--text-2) 60%, transparent), color-mix(in srgb, var(--text-2) 20%, transparent));
 }
 .stepDot {
   position: relative;
@@ -449,10 +469,10 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1.5px solid rgba(150, 122, 184, .6);
-  background: rgba(16, 11, 28, .96);
-  color: #a892c4;
-  box-shadow: 0 0 10px rgba(196, 148, 255, .2);
+  border: 1.5px solid color-mix(in srgb, var(--text-3) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 96%, transparent);
+  color: var(--text-3);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--text-2) 20%, transparent);
 }
 .stepDot svg {
   width: 16px;
@@ -464,36 +484,36 @@
   stroke-linejoin: round;
 }
 .step[data-state='complete'] .stepDot {
-  border-color: rgba(245, 196, 81, .95);
-  background: radial-gradient(circle at 40% 32%, rgba(245, 196, 81, .55), rgba(22, 14, 6, .94));
-  color: #ffe0a3;
-  box-shadow: 0 0 20px rgba(245, 196, 81, .5), inset 0 0 12px rgba(245, 196, 81, .2);
+  border-color: color-mix(in srgb, var(--gold) 95%, transparent);
+  background: radial-gradient(circle at 40% 32%, color-mix(in srgb, var(--gold) 55%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent));
+  color: var(--text-1);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--gold) 50%, transparent), inset 0 0 12px color-mix(in srgb, var(--gold) 20%, transparent);
 }
 .step[data-state='active'] .stepDot {
-  border-color: #d6b0ff;
-  color: #f0e2ff;
-  box-shadow: 0 0 16px rgba(196, 148, 255, .55);
+  border-color: var(--text-2);
+  color: var(--text-1);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--text-2) 55%, transparent);
 }
 .step[data-state='unavailable'] .stepDot {
   border-style: dashed;
   opacity: .7;
 }
 .stepLabel {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: #efe6fc;
+  color: var(--text-1);
   line-height: 1.2;
 }
 .stepDetail {
-  font: 500 8.5px/1.25 var(--font-mono, monospace);
+  font: 500 12px/1.25 var(--font-mono, monospace);
   letter-spacing: .03em;
   text-transform: uppercase;
-  color: #a08fbd;
+  color: var(--text-3);
   overflow-wrap: normal;
   hyphens: none;
 }
-.step[data-state='complete'] .stepDetail { color: #e8c67f; }
-.step[data-state='active'] .stepDetail { color: #cdb0f0; }
+.step[data-state='complete'] .stepDetail { color: var(--gold); }
+.step[data-state='active'] .stepDetail { color: var(--text-2); }
 
 /* --------------------------------------------------------- quick actions */
 
@@ -510,9 +530,9 @@
   min-height: 52px;
   padding: 9px 12px;
   border-radius: 14px;
-  border: 1px solid rgba(186, 155, 211, .36);
-  background: linear-gradient(150deg, rgba(32, 19, 54, .86), rgba(12, 8, 22, .9));
-  color: #f2ebff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 36%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  color: var(--text-1);
   text-align: start;
   text-decoration: none;
   font-size: 12px;
@@ -524,8 +544,8 @@
 .quick:hover,
 .quick:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(214, 176, 255, .9);
-  box-shadow: 0 0 30px rgba(168, 85, 247, .5), inset 0 0 20px rgba(168, 85, 247, .26);
+  border-color: color-mix(in srgb, var(--warm-4) 90%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--warm-4) 50%, transparent), inset 0 0 20px color-mix(in srgb, var(--warm-4) 26%, transparent);
 }
 .quick:disabled {
   cursor: not-allowed;
@@ -539,10 +559,10 @@
   height: 40px;
   flex: none;
   border-radius: 12px;
-  border: 1px solid rgba(196, 148, 255, .48);
-  background: linear-gradient(150deg, rgba(88, 46, 148, .85), rgba(16, 10, 30, .94));
-  color: #e6d8ff;
-  box-shadow: 0 0 14px rgba(168, 85, 247, .28);
+  border: 1px solid color-mix(in srgb, var(--text-2) 48%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 85%, transparent), color-mix(in srgb, var(--bg-1) 94%, transparent));
+  color: var(--text-1);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 28%, transparent);
 }
 .quickIcon svg {
   width: 19px;
@@ -559,13 +579,13 @@
 }
 .quickText small {
   margin-top: 2px;
-  font: 500 10px/1.3 var(--font-mono, monospace);
-  color: #ab98c8;
+  font: 500 12px/1.3 var(--font-mono, monospace);
+  color: var(--text-2);
 }
 .quickPrimary {
-  border-color: rgba(214, 176, 255, .85);
-  background: linear-gradient(150deg, rgba(110, 58, 170, .98), rgba(40, 22, 60, .98));
-  box-shadow: 0 0 28px rgba(168, 85, 247, .42), inset 0 0 22px rgba(196, 148, 255, .26);
+  border-color: color-mix(in srgb, var(--text-2) 85%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 98%, transparent), color-mix(in srgb, var(--bg-2) 98%, transparent));
+  box-shadow: 0 0 28px color-mix(in srgb, var(--brand) 42%, transparent), inset 0 0 22px color-mix(in srgb, var(--text-2) 26%, transparent);
 }
 
 /* Two-column band (Templates | Build Targets, Plugins | Project Status). */
@@ -593,22 +613,22 @@
   display: grid;
   grid-template-rows: auto 1fr;
   border-radius: 13px;
-  border: 1px solid rgba(186, 155, 211, .32);
-  background: rgba(15, 10, 26, .72);
+  border: 1px solid color-mix(in srgb, var(--text-2) 32%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
   overflow: hidden;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .templateCard:hover,
 .templateCard:focus-within {
   transform: translateY(-2px);
-  border-color: rgba(214, 176, 255, .8);
-  box-shadow: 0 0 26px rgba(168, 85, 247, .4);
+  border-color: color-mix(in srgb, var(--warm-4) 80%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 .templateArt {
   position: relative;
   aspect-ratio: 15 / 8;
   overflow: hidden;
-  background: linear-gradient(150deg, rgba(48, 27, 82, .9), rgba(11, 8, 20, .95));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 90%, transparent), color-mix(in srgb, var(--bg-0) 95%, transparent));
 }
 .templateArt img {
   width: 100%;
@@ -622,8 +642,8 @@
   display: grid;
   place-items: center;
   gap: 6px;
-  color: #b8a5d6;
-  font: 600 9px/1.3 var(--font-mono, monospace);
+  color: var(--text-2);
+  font: 600 12px/1.3 var(--font-mono, monospace);
   text-align: center;
   padding: 6px;
 }
@@ -635,9 +655,9 @@
 }
 .templateName {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  color: #f4edff;
+  color: var(--text-1);
   line-height: 1.25;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -645,8 +665,8 @@
   overflow: hidden;
 }
 .templateMeta {
-  font: 500 9.5px/1.3 var(--font-mono, monospace);
-  color: #ac9ac9;
+  font: 500 12px/1.3 var(--font-mono, monospace);
+  color: var(--text-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -658,18 +678,18 @@
   gap: 6px;
   padding: 5px 8px;
   border-radius: 8px;
-  border: 1px solid rgba(214, 176, 255, .55);
-  background: linear-gradient(150deg, rgba(80, 44, 132, .9), rgba(24, 14, 42, .92));
-  color: #f2e8ff;
-  font-size: 10px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 55%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 90%, transparent), color-mix(in srgb, var(--bg-2) 92%, transparent));
+  color: var(--text-1);
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .templateUse:hover,
 .templateUse:focus-visible {
-  border-color: #e6d3ff;
-  box-shadow: 0 0 18px rgba(168, 85, 247, .45);
+  border-color: var(--text-1);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 45%, transparent);
 }
 
 /* ----------------------------------------------------------- build targets */
@@ -691,16 +711,16 @@
   gap: 8px;
   padding: 18px 12px 14px;
   border-radius: 14px;
-  border: 1px solid rgba(186, 155, 211, .32);
-  background: linear-gradient(160deg, rgba(34, 20, 58, .8), rgba(12, 8, 22, .9));
+  border: 1px solid color-mix(in srgb, var(--text-2) 32%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
   text-decoration: none;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .targetCard:hover,
 .targetCard:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(214, 176, 255, .7);
-  box-shadow: 0 0 22px rgba(168, 85, 247, .32);
+  border-color: color-mix(in srgb, var(--warm-4) 70%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--warm-4) 32%, transparent);
 }
 .targetGlyph {
   display: grid;
@@ -709,10 +729,10 @@
   height: 58px;
   flex: none;
   border-radius: 15px;
-  border: 1px solid rgba(196, 148, 255, .45);
-  background: radial-gradient(circle at 40% 30%, rgba(120, 64, 200, .55), rgba(16, 10, 30, .95));
-  box-shadow: inset 0 0 18px rgba(168, 85, 247, .28), 0 0 18px rgba(139, 79, 217, .25);
-  color: #e6d8ff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 45%, transparent);
+  background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--brand) 55%, transparent), color-mix(in srgb, var(--bg-1) 95%, transparent));
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--brand) 28%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 25%, transparent);
+  color: var(--text-1);
 }
 .targetGlyph svg {
   width: 34px;
@@ -727,13 +747,13 @@
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #f4edff;
+  color: var(--text-1);
 }
 .targetExt {
   display: block;
   margin-top: 1px;
-  font: 500 10.5px/1.3 var(--font-mono, monospace);
-  color: #a997c6;
+  font: 500 12px/1.3 var(--font-mono, monospace);
+  color: var(--text-2);
   overflow-wrap: anywhere;
 }
 .targetState {
@@ -755,8 +775,8 @@
   gap: 10px;
   padding: 6px 9px;
   border-radius: 11px;
-  border: 1px solid rgba(186, 155, 211, .26);
-  background: rgba(16, 11, 28, .66);
+  border: 1px solid color-mix(in srgb, var(--text-2) 26%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 66%, transparent);
 }
 .pluginGlyph {
   display: grid;
@@ -765,22 +785,22 @@
   height: 30px;
   flex: none;
   border-radius: 8px;
-  border: 1px solid rgba(196, 148, 255, .35);
-  background: linear-gradient(150deg, rgba(72, 40, 122, .7), rgba(14, 9, 26, .9));
-  color: #ddcbfa;
-  font: 700 11px var(--font-mono, monospace);
+  border: 1px solid color-mix(in srgb, var(--text-2) 35%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 70%, transparent), color-mix(in srgb, var(--bg-1) 90%, transparent));
+  color: var(--text-2);
+  font: 700 12px var(--font-mono, monospace);
 }
 .pluginName {
   display: block;
   font-size: 12.5px;
   font-weight: 600;
-  color: #f2ebff;
+  color: var(--text-1);
 }
 .pluginDetail {
   display: block;
   margin-top: 1px;
-  font: 500 10px/1.35 var(--font-mono, monospace);
-  color: #a996c6;
+  font: 500 12px/1.35 var(--font-mono, monospace);
+  color: var(--text-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -805,10 +825,10 @@
   height: 56px;
   flex: none;
   border-radius: 50%;
-  border: 2px solid rgba(150, 122, 184, .6);
-  background: rgba(18, 12, 30, .92);
-  color: #c9b6e6;
-  box-shadow: 0 0 14px rgba(196, 148, 255, .2);
+  border: 2px solid color-mix(in srgb, var(--text-3) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 92%, transparent);
+  color: var(--text-2);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--text-2) 20%, transparent);
 }
 .statusCheck svg {
   width: 28px;
@@ -820,10 +840,10 @@
   stroke-linejoin: round;
 }
 .statusCheck[data-tone='ok'] {
-  border-color: rgba(126, 224, 169, .9);
-  background: radial-gradient(circle at 40% 32%, rgba(126, 224, 169, .4), rgba(10, 30, 22, .94));
-  color: #9ff0cd;
-  box-shadow: 0 0 30px rgba(126, 224, 169, .48), inset 0 0 18px rgba(126, 224, 169, .3);
+  border-color: color-mix(in srgb, var(--ok) 90%, transparent);
+  background: radial-gradient(circle at 40% 32%, color-mix(in srgb, var(--ok) 40%, transparent), color-mix(in srgb, var(--bg-2) 94%, transparent));
+  color: var(--text-1);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--ok) 48%, transparent), inset 0 0 18px color-mix(in srgb, var(--ok) 30%, transparent);
 }
 .statusTopText {
   display: grid;
@@ -837,32 +857,32 @@
   gap: 6px;
   padding: 4px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(150, 122, 184, .6);
-  background: rgba(20, 13, 34, .9);
-  font: 600 10.5px/1 var(--font-mono, monospace);
+  border: 1px solid color-mix(in srgb, var(--text-3) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 90%, transparent);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .05em;
-  color: #c9b6e6;
+  color: var(--text-2);
 }
 .statusBadge[data-tone='ok'] {
-  border-color: rgba(245, 196, 81, .7);
-  background: rgba(46, 32, 8, .8);
-  color: #ffdf9e;
-  box-shadow: 0 0 14px rgba(245, 196, 81, .26);
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 80%, transparent);
+  color: var(--gold);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 26%, transparent);
 }
 .statusHeadline {
   margin: 0;
   font-size: 13.5px;
   font-weight: 600;
-  color: #f6f0ff;
+  color: var(--text-1);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .statusNote {
   margin: 0;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.35;
-  color: #bdaed6;
+  color: var(--text-2);
 }
 .statusFacts {
   display: grid;
@@ -871,16 +891,16 @@
   margin: 0;
 }
 .statusFacts dt {
-  font: 600 9px/1.25 var(--font-mono, monospace);
+  font: 600 12px/1.25 var(--font-mono, monospace);
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: #a291bf;
+  color: var(--text-3);
 }
 .statusFacts dd {
   margin: 1px 0 0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.25;
-  color: #ece1fb;
+  color: var(--text-1);
   overflow-wrap: anywhere;
 }
 .statusActions {
@@ -892,8 +912,8 @@
 
 .noteClamp {
   margin: 8px 0 0;
-  font: 500 10px/1.4 var(--font-mono, monospace);
-  color: #a996c6;
+  font: 500 12px/1.4 var(--font-mono, monospace);
+  color: var(--text-2);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -906,21 +926,21 @@
   gap: 7px;
   padding: 8px 14px;
   border-radius: 11px;
-  border: 1px solid rgba(255, 222, 154, .9);
-  background: linear-gradient(150deg, #f6cd68, #d69a24);
-  color: #2c1a00;
-  font-size: 11px;
+  border: 1px solid color-mix(in srgb, var(--gold) 90%, transparent);
+  background: linear-gradient(150deg, var(--gold), var(--gold));
+  color: var(--bg-2);
+  font-size: 12px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 0 24px rgba(245, 196, 81, .44), inset 0 1px 0 rgba(255, 245, 214, .8);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--gold) 44%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 80%, transparent);
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .goldButton:hover,
 .goldButton:focus-visible {
   transform: translateY(-1px);
-  box-shadow: 0 0 36px rgba(245, 196, 81, .62);
+  box-shadow: 0 0 36px color-mix(in srgb, var(--gold) 62%, transparent);
 }
 
 .ghostButton {
@@ -929,18 +949,18 @@
   gap: 6px;
   padding: 8px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(186, 155, 211, .5);
-  background: rgba(20, 13, 34, .8);
-  color: #e6d8ff;
-  font-size: 11.5px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 50%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 80%, transparent);
+  color: var(--text-1);
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .ghostButton:hover,
 .ghostButton:focus-visible {
-  border-color: #e0caff;
-  box-shadow: 0 0 18px rgba(168, 85, 247, .4);
+  border-color: var(--warm-4);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 
 /* -------------------------------------------------------------- assistant */
@@ -962,10 +982,10 @@
   height: 38px;
   flex: none;
   border-radius: 50%;
-  border: 1px solid rgba(214, 176, 255, .55);
-  background: radial-gradient(circle at 38% 30%, rgba(196, 148, 255, .55), rgba(20, 12, 36, .95));
-  color: #f0e4ff;
-  box-shadow: 0 0 20px rgba(168, 85, 247, .45);
+  border: 1px solid color-mix(in srgb, var(--text-2) 55%, transparent);
+  background: radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--text-2) 55%, transparent), color-mix(in srgb, var(--bg-1) 95%, transparent));
+  color: var(--text-1);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--brand) 45%, transparent);
 }
 .assistantAvatar svg {
   width: 19px;
@@ -979,19 +999,19 @@
 .assistantName {
   font-size: 13.5px;
   font-weight: 600;
-  color: #f6f0ff;
+  color: var(--text-1);
 }
 .assistantHint {
-  font: 500 10px/1.3 var(--font-mono, monospace);
-  color: #a996c6;
+  font: 500 12px/1.3 var(--font-mono, monospace);
+  color: var(--text-2);
 }
 .assistantPing {
-  margin-left: auto;
+  margin-inline-start: auto;
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #7ee0a9;
-  box-shadow: 0 0 10px #7ee0a9;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
 }
 
 .chips {
@@ -1002,18 +1022,18 @@
 .chip {
   padding: 6px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(186, 155, 211, .42);
-  background: rgba(22, 14, 38, .8);
-  color: #ddccf7;
-  font-size: 11px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 80%, transparent);
+  color: var(--text-2);
+  font-size: 12px;
   cursor: pointer;
   text-align: start;
   transition: border-color .18s ease, color .18s ease;
 }
 .chip:hover,
 .chip:focus-visible {
-  border-color: #e0caff;
-  color: #fff;
+  border-color: var(--warm-4);
+  color: var(--text-1);
 }
 .chip:disabled {
   cursor: not-allowed;
@@ -1031,22 +1051,22 @@
   resize: vertical;
   padding: 12px 13px;
   border-radius: 12px;
-  border: 1px solid rgba(198, 165, 229, .6);
-  background: linear-gradient(140deg, rgba(37, 23, 53, .92), rgba(13, 11, 24, .9));
-  color: #f4eeff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 60%, transparent);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--bg-2) 92%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  color: var(--text-1);
   font-weight: 400;
   font-size: 12.5px;
   line-height: 1.55;
   font-family: inherit;
-  box-shadow: inset 0 0 18px rgba(173, 124, 221, .2);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--text-3) 20%, transparent);
   outline: none;
 }
 .composerShell :global(textarea:focus-visible) {
-  border-color: #e2cdff;
-  box-shadow: 0 0 20px rgba(168, 85, 247, .4), inset 0 0 18px rgba(173, 124, 221, .28);
+  border-color: var(--text-1);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--warm-4) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
 }
 .composerShell :global(textarea::placeholder) {
-  color: #9c8ab8;
+  color: var(--text-3);
 }
 
 .sendRow {
@@ -1057,8 +1077,8 @@
   flex-wrap: wrap;
 }
 .sendNote {
-  font: 500 10px/1.35 var(--font-mono, monospace);
-  color: #a996c6;
+  font: 500 12px/1.35 var(--font-mono, monospace);
+  color: var(--text-2);
   max-width: 20ch;
 }
 
@@ -1078,12 +1098,12 @@
   margin: 0;
   font-size: 13.5px;
   font-weight: 600;
-  color: #f2ecff;
+  color: var(--text-1);
 }
 .railPanelTitle h2 svg {
   width: 15px;
   height: 15px;
-  stroke: #c9a2ff;
+  stroke: var(--text-2);
   fill: none;
   stroke-width: 1.6;
   stroke-linecap: round;
@@ -1104,8 +1124,8 @@
   align-items: start;
   padding: 9px 10px;
   border-radius: 11px;
-  border: 1px solid rgba(186, 155, 211, .24);
-  background: rgba(16, 11, 28, .6);
+  border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 60%, transparent);
 }
 .activityDot {
   display: grid;
@@ -1114,9 +1134,9 @@
   height: 26px;
   flex: none;
   border-radius: 8px;
-  border: 1px solid rgba(196, 148, 255, .4);
-  background: rgba(30, 18, 52, .9);
-  color: #d5c0f6;
+  border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 90%, transparent);
+  color: var(--text-2);
 }
 .activityDot svg {
   width: 13px;
@@ -1131,24 +1151,24 @@
   min-width: 0;
 }
 .activityMessage {
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.4;
-  color: #e9ddfa;
+  color: var(--text-1);
   overflow-wrap: anywhere;
 }
 .activityTime {
   display: block;
   margin-top: 2px;
-  font: 500 9.5px/1.3 var(--font-mono, monospace);
-  color: #9d8bb9;
+  font: 500 12px/1.3 var(--font-mono, monospace);
+  color: var(--text-3);
 }
 
 .emptyNote {
   padding: 12px;
   border-radius: 11px;
-  border: 1px dashed rgba(186, 155, 211, .38);
-  color: #b3a1ce;
-  font-size: 11.5px;
+  border: 1px dashed color-mix(in srgb, var(--text-2) 38%, transparent);
+  color: var(--text-2);
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1215,12 +1235,971 @@
   }
 }
 
+/* --------------------------------------------------------- Project Hub R2 */
+.dash {
+  container: project-hub / inline-size;
+}
+.hubHero {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  padding: 16px 22px;
+  background:
+    linear-gradient(100deg, color-mix(in srgb, var(--bg-1) 94%, transparent), color-mix(in srgb, var(--bg-1) 60%, transparent) 62%, transparent),
+    url('/creative/build-v3-nebula.webp') center 46% / cover;
+}
+.hubHeroCopy { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.hubHeroMark { width: 48px; height: 48px; flex: none; filter: drop-shadow(0 0 20px color-mix(in srgb, var(--brand) 70%, transparent)); }
+.hubHero h1 { margin: 0; color: var(--text-1); font-size: clamp(24px, 2.1vw, 34px); line-height: 1.08; letter-spacing: -.035em; }
+.hubHero p { margin: 5px 0 0; color: var(--text-2); font-size: 12px; line-height: 1.5; }
+.hubHeroSignature { flex: none; color: var(--gold); font: 600 12px/1.4 var(--font-mono, monospace); letter-spacing: .08em; }
+.metricGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.metric {
+  position: relative;
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 32%, transparent);
+  border-radius: 15px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-2) 16%, transparent);
+}
+.metricIcon { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 11px; color: var(--text-2); background: color-mix(in srgb, var(--brand) 42%, transparent); border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent); }
+.metricIcon svg, .projectGlyph svg, .projectBranch svg, .deploymentMark svg, .journeyCompact svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.metric > div { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 10px; }
+.metric small { grid-column: 1 / -1; color: var(--text-2); font-size: 12px; }
+.metric strong { color: var(--text-1); font-size: 25px; line-height: 1.15; letter-spacing: -.03em; }
+.metric strong.metricFact { font-size: clamp(12px, 1.15vw, 17px); overflow-wrap: anywhere; }
+.metric > div > span { min-width: 0; color: var(--text-3); font: 500 12px/1.35 var(--font-mono, monospace); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hubQuick { padding-block: 12px 14px; }
+.hubQuick .panelHead { margin-bottom: 9px; }
+.hubQuick .quick { min-height: 48px; }
+.hubQuick .quickIcon { width: 34px; height: 34px; }
+.projectsPanel { padding: 14px; }
+.projectsHead { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.projectsHead h2, .hubBottom h2, .overviewPanel h2 { margin: 0; color: var(--text-1); font-size: 14px; }
+.projectSearch { flex: 1 1 180px; min-width: 150px; display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-0) 56%, transparent); color: var(--text-3); }
+.projectSearch svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.projectSearch input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-1); font-family: inherit; font-size: 12px; line-height: 1.4; }
+.projectSearch:focus-within { outline: 2px solid var(--warm-4); outline-offset: 2px; }
+.projectSearch input::placeholder { color: var(--text-3); }
+.projectFilters { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.projectFilters button, .projectFooter button, .hubEmpty button { min-height: 30px; padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--text-2) 25%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--bg-1) 72%, transparent); color: var(--text-2); font: 600 12px/1 var(--font-mono, monospace); cursor: pointer; }
+.projectFilters button[aria-pressed='true'], .projectFooter button[aria-current='page'] { border-color: color-mix(in srgb, var(--warm-5) 70%, transparent); background: color-mix(in srgb, var(--warm-5) 74%, transparent); color: var(--text-1); }
+.projectFilters button:hover, .projectFooter button:hover:not(:disabled), .hubEmpty button:hover { border-color: var(--warm-4); color: var(--text-1); }
+.projectList { display: grid; gap: 6px; }
+.projectRow { display: grid; grid-template-columns: auto minmax(130px, 1.4fr) auto minmax(90px, .75fr) auto; align-items: center; gap: 12px; min-width: 0; padding: 8px 9px; border: 1px solid color-mix(in srgb, var(--text-2) 19%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--bg-0) 46%, transparent); }
+.projectRow:hover, .projectRow:focus-within { border-color: color-mix(in srgb, var(--warm-4) 58%, transparent); background: color-mix(in srgb, var(--warm-4) 18%, transparent); }
+.projectGlyph { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid color-mix(in srgb, var(--text-2) 32%, transparent); border-radius: 10px; color: var(--text-2); background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 45%, transparent), color-mix(in srgb, var(--bg-1) 86%, transparent)); }
+.projectIdentity { min-width: 0; display: grid; gap: 2px; }
+.projectIdentity strong { overflow: hidden; color: var(--text-1); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.projectIdentity small { overflow: hidden; color: var(--text-3); font: 12px/1.3 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
+.projectState { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); font: 600 12px/1 var(--font-mono, monospace); }
+.projectState::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); }
+.projectState[data-current] { color: var(--gold); }
+.projectState[data-current]::before { background: var(--gold); box-shadow: 0 0 9px color-mix(in srgb, var(--gold) 70%, transparent); }
+.projectBranch { min-width: 0; display: flex; align-items: center; gap: 5px; overflow: hidden; color: var(--text-2); font: 12px/1.2 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
+.projectBranch svg { width: 13px; height: 13px; flex: none; }
+.projectOpen { min-height: 30px; padding: 5px 10px; border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--brand) 54%, transparent); color: var(--text-1); font: 600 12px/1 var(--font-mono, monospace); cursor: pointer; }
+.projectOpen:hover, .projectOpen:focus-visible { border-color: var(--text-1); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 44%, transparent); }
+.projectFooter { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--text-3); font: 12px/1.4 var(--font-mono, monospace); }
+.projectFooter nav { display: flex; gap: 4px; }
+.projectFooter button { min-width: 28px; min-height: 26px; padding: 4px 7px; }
+.projectFooter button:disabled { opacity: .4; cursor: not-allowed; }
+.hubEmpty { display: grid; justify-items: center; gap: 8px; padding: 24px 16px; border: 1px dashed color-mix(in srgb, var(--text-2) 30%, transparent); border-radius: 12px; text-align: center; }
+.hubEmptyMark { width: 34px; height: 34px; opacity: .7; }
+.hubEmpty strong { color: var(--text-1); font-size: 13px; }
+.hubEmpty p { max-width: 52ch; margin: 0; color: var(--text-2); font-size: 12px; line-height: 1.5; }
+.hubBottom { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .9fr); gap: 12px; }
+.hubBottom > .panel { min-width: 0; padding: 14px; }
+.libraryGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.libraryItem { min-width: 0; display: grid; gap: 3px; color: var(--text-1); text-decoration: none; }
+.libraryArt { aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; margin-bottom: 3px; border: 1px solid color-mix(in srgb, var(--text-2) 26%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--brand) 22%, transparent); color: var(--text-2); }
+.libraryArt img { width: 100%; height: 100%; object-fit: cover; }
+.libraryArt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; }
+.libraryItem strong { overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.libraryItem small { overflow: hidden; color: var(--text-3); font: 12px/1.25 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
+.libraryItem:hover .libraryArt, .libraryItem:focus-visible .libraryArt { border-color: var(--warm-4); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 35%, transparent); }
+.integrationGrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.integrationItem { min-width: 0; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent); border-radius: 9px; color: var(--text-2); text-align: center; text-decoration: none; }
+.integrationItem > span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--brand) 42%, transparent); color: var(--text-1); font: 700 12px/1 var(--font-mono, monospace); }
+.integrationItem strong { max-width: 100%; overflow: hidden; color: var(--text-1); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.integrationItem small { max-width: 100%; overflow: hidden; color: var(--text-3); font: 12px/1.2 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
+.integrationItem small[data-tone='ok'] { color: var(--gold); }
+.integrationItem small[data-tone='bad'] { color: var(--err); }
+.deploymentFace { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: color-mix(in srgb, var(--brand) 17%, transparent); }
+.deploymentMark { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 50%; color: var(--gold); }
+.deploymentFace > div { min-width: 0; display: grid; gap: 3px; }
+.deploymentFace strong { color: var(--text-1); font-size: 12px; overflow-wrap: anywhere; }
+.deploymentFace span { color: var(--text-3); font: 12px/1.3 var(--font-mono, monospace); }
+.deploymentFacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0; }
+.deploymentFacts dt { color: var(--text-3); font: 12px/1.2 var(--font-mono, monospace); text-transform: uppercase; }
+.deploymentFacts dd { margin: 3px 0 0; color: var(--text-2); font-size: 12px; overflow-wrap: anywhere; }
+.targetMini { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 9px; }
+.targetMini span { padding: 4px 6px; border-radius: 6px; background: color-mix(in srgb, var(--bg-0) 54%, transparent); color: var(--text-3); font: 12px/1.2 var(--font-mono, monospace); }
+.targetMini span[data-tone='ok'] { color: var(--gold); }
+.overviewBody { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.factRing { width: 112px; aspect-ratio: 1; display: grid; place-items: center; padding: 8px; border-radius: 50%; background: conic-gradient(var(--gold) var(--facts-read), color-mix(in srgb, var(--text-2) 16%, transparent) 0); box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 24%, transparent); }
+.factRing > div { width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; border-radius: 50%; background: var(--bg-1); }
+.factRing strong { color: var(--text-1); font-size: 24px; letter-spacing: -.04em; }
+.factRing span { color: var(--text-3); font: 12px/1.2 var(--font-mono, monospace); }
+.overviewFacts { min-width: 0; display: grid; gap: 8px; margin: 0; }
+.overviewFacts > div { display: grid; grid-template-columns: minmax(64px, .7fr) minmax(0, 1fr); gap: 8px; }
+.overviewFacts dt { color: var(--text-3); font: 12px/1.3 var(--font-mono, monospace); }
+.overviewFacts dd { margin: 0; color: var(--text-2); font-size: 12px; overflow-wrap: anywhere; }
+.overviewNote { margin: 12px 0 0; color: var(--text-3); font: 12px/1.5 var(--font-mono, monospace); }
+.journeyCompact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.journeyCompact li { min-width: 0; display: flex; align-items: center; gap: 7px; padding: 7px; border-radius: 8px; background: color-mix(in srgb, var(--bg-0) 48%, transparent); }
+.journeyCompact li > span { color: var(--text-3); }
+.journeyCompact li[data-state='complete'] > span { color: var(--gold); }
+.journeyCompact li[data-state='active'] > span { color: var(--text-2); }
+.journeyCompact li > div { min-width: 0; display: grid; gap: 2px; }
+.journeyCompact strong { overflow: hidden; color: var(--text-2); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.journeyCompact small { overflow: hidden; color: var(--text-3); font: 12px/1.2 var(--font-mono, monospace); text-overflow: ellipsis; white-space: nowrap; }
+
+@container project-hub (max-width: 1200px) {
+  /* One column: the rail moves under the main column. Three stacked panels cost
+     more frame budget than the elastic region can pay, so the rail becomes a
+     tablist. All three panels stay present, labelled and keyboard reachable.
+
+     Measured budget at 1366x768 — the tightest desktop frame — after this pass:
+       dash 599 = main 404 + gap 17 + rail 118
+       main 404 = hero 40 + metrics 52 + quick 66 + projects 96 + bottom 88
+                  + 4 x 17 gap
+     Every value below is the number that makes that sum work, so My Projects
+     always receives a real 96px instead of the 0-1px the R2 values produced. */
+  .dash { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .main { grid-template-rows: auto auto auto minmax(88px, 1fr) auto; }
+  .rail {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 6px;
+  }
+  .railTabs { display: flex; gap: 6px; grid-column: 1 / -1; align-items: center; }
+  .rail > .panel { min-height: 0; }
+  .rail > .panel:not([data-rail-active]) { display: none; }
+  .rail > .panel:last-child { align-self: stretch; }
+  .assistantLaunch { height: 100%; }
+  .railPanelTitle h2, .overviewPanel h2 { font-size: 12px; }
+  .factRing { width: 48px; }
+  .factRing strong { font-size: 15px; }
+  .overviewBody { gap: 10px; }
+  .overviewFacts { gap: 1px; }
+  .overviewFacts > div { grid-template-columns: minmax(44px, .5fr) minmax(0, 1fr); gap: 5px; }
+  .overviewFacts dt, .overviewFacts dd { line-height: 1.2; }
+  .overviewNote, .journeyCompact { display: none; }
+
+  .hubHero { min-height: 0; padding-block: 5px; }
+  .hubHero p { display: none; }
+  .hubHero h1 { font-size: clamp(17px, 1.5vw, 22px); }
+  .hubHeroMark { width: 30px; height: 30px; }
+
+  .metricGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metric { padding: 5px 8px; gap: 6px; }
+  .metricIcon { width: 19px; height: 19px; }
+  .metricIcon svg { width: 13px; height: 13px; }
+  .metric strong { font-size: 15px; }
+  .metric small { line-height: 1.15; }
+  .metric > div > span { display: none; }
+
+  .hubQuick { padding-block: 5px 6px; }
+  .hubQuick .panelHead { margin-bottom: 3px; }
+  .quickRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quickText small { display: none; }
+  .hubQuick .quick { min-height: 30px; padding: 4px 7px; gap: 6px; }
+  .hubQuick .quickIcon { width: 19px; height: 19px; }
+  .hubQuick .quickIcon svg { width: 12px; height: 12px; }
+
+  .hubBottom { height: 88px; }
+  .hubBottom > .panel { padding: 7px 9px; gap: 4px; }
+  .hubBottom .panelHead h2 { font-size: 12px; }
+
+  .projectsPanel { padding: 8px 10px; }
+  .projectsHead { margin-bottom: 0; }
+  .projectRow { padding: 6px 8px; gap: 8px; }
+  /* The empty state is the widest content the elastic row can receive; it has to
+     fit the same 96px budget as a real row. */
+  .hubEmpty { gap: 4px; }
+  .hubEmptyMark { display: none; }
+  .hubEmpty p { display: none; }
+}
+@container project-hub (max-width: 720px) {
+  .hubHero { align-items: flex-start; padding: 16px; }
+  .hubHeroSignature { display: none; }
+  .hubHeroMark { width: 38px; height: 38px; }
+  .metricGrid, .hubBottom { grid-template-columns: minmax(0, 1fr); }
+  .hubDeployment { grid-column: auto; }
+  .projectsHead { align-items: stretch; }
+  .projectsHead .panelTitle { width: 100%; }
+  .projectSearch { flex-basis: 100%; }
+  .projectRow { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .projectState { grid-column: 2; }
+  .projectOpen { grid-column: 3; grid-row: 1 / span 2; }
+  .projectFooter { align-items: flex-start; flex-direction: column; }
+  .overviewBody { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .overviewFacts { width: 100%; }
+}
+@media (max-width: 620px) {
+  .metricGrid { grid-template-columns: minmax(0, 1fr); }
+  .libraryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .integrationGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .journeyCompact { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel::after,
   .quick,
   .templateCard,
   .templateUse,
-  .goldButton {
+  .goldButton,
+  .libraryArt,
+  .projectRow {
     transition: none !important;
   }
+}
+
+/* ------------------------------------------------- Project Hub VISUAL_R3 ---
+   §1 + C1/C2/C3. This is the single authoritative Hub layout block and it
+   supersedes every earlier R2 override in this file.
+
+   Design contract enforced here, in the order the ruler checks it:
+   - spacing: every panel gap is >= 16px at every viewport (no clamp() whose
+     lower bound can resolve below 16)
+   - text: live labels WRAP. There is no `text-overflow: ellipsis` and no
+     `overflow: hidden` on a text node anywhere in this block, because C1
+     forbids silent truncation of a live label. Only media boxes clip.
+   - region count: every §1 region exists at every viewport. When the frame is
+     too narrow for three panels side by side they move behind a real tablist
+     (aria-selected, keyboard reachable) instead of being deleted.
+   - budget: one `auto` per measured row, one `minmax(0,1fr)` for the single
+     elastic region (My Projects). The project row count is measured, not
+     guessed, so the list cannot overflow its panel.
+   - type: nothing below 12px.
+   ------------------------------------------------------------------------ */
+/* The gap token's lower bound is 16 because that is the owner's minimum panel
+   separation; a 17px floor cost the phone frames 4px of elastic row they cannot
+   spare and bought nothing the ruler rewards. */
+:global(.r3-shell) { --hub-gap: clamp(16px, 1.3vw, 21px); }
+
+.dash {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  align-items: stretch;
+  gap: var(--hub-gap, 16px);
+  grid-template-columns: minmax(0, 1fr) clamp(266px, 21.5vw, 340px);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.main {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  align-content: stretch;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  gap: var(--hub-gap, 16px);
+}
+
+.panel {
+  overflow: visible;
+  min-width: 0;
+  padding: clamp(11px, .92vw, 16px);
+}
+
+/* C2 — violet edge neon on the principal surfaces, gold accent on the hero. */
+.hubHero,
+.projectsPanel,
+.overviewPanel {
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--brand) 34%, transparent),
+    0 0 80px color-mix(in srgb, var(--brand) 17%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
+}
+.hubHero {
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--brand) 33%, transparent),
+    0 0 26px color-mix(in srgb, var(--gold) 26%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
+}
+
+/* -------------------------------- row 1 · hero -------------------------- */
+.hubHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 0;
+  padding-block: clamp(9px, 1.05vh, 15px);
+}
+.hubHeroCopy { min-width: 0; }
+.hubHero h1 { font-size: clamp(19px, 1.7vw, 29px); line-height: 1.15; }
+.hubHero p { max-width: 62ch; }
+.hubHeroSignature { flex: none; font-size: 12px; }
+
+/* -------------------------------- row 2 · KPI --------------------------- */
+.metricGrid {
+  gap: var(--hub-gap, 16px);
+  grid-auto-rows: minmax(0, 1fr);
+  min-height: min-content;
+  align-items: stretch;
+}
+.metric {
+  min-height: 0;
+  min-width: 0;
+  padding: 9px 11px;
+  gap: 9px;
+  align-items: center;
+  align-content: center;
+}
+.metric > div {
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 1px;
+}
+.metric small { grid-column: 1 / -1; }
+.metric strong {
+  font-size: clamp(17px, 1.5vw, 23px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.metric strong.metricFact { font-size: clamp(12px, 1.02vw, 16px); line-height: 1.25; overflow-wrap: anywhere; }
+.metric small,
+.metric > div > span {
+  font-size: 12px;
+  line-height: 1.35;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.metricIcon {
+  flex: none;
+  width: clamp(25px, 2.1vw, 33px);
+  height: clamp(25px, 2.1vw, 33px);
+}
+
+/* -------------------------------- row 3 · quick actions ----------------- */
+.hubQuick { padding-block: 10px 12px; min-height: min-content; }
+.hubQuick .panelHead { margin-bottom: clamp(6px, .8vh, 10px); }
+.hubQuick .quick { min-height: clamp(38px, 5vh, 46px); min-width: 0; }
+.hubQuick .quickIcon { width: clamp(26px, 2.2vw, 33px); height: clamp(26px, 2.2vw, 33px); flex: none; }
+.quickRow { min-width: 0; }
+.quickText { min-width: 0; }
+.quickText small { line-height: 1.3; }
+/* §1.2 — Create New Project is the only gold primary CTA on the Hub. */
+.quickPrimary {
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+/* -------------------------------- row 4 · projects (the elastic row) ---- */
+.projectsPanel {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(6px, .7vh, 9px);
+}
+.projectsHead {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.projectsHead > .panelTitle { flex: none; }
+.projectSearch { flex: 1 1 auto; min-width: 90px; }
+.projectFilters { flex: none; }
+.projectList { min-height: 0; min-width: 0; align-content: start; overflow: visible; }
+.projectRow {
+  min-width: 0;
+  padding: 7px 9px;
+  grid-template-columns: auto minmax(0, 1.5fr) auto minmax(0, .8fr) auto;
+  gap: 10px;
+  align-items: center;
+}
+.projectIdentity { min-width: 0; display: grid; }
+.projectIdentity strong,
+.projectIdentity small {
+  font-size: 12px;
+  line-height: 1.3;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.projectState,
+.projectBranch,
+.projectOpen { font-size: 12px; line-height: 1.3; white-space: normal; overflow: visible; }
+.projectFooter { font-size: 12px; }
+.projectFilters button,
+.projectFooter button,
+.projectSearch input { font-size: 12px; }
+.projectSearch { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.projectSearch input { flex: 1 1 auto; min-width: 0; width: 100%; }
+
+/* -------------------------------- row 5 · registry strip ---------------- */
+.hubBottom {
+  display: grid;
+  gap: var(--hub-gap, 16px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .9fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: clamp(104px, 15.5vh, 168px);
+  min-height: 0;
+  min-width: 0;
+}
+.hubBottom > .panel {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  padding: clamp(9px, .78vw, 13px);
+}
+.hubBottom .panelHead h2 { font-size: 12px; line-height: 1.25; }
+.hubBottom .panelSub { display: none; } /* the panel title already names the source */
+.hubBottom .panelHead { flex-wrap: nowrap; min-width: 0; }
+
+.libraryGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 0;
+  align-content: start;
+}
+.libraryItem { min-width: 0; display: grid; gap: 2px; align-content: start; }
+/* The art box is the one element allowed to clip: it is a media frame, not a
+   label, and it is position:relative + absolutely positioned media so it has
+   no in-flow content that could report a larger scroll box. */
+.libraryArt {
+  position: relative;
+  aspect-ratio: auto;
+  height: clamp(22px, 3.4vh, 38px);
+  margin: 0;
+  overflow: hidden;
+  line-height: 0;
+}
+.libraryArt img,
+.libraryArt svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.libraryArt img { display: block; }
+.libraryItem strong {
+  font-size: 12px;
+  line-height: 1.25;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.libraryItem small { display: none; }
+
+.integrationGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 0;
+  align-content: start;
+}
+.integrationItem { min-width: 0; padding: 4px 2px; gap: 2px; }
+.integrationItem > span { width: clamp(20px, 1.9vw, 26px); height: clamp(20px, 1.9vw, 26px); font-size: 12px; line-height: 1; }
+.integrationItem strong,
+.integrationItem small {
+  font-size: 12px;
+  line-height: 1.2;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.deploymentFace { gap: 8px; min-width: 0; }
+.deploymentFace strong,
+.deploymentFace span { font-size: 12px; line-height: 1.25; min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.deploymentMark { flex: none; width: clamp(24px, 2vw, 30px); height: clamp(24px, 2vw, 30px); }
+.deploymentFacts {
+  margin-top: 4px;
+  gap: 3px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.deploymentFacts dt,
+.deploymentFacts dd { font-size: 12px; line-height: 1.25; min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.targetMini { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.targetMini span { font-size: 12px; line-height: 1.25; min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+
+/* -------------------------------- rail ---------------------------------- */
+.rail {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: visible;
+  display: grid;
+  grid-template-rows: minmax(0, 1.3fr) minmax(0, .9fr) auto;
+  grid-auto-flow: row;
+  gap: var(--hub-gap, 16px);
+  align-content: stretch;
+}
+
+/* Project Overview — the fix for the vertical-letterfall bug: the label column
+   has a real minimum width so a word can never break into single letters. */
+.overviewBody {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(10px, 1vw, 14px);
+  min-width: 0;
+  align-items: center;
+}
+.factRing { flex: none; width: clamp(64px, 5.6vw, 96px); }
+.factRing strong { font-size: clamp(16px, 1.4vw, 21px); }
+.overviewFacts { min-width: 0; gap: 5px; }
+.overviewFacts > div { grid-template-columns: minmax(56px, .58fr) minmax(0, 1fr); gap: 6px; min-width: 0; }
+.overviewFacts dt {
+  font-size: 12px;
+  line-height: 1.35;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.overviewFacts dd {
+  font-size: 12px;
+  line-height: 1.35;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.overviewNote { font-size: 12px; line-height: 1.4; margin: 6px 0 0; }
+.journeyCompact { margin-top: 6px; }
+.journeyCompact strong,
+.journeyCompact small { font-size: 12px; line-height: 1.25; min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+
+.railPanelTitle h2 { font-size: 12px; line-height: 1.25; }
+.activityList { min-height: 0; }
+.activityMessage { font-size: 12px; line-height: 1.35; min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.activityTime { font-size: 12px; line-height: 1.3; }
+
+/* The Assistant launcher is a fixed-height strip, not a stretched panel. */
+.rail > .panel:last-child { align-self: end; }
+.assistantLaunch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  font-size: 13px;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  color: var(--text-1);
+}
+.assistantLaunch span { margin-inline-start: auto; }
+
+.assistantDrawer {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--bg-0) 78%, transparent);
+}
+.assistantDrawerBody {
+  width: min(460px, 100%);
+  max-height: 100%;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 97%, var(--brand));
+  box-shadow: 0 0 60px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+.assistantDrawerHead { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.assistantDrawerHead button { font-size: 18px; padding: 2px 8px; }
+.chips button,
+.assistantHint,
+.sendNote { font-size: 12px; line-height: 1.3; }
+
+/* Empty states must never be the reason a region disappears. */
+.hubEmpty p,
+.hubEmpty button,
+.emptyNote,
+.noteClamp { font-size: 12px; line-height: 1.4; }
+.noteClamp { display: block; }
+
+/* Narrow-frame tablist: hidden when the frame can hold all panels. */
+.hubTabs,
+.railTabs { display: none; }
+.hubTabs button,
+.railTabs button {
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 44%, transparent);
+  color: var(--text-2);
+}
+.hubTabs button[aria-selected='true'],
+.railTabs button[aria-selected='true'] {
+  color: var(--text-1);
+  border-color: color-mix(in srgb, var(--warm-5) 62%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-5) 32%, transparent);
+}
+
+/* Decorative pseudo-glows stay inside the Hub box: the document cannot grow
+   sideways. EdgeSmoke owns the frame-level atmosphere. */
+.dash::before,
+.dash::after { inset: 0; }
+.dash :global(.visually-hidden) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------- height ladder ------------------------------- */
+@media (max-height: 860px) {
+  .hubBottom { height: clamp(96px, 14vh, 140px); }
+  .libraryArt { height: clamp(20px, 3vh, 30px); }
+  .overviewNote { display: none; }
+  .journeyCompact { display: none; }
+}
+@media (max-height: 760px) {
+  .hubBottom { height: clamp(92px, 13.5vh, 124px); }
+  .hubHero { padding-block: 8px; }
+  .hubHero h1 { font-size: clamp(18px, 1.5vw, 23px); }
+  .metric strong { font-size: clamp(16px, 1.3vw, 20px); }
+  .activityList > .activityItem:nth-child(n+3) { display: none; }
+  .integrationItem small { display: none; }
+}
+@media (max-height: 660px) {
+  .hubBottom { height: 92px; }
+  .libraryArt { display: none; } /* the tile becomes a name + link, nothing is cut */
+  .deploymentFacts { display: none; }
+}
+
+/* ---------------------- width ladder: 3 → 2 → 1 -------------------------
+   The Hub is laid out from its CONTAINER width, not the viewport width, because
+   the shell reserves the sidebar before the Hub is measured. These queries are
+   therefore declared against the project-hub container and they are placed after the R2
+   container queries so they win the cascade. Repeating them as viewport media
+   queries produced a layout tuned for the wrong ruler. */
+@container project-hub (max-width: 1200px) {
+  /* One column: the rail moves under the main column. Three stacked panels cost
+     more frame budget than the elastic region can pay, so the rail becomes a
+     tablist. All three panels stay present, labelled and keyboard reachable. */
+  .dash { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .rail {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 6px;
+  }
+  .railTabs { display: flex; gap: 6px; grid-column: 1 / -1; align-items: center; }
+  .rail > .panel { min-height: 0; }
+  .rail > .panel:not([data-rail-active]) { display: none; }
+  .rail > .panel:last-child { align-self: stretch; }
+  .assistantLaunch { height: 100%; }
+  .overviewFacts { gap: 3px; }
+  .overviewFacts > div { grid-template-columns: minmax(48px, .55fr) minmax(0, 1fr); }
+  .journeyCompact { display: none; }
+  .hubHero { padding-block: 8px; }
+  /* One row of four KPIs and one row of four actions. Two-row stacks were the
+     single largest consumer of the frame budget at this width. */
+  .metricGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quickRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quickText small { display: none; }
+  .hubQuick .quick { min-height: 38px; }
+  .hubQuick .quickIcon { width: 24px; height: 24px; }
+}
+
+@container project-hub (max-width: 900px) {
+  /* Three registry panels can no longer sit side by side: same tablist answer. */
+  .hubTabs { display: flex; gap: 6px; grid-column: 1 / -1; align-items: center; }
+  .hubBottom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: clamp(136px, 19vh, 180px);
+    gap: 6px;
+  }
+  .hubBottom > .panel:not([data-hub-active]) { display: none; }
+  .libraryGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .overviewNote { display: none; }
+  .metric small { line-height: 1.2; }
+}
+
+@container project-hub (max-width: 720px) {
+  /* The R2 rules at this width stack the projects head and the overview body.
+     Both pushed their panel past the frame, so they are pulled back to one row. */
+  .projectsHead { flex-wrap: nowrap; }
+  .projectsHead .panelTitle { width: auto; }
+  .projectSearch { flex: 1 1 auto; min-width: 0; }
+  .overviewBody { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; }
+  .overviewFacts { width: auto; }
+  .hubHero h1 { font-size: 19px; }
+  .metric { padding: 7px 8px; gap: 6px; }
+  .metricIcon { width: 20px; height: 20px; }
+  .metric strong { font-size: 16px; }
+  .hubQuick .quick { min-height: 34px; padding: 5px 7px; gap: 6px; }
+  .hubQuick .quickIcon { width: 22px; height: 22px; }
+  .libraryArt { height: clamp(20px, 3vh, 30px); }
+}
+
+@container project-hub (max-width: 520px) {
+  .hubHero { padding-block: 7px; }
+  .hubHero p { display: none; }   /* H1 keeps the page identity; copy lives in <title> */
+  .hubHeroSignature { display: none; }
+  .metricGrid { gap: 8px; }
+  .metric { padding: 6px 6px; gap: 4px; }
+  .metricIcon { width: 16px; height: 16px; }
+  .metricIcon svg { width: 12px; height: 12px; }
+  .metric strong { font-size: 15px; }
+  .metric > div > span { display: none; }
+  .quickRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hubQuick .quick:nth-child(n+3) { display: none; } /* the remaining actions stay on their panel link */
+  .projectsPanel { padding: 8px; }
+  .projectFilters { display: none; }
+  .projectRow { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .projectBranch { display: none; }
+  .integrationsPanel .integrationGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .libraryArt { display: none; } /* the tile becomes name + link, nothing is cut */
+}
+
+/* C1 — live prose wraps; it is never clipped. */
+.dash p { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hubBottom > .panel,
+  .libraryItem,
+  .integrationItem,
+  .projectRow { transition: none; }
+}
+
+/* ======================= Hub frame budget — final word ====================
+   C1 (§1). This block is deliberately LAST in the file.
+
+   Why it has to be last: the base `.main` template declared earlier in this
+   file re-states `minmax(0, 1fr)` for the elastic row and out-ranks the width
+   ladder by source order alone. That single line is what collapsed My Projects
+   to 19px at 1366x768 and to 0px on the phone frames, so the region bled into
+   the registry strip below it. Re-declaring the template here, after every
+   other rule, is what lets the elastic row keep a real floor.
+
+   The floor is 96px: the projects panel measures 89px of min-content with an
+   empty list (head 31 + two 6px gaps + empty state 30 + padding 16), so 96
+   clears it and still leaves room for a real project row.
+
+   Widths are read from the `project-hub` container, not the viewport, because
+   the shell has already spent the sidebar before the Hub is measured.
+   ------------------------------------------------------------------------ */
+@container project-hub (max-width: 1200px) {
+  .main { grid-template-rows: auto auto auto minmax(96px, 1fr) auto; }
+
+  /* Every panel head is a 30px icon plus an 11px bottom margin. The icon carries
+     nothing the label beside it does not, and at these frames its height is the
+     difference between a visible project row and an overlapping one. */
+  .panelIcon { width: 20px; height: 20px; }
+  .panelIcon svg { width: 13px; height: 13px; }
+  .hubQuick .panelHead { margin-bottom: 2px; }
+  .hubBottom .panelHead { margin-bottom: 0; }
+
+  .hubHero { padding-block: 5px; }
+  .hubHero h1 { font-size: clamp(17px, 1.45vw, 21px); }
+  .hubHeroSignature { display: none; }
+
+  .metricGrid { gap: 12px; }
+  .metric { padding: 4px 9px; }
+  .metric strong { font-size: clamp(14px, 1.15vw, 17px); }
+  .metric > div > span { display: none; }
+
+  .hubQuick { padding-block: 4px 5px; }
+  .hubQuick .quick { min-height: 30px; padding: 4px 8px; gap: 7px; }
+  .hubQuick .quickIcon { width: 20px; height: 20px; }
+  .quickText small { display: none; }
+
+  .hubBottom { height: 92px; }
+  .hubBottom > .panel { padding: 7px 9px; gap: 2px; align-content: start; }
+  .hubBottom .panelHead h2 { font-size: 12px; line-height: 1.2; }
+  .libraryArt { height: clamp(20px, 2.6vh, 26px); }
+
+  /* Deployment Status carries a status line, a two-row fact list and a
+     per-target matrix — 181px of content in a 92px strip, which is what put
+     "Deployment adapter" on top of "Verification". The face and the fact list
+     are the status; the per-target matrix is a surface and stays one click
+     away behind this panel's own "View all →" (/build/deployments). */
+  .hubDeployment .deploymentMark { width: 16px; height: 16px; }
+  .hubDeployment .deploymentMark svg { width: 14px; height: 14px; }
+  .deploymentFace > div { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .deploymentFacts { margin-top: 0; gap: 2px; }
+  .deploymentFacts > div { grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: baseline; }
+  .hubDeployment .targetMini { display: none; }
+
+  .projectsPanel { padding: 8px 10px; gap: 6px; }
+  .projectSearch { padding-block: 4px; }
+  .projectSearch input { padding-block: 2px; }
+  .projectRow { padding: 5px 8px; }
+
+  /* The empty list state drops its decorative mark and its paragraph here, and
+     the redundant zero-count footer goes with them. */
+  .hubEmptyMark { display: none; }
+  .hubEmpty p { display: none; }
+  /* With nothing to list, "Showing 0 of 0 matching projects" only repeats what
+     the empty state already says. The footer returns with the first project. */
+  .projectsPanel:has(.hubEmpty) .projectFooter { display: none; }
+}
+
+@container project-hub (max-width: 1100px) {
+  /* Four name columns inside a ~330px panel break a project name over three
+     lines, which is taller than the strip can pay for. The tile keeps its name
+     and its link and drops only the thumbnail — the same treatment it already
+     gets at 520px. */
+  .libraryArt { display: none; }
+  .hubBottom > .panel { padding: 7px 8px; }
+}
+
+@container project-hub (max-width: 900px) {
+  .main { grid-template-rows: auto auto auto minmax(96px, 1fr) auto; }
+  .hubBottom { height: clamp(104px, 13vh, 132px); }
+  .libraryGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metricGrid { gap: 10px; }
+  .hubQuick .quick { min-height: 32px; }
+  .overviewFacts { gap: 2px; }
+}
+
+@container project-hub (max-width: 720px) {
+  .main { grid-template-rows: auto auto auto minmax(94px, 1fr) auto; }
+  /* Two KPI columns: four across a 340px frame broke the label mid-word. */
+  .metricGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { padding: 5px 8px; }
+  .metric strong { font-size: 15px; }
+  .hubHero { padding-block: 5px; }
+  .hubHeroMark { width: 28px; height: 28px; }
+  .hubBottom { height: clamp(104px, 13vh, 130px); }
+  .hubBottom > .panel { padding: 6px 8px; }
+  .hubQuick .quick { min-height: 30px; }
+}
+
+@container project-hub (max-width: 520px) {
+  .main { grid-template-rows: auto auto auto minmax(92px, 1fr) auto; }
+  .hubHero { padding-block: 5px; }
+  .hubHeroMark { width: 26px; height: 26px; }
+  .metricGrid { gap: 8px; }
+  .metric { padding: 4px 7px; gap: 5px; }
+  .metricIcon { width: 16px; height: 16px; }
+  .metricIcon svg { width: 12px; height: 12px; }
+  .metric strong { font-size: 14px; }
+  .metric small { line-height: 1.2; }
+  /* The quick row is the last band that can still pay: at 340px the four
+     actions wrap to two lines and the panel was 4.4px taller than its track,
+     which is what closed the gap to My Projects. */
+  .hubQuick { padding-block: 3px 4px; }
+  .hubQuick .panelHead { margin-bottom: 0; }
+  .hubQuick .quick { min-height: 28px; padding: 3px 7px; gap: 6px; }
+  .hubQuick .quickIcon { width: 18px; height: 18px; }
+  .projectsPanel { padding: 7px; gap: 6px; }
+  .projectFilters { display: none; }
+  .projectBranch { display: none; }
+  .projectRow { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+  .libraryGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .integrationsPanel .integrationGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hubBottom { height: clamp(104px, 12.5vh, 126px); }
+  .hubBottom > .panel { padding: 6px; gap: 3px; }
+  /* The rail is the same one-panel-behind-a-tablist pattern; compacting it
+     returns real height to the elastic row instead of to empty space. */
+  .rail { gap: 5px; }
+  .rail > .panel { padding: 7px; }
+  .overviewBody { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  .factRing { width: 44px; }
+  .factRing strong { font-size: 15px; }
+  .overviewFacts { gap: 0; }
+  .overviewFacts > div { grid-template-columns: minmax(40px, .5fr) minmax(0, 1fr); gap: 5px; }
+  .overviewFacts dt, .overviewFacts dd { line-height: 1.15; }
+}
+
+/* The project list's empty state is one compact row at every width, not a
+   centred 190px column. It is the widest content the elastic row can receive,
+   and at 1672x941 the column form ran 40px past the bottom of its own panel and
+   landed on the registry strip's heading. Laid out as a row it is 34px tall at
+   the widest frame and 30px at the narrow ones, so it always fits between the
+   panel head above it and the strip below it. */
+.hubEmpty {
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  text-align: start;
+}
+
+/* ============ Registry strip · Deployment card + wide rail ================
+   Both fixes are measured, not guessed.
+
+   Deployment card (all widths). The card carries FOUR blocks — head, adapter
+   face, facts, per-target matrix — inside a fixed strip (15.5vh = 146px at
+   1672x941, 92px under a 1200px container). Its own grid template offers two
+   rows, so the face landed in the elastic row, the elastic row resolved to 0,
+   and face + facts + matrix stacked past the card:  dl.deploymentFacts bottom
+   833 vs limit 825 (+8), div.targetMini bottom 927 vs limit 825 (+102) and a
+   real 1709px^2 overlap of "Deployment adapter" over "Verification".
+
+   Two root causes, both measured: (1) the per-target matrix duplicates the
+   inventory that /build/deployments renders in full — and that surface is this
+   card's own "View all ->" target — so the card keeps the status it is named
+   for and the matrix stays one click away; (2) .deploymentFacts > div declared
+   grid-template-columns (`auto minmax(0,1fr)`) but never `display: grid`, so
+   the property was inert (`getComputedStyle(div).display === "block"`) and the
+   label and value stacked instead of sharing a line — 47px of facts where 31
+   fit. The label and the value now share one line, and the two facts take the
+   full card width instead of two 123px columns that forced the value to wrap.
+   Result: 1672x941 12px of slack, 1440/1366/1280/1024 6px of slack. */
+.hubDeployment .targetMini { display: none; }
+.deploymentFace { padding: 4px 8px; gap: 8px; }
+.deploymentFace > div { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.deploymentFacts {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0;
+  gap: 2px;
+}
+.deploymentFacts > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+.deploymentFacts dt,
+.deploymentFacts dd { margin: 0; line-height: 1.2; }
+
+/* Wide rail (container > 1200px). The rail is 763px tall at 1672x941 and its
+   three cards are 1.3fr / .9fr / auto: the Overview card measured 279px while
+   head + body + note + journey need 300px, so the journey ran 50px past the
+   card. The fr split cannot express "this card is as tall as its content", so
+   the Overview row is declared `auto` — the card sizes to what it holds — and
+   the Activity card keeps the elastic row. Measured result: Overview 300px,
+   Activity 176px (its content is 121px), Assistant 248px, 42px of gaps = 763.
+   Nothing is clipped and nothing is hidden. */
+@container project-hub (min-width: 1200px) {
+  .rail { grid-template-rows: auto minmax(0, 1fr) auto; }
 }

@@ -41,9 +41,9 @@
   padding: clamp(14px, 2.4vh, 26px) clamp(16px, 3.4vw, 54px) clamp(104px, 11vh, 130px);
   text-align: center;
   background:
-    radial-gradient(ellipse 72% 54% at 50% 46%, rgba(28, 14, 52, .34), transparent 72%),
-    radial-gradient(ellipse 46% 30% at 50% 102%, rgba(76, 29, 149, .24), transparent 74%),
-    #040209;
+    radial-gradient(ellipse 72% 54% at 50% 46%, color-mix(in srgb, var(--bg-2) 34%, transparent), transparent 72%),
+    radial-gradient(ellipse 46% 30% at 50% 102%, color-mix(in srgb, var(--bg-2) 24%, transparent), transparent 74%),
+    var(--bg-0);
 }
 /* Below the desktop rail breakpoint the constellation still lives under
    the shell's compact header, so the scene gives that header its height. */
@@ -83,12 +83,12 @@
   pointer-events: none;
   translate: calc(var(--px) * -16px) calc(var(--py) * -11px);
   background:
-    radial-gradient(ellipse 34% 9% at 18% 24%, rgba(216, 180, 254, .22), transparent 70%),
-    radial-gradient(ellipse 26% 7% at 9% 33%, rgba(168, 85, 247, .26), transparent 72%),
-    radial-gradient(ellipse 22% 6% at 27% 16%, rgba(232, 121, 249, .13), transparent 72%),
-    radial-gradient(ellipse 30% 8% at 84% 20%, rgba(196, 132, 252, .2), transparent 70%),
-    radial-gradient(ellipse 22% 7% at 93% 31%, rgba(217, 70, 239, .13), transparent 72%),
-    radial-gradient(ellipse 18% 5% at 74% 33%, rgba(147, 51, 234, .18), transparent 72%);
+    radial-gradient(ellipse 34% 9% at 18% 24%, color-mix(in srgb, var(--text-2) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 26% 7% at 9% 33%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 72%),
+    radial-gradient(ellipse 22% 6% at 27% 16%, color-mix(in srgb, var(--text-2) 13%, transparent), transparent 72%),
+    radial-gradient(ellipse 30% 8% at 84% 20%, color-mix(in srgb, var(--text-2) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 22% 7% at 93% 31%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 72%),
+    radial-gradient(ellipse 18% 5% at 74% 33%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 72%);
   transform: rotate(-8deg);
 }
 .nebulaBank::before,
@@ -103,19 +103,19 @@
   opacity: .48;
 }
 .nebulaBank::before {
-  left: 3%;
+  inset-inline-start: 3%;
   top: 4%;
   background:
-    radial-gradient(ellipse 26% 7% at 44% 48%, rgba(240, 222, 255, .56), transparent 74%),
-    radial-gradient(ellipse 52% 10% at 38% 58%, rgba(192, 132, 252, .3), transparent 76%);
+    radial-gradient(ellipse 26% 7% at 44% 48%, color-mix(in srgb, var(--text-1) 56%, transparent), transparent 74%),
+    radial-gradient(ellipse 52% 10% at 38% 58%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 76%);
   transform: rotate(-27deg);
 }
 .nebulaBank::after {
-  right: 2%;
+  inset-inline-end: 2%;
   top: 1%;
   background:
-    radial-gradient(ellipse 22% 6% at 58% 46%, rgba(244, 214, 255, .44), transparent 74%),
-    radial-gradient(ellipse 46% 9% at 52% 56%, rgba(217, 70, 239, .26), transparent 76%);
+    radial-gradient(ellipse 22% 6% at 58% 46%, color-mix(in srgb, var(--text-1) 44%, transparent), transparent 74%),
+    radial-gradient(ellipse 46% 9% at 52% 56%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 76%);
   transform: rotate(19deg);
 }
 
@@ -146,44 +146,44 @@
 }
 .starFieldA {
   background:
-    radial-gradient(circle at 11.6% 14.2%, rgba(255, 255, 255, .92) 0 .7px, transparent 1.8px),
-    radial-gradient(circle at 14.1% 21.8%, rgba(245, 235, 255, .8) 0 .6px, transparent 1.6px),
-    radial-gradient(circle at 16.8% 12.4%, rgba(255, 255, 255, .72) 0 .5px, transparent 1.4px),
-    radial-gradient(circle at 18.9% 23.6%, rgba(232, 213, 255, .84) 0 .8px, transparent 2px),
-    radial-gradient(circle at 12.4% 26.1%, rgba(255, 255, 255, .62) 0 .5px, transparent 1.4px),
-    radial-gradient(circle at 20.2% 17.2%, rgba(255, 255, 255, .9) 0 .6px, transparent 1.7px);
+    radial-gradient(circle at 11.6% 14.2%, color-mix(in srgb, var(--text-1) 92%, transparent) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 14.1% 21.8%, color-mix(in srgb, var(--text-1) 80%, transparent) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 16.8% 12.4%, color-mix(in srgb, var(--text-1) 72%, transparent) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 18.9% 23.6%, color-mix(in srgb, var(--text-1) 84%, transparent) 0 .8px, transparent 2px),
+    radial-gradient(circle at 12.4% 26.1%, color-mix(in srgb, var(--text-1) 62%, transparent) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 20.2% 17.2%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 .6px, transparent 1.7px);
 }
 .starFieldB {
   background:
-    radial-gradient(circle at 15.6% 30.4%, rgba(219, 190, 255, .58) 0 .5px, transparent 1.5px),
-    radial-gradient(circle at 23.4% 13.8%, rgba(255, 255, 255, .76) 0 .6px, transparent 1.6px),
-    radial-gradient(circle at 9.8% 20.6%, rgba(240, 226, 255, .66) 0 .5px, transparent 1.5px),
-    radial-gradient(circle at 21.7% 27.9%, rgba(255, 255, 255, .54) 0 .4px, transparent 1.3px),
-    radial-gradient(circle at 17.2% 7.6%, rgba(255, 255, 255, .82) 0 .7px, transparent 1.8px),
-    radial-gradient(circle at 25.9% 19.4%, rgba(226, 205, 255, .5) 0 .4px, transparent 1.3px);
+    radial-gradient(circle at 15.6% 30.4%, color-mix(in srgb, var(--text-2) 58%, transparent) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 23.4% 13.8%, color-mix(in srgb, var(--text-1) 76%, transparent) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 9.8% 20.6%, color-mix(in srgb, var(--text-1) 66%, transparent) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 21.7% 27.9%, color-mix(in srgb, var(--text-1) 54%, transparent) 0 .4px, transparent 1.3px),
+    radial-gradient(circle at 17.2% 7.6%, color-mix(in srgb, var(--text-1) 82%, transparent) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 25.9% 19.4%, color-mix(in srgb, var(--text-1) 50%, transparent) 0 .4px, transparent 1.3px);
 }
 .starFieldC {
   background:
-    radial-gradient(circle at 82.3% 11.6%, rgba(255, 255, 255, .88) 0 .7px, transparent 1.8px),
-    radial-gradient(circle at 86.4% 18.9%, rgba(246, 232, 255, .74) 0 .5px, transparent 1.5px),
-    radial-gradient(circle at 89.2% 12.8%, rgba(255, 255, 255, .78) 0 .6px, transparent 1.7px),
-    radial-gradient(circle at 84.1% 23.2%, rgba(234, 205, 255, .62) 0 .5px, transparent 1.4px),
-    radial-gradient(circle at 91.6% 20.4%, rgba(255, 255, 255, .9) 0 .8px, transparent 2px),
-    radial-gradient(circle at 79.8% 17.1%, rgba(255, 255, 255, .58) 0 .4px, transparent 1.3px);
+    radial-gradient(circle at 82.3% 11.6%, color-mix(in srgb, var(--text-1) 88%, transparent) 0 .7px, transparent 1.8px),
+    radial-gradient(circle at 86.4% 18.9%, color-mix(in srgb, var(--text-1) 74%, transparent) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 89.2% 12.8%, color-mix(in srgb, var(--text-1) 78%, transparent) 0 .6px, transparent 1.7px),
+    radial-gradient(circle at 84.1% 23.2%, color-mix(in srgb, var(--text-1) 62%, transparent) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 91.6% 20.4%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 .8px, transparent 2px),
+    radial-gradient(circle at 79.8% 17.1%, color-mix(in srgb, var(--text-1) 58%, transparent) 0 .4px, transparent 1.3px);
 }
 .starFieldD {
   background:
-    radial-gradient(circle at 87.9% 27.6%, rgba(255, 255, 255, .5) 0 .4px, transparent 1.3px),
-    radial-gradient(circle at 93.4% 8.8%, rgba(255, 236, 251, .8) 0 .6px, transparent 1.6px),
-    radial-gradient(circle at 81.2% 7.2%, rgba(255, 255, 255, .64) 0 .5px, transparent 1.5px),
-    radial-gradient(circle at 90.8% 25.1%, rgba(218, 189, 255, .5) 0 .4px, transparent 1.2px),
-    radial-gradient(circle at 77.4% 12.2%, rgba(255, 255, 255, .7) 0 .5px, transparent 1.4px),
-    radial-gradient(circle at 88.6% 5.4%, rgba(255, 255, 255, .56) 0 .4px, transparent 1.3px);
+    radial-gradient(circle at 87.9% 27.6%, color-mix(in srgb, var(--text-1) 50%, transparent) 0 .4px, transparent 1.3px),
+    radial-gradient(circle at 93.4% 8.8%, color-mix(in srgb, var(--text-1) 80%, transparent) 0 .6px, transparent 1.6px),
+    radial-gradient(circle at 81.2% 7.2%, color-mix(in srgb, var(--text-1) 64%, transparent) 0 .5px, transparent 1.5px),
+    radial-gradient(circle at 90.8% 25.1%, color-mix(in srgb, var(--text-2) 50%, transparent) 0 .4px, transparent 1.2px),
+    radial-gradient(circle at 77.4% 12.2%, color-mix(in srgb, var(--text-1) 70%, transparent) 0 .5px, transparent 1.4px),
+    radial-gradient(circle at 88.6% 5.4%, color-mix(in srgb, var(--text-1) 56%, transparent) 0 .4px, transparent 1.3px);
 }
 .starNebula {
   background:
-    radial-gradient(ellipse 18% 11% at 16% 19%, rgba(216, 180, 254, .13), transparent 72%),
-    radial-gradient(ellipse 15% 10% at 84% 16%, rgba(232, 121, 249, .1), transparent 74%);
+    radial-gradient(ellipse 18% 11% at 16% 19%, color-mix(in srgb, var(--text-2) 13%, transparent), transparent 72%),
+    radial-gradient(ellipse 15% 10% at 84% 16%, color-mix(in srgb, var(--text-2) 10%, transparent), transparent 74%);
 }
 
 /* ------------------------------------------------------- pointer lens ---- */
@@ -193,7 +193,7 @@
    vapour and the copy, and is removed on touch screens. */
 .pointerLight {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   z-index: 0;
   width: clamp(420px, 62vmax, 920px);
@@ -201,7 +201,7 @@
   pointer-events: none;
   translate: calc(var(--lx, 50vw) - 50%) calc(var(--ly, 44vh) - 50%);
   background:
-    radial-gradient(circle at 50% 50%, rgba(250, 244, 255, .12), rgba(216, 180, 254, .07) 24%, rgba(139, 92, 246, .04) 46%, transparent 70%);
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--text-1) 12%, transparent), color-mix(in srgb, var(--text-2) 7%, transparent) 24%, color-mix(in srgb, var(--brand) 4%, transparent) 46%, transparent 70%);
   mix-blend-mode: screen;
   opacity: .9;
   filter: blur(2px);
@@ -225,14 +225,14 @@
   position: absolute;
   display: block;
   border-radius: 50%;
-  background: #fbf5ff;
-  box-shadow: 0 0 6px rgba(243, 232, 255, .7);
+  background: var(--text-1);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--text-1) 70%, transparent);
   opacity: .55;
   animation: starTwinkle ease-in-out infinite;
   will-change: opacity, transform;
 }
 .starBright {
-  box-shadow: 0 0 9px 1px rgba(216, 180, 254, .9), 0 0 18px rgba(168, 85, 247, .5);
+  box-shadow: 0 0 9px 1px color-mix(in srgb, var(--text-2) 90%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 50%, transparent);
 }
 
 /* Two dense knots of stars seated in the painted nebula banks. One element
@@ -255,69 +255,69 @@
   height: 24%;
   pointer-events: none;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 0 3px rgba(233, 213, 255, .35));
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--text-1) 35%, transparent));
 }
 .starCluster::before {
-  left: 2%;
+  inset-inline-start: 2%;
   top: 7%;
   background-image:
-    radial-gradient(ellipse 62% 56% at 34% 44%, rgba(216, 180, 254, .16), transparent 72%),
-    radial-gradient(circle 2.2px at 42% 58%, rgba(255, 255, 255, .98) 0 55%, transparent 100%),
-    radial-gradient(circle 1.3px at 60% 40%, rgba(255, 255, 255, .9) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 26% 86%, rgba(245, 235, 255, .72) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 88% 72%, rgba(255, 255, 255, .68) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 6% 26%, rgba(233, 213, 255, .6) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 72% 12%, rgba(255, 255, 255, .78) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 34% 66%, rgba(255, 255, 255, .6) 0 70%, transparent 100%),
-    radial-gradient(circle 1.5px at 18% 32%, rgba(255, 255, 255, .96) 0 70%, transparent 100%),
-    radial-gradient(circle 1.1px at 28% 24%, rgba(243, 232, 255, .88) 0 70%, transparent 100%),
-    radial-gradient(circle 1.8px at 36% 46%, rgba(255, 255, 255, .92) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 12% 58%, rgba(233, 213, 255, .8) 0 70%, transparent 100%),
-    radial-gradient(circle 1.4px at 46% 30%, rgba(255, 255, 255, .9) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 52% 62%, rgba(245, 235, 255, .84) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 22% 14%, rgba(255, 255, 255, .78) 0 70%, transparent 100%),
-    radial-gradient(circle 1.6px at 64% 22%, rgba(255, 255, 255, .9) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 70% 48%, rgba(233, 213, 255, .72) 0 70%, transparent 100%),
-    radial-gradient(circle 1.3px at 38% 72%, rgba(255, 255, 255, .82) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 8% 40%, rgba(245, 235, 255, .7) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 58% 80%, rgba(255, 255, 255, .76) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 30% 56%, rgba(233, 213, 255, .66) 0 70%, transparent 100%),
-    radial-gradient(circle 1.4px at 76% 66%, rgba(255, 255, 255, .74) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 16% 78%, rgba(245, 235, 255, .6) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 82% 38%, rgba(255, 255, 255, .62) 0 70%, transparent 100%),
-    radial-gradient(circle 1.5px at 48% 10%, rgba(255, 255, 255, .86) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 68% 90%, rgba(233, 213, 255, .56) 0 70%, transparent 100%);
+    radial-gradient(ellipse 62% 56% at 34% 44%, color-mix(in srgb, var(--text-2) 16%, transparent), transparent 72%),
+    radial-gradient(circle 2.2px at 42% 58%, color-mix(in srgb, var(--text-1) 98%, transparent) 0 55%, transparent 100%),
+    radial-gradient(circle 1.3px at 60% 40%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 26% 86%, color-mix(in srgb, var(--text-1) 72%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 88% 72%, color-mix(in srgb, var(--text-1) 68%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 6% 26%, color-mix(in srgb, var(--text-1) 60%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 72% 12%, color-mix(in srgb, var(--text-1) 78%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 34% 66%, color-mix(in srgb, var(--text-1) 60%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.5px at 18% 32%, color-mix(in srgb, var(--text-1) 96%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.1px at 28% 24%, color-mix(in srgb, var(--text-1) 88%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.8px at 36% 46%, color-mix(in srgb, var(--text-1) 92%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 12% 58%, color-mix(in srgb, var(--text-1) 80%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.4px at 46% 30%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 52% 62%, color-mix(in srgb, var(--text-1) 84%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 22% 14%, color-mix(in srgb, var(--text-1) 78%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.6px at 64% 22%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 70% 48%, color-mix(in srgb, var(--text-1) 72%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.3px at 38% 72%, color-mix(in srgb, var(--text-1) 82%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 8% 40%, color-mix(in srgb, var(--text-1) 70%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 58% 80%, color-mix(in srgb, var(--text-1) 76%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 30% 56%, color-mix(in srgb, var(--text-1) 66%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.4px at 76% 66%, color-mix(in srgb, var(--text-1) 74%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 16% 78%, color-mix(in srgb, var(--text-1) 60%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 82% 38%, color-mix(in srgb, var(--text-1) 62%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.5px at 48% 10%, color-mix(in srgb, var(--text-1) 86%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 68% 90%, color-mix(in srgb, var(--text-1) 56%, transparent) 0 70%, transparent 100%);
 }
 .starCluster::after {
-  right: 2%;
+  inset-inline-end: 2%;
   top: 3%;
   background-image:
-    radial-gradient(ellipse 58% 54% at 62% 42%, rgba(217, 70, 239, .13), transparent 74%),
-    radial-gradient(circle 2.1px at 62% 46%, rgba(255, 255, 255, .98) 0 55%, transparent 100%),
-    radial-gradient(circle 1.3px at 48% 26%, rgba(255, 255, 255, .9) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 30% 84%, rgba(245, 235, 255, .7) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 90% 74%, rgba(255, 255, 255, .66) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 8% 48%, rgba(233, 213, 255, .58) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 76% 10%, rgba(255, 255, 255, .76) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 54% 92%, rgba(255, 255, 255, .58) 0 70%, transparent 100%),
-    radial-gradient(circle 1.6px at 16% 30%, rgba(255, 255, 255, .92) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 30% 18%, rgba(243, 232, 255, .82) 0 70%, transparent 100%),
-    radial-gradient(circle 1.4px at 44% 38%, rgba(255, 255, 255, .9) 0 70%, transparent 100%),
-    radial-gradient(circle 1.1px at 58% 56%, rgba(245, 235, 255, .8) 0 70%, transparent 100%),
-    radial-gradient(circle 1.8px at 72% 24%, rgba(255, 255, 255, .88) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 84% 44%, rgba(233, 213, 255, .74) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 24% 52%, rgba(255, 255, 255, .8) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 52% 20%, rgba(245, 235, 255, .7) 0 70%, transparent 100%),
-    radial-gradient(circle 1.5px at 66% 70%, rgba(255, 255, 255, .82) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 36% 74%, rgba(233, 213, 255, .64) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 12% 64%, rgba(255, 255, 255, .7) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 80% 80%, rgba(245, 235, 255, .58) 0 70%, transparent 100%),
-    radial-gradient(circle 1.4px at 88% 16%, rgba(255, 255, 255, .8) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 46% 88%, rgba(233, 213, 255, .56) 0 70%, transparent 100%),
-    radial-gradient(circle 1.2px at 20% 8%, rgba(255, 255, 255, .78) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 74% 52%, rgba(245, 235, 255, .66) 0 70%, transparent 100%),
-    radial-gradient(circle 1.1px at 60% 84%, rgba(255, 255, 255, .62) 0 70%, transparent 100%),
-    radial-gradient(circle 1px at 92% 60%, rgba(233, 213, 255, .54) 0 70%, transparent 100%);
+    radial-gradient(ellipse 58% 54% at 62% 42%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 74%),
+    radial-gradient(circle 2.1px at 62% 46%, color-mix(in srgb, var(--text-1) 98%, transparent) 0 55%, transparent 100%),
+    radial-gradient(circle 1.3px at 48% 26%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 30% 84%, color-mix(in srgb, var(--text-1) 70%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 90% 74%, color-mix(in srgb, var(--text-1) 66%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 8% 48%, color-mix(in srgb, var(--text-1) 58%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 76% 10%, color-mix(in srgb, var(--text-1) 76%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 54% 92%, color-mix(in srgb, var(--text-1) 58%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.6px at 16% 30%, color-mix(in srgb, var(--text-1) 92%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 30% 18%, color-mix(in srgb, var(--text-1) 82%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.4px at 44% 38%, color-mix(in srgb, var(--text-1) 90%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.1px at 58% 56%, color-mix(in srgb, var(--text-1) 80%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.8px at 72% 24%, color-mix(in srgb, var(--text-1) 88%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 84% 44%, color-mix(in srgb, var(--text-1) 74%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 24% 52%, color-mix(in srgb, var(--text-1) 80%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 52% 20%, color-mix(in srgb, var(--text-1) 70%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.5px at 66% 70%, color-mix(in srgb, var(--text-1) 82%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 36% 74%, color-mix(in srgb, var(--text-1) 64%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 12% 64%, color-mix(in srgb, var(--text-1) 70%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 80% 80%, color-mix(in srgb, var(--text-1) 58%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.4px at 88% 16%, color-mix(in srgb, var(--text-1) 80%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 46% 88%, color-mix(in srgb, var(--text-1) 56%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.2px at 20% 8%, color-mix(in srgb, var(--text-1) 78%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 74% 52%, color-mix(in srgb, var(--text-1) 66%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1.1px at 60% 84%, color-mix(in srgb, var(--text-1) 62%, transparent) 0 70%, transparent 100%),
+    radial-gradient(circle 1px at 92% 60%, color-mix(in srgb, var(--text-1) 54%, transparent) 0 70%, transparent 100%);
 }
 
 /* A soft lens that traces the pointer through the scene. The JS writes
@@ -326,7 +326,7 @@
 .pointerLight {
   position: absolute;
   z-index: 1;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   width: clamp(300px, 44vmax, 680px);
   aspect-ratio: 1;
@@ -336,7 +336,7 @@
   mix-blend-mode: screen;
   transform: translate3d(calc(var(--lx) - 50%), calc(var(--ly) - 50%), 0);
   background:
-    radial-gradient(circle, rgba(255, 255, 255, .09), rgba(233, 213, 255, .06) 26%, rgba(168, 85, 247, .05) 48%, transparent 72%);
+    radial-gradient(circle, color-mix(in srgb, var(--text-1) 9%, transparent), color-mix(in srgb, var(--text-1) 6%, transparent) 26%, color-mix(in srgb, var(--brand) 5%, transparent) 48%, transparent 72%);
   transition: opacity 700ms ease-out;
   will-change: transform;
 }
@@ -370,12 +370,12 @@
 }
 .dustMote {
   position: absolute;
-  width: clamp(1px, 0.1vw, 2px);
-  height: clamp(1px, 0.1vw, 2px);
+  width: clamp(12px, 0.1vw, 2px);
+  height: clamp(12px, 0.1vw, 2px);
   border-radius: 50%;
-  background: #fbf5ff;
+  background: var(--text-1);
   opacity: 0;
-  box-shadow: 0 0 6px rgba(243, 232, 255, 0.6);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--text-1) 60%, transparent);
   animation: dustDrift linear infinite;
 }
 
@@ -395,7 +395,7 @@
   border-radius: 50%;
   pointer-events: none;
   filter: blur(18px);
-  background: radial-gradient(circle at 50% 50%, rgba(233, 213, 255, .32), rgba(168, 85, 247, .14) 40%, rgba(124, 58, 237, 0) 72%);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--text-1) 32%, transparent), color-mix(in srgb, var(--brand) 14%, transparent) 40%, transparent 72%);
   opacity: 0;
   animation: heroWispRise ease-in-out infinite;
   will-change: transform, opacity;
@@ -419,14 +419,14 @@
   width: 100%;
   max-width: 1560px;
   margin: 0 auto;
-  text-align: left;
+  text-align: start;
 }
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: clamp(8px, .7vw, 12px);
+  gap: clamp(12px, .7vw, 12px);
   margin: 0;
-  color: #fff;
+  color: var(--text-1);
   font-size: clamp(16px, 1.35vw, 21px);
   font-weight: 700;
   letter-spacing: -.02em;
@@ -434,20 +434,20 @@
   white-space: nowrap;
 }
 .brand i {
-  width: clamp(6px, .5vw, 8px);
-  height: clamp(6px, .5vw, 8px);
+  width: clamp(12px, .5vw, 8px);
+  height: clamp(12px, .5vw, 8px);
   border-radius: 50%;
-  background: #fbf5ff;
-  box-shadow: 0 0 10px 2px rgba(196, 132, 252, .9);
+  background: var(--text-1);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--text-2) 90%, transparent);
 }
 .brand span {
   font-size: .78em;
   font-weight: 500;
   letter-spacing: .3em;
-  color: #cbb9e6;
+  color: var(--text-2);
   translate: .18em 0;
 }
-.brand:hover span, .brand:focus-visible span { color: #f3e8ff; }
+.brand:hover span, .brand:focus-visible span { color: var(--text-1); }
 
 .platformLinks {
   display: flex;
@@ -456,8 +456,8 @@
 }
 .platformLinks a {
   position: relative;
-  color: #c9b7e6;
-  font-size: clamp(9px, .72vw, 11px);
+  color: var(--text-2);
+  font-size: clamp(12px, .72vw, 11px);
   font-weight: 600;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -468,22 +468,22 @@
 .platformLinks a + a::before {
   content: '';
   position: absolute;
-  left: calc(clamp(14px, 2vw, 30px) / -2 - 1px);
+  inset-inline-start: calc(clamp(14px, 2vw, 30px) / -2 - 1px);
   top: 50%;
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: rgba(216, 180, 254, .5);
+  background: color-mix(in srgb, var(--text-2) 50%, transparent);
 }
-.platformLinks a:hover, .platformLinks a:focus-visible { color: #f3e8ff; }
+.platformLinks a:hover, .platformLinks a:focus-visible { color: var(--text-1); }
 .platformLinks a::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(233, 213, 255, .8), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-1) 80%, transparent), transparent);
   opacity: 0;
   transition: opacity .22s ease;
 }
@@ -493,24 +493,24 @@
 /* The glossy plane under the signature and the orbs that drift across it. */
 .floor {
   position: absolute;
-  left: -8%;
-  right: -8%;
+  inset-inline-start: -8%;
+  inset-inline-end: -8%;
   top: 55%;
   bottom: -60px;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 44% 9% at 50% 0%, rgba(216, 180, 254, .18), transparent 72%),
-    linear-gradient(180deg, rgba(6, 3, 12, 0) 0%, rgba(6, 3, 12, .5) 16%, rgba(4, 2, 9, .93) 44%, #030108 100%);
+    radial-gradient(ellipse 44% 9% at 50% 0%, color-mix(in srgb, var(--text-2) 18%, transparent), transparent 72%),
+    linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg-0) 50%, transparent) 16%, color-mix(in srgb, var(--bg-0) 93%, transparent) 44%, var(--bg-0) 100%);
 }
 .floor::before {
   content: '';
   position: absolute;
-  left: 4%;
-  right: 4%;
+  inset-inline-start: 4%;
+  inset-inline-end: 4%;
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .35) 22%, rgba(251, 245, 255, .62) 52%, rgba(168, 85, 247, .3) 78%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 35%, transparent) 22%, color-mix(in srgb, var(--text-1) 62%, transparent) 52%, color-mix(in srgb, var(--brand) 30%, transparent) 78%, transparent);
   filter: blur(.4px);
 }
 .orbs {
@@ -524,10 +524,10 @@
   position: absolute;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95), rgba(244, 232, 255, .62) 16%, rgba(192, 132, 252, .5) 42%, rgba(91, 33, 182, .3) 66%, rgba(24, 10, 44, .08) 78%);
+    radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--text-1) 95%, transparent), color-mix(in srgb, var(--text-1) 62%, transparent) 16%, color-mix(in srgb, var(--brand) 50%, transparent) 42%, color-mix(in srgb, var(--brand) 30%, transparent) 66%, color-mix(in srgb, var(--bg-2) 8%, transparent) 78%);
   box-shadow:
-    inset -3px -5px 10px rgba(16, 6, 34, .55),
-    0 0 22px rgba(168, 85, 247, .35);
+    inset -3px -5px 10px color-mix(in srgb, var(--bg-1) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--brand) 35%, transparent);
   translate: calc(var(--px) * 9px) calc(var(--py) * 7px);
   animation: orbFloat ease-in-out infinite;
   will-change: transform;
@@ -541,16 +541,16 @@
 }
 .kicker {
   position: absolute;
-  top: clamp(4px, 2.2vh, 22px);
+  top: clamp(12px, 2.2vh, 22px);
   left: 50%;
   translate: -50% 0;
   padding-inline: clamp(30px, 3.4vw, 54px);
   font-family: Verdana, Geneva, sans-serif;
-  font-size: clamp(8.5px, .7vw, 10.5px);
+  font-size: clamp(12px, .7vw, 10.5px);
   font-weight: 600;
   letter-spacing: .5em;
   text-transform: uppercase;
-  color: #cbb9e6;
+  color: var(--text-2);
   white-space: nowrap;
 }
 .kicker::before,
@@ -560,19 +560,19 @@
   top: 50%;
   width: clamp(22px, 3.4vw, 58px);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .45));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 45%, transparent));
 }
-.kicker::before { right: 100%; }
-.kicker::after { left: 100%; transform: scaleX(-1); }
+.kicker::before { inset-inline-end: 100%; }
+.kicker::after { inset-inline-start: 100%; transform: scaleX(-1); }
 
 .tagline {
   position: relative;
   z-index: 4;
-  margin: clamp(2px, .8vh, 8px) 0 0;
-  color: #cbb9e6;
-  font-size: clamp(11px, .95vw, 14px);
+  margin: clamp(12px, .8vh, 8px) 0 0;
+  color: var(--text-2);
+  font-size: clamp(12px, .95vw, 14px);
   letter-spacing: .08em;
-  text-shadow: 0 2px 18px rgba(2, 1, 8, .8);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--bg-0) 80%, transparent);
 }
 
 /* ---------------------------------------------------------------- rack ---- */
@@ -583,38 +583,39 @@
   flex-wrap: wrap;
   align-items: stretch;
   justify-content: center;
-  gap: clamp(6px, .65vw, 10px);
+  gap: clamp(12px, .65vw, 10px);
   width: 100%;
   max-width: 1340px;
-  margin: clamp(8px, 1.4vh, 18px) auto 0;
+  margin: clamp(12px, 1.4vh, 18px) auto 0;
 }
 .surface {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: clamp(8px, .75vw, 12px);
+  gap: clamp(12px, .75vw, 12px);
   min-height: 44px;
-  padding: 7px clamp(14px, 1.35vw, 20px) 7px clamp(11px, 1vw, 15px);
+  padding-block: 7px 7px;
+  padding-inline: clamp(14px, 1.35vw, 20px) clamp(12px, 1vw, 15px);
   border-radius: 999px;
-  border: 1px solid rgba(222, 194, 255, .44);
-  background-color: #160c28;
+  border: 1px solid color-mix(in srgb, var(--text-2) 44%, transparent);
+  background-color: var(--bg-2);
   background-image:
-    linear-gradient(160deg, rgba(58, 34, 92, .6), rgba(14, 8, 26, .9) 68%),
-    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(196, 132, 252, .14), transparent 66%);
+    linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 60%, transparent), color-mix(in srgb, var(--bg-1) 90%, transparent) 68%),
+    radial-gradient(ellipse 70% 90% at 26% 0%, color-mix(in srgb, var(--text-2) 14%, transparent), transparent 66%);
   box-shadow:
-    inset 0 1px 0 rgba(250, 240, 255, .28),
-    inset 0 0 18px rgba(168, 85, 247, .12),
-    0 10px 26px rgba(2, 1, 8, .42),
-    0 0 26px rgba(147, 81, 220, .16);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 28%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--brand) 12%, transparent),
+    0 10px 26px color-mix(in srgb, var(--bg-0) 42%, transparent),
+    0 0 26px color-mix(in srgb, var(--brand) 16%, transparent);
   backdrop-filter: blur(10px);
-  color: #f7f0ff;
+  color: var(--text-1);
   font-family: Verdana, Geneva, sans-serif;
   font-size: clamp(12.5px, 1vw, 15px);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.1;
   white-space: nowrap;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   opacity: 0;
   transform: translateY(10px);
@@ -637,8 +638,8 @@
   flex: none;
   width: clamp(25px, 1.8vw, 30px);
   aspect-ratio: 1;
-  color: #e9d5ff;
-  filter: drop-shadow(0 0 7px rgba(192, 132, 252, .5));
+  color: var(--text-1);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--brand) 50%, transparent));
   transition: color .26s ease, filter .26s ease;
 }
 .surfaceIcon svg { width: 62%; height: 62%; }
@@ -657,11 +658,11 @@
 .surfaceHint {
   display: block;
   font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
-  font-size: clamp(7.5px, .58vw, 8.5px);
+  font-size: clamp(12px, .58vw, 8.5px);
   font-weight: 500;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: #bfa8de;
+  color: var(--text-2);
 }
 .surfaceGlow {
   position: absolute;
@@ -669,36 +670,36 @@
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(circle at 30% 18%, rgba(235, 214, 255, .26), transparent 52%),
-    linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 46%);
+    radial-gradient(circle at 30% 18%, color-mix(in srgb, var(--text-1) 26%, transparent), transparent 52%),
+    linear-gradient(180deg, color-mix(in srgb, var(--text-1) 6%, transparent), transparent 46%);
   opacity: 0;
   transition: opacity .26s ease;
 }
 .surface:hover,
 .surface:focus-visible {
   transform: translateY(-3px);
-  border-color: rgba(240, 222, 255, .72);
+  border-color: color-mix(in srgb, var(--text-1) 72%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .28),
-    inset 0 0 22px rgba(182, 120, 248, .16),
-    0 0 32px rgba(164, 101, 237, .42),
-    0 16px 34px rgba(2, 1, 8, .48);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 28%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--warm-4) 16%, transparent),
+    0 0 32px color-mix(in srgb, var(--warm-4) 42%, transparent),
+    0 16px 34px color-mix(in srgb, var(--bg-0) 48%, transparent);
 }
 .surface:hover .surfaceGlow,
 .surface:focus-visible .surfaceGlow { opacity: 1; }
 .surface:hover .surfaceIcon,
 .surface:focus-visible .surfaceIcon {
-  color: #fff;
-  filter: drop-shadow(0 0 10px rgba(216, 180, 254, .85));
+  color: var(--text-1);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--text-2) 85%, transparent));
 }
-.surface:focus-visible { outline: 2px solid #e9d5ff; outline-offset: 3px; }
+.surface:focus-visible { outline: 2px solid var(--text-1); outline-offset: 3px; }
 /* Build is the primary way in. */
 .surface.build {
-  border-color: rgba(238, 218, 255, .6);
+  border-color: color-mix(in srgb, var(--text-1) 60%, transparent);
   background-image:
-    linear-gradient(160deg, rgba(80, 47, 124, .68), rgba(19, 10, 36, .92) 68%),
-    radial-gradient(ellipse 70% 90% at 26% 0%, rgba(216, 180, 254, .2), transparent 66%);
-  padding-right: clamp(17px, 1.55vw, 24px);
+    linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 68%, transparent), color-mix(in srgb, var(--bg-1) 92%, transparent) 68%),
+    radial-gradient(ellipse 70% 90% at 26% 0%, color-mix(in srgb, var(--text-2) 20%, transparent), transparent 66%);
+  padding-inline-end: clamp(17px, 1.55vw, 24px);
 }
 
 /* ------------------------------------------------------ small screens ---- */
@@ -717,8 +718,8 @@
     padding-inline: 14px;
     padding-bottom: clamp(112px, 15vh, 148px);
   }
-  .kicker { font-size: 8px; letter-spacing: .4em; }
-  .tagline { font-size: 11.5px; letter-spacing: .06em; }
+  .kicker { font-size: 12px; letter-spacing: .4em; }
+  .tagline { font-size: 12px; letter-spacing: .06em; }
   .rack {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -736,14 +737,14 @@
   .surfaceText { align-items: center; }
   .surface.build { grid-column: 1 / -1; }
   .platformLinks { gap: 14px; }
-  .platformLinks a { font-size: 8.5px; letter-spacing: .14em; }
-  .platformLinks a + a::before { left: -8px; }
+  .platformLinks a { font-size: 12px; letter-spacing: .14em; }
+  .platformLinks a + a::before { inset-inline-start: -8px; }
 }
 
 @media (max-width: 420px) {
   .surfaceLabel { font-size: 12px; }
   .surfaceIcon { width: 22px; }
-  .surfaceHint { font-size: 7px; }
+  .surfaceHint { font-size: 12px; }
 }
 
 @media (max-height: 760px) and (min-width: 701px) {
@@ -826,7 +827,7 @@
 .titleBand .kicker {
   position: relative;
   top: auto;
-  left: auto;
+  inset-inline-start: auto;
   translate: none;
   display: block;
   margin-bottom: 9px;
@@ -838,24 +839,24 @@
   position: relative;
   inset: auto;
   margin: 0;
-  color: #f8f3ff;
+  color: var(--text-1);
   font-family: Verdana, Geneva, sans-serif;
   font-size: clamp(34px, 4.1vw, 58px);
   font-weight: 500;
   letter-spacing: -.055em;
   line-height: 1;
-  text-shadow: 0 0 30px rgba(178, 116, 244, .16);
+  text-shadow: 0 0 30px color-mix(in srgb, var(--brand) 16%, transparent);
 }
 .titleBand .heading span {
   display: inline-block;
   margin-inline-start: .28em;
-  color: #cdb6e6;
+  color: var(--text-2);
   font-size: .42em;
   font-weight: 500;
   letter-spacing: .3em;
   vertical-align: .32em;
 }
-.titleBand .tagline { margin-top: 12px; font-size: clamp(11px, .9vw, 14px); }
+.titleBand .tagline { margin-top: 12px; font-size: clamp(12px, .9vw, 14px); }
 
 .orbitStage {
   position: absolute;
@@ -868,9 +869,9 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  color: #cfa4ff;
+  color: var(--text-2);
   pointer-events: none;
-  filter: drop-shadow(0 0 6px rgba(178, 116, 244, .55));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 55%, transparent));
 }
 .signature {
   position: absolute;
@@ -878,7 +879,7 @@
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  filter: drop-shadow(0 0 44px rgba(168, 99, 240, .34));
+  filter: drop-shadow(0 0 44px color-mix(in srgb, var(--brand) 34%, transparent));
 }
 /* The glossy plane under the signature and the orbs that drift across it.
    It fades back to nothing before the limb, because an opaque floor here
@@ -888,8 +889,8 @@
   bottom: auto;
   height: 24%;
   background:
-    radial-gradient(ellipse 44% 9% at 50% 0%, rgba(216, 180, 254, .18), transparent 72%),
-    linear-gradient(180deg, rgba(6, 3, 12, 0) 0%, rgba(6, 3, 12, .34) 42%, rgba(4, 2, 9, 0) 100%);
+    radial-gradient(ellipse 44% 9% at 50% 0%, color-mix(in srgb, var(--text-2) 18%, transparent), transparent 72%),
+    linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg-0) 34%, transparent) 42%, transparent 100%);
 }
 .orbitStage .rack {
   position: absolute;
@@ -901,10 +902,10 @@
 }
 .orbitStage .surface { position: absolute; opacity: 1; }
 .orbitStage .surface.build { left: 50%; top: 5%; translate: -50% 0; }
-.orbitStage .surface.providers { left: 5%; top: 32%; }
-.orbitStage .surface.models { right: 5%; top: 32%; }
-.orbitStage .surface.terminal { left: 13%; bottom: 20%; }
-.orbitStage .surface.deployments { right: 13%; bottom: 20%; }
+.orbitStage .surface.providers { inset-inline-start: 5%; top: 32%; }
+.orbitStage .surface.models { inset-inline-end: 5%; top: 32%; }
+.orbitStage .surface.terminal { inset-inline-start: 13%; bottom: 20%; }
+.orbitStage .surface.deployments { inset-inline-end: 13%; bottom: 20%; }
 
 /* The bottom limb is deliberately visible in the 82–90% frame band: a lit
    horizon with a sunrise at its centre, which is the only strong light source
@@ -912,21 +913,21 @@
 .limb {
   position: absolute;
   z-index: -1;
-  left: -12%;
-  right: -12%;
+  inset-inline-start: -12%;
+  inset-inline-end: -12%;
   top: auto;
   bottom: -27%;
   width: auto;
   height: 43%;
   pointer-events: none;
   border-radius: 50% 50% 0 0 / 18% 18% 0 0;
-  border: 1px solid rgba(214, 180, 255, .34);
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
   background:
-    radial-gradient(ellipse 58% 62% at 50% 0%, rgba(126, 72, 208, .42), transparent 72%),
-    radial-gradient(ellipse at 50% 0%, rgba(71, 34, 121, .42), rgba(7, 3, 15, .98) 58%);
+    radial-gradient(ellipse 58% 62% at 50% 0%, color-mix(in srgb, var(--brand) 42%, transparent), transparent 72%),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--bg-2) 42%, transparent), color-mix(in srgb, var(--bg-0) 98%, transparent) 58%);
   box-shadow:
-    0 -18px 90px rgba(140, 82, 224, .34),
-    inset 0 2px 0 rgba(240, 222, 255, .3);
+    0 -18px 90px color-mix(in srgb, var(--brand) 34%, transparent),
+    inset 0 2px 0 color-mix(in srgb, var(--text-1) 30%, transparent);
   opacity: .96;
 }
 /* The lit rim: a thin luminous band that follows the horizon arc. */
@@ -936,7 +937,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(ellipse 64% 34% at 50% 0%, rgba(232, 213, 255, .3), transparent 68%);
+  background: radial-gradient(ellipse 64% 34% at 50% 0%, color-mix(in srgb, var(--text-1) 30%, transparent), transparent 68%);
   filter: blur(1px);
 }
 /* The sunrise at the horizon centre. */
@@ -949,17 +950,17 @@
   height: clamp(64px, 10vh, 128px);
   translate: -50% -46%;
   pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, .72), rgba(233, 213, 255, .38) 28%, rgba(168, 85, 247, .18) 56%, transparent 74%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--text-1) 72%, transparent), color-mix(in srgb, var(--text-1) 38%, transparent) 28%, color-mix(in srgb, var(--brand) 18%, transparent) 56%, transparent 74%);
   filter: blur(8px);
   mix-blend-mode: screen;
 }
 
 @media (min-width: 701px) and (max-width: 1100px) {
   .orbitStage { inset-inline: 1%; }
-  .orbitStage .surface.providers { left: 2%; }
-  .orbitStage .surface.models { right: 2%; }
-  .orbitStage .surface.terminal { left: 6%; }
-  .orbitStage .surface.deployments { right: 6%; }
+  .orbitStage .surface.providers { inset-inline-start: 2%; }
+  .orbitStage .surface.models { inset-inline-end: 2%; }
+  .orbitStage .surface.terminal { inset-inline-start: 6%; }
+  .orbitStage .surface.deployments { inset-inline-end: 6%; }
 }
 
 @media (max-height: 760px) and (min-width: 701px) {
@@ -986,7 +987,7 @@
     margin-top: 22px;
   }
   .orbitRings, .orbitStage .floor { display: none; }
-  .signature { position: relative; left: auto; top: auto; translate: none; margin: -14px 0 -4px; transform: scale(.78); }
+  .signature { position: relative; inset-inline-start: auto; top: auto; translate: none; margin: -14px 0 -4px; transform: scale(.78); }
   .orbitStage .rack {
     position: relative;
     inset: auto;
@@ -1011,11 +1012,11 @@
     white-space: normal;
   }
   .orbitStage .surface.build { grid-column: 1 / -1; }
-  .limb { left: -45%; right: -45%; bottom: -18%; height: 34%; opacity: .7; }
+  .limb { inset-inline-start: -45%; inset-inline-end: -45%; bottom: -18%; height: 34%; opacity: .7; }
 }
 
 @media (max-width: 420px) {
   .titleBand { margin-top: 24px; }
   .signature { transform: scale(.7); margin-block: -24px -12px; }
-  .orbitStage .surface { font-size: 11px; }
+  .orbitStage .surface { font-size: 12px; }
 }

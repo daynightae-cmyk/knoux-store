@@ -13,11 +13,11 @@
    ========================================================================== */
 
 .dev-cinematic {
-  --kn-rail-line: rgba(216, 180, 254, .16);
-  --kn-rail-ink: #efe7fb;
-  --kn-rail-dim: #b3a8cd;
-  --kn-violet: #a855f7;
-  --kn-violet-soft: #c084fc;
+  --kn-rail-line: color-mix(in srgb, var(--text-2) 16%, transparent);
+  --kn-rail-ink: var(--text-1);
+  --kn-rail-dim: var(--text-2);
+  --kn-violet: var(--brand);
+  --kn-violet-soft: var(--brand);
   --kn-ease: cubic-bezier(.16, .84, .34, 1);
   --kn-spring: cubic-bezier(.22, 1.18, .32, 1);
 }
@@ -32,7 +32,7 @@
 .dev-cinematic .dev-sidebar {
   position: relative;
   isolation: isolate;
-  scrollbar-color: rgba(168, 85, 247, .34) transparent;
+  scrollbar-color: color-mix(in srgb, var(--brand) 34%, transparent) transparent;
 }
 .dev-cinematic .dev-sidebar::before {
   content: '';
@@ -41,8 +41,8 @@
   inset-inline-end: 0;
   width: 1px;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(216, 180, 254, .42) 22%, rgba(168, 85, 247, .2) 58%, transparent);
-  filter: drop-shadow(0 0 8px rgba(168, 85, 247, .55));
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--text-2) 42%, transparent) 22%, color-mix(in srgb, var(--brand) 20%, transparent) 58%, transparent);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 55%, transparent));
 }
 .dev-cinematic .dev-sidebar::after {
   content: '';
@@ -51,8 +51,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 150% 12% at 0% 0%, rgba(124, 58, 237, .2), transparent 70%),
-    radial-gradient(ellipse 130% 16% at 0% 100%, rgba(88, 28, 135, .22), transparent 72%);
+    radial-gradient(ellipse 150% 12% at 0% 0%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 130% 16% at 0% 100%, color-mix(in srgb, var(--bg-2) 22%, transparent), transparent 72%);
 }
 
 /* Brand: the canonical mark inside a small glass housing, then the wordmark. */
@@ -65,19 +65,19 @@
   width: 34px;
   height: 38px;
   border-radius: 11px;
-  border: 1px solid rgba(216, 180, 254, .3);
-  background: linear-gradient(150deg, rgba(88, 48, 150, .55), rgba(16, 10, 30, .8));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 22px rgba(147, 51, 234, .3);
+  border: 1px solid color-mix(in srgb, var(--text-2) 30%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--brand) 55%, transparent), color-mix(in srgb, var(--bg-1) 80%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 14%, transparent), 0 0 22px color-mix(in srgb, var(--brand) 30%, transparent);
 }
-.dev-sidebar__mark svg { width: 17px; height: 27px; filter: drop-shadow(0 0 6px rgba(192, 132, 252, .8)); }
+.dev-sidebar__mark svg { width: 17px; height: 27px; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 80%, transparent)); }
 .dev-cinematic .dev-sidebar__brand small {
   padding: 3px 6px;
-  border: 1px solid rgba(216, 180, 254, .22);
+  border: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
   border-radius: 5px;
-  color: #d6c6f2;
-  background: rgba(168, 85, 247, .1);
+  color: var(--text-2);
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
 }
-.dev-cinematic .dev-dot { background: #e9d5ff; box-shadow: 0 0 12px rgba(216, 180, 254, .95); }
+.dev-cinematic .dev-dot { background: var(--text-1); box-shadow: 0 0 12px color-mix(in srgb, var(--text-2) 95%, transparent); }
 
 /* The arrival is part of the instrument, so the status rail can summon it
    again without a reload. It sits with the other utilities rather than in the
@@ -86,17 +86,17 @@
 .dev-cinematic .dev-utility-actions { align-items: center; }
 .dev-cinematic .dev-utility-actions button { white-space: nowrap; }
 .dev-cinematic .dev-utility-actions .dev-utility-replay {
-  color: #eadcfd;
-  border-color: rgba(216, 180, 254, .3);
-  background: linear-gradient(120deg, rgba(109, 40, 217, .26), rgba(20, 13, 36, .58));
+  color: var(--text-1);
+  border-color: color-mix(in srgb, var(--text-2) 30%, transparent);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--brand) 26%, transparent), color-mix(in srgb, var(--bg-1) 58%, transparent));
   transition: border-color .25s var(--kn-ease), box-shadow .25s var(--kn-ease), color .25s var(--kn-ease);
 }
 .dev-cinematic .dev-utility-actions .dev-utility-replay:hover {
-  color: #fff;
-  border-color: rgba(233, 213, 255, .58);
-  box-shadow: 0 0 16px rgba(168, 85, 247, .3);
+  color: var(--text-1);
+  border-color: color-mix(in srgb, var(--text-1) 58%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 30%, transparent);
 }
-.dev-cinematic .dev-utility-actions .dev-utility-replay:focus-visible { outline: 2px solid rgba(233, 213, 255, .8); outline-offset: 2px; }
+.dev-cinematic .dev-utility-actions .dev-utility-replay:focus-visible { outline: 2px solid color-mix(in srgb, var(--text-1) 80%, transparent); outline-offset: 2px; }
 
 /* The stage scrolls; the rail is the instrument's horizon. A luminous hairline
    rides the top edge of the status rail and fills with the real scroll depth,
@@ -114,24 +114,24 @@
   transform: scaleX(var(--kn-read, 0));
   transform-origin: left;
   opacity: var(--kn-read-on, 0);
-  background: linear-gradient(90deg, rgba(124, 58, 237, .9), #d8b4fe 58%, #fbf7ff);
-  box-shadow: 0 0 10px rgba(168, 85, 247, .75);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 90%, transparent), var(--text-2) 58%, var(--text-1));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--brand) 75%, transparent);
 }
 
 /* Rail micro-polish: the travelling capsule is the system's signature, so the
    active destination's icon housing carries the light with it — a lit glass
    bead that reads as the same object arriving, not a state change. */
 .dev-cinematic .dev-nav-link span { transition: background .3s var(--kn-ease), color .3s var(--kn-ease), box-shadow .3s var(--kn-ease); }
-.dev-cinematic .dev-nav-link:hover span { color: #efe4fd; }
+.dev-cinematic .dev-nav-link:hover span { color: var(--text-1); }
 .dev-cinematic .dev-nav-link--active span {
-  color: #f3e8ff;
-  background: rgba(168, 85, 247, .28);
-  box-shadow: 0 0 14px rgba(168, 85, 247, .45), inset 0 1px 0 rgba(255, 255, 255, .22);
+  color: var(--text-1);
+  background: color-mix(in srgb, var(--warm-5) 28%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-5) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 22%, transparent);
 }
 .dev-cinematic .dev-nav-link--active small {
-  color: #e9d5ff;
-  border-color: rgba(233, 213, 255, .4);
-  background: rgba(168, 85, 247, .22);
+  color: var(--text-1);
+  border-color: color-mix(in srgb, var(--text-1) 40%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 22%, transparent);
 }
 
 /* New build: the one primary action on the rail, so it carries the light. */
@@ -141,11 +141,11 @@
   align-items: center;
   min-height: 42px;
   border-radius: 12px;
-  border-color: rgba(216, 180, 254, .3);
-  color: #f6f1ff;
+  border-color: color-mix(in srgb, var(--warm-3) 40%, transparent);
+  color: var(--text-1);
   letter-spacing: .01em;
-  background: linear-gradient(120deg, rgba(109, 40, 217, .42), rgba(24, 15, 44, .82) 70%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 10px 26px rgba(40, 8, 80, .38);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--warm-3) 44%, transparent), color-mix(in srgb, var(--bg-2) 82%, transparent) 70%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent), 0 10px 26px color-mix(in srgb, var(--bg-2) 38%, transparent);
   transition: border-color .25s var(--kn-ease), box-shadow .25s var(--kn-ease), transform .25s var(--kn-ease);
 }
 .dev-cinematic .dev-sidebar__action::after {
@@ -155,17 +155,17 @@
   inset-inline-start: -60%;
   width: 45%;
   pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(243, 232, 255, .22), transparent);
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--text-1) 22%, transparent), transparent);
   transform: skewX(-18deg);
   transition: inset-inline-start .6s var(--kn-ease);
 }
 .dev-cinematic .dev-sidebar__action:hover {
-  border-color: rgba(233, 213, 255, .6);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 12px 30px rgba(76, 29, 149, .45), 0 0 22px rgba(147, 51, 234, .3);
+  border-color: color-mix(in srgb, var(--text-1) 60%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent), 0 12px 30px color-mix(in srgb, var(--bg-2) 45%, transparent), 0 0 22px color-mix(in srgb, var(--warm-4) 30%, transparent);
   transform: translateY(-1px);
 }
 .dev-cinematic .dev-sidebar__action:hover::after { inset-inline-start: 120%; }
-.dev-cinematic .dev-sidebar__action span { color: #e9d5ff; }
+.dev-cinematic .dev-sidebar__action span { color: var(--text-1); }
 
 /* ---------------------------------------------------------------------------
    2. The moving capsule
@@ -182,14 +182,14 @@
   top: 0;
   height: var(--rail-h, 48px);
   border-radius: 13px;
-  border: 1px solid rgba(226, 205, 255, .42);
+  border: 1px solid color-mix(in srgb, var(--text-1) 42%, transparent);
   background:
-    linear-gradient(118deg, rgba(139, 92, 246, .4), rgba(76, 29, 149, .22) 58%, rgba(20, 12, 38, .1)),
-    radial-gradient(ellipse 60% 130% at 0% 50%, rgba(192, 132, 252, .26), transparent 70%);
+    linear-gradient(118deg, color-mix(in srgb, var(--warm-3) 44%, transparent), color-mix(in srgb, var(--bg-2) 22%, transparent) 58%, color-mix(in srgb, var(--bg-1) 10%, transparent)),
+    radial-gradient(ellipse 60% 130% at 0% 50%, color-mix(in srgb, var(--warm-4) 30%, transparent), transparent 70%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    inset 0 -12px 22px rgba(88, 28, 135, .3),
-    0 0 26px rgba(147, 51, 234, .3);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent),
+    inset 0 -12px 22px color-mix(in srgb, var(--bg-2) 30%, transparent),
+    0 0 26px color-mix(in srgb, var(--warm-4) 32%, transparent);
   opacity: var(--rail-on, 0);
   transform: translateY(var(--rail-y, 0px));
   transition: transform .5s var(--kn-spring), height .5s var(--kn-spring), opacity .3s ease;
@@ -207,8 +207,8 @@
   height: calc(var(--rail-h, 48px) * .5);
   margin-top: calc(var(--rail-h, 48px) * .25);
   border-radius: 3px;
-  background: linear-gradient(180deg, #f5ecff, #a855f7);
-  box-shadow: 0 0 14px rgba(216, 180, 254, .95), 0 0 30px rgba(147, 51, 234, .6);
+  background: linear-gradient(180deg, var(--text-1), var(--brand));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--text-2) 95%, transparent), 0 0 30px color-mix(in srgb, var(--brand) 60%, transparent);
   opacity: var(--rail-on, 0);
   transform: translateY(var(--rail-y, 0px));
   transition: transform .5s var(--kn-spring), height .5s var(--kn-spring), margin-top .5s var(--kn-spring), opacity .3s ease;
@@ -227,9 +227,9 @@
   animation-delay: calc(40ms + var(--rail-index, 0) * 26ms);
 }
 .dev-cinematic .dev-nav-link:hover {
-  border-color: rgba(216, 180, 254, .2);
-  background: linear-gradient(118deg, rgba(76, 45, 128, .34), rgba(16, 11, 30, .12));
-  box-shadow: inset 0 1px 0 rgba(233, 213, 255, .07);
+  border-color: color-mix(in srgb, var(--warm-4) 20%, transparent);
+  background: linear-gradient(118deg, color-mix(in srgb, var(--bg-2) 34%, transparent), color-mix(in srgb, var(--bg-1) 12%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 7%, transparent);
   transform: translateX(3px);
 }
 .dev-cinematic .dev-nav-link:active { transform: translateX(3px) scale(.985); }
@@ -244,11 +244,11 @@
    edge light instead of drawing a second, competing indicator. */
 .dev-cinematic .dev-nav-link--active::before {
   inset-inline-start: 1px;
-  left: auto;
+  inset-inline-start: auto;
   top: 22%;
   bottom: 22%;
   width: 2px;
-  background: linear-gradient(180deg, rgba(245, 236, 255, .95), rgba(168, 85, 247, .2));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text-1) 95%, transparent), color-mix(in srgb, var(--warm-5) 20%, transparent));
   box-shadow: none;
 }
 .dev-cinematic .dev-nav-link span {
@@ -256,13 +256,13 @@
   transition: color .25s var(--kn-ease), border-color .25s var(--kn-ease), background .25s var(--kn-ease), box-shadow .25s var(--kn-ease);
 }
 .dev-cinematic .dev-nav-link:hover span {
-  color: #f3e8ff;
-  background: rgba(168, 85, 247, .2);
-  box-shadow: inset 0 0 12px rgba(168, 85, 247, .3), 0 0 14px rgba(147, 51, 234, .22);
+  color: var(--text-1);
+  background: color-mix(in srgb, var(--warm-4) 20%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-4) 30%, transparent), 0 0 14px color-mix(in srgb, var(--warm-4) 22%, transparent);
 }
 .dev-cinematic .dev-nav-link--active span {
-  background: linear-gradient(150deg, rgba(233, 213, 255, .26), rgba(168, 85, 247, .16));
-  box-shadow: inset 0 0 14px rgba(216, 180, 254, .3), 0 0 18px rgba(192, 132, 252, .35);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--text-1) 26%, transparent), color-mix(in srgb, var(--warm-5) 16%, transparent));
+  box-shadow: inset 0 0 14px color-mix(in srgb, var(--warm-5) 30%, transparent), 0 0 18px color-mix(in srgb, var(--warm-5) 35%, transparent);
 }
 .dev-cinematic .dev-nav-link small {
   min-width: 25px;
@@ -270,36 +270,36 @@
   transition: color .25s var(--kn-ease), background .25s var(--kn-ease), border-color .25s var(--kn-ease);
 }
 .dev-cinematic .dev-nav-link--active small {
-  color: #fbf7ff;
-  background: rgba(233, 213, 255, .18);
-  border-color: rgba(233, 213, 255, .38);
-  box-shadow: 0 0 12px rgba(192, 132, 252, .25);
+  color: var(--warm-ink);
+  background: color-mix(in srgb, var(--warm-5) 22%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 48%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--warm-5) 30%, transparent);
 }
 
 /* Projects and host facts become quiet instrument cards, not stray text. */
 .dev-cinematic .dev-sidebar__projects {
   position: relative;
   padding: 14px 10px 4px;
-  border-top: 1px solid rgba(216, 180, 254, .1);
+  border-top: 1px solid color-mix(in srgb, var(--text-2) 10%, transparent);
 }
-.dev-cinematic .dev-sidebar__projects .dev-mini-label { color: #c3b6dd; }
+.dev-cinematic .dev-sidebar__projects .dev-mini-label { color: var(--text-2); }
 .dev-cinematic .dev-sidebar__projects .dev-mini-label button {
   width: 20px;
   height: 20px;
-  border: 1px solid rgba(216, 180, 254, .24);
+  border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent);
   border-radius: 6px;
-  color: #e2d4f8;
+  color: var(--text-1);
   line-height: 1;
   transition: background .2s var(--kn-ease), border-color .2s var(--kn-ease);
 }
-.dev-cinematic .dev-sidebar__projects .dev-mini-label button:hover { background: rgba(168, 85, 247, .22); border-color: rgba(233, 213, 255, .5); }
+.dev-cinematic .dev-sidebar__projects .dev-mini-label button:hover { background: color-mix(in srgb, var(--warm-4) 22%, transparent); border-color: color-mix(in srgb, var(--text-1) 50%, transparent); }
 .dev-cinematic .dev-sidebar__projects a {
   display: flex;
   align-items: center;
   gap: 9px;
   padding: 5px 7px;
   border-radius: 8px;
-  color: #bdb3d2;
+  color: var(--text-2);
   transition: color .2s var(--kn-ease), background .2s var(--kn-ease);
 }
 .dev-cinematic .dev-sidebar__projects a::before {
@@ -309,21 +309,21 @@
   height: 5px;
   margin: 0;
   border-radius: 50%;
-  background: rgba(192, 132, 252, .7);
-  box-shadow: 0 0 8px rgba(168, 85, 247, .6);
+  background: color-mix(in srgb, var(--brand) 70%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--brand) 60%, transparent);
 }
-.dev-cinematic .dev-sidebar__projects a:hover { color: #f3ebff; background: rgba(124, 58, 237, .16); }
+.dev-cinematic .dev-sidebar__projects a:hover { color: var(--text-1); background: color-mix(in srgb, var(--warm-4) 16%, transparent); }
 .dev-cinematic .dev-sidebar__facts {
-  border-top: 1px solid rgba(216, 180, 254, .12);
-  background: linear-gradient(180deg, rgba(20, 12, 36, .34), transparent);
+  border-top: 1px solid color-mix(in srgb, var(--text-2) 12%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 34%, transparent), transparent);
 }
-.dev-cinematic .dev-sidebar__facts dt { color: #9d92b8; }
-.dev-cinematic .dev-sidebar__facts dd { color: #cfc4e4; }
+.dev-cinematic .dev-sidebar__facts dt { color: var(--text-3); }
+.dev-cinematic .dev-sidebar__facts dd { color: var(--text-2); }
 
 /* The bottom instrument strip: a hairline of light and calmer typography. */
 .dev-cinematic .dev-status-rail {
   position: relative;
-  background: linear-gradient(180deg, rgba(12, 8, 22, .55), rgba(8, 5, 16, .82));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 55%, transparent), color-mix(in srgb, var(--bg-0) 82%, transparent));
   backdrop-filter: blur(8px);
 }
 .dev-cinematic .dev-status-rail::before {
@@ -333,9 +333,9 @@
   top: -1px;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .34), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 34%, transparent), transparent);
 }
-.dev-cinematic .dev-status-rail i { background: #c4b5fd; box-shadow: 0 0 8px rgba(168, 85, 247, .8); }
+.dev-cinematic .dev-status-rail i { background: var(--text-2); box-shadow: 0 0 8px color-mix(in srgb, var(--brand) 80%, transparent); }
 
 /* ---------------------------------------------------------------------------
    3. Between surfaces — the KNOUX gate
@@ -346,8 +346,8 @@
    ------------------------------------------------------------------------ */
 .dev-route-transition__veil {
   background:
-    linear-gradient(180deg, transparent calc(50% - .5px), rgba(233, 213, 255, .18) 50%, transparent calc(50% + .5px)),
-    radial-gradient(ellipse 34% 36% at 50% 46%, rgba(147, 51, 234, .2), transparent 70%);
+    linear-gradient(180deg, transparent calc(50% - .5px), color-mix(in srgb, var(--text-1) 18%, transparent) 50%, transparent calc(50% + .5px)),
+    radial-gradient(ellipse 34% 36% at 50% 46%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 70%);
   backdrop-filter: none;
 }
 .dev-route-transition__veil::before,
@@ -357,40 +357,40 @@
   inset-inline: 0;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(233, 213, 255, .75), transparent);
-  filter: drop-shadow(0 0 12px rgba(168, 85, 247, .8));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-1) 75%, transparent), transparent);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--brand) 80%, transparent));
 }
 .dev-route-transition__veil::before { top: 0; animation: knGateSeam .72s var(--kn-ease) both; }
 .dev-route-transition__veil::after { bottom: 0; animation: knGateSeam .72s var(--kn-ease) both; }
 .dev-route-transition__core {
   border-radius: 26px;
-  border-color: rgba(226, 205, 255, .32);
+  border-color: color-mix(in srgb, var(--text-1) 32%, transparent);
   background:
-    linear-gradient(155deg, rgba(56, 32, 96, .72), rgba(10, 6, 22, .88)),
-    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(192, 132, 252, .16), transparent 70%);
+    linear-gradient(155deg, color-mix(in srgb, var(--bg-2) 72%, transparent), color-mix(in srgb, var(--bg-0) 88%, transparent)),
+    radial-gradient(ellipse 70% 60% at 50% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%);
   box-shadow:
-    0 0 70px rgba(124, 58, 237, .4),
-    inset 0 1px 0 rgba(255, 255, 255, .14),
-    inset 0 0 46px rgba(192, 132, 252, .1);
+    0 0 70px color-mix(in srgb, var(--brand) 40%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 14%, transparent),
+    inset 0 0 46px color-mix(in srgb, var(--brand) 10%, transparent);
 }
-.dev-route-transition__mark::before { border-top-color: #fbf7ff; border-inline-end-color: rgba(192, 132, 252, .5); }
-.dev-route-transition__mark::after { border-bottom-color: rgba(233, 213, 255, .8); }
+.dev-route-transition__mark::before { border-top-color: var(--text-1); border-inline-end-color: color-mix(in srgb, var(--brand) 50%, transparent); }
+.dev-route-transition__mark::after { border-bottom-color: color-mix(in srgb, var(--text-1) 80%, transparent); }
 .dev-route-transition__code {
-  font: 600 9px/1 var(--font-mono, monospace);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .34em;
   padding-inline-start: .34em;
-  color: #e9d5ff;
-  text-shadow: 0 0 14px rgba(192, 132, 252, .8);
+  color: var(--text-1);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--brand) 80%, transparent);
 }
 .dev-route-transition__word {
-  background: linear-gradient(180deg, #ffffff, #d9c2ff 70%, #a855f7);
+  background: linear-gradient(180deg, var(--text-1), var(--text-2) 70%, var(--brand));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   text-shadow: none;
-  filter: drop-shadow(0 0 16px rgba(168, 85, 247, .5));
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--brand) 50%, transparent));
 }
-.dev-route-transition__label { color: #cdbcf0; letter-spacing: .28em; padding-inline-start: .28em; }
+.dev-route-transition__label { color: var(--text-2); letter-spacing: .28em; padding-inline-start: .28em; }
 
 /* The arriving surface takes one breath: 10px of travel and a short focus
    pull. Applied imperatively by BuildRouteTransition, never on first paint. */
@@ -409,9 +409,9 @@
   z-index: 20;
   display: flex;
   min-height: 57px;
-  border-bottom-color: rgba(216, 180, 254, .34);
-  background: rgba(7, 4, 16, .92);
-  box-shadow: 0 1px 0 rgba(243, 232, 255, .07), 0 10px 26px rgba(2, 1, 8, .5);
+  border-bottom-color: color-mix(in srgb, var(--text-2) 34%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 92%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text-1) 7%, transparent), 0 10px 26px color-mix(in srgb, var(--bg-0) 50%, transparent);
 }
 /* One crisp luminous seam under the identity bar, so the hub reads as a framed
    operating surface rather than a page that happens to start. */
@@ -422,7 +422,7 @@
   bottom: -1px;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .5) 18%, rgba(240, 196, 106, .34) 50%, rgba(216, 180, 254, .5) 82%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 50%, transparent) 18%, color-mix(in srgb, var(--gold) 34%, transparent) 50%, color-mix(in srgb, var(--text-2) 50%, transparent) 82%, transparent);
 }
 .dev-cinematic.dev-shell--apps .dev-shell__top > .dev-shell__identity { display: flex; }
 .dev-cinematic.dev-shell--apps .dev-shell__top > .dev-mini-label { display: block; }
@@ -430,9 +430,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  border-color: rgba(216, 180, 254, .3);
+  border-color: color-mix(in srgb, var(--text-2) 30%, transparent);
   border-radius: 9px;
-  background: rgba(34, 20, 58, .72);
+  background: color-mix(in srgb, var(--bg-2) 72%, transparent);
 }
 .dev-cinematic.dev-shell--apps .dev-crumb { height: 28px; flex: none; }
 /* The hub floats over the section's own cosmic field. The shell stage, the
@@ -456,9 +456,9 @@
    the shell shows through. */
 .dev-cinematic.dev-shell--apps .knoux-stage__sky {
   background:
-    radial-gradient(ellipse 54% 46% at 50% 108%, rgba(124, 58, 237, .34), transparent 66%),
-    radial-gradient(ellipse 46% 40% at 6% -8%, rgba(109, 40, 217, .30), transparent 72%),
-    radial-gradient(ellipse 44% 38% at 94% 4%, rgba(88, 28, 135, .34), transparent 70%) !important;
+    radial-gradient(ellipse 54% 46% at 50% 108%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 66%),
+    radial-gradient(ellipse 46% 40% at 6% -8%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 94% 4%, color-mix(in srgb, var(--bg-2) 34%, transparent), transparent 70%) !important;
 }
 /* The stage paints a second cosmic field of its own — its own sky, nebula, star
    texture and planetary limb — and that layer sits on top of the shell's own
@@ -478,20 +478,20 @@
 .dev-cinematic.dev-shell--apps .dev-shell__content > .dev-crumb { display: none; }
 .dev-shell__trail {
   display: flex; align-items: center; gap: 8px; min-width: 0;
-  color: #b6a3d4; font: 10.5px var(--font-mono, monospace); letter-spacing: .12em;
+  color: var(--text-2); font: 12px var(--font-mono, monospace); letter-spacing: .12em;
   text-transform: uppercase;
 }
 .dev-shell__trail span { white-space: nowrap; }
-.dev-shell__trail-current { color: #fbbf24; text-shadow: 0 0 14px rgba(251, 191, 36, .5); }
+.dev-shell__trail-current { color: var(--gold); text-shadow: 0 0 14px color-mix(in srgb, var(--gold) 50%, transparent); }
 .dev-shell__status {
   display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto;
   padding: 5px 13px;
-  border: 1px solid rgba(216, 180, 254, .3); border-radius: 999px;
-  background: rgba(20, 12, 36, .6); color: #d6c6ef;
-  font: 9.5px var(--font-mono, monospace); letter-spacing: .12em; text-transform: uppercase;
-  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .09);
+  border: 1px solid color-mix(in srgb, var(--text-2) 30%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-1) 60%, transparent); color: var(--text-2);
+  font: 12px var(--font-mono, monospace); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 9%, transparent);
 }
-.dev-shell__status i { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 9px rgba(167, 139, 250, .8); flex: none; }
+.dev-shell__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 9px color-mix(in srgb, var(--brand) 80%, transparent); flex: none; }
 @media (max-width: 1100px) {
   .dev-cinematic.dev-shell--apps .dev-shell__trail { display: none; }
 }
@@ -506,10 +506,10 @@
   --dev-content-pad: 24px;
 }
 .dev-cinematic.dev-shell--apps .knoux-stage {
-  padding-top: clamp(8px, 1.2vh, 14px);
-  padding-bottom: clamp(10px, 1.6vh, 18px);
+  padding-top: clamp(12px, 1.2vh, 14px);
+  padding-bottom: clamp(12px, 1.6vh, 18px);
   padding-inline: clamp(14px, 1.6vw, 26px);
-  gap: clamp(7px, 1vh, 12px);
+  gap: clamp(12px, 1vh, 12px);
 }
 .dev-cinematic.dev-shell--apps .dev-route:has(> .knoux-stage) {
   /* `flex-basis: 0`, not `auto`: the hub's rows are fractional, so the route has
@@ -527,10 +527,10 @@
 }
 .dev-cinematic.dev-shell--apps .knoux-stage__title { max-width: min(900px, 72%); }
 .dev-cinematic.dev-shell--apps .knoux-stage__title h1 {
-  margin-block: clamp(3px, .6vh, 7px);
+  margin-block: clamp(12px, .6vh, 7px);
   font-size: clamp(27px, 3vw, 44px);
 }
-.dev-cinematic.dev-shell--apps .knoux-stage__title p { font-size: clamp(11.5px, .95vw, 13.5px); line-height: 1.5; }
+.dev-cinematic.dev-shell--apps .knoux-stage__title p { font-size: clamp(12px, .95vw, 13.5px); line-height: 1.5; }
 .dev-cinematic.dev-shell--apps .dev-sidebar__brand { justify-content: space-between; }
 .dev-cinematic.dev-shell--apps .dev-sidebar__close { display: block; }
 
@@ -553,10 +553,10 @@ html[data-build-boot='armed'] .dev-boot {
   pointer-events: none;
   clip-path: inset(0 0 0 0);
   background:
-    radial-gradient(ellipse 46% 40% at 50% 46%, rgba(109, 40, 217, .34), transparent 70%),
-    radial-gradient(ellipse 80% 34% at 50% 108%, rgba(88, 48, 168, .42), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 84% 8%, rgba(124, 58, 237, .22), transparent 70%),
-    #05030c;
+    radial-gradient(ellipse 46% 40% at 50% 46%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 34% at 50% 108%, color-mix(in srgb, var(--brand) 42%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 84% 8%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    var(--bg-0);
 }
 .dev-boot.is-leaving {
   clip-path: inset(49.9% 0 49.9% 0);
@@ -573,8 +573,8 @@ html[data-build-boot='armed'] .dev-boot {
   top: 50%;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 2%, rgba(216, 180, 254, .28) 30%, rgba(245, 236, 255, .75) 50%, rgba(216, 180, 254, .28) 70%, transparent 98%);
-  box-shadow: 0 0 18px rgba(192, 132, 252, .35);
+  background: linear-gradient(90deg, transparent 2%, color-mix(in srgb, var(--text-2) 28%, transparent) 30%, color-mix(in srgb, var(--text-1) 75%, transparent) 50%, color-mix(in srgb, var(--text-2) 28%, transparent) 70%, transparent 98%);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--brand) 35%, transparent);
 }
 /* Two tilted orbital ellipses crossing behind the core: the mark sits at the
    crossing of its own orbits, the way the landing planet carries its rings. */
@@ -587,12 +587,12 @@ html[data-build-boot='armed'] .dev-boot {
 }
 .dev-boot__halo::before {
   inset: 8% -12%;
-  border: 1px solid rgba(192, 132, 252, .28);
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
   transform: rotate(-16deg) scaleY(.42);
 }
 .dev-boot__halo::after {
   inset: 18% -4%;
-  border: 1px dashed rgba(216, 180, 254, .2);
+  border: 1px dashed color-mix(in srgb, var(--text-2) 20%, transparent);
   transform: rotate(11deg) scaleY(.42);
 }
 .dev-boot__stars,
@@ -602,15 +602,15 @@ html[data-build-boot='armed'] .dev-boot {
   content: '';
   pointer-events: none;
   background-image:
-    radial-gradient(1.3px 1.3px at 12% 22%, #fff, transparent),
-    radial-gradient(1px 1px at 32% 8%, #e9d5ff, transparent),
-    radial-gradient(1.2px 1.2px at 58% 18%, #fff, transparent),
-    radial-gradient(.9px .9px at 76% 34%, #d8b4fe, transparent),
-    radial-gradient(1.1px 1.1px at 22% 58%, #efe6ff, transparent),
-    radial-gradient(1px 1px at 44% 76%, #fff, transparent),
-    radial-gradient(1.4px 1.4px at 68% 66%, #e9d5ff, transparent),
-    radial-gradient(.9px .9px at 88% 82%, #fff, transparent),
-    radial-gradient(1.1px 1.1px at 8% 88%, #d8b4fe, transparent);
+    radial-gradient(1.3px 1.3px at 12% 22%, var(--text-1), transparent),
+    radial-gradient(1px 1px at 32% 8%, var(--text-1), transparent),
+    radial-gradient(1.2px 1.2px at 58% 18%, var(--text-1), transparent),
+    radial-gradient(.9px .9px at 76% 34%, var(--text-2), transparent),
+    radial-gradient(1.1px 1.1px at 22% 58%, var(--text-1), transparent),
+    radial-gradient(1px 1px at 44% 76%, var(--text-1), transparent),
+    radial-gradient(1.4px 1.4px at 68% 66%, var(--text-1), transparent),
+    radial-gradient(.9px .9px at 88% 82%, var(--text-1), transparent),
+    radial-gradient(1.1px 1.1px at 8% 88%, var(--text-2), transparent);
   background-size: 34% 38%;
   opacity: .6;
   animation: knBootDrift 9s linear infinite;
@@ -622,7 +622,7 @@ html[data-build-boot='armed'] .dev-boot {
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(168, 85, 247, .3), rgba(109, 40, 217, .12) 42%, transparent 66%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand) 30%, transparent), color-mix(in srgb, var(--brand) 12%, transparent) 42%, transparent 66%);
   animation: knBootHalo 2.6s var(--kn-ease) infinite;
 }
 .dev-boot__paths {
@@ -631,31 +631,31 @@ html[data-build-boot='armed'] .dev-boot {
   height: auto;
   pointer-events: none;
   opacity: .56;
-  stroke: rgba(216, 180, 254, .24);
+  stroke: color-mix(in srgb, var(--text-2) 24%, transparent);
   stroke-width: 1;
   stroke-dasharray: 3 8;
 }
-.dev-boot__paths ellipse:first-child { stroke: rgba(251, 191, 36, .28); stroke-dasharray: 2 10; }
-.dev-boot__paths path { stroke: rgba(192, 132, 252, .1); }
+.dev-boot__paths ellipse:first-child { stroke: color-mix(in srgb, var(--gold) 28%, transparent); stroke-dasharray: 2 10; }
+.dev-boot__paths path { stroke: color-mix(in srgb, var(--brand) 10%, transparent); }
 .dev-boot__destinations { position: absolute; inset: 0; pointer-events: none; }
 .dev-boot__destinations span {
   position: absolute;
   padding: 6px 9px;
-  border: 1px solid rgba(216, 180, 254, .22);
+  border: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
   border-radius: 999px;
-  background: rgba(13, 8, 28, .7);
-  color: #d8c7ef;
-  font: 8px/1 var(--font-mono, monospace);
+  background: color-mix(in srgb, var(--bg-1) 70%, transparent);
+  color: var(--text-2);
+  font: 12px/1 var(--font-mono, monospace);
   letter-spacing: .2em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 18px rgba(147, 51, 234, .14);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 14%, transparent);
   animation: knGateDestination .7s var(--kn-ease) both;
   animation-delay: calc(var(--gate-index) * 110ms);
 }
 .dev-boot__destinations span:nth-child(1) { top: 15%; left: 50%; transform: translateX(-50%); }
-.dev-boot__destinations span:nth-child(2) { top: 34%; left: 12%; }
-.dev-boot__destinations span:nth-child(3) { bottom: 24%; left: 17%; }
-.dev-boot__destinations span:nth-child(4) { top: 34%; right: 12%; }
-.dev-boot__destinations span:nth-child(5) { right: 17%; bottom: 24%; }
+.dev-boot__destinations span:nth-child(2) { top: 34%; inset-inline-start: 12%; }
+.dev-boot__destinations span:nth-child(3) { bottom: 24%; inset-inline-start: 17%; }
+.dev-boot__destinations span:nth-child(4) { top: 34%; inset-inline-end: 12%; }
+.dev-boot__destinations span:nth-child(5) { inset-inline-end: 17%; bottom: 24%; }
 .dev-boot__core {
   position: relative;
   display: grid;
@@ -683,15 +683,15 @@ html[data-build-boot='armed'] .dev-boot {
 }
 .dev-boot__orbit::before {
   inset: 0;
-  border: 1px solid rgba(216, 180, 254, .22);
-  border-top-color: #f5ecff;
-  border-inline-end-color: rgba(192, 132, 252, .55);
+  border: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
+  border-top-color: var(--text-1);
+  border-inline-end-color: color-mix(in srgb, var(--brand) 55%, transparent);
   animation: devRouteSpin 2.2s linear infinite;
 }
 .dev-boot__orbit::after {
   inset: 24px;
-  border: 1px dashed rgba(192, 132, 252, .3);
-  border-bottom-color: rgba(233, 213, 255, .8);
+  border: 1px dashed color-mix(in srgb, var(--brand) 30%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--text-1) 80%, transparent);
   animation: devRouteSpin 3.4s linear infinite reverse;
 }
 .dev-boot__satellite {
@@ -706,40 +706,40 @@ html[data-build-boot='armed'] .dev-boot {
   left: 50%;
   width: 5px;
   height: 5px;
-  margin-left: -2.5px;
+  margin-inline-start: -2.5px;
   border-radius: 50%;
-  background: var(--signal-amber, #fbbf24);
-  box-shadow: 0 0 12px rgba(251, 191, 36, .9), 0 0 26px rgba(251, 191, 36, .5);
+  background: var(--signal-amber, var(--gold));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 90%, transparent), 0 0 26px color-mix(in srgb, var(--gold) 50%, transparent);
 }
 .dev-boot__mark { position: relative; display: grid; place-items: center; width: 132px; height: 190px; }
 .dev-boot__word {
   font: 600 20px/1 var(--sans, sans-serif);
   letter-spacing: .5em;
   padding-inline-start: .5em;
-  background: linear-gradient(180deg, #fff, #ddc9ff 62%, #a855f7);
+  background: linear-gradient(180deg, var(--text-1), var(--text-2) 62%, var(--brand));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(168, 85, 247, .45));
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--brand) 45%, transparent));
 }
 .dev-boot__sub {
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 9px/1 var(--font-mono, monospace);
+  font: 12px/1 var(--font-mono, monospace);
   letter-spacing: .42em;
   padding-inline-start: .42em;
-  color: #cbb8ee;
+  color: var(--text-2);
 }
 .dev-boot__sub::before,
 .dev-boot__sub::after {
   content: '';
   width: 34px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .6));
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 60%, transparent));
 }
 .dev-boot__sub::after { transform: scaleX(-1); }
-.dev-boot__gate-label { color: #b9a6d4; font: 7px/1 var(--font-mono, monospace); letter-spacing: .28em; }
+.dev-boot__gate-label { color: var(--text-2); font: 12px/1 var(--font-mono, monospace); letter-spacing: .28em; }
 .dev-boot__line {
   position: relative;
   width: min(240px, 56vw);
@@ -747,15 +747,15 @@ html[data-build-boot='armed'] .dev-boot {
   margin-top: 4px;
   border-radius: 2px;
   overflow: hidden;
-  background: rgba(216, 180, 254, .14);
+  background: color-mix(in srgb, var(--text-2) 14%, transparent);
 }
 .dev-boot__line i {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   transform-origin: left;
-  background: linear-gradient(90deg, rgba(168, 85, 247, .1), #c084fc 55%, #fbf7ff);
-  box-shadow: 0 0 14px rgba(192, 132, 252, .8);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 10%, transparent), var(--brand) 55%, var(--text-1));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 80%, transparent);
   animation: knBootLine 1.6s cubic-bezier(.5, 0, .2, 1) forwards;
 }
 .dev-boot__meta {
@@ -766,12 +766,12 @@ html[data-build-boot='armed'] .dev-boot {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  font: 8px/1.6 var(--font-mono, monospace);
+  font: 12px/1.6 var(--font-mono, monospace);
   letter-spacing: .26em;
-  color: #b7a4d8;
+  color: var(--text-2);
   text-transform: uppercase;
 }
-.dev-boot__meta [data-boot-phase] { color: #e6d8fb; text-align: center; animation: knBootPhase .5s var(--kn-ease) both; }
+.dev-boot__meta [data-boot-phase] { color: var(--text-1); text-align: center; animation: knBootPhase .5s var(--kn-ease) both; }
 @keyframes knBootPhase {
   from { transform: translateY(4px); }
   to { transform: none; }
@@ -784,7 +784,7 @@ html[data-build-boot='armed'] .dev-boot {
   position: absolute;
   width: 26px;
   height: 26px;
-  border: 1px solid rgba(216, 180, 254, .34);
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
   pointer-events: none;
   animation: knBootCorner .8s var(--kn-ease) forwards;
 }

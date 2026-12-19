@@ -396,7 +396,11 @@ test.describe('composition', () => {
     if ((page.viewportSize()?.width ?? 1280) < 1100) {
       await page.getByRole('group', { name: 'Application Hub zone' }).getByRole('button', { name: 'Registry' }).click();
     }
-    await page.getByRole('button', { name: 'PREVIEW', exact: true }).click();
+    // The shell's own surface switcher (`.dev-shell__views`) also has a PREVIEW
+    // button, so an unscoped role query is a strict-mode violation. The button
+    // that drives this page's preview lives inside `#main-content`; the shell
+    // switcher sits outside it.
+    await page.locator('#main-content').getByRole('button', { name: 'PREVIEW', exact: true }).click();
     const frame = page.frameLocator('.dev-app-preview iframe');
     await expect(frame.locator('h1')).toBeVisible();
     await expect(frame.locator('html')).toHaveAttribute('lang', 'en');

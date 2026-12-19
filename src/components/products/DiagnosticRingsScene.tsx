@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface DiagnosticRingsSceneProps {
   seed: number;
@@ -23,6 +24,11 @@ export function DiagnosticRingsScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const ok = readKnouxRgb('--ok').join(',');
+    const warn = readKnouxRgb('--warn').join(',');
     const rand = seeded(seed);
     const layers = buildLayers(rand);
     let width = 0;
@@ -48,7 +54,7 @@ export function DiagnosticRingsScene({
 
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08090a';
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       assembly = Math.min(1, assembly + dt * 0.18);
@@ -67,7 +73,7 @@ export function DiagnosticRingsScene({
         if (alpha <= 0.02) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226,224,231,${alpha})`;
+        ctx.fillStyle = `rgba(${text1},${alpha})`;
         ctx.fill();
       }
 
@@ -86,9 +92,9 @@ export function DiagnosticRingsScene({
       // Ring 1 (mid): SAFE_CLEANUP tools
       // Ring 2 (outer): SYSTEM_REPAIR tools
       const ringDefs = [
-        { radiusFactor: 0.24, sectorCount: 8, color: [161, 138, 203], label: 'READ_ONLY', alpha: 0.1 },
-        { radiusFactor: 0.46, sectorCount: 12, color: [169, 209, 142], label: 'SAFE_CLEANUP', alpha: 0.08 },
-        { radiusFactor: 0.72, sectorCount: 18, color: [161, 138, 203], label: 'SYSTEM_REPAIR', alpha: 0.06 },
+        { radiusFactor: 0.24, sectorCount: 8, color: brand, label: 'READ_ONLY', alpha: 0.1 },
+        { radiusFactor: 0.46, sectorCount: 12, color: ok, label: 'SAFE_CLEANUP', alpha: 0.08 },
+        { radiusFactor: 0.72, sectorCount: 18, color: brand, label: 'SYSTEM_REPAIR', alpha: 0.06 },
       ];
 
       for (let r = 0; r < 3; r++) {
@@ -97,13 +103,12 @@ export function DiagnosticRingsScene({
 
         const eased = ringAssembly * ringAssembly * (3 - 2 * ringAssembly);
         const def = ringDefs[r];
-        const [cr, cg, cb] = def.color;
         const radius = scale * def.radiusFactor * (0.3 + eased * 0.9);
 
         // Base ring
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${cr},${cg},${cb},${def.alpha * eased})`;
+        ctx.strokeStyle = `rgba(${def.color},${def.alpha * eased})`;
         ctx.lineWidth = 0.8;
         ctx.stroke();
 
@@ -131,12 +136,12 @@ export function DiagnosticRingsScene({
 
             let dotColor: string;
             if (isResolved) {
-              dotColor = `rgba(169,209,142,${0.55 * sAssembly})`;
+              dotColor = `rgba(${ok},${0.55 * sAssembly})`;
             } else if (isFault) {
               const faultPulse = 0.3 + 0.3 * Math.sin(t * 4 + s);
-              dotColor = `rgba(200,170,100,${faultPulse * sAssembly})`;
+              dotColor = `rgba(${warn},${faultPulse * sAssembly})`;
             } else {
-              dotColor = `rgba(${cr},${cg},${cb},${0.35 * sAssembly})`;
+              dotColor = `rgba(${def.color},${0.35 * sAssembly})`;
             }
 
             const dotR = 2.5 + sAssembly * 1.5;
@@ -153,8 +158,7 @@ export function DiagnosticRingsScene({
           const arcA = Math.min(1, (assembly - 0.3) * 2);
           ctx.beginPath();
           ctx.arc(cx, cy, radius, scanAngle - sweepSpan / 2, scanAngle + sweepSpan / 2);
-          const [scr, scg, scb] = def.color;
-          ctx.strokeStyle = `rgba(${scr},${scg},${scb},${0.45 * arcA * eased})`;
+          ctx.strokeStyle = `rgba(${def.color},${0.45 * arcA * eased})`;
           ctx.lineWidth = 2.5;
           ctx.stroke();
 
@@ -162,8 +166,8 @@ export function DiagnosticRingsScene({
           const hx = cx + Math.cos(scanAngle) * radius;
           const hy = cy + Math.sin(scanAngle) * radius;
           const grad = ctx.createRadialGradient(hx, hy, 0, hx, hy, 12);
-          grad.addColorStop(0, `rgba(${scr},${scg},${scb},${0.5 * arcA})`);
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          grad.addColorStop(0, `rgba(${def.color},${0.5 * arcA})`);
+          grad.addColorStop(1, 'transparent');
           ctx.beginPath();
           ctx.arc(hx, hy, 12, 0, Math.PI * 2);
           ctx.fillStyle = grad;
@@ -179,7 +183,7 @@ export function DiagnosticRingsScene({
           const arcAngle = (a / 3) * Math.PI * 2 + t * 0.18;
           ctx.beginPath();
           ctx.arc(cx, cy, outerRadius, arcAngle, arcAngle + 0.5);
-          ctx.strokeStyle = `rgba(161,138,203,${0.1 * outerA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.1 * outerA})`;
           ctx.lineWidth = 1.2;
           ctx.stroke();
         }
@@ -194,9 +198,9 @@ export function DiagnosticRingsScene({
         // Inner fill
         ctx.beginPath();
         ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(169,209,142,${0.12 * coreA})`;
+        ctx.fillStyle = `rgba(${ok},${0.12 * coreA})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(169,209,142,${0.4 * coreA})`;
+        ctx.strokeStyle = `rgba(${ok},${0.4 * coreA})`;
         ctx.lineWidth = 1;
         ctx.stroke();
 
@@ -206,7 +210,7 @@ export function DiagnosticRingsScene({
           const ma = Math.max(0, coreA - i * 0.18);
           ctx.beginPath();
           ctx.arc(cx, cy, mr, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(161,138,203,${0.12 * ma})`;
+          ctx.strokeStyle = `rgba(${brand},${0.12 * ma})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }

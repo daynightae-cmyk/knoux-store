@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface SystemNucleusSceneProps {
   seed: number;
@@ -23,6 +24,9 @@ export function SystemNucleusScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const text2 = readKnouxRgb('--text-2').join(',');
     const rand = seeded(seed);
     const layers = buildLayers(rand);
     let width = 0;
@@ -55,21 +59,21 @@ export function SystemNucleusScene({
       ctx.closePath();
 
       if (isCore) {
-        ctx.fillStyle = `rgba(161,138,203,${0.18 * alpha})`;
+        ctx.fillStyle = `rgba(${brand},${0.18 * alpha})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(161,138,203,${0.6 * alpha})`;
+        ctx.strokeStyle = `rgba(${brand},${0.6 * alpha})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
       } else if (isViolet) {
-        ctx.fillStyle = `rgba(161,138,203,${0.1 * alpha})`;
+        ctx.fillStyle = `rgba(${brand},${0.1 * alpha})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(178,150,214,${0.4 * alpha})`;
+        ctx.strokeStyle = `rgba(${text2},${0.4 * alpha})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       } else {
-        ctx.fillStyle = `rgba(232,229,238,${0.06 * alpha})`;
+        ctx.fillStyle = `rgba(${text1},${0.06 * alpha})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(232,229,238,${0.25 * alpha})`;
+        ctx.strokeStyle = `rgba(${text1},${0.25 * alpha})`;
         ctx.lineWidth = 0.7;
         ctx.stroke();
       }
@@ -98,7 +102,7 @@ export function SystemNucleusScene({
           ctx.beginPath();
           ctx.setLineDash([ring.dashLen, ring.dashGap]);
           ctx.arc(cx, cy, scale * ring.radius, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(161,138,203,${ring.alpha * ringAlpha})`;
+          ctx.strokeStyle = `rgba(${brand},${ring.alpha * ringAlpha})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
           ctx.setLineDash([]);
@@ -136,8 +140,8 @@ export function SystemNucleusScene({
           ctx.lineTo(bx, by);
           const edgeWeight = Math.min(edgeA, edgeB) * meshAlpha;
           ctx.strokeStyle = conn.isSpoke
-            ? `rgba(161,138,203,${0.12 * edgeWeight})`
-            : `rgba(161,138,203,${0.06 * edgeWeight})`;
+            ? `rgba(${brand},${0.12 * edgeWeight})`
+            : `rgba(${brand},${0.06 * edgeWeight})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
@@ -187,7 +191,7 @@ export function SystemNucleusScene({
             else ctx.lineTo(px, py);
           }
           ctx.closePath();
-          ctx.strokeStyle = `rgba(161,138,203,${0.08 * eased})`;
+          ctx.strokeStyle = `rgba(${brand},${0.08 * eased})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
           ctx.setLineDash([]);
@@ -205,8 +209,8 @@ export function SystemNucleusScene({
 
         // Core glow
         const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr * 3);
-        grad.addColorStop(0, `rgba(161,138,203,${0.2 * coreA})`);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        grad.addColorStop(0, `rgba(${brand},${0.2 * coreA})`);
+        grad.addColorStop(1, 'transparent');
         ctx.beginPath();
         ctx.arc(cx, cy, cr * 3, 0, Math.PI * 2);
         ctx.fillStyle = grad;
@@ -216,7 +220,7 @@ export function SystemNucleusScene({
         const pRad = 36 * pulse;
         ctx.beginPath();
         ctx.arc(cx, cy, pRad, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(161,138,203,${0.2 * coreA * (0.5 + 0.5 * Math.sin(t * 2.5))})`;
+        ctx.strokeStyle = `rgba(${brand},${0.2 * coreA * (0.5 + 0.5 * Math.sin(t * 2.5))})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }

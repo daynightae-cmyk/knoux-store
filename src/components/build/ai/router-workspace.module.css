@@ -1,5 +1,5 @@
 :global(.dev-shell__stage):has(.router) {
-  background: linear-gradient(90deg, #090811b8, #0b081942 65%, #09071160);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg-0) 72.16%, transparent), color-mix(in srgb, var(--bg-0) 25.88%, transparent) 65%, color-mix(in srgb, var(--bg-0) 37.65%, transparent));
 }
 
 /*
@@ -13,7 +13,7 @@
 .router {
   position: relative;
   min-width: 0;
-  --operational-glow: #a572e665;
+  --operational-glow: color-mix(in srgb, var(--brand) 39.61%, transparent);
 }
 
 /* Violet/gold perimeter: a contained nebula wash behind content, never a page background. */
@@ -25,10 +25,10 @@
   pointer-events: none;
   border-radius: 34px;
   background:
-    radial-gradient(60% 44% at 0% 4%, rgba(139, 79, 217, .38), transparent 68%),
-    radial-gradient(52% 40% at 100% 6%, rgba(88, 28, 135, .46), transparent 70%),
-    radial-gradient(46% 36% at 50% 108%, rgba(196, 138, 46, .18), transparent 72%),
-    radial-gradient(38% 30% at 98% 92%, rgba(255, 199, 96, .16), transparent 74%);
+    radial-gradient(60% 44% at 0% 4%, color-mix(in srgb, var(--brand) 38%, transparent), transparent 68%),
+    radial-gradient(52% 40% at 100% 6%, color-mix(in srgb, var(--bg-2) 46%, transparent), transparent 70%),
+    radial-gradient(46% 36% at 50% 108%, color-mix(in srgb, var(--err) 18%, transparent), transparent 72%),
+    radial-gradient(38% 30% at 98% 92%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 74%);
 }
 
 .router::after {
@@ -39,33 +39,33 @@
   pointer-events: none;
   border-radius: 30px;
   background-image:
-    radial-gradient(3px 3px at 2% 96%, rgba(255, 206, 116, .92), transparent 62%),
-    radial-gradient(2px 2px at 9% 104%, rgba(255, 190, 90, .8), transparent 62%),
-    radial-gradient(2.6px 2.6px at 97% 2%, rgba(214, 176, 255, .9), transparent 62%),
-    radial-gradient(2px 2px at 88% 0%, rgba(196, 148, 255, .72), transparent 62%),
-    radial-gradient(50% 40% at 0% 4%, rgba(139, 79, 217, .3), transparent 66%),
-    radial-gradient(42% 32% at 100% 6%, rgba(88, 28, 135, .34), transparent 68%),
-    radial-gradient(34% 26% at 50% 108%, rgba(196, 138, 46, .14), transparent 70%),
-    radial-gradient(28% 22% at 98% 92%, rgba(255, 199, 96, .12), transparent 72%);
+    radial-gradient(3px 3px at 2% 96%, color-mix(in srgb, var(--gold) 92%, transparent), transparent 62%),
+    radial-gradient(2px 2px at 9% 104%, color-mix(in srgb, var(--gold) 80%, transparent), transparent 62%),
+    radial-gradient(2.6px 2.6px at 97% 2%, color-mix(in srgb, var(--text-2) 90%, transparent), transparent 62%),
+    radial-gradient(2px 2px at 88% 0%, color-mix(in srgb, var(--text-2) 72%, transparent), transparent 62%),
+    radial-gradient(50% 40% at 0% 4%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 66%),
+    radial-gradient(42% 32% at 100% 6%, color-mix(in srgb, var(--bg-2) 34%, transparent), transparent 68%),
+    radial-gradient(34% 26% at 50% 108%, color-mix(in srgb, var(--err) 14%, transparent), transparent 70%),
+    radial-gradient(28% 22% at 98% 92%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 72%);
   opacity: .85;
 }
 
 .router :global(.dev-route) { position: relative; z-index: 1; padding-top: 4px; }
 .router :global(.dev-page-heading) > p { max-width: 68ch; }
 .router :global(.dev-tabs) { margin: 8px 0 12px; }
-.router :global(.dev-tab--active) { border-color: #dfc0fc; box-shadow: 0 9px 18px -10px #ba82f8; }
+.router :global(.dev-tab--active) { border-color: var(--warm-5); box-shadow: 0 9px 18px -10px var(--warm-5); }
 
 /* ---------------------------------------------------------------- panel base */
 .panel {
   position: relative;
   min-width: 0;
   padding: clamp(14px, 1vw, 20px);
-  border: 1px solid rgba(186, 155, 211, .38);
+  border: 1px solid color-mix(in srgb, var(--text-2) 38%, transparent);
   border-radius: 18px;
-  background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .92) 68%);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 68%);
   box-shadow:
-    0 16px 38px rgba(4, 3, 9, .52),
-    inset 0 1px 0 rgba(231, 199, 255, .26);
+    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent);
 }
 .panel::after {
   content: '';
@@ -76,22 +76,22 @@
   opacity: .55;
   transition: opacity .22s ease;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .34), transparent 22%),
-    linear-gradient(0deg, rgba(245, 196, 81, .12), transparent 26%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 34%, transparent), transparent 22%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent 26%);
 }
 .panel:hover::after,
 .panel:focus-within::after {
   opacity: 1;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .42), transparent 20%),
-    linear-gradient(0deg, rgba(255, 199, 96, .18), transparent 24%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 42%, transparent), transparent 20%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 18%, transparent), transparent 24%);
 }
 .panel:hover {
-  border-color: rgba(255, 199, 96, .5);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   box-shadow:
-    0 16px 38px rgba(4, 3, 9, .52),
-    inset 0 1px 0 rgba(231, 199, 255, .26),
-    0 0 28px rgba(255, 199, 96, .12);
+    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--warm-4) 26%, transparent),
+    0 0 28px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 /* -------------------------------------------------------------------- hero */
@@ -106,12 +106,12 @@
   padding: 12px clamp(16px, 2.4vw, 28px);
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid rgba(186, 155, 211, .38);
+  border: 1px solid color-mix(in srgb, var(--text-2) 38%, transparent);
   border-radius: 18px;
-  background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .92) 68%);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 68%);
   box-shadow:
-    0 16px 38px rgba(4, 3, 9, .52),
-    inset 0 1px 0 rgba(231, 199, 255, .26);
+    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent);
 }
 .titleCopy { min-width: 0; display: grid; gap: 6px; }
 .titleCopy h2 {
@@ -120,10 +120,10 @@
   font-weight: 600;
   letter-spacing: -.045em;
   line-height: 1.04;
-  color: #fbf7ff;
-  text-shadow: 0 0 34px rgba(196, 148, 255, .35);
+  color: var(--text-1);
+  text-shadow: 0 0 34px color-mix(in srgb, var(--text-2) 35%, transparent);
 }
-.titleCopy p { margin: 0; max-width: 66ch; font-size: 12.5px; line-height: 1.45; color: #cdbfe4; }
+.titleCopy p { margin: 0; max-width: 66ch; font-size: 12.5px; line-height: 1.45; color: var(--text-2); }
 .titleIcon {
   display: grid;
   place-items: center;
@@ -131,10 +131,10 @@
   height: 42px;
   flex: none;
   border-radius: 13px;
-  border: 1px solid rgba(214, 176, 255, .55);
-  background: radial-gradient(circle at 36% 28%, rgba(196, 148, 255, .6), rgba(20, 12, 36, .96));
-  box-shadow: 0 0 26px rgba(168, 85, 247, .5), inset 0 0 18px rgba(196, 148, 255, .3);
-  color: #f0e4ff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 55%, transparent);
+  background: radial-gradient(circle at 36% 28%, color-mix(in srgb, var(--text-2) 60%, transparent), color-mix(in srgb, var(--bg-1) 96%, transparent));
+  box-shadow: 0 0 26px color-mix(in srgb, var(--brand) 50%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-2) 30%, transparent);
+  color: var(--text-1);
 }
 .titleIcon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .titleState { display: grid; gap: 6px; justify-items: end; min-width: 0; }
@@ -144,20 +144,20 @@
   gap: 7px;
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(150, 122, 184, .6);
-  background: rgba(20, 13, 34, .9);
-  font: 600 10.5px/1 var(--font-mono, monospace);
+  border: 1px solid color-mix(in srgb, var(--text-3) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 90%, transparent);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .05em;
-  color: #c9b6e6;
+  color: var(--text-2);
   white-space: nowrap;
 }
-.statePill[data-tone='ok'] { border-color: rgba(126, 224, 169, .6); background: rgba(10, 44, 30, .8); color: #9ff0cd; box-shadow: 0 0 14px rgba(126, 224, 169, .28); }
-.statePill[data-tone='warn'] { border-color: rgba(245, 196, 81, .55); background: rgba(46, 32, 8, .78); color: #ffdf9e; }
-.statePill[data-tone='bad'] { border-color: rgba(255, 141, 152, .55); background: rgba(58, 20, 32, .8); color: #ffb3bc; }
-.ekg { width: 148px; height: 24px; stroke: #7ee0a9; fill: none; stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
-.statePill[data-tone='warn'] ~ .ekg { stroke: #f5c451; }
-.statePill[data-tone='bad'] ~ .ekg { stroke: #ff8d98; }
-.stateNote { max-width: 240px; text-align: end; font: 500 9.5px/1.35 var(--font-mono, monospace); color: #a996c6; }
+.statePill[data-tone='ok'] { border-color: color-mix(in srgb, var(--ok) 60%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-1); box-shadow: 0 0 14px color-mix(in srgb, var(--ok) 28%, transparent); }
+.statePill[data-tone='warn'] { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--bg-2) 78%, transparent); color: var(--gold); }
+.statePill[data-tone='bad'] { border-color: color-mix(in srgb, var(--err) 55%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-2); }
+.ekg { width: 148px; height: 24px; stroke: var(--ok); fill: none; stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
+.statePill[data-tone='warn'] ~ .ekg { stroke: var(--gold); }
+.statePill[data-tone='bad'] ~ .ekg { stroke: var(--err); }
+.stateNote { max-width: 240px; text-align: end; font: 500 12px/1.35 var(--font-mono, monospace); color: var(--text-2); }
 
 /* The nebula is this panel's own backdrop, clipped to the panel — the same
    treatment the Build hero uses. */
@@ -168,7 +168,7 @@
   border-radius: inherit;
   z-index: -1;
   background:
-    linear-gradient(100deg, rgba(17, 9, 32, .92), rgba(16, 9, 26, .55) 58%, transparent),
+    linear-gradient(100deg, color-mix(in srgb, var(--bg-1) 92%, transparent), color-mix(in srgb, var(--bg-1) 55%, transparent) 58%, transparent),
     url('/creative/build-v3-nebula.webp') center 56% / cover;
   pointer-events: none;
 }
@@ -181,8 +181,8 @@
   pointer-events: none;
   opacity: .7;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .3), transparent 24%),
-    linear-gradient(0deg, rgba(245, 196, 81, .12), transparent 26%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 30%, transparent), transparent 24%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent 26%);
 }
 
 /* ----------------------------------------------------- provider orbital ring */
@@ -190,12 +190,12 @@
   position: relative;
   margin-bottom: 20px;
   padding: 14px clamp(14px, 1vw, 20px) 16px;
-  border: 1px solid rgba(186, 155, 211, .42);
+  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
   border-radius: 20px;
-  background: linear-gradient(152deg, rgba(34, 20, 58, .88), rgba(13, 9, 23, .94) 68%);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent) 68%);
   box-shadow:
-    0 18px 42px rgba(4, 3, 9, .56),
-    inset 0 1px 0 rgba(231, 199, 255, .3);
+    0 18px 42px color-mix(in srgb, var(--bg-0) 56%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-2) 30%, transparent);
   overflow: hidden;
 }
 .orbitalSection::after {
@@ -206,9 +206,9 @@
   pointer-events: none;
   opacity: .65;
   background:
-    radial-gradient(60% 44% at 50% 44%, rgba(124, 58, 237, .26), transparent 72%),
-    linear-gradient(180deg, rgba(196, 148, 255, .3), transparent 20%),
-    linear-gradient(0deg, rgba(245, 196, 96, .14), transparent 26%);
+    radial-gradient(60% 44% at 50% 44%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 30%, transparent), transparent 20%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent 26%);
 }
 
 .orbitalHeader {
@@ -227,14 +227,14 @@
   font-size: clamp(17px, 1.6vw, 21px);
   font-weight: 560;
   letter-spacing: -.02em;
-  color: #f6efff;
+  color: var(--text-1);
 }
 
 .orbitalSummary {
   max-width: 58ch;
   font-size: 12px;
   line-height: 1.45;
-  color: #cbb8e6;
+  color: var(--text-2);
 }
 
 .orbitalStage {
@@ -257,7 +257,7 @@
   height: 56%;
   transform: translateX(-50%);
   clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(226, 205, 255, .22), rgba(168, 85, 247, .1) 46%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text-1) 22%, transparent), color-mix(in srgb, var(--brand) 10%, transparent) 46%, transparent);
   filter: blur(7px);
   pointer-events: none;
 }
@@ -272,8 +272,8 @@
   height: 152px;
   transform: translateX(-50%);
   border-radius: 50%;
-  border-top: 1px solid rgba(233, 213, 255, .34);
-  background: radial-gradient(ellipse 50% 50% at 50% 0%, rgba(192, 132, 252, .4), rgba(109, 40, 217, .16) 46%, transparent 72%);
+  border-top: 1px solid color-mix(in srgb, var(--text-1) 34%, transparent);
+  background: radial-gradient(ellipse 50% 50% at 50% 0%, color-mix(in srgb, var(--brand) 40%, transparent), color-mix(in srgb, var(--brand) 16%, transparent) 46%, transparent 72%);
   pointer-events: none;
 }
 
@@ -288,20 +288,20 @@
 
 .orbitRingOuter {
   fill: none;
-  stroke: #b98df740;
+  stroke: color-mix(in srgb, var(--text-2) 25.1%, transparent);
   stroke-width: 1.2;
 }
 
 .orbitRingInner {
   fill: none;
-  stroke: #cba8ff33;
+  stroke: color-mix(in srgb, var(--text-2) 20%, transparent);
   stroke-width: 1;
   stroke-dasharray: 4 6;
 }
 
 .orbitPulse {
   fill: none;
-  stroke: #f3e4ff88;
+  stroke: color-mix(in srgb, var(--text-1) 53.33%, transparent);
   stroke-width: 1.6;
   stroke-dasharray: 18 982;
   stroke-linecap: round;
@@ -309,7 +309,7 @@
 }
 
 .spoke {
-  stroke: #9b82bd47;
+  stroke: color-mix(in srgb, var(--text-3) 27.84%, transparent);
   stroke-width: 1;
   stroke-dasharray: 3 5;
   transition: stroke .22s ease, stroke-opacity .22s ease, stroke-width .22s ease;
@@ -336,16 +336,16 @@
   width: clamp(96px, 9.5vw, 118px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 2px solid rgba(248, 240, 255, .9);
+  border: 2px solid color-mix(in srgb, var(--text-1) 90%, transparent);
   background:
-    radial-gradient(circle at 32% 20%, rgba(255, 255, 255, .28), transparent 28%),
-    radial-gradient(circle at 50% 36%, rgba(120, 64, 200, .62), rgba(14, 8, 28, .96) 66%),
-    radial-gradient(circle at 50% 108%, rgba(196, 88, 255, .5), transparent 56%);
+    radial-gradient(circle at 32% 20%, color-mix(in srgb, var(--text-1) 28%, transparent), transparent 28%),
+    radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--brand) 62%, transparent), color-mix(in srgb, var(--bg-1) 96%, transparent) 66%),
+    radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--brand) 50%, transparent), transparent 56%);
   box-shadow:
-    inset 0 0 26px rgba(226, 208, 255, .45),
-    inset 0 -24px 48px rgba(192, 88, 255, .4),
-    0 0 44px rgba(214, 176, 255, .72),
-    0 0 110px rgba(139, 79, 217, .5);
+    inset 0 0 26px color-mix(in srgb, var(--text-1) 45%, transparent),
+    inset 0 -24px 48px color-mix(in srgb, var(--brand) 40%, transparent),
+    0 0 44px color-mix(in srgb, var(--text-2) 72%, transparent),
+    0 0 110px color-mix(in srgb, var(--brand) 50%, transparent);
   display: grid;
   align-content: center;
   justify-items: center;
@@ -358,14 +358,14 @@
 .nucleus::before {
   content: '';
   position: absolute;
-  left: 13%;
-  right: 13%;
+  inset-inline-start: 13%;
+  inset-inline-end: 13%;
   bottom: -1px;
   height: 28%;
   border-radius: 50%;
-  border-bottom: 2px solid rgba(235, 205, 255, .85);
+  border-bottom: 2px solid color-mix(in srgb, var(--text-1) 85%, transparent);
   filter: blur(.6px);
-  box-shadow: 0 0 24px rgba(216, 180, 254, .85);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--text-2) 85%, transparent);
   pointer-events: none;
 }
 
@@ -376,24 +376,24 @@
   inset: -32%;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, rgba(139, 79, 217, .3), rgba(109, 40, 217, .13) 44%, transparent 68%);
+  background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--brand) 30%, transparent), color-mix(in srgb, var(--brand) 13%, transparent) 44%, transparent 68%);
 }
 
 .nucleusEyebrow {
-  font: 600 8.5px var(--font-mono, monospace);
+  font: 600 12px var(--font-mono, monospace);
   letter-spacing: .16em;
-  color: #dbc6f7;
+  color: var(--text-2);
 }
 
 .nucleusMode {
   font-size: clamp(15px, 1.5vw, 19px);
   letter-spacing: .04em;
-  color: #fff;
+  color: var(--text-1);
 }
 
 .nucleusDetail {
-  font: 500 9.5px var(--font-mono, monospace);
-  color: #dfd0f5;
+  font: 500 12px var(--font-mono, monospace);
+  color: var(--text-1);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -417,13 +417,14 @@
   gap: 8px;
   min-height: 40px;
   max-width: 166px;
-  padding: 5px 11px 5px 6px;
+  padding-block: 5px 5px;
+  padding-inline: 11px 6px;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--node-accent, #b794f4) 38%, #8f7dab55);
-  background: linear-gradient(155deg, rgba(45, 28, 72, .82), rgba(13, 9, 24, .9));
-  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .1), 0 8px 20px rgba(3, 1, 9, .42);
+  border: 1px solid color-mix(in srgb, var(--node-accent, var(--text-2)) 38%, color-mix(in srgb, var(--text-3) 33.33%, transparent));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--bg-2) 82%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent), 0 8px 20px color-mix(in srgb, var(--bg-0) 42%, transparent);
   backdrop-filter: blur(6px);
-  color: #f4eeff;
+  color: var(--text-1);
   cursor: pointer;
   opacity: .74;
   transition: transform .24s cubic-bezier(.16, .84, .34, 1), opacity .2s ease, border-color .2s ease, box-shadow .24s ease;
@@ -436,28 +437,28 @@
   inset: 1px 1px auto;
   height: 50%;
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .1), transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text-1) 10%, transparent), transparent);
   pointer-events: none;
 }
 
 .orbitNode[data-configured='true'] {
   opacity: 1;
-  border-color: color-mix(in srgb, var(--node-accent, #b794f4) 76%, #ffffff40);
+  border-color: color-mix(in srgb, var(--node-accent, var(--text-2)) 76%, color-mix(in srgb, var(--text-1) 25.1%, transparent));
   box-shadow:
-    0 0 18px color-mix(in srgb, var(--node-accent, #b794f4) 44%, transparent),
-    inset 0 0 12px color-mix(in srgb, var(--node-accent, #b794f4) 18%, transparent);
+    0 0 18px color-mix(in srgb, var(--node-accent, var(--text-2)) 44%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--node-accent, var(--text-2)) 18%, transparent);
 }
 
 .orbitNode[data-selected='true'],
 .orbitNode:hover,
 .orbitNode:focus-visible {
   opacity: 1;
-  border-color: var(--node-accent, #e4c8ff);
+  border-color: var(--node-accent, var(--warm-5));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .2),
-    0 0 26px color-mix(in srgb, var(--node-accent, #b794f4) 60%, transparent),
-    inset 0 0 16px color-mix(in srgb, var(--node-accent, #b794f4) 26%, transparent),
-    0 12px 26px rgba(3, 1, 9, .5);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent),
+    0 0 26px color-mix(in srgb, var(--node-accent, var(--warm-5)) 60%, transparent),
+    inset 0 0 16px color-mix(in srgb, var(--node-accent, var(--warm-5)) 26%, transparent),
+    0 12px 26px color-mix(in srgb, var(--bg-0) 50%, transparent);
 }
 
 .orbitNode:hover,
@@ -466,7 +467,7 @@
 }
 
 .orbitNode:focus-visible {
-  outline: 2px solid #f0ddff;
+  outline: 2px solid var(--text-1);
   outline-offset: 3px;
 }
 
@@ -490,10 +491,10 @@
   width: 26px;
   height: 26px;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--node-accent, #b794f4) 22%, #160f24);
-  border: 1px solid color-mix(in srgb, var(--node-accent, #b794f4) 55%, transparent);
-  font: 700 9.5px var(--font-mono, monospace);
-  color: #f7f0ff;
+  background: color-mix(in srgb, var(--node-accent, var(--text-2)) 22%, var(--bg-1));
+  border: 1px solid color-mix(in srgb, var(--node-accent, var(--text-2)) 55%, transparent);
+  font: 700 12px var(--font-mono, monospace);
+  color: var(--text-1);
 }
 .nodeMark img { width: 15px; height: 15px; }
 
@@ -511,7 +512,7 @@
 }
 
 .nodeName {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -519,15 +520,15 @@
 }
 
 .nodeState {
-  font: 500 9px var(--font-mono, monospace);
-  color: #c6b6dc;
+  font: 500 12px var(--font-mono, monospace);
+  color: var(--text-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .orbitNode[data-configured='true'] .nodeState {
-  color: #e7dbff;
+  color: var(--text-1);
 }
 
 .nodeBeacon {
@@ -535,12 +536,12 @@
   height: 7px;
   border-radius: 50%;
   flex: none;
-  background: #6f6282;
+  background: var(--text-3);
 }
 
 .orbitNode[data-configured='true'] .nodeBeacon {
-  background: var(--node-accent, #68dbad);
-  box-shadow: 0 0 10px var(--node-accent, #68dbad);
+  background: var(--node-accent, var(--ok));
+  box-shadow: 0 0 10px var(--node-accent, var(--ok));
 }
 
 .orbitalInspector {
@@ -553,11 +554,11 @@
   margin-top: 14px;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(186, 155, 211, .36);
-  background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .94) 68%);
+  border: 1px solid color-mix(in srgb, var(--text-2) 36%, transparent);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent) 68%);
   box-shadow:
-    0 14px 34px rgba(4, 3, 9, .52),
-    inset 0 1px 0 rgba(231, 199, 255, .22);
+    0 14px 34px color-mix(in srgb, var(--bg-0) 52%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-2) 22%, transparent);
 }
 .orbitalInspector::after {
   content: '';
@@ -567,8 +568,8 @@
   pointer-events: none;
   opacity: .55;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .3), transparent 22%),
-    linear-gradient(0deg, rgba(245, 196, 81, .12), transparent 26%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 30%, transparent), transparent 22%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent 26%);
 }
 .orbitalInspector:hover::after,
 .orbitalInspector:focus-within::after { opacity: .8; }
@@ -583,13 +584,13 @@
 .inspectorIdentity strong {
   display: block;
   font-size: 14px;
-  color: #f8f2ff;
+  color: var(--text-1);
 }
 
 .inspectorIdentity span {
   display: block;
-  font: 11px var(--font-mono, monospace);
-  color: #bfaed6;
+  font: 12px var(--font-mono, monospace);
+  color: var(--text-2);
 }
 
 .inspectorSwatch {
@@ -613,16 +614,16 @@
 }
 
 .inspectorFacts dt {
-  font: 600 10px var(--font-mono, monospace);
+  font: 600 12px var(--font-mono, monospace);
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #ad9ac7;
+  color: var(--text-2);
 }
 
 .inspectorFacts dd {
   margin: 0;
   font-size: 12.5px;
-  color: #efe6fc;
+  color: var(--text-1);
   overflow-wrap: anywhere;
 }
 
@@ -639,18 +640,18 @@
   gap: 6px;
   padding: 7px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(186, 155, 211, .5);
-  background: rgba(20, 13, 34, .8);
-  font: 600 11.5px var(--font-mono, monospace);
-  color: #e6d8ff;
+  border: 1px solid color-mix(in srgb, var(--text-2) 50%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 80%, transparent);
+  font: 600 12px var(--font-mono, monospace);
+  color: var(--text-1);
   text-decoration: none;
   white-space: nowrap;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .providerLink:hover,
 .providerLink:focus-visible {
-  border-color: #e0caff;
-  box-shadow: 0 0 18px rgba(168, 85, 247, .4);
+  border-color: var(--warm-4);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 40%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -690,7 +691,7 @@
 @keyframes nucleus-bloom { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 @keyframes orbitSweep { to { stroke-dashoffset: -1000; } }
 @keyframes route-signal { to { stroke-dashoffset: -24; } }
-@keyframes route-halo { to { box-shadow: 0 0 46px #bc85ff, inset 0 0 24px #c592f788; } }
+@keyframes route-halo { to { box-shadow: 0 0 46px var(--brand), inset 0 0 24px color-mix(in srgb, var(--text-2) 53.33%, transparent); } }
 
 /* ----------------------------------------------------------- router input/output */
 .routingStage {
@@ -708,12 +709,12 @@
   position: relative;
   min-width: 0;
   padding: 0;
-  border: 1px solid rgba(186, 155, 211, .38);
+  border: 1px solid color-mix(in srgb, var(--text-2) 38%, transparent);
   border-radius: 18px;
-  background: linear-gradient(152deg, rgba(34, 20, 58, .86), rgba(13, 9, 23, .92) 68%);
+  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 68%);
   box-shadow:
-    0 16px 38px rgba(4, 3, 9, .52),
-    inset 0 1px 0 rgba(231, 199, 255, .26);
+    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent);
   overflow: hidden;
 }
 .routingStage .prompt:global(.dev-panel)::after,
@@ -725,23 +726,23 @@
   pointer-events: none;
   opacity: .6;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .26), transparent 22%),
-    linear-gradient(0deg, rgba(245, 196, 81, .1), transparent 24%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 26%, transparent), transparent 22%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 10%, transparent), transparent 24%);
 }
 .routingStage .prompt:global(.dev-panel):hover::after,
 .outcome > :global(.dev-panel):hover::after {
   opacity: .8;
   background:
-    linear-gradient(180deg, rgba(196, 148, 255, .34), transparent 20%),
-    linear-gradient(0deg, rgba(255, 199, 96, .16), transparent 24%);
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 34%, transparent), transparent 20%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 16%, transparent), transparent 24%);
 }
 
 .router :global(.dev-panel__head) {
   position: relative;
   z-index: 1;
   padding: 9px 14px;
-  border-bottom: 1px solid rgba(186, 155, 211, .22);
-  background: rgba(43, 26, 58, .62);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 62%, transparent);
 }
 .router :global(.dev-panel__body) { position: relative; z-index: 1; padding: 12px 14px 13px; }
 
@@ -751,32 +752,32 @@
   max-height: 120px;
   resize: vertical;
   padding: 10px 11px;
-  border: 1px solid rgba(198, 165, 229, .6);
+  border: 1px solid color-mix(in srgb, var(--text-2) 60%, transparent);
   border-radius: 12px;
-  background: linear-gradient(140deg, rgba(37, 23, 53, .92), rgba(13, 11, 24, .9));
-  color: #f4eeff;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--bg-2) 92%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  color: var(--text-1);
   font-weight: 400;
   font-size: 12.5px;
   line-height: 1.5;
   font-family: inherit;
-  box-shadow: inset 0 0 18px rgba(173, 124, 221, .2);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--text-3) 20%, transparent);
   outline: none;
 }
 .router .prompt textarea:focus-visible {
-  border-color: #e2cdff;
-  box-shadow: 0 0 20px rgba(168, 85, 247, .4), inset 0 0 18px rgba(173, 124, 221, .28);
+  border-color: var(--text-1);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--warm-4) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
 }
-.router .prompt textarea::placeholder { color: #9c8ab8; }
+.router .prompt textarea::placeholder { color: var(--text-3); }
 
 .router .prompt :global(.dev-field) {
   border-radius: 10px;
-  border: 1px solid rgba(186, 155, 211, .42);
-  background: rgba(20, 13, 34, .82);
-  color: #efe6fc;
+  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 82%, transparent);
+  color: var(--text-1);
 }
 .router .prompt :global(.dev-field:focus-visible) {
-  border-color: #e2cdff;
-  box-shadow: 0 0 16px rgba(168, 85, 247, .32);
+  border-color: var(--text-1);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 32%, transparent);
 }
 
 /* The primary action is the Build dashboard's gold, not a violet outline. */
@@ -786,22 +787,22 @@
   gap: 7px;
   padding: 8px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 222, 154, .8);
-  background: linear-gradient(150deg, #f6cd68, #d69a24);
-  color: #2c1a00;
-  font-size: 11.5px;
+  border: 1px solid color-mix(in srgb, var(--gold) 80%, transparent);
+  background: linear-gradient(150deg, var(--gold), var(--gold));
+  color: var(--bg-2);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .04em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(245, 196, 81, .36), inset 0 1px 0 rgba(255, 245, 214, .8);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--gold) 36%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 80%, transparent);
   transition: transform .18s ease, box-shadow .18s ease;
 }
 .goldAction:hover:not(:disabled),
 .goldAction:focus-visible:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 0 30px rgba(245, 196, 81, .55);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--gold) 55%, transparent);
 }
 .goldAction:disabled {
   cursor: not-allowed;
@@ -829,23 +830,23 @@
   min-width: 0;
 }
 .controlLabel {
-  font: 600 9.5px/1 var(--font-mono, monospace);
+  font: 600 12px/1 var(--font-mono, monospace);
   letter-spacing: .07em;
   text-transform: uppercase;
-  color: #ad9ac7;
+  color: var(--text-2);
 }
 .controlField select { width: 100%; min-width: 0; padding: 8px; }
 .modeGroup :global(.dev-tabs) { margin: 0; }
 
 .sendNote {
-  font: 500 10px/1.35 var(--font-mono, monospace);
-  color: #a996c6;
+  font: 500 12px/1.35 var(--font-mono, monospace);
+  color: var(--text-2);
   max-width: 34ch;
 }
 
 .manualFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .manualField { display: grid; gap: 4px; min-width: 0; }
-.manualField > span { font: 600 9.5px/1 var(--font-mono, monospace); letter-spacing: .07em; text-transform: uppercase; color: #ad9ac7; }
+.manualField > span { font: 600 12px/1 var(--font-mono, monospace); letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); }
 .manualField select,
 .manualField input { width: 100%; min-width: 0; padding: 8px; }
 
@@ -874,20 +875,20 @@
   min-width: 0;
   padding: 5px 8px;
   border-radius: 9px;
-  border: 1px solid rgba(186, 155, 211, .3);
-  background: rgba(16, 11, 28, .6);
-  font-size: 10.5px;
-  color: #ddd0f0;
+  border: 1px solid color-mix(in srgb, var(--text-2) 30%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 60%, transparent);
+  font-size: 12px;
+  color: var(--text-1);
   cursor: pointer;
   transition: border-color .18s ease, background .18s ease;
 }
-.check:hover { border-color: rgba(214, 176, 255, .6); }
+.check:hover { border-color: color-mix(in srgb, var(--warm-4) 60%, transparent); }
 .check:has(:checked) {
-  border-color: rgba(245, 196, 81, .6);
-  background: rgba(46, 32, 8, .5);
-  color: #ffe0a3;
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 50%, transparent);
+  color: var(--text-1);
 }
-.check input { accent-color: #d69a24; flex: none; margin: 0; }
+.check input { accent-color: var(--gold); flex: none; margin: 0; }
 .check span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .tableScroll {
@@ -895,26 +896,26 @@
   overflow: auto;
   border-radius: 0 0 18px 18px;
 }
-.tableScroll:focus-visible { outline: 2px solid #f0ddff; outline-offset: -2px; }
+.tableScroll:focus-visible { outline: 2px solid var(--text-1); outline-offset: -2px; }
 
 .router :global(.dev-panel) {
   min-width: 0;
   padding: 0;
-  border: 1px solid #ba9bd366;
+  border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent);
   border-radius: 14px;
-  background: linear-gradient(145deg, #20152ddd, #0e0b17f5 68%);
-  box-shadow: 0 12px 35px #04030879, inset 0 0 18px #9f70c31d;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 86.67%, transparent), color-mix(in srgb, var(--bg-0) 96.08%, transparent) 68%);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--bg-0) 47.45%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 11.37%, transparent);
   transition: border-color .22s ease, box-shadow .22s ease;
 }
 .router :global(.dev-panel):hover {
-  border-color: rgba(255, 199, 96, .5);
-  box-shadow: 0 12px 35px #04030879, inset 0 0 18px #9f70c31d, 0 0 26px rgba(255, 199, 96, .14);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--bg-0) 47.45%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 11.37%, transparent), 0 0 26px color-mix(in srgb, var(--gold) 14%, transparent);
 }
 .router :global(.dev-panel__head) {
   padding: 14px 18px;
   border-radius: 14px 14px 0 0;
-  background: #2b1a3a9c;
-  border-bottom: 1px solid #bea1db34;
+  background: color-mix(in srgb, var(--bg-2) 61.18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 20.39%, transparent);
 }
 .router :global(.dev-panel__body) { padding: 18px 18px 16px; }
 .router :global(.dev-kv-table) { width: 100%; border-collapse: collapse; }
@@ -924,34 +925,34 @@
   z-index: 1;
   padding: 9px 12px;
   text-align: start;
-  font: 600 10px var(--font-mono, monospace);
+  font: 600 12px var(--font-mono, monospace);
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #cbb6e6;
-  border-bottom: 1px solid rgba(186, 155, 211, .22);
-  background: #241634f2;
+  color: var(--text-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 94.9%, transparent);
 }
 .router :global(.dev-kv-table) td {
   padding: 9px 12px;
-  border-bottom: 1px solid rgba(159, 112, 195, .12);
-  color: #e9e0f5;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-3) 12%, transparent);
+  color: var(--text-1);
   font-size: 12.5px;
 }
-.router :global(.dev-kv-table) tbody tr:hover { background: rgba(103, 65, 139, .17); }
+.router :global(.dev-kv-table) tbody tr:hover { background: color-mix(in srgb, var(--text-3) 17%, transparent); }
 .router :global(.dev-tag) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 3px 9px;
-  border: 1px solid rgba(186, 155, 211, .34);
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
   border-radius: 999px;
-  background: rgba(42, 26, 60, .55);
-  font: 600 10px var(--font-mono, monospace);
+  background: color-mix(in srgb, var(--bg-2) 55%, transparent);
+  font: 600 12px var(--font-mono, monospace);
   letter-spacing: .05em;
-  color: #e3d4f7;
+  color: var(--text-1);
 }
-.router :global(.dev-tag)[data-tone='ok'] { border-color: rgba(245, 196, 81, .7); background: rgba(46, 32, 8, .8); color: #ffdf9e; box-shadow: 0 0 10px rgba(245, 196, 81, .26); }
-.router :global(.dev-tag)[data-tone='bad'] { border-color: rgba(255, 141, 152, .5); background: rgba(58, 20, 32, .8); color: #ffb3bc; box-shadow: 0 0 10px rgba(255, 141, 152, .2); }
+.router :global(.dev-tag)[data-tone='ok'] { border-color: color-mix(in srgb, var(--gold) 70%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--gold); box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 26%, transparent); }
+.router :global(.dev-tag)[data-tone='bad'] { border-color: color-mix(in srgb, var(--err) 50%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-2); box-shadow: 0 0 10px color-mix(in srgb, var(--err) 20%, transparent); }
 
 .router :global(.dev-route) > :global(.dev-page-heading):first-child { margin-block-end: 0; padding-bottom: 4px; }
 .router :global(.dev-route) > :global(.dev-page-heading):first-child > :global(.dev-mini-label) { display: none; }
@@ -971,15 +972,15 @@
   z-index: 0;
   opacity: .6;
   background:
-    radial-gradient(60% 44% at 50% 0%, rgba(124, 58, 237, .24), transparent 70%),
-    linear-gradient(180deg, rgba(196, 148, 255, .28), transparent 20%),
-    linear-gradient(0deg, rgba(245, 196, 96, .14), transparent 24%);
+    radial-gradient(60% 44% at 50% 0%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 28%, transparent), transparent 20%),
+    linear-gradient(0deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent 24%);
 }
 .decisionBody > * { position: relative; z-index: 1; }
 .decisionWave {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   height: 108px;
   width: 100%;
@@ -989,8 +990,8 @@
 .outcome { min-width: 0; overflow-wrap: anywhere; }
 .outcome > p { padding: 16px; }
 
-.reasonList { margin: 7px 0 0; padding-left: 18px; display: grid; gap: 4px; }
-.reasonList li { font-size: 12px; line-height: 1.45; color: #ddd0f0; }
+.reasonList { margin: 7px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; }
+.reasonList li { font-size: 12px; line-height: 1.45; color: var(--text-1); }
 
 .selectedStrip {
   display: flex;
@@ -1001,19 +1002,19 @@
 
 .decisionMeta { display: grid; gap: 5px; }
 .decisionMeta strong {
-  font: 600 10px var(--font-mono, monospace);
+  font: 600 12px var(--font-mono, monospace);
   letter-spacing: .09em;
   text-transform: uppercase;
-  color: #bda9d8;
+  color: var(--text-2);
 }
 
 .blocker {
   padding: 12px;
   border-radius: 11px;
-  border: 1px solid rgba(255, 141, 152, .5);
-  background: rgba(58, 20, 32, .5);
+  border: 1px solid color-mix(in srgb, var(--err) 50%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 50%, transparent);
 }
-.blocker strong { color: #ffb3bc; font-size: 12.5px; }
+.blocker strong { color: var(--text-2); font-size: 12.5px; }
 .blocker p { margin: 6px 0 0; }
 
 .candidatePanel { margin-top: 16px; }
@@ -1029,8 +1030,8 @@
 .outcome > :global(.dev-panel) {
   padding: 0;
   border-radius: 26px;
-  background: linear-gradient(148deg, #301c4eec, #0e0a1aee 62%);
-  box-shadow: 0 18px 44px #040308a2, inset 0 1px 0 #e3bcff63, inset 0 -2px 0 #691eba66;
+  background: linear-gradient(148deg, color-mix(in srgb, var(--bg-2) 92.55%, transparent), color-mix(in srgb, var(--bg-1) 93.33%, transparent) 62%);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--bg-0) 63.53%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-2) 38.82%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--brand) 40%, transparent);
 }
 
 .routingStage :global(.dev-panel__head) { border-radius: 25px 25px 0 0; }

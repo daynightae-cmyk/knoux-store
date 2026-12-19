@@ -43,6 +43,9 @@ const nextConfig = {
   // already off by default; the 1,096 `.map` files the audit found were the
   // server/prerender maps, so the server and prerender phases are switched off
   // explicitly as well.
+  // VISUAL_R3 audit: the dev indicator is a fixed overlay pinned by the
+  // framework, which would sit above the measured content during iteration.
+  devIndicators: false,
   productionBrowserSourceMaps: false,
   enablePrerenderSourceMaps: false,
   experimental: {

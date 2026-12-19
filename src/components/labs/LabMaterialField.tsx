@@ -19,6 +19,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface LabMaterialFieldProps {
   activeExperimentId: 'lab-quill' | 'lab-crypt' | string;
@@ -88,6 +89,9 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uDotGap;
   uniform float uScanlines;
   uniform int uMarchSteps;
+  uniform vec3 uBackground;
+  uniform vec3 uSilver;
+  uniform vec3 uViolet;
 
   varying vec2 vUv;
 
@@ -220,9 +224,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     }
 
     // 3. Shading & Scientific Monochrome Tone
-    vec3 col = vec3(0.02, 0.02, 0.028); // deep graphite background
+    vec3 col = uBackground;
     float lum = 0.0;
-    vec3 dotTint = vec3(0.92, 0.90, 0.94); // off-white / silver
+    vec3 dotTint = uSilver;
 
     if (hit) {
       vec3 nor = calcNormal(hitP);
@@ -240,14 +244,14 @@ const FRAGMENT_SHADER = /* glsl */ `
 
       // Experiment accent signal:
       // Quill has subtle lavender along flow creases, Crypt has signal at the core
-      vec3 violetSignal = vec3(0.63, 0.54, 0.79);
+      vec3 violetSignal = uViolet;
       float signalStrength = mix(
         clamp(abs(hitP.x) * 0.5, 0.0, 0.5),
         clamp((1.0 - length(hitP)) * 0.8, 0.0, 0.7),
         uExperiment
       );
 
-      dotTint = mix(vec3(0.92, 0.90, 0.94), violetSignal, signalStrength * 0.55);
+      dotTint = mix(uSilver, violetSignal, signalStrength * 0.55);
 
       lum = diff * 0.75 + spec * 0.55 + rim * 0.65 + 0.12;
     }
@@ -281,10 +285,11 @@ function render2DFallback(
   w: number,
   h: number,
   experimentId: string,
-  t: number
+  t: number,
+  palette: { background: string; silver: string; brand: string }
 ) {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#08080b';
+  ctx.fillStyle = palette.background;
   ctx.fillRect(0, 0, w, h);
 
   const isCrypt = experimentId === 'lab-crypt';
@@ -294,7 +299,7 @@ function render2DFallback(
   const centerX = w * 0.5;
   const centerY = h * 0.5;
 
-  ctx.fillStyle = '#9e96a5';
+  ctx.fillStyle = palette.silver;
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -327,7 +332,7 @@ function render2DFallback(
   }
 
   // Instrument watermark
-  ctx.fillStyle = '#a18acb';
+  ctx.fillStyle = palette.brand;
   ctx.font = '8px monospace';
   ctx.fillText(`KNOuX LABS // 2D FALLBACK [${isCrypt ? 'LAB-02' : 'LAB-01'}]`, 16, h - 16);
 }
@@ -409,6 +414,7 @@ export function LabMaterialField({ activeExperimentId, className }: LabMaterialF
     scene = new THREE.Scene();
     camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
+    const vectorFor = ([r, g, b]: [number, number, number]) => new THREE.Vector3(r / 255, g / 255, b / 255);
     const uniforms = {
       uTime: { value: 0 },
       uResolution: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
@@ -419,6 +425,9 @@ export function LabMaterialField({ activeExperimentId, className }: LabMaterialF
       uDotGap: { value: quality.dotGap },
       uScanlines: { value: quality.scanlines },
       uMarchSteps: { value: quality.marchSteps },
+      uBackground: { value: vectorFor(readKnouxRgb('--bg-0')) },
+      uSilver: { value: vectorFor(readKnouxRgb('--text-1')) },
+      uViolet: { value: vectorFor(readKnouxRgb('--brand')) },
     };
 
     material = new THREE.ShaderMaterial({
@@ -586,6 +595,11 @@ export function LabMaterialField({ activeExperimentId, className }: LabMaterialF
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const palette = {
+      background: readKnouxColor('--bg-0'),
+      silver: readKnouxColor('--text-2'),
+      brand: readKnouxColor('--brand'),
+    };
     const w = (canvas.width = container.clientWidth || 400);
     const h = (canvas.height = container.clientHeight || 450);
 
@@ -594,14 +608,14 @@ export function LabMaterialField({ activeExperimentId, className }: LabMaterialF
 
     const loop = (ts: number) => {
       const elapsed = (ts - start) * 0.001;
-      render2DFallback(ctx, w, h, activeExperimentId, elapsed);
+      render2DFallback(ctx, w, h, activeExperimentId, elapsed, palette);
       if (!reducedMotion) {
         rafId = requestAnimationFrame(loop);
       }
     };
 
     if (reducedMotion) {
-      render2DFallback(ctx, w, h, activeExperimentId, 1.0);
+      render2DFallback(ctx, w, h, activeExperimentId, 1.0, palette);
     } else {
       rafId = requestAnimationFrame(loop);
     }

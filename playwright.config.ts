@@ -90,6 +90,26 @@ const BASE_URL = `http://${HOST}:${PORT}`;
 const ARTIFACT_ROOT = './e2e/.artifacts';
 const outputDir = process.env.CI ? ARTIFACT_ROOT : `${ARTIFACT_ROOT}-${process.pid}`;
 
+/**
+ * The production build is Arabic-first (VISUAL_R3 blueprint: the root layout
+ * anchors `lang="ar" dir="rtl"` and a fresh visitor receives Arabic copy).
+ * The English-world specs were written while English was the default, and
+ * they assert English copy and accessible names. Rather than deleting that
+ * coverage, every browser context starts as a visitor who has chosen English
+ * through the real preference store (`knoux.sentinel.language`) — the same
+ * state the header picker writes. The language-specific specs opt out with an
+ * empty `storageState` and exercise the Arabic-first default directly.
+ */
+const ENGLISH_VISITOR_STORAGE = {
+  cookies: [],
+  origins: [
+    {
+      origin: new URL(BASE_URL).origin,
+      localStorage: [{ name: 'knoux.sentinel.language', value: 'en' }],
+    },
+  ],
+};
+
 export default defineConfig({
   testDir: './e2e',
   outputDir,
@@ -102,6 +122,7 @@ export default defineConfig({
 
   use: {
     baseURL: BASE_URL,
+    storageState: ENGLISH_VISITOR_STORAGE,
     ...(process.env.KNOUX_E2E_BROWSER_CHANNEL === 'chrome' ? { channel: 'chrome' } : {}),
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
