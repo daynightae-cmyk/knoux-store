@@ -151,6 +151,8 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 }
 .r3-sidebar__brand { display: flex; align-items: center; gap: 8px; font-size: 17px; letter-spacing: -.04em; padding-block-end: 10px; border-block-end: 1px solid color-mix(in srgb, var(--warm-2) 30%, transparent); }
 .r3-sidebar__brand small { font-size: 12px; color: var(--warm-2); letter-spacing: .1em; }
+.r3-sidebar__brand > a { display: flex; align-items: center; gap: 8px; min-width: 0; color: inherit; text-decoration: none; border-radius: 8px; }
+.r3-sidebar__brand > a:focus-visible { outline: 2px solid var(--warm-2); outline-offset: 3px; }
 .r3-sidebar__sigil { color: var(--warm-3); text-shadow: 0 0 14px color-mix(in srgb, var(--warm-3) 70%, transparent); font-size: 20px; }
 .r3-sidebar__new { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--brand) 18%, transparent)); }
 .r3-sidebar__nav { display: flex; flex-direction: column; gap: 3px; min-height: 0; justify-content: space-evenly; }

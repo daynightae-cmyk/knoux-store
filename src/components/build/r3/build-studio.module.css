@@ -34,6 +34,24 @@
 .previewSurface :global(.bo-pane__head) { display: none; }
 .previewSurface :global(.bo-pane__body) { min-height: 0; display: flex !important; flex-direction: column; padding: 0; overflow: visible !important; }
 .previewSurface :global(.bo-pane__body) > * { flex: none; }
+/* Workspace preview (the full PreviewSurface with `workspace`): the studio
+   instruments disclosure, mode sections, viewport chips, INSPECT action and
+   canvas/reference controls are real product controls, so they are not
+   hidden. The disclosure keeps the preview dominant until opened; once open,
+   the pane body scrolls instead of clipping. */
+.previewSurface[data-workspace-preview] :global(.bo-pane) { grid-template-rows: auto minmax(0, 1fr); }
+.previewSurface[data-workspace-preview] :global(.bo-pane__head) { display: flex; }
+.previewSurface[data-workspace-preview] :global(.bo-pane__body) { overflow-y: auto !important; }
+.previewSurface[data-workspace-preview] :global(.dev-preview-evidence),
+.previewSurface[data-workspace-preview] :global(.dev-viewport-constellation),
+.previewSurface[data-workspace-preview] :global(.dev-route-atlas),
+.previewSurface[data-workspace-preview] :global(.dev-reference-ghost),
+.previewSurface[data-workspace-preview] :global(section[class*='Section']) { display: block; }
+.previewSurface[data-workspace-preview] :global(.dev-viewport-constellation),
+.previewSurface[data-workspace-preview] :global(.dev-reference-ghost) { display: flex; }
+.previewSurface[data-workspace-preview] :global(.dev-preview-evidence) { display: block; }
+.previewSurface[data-workspace-preview] :global(.dev-route-atlas) { display: grid; }
+.previewSurface[data-workspace-preview] :global(.bo-preview) { flex: 1 1 auto; }
 .previewSurface :global(.bo-preview) { flex: 1 1 auto; }
 .previewSurface :global(.dev-preview-modes) { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .previewSurface :global(.dev-preview-modes button) { font-size: 12px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; }

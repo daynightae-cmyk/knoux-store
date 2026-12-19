@@ -290,7 +290,7 @@ test.describe('composition', () => {
     await expect(page.locator('.dev-entry')).toHaveCount(0);
     const assistant = page.getByRole('region', { name: 'KNOuX Assistant' });
     await expect(assistant).toBeVisible();
-    const stage = await page.locator('.dev-shell__stage').boundingBox();
+    const stage = await page.locator('.r3-shell').boundingBox();
     const composer = await assistant.boundingBox();
     expect(stage, 'the workspace stage is present').not.toBeNull();
     expect(composer, 'the assistant region has measurable geometry').not.toBeNull();

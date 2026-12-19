@@ -108,9 +108,9 @@ test('mobile status and runtime controls remain bounded in LTR and RTL', async (
     await page.goto('/build');
     await page.evaluate((dir) => { document.documentElement.dir = dir; }, direction);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-    const geometry = await page.locator('.dev-status-rail').evaluate((bar) => {
+    const geometry = await page.locator('.r3-footer').evaluate((bar) => {
       const outer = bar.getBoundingClientRect();
-      const items = Array.from(bar.querySelectorAll('.dev-status-rail__facts > *')).map((item) => {
+      const items = Array.from(bar.querySelectorAll('.r3-footer__facts')).map((item) => {
         const rect = item.getBoundingClientRect();
         return { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left };
       });
@@ -123,7 +123,7 @@ test('mobile status and runtime controls remain bounded in LTR and RTL', async (
     expect(geometry.rows).toBeLessThanOrEqual(2);
     expect(geometry.height).toBeLessThanOrEqual(180);
     expect(geometry.contained).toBe(true);
-    const targets = await page.getByRole('navigation', { name: 'Build destinations' }).getByRole('link').evaluateAll((links) => links.map((link) => {
+    const targets = await page.locator('.r3-sidebar__nav > a.r3-nav-link').evaluateAll((links) => links.map((link) => {
       const rect = link.getBoundingClientRect();
       return { width: rect.width, height: rect.height };
     }));
@@ -161,7 +161,7 @@ test('fast navigation stays clean while slow intent reveals one compact contextu
   await page.goto('/build');
   const overlay = page.locator('[data-route-transition]');
   await expect(overlay).toHaveAttribute('data-route-count', '0');
-  await page.locator('.dev-nav-link[href="/build/apps"]').click();
+  await page.locator('.r3-nav-link[href="/build/apps"]').click();
   await expect(page).toHaveURL(/\/build\/apps$/);
   await expect(overlay).toHaveAttribute('data-route-count', '1');
   await expect(overlay).not.toHaveClass(/is-active/);
@@ -170,7 +170,7 @@ test('fast navigation stays clean while slow intent reveals one compact contextu
     await new Promise((resolve) => setTimeout(resolve, 650));
     await route.continue();
   });
-  await page.locator('.dev-nav-link[href="/build/services"]').click();
+  await page.locator('.r3-nav-link[href="/build/services"]').click();
   await expect(overlay).toHaveClass(/is-active/, { timeout: 2500 });
   await expect(overlay).toHaveCSS('pointer-events', 'none');
   await expect(page).toHaveURL(/\/build\/services$/);

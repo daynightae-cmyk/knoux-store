@@ -46,7 +46,7 @@ test('the existing Build editor reviews saves and retains the draft on a revisio
   await launcher.getByLabel('Project folder relative to trusted root').fill('project');
   await launcher.getByRole('button', { name: 'INSPECT & OPEN', exact: true }).click();
   await expect(launcher).toHaveCount(0);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'CODE', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'CODE', exact: true }).click();
   await page.getByRole('complementary', { name: 'Project files' }).getByRole('button', { name: /src\/example\.ts/ }).click();
   const editor = page.getByRole('textbox', { name: 'Edit ' + path });
   await expect(editor).toHaveValue(original);
@@ -77,7 +77,7 @@ test('the existing Build editor reviews saves and retains the draft on a revisio
   });
   await page.reload();
   expect((await restored).status()).toBe(200);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'CODE', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'CODE', exact: true }).click();
   await page.getByRole('complementary', { name: 'Project files' }).getByRole('button', { name: /src\/example\.ts/ }).click();
   await expect(editor).toHaveValue(draft);
 });

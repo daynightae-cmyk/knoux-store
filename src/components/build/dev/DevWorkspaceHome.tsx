@@ -12,13 +12,21 @@ import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { workspaceFacts } from './workspace-facts';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { ComposerModelPicker } from '../generator/ComposerModelPicker';
+import { GenerationProfileRail } from '../generator/GenerationProfileRail';
+import { ModelControlsPanel } from '../generator/ModelControlsPanel';
+import { GenerationLifecycleRail } from '../generator/GenerationMonitor';
+import { ExecutionModeControl } from '../workspace/ExecutionModeControl';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
 import { generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
 import previewStyles from '../generator/preview-workspace.module.css';
+import genStyles from '../generator/generator.module.css';
 import { profileToControls } from '@/lib/build/profile';
-import { consumePlanStream, parseEngineeringPlan, canFallbackPlanError, PlanStreamError, ENGINEERING_PLAN_SYSTEM, planPrompt, type EngineeringPlan } from '@/lib/build/engineering-plan';
-import { PRO_ROLES, proRoleSystem, proRolePrompt, initialProRoleRuns, aggregateProRuns, assertFinalProPlan, type ProRoleRun } from '@/lib/build/knoux-modes';
+import { consumePlanStream, parseEngineeringPlan, canFallbackPlanError, PlanStreamError, ENGINEERING_PLAN_SYSTEM, PLAN_SECTIONS, planPrompt, type EngineeringPlan, type EngineeringStage } from '@/lib/build/engineering-plan';
+import { summariseIntent } from '@/lib/build/intent-summary';
+import { KNOUX_BUILD_MODES, KNOUX_MODE_LABELS, KNOUX_MODE_DESCRIPTIONS, PRO_ROLES, proRoleSystem, proRolePrompt, initialProRoleRuns, aggregateProRuns, assertFinalProPlan, type ProRoleRun } from '@/lib/build/knoux-modes';
+import { PREFERENCES_KEY } from '@/lib/build/preferences';
 import { QUICK_INTENTS } from './quick-intents';
+import { GeneratedProjectExecution } from '../generator/GeneratedProjectExecution';
 import { BuildStudio } from '../r3/BuildStudio';
 import { BuildDashboard, type DashboardPlatform, type DashboardStage, type DashboardTarget, type DashboardTemplate, type DashboardTone } from './BuildDashboard';
 import { currentWorkspaceVerificationChecks } from './verification-results';
@@ -27,6 +35,21 @@ import dashStyles from './build-dashboard.module.css';
 
 const Code = dynamic(() => import('../surfaces/CodeSurface').then((mod) => mod.CodeSurface));
 const Registry = dynamic(() => import('./ProductMachine').then((mod) => mod.ProductMachine));
+
+const INTENT_ICON_PATHS: Record<string, string> = {
+  'WEB APP': 'M8 6l-5 6 5 6M16 6l5 6-5 6M13 4l-2 16',
+  'DESKTOP APP': 'M3 5h18v11H3zM9 20h6M12 16v4',
+  ANDROID: 'M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 9a5 5 0 0 1 10 0M4 10v5M20 10v5M9 19v2M15 19v2',
+  'SYSTEM TOOL': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1',
+};
+
+function IntentIcon({ label }: { label: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={INTENT_ICON_PATHS[label] ?? INTENT_ICON_PATHS['WEB APP']} />
+    </svg>
+  );
+}
 
 
 
@@ -292,7 +315,10 @@ const facts = workspaceFacts(state, { registryCount });
   const currentScope = useRef(scope);
   const [requests] = useState(createGenerationRequestLock);
   const engineering = scopedEngineeringSession(state);
-  const { stage, plan, draftPlan, streamText, error: planError, characters } = engineering;
+  const { stage, plan, draftPlan, streamText, requested, error: planError, selection, characters, measurement } = engineering;
+  const setStage = (next: EngineeringStage) => {
+    if (engineering.requestId) dispatch({ type: 'engineering/update', requestId: engineering.requestId, patch: { stage: next } });
+  };
   /**
    * The checkout scope guards the request, and it must not fire on the
    * workspace's own first measurement.
@@ -336,6 +362,7 @@ const facts = workspaceFacts(state, { registryCount });
     dispatch({ type: 'engineering/update', requestId: request.id, patch: { stage: 'CANCELLED', error: null } });
   }
   const intelligence = useCanonicalModels();
+  const chosenModel = intelligence.models.find((model) => model.providerId === (selection?.providerId ?? state.ai.providerId) && model.modelId === (selection?.modelId ?? state.ai.modelId)) ?? null;
   const planning = ['RESOLVING', 'ROUTING', 'GENERATING'].includes(stage);
 
   const [_compactPanel, _setCompactPanel] = useState<'preview' | 'generation'>('preview');
@@ -408,6 +435,35 @@ const facts = workspaceFacts(state, { registryCount });
   const assistantComposer = (
     <div className={dashStyles.composerShell}>
       {modelPicker}
+      <div className="dev-knoux-modes" role="group" aria-label="KNOUX build mode">
+        {KNOUX_BUILD_MODES.map((mode) => <button key={mode} type="button" className="dev-knoux-mode" data-mode={mode} aria-pressed={state.ai.buildMode === mode} disabled={planning} onClick={() => dispatch({ type: 'ai/build-mode', buildMode: mode })}><span className="dev-knoux-mode__name">{KNOUX_MODE_LABELS[mode]}</span><span className="dev-knoux-mode__desc">{KNOUX_MODE_DESCRIPTIONS[mode]}</span>{mode === 'PRO' ? <span className="dev-knoux-mode__roles" aria-hidden="true">{PRO_ROLES.join(' · ')}</span> : null}</button>)}
+      </div>
+      <ExecutionModeControl
+        mode={state.ai.executionMode}
+        providers={state.ai.providers}
+        providerId={state.ai.providerId}
+        defaultAgentId={state.ai.defaultAgentId}
+        disabled={planning}
+        onMode={(mode) => {
+          const next = { ...state.preferences, executionMode: mode };
+          dispatch({ type: 'ai/execution-mode', mode });
+          dispatch({ type: 'preferences/set', preferences: next });
+          try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next)); } catch { /* storage optional */ }
+        }}
+        onDefaultAgent={(agentId) => {
+          const next = { ...state.preferences, defaultAgentId: agentId };
+          dispatch({ type: 'ai/default-agent', agentId });
+          if (agentId) dispatch({ type: 'ai/selection', providerId: agentId, modelId: null });
+          dispatch({ type: 'preferences/set', preferences: next });
+          try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(next)); } catch { /* storage optional */ }
+        }}
+      />
+      <GenerationProfileRail value={state.ai.generationProfile} onChange={(profile) => dispatch({ type: 'ai/profile', profile })} model={chosenModel} disabled={planning} />
+      <ModelControlsPanel model={chosenModel} profile={state.ai.generationProfile} disabled={planning} />
+      <div className="dev-card-grid dev-card-grid--intents" role="group" aria-label="Intent suggestions">{QUICK_INTENTS.slice(0, 4).map((item) => <button type="button" key={item.label} className="dev-card dev-card--interactive dev-quick-card" onClick={() => { setDraftOverride(item.prompt); input.current?.focus(); }}><span className="dev-quick-card__icon"><IntentIcon label={item.label} /></span><span className="dev-quick-card__text"><span className="dev-quick-card__label">{item.label}</span><span className="dev-quick-card__desc">{item.prompt}…</span></span><span className="dev-quick-card__arrow" aria-hidden="true">→</span></button>)}</div>
+      <GenerationLifecycleRail state={state} session={engineering} />
+      <p className="dev-compiler-note" aria-live="off">{stage}{planning ? ` · ${characters.toLocaleString()} characters received` : ''} · {selection ? `${selection.providerId} / ${selection.modelId}` : 'Canonical runtime · planning only'} · {KNOUX_MODE_LABELS[state.ai.buildMode]}</p>
+      {engineering.proRuns?.length ? <div className="dev-pro-ledger" aria-label="KNOUX PRO role evidence"><p className="dev-mini-label">KNOUX PRO · MEASURED ROLE PASSES</p><ol>{engineering.proRuns.map((run) => <li key={run.role} data-status={run.status}><span className="dev-pro-ledger__role">{run.role}</span><span className="dev-pro-ledger__state">{run.status}</span><span className="dev-pro-ledger__runtime">{run.providerId ? `${run.providerId} / ${run.modelId}` : 'UNRESOLVED'}</span><span className="dev-pro-ledger__measure">{run.latencyMs != null ? `${run.latencyMs} ms` : 'latency UNKNOWN'} · in {run.usage?.inputTokens ?? 'UNKNOWN'} / out {run.usage?.outputTokens ?? 'UNKNOWN'}</span>{run.error ? <span className="dev-pro-ledger__error" role="status">{run.error}</span> : null}</li>)}</ol></div> : null}
       <form onSubmit={(event) => void compile(event)}>
         <label className="dev-visually-hidden" htmlFor="dev-intent-input">Describe what you want to build</label>
         <textarea
@@ -431,6 +487,9 @@ const facts = workspaceFacts(state, { registryCount });
           </span>
         </div>
       </form>
+      {requested ? <div className="r3-runtime-reading" aria-label="Requested and actual intelligence"><p>Requested: {requested.mode.toUpperCase()} · {requested.profile} · {requested.providerId ? `${requested.providerId} / ${requested.modelId}` : 'RouterV2 eligible selection'}</p><p>Routed endpoint: {selection ? `${selection.providerId} / ${selection.modelId}` : 'UNRESOLVED'}</p><p>Actual: {measurement?.actualProviderId ?? 'UNKNOWN'} / {measurement?.actualModelId ?? 'UNKNOWN'} · latency {measurement?.latencyMs ?? 'UNKNOWN'} ms · TTFT {measurement?.ttftMs ?? 'UNKNOWN'} ms</p>{measurement?.controlsUsed ? <p>Applied controls: output {measurement.controlsUsed.maxOutputTokens ?? 'provider default'} · temperature {measurement.controlsUsed.temperature ?? 'provider default'}</p> : null}{selection?.reasons.length ? <details><summary>Routing and fallback evidence</summary><ul>{selection.reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul></details> : null}</div> : null}
+      {streamText && !plan ? <details className={genStyles.streamEvidence}><summary>Provider text received · {characters.toLocaleString()} characters · unvalidated</summary><pre aria-live="off">{streamText}</pre></details> : null}
+      <div className="dev-intent-reading" role="status">{state.intent ? summariseIntent(state.intent) : 'Describe your next system to compile its intent.'}</div>
       <p className={dashStyles.sendNote}>{state.ai.routingMode === 'auto' ? 'AUTO uses RouterV2. Choosing a discovered model explicitly enters MANUAL.' : 'MANUAL uses the exact provider/model. No automatic fallback.'}</p>
     </div>
   );
@@ -529,11 +588,18 @@ function openHubProject(path: string | null) {
         : <div className="dev-stage-surface"><h1 className="dev-surface-title">Product constellation</h1><Registry /></div>}
       {planError && view === 'build' ? <p className="dev-plan-error" role="alert">{planError} <Link href="/build/providers">Inspect providers ↗</Link></p> : null}
       {view === 'build' && !plan && draftPlan && Object.keys(draftPlan).length ? <PlanSystemMap plan={draftPlan} draft /> : null}
-      {/* VISUAL_R3: a completed proposal is a compact honest banner, not a
-          second page appended under the Hub. The real execution surface lives
-          in the Studio's Artifacts tab so its receipts drive the Neon Tube
-          Rail, the preview scanline and the ZIP export. */}
-      {plan && view === 'build' ? <div className="r3-plan-banner" role="status" data-region="plan-ready"><strong>{translate('Proposal ready', 'المقترح جاهز')}</strong><span>{translate('Open PREVIEW → Artifacts to review and execute the real generated project.', 'افتح معاينة → المقتطفات لمراجعة وتنفيذ المشروع المولَّد الحقيقي.')}</span><button type="button" onClick={() => setView('preview')}>{translate('Open Studio', 'افتح الاستوديو')}</button></div> : null}
+      {/* A completed proposal renders its full reviewable artifact: the system
+          map, the fourteen verbatim sections and the execution review. The
+          Studio's Artifacts tab still carries execution receipts. */}
+      {plan && view === 'build' ? <section tabIndex={-1} className="dev-engineering-plan" aria-label="Engineering plan" data-region="plan-ready">
+        <header><div><span className="dev-mini-label">ENGINEERING ARTIFACT / PROPOSAL</span><h2>From intent to architecture.</h2><strong role="status" data-engineering-stage={stage}>{stage}</strong></div><div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}><button type="button" className="dev-neon-btn dev-neon-btn--ghost" onClick={() => setStage('REVIEWING')}>Review plan</button><button type="button" className="dev-neon-btn dev-neon-btn--primary" onClick={() => setView('preview')}><span aria-hidden="true">▦</span> Open Preview &amp; Code</button></div></header>
+        <dl className="dev-plan-context"><div><dt>Agent</dt><dd>{requested?.buildMode === 'PRO' ? 'KNOUX PRO · Architect → Coder → UI Designer → Debugger → Reviewer' : 'KNOuX Architect · logical planning profile'} · {KNOUX_MODE_LABELS[requested?.buildMode ?? state.ai.buildMode]}</dd></div><div><dt>Runtime / profile</dt><dd>{selection?.providerId ?? 'UNKNOWN'} / {selection?.modelId ?? 'UNKNOWN'} · {requested?.profile ?? state.ai.generationProfile}</dd></div><div><dt>Worktree</dt><dd>{state.engineering.context?.worktree ?? 'No worktree connected'}</dd></div><div><dt>Measurements</dt><dd>{measurement?.latencyMs ?? 'UNKNOWN'} ms · input {measurement?.usage?.inputTokens ?? 'UNKNOWN'} / output {measurement?.usage?.outputTokens ?? 'UNKNOWN'} tokens · cost {measurement?.estimatedCost?.amount != null ? `${measurement.estimatedCost.basis} ${measurement.estimatedCost.amount} ${measurement.estimatedCost.currency}` : 'UNKNOWN'}</dd></div></dl>
+        <p className={genStyles.note}>Session-only proposal: retained while navigating Build; a new request or page reload clears it. No plan is stored on the server.</p>
+        <PlanSystemMap plan={plan} />
+        <nav className="dev-plan-index" aria-label="Plan architecture">{PLAN_SECTIONS.map((section, index) => <a key={section} href={`#plan-${index}`} onClick={() => { const detail = document.getElementById(`plan-${index}`); if (detail instanceof HTMLDetailsElement) detail.open = true; }}>{section.replaceAll('_', ' ')}</a>)}</nav>
+        <div className="dev-plan-sections">{PLAN_SECTIONS.map((section, index) => <details id={`plan-${index}`} key={section} open={index < 3}><summary><span>{String(index + 1).padStart(2, '0')}</span><h3>{section.replaceAll('_', ' ')}</h3><span>{plan[section].length} items</span></summary><ul>{plan[section].map((line, item) => <li key={item}>{line}</li>)}</ul></details>)}</div>
+        {stage === 'REVIEWING' || stage === 'EXECUTOR_NOT_CONNECTED' ? <aside className="dev-plan-review" aria-label="Execution review"><h3>Review before execution</h3><p>Proposed files and actions appear above. Planning has provider generation permission only; no shell, browser, Git write, MCP, plugin or skill tools were invoked. Execution risk is unverified until a trusted executor validates this proposal.</p><p>{selection?.reasons.join(' ')}</p>{plan.generatedProject ? <GeneratedProjectExecution artifact={plan.generatedProject} compact onReceipt={(execution) => { if (engineering.requestId) dispatch({ type: 'engineering/update', requestId: engineering.requestId, patch: { execution } }); }} /> : <><div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '16px' }}><button type="button" className="dev-neon-btn dev-neon-btn--ghost" onClick={() => setStage('EXECUTOR_NOT_CONNECTED')}>Check execution availability</button><Link href="/build/pipeline" className="dev-neon-btn dev-neon-btn--success"><span aria-hidden="true">⌁</span> Inspect real verification ↗</Link></div>{stage === 'EXECUTOR_NOT_CONNECTED' ? <p role="status">EXECUTOR_NOT_CONNECTED · This proposal has no bounded write executor. Connect and approve a trusted execution environment. The public server cannot modify its deployed source.</p> : null}</>}</aside> : null}
+      </section> : null}
       {state.access === 'refused' ? <div className="dev-access-note"><span>Project, provider and environment details require an account.</span><Link href="/login?next=%2Fbuild">SIGN IN TO INSPECT ↗</Link></div> : state.error ? <p className="dev-access-note" role="status">{state.error}</p> : null}
     </section>
     {/* One real launcher: the sidebar «New build» event, the dashboard CTA and

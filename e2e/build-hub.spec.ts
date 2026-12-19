@@ -18,9 +18,9 @@ test('Build hub links to the real platform and preserves workspace entry in brow
   await expect(page).toHaveURL(/\/build(\?intro=1)?#workspace$/);
   const workspace = page.getByRole('region', { name: 'Build workspace' });
   await expect(workspace).toBeFocused();
-  await expect(workspace.getByRole('region', { name: 'Preview workspace' })).toBeVisible();
+  await expect(workspace.getByRole('region', { name: 'Project Preview' })).toBeVisible();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(workspace.getByRole('group', { name: 'Workspace view' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Build surfaces' })).toBeVisible();
   await page.goBack();
   await expect(hub).toBeVisible();
 });

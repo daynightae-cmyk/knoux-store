@@ -46,6 +46,9 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
 
   const route = state.workspace.selectedRoute ?? '/';
   const liveUrl = binding.runtimeUrl ? `${binding.runtimeUrl}${route}` : null;
+  /* A real generated project is previewable in the sandboxed artifact branch
+     even without a runtime URL, so the studio preview surface owns both. */
+  const showPreviewSurface = Boolean(liveUrl || plan?.generatedProject);
   const sourcePaths = useMemo(() => [...new Set(state.snapshot?.files.map((f) => f.path) ?? [])].slice(0, 24), [state.snapshot]);
   const model = binding.events.length ? `${state.ai.providerId ?? 'router'} / ${state.ai.modelId ?? 'auto'}` : state.ai.modelId ?? state.ai.providerId ?? null;
   const agent = state.marketplace.selectedAgent?.display_name ?? state.ai.defaultAgentId ?? null;
@@ -67,13 +70,13 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
     ['logs', 'Logs', 'السجلات'],
   ];
 
-  return <div className={styles.studio} data-region="studio">
+  return <div className={styles.studio} data-region="studio" role={plan ? 'region' : undefined} aria-label={plan ? 'Generation result: preview and code' : undefined}>
     <section className={`${styles.previewPane} r3-panel r3-panel--primary`} data-region="project-preview" aria-label={t('Project Preview', 'معاينة المشروع')}>
       <header className={styles.previewHead}>
         <strong>{t('Project Preview', 'معاينة المشروع')}</strong>
         <span className={styles.live} data-on={binding.phase === 'ready' ? '' : undefined}><i aria-hidden="true" />{t('LIVE', 'مباشر')}</span>
         <span className={styles.url} dir="ltr" title={liveUrl ?? ''}>{liveUrl ?? t('NO RUNTIME URL', 'لا يوجد عنوان تشغيل')}</span>
-        <select className={styles.headSelect} aria-label={t('Preview route', 'مسار المعاينة')} value={route} onChange={(event) => dispatch({ type: 'route/select', route: event.target.value })}>
+        <select className={styles.headSelect} aria-label={t('Studio route', 'مسار الاستوديو')} value={route} onChange={(event) => dispatch({ type: 'route/select', route: event.target.value })}>
           {[...new Set([route, ...(state.snapshot?.routes.map((r) => r.route) ?? [])])].filter((r) => !r.includes('[')).map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
         <select className={styles.headSelect} aria-label={t('Preview device', 'جهاز المعاينة')} value={state.preview.viewport.id} onChange={(event) => { const device = DEVICES.find((d) => d.id === event.target.value); if (device) dispatch({ type: 'preview/viewport', viewport: { ...device } }); }}>
@@ -82,7 +85,7 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
         <button type="button" className={styles.headButton} onClick={() => dispatch({ type: 'preview/refresh' })}>{t('Refresh', 'تحديث')}</button>
       </header>
       <div className={styles.previewBody} data-has-runtime={liveUrl ? '' : undefined}>
-        {liveUrl ? <div className={styles.previewSurface}><PreviewSurface compactFit /></div> :
+        {showPreviewSurface ? <div className={styles.previewSurface} data-workspace-preview=""><PreviewSurface cinematic workspace compactFit /></div> :
           <div className={styles.emptyFrame}>
             <div className={styles.emptyFrameGrid} aria-hidden="true" />
             <div className={styles.emptyFrameCopy}>

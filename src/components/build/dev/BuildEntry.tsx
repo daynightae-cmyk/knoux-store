@@ -39,7 +39,13 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
       dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
       if (atWorkspace) focusWorkspace.current = true;
     };
-    sync();
+    // Mount honours only the explicit `#workspace` deep link. A bare `/build`
+    // mount must NOT force `genesis`: the R3 shell keys its content warp by the
+    // active view, so every BUILD/PREVIEW/CODE/REGISTRY switch remounts this
+    // subtree, and a mount-time reset would immediately undo the operator's
+    // choice (measured: «Open Preview & Code» and the REGISTRY tab snapped back
+    // to BUILD). Hash changes keep the full back/forward contract.
+    if (window.location.hash === '#workspace') sync();
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
     return () => {
