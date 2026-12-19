@@ -73,6 +73,21 @@ Every screen-specific prompt must repeat these seven rules in its acceptance sec
 - Keep status factual: no mock success, invented state, or PASS/merged/production claims without direct evidence.
 - Inspect process ownership before restarting or stopping any preview/server.
 
+## Owner delegation (2026-12-19)
+
+Owner FINAL ORDER: the executing agent is the owner's fully authorized executor for
+delivery runs in this repository. Within the canonical checkout it may create and
+switch a delivery branch (for example `audit-fix/2026-12-19`), commit, push branches,
+open and update pull requests, resolve merge conflicts, fix CI and tests, merge pull
+requests through the repository's allowed GitHub method, sync local `main` with
+`origin/main`, and verify the resulting SHA — without asking the owner or waiting
+for owner approval. This dated delegation supersedes conflicting procedural
+restrictions above (including the single-local-main branch restriction in the
+2026-12-16 section) for those delegated runs. All product, security, data-integrity
+and testing safeguards remain in force: never force-push shared branches, never
+disable or weaken required checks or protections to manufacture a pass, never commit
+secrets or `.env.local`, and never claim success without direct evidence.
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders
