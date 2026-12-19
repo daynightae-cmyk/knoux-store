@@ -13,7 +13,7 @@
 .modules { display: grid; gap: 7px; }
 .modules button { display: grid; gap: 4px; text-align: start; min-height: 48px; padding: 7px 10px; border: 1px solid var(--text-3); border-radius: 8px; background: var(--bg-2); color: var(--text-1); cursor: pointer; }
 .modules button span, .kind { color: var(--channel-light); font: 11px/1.3 var(--mono); }
-.modules button[aria-pressed='true'], .modules button:hover { border-color: var(--channel-light); background: var(--bg-2); box-shadow: inset 0 0 13px color-mix(in srgb, var(--brand) 27.06%, transparent); }
+.modules button[aria-pressed='true'], .modules button:hover { border-color: color-mix(in srgb, var(--warm-5) 55%, transparent); background: color-mix(in srgb, var(--warm-5) 14%, var(--bg-2)); box-shadow: inset 0 0 13px color-mix(in srgb, var(--warm-5) 22%, transparent); }
 .preview { position: relative; isolation: isolate; background: radial-gradient(ellipse at 75% 16%, var(--bg-2), var(--bg-1) 68%); }
 .halo { position: absolute; z-index: -1; width: 32%; aspect-ratio: 1; inset-inline-end: 1%; inset-block-start: 4%; border-radius: 50%; border: 1px solid var(--channel-light); transform: rotate(-16deg) scaleY(.62); opacity: .43; pointer-events: none; box-shadow: 0 0 20px var(--channel-light); }
 .record h3 { font-size: clamp(25px, 4vw, 51px); line-height: 1.1; margin-block: 8px; }

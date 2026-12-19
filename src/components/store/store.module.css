@@ -3,7 +3,7 @@
 .store {
   --store-accent: var(--text-2);
   --store-accent-bright: var(--text-2);
-  --store-accent-soft: color-mix(in srgb, var(--brand) 14%, transparent);
+  --store-accent-soft: color-mix(in srgb, var(--warm-5) 14%, transparent);
   --store-line: color-mix(in srgb, var(--text-2) 24%, transparent);
   --store-line-strong: color-mix(in srgb, var(--text-2) 44%, transparent);
   --store-surface: color-mix(in srgb, var(--bg-0) 64%, transparent);
@@ -104,7 +104,7 @@
   border-radius: 999px;
   cursor: pointer;
 }
-.tab[aria-current='true'] { background: var(--store-accent-soft); border-color: var(--store-line); color: var(--store-text); }
+.tab[aria-current='true'] { background: color-mix(in srgb, var(--warm-5) 14%, transparent); border-color: color-mix(in srgb, var(--warm-5) 42%, transparent); color: var(--store-text); }
 .tab:focus-visible { outline: 2px solid var(--store-accent-bright); outline-offset: 3px; }
 
 .spacer { flex: 1 1 auto; }
@@ -170,7 +170,7 @@
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .kindTabs button:hover { border-color: var(--store-line-strong); color: var(--text-1); }
-.kindTabs button[aria-pressed='true'] { background: color-mix(in srgb, var(--text-2) 18%, transparent); border-color: color-mix(in srgb, var(--text-2) 55%, transparent); color: var(--text-1); }
+.kindTabs button[aria-pressed='true'] { background: color-mix(in srgb, var(--warm-5) 16%, transparent); border-color: color-mix(in srgb, var(--warm-5) 48%, transparent); color: var(--text-1); }
 .kindTabs button:focus-visible { outline: 2px solid var(--store-accent-bright); outline-offset: 3px; }
 .filterRow {
   display: flex;
