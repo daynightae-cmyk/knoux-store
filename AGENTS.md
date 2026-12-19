@@ -36,6 +36,20 @@ The five images are owner-approved design references only. Their visible provide
 Start from the real Preview and perform the preservation/Git audit described in the master brief. Do not claim PASS, working, live, free, 24/7 or production-ready without the relevant test/runtime evidence.
 
 
+## Owner-wide visual rules — all screens, agents, prompts and evidence (owner instruction, 2026-12-13)
+
+These are owner-mandated acceptance rules for every KNOUX Store screen, every visual agent, every screen-specific prompt and every visual-QA capture. They are fixed reference-identity requirements, not a ban on creative implementation choices; they must not block unrelated backend, infrastructure or maintenance work.
+
+1. **The shared Build sidebar must be visible in every screen screenshot.** Desktop evidence includes the complete existing sidebar and brand/navigation context. At smaller widths, keep the current responsive navigation visibly represented as a compact rail or open drawer. Do not redesign or duplicate the shared sidebar. Reserve its actual width before laying out content. No page content may overflow beneath it, collide with it or be clipped at either horizontal edge.
+2. **Give panels and cards real breathing room.** Independent panels must not touch, overlap, merge visually or look compressed. On desktop, target at least 16px between major panels/cards, 12–16px between stacked right-column sections and 18–24px internal panel padding; use the established spacing scale and adjust responsively. In dense right columns, use explicit grid/flex gaps, `min-width: 0`, safe wrapping and a clear hierarchy. Never shrink text until it becomes unreadable.
+3. **Keep the existing cosmic canvas visible.** The outer page/canvas must not become one large opaque card or boxed wrapper. Do not add a full-screen glass rectangle, full-page opaque gradient or enclosing panel that masks the stars/nebula. Only individual content surfaces may use glass/panel backgrounds; preserve visible negative space around them.
+4. **Use references as foreground composition guidance, not replacement backgrounds.** Never set an entire screenshot/reference image as the page background or use its opaque background to cover the existing KNOUX canvas. Rebuild/use only the relevant foreground composition over the existing section background. A local reference background belongs only inside the component where it is genuinely part of the design.
+5. **Make violet-and-gold edge atmosphere unmistakably visible.** Around outer page edges and key panels, provide intentional violet nebula/smoke and warm gold/amber flame-like light, embers or luminous trails. Keep it perceptible at target screenshot size without obscuring labels, controls or data. Use approved KNOUX tokens and opacity derivatives; keep effects behind content, layered and premium rather than random neon. Prefer static gradients/pseudo-elements, avoid expensive WebGL/animated filter stacks/uncontrolled particles, and respect `prefers-reduced-motion`.
+6. **Screen evidence must prove these rules.** Every desktop before/after screenshot and reference comparison includes the full sidebar, visible cosmic canvas, uncluttered spacing and edge atmosphere. Capture the full viewport; do not crop away a failing edge or the sidebar. At minimum compare 1670/1672×941 and one responsive viewport. Any failure is a visual defect to fix, not a reason to waive the rule.
+7. **Reference content is not product truth.** Do not copy fictional names, URLs, branches, commits, counts, model labels, provider statuses, tests, connection states, timestamps or other sample facts into live UI. Every displayed state must come from the actual repository, registry, API or runtime.
+
+Every screen-specific prompt must repeat these seven rules in its acceptance section and name the exact approved reference file. Preserve the existing shared shell and approved Home areas unless the owner explicitly authorizes a structural change.
+
 ## Visual quality guidance
 
 - Preserve the established KNOUX identity, shared navigation and working page structure unless the task explicitly calls for changing them.
@@ -44,10 +58,10 @@ Start from the real Preview and perform the preservation/Git audit described in 
 - Capture representative desktop and mobile evidence when visual work is in scope. Do not block unrelated implementation on screenshot format or decorative effects.
 - Treat reference content as design input, never as proof of live product data.
 
-## Flexible execution and preservation policy
+## Canonical repository execution — existing local main only (owner instruction, 2026-12-16)
 
 - Inspect the relevant live preview/runtime and task-scoped Git state before editing. Keep inspection proportional; unrelated historical branches, sessions and worktrees are not startup blockers.
-- Use the existing checkout/branch by default. Create or use a separate branch/worktree when it materially improves isolation, parallel work or safe delivery; do not create duplicates or abandon unique work.
+- Canonical coding checkout: `K:\Knoux Projects\KNOuX Store\Base`, on the existing local `main`. Do not create or switch coding work to another branch, worktree, clone or project copy.
 - Parallel agents may collaborate when file ownership and integration are coordinated. Prevent conflicting writes, not parallelism itself.
 - Preserve dirty, untracked, stashed, detached and worktree-only contributions until their contents and ancestry are checked. Never overwrite unique work or replace newer source with an older implementation.
 - Preserve the existing application shell, canonical AI registry, Provider Catalog, Provider OS, encrypted credential vault, routing/runtime and authentication. Extend existing architecture rather than creating competing systems.
