@@ -153,6 +153,13 @@
   transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s, background 0.18s;
 }
 
+.door[aria-current='page'] {
+  border-color: color-mix(in srgb, var(--warm-5) 60%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 16%, transparent);
+  color: var(--text-1);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-5) 28%, transparent);
+}
+
 .door:hover:not([aria-disabled]) {
   border-color: var(--warm-4);
   background: color-mix(in srgb, var(--bg-2) 90%, transparent);

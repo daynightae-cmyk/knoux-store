@@ -346,13 +346,6 @@
   color: var(--text-1);
 }
 
-.sections button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--warm-5), var(--warm-5));
-  border-color: var(--text-1);
-  color: var(--text-1);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-5) 55%, transparent);
-}
-
 /* The reference draws every workspace control with a line glyph. */
 .glyph {
   width: 13px;
@@ -364,11 +357,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: .82;
-}
-
-.sections button[aria-pressed='true'] .glyph,
-.dossierTabs button[aria-pressed='true'] .glyph {
-  opacity: 1;
 }
 
 .tools {
@@ -464,12 +452,6 @@
   cursor: pointer;
 }
 
-.modeSwitch button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--warm-5), var(--warm-5));
-  color: var(--text-1);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--warm-5) 50%, transparent);
-}
-
 /* ── orbital stage ──────────────────────────────────────────────────────── */
 
 .stage {
@@ -550,15 +532,8 @@
   transform: translateY(-2px) rotateX(2.6deg);
 }
 
-.node:hover::after,
-.node[aria-pressed='true']::after {
+.node:hover::after {
   opacity: 1;
-}
-
-.node[aria-pressed='true'] {
-  border-color: var(--text-1);
-  background: linear-gradient(115deg, color-mix(in srgb, var(--warm-5) 94%, transparent), color-mix(in srgb, var(--bg-2) 94%, transparent));
-  box-shadow: 0 0 30px color-mix(in srgb, var(--warm-5) 60%, transparent), inset 0 0 20px color-mix(in srgb, var(--warm-5) 18%, transparent);
 }
 
 .node[data-dimmed='true'] {
@@ -937,13 +912,6 @@
 
 .dossierTabs button:hover {
   color: var(--text-1);
-}
-
-.dossierTabs button[aria-pressed='true'] {
-  background: linear-gradient(135deg, var(--warm-5), var(--warm-5));
-  border-color: var(--text-1);
-  color: var(--text-1);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--warm-5) 50%, transparent);
 }
 
 .dossierBody {

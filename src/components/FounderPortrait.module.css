@@ -10,6 +10,12 @@
 .caption > span { font: 9px var(--mono); letter-spacing: .08em; color: var(--text-2); }
 .caption button { min-height: 44px; padding: 8px 0; background: transparent; color: var(--text-1); border: 0; border-bottom: 1px solid var(--text-3); font-size: 12px; cursor: pointer; }
 .caption button:hover { color: var(--text-2); }
+.caption button[aria-pressed='true'] {
+  color: var(--text-1);
+  background: color-mix(in srgb, var(--warm-5) 18%, transparent);
+  border-bottom-color: var(--warm-5);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-5) 28%, transparent);
+}
 .caption button:focus-visible { outline: 2px solid var(--text-2); outline-offset: 5px; }
 @media (pointer: coarse) { .frame[data-particles-ready='true'] .image { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .image, .canvas { transition: none; } }
