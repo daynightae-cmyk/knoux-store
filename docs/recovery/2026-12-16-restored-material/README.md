@@ -106,7 +106,7 @@ SHA-256 manifests, not published:
 | `KNOUX-PROOF-LAB/.env`, `var/keys/`, `private/` | Real secrets and a private incident report. The report contains no secret values, but it is marked PRIVATE and names credential files. Rotation is still **pending owner action**. |
 | `forensics/.../` 8 documents | Private chat/agent transcripts, including authored user messages. Hashes are in `forensics-2026-12-11.sha256.txt`. |
 | `finance/.../` invoice | Personal and financial data (name, email, phone, paid invoice). Hashes are in `finance-2026-12-16.sha256.txt`. |
-| 37 unique reference images (50.0 MB) | Design originals; large binaries. Preserved at `_restored-from-K-root-20261216\references\KNOUX_BUILD_REFERENCE_RECOVERY_20261211` and fully covered by `restored-manifests/KNOUX_BUILD_REFERENCE_RECOVERY_20261211.sha256.txt`. Owner approval is the only missing step to add them to Git. |
+| Reference originals (30 manifest entries) and contact sheets | Design originals; large binaries. The 2026-12-16 dedupe moved the surviving copies into `refwork/references`, Base, or the worktree archive; the 109-entry manifest audit reports 0 uncovered image hashes. The 16 text entries are tracked under `reference-pack-20261211/`. See `CLEANUP-LEDGER.md` §5. |
 | `.odt` and `.zip` historical packages | Binary duplicates of the extracted text specs; preserved on disk and covered by the Proof Lab manifest. |
 | `node_modules`, `dist`, `var/evidence`, Playwright output | Regenerable build output. |
 
