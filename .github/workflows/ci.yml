@@ -67,6 +67,12 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Color token audit
+        run: npm run audit:colors
+
+      - name: Logical CSS audit
+        run: npm run audit:logical-css
+
       - name: Production build
         run: npm run build
 
