@@ -900,10 +900,10 @@
 .form button[type='submit'] {
   justify-self: start;
   padding: 8px 16px;
-  border: 1px solid color-mix(in srgb, var(--brand) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warm-5) 70%, transparent);
   border-radius: 10px;
-  background: linear-gradient(180deg, var(--brand), var(--brand));
-  color: var(--text-1);
+  background: var(--warm-5);
+  color: var(--bg-0);
   font: inherit;
   font-size: 12.5px;
   font-weight: 600;
@@ -919,7 +919,7 @@
   color: var(--muted);
   cursor: pointer;
 }
-.check input { accent-color: var(--violet); }
+.check input { accent-color: var(--warm-5); }
 
 .dialog {
   border: 1px solid color-mix(in srgb, var(--brand) 50%, transparent);
@@ -936,8 +936,8 @@
 .dialog .inlineActions { justify-content: space-between; align-items: center; }
 
 .modelGrid li[data-default='true'] {
-  border-color: color-mix(in srgb, var(--brand) 85%, transparent);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 28%, transparent);
+  border-color: color-mix(in srgb, var(--warm-5) 85%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-5) 28%, transparent);
 }
 
 /* ───────────────────────── responsive ───────────────────────── */
