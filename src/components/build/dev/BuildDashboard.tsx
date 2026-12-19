@@ -108,26 +108,34 @@ const MAX_INTEGRATION_TILES = 5;
  * reports the true number shown, so nothing is concealed.
  */
 function useFitBudget(ref: RefObject<HTMLElement | null>, max: number, content?: unknown) {
-  const [budget, setBudget] = useState(max);
+  /* The budget is keyed by the contract it was computed for. When the limit or
+     the measured content changes, the reset to the maximum is derived during
+     render instead of being written back from an effect, so no cascading
+     render is scheduled. */
+  const [fit, setFit] = useState(() => ({ max, content, budget: max }));
+  const current = fit.max === max && Object.is(fit.content, content)
+    ? fit
+    : { max, content, budget: max };
+  const budget = current.budget;
   // Any change of the container box restarts the search from the maximum.
   useEffect(() => {
     const node = ref.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(() => setBudget(max));
+    const observer = new ResizeObserver(() => setFit({ max, content, budget: max }));
     observer.observe(node);
     return () => observer.disconnect();
-  }, [ref, max]);
+  }, [ref, max, content]);
   /* A longer list does not resize a frame the grid already sized, so the
      container observer alone never re-opens a search that converged on an
      earlier, shorter list. The measured content is therefore part of the
-     contract: every change restarts the budget from the maximum. */
-  useEffect(() => { setBudget(max); }, [max, content]);
+     contract: every change restarts the budget from the maximum, which the
+     render-time derivation above guarantees. */
   // Re-measures after every budget change; converges because the budget only
-  // ever decreases. `[ref, budget, content]` is the dependency set the linter
-  // asks for: the effect reads `ref.current`, the current `budget` and the
-  // current content, and each `setBudget(budget - 1)` re-runs it until the
-  // last child fits. A geometry change from any other source re-enters this
-  // loop through the container ResizeObserver above.
+  // ever decreases. `[ref, budget, content, max]` is the dependency set the
+  // linter asks for: the effect reads `ref.current`, the current `budget` and
+  // the current content, and each `setFit({ max, content, budget: budget - 1 })`
+  // re-runs it until the last child fits. A geometry change from any other
+  // source re-enters this loop through the container ResizeObserver above.
   useEffect(() => {
     const node = ref.current;
     if (!node || budget <= 1) return;
@@ -135,8 +143,8 @@ function useFitBudget(ref: RefObject<HTMLElement | null>, max: number, content?:
     if (!children.length) return;
     const limit = node.getBoundingClientRect().bottom;
     const below = children.some((child) => child.getBoundingClientRect().bottom > limit + 1);
-    if (below) setBudget(budget - 1);
-  }, [ref, budget, content]);
+    if (below) setFit({ max, content, budget: budget - 1 });
+  }, [ref, budget, content, max]);
   return budget;
 }
 
