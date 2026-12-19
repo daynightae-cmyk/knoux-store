@@ -8,7 +8,7 @@
   "focus": {
     "style": "solid",
     "width": "2px",
-    "color": "rgb(218, 191, 237)",
+    "color": "rgb(251, 191, 36)",
     "height": 44
   },
   "noHorizontalOverflow": true,
@@ -28,7 +28,7 @@
     "references/build-generator/qa/1024x1366/map-sections.png",
     "references/build-generator/qa/1024x1366/planned-product.png",
     "references/build-generator/qa/1024x1366/map-product.png",
-    "references/build-generator/qa/1024x1366/executor-not-connected.png",
+    "references/build-generator/qa/1024x1366/artifact-review.png",
     "references/build-generator/qa/1024x1366/auth_required.png",
     "references/build-generator/qa/1024x1366/config_required.png",
     "references/build-generator/qa/1024x1366/provider_blocked.png"
