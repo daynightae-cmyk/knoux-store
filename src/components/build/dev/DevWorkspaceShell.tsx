@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { workspaceFacts } from './workspace-facts';
 import { BuildAtmosphere } from './BuildAtmosphere';
@@ -134,7 +134,17 @@ export function DevWorkspaceShell({
     dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
   }
   const [navOpen, setNavOpen] = useState(false);
-  const [utility, setUtility] = useState<UtilityKind>(null);
+  /* The utility surface is keyed by the destination it was opened on. A route
+     change derives `null` during render instead of writing state from an
+     effect, so a dialog can never follow the visitor to the next page. */
+  const [utilityState, setUtilityState] = useState(() => ({ pathname, utility: null as UtilityKind }));
+  const utility = utilityState.pathname === pathname ? utilityState.utility : null;
+  const setUtility = useCallback((next: UtilityKind | ((current: UtilityKind) => UtilityKind)) => {
+    setUtilityState((previous) => {
+      const current = previous.pathname === pathname ? previous.utility : null;
+      return { pathname, utility: typeof next === 'function' ? next(current) : next };
+    });
+  }, [pathname]);
   /*
    * The arrival is a signature, not a one-off. A visitor can replay it from the
    * rail without reloading the workspace: the nonce remounts the presentational
@@ -170,10 +180,18 @@ const [bootNonce, setBootNonce] = useState(0);
     setNavOpen(false);
     setUtility('launcher');
   }
+  /*
+   * `/build` is rendered by R3Shell, which owns the single Ctrl+K handler for
+   * that route. This shell stays mounted underneath it (the layout is shared),
+   * so its own handler must be inactive there: otherwise one keystroke sets
+   * both utility states, and the first client navigation away from /build
+   * reveals this shell with its stale palette already open, covering the page.
+   */
   useEffect(() => {
+    if (pathname === '/build') return;
     const key = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setNavOpen(false); setUtility((value) => value === 'palette' ? null : 'palette'); } };
     document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
-  }, []);
+  }, [pathname]);
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);

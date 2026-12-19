@@ -59,7 +59,12 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     const url = new URL(window.location.href);
     url.hash = next === 'preview' ? 'workspace' : '';
     window.history.pushState(window.history.state, '', url);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    /* Do not synthesise a `hashchange` here. BuildEntry listens for that event
+       and derives the surface from the URL; firing it from inside the click
+       queued a second reducer update that could land after this one and put
+       the visitor back on BUILD when leaving `#workspace` for REGISTRY. The
+       URL is already in step, and real browser history still fires its own
+       popstate/hashchange listener. */
     dispatch({ type: 'surface/active', surface: next === 'build' ? 'genesis' : next === 'registry' ? 'data' : next });
   };
   const [navOpen, setNavOpen] = useState(false);
@@ -170,7 +175,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>
           {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
-          <details className="r3-nav-more"><summary>{copy('More destinations', 'وجهات أخرى')} +{DEV_DESTINATIONS.length - 9}</summary><div>{DEV_DESTINATIONS.slice(9).map((item) => <Link key={item.href} href={item.href} onClick={() => setNavOpen(false)}>{copy(item.label, item.ar)}</Link>)}</div></details>
+          <details className="r3-nav-more"><summary>{copy('More destinations', 'وجهات أخرى')} +{DEV_DESTINATIONS.length - 9}</summary><div>{DEV_DESTINATIONS.slice(9).map((item) => <Link key={item.href} href={item.href} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => setNavOpen(false)}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}</div></details>
         </nav>
         <div className="r3-sidebar__projects"><span className="r3-sidebar__caption">{copy('PROJECTS', 'المشاريع')}</span>{projects.length ? projects.map((project) => <Link key={project.id} href={`/build/apps?product=${project.slug}`}>{project.name}</Link>) : <span className="r3-sidebar__empty">{copy('No projects connected', 'لا توجد مشاريع متصلة')}</span>}</div>
         {/* Reserved lower sidebar corner: the old fixed FABs live here now. */}

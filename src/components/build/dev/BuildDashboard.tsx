@@ -315,7 +315,7 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
               <button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button>
             </div>
             <div className={styles.chips} role="group" aria-label="Suggested intents">
-              {intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => { onQuickIntent(intent.prompt); setAssistantOpen(false); }}>{intent.label}</button>)}
+              {intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => onQuickIntent(intent.prompt)}>{intent.label}</button>)}
             </div>
             {assistant}
           </div>
