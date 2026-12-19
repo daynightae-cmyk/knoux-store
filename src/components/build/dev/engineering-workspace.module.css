@@ -91,14 +91,13 @@
   overflow: hidden;
 }
 
-/* The global rail keeps its violet body; only the Engineering route wears the
-   golden active mark, so no other approved surface changes. */
+/* Every Build route now shares the reference's quiet warm active state. */
 :global(.dev-cinematic):has(.workspace) :global(.dev-nav-link--active),
 :global(.dev-cinematic):has(.workspace) :global(.dev-nav-link[aria-current='page']) {
-  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
-  background: linear-gradient(118deg, color-mix(in srgb, var(--text-3) 38%, transparent), color-mix(in srgb, var(--bg-2) 50%, transparent));
-  box-shadow: inset 2px 0 var(--gold), 0 0 18px color-mix(in srgb, var(--gold) 18%, transparent);
-  color: var(--gold) !important;
+  border-color: color-mix(in srgb, var(--warm-5) 40%, transparent);
+  background: color-mix(in srgb, var(--warm-5) 18%, transparent);
+  box-shadow: none;
+  color: var(--text-1) !important;
 }
 
 .workspace {

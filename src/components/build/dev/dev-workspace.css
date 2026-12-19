@@ -1,5 +1,5 @@
 /* KNOuX DEV workspace styles recovered from the verified production build. */
-.dev-shell{--dev-bg:var(--bg);--dev-panel:var(--panel);--dev-border:var(--line);--dev-muted:var(--muted);--dev-violet:var(--violet);background:var(--dev-bg);color:var(--text);min-height:100vh;font-family:Arial,Helvetica,sans-serif}
+.dev-shell{--dev-bg:var(--bg);--dev-panel:var(--panel);--dev-border:var(--line);--dev-muted:var(--muted);--dev-violet:var(--violet);background:var(--dev-bg);color:var(--text);min-height:100vh;font-family:var(--font-arabic,Arial,Helvetica,sans-serif)}
 .dev-shell *{box-sizing:border-box}
 .dev-shell a{color:inherit;text-decoration:none}
 .dev-shell button,.dev-shell input,.dev-shell textarea{font:inherit}
@@ -215,7 +215,7 @@
 .dev-settings-list input{accent-color:var(--brand);width:19px}
 .dev-error{color:var(--err);font-size:12px}
 .dev-shell__top>.dev-shell__identity,.dev-shell__top>.dev-shell__descriptor{display:none}
-.dev-shell em,.dev-entry em{font-family:Arial,Helvetica,sans-serif}
+.dev-shell em,.dev-entry em{font-family:var(--font-arabic,Arial,Helvetica,sans-serif)}
 .dev-hero{min-height:280px}
 .dev-hero__canvas{inset:25px 0 42px}
 .dev-hero__bottom{padding-bottom:14px}
@@ -278,7 +278,7 @@
 .dev-shell__top > .dev-shell__identity,
 .dev-shell__top > .dev-shell__descriptor { display: none; }
 .dev-shell em,
-.dev-entry em { font-family: Arial, Helvetica, sans-serif; }
+.dev-entry em { font-family: var(--font-arabic, Arial, Helvetica, sans-serif); }
 .dev-hero { min-height: 280px; }
 .dev-hero__canvas { inset: 25px 0 42px; }
 .dev-hero__bottom { padding-bottom: 14px; }
