@@ -39,11 +39,9 @@
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.control-card:hover,
-.control-card.selected,
-.control-card.connected {
+.control-card:hover {
   border-color: var(--warm-5);
-  background: color-mix(in srgb, var(--violet-soft) 8%, var(--panel));
+  background: color-mix(in srgb, var(--warm-4) 8%, var(--panel));
 }
 
 .control-card:focus-visible {
@@ -188,11 +186,6 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--bg-0) 12%, transparent);
   border-color: var(--primary-main);
-}
-
-.control-card.selected {
-  border-color: var(--primary-main);
-  background: linear-gradient(135deg, var(--primary-subtle) 0%, var(--surface-secondary) 100%);
 }
 
 .control-card.connected {
