@@ -191,10 +191,15 @@
      translate it by +X, which never mirrors with `dir`. Anchoring the promote
      button with inline-start hid it under the active card in LTR (the active
      card intercepts every pointer event there), so the peek side is physical
-     by design and the button must be too. */
-  right: 8px;
+     by design and the button must be too. The explicit [dir] override below
+     keeps the physical right edge in both directions and is a documented
+     explicit-bidi-override exception to the logical-CSS audit. */
   z-index: 1;
   font-size: 17px;
+}
+:global([dir='ltr']) .promotePreview,
+:global([dir='rtl']) .promotePreview {
+  right: 8px;
 }
 .orbitActions > span { color: var(--text-1); font-size: 14px; }
 @keyframes moveToCenter {
