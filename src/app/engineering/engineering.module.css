@@ -140,9 +140,9 @@
   background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 14%, transparent), transparent 78%);
 }
 .dossiers :global(.engineering-context-nav a[aria-current='true']) {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 22%, transparent), transparent 82%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--warm-5) 20%, transparent), transparent 82%);
   color: var(--text-1);
-  border-inline-start: 2px solid var(--brand);
+  border-inline-start: 2px solid var(--warm-5);
   padding-inline-start: 10px;
 }
 .dossiers :global(.engineering-context-nav a[aria-current='true'] span) {
@@ -175,6 +175,7 @@
 }
 .dossiers :global(.engineering-dossier[data-active='true'] .engineering-dossier__head h2::after) {
   width: 120px;
+  background: linear-gradient(90deg, var(--warm-5), transparent);
 }
 .dossiers :global(.engineering-dossier__grid) {
   margin-top: 24px;
