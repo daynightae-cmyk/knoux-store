@@ -17,7 +17,11 @@ for (const [width,height] of widths) test(`generator visual contract ${width}x${
   // lives in the explicitly opened Assistant drawer.
   const dialog = page.getByRole('dialog', { name: 'KNOuX Assistant' });
   const openAssistant = async () => {
-    await page.getByRole('tab', { name: 'Assistant' }).click();
+    // The Assistant tab is the default-selected rail tab on /build; clicking an
+    // already-selected tab is a no-op the open plan panel can intercept, so only
+    // select it when not already active. The launcher button opens the drawer.
+    const tab = page.getByRole('tab', { name: 'Assistant' });
+    if ((await tab.getAttribute('aria-selected').catch(() => null)) !== 'true') await tab.click();
     await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
     await expect(dialog).toBeVisible();
     return dialog;

@@ -25,7 +25,12 @@ export function completePlan(route: Route, product = 'delivery platform') {
 export async function openAssistantDrawer(page: Page) {
   const dialog = page.getByRole('dialog', { name: 'KNOuX Assistant' });
   if (await dialog.isVisible().catch(() => false)) return dialog;
-  await page.getByRole('tab', { name: 'Assistant' }).click();
+  // The Assistant tab is the default-selected rail tab on /build. Clicking an
+  // already-selected tab is a no-op that the open plan panel can intercept, so
+  // only select it when it is not already active; the launcher button is the
+  // real control that opens the drawer.
+  const tab = page.getByRole('tab', { name: 'Assistant' });
+  if ((await tab.getAttribute('aria-selected').catch(() => null)) !== 'true') await tab.click();
   await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
   await dialog.waitFor({ state: 'visible' });
   return dialog;
