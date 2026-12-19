@@ -1045,6 +1045,34 @@
   gap: 10px;
   margin-top: 2px;
 }
+.profileControl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-2) 74%, transparent);
+  color: var(--text-2);
+  font: 600 12px/1.3 var(--font-mono, monospace);
+}
+.profileControl select {
+  flex: 0 1 170px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--brand) 48%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-1) 92%, transparent);
+  color: var(--text-1);
+  font: inherit;
+}
+.profileControl select:focus-visible {
+  outline: 2px solid var(--warm-4);
+  outline-offset: 2px;
+}
 .composerShell :global(textarea) {
   width: 100%;
   min-height: 92px;
@@ -1756,6 +1784,11 @@
   gap: var(--hub-gap, 16px);
   align-content: stretch;
 }
+/* The rail's fr rows are its hard frame: each panel must stay on its own
+   track so the measured activity budget can slice the list against the real
+   panel bottom. Without this the default `min-height: auto` lets a growing
+   list push the panel box past its track and over the plan-ready banner. */
+.rail > .panel { min-height: 0; }
 
 /* Project Overview — the fix for the vertical-letterfall bug: the label column
    has a real minimum width so a word can never break into single letters. */
@@ -1810,6 +1843,11 @@
   color: var(--text-1);
 }
 .assistantLaunch span { margin-inline-start: auto; }
+/* The launcher's bot glyph is an inline 16px icon like every other hub icon;
+   without an explicit box an unsized <svg> takes the replaced-element default
+   and stretches the launcher into a 248px column, pushing Recent Activity out
+   of the rail and over the plan-ready banner below the stage. */
+.assistantLaunch svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .assistantDrawer {
   position: fixed;

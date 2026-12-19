@@ -10,6 +10,7 @@ import { usePreviewBinding } from './usePreviewBinding';
 import { NeonTubeRail } from './NeonTubeRail';
 import { PromptComposer } from './PromptComposer';
 import { GeneratedFiles } from './GeneratedFiles';
+import { PlanSystemMap } from '../generator/PlanSystemMap';
 import { GeneratedProjectExecution } from '../generator/GeneratedProjectExecution';
 import styles from './build-studio.module.css';
 
@@ -113,7 +114,8 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
       <div className={styles.panelBody} data-audit-allow-clip="Console/Terminal in a dedicated tab with a fixed frame and a designed scrollbar">
         {panel === 'source' ? <GeneratedFiles binding={binding} plan={plan} model={model} agent={agent} commit={commit} onSelectPath={selectPath} arabic={arabic} /> : null}
         {panel === 'console' ? <div className={styles.plainPanel}><strong>{t('Console', 'وحدة التحكم')}</strong><p>{characters ? t(`${characters.toLocaleString()} provider characters received (unvalidated stream).`, `تم استلام ${characters.toLocaleString()} حرفًا من المزوّد (تدفق غير مُتحقَّق).`) : t('No provider stream in this session.', 'لا يوجد تدفق مزوّد في هذه الجلسة.')}</p>{streamText ? <pre>{streamText.slice(-800)}</pre> : null}</div> : null}
-        {panel === 'artifacts' ? <div className={styles.plainPanel}><strong>{t('Artifacts', 'المقتطفات')}</strong><p>{plan ? t(`${Object.keys(plan).length} plan sections received from a real proposal.`, `تم استلام ${Object.keys(plan).length} أقسام خطة من مقترح حقيقي.`) : t('No artifacts produced in this session.', 'لم تُنتج مقتطفات في هذه الجلسة.')}</p>
+        {panel === 'artifacts' ? <div className={styles.plainPanel} data-region="artifact-review" tabIndex={0} aria-label={t('Artifact review', 'مراجعة المقتطفات')}><strong>{t('Artifacts', 'المقتطفات')}</strong><p>{plan ? t(`${Object.keys(plan).length} plan sections received from a real proposal.`, `تم استلام ${Object.keys(plan).length} أقسام خطة من مقترح حقيقي.`) : t('No artifacts produced in this session.', 'لم تُنتج مقتطفات في هذه الجلسة.')}</p>
+          {plan ? <PlanSystemMap plan={plan} /> : null}
           {plan?.generatedProject ? <GeneratedProjectExecution artifact={plan.generatedProject} compact onReceipt={(execution) => dispatch({ type: 'engineering/update', requestId: state.engineering.requestId, patch: { execution } })} /> : null}
         </div> : null}
         {panel === 'logs' ? <div className={styles.plainPanel}><strong>{t('Logs', 'السجلات')}</strong>{state.activity.length ? <ul className={styles.logList}>{state.activity.slice(-6).reverse().map((entry) => <li key={entry.id}><span>{new Date(entry.at).toLocaleTimeString()}</span>{entry.message}</li>)}</ul> : <p>{t('No activity recorded in this session.', 'لم يُسجَّل نشاط في هذه الجلسة.')}</p>}</div> : null}

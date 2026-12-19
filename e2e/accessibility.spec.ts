@@ -130,8 +130,29 @@ test.describe('keyboard', () => {
           const element = document.activeElement as HTMLElement | null;
           if (!element || element === document.body) return null;
           const style = getComputedStyle(element);
+          const drawsOutline = (s: CSSStyleDeclaration) => s.outlineStyle !== 'none' && s.outlineWidth !== '0px';
           const noOutline = style.outlineStyle === 'none' || style.outlineWidth === '0px';
           const hasShadow = style.boxShadow !== 'none';
+          // The focus indicator may legitimately be drawn by the control's own
+          // wrapper: this codebase rings fields with `:focus-within` /
+          // `:has(input:focus-visible)` outlines on the label or field box —
+          // `.projectSearch:focus-within` around the Project Hub search input
+          // is one instance. An element-local read reported those real,
+          // visible rings as invisible, so the measurement now covers the
+          // rendered indicator: the element itself (its own outline or shadow)
+          // or an ancestor drawing an outline within the control's own
+          // composition boundary (the nearest section/article/dialog/form/main/
+          // list item, or any data-region container — inclusive of that
+          // boundary). Ancestors count for outlines only: panels carry constant
+          // decorative brand shadows that must never excuse a missing ring,
+          // and a stop with no rendered indicator anywhere still fails.
+          let visible = !noOutline || hasShadow;
+          if (!visible) {
+            for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+              if (drawsOutline(getComputedStyle(node))) { visible = true; break; }
+              if (/^(SECTION|ARTICLE|DIALOG|FORM|MAIN|LI)$/.test(node.tagName) || node.hasAttribute('data-region')) break;
+            }
+          }
           const classes = typeof element.className === 'string' ? element.className : '';
           return {
             tag: element.tagName.toLowerCase(),
@@ -139,7 +160,7 @@ test.describe('keyboard', () => {
             outline: style.outlineStyle,
             shadow: style.boxShadow,
             border: style.borderColor,
-            visible: !noOutline || hasShadow,
+            visible,
             marker: `${element.tagName.toLowerCase()}.${classes.trim().split(/\s+/).filter(Boolean).slice(0, 3).join('.')}`,
           };
         });

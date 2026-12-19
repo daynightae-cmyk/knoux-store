@@ -288,12 +288,27 @@ test.describe('composition', () => {
     await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Build a web app'));
     await page.goto('/build', { waitUntil: 'load' });
     await expect(page.locator('.dev-entry')).toHaveCount(0);
-    const assistant = page.getByRole('region', { name: 'KNOuX Assistant' });
+    // VISUAL_R3 §1.3: `/build` is the R3 shell, and on the Project Hub the
+    // assistant is a drawer launched from the rail — the old always-visible
+    // «KNOuX Assistant» region no longer exists at any width, and at this
+    // frame width the rail shows one panel at a time
+    // (`@container project-hub`). The real visitor path is therefore:
+    // Assistant rail tab → launcher strip → drawer. Every selector below is a
+    // live R3 element: the stage is the `.r3-shell` workspace frame (the R3
+    // counterpart of the legacy `.dev-shell__stage`), and the composer
+    // geometry is measured on the drawer body that actually hosts the prompt.
+    await page.getByRole('tab', { name: 'Assistant' }).click();
+    const launcher = page.locator('[data-region="hub-assistant-launcher"] button');
+    await expect(launcher).toBeVisible();
+    await launcher.click();
+    const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
     await expect(assistant).toBeVisible();
-    const stage = await page.locator('.dev-shell__stage').boundingBox();
-    const composer = await assistant.boundingBox();
-    expect(stage, 'the workspace stage is present').not.toBeNull();
-    expect(composer, 'the assistant region has measurable geometry').not.toBeNull();
+    const stage = await page.locator('.r3-shell').boundingBox();
+    // The drawer's single body panel is the first descendant div in document
+    // order (the dialog is portaled to <body> and hosts head, chips, composer).
+    const composer = await assistant.locator('div').first().boundingBox();
+    expect(stage, 'the R3 workspace frame is present').not.toBeNull();
+    expect(composer, 'the assistant drawer has measurable geometry').not.toBeNull();
     if (!stage || !composer) throw new Error('Build workspace geometry could not be measured');
     const geometry = {
       stage: stage.width,

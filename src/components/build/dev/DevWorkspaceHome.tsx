@@ -15,7 +15,7 @@ import { ComposerModelPicker } from '../generator/ComposerModelPicker';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
 import { generationCheckoutScope, scopeTransition, scopedEngineeringSession } from '../generator/GenerationMonitor';
 import previewStyles from '../generator/preview-workspace.module.css';
-import { profileToControls } from '@/lib/build/profile';
+import { profileToControls, type GenerationProfile } from '@/lib/build/profile';
 import { consumePlanStream, parseEngineeringPlan, canFallbackPlanError, PlanStreamError, ENGINEERING_PLAN_SYSTEM, planPrompt, type EngineeringPlan } from '@/lib/build/engineering-plan';
 import { PRO_ROLES, proRoleSystem, proRolePrompt, initialProRoleRuns, aggregateProRuns, assertFinalProPlan, type ProRoleRun } from '@/lib/build/knoux-modes';
 import { QUICK_INTENTS } from './quick-intents';
@@ -408,6 +408,19 @@ const facts = workspaceFacts(state, { registryCount });
   const assistantComposer = (
     <div className={dashStyles.composerShell}>
       {modelPicker}
+      <label className={dashStyles.profileControl}>
+        <span>{translate('PROFILE / EFFORT', 'الملف / الجهد')}</span>
+        <select
+          aria-label={translate('PROFILE / EFFORT', 'الملف / الجهد')}
+          value={state.ai.generationProfile}
+          onChange={(event) => dispatch({ type: 'ai/profile', profile: event.currentTarget.value as GenerationProfile })}
+        >
+          <option value="FAST">{translate('Fast', 'سريع')}</option>
+          <option value="BALANCED">{translate('Balanced', 'متوازن')}</option>
+          <option value="DEEP">{translate('Deep', 'عميق')}</option>
+          <option value="MAX">{translate('Max', 'أقصى')}</option>
+        </select>
+      </label>
       <form onSubmit={(event) => void compile(event)}>
         <label className="dev-visually-hidden" htmlFor="dev-intent-input">Describe what you want to build</label>
         <textarea

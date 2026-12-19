@@ -1,5 +1,14 @@
 import { expect, test } from '@playwright/test';
 
+/**
+ * R3 migration (CI run 50390278266, e2e/build-editor-save.spec.ts:49 timeout):
+ * the old `group "Workspace view"` no longer exists on /build — the R3 shell
+ * (R3Shell.tsx) owns the ONE source of Build surface tabs as
+ * `nav "Build surfaces"` with BUILD/PREVIEW/CODE/REGISTRY buttons. The label
+ * survives only in the i18n dictionary (route-copy.ts), never rendered.
+ * Everything else in this contract (launcher, snapshot, file API, review/save
+ * conflict flow) is unchanged real capability and stays asserted as-is.
+ */
 test('the existing Build editor reviews saves and retains the draft on a revision conflict', async ({ page }, info) => {
   const path = 'src/example.ts';
   const hashes = ['a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)];
@@ -46,7 +55,7 @@ test('the existing Build editor reviews saves and retains the draft on a revisio
   await launcher.getByLabel('Project folder relative to trusted root').fill('project');
   await launcher.getByRole('button', { name: 'INSPECT & OPEN', exact: true }).click();
   await expect(launcher).toHaveCount(0);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'CODE', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'CODE', exact: true }).click();
   await page.getByRole('complementary', { name: 'Project files' }).getByRole('button', { name: /src\/example\.ts/ }).click();
   const editor = page.getByRole('textbox', { name: 'Edit ' + path });
   await expect(editor).toHaveValue(original);
@@ -77,7 +86,7 @@ test('the existing Build editor reviews saves and retains the draft on a revisio
   });
   await page.reload();
   expect((await restored).status()).toBe(200);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'CODE', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'CODE', exact: true }).click();
   await page.getByRole('complementary', { name: 'Project files' }).getByRole('button', { name: /src\/example\.ts/ }).click();
   await expect(editor).toHaveValue(draft);
 });

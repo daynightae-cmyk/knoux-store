@@ -63,16 +63,25 @@ for (const width of widths) {
   });
 }
 
-test('Composer compiles real categories and the registry remains interactive', async ({ page }) => {
+test('R3 assistant drawer accepts real intent starters and the product registry remains interactive', async ({ page }) => {
   await page.goto('/build');
-  await page.getByRole('button', { name: 'DESKTOP APP', exact: true }).click();
-  await expect(page.getByLabel('Describe what you want to build', { exact: true })).toBeFocused();
-  await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
-  await expect(page.locator('.dev-intent-reading')).toContainText('DESKTOP');
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'REGISTRY' }).click();
+  await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+  await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
+  const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+  await expect(assistant).toBeVisible();
+  const draft = assistant.getByLabel('Describe what you want to build', { exact: true });
+  await assistant.getByRole('button', { name: 'DESKTOP APP', exact: true }).click();
+  await expect(draft).toHaveValue('Build a desktop app for Windows');
+  await expect(draft).toBeFocused();
+  await assistant.getByRole('button', { name: 'Close assistant', exact: true }).click();
+  await expect(assistant).toHaveCount(0);
+
+  // Registry is a distinct, real R3 surface backed by the canonical product data.
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'REGISTRY' }).click();
   const products = page.getByRole('group', { name: 'KNOuX products' }).getByRole('button');
-  await products.nth(1).click();
-  await expect(products.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(products.first()).toBeVisible();
+  await products.first().click();
+  await expect(products.first()).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.dev-machine__detail h3')).not.toBeEmpty();
 });
 
@@ -116,9 +125,16 @@ test('Entry gate compiles intent, contains keyboard focus and launches projects'
   expect(await page.evaluate(() => !!document.activeElement?.closest('.dev-entry'))).toBe(true);
   await page.getByRole('button', { name: 'Enter workspace' }).click();
   await expect(gate).toHaveCount(0);
-  await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'BUILD' }).click();
-  await expect(page.locator('.dev-intent-reading')).toContainText('WEB');
+  // The one-shot replay parameter is consumed and the real R3 workspace opens.
+  await expect(page).toHaveURL(/\/build#workspace$/);
+  await expect(page.locator('.r3-header__titles small')).toHaveText('Intent compiled');
+  await expect(page.getByLabel('Describe what you want to build', { exact: true })).toHaveValue('Build a web app');
+  // On /build (R3 shell), the surface switcher is the header navigation
+  // "Build surfaces" — the legacy "Workspace view" button group no longer exists.
+  await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'BUILD' }).click();
+  await expect(page.locator('.r3-header__titles small')).toHaveText('Intent compiled');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  // The "New build" button lives in the R3 sidebar (desktop) or mobile drawer.
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Project launcher' })).toBeVisible();
 });
@@ -162,28 +178,32 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
   try {
     await expect.poll(async () => { try { return (await request.get(`${origin}/build`)).status(); } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
     await page.goto(`${origin}/build`);
-    await expect(page.locator('.dev-sidebar__facts')).toContainText('LOCAL');
-    // The entry opens on the One Platform constellation; the studio lives in
-    // the workspace behind the central sphere.
-    const entry = page.getByRole('link', { name: 'Enter engineering workspace' });
-    if (await entry.isVisible()) await entry.click();
-    await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW' }).click();
+    // On /build (R3 shell), environment facts are in the footer, not the legacy sidebar.
+    await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
+    // The workspace is already active on /build; no "Enter engineering workspace" link.
+    // Switch to PREVIEW surface via the R3 header navigation.
+    await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]');
     await expect(iframe).toHaveCount(1);
-    await page.getByRole('group', { name: 'Preview viewport' }).getByRole('button', { name: 'MOBILE' }).click();
+    // In the R3 Studio, viewport selection is a <select> in the preview header.
+    await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('phone');
     await expect(iframe).toHaveAttribute('width', '390');
-    await page.getByRole('group', { name: 'Preview viewport' }).getByRole('button', { name: 'TABLET' }).click();
+    await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('tablet');
     await expect(iframe).toHaveAttribute('width', '768');
-    await page.getByRole('group', { name: 'Preview viewport' }).getByRole('button', { name: 'DESKTOP' }).click();
+    await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('desktop');
     await expect(iframe).toHaveAttribute('width', '1600');
-    await page.getByRole('combobox', { name: 'Preview route' }).selectOption('/products');
+    // Route selection is also a <select> in the R3 preview header.
+    await page.locator('[data-region="project-preview"] select[aria-label="Preview route"]').selectOption('/products');
     await expect(iframe).toHaveAttribute('src', `${origin}/products`);
     await expect(page.frameLocator('iframe[title^="Live preview"]').locator('h1')).toBeVisible();
     const refresh = page.waitForResponse((response) => response.url() === `${origin}/products` && response.request().resourceType() === 'document');
-    await page.getByRole('button', { name: 'REFRESH', exact: true }).click();
+    // The R3 preview header has a "Refresh" button.
+    await page.locator('[data-region="project-preview"] button:has-text("Refresh")').click();
     expect((await refresh).status()).toBe(200);
+    // INSPECT is a toggle button in the R3 Studio's PreviewSurface (pane action).
     await page.getByRole('button', { name: 'INSPECT', exact: true }).click();
     await page.frameLocator('iframe[title^="Live preview"]').locator('h1').click({ position: { x: 5, y: 5 } });
+    // The inspection panel renders under .bo-preview in the preview surface.
     await expect(page.locator('.bo-preview')).toContainText('h1');
     await expect(page.locator('.bo-preview')).toContainText('font-size');
     if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, 'preview-1440.png') });

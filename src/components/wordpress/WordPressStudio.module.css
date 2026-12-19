@@ -187,7 +187,12 @@
 .promotePreview {
   position: absolute;
   inset-block: auto 8px;
-  inset-inline: 8px auto;
+  /* The idle orbit card peeks out on the PHYSICAL right: moveToEdge/moveToCenter
+     translate it by +X, which never mirrors with `dir`. Anchoring the promote
+     button with inline-start hid it under the active card in LTR (the active
+     card intercepts every pointer event there), so the peek side is physical
+     by design and the button must be too. */
+  right: 8px;
   z-index: 1;
   font-size: 17px;
 }

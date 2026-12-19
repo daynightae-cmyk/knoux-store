@@ -919,6 +919,7 @@ export const ROUTE_COPY: Record<string, readonly [string, string]> = {
   "Console": ["وحدة التحكم", "کنسول"],
   "No provider stream in this session.": ["لا يوجد بث من المزوّد في هذه الجلسة.", "اس سیشن میں کوئی موفر اسٹریم نہیں۔"],
   "Artifacts": ["المقتطفات", "آرٹیفیکٹس"],
+  "Artifact review": ["مراجعة المقتطفات", "آرٹیفیکٹ کا جائزہ"],
   "No artifacts produced in this session.": ["لم تُنتج مقتطفات في هذه الجلسة.", "اس سیشن میں کوئی آرٹیفیکٹ تیار نہیں ہوا۔"],
   "Logs": ["السجلات", "لاگز"],
   "No activity recorded in this session.": ["لم يُسجَّل نشاط في هذه الجلسة.", "اس سیشن میں کوئی سرگرمی درج نہیں ہوئی۔"],

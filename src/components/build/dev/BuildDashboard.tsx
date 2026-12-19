@@ -9,7 +9,8 @@
  */
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import styles from './build-dashboard.module.css';
 
@@ -106,7 +107,7 @@ const MAX_INTEGRATION_TILES = 5;
  * item at a time until everything genuinely fits. The surrounding copy then
  * reports the true number shown, so nothing is concealed.
  */
-function useFitBudget(ref: RefObject<HTMLDivElement | null>, max: number) {
+function useFitBudget(ref: RefObject<HTMLElement | null>, max: number, content?: unknown) {
   const [budget, setBudget] = useState(max);
   // Any change of the container box restarts the search from the maximum.
   useEffect(() => {
@@ -116,12 +117,17 @@ function useFitBudget(ref: RefObject<HTMLDivElement | null>, max: number) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [ref, max]);
+  /* A longer list does not resize a frame the grid already sized, so the
+     container observer alone never re-opens a search that converged on an
+     earlier, shorter list. The measured content is therefore part of the
+     contract: every change restarts the budget from the maximum. */
+  useEffect(() => { setBudget(max); }, [max, content]);
   // Re-measures after every budget change; converges because the budget only
-  // ever decreases. `[ref, budget]` is the dependency set the linter asks for:
-  // the effect reads `ref.current` and the current `budget`, and each
-  // `setBudget(budget - 1)` re-runs it until the last child fits. A geometry
-  // change from any other source re-enters this loop through the container
-  // ResizeObserver above, which resets the budget and restarts the search.
+  // ever decreases. `[ref, budget, content]` is the dependency set the linter
+  // asks for: the effect reads `ref.current`, the current `budget` and the
+  // current content, and each `setBudget(budget - 1)` re-runs it until the
+  // last child fits. A geometry change from any other source re-enters this
+  // loop through the container ResizeObserver above.
   useEffect(() => {
     const node = ref.current;
     if (!node || budget <= 1) return;
@@ -130,13 +136,69 @@ function useFitBudget(ref: RefObject<HTMLDivElement | null>, max: number) {
     const limit = node.getBoundingClientRect().bottom;
     const below = children.some((child) => child.getBoundingClientRect().bottom > limit + 1);
     if (below) setBudget(budget - 1);
-  }, [ref, budget]);
+  }, [ref, budget, content]);
   return budget;
 }
 
 export function BuildDashboard({ templates, journey, platforms, platformsNote, targets, activity, facts, intents, projects, assistant, onOpenLauncher, onOpenProject, onQuickIntent, disabled }: Readonly<BuildDashboardProps>) {
   const compactAssistant = true; // VISUAL_R3 §1.3: the Assistant is a drawer; a launcher stays in the rail at every width.
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const assistantLauncherRef = useRef<HTMLButtonElement>(null);
+  const assistantDrawerRef = useRef<HTMLDivElement>(null);
+  // Match server and hydration output; the body portal appears only after hydration.
+  const portalReady = useSyncExternalStore(() => () => {}, () => true, () => false);
+  useEffect(() => {
+    if (!assistantOpen || !portalReady) return;
+    const dialog = assistantDrawerRef.current;
+    if (!dialog) return;
+    const launcher = assistantLauncherRef.current;
+
+    const previous = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    const siblings: { element: HTMLElement; inert: boolean }[] = [];
+    for (const element of Array.from(document.body.children)) {
+      if (element instanceof HTMLElement && element !== dialog) {
+        siblings.push({ element, inert: element.inert });
+        element.inert = true;
+      }
+    }
+    document.body.style.overflow = 'hidden';
+
+    const controls = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), textarea:not(:disabled), input:not(:disabled), select:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])',
+    ));
+    const onKey = (event: KeyboardEvent) => {
+      // Nested body portals (for example the anchored model selector) own their
+      // Escape/Tab handling while focus is outside this drawer.
+      if (!dialog.contains(document.activeElement)) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setAssistantOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const items = controls();
+      const first = items[0];
+      const last = items.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        last?.focus();
+        event.preventDefault();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        first?.focus();
+        event.preventDefault();
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+    controls()[0]?.focus();
+
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      document.body.style.overflow = previousOverflow;
+      for (const sibling of siblings) sibling.element.inert = sibling.inert;
+      if (previous?.isConnected && previous !== document.body) previous.focus();
+      else launcher?.focus();
+    };
+  }, [assistantOpen, portalReady]);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<ProjectFilter>('all');
   const [page, setPage] = useState(1);
@@ -150,9 +212,14 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
   const listRef = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLDivElement>(null);
   const integrationRef = useRef<HTMLDivElement>(null);
-  const pageSize = useFitBudget(listRef, MAX_PAGE_SIZE);
-  const libraryTiles = useFitBudget(libraryRef, MAX_LIBRARY_TILES);
-  const integrationTiles = useFitBudget(integrationRef, MAX_INTEGRATION_TILES);
+  const activityPanelRef = useRef<HTMLElement>(null);
+  const libraryTiles = useFitBudget(libraryRef, MAX_LIBRARY_TILES, templates.length);
+  const integrationTiles = useFitBudget(integrationRef, MAX_INTEGRATION_TILES, platforms.length);
+  // The rail's fr rows are a hard frame: if more than five recorded events
+  // cannot fit without crossing the panel's bottom edge, the same measured
+  // budget drops the overflow and the header reports how many are shown.
+  const activityBudget = useFitBudget(activityPanelRef, 5, activity.length);
+  const visibleActivity = activity.slice(0, activityBudget);
   const filteredProjects = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase();
     return projects.filter((project) => {
@@ -161,6 +228,9 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
       return !needle || `${project.name} ${project.path}`.toLocaleLowerCase().includes(needle);
     });
   }, [filter, projects, query]);
+  // The project list is measured against the rows the filter actually produced,
+  // so the budget re-opens when the query, the filter or the count changes.
+  const pageSize = useFitBudget(listRef, MAX_PAGE_SIZE, `${filter}:${query}:${filteredProjects.length}`);
   const pageCount = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
   const safePage = Math.min(page, pageCount);
   const visibleProjects = filteredProjects.slice((safePage - 1) * pageSize, safePage * pageSize);
@@ -225,11 +295,26 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
       </div>
       <section className={`${styles.panel} ${styles.overviewPanel}`} data-rail-active={railTab === 0 || undefined} aria-labelledby="project-overview-title"><div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="pulse" /></span><h2 id="project-overview-title">Project Overview</h2></div><span className={styles.moreLink}>CURRENT READ</span></div><div className={styles.overviewBody}><div className={styles.factRing} style={{ '--facts-read': `${readablePercent}%` } as CSSProperties}><div><strong>{readablePercent}%</strong><span>FACTS READ</span></div></div><dl className={styles.overviewFacts}><div><dt>Project</dt><dd>{facts.project}</dd></div><div><dt>Runtime</dt><dd>{facts.runtime}</dd></div><div><dt>Verification</dt><dd>{facts.verification}</dd></div><div><dt>Deployment</dt><dd>{facts.deployment}</dd></div></dl></div><p className={styles.overviewNote}>{readableFacts} of {factValues.length} workspace facts are readable. This is not a project-health or success score.</p><ol className={styles.journeyCompact} aria-label="Build journey">{journey.map((stage) => <li key={stage.id} data-state={stage.state}><span><Icon name={stage.id === 'create' ? 'create' : stage.id === 'develop' ? 'develop' : stage.id === 'verify' ? 'verify' : 'ship'} /></span><div><strong>{stage.label}</strong><small>{stage.detail}</small></div></li>)}</ol></section>
 
-      <section className={styles.panel} data-rail-active={railTab === 1 || undefined} aria-labelledby="dash-activity"><div className={styles.railPanelTitle}><h2 id="dash-activity"><Icon name="clock" /> Recent Activity</h2><span className={styles.moreLink}>{activity.length} EVENTS</span></div>{activity.length ? <ul className={styles.activityList}>{activity.slice(0, 5).map((entry) => <li key={entry.id} className={styles.activityItem}><span className={styles.activityDot}><Icon name="pulse" /></span><span className={styles.activityBody}><span className={styles.activityMessage}>{entry.message}</span><span className={styles.activityTime}>{relativeTime(entry.at)}</span></span></li>)}</ul> : <p className={styles.emptyNote}>No activity has been recorded in this session. Events appear only after a real workspace read, route or request.</p>}</section>
+      <section ref={activityPanelRef} className={styles.panel} data-rail-active={railTab === 1 || undefined} aria-labelledby="dash-activity"><div className={styles.railPanelTitle}><h2 id="dash-activity"><Icon name="clock" /> Recent Activity</h2><span className={styles.moreLink}>{visibleActivity.length < activity.length ? `${visibleActivity.length} OF ${activity.length} EVENTS` : `${activity.length} EVENTS`}</span></div>{activity.length ? <ul className={styles.activityList}>{visibleActivity.map((entry) => <li key={entry.id} className={styles.activityItem}><span className={styles.activityDot}><Icon name="pulse" /></span><span className={styles.activityBody}><span className={styles.activityMessage}>{entry.message}</span><span className={styles.activityTime}>{relativeTime(entry.at)}</span></span></li>)}</ul> : <p className={styles.emptyNote}>No activity has been recorded in this session. Events appear only after a real workspace read, route or request.</p>}</section>
 
-      {compactAssistant ? <section className={styles.panel} data-region="hub-assistant-launcher" data-rail-active={railTab === 2 || undefined}><button type="button" className={styles.assistantLaunch} aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}><Icon name="bot" /> KNOuX Assistant <span>↗</span></button></section> :
+      {compactAssistant ? <section className={styles.panel} data-region="hub-assistant-launcher" data-rail-active={railTab === 2 || undefined}><button ref={assistantLauncherRef} type="button" className={styles.assistantLaunch} aria-controls={assistantOpen ? 'knoux-assistant-drawer' : undefined} aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}><Icon name="bot" /> KNOuX Assistant <span>↗</span></button></section> :
         <section className={styles.panel} data-region="hub-assistant" data-rail-active={railTab === 2 || undefined}><div className={styles.assistant}><div className={styles.assistantTop}><span className={styles.assistantAvatar}><Icon name="bot" /></span><div><div className={styles.assistantName} id="dash-assistant">KNOuX Assistant</div><div className={styles.assistantHint}>Shared canonical planner</div></div></div><div className={styles.chips} role="group" aria-label="Suggested intents">{intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => onQuickIntent(intent.prompt)}>{intent.label}</button>)}</div>{assistant}</div></section>}
-      {compactAssistant && assistantOpen ? <div className={styles.assistantDrawer} role="dialog" aria-modal="true" aria-label="KNOuX Assistant"><div className={styles.assistantDrawerBody}><div className={styles.assistantDrawerHead}><strong>KNOuX Assistant</strong><button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button></div><div className={styles.chips} role="group" aria-label="Suggested intents">{intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => { onQuickIntent(intent.prompt); setAssistantOpen(false); }}>{intent.label}</button>)}</div>{assistant}</div></div> : null}
+      {compactAssistant && assistantOpen && portalReady ? createPortal(
+        <div ref={assistantDrawerRef} id="knoux-assistant-drawer" className={styles.assistantDrawer} role="dialog" aria-modal="true" aria-labelledby="knoux-assistant-dialog-title" tabIndex={-1}>
+          <div className={styles.assistantDrawerBody}>
+            <div className={styles.assistantDrawerHead}>
+              <strong id="knoux-assistant-dialog-title">KNOuX Assistant</strong>
+              <button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button>
+            </div>
+            <div className={styles.chips} role="group" aria-label="Suggested intents">
+              {intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => { onQuickIntent(intent.prompt); setAssistantOpen(false); }}>{intent.label}</button>)}
+            </div>
+            {assistant}
+          </div>
+        </div>,
+        document.body,
+        'knoux-assistant-drawer',
+      ) : null}
     </aside>
   </div>;
 }
