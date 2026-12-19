@@ -141,7 +141,7 @@
 .phases { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 15px 0; padding: 0; }
 .phases li { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
 .phases li > span { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid color-mix(in srgb, var(--text-3) 50.59%, transparent); border-radius: 50%; font: 12px var(--font-mono, monospace); }
-.phases [data-state='active'] > span { border-color: var(--text-2); color: var(--text-1); background: var(--brand); box-shadow: 0 0 17px color-mix(in srgb, var(--brand) 61.96%, transparent); }
+.phases [data-state='active'] > span { border-color: var(--warm-5); color: var(--text-1); background: color-mix(in srgb, var(--warm-5) 22%, var(--bg-2)); box-shadow: 0 0 17px color-mix(in srgb, var(--warm-5) 45%, transparent); }
 .phases [data-state='done'] > span { background: var(--bg-2); border-color: var(--ok); color: var(--text-1); }
 .monitorError { color: var(--text-1); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .monitorError a, .monitorFooter a, .studioFooter a { color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
@@ -330,8 +330,8 @@
 .phases li > span { position: relative; background-color: var(--bg-2); }
 .phases [data-state='done']::before { background: linear-gradient(90deg,var(--bg-2),color-mix(in srgb, var(--cyan) 63.14%, transparent),color-mix(in srgb, var(--ok) 41.18%, transparent)); }
 .phases [data-state='active']::before {
-  background: linear-gradient(90deg,color-mix(in srgb, var(--brand) 41.96%, transparent) 0%,color-mix(in srgb, var(--brand) 87.84%, transparent) 36%,var(--text-1) 50%,color-mix(in srgb, var(--brand) 67.84%, transparent) 64%,color-mix(in srgb, var(--brand) 32.16%, transparent) 100%);
-  background-size: 240% 100%; box-shadow: 0 0 7px color-mix(in srgb, var(--brand) 65.1%, transparent);
+  background: linear-gradient(90deg,color-mix(in srgb, var(--gold) 13.33%, transparent) 0%,color-mix(in srgb, var(--gold) 80%, transparent) 36%,var(--text-1) 50%,color-mix(in srgb, var(--gold) 80%, transparent) 64%,color-mix(in srgb, var(--gold) 13.33%, transparent) 100%);
+  background-size: 240% 100%; box-shadow: 0 0 7px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-engineering-workspace]:not([data-reduced]) .phases [data-state='active']::before { animation: generation-trace 1.5s linear infinite; }
@@ -892,7 +892,7 @@ display: inline-flex;
 .phases [data-state='active'] > span {
   border-color: var(--gold);
   color: var(--text-1);
-  background: radial-gradient(circle at 32% 24%, var(--brand), var(--bg-2) 72%);
+  background: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--warm-5) 32%, var(--bg-2)), var(--bg-2) 72%);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 7.84%, transparent), 0 0 20px color-mix(in srgb, var(--gold) 34.9%, transparent), inset 0 1px color-mix(in srgb, var(--text-1) 23.92%, transparent);
 }
 

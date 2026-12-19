@@ -44,8 +44,8 @@
   width: 17px; height: 17px; border-radius: 50%; background: var(--text-3);
   box-shadow: 0 1px 4px color-mix(in srgb, var(--bg-0) 62.75%, transparent); transition: translate .2s cubic-bezier(.2,.72,.24,1), background .2s ease;
 }
-.prefList input[type='checkbox']:checked { background: var(--brand); border-color: var(--text-2); box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 18.82%, transparent); }
-.prefList input[type='checkbox']:checked::before { translate: 21px -50%; background: var(--text-1); box-shadow: 0 0 10px color-mix(in srgb, var(--text-1) 80%, transparent); }
+.prefList input[type='checkbox']:checked { background: var(--warm-5); border-color: var(--warm-5); box-shadow: 0 0 14px color-mix(in srgb, var(--warm-5) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 18.82%, transparent); }
+.prefList input[type='checkbox']:checked::before { translate: 21px -50%; background: var(--bg-0); box-shadow: 0 0 10px color-mix(in srgb, var(--bg-0) 45%, transparent); }
 .prefList input[type='checkbox']:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .prefList input[type='checkbox'], .prefList input[type='checkbox']::before { transition: none; }
