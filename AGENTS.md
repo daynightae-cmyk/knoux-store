@@ -36,44 +36,28 @@ The five images are owner-approved design references only. Their visible provide
 Start from the real Preview and perform the preservation/Git audit described in the master brief. Do not claim PASS, working, live, free, 24/7 or production-ready without the relevant test/runtime evidence.
 
 
-## Owner-wide visual rules — ALL screens, agents and prompts (2026-12-13)
+## Visual quality guidance
 
-These are owner-mandated acceptance rules for every KNOUX Store screen, every agent/worktree implementing a screen, every screen-specific prompt, and every visual QA screenshot. They are not optional styling suggestions.
+- Preserve the established KNOUX identity, shared navigation and working page structure unless the task explicitly calls for changing them.
+- Use approved references as visual guidance; do not copy fictional data or replace the product's global canvas blindly.
+- Aim for clear hierarchy, readable content, responsive layouts, useful spacing and polished visual details. Choose the visual treatment that best fits the specific screen rather than enforcing one composition everywhere.
+- Capture representative desktop and mobile evidence when visual work is in scope. Do not block unrelated implementation on screenshot format or decorative effects.
+- Treat reference content as design input, never as proof of live product data.
 
-1. **The shared Build sidebar must be visible in every screen screenshot.** Desktop evidence must show the complete existing sidebar, including its brand/navigation context; never crop it out, hide it for a cleaner composition, place content over it, or replace it with a page-specific sidebar. At smaller widths, keep the existing responsive navigation visibly represented (compact rail or open drawer in the evidence). Do not redesign or duplicate the shared sidebar. Reserve its actual width before laying out page content. No page content may overflow beneath it, collide with it, or be clipped at either horizontal edge.
+## Flexible execution and preservation policy
 
-2. **Give panels and cards real breathing room.** Independent panels must not touch, overlap, merge visually, or look compressed. On desktop, target at least 16px between major panels/cards, 12–16px between stacked right-column sections, and 18–24px internal panel padding; use the established spacing scale and adjust responsively. In dense right columns (including registries, filters, inspector panels and status cards), use explicit grid/flex gaps, min-width: 0, safe wrapping and clear section hierarchy. Never solve crowding by shrinking text until it becomes unreadable.
-
-3. **Keep the existing cosmic canvas visible.** Preserve the current section/page background and the surrounding cosmic/nebula atmosphere. The outer page/canvas must not become one large opaque card or boxed wrapper. Do not add a full-screen glass rectangle, full-page opaque gradient, or enclosing panel that masks the stars/nebula. Only individual content surfaces may use glass/panel backgrounds; maintain visible negative space between and around them.
-
-4. **Use references as foreground composition guidance, not replacement page backgrounds.** Never set an entire screenshot/reference image as the page background or use its opaque background to cover the existing KNOUX canvas. Rebuild/use only the relevant foreground composition (panels, cards, devices, illustrations, light trails and decorative details) over the existing section background. When a reference contains a local background that is genuinely part of one component, confine that treatment to that component's own region; do not replace the global canvas. Preserve the current background already implemented for the section.
-
-5. **Make the violet-and-gold edge atmosphere unmistakably visible.** Around the outer edges of the page content and key panels, provide intentional, visible violet nebula/smoke and warm gold/amber flame-like light, embers or luminous trails. It must be perceptible at the target screenshot size without obscuring labels, controls or data. Use the approved KNOUX violet/gold tokens and opacity derivatives; keep the effects behind content, clipped/contained to appropriate edges, layered and premium rather than random neon. Static layered gradients/pseudo-elements are preferred. Do not introduce expensive WebGL, animated filter stacks or uncontrolled particle systems. Respect prefers-reduced-motion.
-
-6. **Screen evidence must prove these rules.** Every desktop before/after screenshot and reference comparison must include the full sidebar, visible cosmic canvas, uncluttered panel spacing and the edge atmosphere. Capture the entire viewport; do not crop away failed edges or the sidebar. At minimum compare 1670/1672×941 and a responsive viewport. Any failure is a visual defect to fix, not a reason to waive the rule.
-
-7. **Reference content is not product truth.** Use reference images for composition, layout and art direction only. Do not copy fictional names, URLs, branches, commits, counts, model labels, provider statuses, tests, connection states, timestamps or other sample facts into the live UI. Every displayed state must come from the actual repository, registry, API or runtime.
-
-### Mandatory instruction for every future screen prompt
-Every screen-specific prompt must repeat these seven rules in its own acceptance section and name the exact approved reference file. A prompt that omits the persistent sidebar, cosmic background, breathing room, violet/gold edge atmosphere, or foreground-only reference rule is incomplete. Preserve all existing work and the established shared shell; screen-specific work must not silently redesign shared navigation or global geometry.
-
-## Canonical execution — local main only (owner update 2026-12-16)
-
-- Canonical working root: `K:\Knoux Projects\KNOuX Store\Base`. The only coding checkout and branch is this existing checkout on local `main`.
-- Do not create, switch to, or continue coding on feature, integration, recovery, detached, or other branches; do not create additional worktrees, clones, or project copies.
-- Existing remote PR branches may be used only as delivery transport when repository protection requires a PR. Reuse the already-existing PR/ref; do not move day-to-day implementation into that ref or create another coding branch. Return to local `main`.
-- At task start, inspect the real Preview and its owning process, then perform a bounded task-scoped Git preflight: root, remote, local branch/HEAD, fetched `origin/main`, tracked and untracked changes, relevant stashes/worktrees, active agents touching the target, and relevant PR/CI state.
-- This is not an exhaustive startup lock. Do not freeze safe, non-conflicting work because unrelated historical branches, sessions, artifacts, or worktrees remain. Preserve and ledger them; continue work that does not overlap.
-- Treat every dirty, untracked, stashed, detached, or worktree-only contribution as valuable until content and ancestry comparisons prove otherwise. Never overwrite or copy an older isolated implementation over newer `main` source.
-- Keep the existing Build, Market, Proof Lab, Providers, and Free AI Universe implementations and their unique evidence. Do not delete old worktrees or raw evidence as part of this policy update.
-- Parallel agents may collaborate only with explicit, disjoint file ownership. Do not allow concurrent edits to the same files or duplicate work. Do not impose a repository-wide one-agent limit.
-- Stage exact reviewed paths only. Never use `git add -A`, `git reset --hard`, destructive `git clean`, mass restore, force-push, stash drop, branch/worktree deletion, reflog expiry, or object pruning as a shortcut.
-- Run the relevant real tests and capture exit codes. Commit on local `main`; push to `origin/main` when allowed. If protection requires a PR, use the smallest existing PR transport, wait for required checks, merge, fetch, and verify the remote SHA.
-- Cleanup only after the merged SHA and retained unique content are verified. Remove only task-specific regenerable caches/build outputs not used by a running process; preserve evidence, screenshots, raw captures, user files, and unresolved contributions.
-- Keep approval gates for destructive operations, credentials, paid services, deployments, migrations, and external side effects. Remove workflow friction, not security controls.
-- Keep facts honest: no mock success, no invented state, and no PASS/merged/production claims without direct evidence.
-- Preview processes owned by other projects or agents must not be stopped merely to free a port. Inspect ownership before any restart.
-
+- Inspect the relevant live preview/runtime and task-scoped Git state before editing. Keep inspection proportional; unrelated historical branches, sessions and worktrees are not startup blockers.
+- Use the existing checkout/branch by default. Create or use a separate branch/worktree when it materially improves isolation, parallel work or safe delivery; do not create duplicates or abandon unique work.
+- Parallel agents may collaborate when file ownership and integration are coordinated. Prevent conflicting writes, not parallelism itself.
+- Preserve dirty, untracked, stashed, detached and worktree-only contributions until their contents and ancestry are checked. Never overwrite unique work or replace newer source with an older implementation.
+- Preserve the existing application shell, canonical AI registry, Provider Catalog, Provider OS, encrypted credential vault, routing/runtime and authentication. Extend existing architecture rather than creating competing systems.
+- Stage only reviewed paths. Do not use destructive cleanup, hard resets, force pushes, mass restores, branch/worktree deletion or object pruning as shortcuts.
+- Run relevant tests and report actual exit codes. Commit and push through the safest available route; use a PR when repository policy requires it. Verify the resulting remote commit and CI before claiming delivery.
+- Retain essential safeguards for secrets, authentication, data integrity, destructive database changes, deployments, paid services and irreversible external actions.
+- Remove redundant process gates and task-irrelevant acceptance checks when they do not protect correctness, security or data. Visual requirements must not block unrelated backend, infrastructure or maintenance work.
+- Clean only task-specific regenerable outputs after successful verification. Preserve evidence, user files and unresolved contributions.
+- Keep status factual: no mock success, invented state, or PASS/merged/production claims without direct evidence.
+- Inspect process ownership before restarting or stopping any preview/server.
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 
