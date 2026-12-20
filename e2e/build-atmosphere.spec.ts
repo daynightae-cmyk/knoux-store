@@ -92,13 +92,13 @@ test('real launcher activation coalesces repeated triggers and follows all four 
       }
     }).observe(host, { attributes: true, attributeFilter: ['data-cosmic-phase'], attributeOldValue: true });
   });
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: /Open workspace navigation/ }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Project launcher' })).toBeVisible();
   await expect(stage).toHaveAttribute('data-cosmic-energy', 'active');
   await page.keyboard.press('Escape');
   // Getting Started is another real activation entry, but cannot stack with New build.
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: /Open workspace navigation/ }).click();
   // R3 names its destination links `.r3-nav-link` (R3Shell.tsx:143); the legacy
   // `.dev-nav-link` class exists only on the non-/build routes. Same Getting
   // Started link, same href="/build" — the real R3 element, not a retarget.

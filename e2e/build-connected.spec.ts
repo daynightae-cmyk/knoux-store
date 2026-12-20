@@ -39,7 +39,7 @@ test('launcher, command palette and integration controls expose exact blockers w
   // On narrow frames the sidebar is a drawer opened by the MENU toggle; on
   // desktop it is an always-visible rail.
   if (page.viewportSize()!.width <= 1024) {
-    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+    await page.getByRole('button', { name: /Open workspace navigation/ }).click();
     await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
   }
   // The "New build" button is in the R3 sidebar (docked at the bottom).
@@ -101,7 +101,7 @@ test('persistent mark survives route changes and settings apply and persist only
   await expect(page.locator('.dev-living-mark canvas')).toHaveAttribute('data-motion', 'stable');
   // On narrow frames the sidebar is a drawer; on desktop the rail is always visible.
   if (page.viewportSize()!.width <= 1024) {
-    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+    await page.getByRole('button', { name: /Open workspace navigation/ }).click();
     await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
   }
   // Settings is under "More destinations" (slice(9)) on the R3 rail.
