@@ -81,7 +81,7 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
   }, [showWorkspace]);
 
   const enterWorkspace = useCallback(() => {
-    cueAtmosphere('wake');
+    cueAtmosphere('wake', true);
     const destination = new URL(window.location.href);
     // `?gate=1` is a one-shot replay switch. Carrying it into the workspace
     // can reopen the gate if the route segment remounts after the hash change.

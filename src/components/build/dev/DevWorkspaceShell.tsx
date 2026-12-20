@@ -173,7 +173,7 @@ const [bootNonce, setBootNonce] = useState(0);
     if (state.projectRef) cueAtmosphere('wake');
   }, [state.projectRef]);
   function openLauncher() {
-    cueAtmosphere('wake');
+    cueAtmosphere('wake', true);
     setNavOpen(false);
     setUtility('launcher');
   }
@@ -316,7 +316,7 @@ const [bootNonce, setBootNonce] = useState(0);
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>
         <div className="dev-sidebar__brand"><Link href="/" className="dev-sidebar__brand-link"><span className="dev-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
         <button type="button" className="dev-sidebar__action" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
-        <nav ref={destinations} aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item, index) => <Link key={item.href} href={item.href} style={{ '--rail-index': index } as CSSProperties} className={`dev-nav-link ${isDestinationActive(pathname, item.href) ? 'dev-nav-link--active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span className="dev-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}</nav>
+        <nav ref={destinations} aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item, index) => <Link key={item.href} href={item.href} style={{ '--rail-index': index } as CSSProperties} className={`dev-nav-link ${isDestinationActive(pathname, item.href) ? 'dev-nav-link--active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake', true); }}><span className="dev-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}</nav>
         <div className="dev-sidebar__projects"><div className="dev-mini-label">{copy('PROJECTS', 'المشاريع')} <button type="button" onClick={openLauncher} aria-label={copy('Add or open project', 'إضافة أو فتح مشروع')}>+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
         <dl className="dev-sidebar__facts"><dt>ADAPTER STATUS</dt><dd>{facts.adapter}</dd><dt>PROJECT STATUS</dt><dd>{facts.project}</dd><dt>ENVIRONMENT</dt><dd>{facts.environment}</dd></dl>
       </aside>

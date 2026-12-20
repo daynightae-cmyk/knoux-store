@@ -3,12 +3,19 @@ export type AtmosphereCue = 'wake' | 'ambient-storm' | 'activation-storm' | 'rea
 
 const CUE_EVENT = 'knoux:atmosphere-cue';
 export const ACTIVATION_DURATION_MS = 4800;
+let lastActivation = -Infinity;
 
-/** Every wake cue dispatches — user gestures (New build, Getting Started) must
-    always activate the atmosphere even if a boot-time wake fired moments earlier.
-    Rapid repeated wakes are harmless: CosmicSky restarts its activation timer
-    on each cue, and clearActivation decays after ACTIVATION_DURATION_MS. */
-export function cueAtmosphere(cue: AtmosphereCue) {
+/** Coalesce rapid activation gestures for both the sky and sound, never the operation.
+    User-initiated wakes (New build, Getting Started, Enter Studio, Verify) pass
+    force=true so a boot-time wake never suppresses the first real gesture. */
+export function cueAtmosphere(cue: AtmosphereCue, force = false) {
+  if (cue === 'wake' && !force) {
+    const now = performance.now();
+    if (now - lastActivation < ACTIVATION_DURATION_MS) return;
+    lastActivation = now;
+  } else if (cue === 'wake') {
+    lastActivation = performance.now();
+  }
   window.dispatchEvent(new CustomEvent<AtmosphereCue>(CUE_EVENT, { detail: cue }));
 }
 

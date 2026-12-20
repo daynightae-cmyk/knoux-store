@@ -23,7 +23,7 @@ export function useWorkspaceVerification() {
     const controller = new AbortController(); active.current = controller;
     const current = () => active.current === controller && latestScope.current === scope && !controller.signal.aborted;
     setRunning(task); setError(null); dispatch({ type: 'activity/record', message: `Verification requested: ${task}` });
-    cueAtmosphere('wake');
+    cueAtmosphere('wake', true);
     try {
       const response = await fetch('/api/build/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ task }), signal: controller.signal });
       const result = await response.json() as { snapshot?: VerificationSnapshot; message?: string };
