@@ -17,6 +17,7 @@ import { BuildSound } from '../dev/BuildSound';
 import { BuildBootSequence } from '../dev/BuildBootSequence';
 import { BuildRouteTransition } from '../dev/BuildRouteTransition';
 import { SentinelCompanion } from './SentinelCompanion';
+import { MascotRuntime } from '@/components/mascot/MascotRuntime';
 import { cueAtmosphere } from '../dev/living-atmosphere';
 import { OPEN_EVENT } from '@/components/CommandPalette';
 
@@ -151,6 +152,9 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     {/* Stays mounted on every route: it is the one pending-navigation
         feedback, driven by real Build link intent and the committed pathname. */}
     <BuildRouteTransition label={surfaceLabel} code={current?.code} />
+    {/* The one Living Sentinel dock for every Build surface. It reads the real
+        workspace state and never invents a state or a caption. */}
+    <MascotRuntime />
     {pathname === '/build/engineering' ? <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} /> : null}
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">

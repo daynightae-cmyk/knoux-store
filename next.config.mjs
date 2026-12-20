@@ -61,6 +61,13 @@ const nextConfig = {
     KNOUX_BUILD_COMMIT: process.env.VERCEL_GIT_COMMIT_SHA || process.env.KNOUX_BUILD_COMMIT || '',
     KNOUX_BUILD_BRANCH: process.env.VERCEL_GIT_COMMIT_REF || process.env.KNOUX_BUILD_BRANCH || '',
     BUILD_TIMESTAMP: process.env.BUILD_TIMESTAMP || '',
+    // Living Sentinel E2E only. Turbopack leaves an undefined NEXT_PUBLIC_*
+    // as a runtime lookup, which would keep the test hook inside a normal
+    // production bundle; this constant is inlined as a literal instead. It is
+    // '1' only in a build explicitly made with NEXT_PUBLIC_KX_TEST_HOOKS=1
+    // (the Playwright dist); every production build gets '0' and the hook
+    // branch — including the `__kxMascot` identifier — is eliminated.
+    KX_MASCOT_TEST_HOOKS: process.env.NEXT_PUBLIC_KX_TEST_HOOKS === '1' ? '1' : '0',
   },
 
   /**
