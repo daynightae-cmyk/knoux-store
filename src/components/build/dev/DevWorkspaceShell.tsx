@@ -135,6 +135,11 @@ export function DevWorkspaceShell({
   }
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<UtilityKind>(null);
+  // Close any open utility (palette/activity) when the route changes so a
+  // dialog opened on one surface cannot leak onto another.
+  useEffect(() => {
+    setUtility(null);
+  }, [pathname]);
   /*
    * The arrival is a signature, not a one-off. A visitor can replay it from the
    * rail without reloading the workspace: the nonce remounts the presentational
@@ -273,9 +278,15 @@ const [bootNonce, setBootNonce] = useState(0);
   /* VISUAL_R3: /build owns the two measured screens. It gets the fixed 100dvh
      grid shell instead of the legacy scroll-and-clip stage; every other Build
      route keeps its existing shell until its own phase is measured. */
-  if (pathname === '/build') return <R3Shell projects={projects} registryCount={registryCount}>{children}</R3Shell>;
-
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
+  /* BuildAtmosphere and LivingMark are mounted once at the shell level, above
+     the R3Shell/legacy-shell branch, so the cosmic canvas and particle mark
+     persist across surface navigation instead of unmounting with each shell. */
+  return (
+    <>
+      <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
+      <LivingMark constellation={constellation} />
+      {pathname === '/build' ? <R3Shell projects={projects} registryCount={registryCount}>{children}</R3Shell> : (
+        <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is
@@ -310,8 +321,7 @@ const [bootNonce, setBootNonce] = useState(0);
       <div className="dev-shell__stage" ref={stage} inert={navOpen}>
         <div className="dev-drawn-sky" aria-hidden="true" />
         <div className="dev-drawn-limb" aria-hidden="true" />
-        <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
-        <LivingMark />
+        {/* BuildAtmosphere and LivingMark mounted at shell level above */}
         <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
         {/* BuildRouteTransition stays mounted: it is the platform transition the
             suite measures (data-route-count, aria-hidden, no tab stop). The
@@ -341,5 +351,8 @@ const [bootNonce, setBootNonce] = useState(0);
       </div>
     </div>
     <UtilitySurface utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
-  </div>;
+        </div>
+      )}
+    </>
+  );
 }

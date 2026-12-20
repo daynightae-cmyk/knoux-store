@@ -27,6 +27,8 @@ const Workspace = dynamic(
   { ssr: false, loading: () => null },
 );
 
+let hasEverMounted = false;
+
 export function BuildEntry({ registryCount, templates, introduction = false }: { registryCount?: number; templates?: readonly DashboardTemplate[]; introduction?: boolean }) {
   const { dispatch } = useBuildWorkspace();
   const [previewMode, setPreviewMode] = useState(false);
@@ -36,7 +38,13 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
     const sync = () => {
       const atWorkspace = window.location.hash === '#workspace';
       setPreviewMode(atWorkspace);
-      dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
+      // Only set the surface on the very first mount; R3Shell's key={view}
+      // warp transition remounts BuildEntry on every surface change, and sync
+      // must not override the surface that setView() just dispatched.
+      if (!hasEverMounted) {
+        dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
+        hasEverMounted = true;
+      }
       if (atWorkspace) focusWorkspace.current = true;
     };
     sync();

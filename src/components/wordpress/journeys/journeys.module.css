@@ -1429,7 +1429,7 @@
 .pluginCardHead { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .pluginCardTitles { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .pluginName { font-size: 14.5px; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pluginAuthor { font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pluginAuthor { font-size: 11px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pluginInstalls { flex: none; font: 500 11.5px var(--mono, monospace); color: var(--text-1); white-space: nowrap; }
 .pluginCardDesc {
   margin: 0;
@@ -1452,7 +1452,7 @@
   font-size: 10.5px;
   text-transform: capitalize;
 }
-.pluginCompat { display: flex; align-items: center; gap: 8px; font: 10.5px var(--mono, monospace); color: var(--text-3); white-space: nowrap; }
+.pluginCompat { display: flex; align-items: center; gap: 8px; font: 10.5px var(--mono, monospace); color: var(--text-2); white-space: nowrap; }
 .pluginCompat .rating { font-size: 11px; }
 
 /* Persistent selection tray bar — summary plus review, still no install. */

@@ -55,11 +55,11 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const setView = (next: R3View) => {
     /* `/build` and `/build#workspace` are the two real destinations. Keep the
        URL in step with the surface so BuildEntry's history sync cannot restore
-       a stale surface a frame later. */
+       a stale surface a frame later. Do not fire hashchange here — BuildEntry's
+       sync handler would override the surface just dispatched. */
     const url = new URL(window.location.href);
     url.hash = next === 'preview' ? 'workspace' : '';
     window.history.pushState(window.history.state, '', url);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
     dispatch({ type: 'surface/active', surface: next === 'build' ? 'genesis' : next === 'registry' ? 'data' : next });
   };
   const [navOpen, setNavOpen] = useState(false);
@@ -109,13 +109,10 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
 
   return <div className="r3-shell" data-r3-view={view}>
     {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
-        Layer order inside the isolated shell (all z-index:-1, painted in DOM
-        order): shell background → sky canvas → particle mark → edge smoke →
-        content. BuildAtmosphere keeps the legacy reduced-motion +
-        suspend-when-hidden behavior; LivingMark is the canonical KNOuX particle
-        subject the legacy stage carried (DevWorkspaceShell:314-315). */}
-    <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
-    <LivingMark />
+        BuildAtmosphere and LivingMark are mounted at the DevWorkspaceShell
+        level (above the R3Shell/legacy-shell branch) so they persist across
+        surface navigation instead of unmounting with each shell. EdgeSmoke
+        stays here because it is part of the R3 shell's visual composition. */}
     <EdgeSmoke />
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">

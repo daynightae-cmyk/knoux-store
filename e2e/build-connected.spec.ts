@@ -36,8 +36,12 @@ test('all ten connected routes fit and produce fresh evidence at desktop, tablet
 
 test('launcher, command palette and integration controls expose exact blockers with keyboard access', async ({ page }, info) => {
   await page.goto('/build');
-  // On /build (R3 shell), the mobile drawer toggle opens the sidebar dialog.
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  // On narrow frames the sidebar is a drawer opened by the MENU toggle; on
+  // desktop it is an always-visible rail.
+  if (page.viewportSize()!.width <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+    await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
+  }
   // The "New build" button is in the R3 sidebar (docked at the bottom).
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   const launcher = page.getByRole('dialog', { name: 'Project launcher' });
@@ -95,9 +99,15 @@ test('persistent mark survives route changes and settings apply and persist only
   await page.goto('/build');
   const canvas = await page.locator('.dev-living-mark canvas').elementHandle();
   await expect(page.locator('.dev-living-mark canvas')).toHaveAttribute('data-motion', 'stable');
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
-  // On /build (R3 shell), destination links are `.r3-nav-link`.
-  await page.locator('.r3-nav-link[href="/build/settings"]').click();
+  // On narrow frames the sidebar is a drawer; on desktop the rail is always visible.
+  if (page.viewportSize()!.width <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+    await expect(page.getByRole('dialog', { name: 'Workspace navigation' })).toBeVisible();
+  }
+  // Settings is under "More destinations" (slice(9)) on the R3 rail.
+  await page.getByText(/More destinations/).click();
+  // On /build (R3 shell), Settings is under "More destinations" on the rail.
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
   await expect(page).toHaveURL(/\/build\/settings/);
   // The mark canvas persists across navigation (it's mounted at the shell level).
   expect(await canvas!.evaluate((element) => element.isConnected)).toBe(true);
@@ -129,6 +139,7 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     // on a cold filesystem cache this can exceed the default expect timeout.
     // Warm the server-side snapshot through the same real API the page reads.
     await expect.poll(async () => { try { return (await request.get(`${origin}/api/build/project`, { timeout: 120_000 })).status(); } catch { return 0; } }, { timeout: 120_000, intervals: [1_000] }).toBe(200);
+    await page.addInitScript(() => { localStorage.setItem('knoux.sentinel.language', 'en'); window.dispatchEvent(new Event('knoux:sentinel-preferences')); });
     await page.goto(`${origin}/build`);
     // On /build (R3 shell), environment facts are in the footer (.r3-footer__facts).
     await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
@@ -136,36 +147,38 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW' }).click();
     const iframe = page.locator('iframe[title^="Live preview"]');
     await expect(iframe).toHaveCount(1);
-    await expect(page.getByRole('button', { name: 'INSPECT', exact: true })).toBeEnabled();
+    await expect(iframe).toBeVisible();
+    const contentFrame = await iframe.elementHandle().then((element) => element!.contentFrame());
+    await expect(contentFrame!.locator('body')).toBeVisible();
+    await expect(contentFrame!.getByRole('button', { name: 'INSPECT', exact: true })).toBeEnabled({ timeout: 60_000 });
     // In the R3 Studio, the studio tools are tabs (Source, Console, Artifacts, Logs)
     // not a "Preview studio tools" group. The mode buttons live in the PreviewSurface
     // which is hidden by Studio CSS; the Studio exposes its own tab bar.
     // Open the Console tab in the Studio's right pane.
-    await page.getByRole('button', { name: 'Console', exact: true }).click();
-    await expect(page.locator('.plainPanel strong:has-text("Console")')).toBeVisible();
-    await page.getByRole('button', { name: 'INSPECT', exact: true }).click();
+    await contentFrame!.getByRole('button', { name: 'Console', exact: true }).click();
+    await expect(contentFrame!.locator('.plainPanel strong:has-text("Console")')).toBeVisible();
+    await contentFrame!.getByRole('button', { name: 'INSPECT', exact: true }).click();
     // The INSPECT toggle is in the PreviewSurface pane actions (visible in R3 Studio).
-    await expect(page.locator('.previewSurface :global(.bo-chip)[aria-pressed="true"]:has-text("INSPECT")')).toBeVisible();
-    const contentFrame = await iframe.elementHandle().then((element) => element!.contentFrame());
+    await expect(contentFrame!.locator('.previewSurface :global(.bo-chip)[aria-pressed="true"]:has-text("INSPECT")')).toBeVisible();
     await contentFrame!.evaluate(() => { console.error('Preview observation token=PRIVATE_CANARY'); const image = new Image(); image.src = '/not-a-real-preview-image.png?token=PRIVATE_CANARY'; document.body.append(image); });
     // Console output is captured in the Studio's Console panel.
-    await expect(page.locator('.plainPanel .dev-console-line')).toContainText('[REDACTED]');
-    await expect(page.locator('.plainPanel .dev-console-line').filter({ hasText: 'RESOURCE' })).toContainText('/not-a-real-preview-image.png');
-    expect((await page.locator('.plainPanel .dev-console-line').allTextContents()).join(' ')).not.toContain('PRIVATE_CANARY');
+    await expect(contentFrame!.locator('.plainPanel .dev-console-line')).toContainText('[REDACTED]');
+    await expect(contentFrame!.locator('.plainPanel .dev-console-line').filter({ hasText: 'RESOURCE' })).toContainText('/not-a-real-preview-image.png');
+    expect((await contentFrame!.locator('.plainPanel .dev-console-line').allTextContents()).join(' ')).not.toContain('PRIVATE_CANARY');
     if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, 'preview-console-resource.png') });
     // Accessibility tab
-    await page.getByRole('button', { name: 'Accessibility', exact: true }).click();
-    await page.getByRole('button', { name: 'READ SEMANTIC DOM' }).click();
-    await expect(page.locator('.dev-semantic-row').first()).toBeVisible();
-    await expect(page.locator('.bo-preview')).toContainText('AUDIT NOT RUN');
+    await contentFrame!.getByRole('button', { name: 'Accessibility', exact: true }).click();
+    await contentFrame!.getByRole('button', { name: 'READ SEMANTIC DOM' }).click();
+    await expect(contentFrame!.locator('.dev-semantic-row').first()).toBeVisible();
+    await expect(contentFrame!.locator('.bo-preview')).toContainText('AUDIT NOT RUN');
     // Responsive Lab: the R3 Studio hides the PreviewSurface mode bar;
     // the responsive sweep is not directly accessible in compactFit mode.
     // Skip RESPONSIVE LAB assertions for R3 Studio compactFit mode.
     // Evidence capture
-    await page.getByRole('button', { name: 'Evidence', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'CAPTURE SCREENSHOT TO PROJECT' })).toBeDisabled();
+    await contentFrame!.getByRole('button', { name: 'Evidence', exact: true }).click();
+    await expect(contentFrame!.getByRole('button', { name: 'CAPTURE SCREENSHOT TO PROJECT' })).toBeDisabled();
     const downloaded = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'EXPORT EVIDENCE METADATA' }).click();
+    await contentFrame!.getByRole('button', { name: 'EXPORT EVIDENCE METADATA' }).click();
     const download = await downloaded;
     await download.saveAs(join(evidence, `preview-evidence-${info.project.name}.json`));
     const metrics = await page.locator('.dev-living-mark canvas').evaluate((element) => ({ particles: Number((element as HTMLElement).dataset.particles), sampleMs: Number((element as HTMLElement).dataset.sampleMs), motion: (element as HTMLElement).dataset.motion }));

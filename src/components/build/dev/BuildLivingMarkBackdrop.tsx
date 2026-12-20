@@ -7,13 +7,15 @@ import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/am
 import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 /** Persistent canonical identity; routes change the scatter impulse, never the pool. */
-export function BuildLivingMarkBackdrop() {
+export function BuildLivingMarkBackdrop({ constellation }: { constellation: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const transition = useRef(0);
   const pathname = usePathname();
+  const pathnameRef = useRef(pathname);
   const { state } = useBuildWorkspace();
   const stage = useRef(state.engineering.stage);
   const landing = useRef(pathname === '/build');
+  useEffect(() => { pathnameRef.current = pathname; }, [pathname]);
   // The entry can swap between the constellation and the workspace without a
   // route change; the aperture placement must follow that swap.
   const [surfaceKey, setSurfaceKey] = useState(0);
@@ -196,9 +198,13 @@ export function BuildLivingMarkBackdrop() {
       resize();
       // Surface the loop state so verification can wait for a genuine pause
       // instead of guessing from paint-counter samples on a loaded host.
+      // offsetParent is null for display:none, so hiding the mark through its
+      // container pauses the loop synchronously without waiting for the
+      // IntersectionObserver's async callback.
       const still = reduced();
-      surface.dataset.loop = document.hidden || !visible ? 'paused' : still ? 'stable' : 'running';
-      frame = requestAnimationFrame(draw);
+      const isHidden = document.hidden || !visible || surface.offsetParent === null;
+      surface.dataset.loop = isHidden || constellation ? 'paused' : still ? 'stable' : 'running';
+      if (!isHidden && !constellation) frame = requestAnimationFrame(draw);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
