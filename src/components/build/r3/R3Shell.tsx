@@ -108,8 +108,9 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const openDocuments = () => window.dispatchEvent(new CustomEvent('knoux:document-hub', { detail: { open: true } }));
   const openGuide = () => window.dispatchEvent(new CustomEvent('knoux:sentinel-guide', { detail: { open: true } }));
   /* Owner R4 directive: a real activation gesture wakes the cosmic sky, exactly
-     like the legacy shell (DevWorkspaceShell:169-173). cueAtmosphere coalesces
-     wakes inside ACTIVATION_DURATION_MS, so repeated gestures never stack. */
+     like the legacy shell (DevWorkspaceShell:169-173). Every wake cue dispatches
+     so a user click always activates the atmosphere; CosmicSky restarts its
+     activation timer on each cue and decays after ACTIVATION_DURATION_MS. */
   const openLauncher = () => { cueAtmosphere('wake'); setNavOpen(false); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); };
 
   return <div className="r3-shell" data-r3-view={view}>
