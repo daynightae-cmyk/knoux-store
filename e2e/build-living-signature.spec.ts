@@ -87,12 +87,14 @@ test("Engineering uses the wide left-title banner and a static held signature", 
 
   const bannerBox = await banner.boundingBox();
   const titleBox = await title.boundingBox();
+  const contentBox = await page.locator(".dev-shell__content").boundingBox();
   expect(bannerBox).not.toBeNull();
   expect(titleBox).not.toBeNull();
-  // The reference IS the section: the banner is now the full-viewport stage and
-  // the engineering areas live inside it, so the stage owns the viewport and
-  // the tabs sit within the stage rather than beneath a banner block.
-  expect(bannerBox!.height).toBeGreaterThanOrEqual(900 * 0.9);
+  expect(contentBox).not.toBeNull();
+  // The reference IS the section: the engineering areas live inside the banner,
+  // which fills the shell's content column (the shell clips anything taller,
+  // so a viewport-sized demand would require clipped live content).
+  expect(bannerBox!.height).toBeGreaterThanOrEqual(contentBox!.height * 0.97);
   expect(titleBox!.x).toBeLessThan(bannerBox!.x + 100);
   const tabs = await page.locator(".dev-engineering-tabs").boundingBox();
   expect(tabs!.y).toBeGreaterThanOrEqual(bannerBox!.y);

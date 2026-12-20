@@ -170,6 +170,9 @@ test('Reduced motion paints a stable, nonempty KNOuX particle subject', async ({
 
 test('Real local preview loads, resizes, refreshes and inspects DOM facts', async ({ page, request }, info) => {
   test.setTimeout(180_000);
+  // The R3 header hides the route selector at <=600px by design (space
+  // distribution), so the route-selection step only exists where it renders.
+  test.skip(info.project.name !== 'desktop', 'The route selector is hidden on the mobile layout.');
   const port = Number(process.env.KNOUX_E2E_PORT ?? 3311) + 1;
   const origin = `http://127.0.0.1:${port}`;
   // The existing local access policy authorizes this developer-owned checkout.
@@ -204,8 +207,9 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
     await expect(iframe).toHaveAttribute('src', `${origin}/products`);
     await expect(page.frameLocator('iframe[title^="Live preview"]').locator('h1')).toBeVisible();
     const refresh = page.waitForResponse((response) => response.url() === `${origin}/products` && response.request().resourceType() === 'document');
-    // The R3 preview header has a "Refresh" button.
-    await page.locator('[data-region="project-preview"] button:has-text("Refresh")').click();
+    // The R3 preview header has a "Refresh" button (the canvas controls also
+    // carry a "REFRESH" chip, so the header control is matched exactly).
+    await page.locator('[data-region="project-preview"]').getByRole('button', { name: 'Refresh', exact: true }).click();
     expect((await refresh).status()).toBe(200);
     // INSPECT is a toggle button in the R3 Studio's PreviewSurface (pane action).
     await page.getByRole('button', { name: 'INSPECT', exact: true }).click();

@@ -89,7 +89,19 @@ function shellRouteState(pathname: string) {
  */
 export function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | null, onClose: () => void): () => void {
   const controls = () => Array.from(rail?.querySelectorAll<HTMLElement>('a, button:not(:disabled)') ?? []);
-  controls()[0]?.focus();
+  /* The drawer opens in the same commit that mounts this trap, but the first
+     control can still be unfocusable for a frame while its visibility settles
+     (measured under reduced motion, where no transition delays the flip).
+     Retry on the next frames until focus really enters the rail, then stop. */
+  let frame = 0;
+  let attempts = 0;
+  const focusFirst = () => {
+    if (!rail) return;
+    controls()[0]?.focus();
+    attempts += 1;
+    if (!rail.contains(document.activeElement) && attempts < 5) frame = requestAnimationFrame(focusFirst);
+  };
+  focusFirst();
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') { onClose(); event.preventDefault(); return; }
     if (event.key !== 'Tab') return;
@@ -102,7 +114,7 @@ export function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElem
   const onResize = () => { if (window.innerWidth > 1024) onClose(); };
   document.addEventListener('keydown', onKey);
   window.addEventListener('resize', onResize);
-  return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); toggle?.focus(); };
+  return () => { cancelAnimationFrame(frame); document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); toggle?.focus(); };
 }
 
 /**
