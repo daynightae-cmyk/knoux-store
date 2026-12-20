@@ -33,17 +33,20 @@ export default function BuildLayout({ children }: { children: ReactNode }) {
       Arms the KNOUX arrival before the first paint. This has to be an inline
       script: if the boot waited for hydration, the platform would paint, then
       get covered, which is the exact flash a boot exists to prevent.
-      It arms only a fresh `/build` arrival — never a deep link into an
-      operational surface, never a reduced-motion host, and never twice in a
-      tab. A remembered intent also counts as a return visit: the visitor has
-      already entered this workspace here. The overlay itself is rendered by
-      BuildBootSequence and stays display:none without this attribute.
+      It arms a fresh `/build` arrival, and an explicit `?boot=1` replay on any
+      `/build` route — never a plain deep link into an operational surface,
+      never a reduced-motion host, and never twice in a tab. A remembered
+      intent also counts as a return visit: the visitor has already entered
+      this workspace here. The overlay itself is rendered by BuildBootSequence
+      and stays display:none without this attribute.
     */}
     <script dangerouslySetInnerHTML={{ __html: `(function(){try{
 var path=window.location.pathname.replace(/\\/+$/,'');
-if(path!=='/build')return;
+var isHub=path==='/build';
+if(!isHub&&path.indexOf('/build/')!==0)return;
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var force=/[?&]boot=1(?:&|$)/.test(window.location.search);
+if(!isHub&&!force)return;
 if(!force&&window.sessionStorage.getItem('knoux-build-boot'))return;
 document.documentElement.dataset.buildBoot='armed';
 }catch(e){}})();` }} />

@@ -153,16 +153,30 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-sidebar__brand small { font-size: 12px; color: var(--warm-2); letter-spacing: .1em; }
 .r3-sidebar__sigil { color: var(--warm-3); text-shadow: 0 0 14px color-mix(in srgb, var(--warm-3) 70%, transparent); font-size: 20px; }
 .r3-sidebar__new { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--brand) 18%, transparent)); }
-.r3-sidebar__nav { display: flex; flex-direction: column; gap: 3px; min-height: 0; justify-content: space-evenly; }
-.r3-nav-link { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); padding: 6px 9px; border-radius: 7px; border: 1px solid transparent; white-space: nowrap; }
+/* The destinations are 17 real 44px blocks (owner visual rule + the
+   build-visual-power contract). A 900px-tall shell cannot hold 17 × 44px
+   beside the brand, New build, projects and dock rows, so under pressure the
+   list itself distributes: C1's own recipe is a rail/list that scrolls inside
+   its reserved row — never a clipped or shrunken target. flex-start (not
+   space-evenly) keeps the leading destinations reachable once the list
+   overflows; the thin scrollbar is the designed affordance. */
+.r3-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 45%, transparent) transparent;
+}
+.r3-sidebar__nav::-webkit-scrollbar { width: 6px; }
+.r3-sidebar__nav::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--brand) 45%, transparent); border-radius: 3px; }
+.r3-sidebar__nav::-webkit-scrollbar-track { background: transparent; }
+.r3-nav-link { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 12px; color: var(--text-2); padding: 6px 8px; border-radius: 7px; border: 1px solid transparent; white-space: nowrap; }
 .r3-nav-link:hover, .r3-nav-link.is-active { color: var(--text-1); background: color-mix(in srgb, var(--warm-5) 18%, transparent); border-color: color-mix(in srgb, var(--warm-5) 40%, transparent); }
-.r3-nav-link__code { font-size: 12px; color: var(--warm-3); width: 22px; flex: none; }
-.r3-nav-more { font-size: 12px; }
-.r3-nav-more > summary { list-style: none; cursor: pointer; padding: 6px 9px; color: var(--text-2); }
-.r3-nav-more > summary::-webkit-details-marker { display: none; }
-.r3-nav-more > div { display: grid; gap: 3px; padding: 4px; }
-.r3-nav-more a { font-size: 12px; padding: 5px 8px; border-radius: 6px; color: var(--text-2); }
-.r3-nav-more a:hover { background: color-mix(in srgb, var(--warm-4) 18%, transparent); color: var(--text-1); }
+.r3-nav-link__code { font-size: 12px; color: var(--warm-3); width: 20px; flex: none; }
+.r3-nav-more { font-size: 12px; color: var(--text-2); letter-spacing: .06em; padding: 5px 8px 1px; }
 .r3-sidebar__projects { display: grid; gap: 4px; padding-block-start: 9px; border-block-start: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }
 .r3-sidebar__caption { font-size: 12px; color: var(--text-2); letter-spacing: .1em; }
 .r3-sidebar__projects a, .r3-sidebar__empty { font-size: 12px; color: var(--text-2); }
@@ -197,24 +211,75 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-sidebar__brand, .r3-sidebar__new, .r3-sidebar__projects, .r3-sidebar__dock, .r3-nav-more, .r3-nav-link__code { display: none; }
   .r3-sidebar { grid-template-rows: minmax(0, 1fr); }
   .r3-sidebar__nav { gap: 2px; }
-  .r3-nav-link { justify-content: center; font-size: 16px; padding: 8px 2px; }
+  /* The closed rail is the compact representation (owner visual rule): icons
+     only, and short enough that all 17 destinations fit the 768px-tall shell
+     without scrolling. The open drawer restores the full 44px blocks. */
+  .r3-nav-link { justify-content: center; font-size: 16px; min-height: 36px; padding: 8px 2px; }
   .r3-nav-link > span:nth-child(2) { font-size: 16px; }
-  .r3-nav-link > :last-child { display: none; }
+  /* The label is visually hidden but stays accessible: the rail link's name
+     from content remains the exact destination label (link-name contract),
+     and with no explicit aria-label the label-content-name-mismatch rule
+     never compares it against the decorative code/glyph. display:none would
+     empty the accessible name instead. */
+  .r3-sidebar:not(.is-open) .r3-nav-link > .r3-nav-link__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
   .r3-header__pills { display: none; }
   .r3-header { grid-template-columns: minmax(0, 1fr) auto auto; }
   .r3-menu { display: inline-flex; }
   .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; z-index: 30; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
-  .r3-sidebar.is-open > * { display: revert; }
-  .r3-sidebar.is-open .r3-nav-more { display: revert; }
-  .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; }
-  .r3-sidebar.is-open .r3-nav-link > :last-child { display: revert; }
-  .r3-backdrop { display: block; position: absolute; inset: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
+  /* The open drawer is the full sidebar again: every reserved row and every
+     destination part comes back with its real display, so the code badge and
+     the label share the block exactly as on desktop. */
+  .r3-sidebar.is-open > .r3-sidebar__brand { display: flex; }
+  .r3-sidebar.is-open > .r3-sidebar__new { display: flex; }
+  .r3-sidebar.is-open > .r3-sidebar__projects { display: grid; }
+  .r3-sidebar.is-open > .r3-sidebar__dock { display: flex; }
+  .r3-sidebar.is-open .r3-nav-more { display: block; }
+  .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; min-height: 44px; }
+  .r3-sidebar.is-open .r3-nav-link__code { display: block; }
+  .r3-sidebar.is-open .r3-nav-link > :last-child { display: inline; }
+  /* The backdrop never covers the drawer: its clickable area starts where the
+     220px drawer ends, so a centre click at 360–430px lands on the backdrop
+     ("Close navigation") instead of a destination link. */
+  .r3-backdrop { display: block; position: absolute; inset-block: 0; inset-inline-start: 220px; inset-inline-end: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
 }
 @media (max-width: 600px) {
   .r3-shell { --r3-sidebar: 0px; --r3-gap: 10px; --r3-pad: 10px; --r3-header: 56px; --r3-footer: 28px; }
   .r3-body { grid-template-columns: minmax(0, 1fr); }
-  .r3-sidebar { display: none; }
-  .r3-sidebar.is-open { display: grid; }
+  /* The mobile navigation is a real drawer that stays mounted off-canvas: its
+     destinations keep their measured 44px blocks at every viewport (owner
+     visual rule + build-living-signature contract), and it slides in over the
+     content when open. The off-canvas box sits on the unreachable overflow
+     edge in both directions — left in LTR, right in RTL — so the root
+     scrollWidth never grows. visibility:hidden keeps the closed drawer out of
+     the tab order and the accessibility tree until it is opened. */
+  .r3-sidebar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 220px;
+    padding: 12px;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    background: color-mix(in srgb, var(--bg-1) 97%, var(--brand));
+    border-inline-end: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+    box-shadow: var(--r3-glow-near), var(--r3-glow-far);
+    transform: translateX(-104%);
+    visibility: hidden;
+  }
+  [dir='rtl'] .r3-sidebar { transform: translateX(104%); }
+  .r3-sidebar.is-open { transform: translateX(0); visibility: visible; }
+  [dir='rtl'] .r3-sidebar.is-open { transform: translateX(0); }
+  .r3-sidebar .r3-nav-link { min-height: 44px; }
   .r3-header { gap: 6px; padding-inline: 8px; grid-template-columns: minmax(0, 1fr) auto; }
   .r3-header__identity .r3-mark { width: 22px; height: 22px; }
   .r3-header__titles strong { font-size: 13px; }
@@ -252,9 +317,9 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-main .dev-plan-error { color: var(--err); }
 
 /* Native <details> children are hidden by a UA rule that an author display
-   rule can outrank. State it explicitly so the "More destinations" list and
-   the header Details popover never paint while closed. */
-.r3-nav-more:not([open]) > div,
+   rule can outrank. State it explicitly so the header Details popover never
+   paints while closed. ("More destinations" is a plain caption now: every
+   destination is a real link, nothing hides behind a disclosure.) */
 .r3-details:not([open]) > .r3-details__pop { display: none; }
 /* The sidebar has exactly five reserved rows; nothing may spill over the dock. */
 .r3-sidebar__projects { max-height: 100%; }

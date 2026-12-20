@@ -148,6 +148,14 @@ async function getJson<T>(url: string): Promise<FactResult<T>> {
   }
 }
 
+/**
+ * The exact copy the workspace reports when the deployment answers 401/403.
+ * Exported so consumers (the preview binding) can tell the access boundary —
+ * a deployment policy, not a generation failure — apart from a real error.
+ */
+export const ACCESS_REFUSED_MESSAGE =
+  'This deployment is read behind a KNOuX account. Sign in to inspect the project, its Git state and its environment.';
+
 const UNREADABLE_GIT: NonNullable<BuildWorkspaceState['git']> = {
   available: false,
   branch: null,
@@ -181,7 +189,7 @@ export async function readWorkspaceFacts(
     dispatch({
       type: 'status/error',
       error: project.refused
-        ? 'This deployment is read behind a KNOuX account. Sign in to inspect the project, its Git state and its environment.'
+        ? ACCESS_REFUSED_MESSAGE
         : 'The project snapshot could not be read on this deployment. Every surface below is therefore showing an unknown state rather than an assumed one.',
     });
   } else {

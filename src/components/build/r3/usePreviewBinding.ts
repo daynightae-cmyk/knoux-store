@@ -68,7 +68,13 @@ export function usePreviewBinding(): PreviewBinding {
   const engineering = state.engineering;
   const execution = engineering.execution ?? null;
   const plan = engineering.plan;
-  const error = engineering.error ?? execution?.error ?? state.error ?? null;
+  /* The deployment's read boundary is reported by `state.access === 'refused'`
+     (and the footer/access note). It is not a generation failure: treating
+     the access message as an engineering error turned a healthy empty plan
+     into `ERROR` on anonymous production reads. Real engineering/execution
+     errors still win; a non-access state.error is still surfaced. */
+  const accessRefusedOnly = state.access === 'refused' && !engineering.error && !execution?.error;
+  const error = engineering.error ?? execution?.error ?? (accessRefusedOnly ? null : state.error) ?? null;
 
   const planned = useMemo(() => plan?.generatedProject?.files.map((f) => ({ path: f.path })) ?? [], [plan]);
   const written = useMemo<WrittenFile[]>(() => (execution?.source.files ?? []).map((f) => ({ ...f, status: 'written' })), [execution]);

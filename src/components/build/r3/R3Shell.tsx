@@ -115,6 +115,22 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
      activation timer on each cue and decays after ACTIVATION_DURATION_MS. */
   const openLauncher = () => { cueAtmosphere('wake', true); setNavOpen(false); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); };
 
+  /* Every registered destination is a real navigation link in the rail. The
+     code and glyph are decorative (aria-hidden), so the link's accessible
+     name is its destination label from content — exactly the label a visitor
+     reads, in every shell state. No aria-label here on purpose: an explicit
+     name would make axe's label-content-name-mismatch compare it against the
+     visible code + glyph, and the label is instead carried into the compact
+     icon rail as visually hidden text (see visual-r3.css). */
+  const renderDestination = (item: (typeof DEV_DESTINATIONS)[number], index: number) => {
+    const active = isDestinationActive(pathname, item.href);
+    return <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${active ? 'is-active' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake', true); }}>
+      <span className="r3-nav-link__code" aria-hidden="true">{item.code}</span>
+      <span className="r3-nav-link__icon" aria-hidden="true">{item.icon}</span>
+      <span className="r3-nav-link__label">{copy(item.label, item.ar)}</span>
+    </Link>;
+  };
+
   return <div className="r3-shell" data-r3-view={view}>
     {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
         BuildAtmosphere and LivingMark are mounted at the DevWorkspaceShell
@@ -142,11 +158,14 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
       <span className={`r3-devserver ${devServer ? 'is-on' : ''}`} role="status"><i aria-hidden="true" />{copy('Dev Server', 'خادم التطوير')} · {state.runtime.status.toUpperCase()}</span>
 
       <div className="r3-header__actions">
-        {/* Decorative glyph + count are aria-hidden so the accessible name (the
-            aria-label) is not a label-content-name-mismatch; the visible text is
-            not required inside the name once it is hidden from AT. */}
+        {/* The glyph is decorative (aria-hidden). The count is aria-hidden too,
+            and the accessible name carries it OUTSIDE parentheses: axe's
+            label-content-name-mismatch strips "(11)" from the name and then
+            finds the visible "11" missing from it — the exact serious violation
+            the audit reported. "11 new notifications" contains the visible
+            count as a token, so the name matches what a visitor reads. */}
         <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}><span aria-hidden="true">⌕</span></button>
-        <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge">{notifications}</b> : null}</button>
+        <button type="button" className="r3-icon" aria-label={notifications ? copy(`${notifications} new notifications`, `${notifications} إشعارات جديدة`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
         <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
@@ -174,8 +193,12 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <div className="r3-sidebar__brand"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>
-          {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake', true); }}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
-          <details className="r3-nav-more"><summary>{copy('More destinations', 'وجهات أخرى')} +{DEV_DESTINATIONS.length - 9}</summary><div>{DEV_DESTINATIONS.slice(9).map((item) => <Link key={item.href} href={item.href} onClick={() => setNavOpen(false)}>{copy(item.label, item.ar)}</Link>)}</div></details>
+          {DEV_DESTINATIONS.slice(0, 9).map(renderDestination)}
+          {/* The remaining destinations stay visible links in the same rail. The
+              caption preserves the approved "More destinations" group label
+              without hiding any destination behind a closed disclosure. */}
+          <span className="r3-nav-more">{copy('More destinations', 'وجهات أخرى')}</span>
+          {DEV_DESTINATIONS.slice(9).map((item, index) => renderDestination(item, index + 9))}
         </nav>
         <div className="r3-sidebar__projects"><span className="r3-sidebar__caption">{copy('PROJECTS', 'المشاريع')}</span>{projects.length ? projects.map((project) => <Link key={project.id} href={`/build/apps?product=${project.slug}`}>{project.name}</Link>) : <span className="r3-sidebar__empty">{copy('No projects connected', 'لا توجد مشاريع متصلة')}</span>}</div>
         {/* Reserved lower sidebar corner: the old fixed FABs live here now. */}

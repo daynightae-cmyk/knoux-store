@@ -222,48 +222,123 @@ export function computeOrbitalGeometry(index: number, total: number): OrbitalNod
 
 type OrbitalPoint = { x: number; y: number };
 
-function separateFromPoint(
-  point: OrbitalPoint,
-  other: OrbitalPoint,
-  halfW: number,
-  halfH: number,
-  gap: number,
-  safeHeight: number,
-): OrbitalPoint | null {
-  const dx = point.x - other.x;
-  const dy = point.y - other.y;
-  const overlapX = halfW * 2 + gap - Math.abs(dx);
-  const overlapY = halfH * 2 + gap - Math.abs(dy);
-  if (overlapX <= 0 || overlapY <= 0) return null;
+type OrbitalBounds = { minX: number; maxX: number; minY: number; maxY: number };
 
-  const nextY = point.y + overlapY * (dy >= 0 ? 1 : -1);
-  if (nextY <= safeHeight - halfH && nextY >= halfH) {
-    return { x: point.x, y: nextY };
-  }
-  return { x: point.x + overlapX * (dx >= 0 ? 1 : -1), y: point.y };
+function clampToStage(point: OrbitalPoint, halfW: number, halfH: number, bounds: OrbitalBounds): OrbitalPoint {
+  return {
+    x: Math.min(bounds.maxX, Math.max(bounds.minX, point.x)),
+    y: Math.min(bounds.maxY, Math.max(bounds.minY, point.y)),
+  };
 }
 
-function separateFromPlaced(
-  start: OrbitalPoint,
+function collides(a: OrbitalPoint, b: OrbitalPoint, stepX: number, stepY: number): boolean {
+  return Math.abs(a.x - b.x) < stepX && Math.abs(a.y - b.y) < stepY;
+}
+
+function overlapsAny(point: OrbitalPoint, placed: readonly OrbitalPoint[], stepX: number, stepY: number): boolean {
+  return placed.some((other) => collides(point, other, stepX, stepY));
+}
+
+/**
+ * Bounded push separation: nudge the pill away from every placed pill,
+ * preferring the axis that needs the smaller displacement, and never leaving
+ * the stage.
+ *
+ * The previous resolver pushed without bounds and clamped afterwards. A push
+ * that carried a pill past an edge was clamped straight back onto the
+ * neighbour it had just been pushed away from — the one overlapping pair the
+ * capture measured at 1448x1086. Every candidate here is clamped before it is
+ * considered, so a push that would leave the stage can never re-create an
+ * overlap.
+ */
+function separateFromAnchor(
+  anchor: OrbitalPoint,
   placed: readonly OrbitalPoint[],
+  stepX: number,
+  stepY: number,
   halfW: number,
   halfH: number,
-  gap: number,
-  safeHeight: number,
+  bounds: OrbitalBounds,
 ): OrbitalPoint {
-  let { x, y } = start;
+  let { x, y } = anchor;
   for (let pass = 0; pass < 200; pass += 1) {
     let moved = false;
     for (const other of placed) {
-      const next = separateFromPoint({ x, y }, other, halfW, halfH, gap, safeHeight);
-      if (!next) continue;
-      x = next.x;
-      y = next.y;
-      moved = true;
+      const dx = x - other.x;
+      const dy = y - other.y;
+      const overlapX = stepX - Math.abs(dx);
+      const overlapY = stepY - Math.abs(dy);
+      if (overlapX <= 0 || overlapY <= 0) continue;
+      const vertical = clampToStage({ x, y: y + overlapY * (dy >= 0 ? 1 : -1) }, halfW, halfH, bounds);
+      const horizontal = clampToStage({ x: x + overlapX * (dx >= 0 ? 1 : -1), y }, halfW, halfH, bounds);
+      /* Prefer the candidate that actually clears the conflicting pill, and
+         between two clearing candidates the smaller displacement. A clamped
+         no-move candidate is never preferred over one that clears. */
+      const verticalClear = !collides(vertical, other, stepX, stepY);
+      const horizontalClear = !collides(horizontal, other, stepX, stepY);
+      const verticalCost = Math.abs(vertical.y - y);
+      const horizontalCost = Math.abs(horizontal.x - x);
+      const next = verticalClear && (!horizontalClear || verticalCost <= horizontalCost)
+        ? vertical
+        : horizontalClear
+          ? horizontal
+          : verticalCost <= horizontalCost
+            ? vertical
+            : horizontal;
+      if (next.x !== x || next.y !== y) {
+        x = next.x;
+        y = next.y;
+        moved = true;
+      }
     }
     if (!moved) break;
   }
-  return { x, y };
+  if (!overlapsAny({ x, y }, placed, stepX, stepY)) return { x, y };
+  /* Bounded pushes boxed the pill in: fall back to the nearest collision-free
+     spot around its own anchor instead of accepting an overlap. */
+  return searchFreeSpot(anchor, placed, stepX, stepY, bounds);
+}
+
+/**
+ * The nearest collision-free spot to the anchor, found by scanning the stage
+ * on a half-step grid. Every candidate is checked exactly, so the grid only
+ * bounds the search resolution, never correctness; it has no ring gaps for a
+ * free pocket to hide in. Only used when bounded separation cannot free a
+ * pill; it keeps the composition honest (one pill moves to its nearest free
+ * place) instead of shipping two overlapping click targets. When the registry
+ * physically cannot fit, the anchor is returned — the tightest honest layout,
+ * reported rather than silently broken.
+ */
+function searchFreeSpot(
+  anchor: OrbitalPoint,
+  placed: readonly OrbitalPoint[],
+  stepX: number,
+  stepY: number,
+  bounds: OrbitalBounds,
+): OrbitalPoint {
+  /* Quarter-step resolution: collision boxes are step-wide, so a half-step
+     grid can miss a free pocket that sits between its lines. A quarter step
+     keeps the scan exact per candidate while making dead ends effectively
+     unreachable for any registry that physically fits the stage. */
+  const gridX = stepX / 4;
+  const gridY = stepY / 4;
+  const columns = Math.max(1, Math.ceil((bounds.maxX - bounds.minX) / gridX));
+  const rows = Math.max(1, Math.ceil((bounds.maxY - bounds.minY) / gridY));
+  let best: OrbitalPoint | null = null;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  for (let column = 0; column <= columns; column += 1) {
+    const x = Math.min(bounds.maxX, bounds.minX + column * gridX);
+    for (let row = 0; row <= rows; row += 1) {
+      const y = Math.min(bounds.maxY, bounds.minY + row * gridY);
+      if (overlapsAny({ x, y }, placed, stepX, stepY)) continue;
+      const distance = (x - anchor.x) ** 2 + (y - anchor.y) ** 2;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = { x, y };
+      }
+    }
+  }
+  return best ?? anchor;
 }
 
 /**
@@ -274,11 +349,25 @@ function separateFromPlaced(
  * registered, neighbouring pills on those arcs would physically overlap and
  * swallow each other's click targets and labels.
  *
- * This resolver keeps the ellipse sweep as the layout's intent, then nudges
- * each pill along the ring's local tangent until it clears the pills already
- * placed. The nudge is bounded so the composition still reads as one orbit;
- * when a full sweep cannot fit, the caller receives the tightest honest
- * layout rather than a silently broken one.
+ * This resolver runs in three phases:
+ *
+ *   1. ring placement — the ellipse sweep is the layout's intent. An anchor
+ *      is kept verbatim whenever it does not collide; a colliding pill is
+ *      separated by bounded pushes that can never leave the stage (the old
+ *      unbounded push + clamp-after-separation could clamp two neighbours
+ *      back onto each other — the one overlap the capture measured at
+ *      1448x1086), and a pill boxed in by bounded pushes moves to the
+ *      nearest collision-free spot around its own anchor.
+ *   2. global repair — any pair that still overlaps is displaced, one member
+ *      at a time, to its nearest free spot computed against every other pill.
+ *   3. dense fallback — if the repaired ring still overlaps, the ring cannot
+ *      hold this registry: a deterministic centered grid is shipped when the
+ *      pills fit as rows (zero overlaps by construction). When even the grid
+ *      cannot fit, the registry physically does not fit and the tightest
+ *      honest layout is returned — reported, never faked.
+ *
+ * For any registry that physically fits the stage the result has zero
+ * overlapping pills, all inside the stage, in registry order.
  *
  * `pillWidth`/`pillHeight` are the rendered size of one node in pixels and
  * `stageWidth`/`stageHeight` are the ring's own pixel box.
@@ -298,6 +387,17 @@ export function resolveOrbitalLayout(
   const halfW = pillWidth / 2;
   const halfH = pillHeight / 2;
   const gap = 6;
+  /* Two centers closer than these steps on either axis are overlapping. The
+     resolver works in these steps so separation and bounds agree on one
+     unit; the pill keeps its box plus the gap. */
+  const stepX = pillWidth + gap;
+  const stepY = pillHeight + gap;
+  const bounds: OrbitalBounds = {
+    minX: halfW,
+    maxX: Math.max(halfW, safeWidth - halfW),
+    minY: halfH,
+    maxY: Math.max(halfH, safeHeight - halfH),
+  };
 
   /*
    * Whether the registry fits on one arc.
@@ -311,11 +411,14 @@ export function resolveOrbitalLayout(
    */
   const avgRadius = (0.4 * safeWidth + 0.33 * safeHeight) / 2;
   const circumference = 2 * Math.PI * avgRadius;
-  const needed = geometries.length * (pillWidth + gap);
+  const needed = geometries.length * stepX;
   const useTwoBands = needed > circumference * 0.92;
 
-  const placed: Array<{ x: number; y: number }> = [];
-  const result: Array<{ xPct: number; yPct: number; x: number; y: number }> = [];
+  /* Phase 1 — ring placement. The anchor is the ring's intent: kept verbatim
+     whenever it does not collide; a colliding pill is separated by bounded
+     pushes, and if bounded pushes box it in, moved to the nearest
+     collision-free spot around its own anchor. */
+  const placed: OrbitalPoint[] = [];
 
   geometries.forEach((geom, index) => {
     // Two-band orbit: alternate pills ride an outer and a slightly inner
@@ -324,28 +427,89 @@ export function resolveOrbitalLayout(
     const bandScale = useTwoBands && index % 2 === 1 ? 0.84 : 1;
     const bx = 50 + (geom.xPct - 50) * bandScale;
     const by = 50 + (geom.yPct - 50) * bandScale;
-    const position = separateFromPlaced(
+    const anchor = clampToStage(
       { x: (bx / 100) * safeWidth, y: (by / 100) * safeHeight },
-      placed,
       halfW,
       halfH,
-      gap,
-      safeHeight,
+      bounds,
     );
-    let { x, y } = position;
 
-    // Keep the pill inside the stage so no node is clipped by the ring.
-    y = Math.min(safeHeight - halfH, Math.max(halfH, y));
-    x = Math.min(safeWidth - halfW, Math.max(halfW, x));
+    const position = overlapsAny(anchor, placed, stepX, stepY)
+      ? separateFromAnchor(anchor, placed, stepX, stepY, halfW, halfH, bounds)
+      : anchor;
 
-    placed.push({ x, y });
-    result.push({
-      xPct: (x / safeWidth) * 100,
-      yPct: (y / safeHeight) * 100,
-      x,
-      y,
-    });
+    placed.push(position);
   });
 
-  return result;
+  /* Phase 2 — global repair. Greedy placement can box a pill into a pocket
+     the nearest-free scan cannot reach even though the stage has room,
+     because the pocket is shaded by the very pill being moved. While any
+     pair overlaps, displace one member of the pair to its nearest free spot
+     computed against every OTHER pill (its own box excluded): the later pill
+     first, then the earlier one. Each successful move removes at least one
+     overlap; when neither member of a pair can move anywhere free, that
+     overlap is physical and stays — the move budget keeps a truly impossible
+     registry from spinning, and the layout reports itself honestly instead of
+     pretending. */
+  const moveBudget = Math.max(8, geometries.length * 3);
+  let moves = 0;
+  let dirty = true;
+  while (dirty && moves < moveBudget) {
+    dirty = false;
+    for (let i = 0; i < placed.length && !dirty; i += 1) {
+      for (let j = i + 1; j < placed.length; j += 1) {
+        if (!collides(placed[i], placed[j], stepX, stepY)) continue;
+        const othersJ = placed.filter((_, index) => index !== j);
+        const freeJ = searchFreeSpot(placed[j], othersJ, stepX, stepY, bounds);
+        if (freeJ.x !== placed[j].x || freeJ.y !== placed[j].y) {
+          placed[j] = freeJ;
+          moves += 1;
+          dirty = true;
+          break;
+        }
+        const othersI = placed.filter((_, index) => index !== i);
+        const freeI = searchFreeSpot(placed[i], othersI, stepX, stepY, bounds);
+        if (freeI.x !== placed[i].x || freeI.y !== placed[i].y) {
+          placed[i] = freeI;
+          moves += 1;
+          dirty = true;
+          break;
+        }
+      }
+    }
+  }
+
+  /* Phase 3 — dense-registry fallback. When the repaired ring still overlaps,
+     the ring is the wrong instrument for this registry: the stage cannot hold
+     it as one orbit. If the pills fit as a clean centered grid (every row's
+     center span inside the stage), that deterministic grid is shipped instead:
+     zero overlaps and zero clipping by construction, in registry order. When
+     even the grid cannot fit vertically, the registry physically does not fit
+     and the tightest honest layout is returned — reported, never faked. */
+  const stillOverlapping = placed.some((a, i) =>
+    placed.some((b, j) => j > i && collides(a, b, stepX, stepY)),
+  );
+  if (stillOverlapping) {
+    const columns = Math.max(1, Math.floor((bounds.maxX - bounds.minX) / stepX));
+    const rows = Math.max(1, Math.ceil(placed.length / columns));
+    const gridHeight = (rows - 1) * stepY;
+    if (gridHeight <= bounds.maxY - bounds.minY + 0.01) {
+      const offsetX = bounds.minX + ((bounds.maxX - bounds.minX) - (columns - 1) * stepX) / 2;
+      const offsetY = bounds.minY + ((bounds.maxY - bounds.minY) - gridHeight) / 2;
+      return placed.map((_, index) => {
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        const x = offsetX + column * stepX;
+        const y = offsetY + row * stepY;
+        return { xPct: (x / safeWidth) * 100, yPct: (y / safeHeight) * 100, x, y };
+      });
+    }
+  }
+
+  return placed.map((position) => ({
+    xPct: (position.x / safeWidth) * 100,
+    yPct: (position.y / safeHeight) * 100,
+    x: position.x,
+    y: position.y,
+  }));
 }
