@@ -161,6 +161,15 @@ export default defineConfig({
       // The workspace boundary is exercised as a deployment would answer, so
       // the browser suite sees the same 401 a public visitor would.
       VERCEL_ENV: 'production',
+      // Living Sentinel E2E only: exposes `window.__kxMascot.emit` so a spec
+      // can drive the state machine with a real-shaped event. The flag is
+      // inlined at BUILD time (next.config.mjs `env.KX_MASCOT_TEST_HOOKS`), so
+      // the Playwright dist must be built with the same variable:
+      //   NEXT_DIST_DIR=.next-e2e NEXT_PUBLIC_KX_TEST_HOOKS=1 npm run build
+      //   NEXT_DIST_DIR=.next-e2e npx playwright test e2e/mascot.spec.ts
+      // A normal production build never sets it, inlines '0', and contains no
+      // `__kxMascot` reference at all (verified by the release gate).
+      NEXT_PUBLIC_KX_TEST_HOOKS: '1',
     },
   },
 });

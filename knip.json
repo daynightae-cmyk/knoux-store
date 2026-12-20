@@ -95,6 +95,7 @@
     "src/lib/wordpress/external.ts": ["exports", "types"],
     "src/lib/supabase/config.ts": ["exports", "types"],
     "src/lib/build/custom-provider.ts": ["exports"],
+    "src/components/build/dev/living-atmosphere.ts": ["exports"],
     "src/lib/build/knoux-build-mode.ts": ["exports", "types"]
   }
 }
