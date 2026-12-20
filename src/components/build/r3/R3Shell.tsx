@@ -193,7 +193,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <div className="r3-sidebar__brand"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>
-          {DEV_DESTINATIONS.slice(0, 9).map(renderDestination)}
+          {DEV_DESTINATIONS.slice(0, 9).map((item, index) => renderDestination(item, index))}
           {/* The remaining destinations stay visible links in the same rail. The
               caption preserves the approved "More destinations" group label
               without hiding any destination behind a closed disclosure. */}

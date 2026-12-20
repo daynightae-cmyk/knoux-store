@@ -172,7 +172,7 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
   test.setTimeout(180_000);
   // The R3 header hides the route selector at <=600px by design (space
   // distribution), so the route-selection step only exists where it renders.
-  test.skip(info.project.name !== 'desktop', 'The route selector is hidden on the mobile layout.');
+  test.skip(info.project.name === 'mobile', 'The route selector is hidden on the mobile layout.');
   const port = Number(process.env.KNOUX_E2E_PORT ?? 3311) + 1;
   const origin = `http://127.0.0.1:${port}`;
   // The existing local access policy authorizes this developer-owned checkout.
