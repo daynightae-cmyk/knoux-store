@@ -137,10 +137,10 @@ export function DevWorkspaceShell({
   const [utility, setUtility] = useState<UtilityKind>(null);
   // Close any open utility (palette/activity) when the route changes so a
   // dialog opened on one surface cannot leak onto another. Deferred via
-  // setTimeout to avoid triggering cascading renders synchronously in an effect.
+  // queueMicrotask so the reset runs before the next render but without
+  // calling setState directly in the effect body.
   useEffect(() => {
-    const timer = setTimeout(() => setUtility(null), 0);
-    return () => clearTimeout(timer);
+    queueMicrotask(() => setUtility(null));
   }, [pathname]);
   /*
    * The arrival is a signature, not a one-off. A visitor can replay it from the
@@ -178,9 +178,9 @@ const [bootNonce, setBootNonce] = useState(0);
     setUtility('launcher');
   }
   useEffect(() => {
-    const key = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setNavOpen(false); setUtility((value) => value === 'palette' ? null : 'palette'); } };
+    const key = (event: KeyboardEvent) => { if (pathname === '/build') return; if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setNavOpen(false); setUtility((value) => value === 'palette' ? null : 'palette'); } };
     document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
-  }, []);
+  }, [pathname]);
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);

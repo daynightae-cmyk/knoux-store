@@ -73,10 +73,10 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   }, [navOpen]);
   // Close any open utility (palette/activity) when the route changes so a
   // dialog opened on one surface cannot leak onto another. Deferred via
-  // setTimeout to avoid triggering cascading renders synchronously in an effect.
+  // queueMicrotask so the reset runs before the next render but without
+  // calling setState directly in the effect body.
   useEffect(() => {
-    const timer = setTimeout(() => setUtility(null), 0);
-    return () => clearTimeout(timer);
+    queueMicrotask(() => setUtility(null));
   }, [pathname]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

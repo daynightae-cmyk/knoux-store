@@ -31,7 +31,15 @@
 .previewBody { position: relative; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--bg-0) 62%, transparent); }
 .previewSurface { min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
 .previewSurface :global(.bo-pane) { height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 8px; background: transparent; border: 0; box-shadow: none; }
-.previewSurface :global(.bo-pane__head) { display: none; }
+.previewSurface :global(.bo-pane__head) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 0;
+  min-height: auto;
+  background: transparent;
+}
 .previewSurface :global(.bo-pane__body) { min-height: 0; display: flex !important; flex-direction: column; padding: 0; overflow: visible !important; }
 .previewSurface :global(.bo-pane__body) > * { flex: none; }
 .previewSurface :global(.bo-preview) { flex: 1 1 auto; }
@@ -50,7 +58,7 @@
 .previewSurface :global(.dev-dir-flip button:disabled) { opacity: .5; }
 .previewSurface :global(.bo-chip), .previewSurface :global(.dev-actions button) { font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .previewSurface :global(.dev-preview-evidence), .previewSurface :global(.dev-preview-halo), .previewSurface :global(.dev-route-atlas), .previewSurface :global(.dev-reference-ghost) { display: none; }
-.previewSurface :global(.bo-preview) { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 0; border: 0; background: transparent; overflow: visible !important; }
+.previewSurface :global(.bo-preview) { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0; border: 0; background: transparent; overflow: visible !important; }
 .previewSurface :global(.bo-preview__stage) { overflow: visible !important; }
 .previewSurface :global(.bo-preview__stage) { min-height: 0; height: 100%; display: grid; place-items: center; padding: 0; }
 .previewSurface :global(.bo-preview__scaled) { display: block; }
