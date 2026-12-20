@@ -71,6 +71,13 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     if (!navOpen) return;
     return armNavFocusTrap(sidebarRef.current, menuRef.current, () => setNavOpen(false));
   }, [navOpen]);
+  // Close any open utility (palette/activity) when the route changes so a
+  // dialog opened on one surface cannot leak onto another. Deferred via
+  // setTimeout to avoid triggering cascading renders synchronously in an effect.
+  useEffect(() => {
+    const timer = setTimeout(() => setUtility(null), 0);
+    return () => clearTimeout(timer);
+  }, [pathname]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
