@@ -135,11 +135,6 @@ export function DevWorkspaceShell({
   }
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<UtilityKind>(null);
-  // Close any open utility (palette/activity) when the route changes so a
-  // dialog opened on one surface cannot leak onto another.
-  useEffect(() => {
-    setUtility(null);
-  }, [pathname]);
   /*
    * The arrival is a signature, not a one-off. A visitor can replay it from the
    * rail without reloading the workspace: the nonce remounts the presentational
@@ -350,7 +345,7 @@ const [bootNonce, setBootNonce] = useState(0);
         </footer>
       </div>
     </div>
-    <UtilitySurface utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
+    <UtilitySurface key={pathname} utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
         </div>
       )}
     </>

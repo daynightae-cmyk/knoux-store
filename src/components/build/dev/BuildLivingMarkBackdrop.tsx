@@ -238,7 +238,7 @@ export function BuildLivingMarkBackdrop({ constellation }: { constellation: bool
       window.removeEventListener('resize', wake);
       window.removeEventListener('knoux:engineering-visual-state', wake);
     };
-  }, [state.preferences.motion, state.preferences.density]);
+  }, [state.preferences.motion, state.preferences.density, constellation]);
 
   return <div className="dev-living-mark" data-engineering-stage={state.engineering.stage} aria-hidden="true"><canvas ref={canvas} data-state={state.engineering.stage} /></div>;
 }

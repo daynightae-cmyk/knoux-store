@@ -11,7 +11,6 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { EdgeSmoke } from './EdgeSmoke';
-import { BuildAtmosphere } from '../dev/BuildAtmosphere';
 import { BuildSound } from '../dev/BuildSound';
 import { cueAtmosphere } from '../dev/living-atmosphere';
 import { OPEN_EVENT } from '@/components/CommandPalette';
@@ -19,7 +18,6 @@ import { OPEN_EVENT } from '@/components/CommandPalette';
 /* The particle subject mounts client-only with the exact contract the legacy
    shell uses (DevWorkspaceShell:20), so /build keeps the canonical KNOuX mark
    behind its content instead of losing it with the legacy shell. */
-const LivingMark = dynamic(() => import('../dev/BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const WorkspacePalette = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceCommandPalette));
 const WorkspaceActivity = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceActivity));
 
