@@ -27,7 +27,7 @@
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { KnouxMascot, type MascotMood } from './KnouxMascot';
+import { KnouxMascot, type Pose } from '@/components/mascot/KnouxMascot';
 import styles from './knoux-splash.module.css';
 
 const SESSION_KEY = 'knoux-site-splash';
@@ -49,7 +49,7 @@ function remember() {
 
 export function KnouxSplash() {
   const root = useRef<HTMLDivElement>(null);
-  const [mood, setMood] = useState<MascotMood>('fly');
+  const [pose, setPose] = useState<Pose>('flying');
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -97,8 +97,8 @@ export function KnouxSplash() {
       release();
     };
 
-    later(() => setMood('happy'), ARRIVE_MS);
-    later(() => setMood('excited'), GREET_MS);
+    later(() => setPose('success'), ARRIVE_MS);
+    later(() => setPose('waiting'), GREET_MS);
     later(release, HOLD_MS);
     document.addEventListener('keydown', onKey);
     window.addEventListener('pointerdown', release, true);
@@ -136,7 +136,7 @@ export function KnouxSplash() {
 
       <div className={styles.stage}>
         <div className={styles.mascotWrap}>
-          <KnouxMascot mood={mood} size={212} />
+          <KnouxMascot pose={pose} size={212} />
         </div>
 
         <div className={styles.wordmark} dir="ltr" aria-hidden="true">

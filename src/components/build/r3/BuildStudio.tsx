@@ -7,9 +7,10 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import type { EngineeringPlan } from '@/lib/build/engineering-plan';
 import { usePreviewBinding } from './usePreviewBinding';
-import { LumenFlow, LumenConduit } from './LumenFlow';
+import { LumenFlow } from './LumenFlow';
+import { LumenRing } from './LumenRing';
 import { LivingSigil } from '../dev/LivingSigil';
-import { KnouxMascot, type MascotMood } from '@/components/identity/KnouxMascot';
+import { KnouxMascot, type Pose } from '@/components/mascot/KnouxMascot';
 import { PromptComposer } from './PromptComposer';
 import { GeneratedFiles } from './GeneratedFiles';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
@@ -50,9 +51,9 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
      binding phase, never a timer. Calm when nothing is running, narrowed while
      a plan/run is in flight, angry on a real error, smiling only when the
      preview document reported ready. */
-  const emptyMood: MascotMood = binding.phase === 'error' ? 'angry'
-    : binding.phase === 'ready' ? 'happy'
-    : binding.phase === 'planning' || binding.phase === 'writing' || binding.phase === 'building' ? 'focus'
+  const emptyPose: Pose = binding.phase === 'error' ? 'error'
+    : binding.phase === 'ready' ? 'success'
+    : binding.phase === 'planning' || binding.phase === 'writing' || binding.phase === 'building' ? 'writing'
     : 'idle';
 
   const route = state.workspace.selectedRoute ?? '/';
@@ -79,7 +80,6 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
   ];
 
   return <div className={styles.studio} data-region="studio">
-    <LumenConduit binding={binding} />
     <section className={`${styles.previewPane} r3-panel r3-panel--primary`} data-region="project-preview" aria-label={t('Project Preview', 'معاينة المشروع')}>
       <header className={styles.previewHead}>
         <strong>{t('Project Preview', 'معاينة المشروع')}</strong>
@@ -94,11 +94,12 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
         <button type="button" className={styles.headButton} onClick={() => dispatch({ type: 'preview/refresh' })}>{t('Refresh', 'تحديث')}</button>
       </header>
       <div className={styles.previewBody} data-has-runtime={liveUrl ? '' : undefined} data-preview-ready={binding.previewReady ? '' : undefined}>
+        <LumenRing binding={binding} />
         {liveUrl ? <div className={styles.previewSurface}><PreviewSurface compactFit /></div> :
           <div className={styles.emptyFrame}>
             <div className={styles.emptyFrameGrid} aria-hidden="true" />
             <div className={styles.emptyFrameCopy}>
-              <KnouxMascot mood={emptyMood} size={68} interactive title={`KNOuX Sentinel · ${emptyMood}`} />
+              <KnouxMascot pose={emptyPose} size={68} />
               <strong>{t('No runtime connected', 'لا يوجد تشغيل متصل')}</strong>
               <span>{t('A real runtime URL is required before an iframe can be created.', 'يلزم عنوان تشغيل حقيقي قبل إنشاء إطار معاينة.')}</span>
               <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } }))}>{t('Bind Runtime', 'ربط Runtime')}</button>
