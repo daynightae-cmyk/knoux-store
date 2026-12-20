@@ -1,0 +1,100 @@
+.mascot {
+  --mx: 0;
+  --my: 0;
+  --mascot-size: 96px;
+  position: relative;
+  display: inline-block;
+  inline-size: var(--mascot-size);
+  block-size: calc(var(--mascot-size) * 1.136);
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mascot[data-interactive] { cursor: pointer; }
+.svg { inline-size: 100%; block-size: 100%; display: block; overflow: visible; }
+
+.rig {
+  transform-origin: 110px 200px;
+  transform: translateX(calc(var(--mx) * 6px)) rotate(calc(var(--mx) * 3.5deg));
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+  animation: mascot-float 3.4s ease-in-out infinite alternate;
+}
+.head {
+  transform-origin: 110px 86px;
+  transform: translate(calc(var(--mx) * 5px), calc(var(--my) * 4px)) rotate(calc(var(--mx) * 5deg));
+  transition: transform 180ms ease-out;
+}
+.eye { animation: mascot-blink 5.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.eyeSpark { transition: transform 180ms ease-out; transform: translate(calc(var(--mx) * 3px), calc(var(--my) * 2.5px)); }
+.aura { opacity: .75; animation: mascot-aura 4s ease-in-out infinite alternate; }
+.coreLight { animation: mascot-core 1.8s ease-in-out infinite alternate; }
+.chestGem { filter: drop-shadow(0 0 6px var(--knoux-9)); }
+
+/* --- effect visibility per mood --------------------------------------- */
+.eyesHappy, .eyesAngry, .eyesSleep, .sparkles, .bolts, .zzz, .trail { opacity: 0; transition: opacity 180ms ease; }
+.mascot[data-mood='happy'] .eyesOpen,
+.mascot[data-mood='excited'] .eyesOpen { opacity: 0; }
+.mascot[data-mood='happy'] .eyesHappy { opacity: 1; }
+.mascot[data-mood='happy'] .sparkles,
+.mascot[data-mood='excited'] .sparkles { opacity: 1; animation: mascot-sparkle 1.1s ease-in-out infinite alternate; }
+.mascot[data-mood='excited'] .eyesOpen { opacity: 1; }
+.mascot[data-mood='excited'] .eye { fill: var(--knoux-9); animation: none; }
+.mascot[data-mood='angry'] .eyesOpen { opacity: 0; }
+.mascot[data-mood='angry'] .eyesAngry { opacity: 1; }
+.mascot[data-mood='angry'] .bolts { opacity: 1; animation: mascot-bolt 0.5s steps(2) infinite; }
+.mascot[data-mood='angry'] .aura { opacity: 1; }
+.mascot[data-mood='angry'] .rig { animation: mascot-shake 0.18s linear infinite; }
+.mascot[data-mood='sleep'] .eyesOpen { opacity: 0; }
+.mascot[data-mood='sleep'] .eyesSleep { opacity: 1; }
+.mascot[data-mood='sleep'] .zzz { opacity: 1; animation: mascot-zzz 2.6s ease-in-out infinite; }
+.mascot[data-mood='sleep'] .rig { animation: mascot-breathe 4s ease-in-out infinite alternate; }
+.mascot[data-mood='focus'] .eye { transform: scaleY(.72); }
+.mascot[data-mood='focus'] .coreLight { fill: var(--knoux-9); animation-duration: .9s; }
+.mascot[data-mood='focus'] .aura { opacity: .95; }
+.mascot[data-mood='fly'] .trail { opacity: 1; }
+.mascot[data-mood='fly'] .rig { animation: mascot-fly 1.6s ease-in-out infinite alternate; }
+.mascot[data-mood='fly'] .head { transform: rotate(-6deg); }
+.mascot[data-burst] .rig { animation: mascot-hop 700ms cubic-bezier(.2,.8,.2,1) both; }
+.mascot[data-burst] .sparkles { opacity: 1; animation: mascot-sparkle 320ms ease-in-out infinite alternate; }
+.mascot[data-mood='angry'] .briefcase { transform: rotate(-2deg); }
+
+@keyframes mascot-float {
+  from { transform: translate(calc(var(--mx) * 6px), 0) rotate(calc(var(--mx) * 3.5deg)); }
+  to { transform: translate(calc(var(--mx) * 6px), -7px) rotate(calc(var(--mx) * 3.5deg)); }
+}
+@keyframes mascot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.12); }
+}
+@keyframes mascot-aura { from { opacity: .5; } to { opacity: .95; } }
+@keyframes mascot-core { from { opacity: .55; } to { opacity: 1; } }
+@keyframes mascot-sparkle { from { opacity: .45; transform: scale(.9); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes mascot-bolt { 0% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes mascot-shake { 0% { transform: translateX(-1.5px); } 50% { transform: translateX(1.5px); } 100% { transform: translateX(-1.5px); } }
+@keyframes mascot-breathe { from { transform: translateY(0) scale(1); } to { transform: translateY(2px) scale(.985); } }
+@keyframes mascot-zzz { 0% { transform: translate(0, 6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(8px, -8px); opacity: 0; } }
+@keyframes mascot-fly {
+  from { transform: translate(calc(var(--mx) * 6px), 0) rotate(-4deg); }
+  to { transform: translate(calc(var(--mx) * 6px), -9px) rotate(4deg); }
+}
+@keyframes mascot-hop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-16px) scale(1.04); }
+  65% { transform: translateY(0) scale(.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot, .mascot * { animation: none !important; transition: none !important; }
+  .rig, .head, .eyeSpark { transform: none !important; }
+  .mascot[data-mood='happy'] .eyesOpen,
+  .mascot[data-mood='angry'] .eyesOpen,
+  .mascot[data-mood='sleep'] .eyesOpen { opacity: 0; }
+  .mascot[data-mood='happy'] .eyesHappy,
+  .mascot[data-mood='angry'] .eyesAngry,
+  .mascot[data-mood='sleep'] .eyesSleep,
+  .mascot[data-mood='fly'] .trail { opacity: 1; }
+  .mascot[data-mood='excited'] .sparkles { opacity: 1; }
+}

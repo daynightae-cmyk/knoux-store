@@ -212,6 +212,12 @@ export type PreviewState = {
   viewport: PreviewViewport;
   refreshKey: number;
   consoleState: 'idle' | 'listening' | 'unavailable';
+  /** A runtime URL is only a connection candidate. Readiness is set exclusively
+      by the loaded preview document and is invalidated by every navigation. */
+  readiness: 'idle' | 'loading' | 'ready' | 'error';
+  readyUrl: string | null;
+  readyRoute: string | null;
+  readyAt: string | null;
 };
 
 // ---------------------------------------------------------------------------

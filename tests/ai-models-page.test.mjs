@@ -6,15 +6,19 @@
  * that generosity:
  *
  *   1. a model a build may choose and a model the catalogue merely names are
- *      different facts, and the table says which is which before anybody is
+ *      different facts, and every card says which is which before anybody is
  *      refused by trying;
  *   2. a provider that answered "no" is a refusal with a reason, never an
  *      empty catalogue that sends the operator to the wrong place.
  *
  * And one transport detail must not leak into the reading: a catalogue served
- * from the cache is still a live catalogue. Saying "0 live providers" because
- * the answer came from the cache would be true about the transport and false
- * about the provider.
+ * from the cache is still a live catalogue. The header reports live providers
+ * (LIVE and CACHED_LIVE) and shows the cached subset as its own labelled chip
+ * instead of adding it a second time.
+ *
+ * R3 restructure: the page is a compact header (kicker, h1, stat chips, one
+ * amber action) over a paginated grid of model cards — the old scrolling table
+ * is gone. These contracts follow the cards.
  */
 
 import test from 'node:test';
@@ -27,29 +31,31 @@ const page = readFileSync(join(root, 'src/components/build/ai/AiModelsPage.tsx')
 const css = readFileSync(join(root, 'src/components/build/ai/model-discovery.module.css'), 'utf8');
 
 test('the page says which models a build may actually choose', () => {
-  // The rule is the one the pickers use, so the table and the picker can
+  // The rule is the one the pickers use, so the cards and the picker can
   // never disagree about what "buildable" means.
   assert.match(page, /const buildable = \(model: NormalizedModel\) =>/);
   assert.match(page, /model\.modalities\.text/);
   assert.match(page, /model\.lifecycle !== "deprecated"/);
   assert.match(page, /model\.catalog\?\.buildEligible !== false/);
-  // The table carries it, and the stylesheet distinguishes the two answers.
-  assert.match(page, /"Buildable"/);
-  assert.match(page, /data-buildable=\{buildable\(model\)\}/);
-  assert.match(css, /\.buildable\[data-buildable='true'\]/);
-  assert.match(css, /\.buildable\[data-buildable='false'\]/);
+  // Every card carries it, and the stylesheet distinguishes the two answers.
+  assert.match(page, /data-buildable=\{isBuildable\}/);
+  assert.match(page, /not buildable/);
+  assert.match(css, /\.card\[data-buildable='false'\]/);
 });
 
-test('the heading counts the buildable models, not only the published ones', () => {
+test('the header counts the buildable models, not only the published ones', () => {
   assert.match(page, /const buildableCount = models\.filter\(buildable\)\.length/);
-  assert.match(page, /buildable`\}/);
+  assert.match(page, /\{buildableCount\.toLocaleString\(\)\}<\/b> buildable/);
 });
 
-test('the heading does not count the cached providers twice', () => {
+test('the header does not count the cached providers twice', () => {
   // A cached catalogue is a live catalogue, so it is already inside the live
-  // count. Adding it again reads as four providers where there are two.
-  assert.match(page, /\(\$\{cachedProviders\} from cache\)/);
-  assert.doesNotMatch(page, /· \$\{cachedProviders\} cached/);
+  // count. The cached subset is shown as its own chip, never added again.
+  assert.match(page, /const liveProviders = data\.filter\(\(entry\) => \(entry\.source === "LIVE" \|\| entry\.source === "CACHED_LIVE"\) && entry\.models\.length\)\.length;/);
+  assert.match(page, /const cachedProviders = data\.filter\(\(entry\) => entry\.source === "CACHED_LIVE" && entry\.models\.length\)\.length;/);
+  assert.match(page, /\{cachedProviders\}<\/b> cached/);
+  assert.match(page, /\{liveProviders\}<\/b> live/);
+  assert.doesNotMatch(page, /liveProviders \+ cachedProviders/);
 });
 
 test('a cached live catalogue is still a live catalogue', () => {
@@ -68,7 +74,7 @@ test('a refusal is published as a refusal', () => {
 });
 
 test('the page never fabricates a model, a price or a capability', () => {
-  // The table renders what the API returned. Nothing here invents a row.
+  // The cards render what the API returned. Nothing here invents a row.
   assert.doesNotMatch(page, /Math\.random/);
   // The host is compared as a whole token, not as a substring: a longer host
   // cannot pass for the placeholder one, and a URL check that only looks for
@@ -77,4 +83,15 @@ test('the page never fabricates a model, a price or a capability', () => {
   assert.equal(hosts.has('placeholder.com'), false);
   // The discovery timestamp is rendered only when it parses.
   assert.match(page, /Number\.isFinite\(Date\.parse\(model\.discoveredAt\)\)/);
+});
+
+test('the restructured page keeps one amber action and pages its cards', () => {
+  // Owner rule: amber is selective — one primary action per screen.
+  const amberActions = page.match(/data-primary-cta/g) ?? [];
+  assert.equal(amberActions.length, 1);
+  // Capacity is measured from the real grid box, never a hard-coded count.
+  assert.match(page, /function useGridCapacity/);
+  assert.match(page, /new ResizeObserver\(compute\)/);
+  // Long catalogues are paged, never scrolled inside the fixed frame.
+  assert.match(page, /const windowed = filtered\.slice\(/);
 });

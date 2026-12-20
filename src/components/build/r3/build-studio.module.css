@@ -148,6 +148,59 @@
 .lightHead[data-indeterminate] { animation: r3-indeterminate 2.4s ease-in-out infinite alternate; }
 @keyframes r3-indeterminate { from { transform: translate3d(-60%, 0, 0); opacity: .6; } to { transform: translate3d(900%, 0, 0); opacity: 1; } }
 .bead { position: absolute; inset-block-start: 6px; inset-inline-start: calc(8% + var(--bead-index) * 7%); width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: r3-bead 700ms ease-in forwards; }
+
+/* --- Lumen Flow Engine: optical glass conduit --------------------------- */
+.lumenGlass {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--knoux-8) 24%, transparent), transparent 34%, transparent 66%, color-mix(in srgb, var(--knoux-7) 32%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--knoux-7) 18%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--knoux-7) 18%, transparent));
+  mix-blend-mode: screen;
+  opacity: .85;
+}
+.lumenCore {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline: 8px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--knoux-7) 55%, transparent) 30%, color-mix(in srgb, var(--knoux-9) 45%, transparent) 70%, transparent);
+  opacity: .35;
+  filter: blur(1px);
+}
+.tube[data-active] .lumenCore { opacity: .8; animation: lumen-flow 2.2s linear infinite alternate; }
+.tube[data-ignited] .lumenCore { background: linear-gradient(90deg, transparent, var(--knoux-9), transparent); opacity: 1; }
+.lumenIgnition {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid var(--knoux-9);
+  box-shadow: 0 0 18px var(--knoux-9), inset 0 0 12px color-mix(in srgb, var(--knoux-9) 70%, transparent);
+  animation: lumen-ignite 900ms ease-out 1 both;
+}
+@keyframes lumen-flow { from { transform: translateX(-28%); } to { transform: translateX(28%); } }
+@keyframes lumen-ignite { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: .35; } }
+.timelineNode strong[data-ready] { color: var(--knoux-9); }
+
+/* The actual preview is revealed only after its document reports ready. */
+.previewSurface { transition: opacity 240ms ease, filter 240ms ease; }
+.previewBody[data-has-runtime]:not([data-preview-ready]) .previewSurface { opacity: .12; filter: saturate(.35); }
+.previewBody[data-preview-ready] { border-color: color-mix(in srgb, var(--knoux-9) 65%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--knoux-9) 45%, transparent), 0 0 26px color-mix(in srgb, var(--knoux-7) 45%, transparent); animation: preview-ignite 760ms ease-out 1; }
+.previewWaiting { position: absolute; inset-block-end: 10px; inset-inline: 0; display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; font-size: 12px; color: var(--text-2); }
+@keyframes preview-ignite {
+  0% { box-shadow: 0 0 0 1px transparent, 0 0 0 transparent; }
+  45% { box-shadow: 0 0 0 1px var(--knoux-9), 0 0 34px color-mix(in srgb, var(--knoux-9) 70%, transparent); }
+  100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--knoux-9) 45%, transparent), 0 0 26px color-mix(in srgb, var(--knoux-7) 45%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tube[data-active] .lumenCore { animation: none; }
+  .lumenIgnition { animation: none; opacity: .5; }
+  .previewBody[data-preview-ready] { animation: none; }
+}
 @keyframes r3-bead { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(0, 46px, 0); opacity: 0; } }
 .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; min-height: 0; }
 .timelineNode { display: grid; align-content: start; gap: 3px; padding: 8px; border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-0) 58%, transparent); }
@@ -195,4 +248,40 @@
   .timelineNode { padding: 5px; }
   .timelineNode span { display: none; }
   .fileGrid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
+/* --- Lumen Conduit: optical glass path from generation to preview ------- */
+.studio { position: relative; }
+.conduitLayer { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.conduitSvg { width: 100%; height: 100%; display: block; }
+.conduitGlass { stroke: url(#lumen-conduit-glass); stroke-width: 12; stroke-linecap: round; opacity: .5; }
+.conduitCore {
+  stroke: url(#lumen-conduit-energy);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 0.36;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.conduitLayer[data-active] .conduitCore { opacity: .9; animation: lumen-core-flow 1.5s linear infinite; filter: drop-shadow(0 0 6px var(--knoux-7)); }
+.conduitLayer[data-ignited] .conduitCore { opacity: 1; stroke: var(--knoux-9); animation: none; }
+.conduitBranch { stroke: color-mix(in srgb, var(--knoux-8) 42%, transparent); stroke-width: 1.2; stroke-dasharray: 0.08 0.3; opacity: 0; transition: opacity 300ms ease; }
+.conduitLayer[data-active] .conduitBranch { opacity: .75; animation: lumen-core-flow 2.1s linear infinite; }
+.conduitLayer[data-ignited] .conduitBranch { opacity: 1; stroke: var(--knoux-9); }
+.conduitEntrance { fill: var(--knoux-1); stroke: color-mix(in srgb, var(--knoux-8) 55%, transparent); stroke-width: 1.5; }
+.conduitLayer[data-active] .conduitEntrance { stroke: var(--knoux-9); filter: drop-shadow(0 0 8px var(--knoux-9)); }
+.conduitEntrancePulse { fill: none; stroke: var(--knoux-9); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.conduitLayer[data-ignited] .conduitEntrancePulse { animation: lumen-entrance 760ms ease-out 1 both; }
+.conduitPacket { fill: var(--knoux-8); opacity: 0; filter: drop-shadow(0 0 6px var(--knoux-7)); transition: opacity 240ms ease; }
+.conduitLayer[data-active] .conduitPacket { opacity: .95; }
+/* On real readiness the travelling packets are consumed by the preview:
+   they merge into the frame as the ignition pulse runs the path. */
+.conduitLayer[data-ignited] .conduitPacket,
+.conduitLayer[data-failed] .conduitPacket { opacity: 0; }
+.conduitLayer[data-failed] .conduitCore { opacity: .18; animation: none; }
+.conduitIgnitionPulse { fill: var(--knoux-9); filter: drop-shadow(0 0 10px var(--knoux-9)); }
+@keyframes lumen-core-flow { to { stroke-dashoffset: -0.5; } }
+@keyframes lumen-entrance { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5); } }
+@media (prefers-reduced-motion: reduce) {
+  .conduitLayer { display: none; }
 }

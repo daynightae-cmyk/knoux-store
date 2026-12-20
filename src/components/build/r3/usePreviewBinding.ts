@@ -30,6 +30,8 @@ export type BindingEventType =
   | 'file.written'
   | 'build.finished'
   | 'runtime.url'
+  | 'preview.ready'
+  | 'preview.error'
   | 'error';
 
 export type BindingEvent = {
@@ -48,6 +50,10 @@ export type PreviewBinding = {
   phase: BindingPhase;
   stage: string;
   runtimeUrl: string | null;
+  /** The actual candidate and its iframe-document readiness, never inferred from
+      generation completion or from the mere presence of a runtime URL. */
+  previewTarget: string | null;
+  previewReady: boolean;
   events: readonly BindingEvent[];
   writtenFiles: readonly WrittenFile[];
   plannedFiles: readonly { path: string }[];
@@ -68,11 +74,14 @@ export function usePreviewBinding(): PreviewBinding {
   const engineering = state.engineering;
   const execution = engineering.execution ?? null;
   const plan = engineering.plan;
-  const error = engineering.error ?? execution?.error ?? state.error ?? null;
+  const previewError = state.preview.readiness === 'error' ? 'The preview iframe reported a document loading error.' : null;
+  const error = engineering.error ?? execution?.error ?? state.error ?? previewError;
 
   const planned = useMemo(() => plan?.generatedProject?.files.map((f) => ({ path: f.path })) ?? [], [plan]);
   const written = useMemo<WrittenFile[]>(() => (execution?.source.files ?? []).map((f) => ({ ...f, status: 'written' })), [execution]);
   const runtimeUrl = execution?.preview?.url ?? state.runtime.url;
+  const previewTarget = plan?.generatedProject ? 'generated-artifact' : runtimeUrl;
+  const previewReady = state.preview.readiness === 'ready' && state.preview.readyUrl === previewTarget;
 
   const events = useMemo<BindingEvent[]>(() => {
     const list: BindingEvent[] = [];
@@ -82,15 +91,17 @@ export function usePreviewBinding(): PreviewBinding {
     for (const file of written) list.push({ id: `file.written:${file.path}`, type: 'file.written', at: execution?.updatedAt ?? null, path: file.path, bytes: file.bytes, sha: file.sha256, source: 'execution.source.files (GeneratedFileReceipt)' });
     if (execution?.compiled.build) list.push({ id: 'build.finished', type: 'build.finished', at: execution.updatedAt, source: 'execution.compiled.build (BuildReceipt)' });
     if (runtimeUrl) list.push({ id: 'runtime.url', type: 'runtime.url', at: execution?.updatedAt ?? null, source: execution?.preview?.url ? 'execution.preview.url' : 'runtime.url' });
-    if (error) list.push({ id: 'error', type: 'error', at: execution?.updatedAt ?? null, source: error === state.error ? 'state.error' : 'engineering/execution.error' });
+    if (previewReady) list.push({ id: 'preview.ready', type: 'preview.ready', at: state.preview.readyAt, source: 'PreviewSurface iframe.onLoad / preview/readiness' });
+    if (state.preview.readiness === 'error' && previewTarget) list.push({ id: 'preview.error', type: 'preview.error', at: execution?.updatedAt ?? null, source: 'PreviewSurface iframe.onError / preview/readiness' });
+    if (error) list.push({ id: 'error', type: 'error', at: execution?.updatedAt ?? null, source: error === state.error ? 'state.error' : error === previewError ? 'preview.readiness' : 'engineering/execution.error' });
     return list;
-  }, [plan, planned, written, execution, runtimeUrl, error, state.error]);
+  }, [plan, planned, written, execution, runtimeUrl, previewReady, previewTarget, error, state.error, state.preview.readyAt, state.preview.readiness, previewError]);
 
   const phase: BindingPhase = error ? 'error'
     : PLANNING_STAGES.has(engineering.stage) ? 'planning'
     : engineering.stage === 'EXECUTING' || (written.length > 0 && !execution?.compiled.build) ? 'writing'
-    : execution?.compiled.build?.status === 'passed' && !runtimeUrl ? 'building'
-    : runtimeUrl || execution?.state === 'ready' ? 'ready'
+    : previewReady ? 'ready'
+    : previewTarget || plan || execution?.state === 'ready' ? 'building'
     : 'idle';
 
   /* A real file.written arrival is the only thing that refreshes the iframe
@@ -107,6 +118,8 @@ export function usePreviewBinding(): PreviewBinding {
     phase,
     stage: engineering.stage,
     runtimeUrl,
+    previewTarget,
+    previewReady,
     events,
     writtenFiles: written,
     plannedFiles: planned,

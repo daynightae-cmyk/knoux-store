@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
 import styles from './build-dashboard.module.css';
 
 export type DashboardTemplate = {
@@ -61,18 +62,53 @@ function Icon({ name }: IconProps) { return <svg viewBox="0 0 24 24" aria-hidden
 function KnouxMark({ className }: { className?: string }) {
   return <svg className={className} viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} aria-hidden="true"><defs><linearGradient id="knoux-hub-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--text-1)" /><stop offset="0.5" stopColor="var(--text-2)" /><stop offset="1" stopColor="var(--brand)" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#knoux-hub-mark)" />)}</svg>;
 }
-function relativeTime(iso: string): string {
+function relativeTime(iso: string, ar: boolean): string {
   const then = Date.parse(iso);
-  if (!Number.isFinite(then)) return 'TIME UNKNOWN';
+  if (!Number.isFinite(then)) return ar ? 'الوقت غير معروف' : 'TIME UNKNOWN';
   const seconds = Math.max(0, Math.round((Date.now() - then) / 1000));
-  if (seconds < 60) return `${seconds}s ago`;
+  const unit = (value: number, suffix: string) => ar ? `منذ ${value}${suffix}` : `${value}${suffix} ago`;
+  if (seconds < 60) return unit(seconds, ar ? ' ث' : 's');
   const minutes = Math.round(seconds / 60);
-  if (minutes < 60) return `${minutes}m ago`;
+  if (minutes < 60) return unit(minutes, ar ? ' د' : 'm');
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  return `${Math.round(hours / 24)}d ago`;
+  if (hours < 24) return unit(hours, ar ? ' س' : 'h');
+  return unit(Math.round(hours / 24), ar ? ' ي' : 'd');
 }
 function factIsReadable(value: string) { return !/UNREAD|UNKNOWN|WITHHELD|UNAVAILABLE|UNCONFIGURED|NOT |NO |PENDING/i.test(value); }
+
+/** Display-only Arabic labels for the measured English state tokens. The raw
+ *  value still drives readability and every state decision. */
+const FACT_AR: Record<string, string> = {
+  'PROJECT UNAVAILABLE': 'المشروع غير متاح',
+  'PROJECT NOT READ': 'المشروع غير مقروء',
+  'VERIFICATION NOT RUN': 'لم يُشغَّل التحقق',
+  UNCONFIGURED: 'غير مُهيّأ',
+  UNAVAILABLE: 'غير متاح',
+  UNKNOWN: 'غير معروف',
+  'NO RUNTIME REPORTED': 'لا تشغيل مُبلَّغ',
+  'NOT RUN': 'لم يُشغَّل',
+  'NO PROPOSAL YET': 'لا مقترح بعد',
+  CONNECTED: 'متصل',
+  'NOT CONNECTED': 'غير متصل',
+  'NOT READ': 'غير مقروء',
+  UNREAD: 'غير مقروء',
+  RUNNING: 'يعمل',
+  LOCAL: 'محلي',
+  PRODUCTION: 'إنتاج',
+  AVAILABLE: 'متاح',
+  CONFIGURED: 'مُهيّأ',
+  BLOCKED: 'محجوب',
+  UNMEASURED: 'غير مقيس',
+  'FRAMEWORK TARGET': 'هدف الإطار',
+  'PROPOSAL READY': 'المقترح جاهز',
+  'HISTORY NOT READ': 'السجل غير مقروء',
+};
+const STAGE_AR: Record<string, string> = {
+  create: 'أنشئ مشروعًا',
+  develop: 'طوّر وحسّن',
+  verify: 'اختبر وتحقق',
+  ship: 'ابنِ وانشر',
+};
 
 export type BuildDashboardProps = {
   templates: readonly DashboardTemplate[];
@@ -100,24 +136,15 @@ const MAX_INTEGRATION_TILES = 5;
 
 /**
  * VISUAL_R3 C1: this grid never clips, never scrolls and never overlaps the
- * panel below it. The budget is *measured geometrically* — a scroll-height
- * comparison cannot see the problem because these containers overflow visibly
- * on purpose — so instead the hook compares the real bottom edge of the last
- * rendered child against the real bottom edge of the container and drops one
- * item at a time until everything genuinely fits. The surrounding copy then
- * reports the true number shown, so nothing is concealed.
+ * panel below it. The budget is measured geometrically: the hook compares the
+ * real bottom edge of the last rendered child against the real bottom edge of
+ * the container and drops one item at a time until everything genuinely fits.
+ * The surrounding copy then reports the true number shown.
  */
 function useFitBudget(ref: RefObject<HTMLElement | null>, max: number, content?: unknown) {
-  /* The budget is keyed by the contract it was computed for. When the limit or
-     the measured content changes, the reset to the maximum is derived during
-     render instead of being written back from an effect, so no cascading
-     render is scheduled. */
   const [fit, setFit] = useState(() => ({ max, content, budget: max }));
-  const current = fit.max === max && Object.is(fit.content, content)
-    ? fit
-    : { max, content, budget: max };
+  const current = fit.max === max && Object.is(fit.content, content) ? fit : { max, content, budget: max };
   const budget = current.budget;
-  // Any change of the container box restarts the search from the maximum.
   useEffect(() => {
     const node = ref.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
@@ -125,17 +152,6 @@ function useFitBudget(ref: RefObject<HTMLElement | null>, max: number, content?:
     observer.observe(node);
     return () => observer.disconnect();
   }, [ref, max, content]);
-  /* A longer list does not resize a frame the grid already sized, so the
-     container observer alone never re-opens a search that converged on an
-     earlier, shorter list. The measured content is therefore part of the
-     contract: every change restarts the budget from the maximum, which the
-     render-time derivation above guarantees. */
-  // Re-measures after every budget change; converges because the budget only
-  // ever decreases. `[ref, budget, content, max]` is the dependency set the
-  // linter asks for: the effect reads `ref.current`, the current `budget` and
-  // the current content, and each `setFit({ max, content, budget: budget - 1 })`
-  // re-runs it until the last child fits. A geometry change from any other
-  // source re-enters this loop through the container ResizeObserver above.
   useEffect(() => {
     const node = ref.current;
     if (!node || budget <= 1) return;
@@ -149,6 +165,13 @@ function useFitBudget(ref: RefObject<HTMLElement | null>, max: number, content?:
 }
 
 export function BuildDashboard({ templates, journey, platforms, platformsNote, targets, activity, facts, intents, projects, assistant, onOpenLauncher, onOpenProject, onQuickIntent, disabled }: Readonly<BuildDashboardProps>) {
+  const language = useSiteLanguage();
+  const ar = language === 'ar';
+  const copy = (en: string, arabic: string) => (ar ? arabic : en);
+  const dir = ar ? 'rtl' : 'ltr';
+  const arrow = ar ? '←' : '→';
+  const factText = (value: string) => (ar ? FACT_AR[value] ?? value : value);
+
   const compactAssistant = true; // VISUAL_R3 §1.3: the Assistant is a drawer; a launcher stays in the rail at every width.
   const [assistantOpen, setAssistantOpen] = useState(false);
   const assistantLauncherRef = useRef<HTMLButtonElement>(null);
@@ -176,8 +199,6 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
       'button:not(:disabled), textarea:not(:disabled), input:not(:disabled), select:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])',
     ));
     const onKey = (event: KeyboardEvent) => {
-      // Nested body portals (for example the anchored model selector) own their
-      // Escape/Tab handling while focus is outside this drawer.
       if (!dialog.contains(document.activeElement)) return;
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -207,14 +228,10 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
       else launcher?.focus();
     };
   }, [assistantOpen, portalReady]);
+
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<ProjectFilter>('all');
   const [page, setPage] = useState(1);
-  /**
-   * VISUAL_R3 C1 on narrow frames: three panels cannot sit side by side inside
-   * a fixed frame, so they move behind a real tablist (aria-selected, roving
-   * focus). Nothing is deleted; the panels stay in the DOM and stay labelled.
-   */
   const [bottomTab, setBottomTab] = useState(0);
   const [railTab, setRailTab] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
@@ -223,9 +240,6 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
   const activityPanelRef = useRef<HTMLElement>(null);
   const libraryTiles = useFitBudget(libraryRef, MAX_LIBRARY_TILES, templates.length);
   const integrationTiles = useFitBudget(integrationRef, MAX_INTEGRATION_TILES, platforms.length);
-  // The rail's fr rows are a hard frame: if more than five recorded events
-  // cannot fit without crossing the panel's bottom edge, the same measured
-  // budget drops the overflow and the header reports how many are shown.
   const activityBudget = useFitBudget(activityPanelRef, 5, activity.length);
   const visibleActivity = activity.slice(0, activityBudget);
   const filteredProjects = useMemo(() => {
@@ -236,8 +250,6 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
       return !needle || `${project.name} ${project.path}`.toLocaleLowerCase().includes(needle);
     });
   }, [filter, projects, query]);
-  // The project list is measured against the rows the filter actually produced,
-  // so the budget re-opens when the query, the filter or the count changes.
   const pageSize = useFitBudget(listRef, MAX_PAGE_SIZE, `${filter}:${query}:${filteredProjects.length}`);
   const pageCount = Math.max(1, Math.ceil(filteredProjects.length / pageSize));
   const safePage = Math.min(page, pageCount);
@@ -247,74 +259,123 @@ export function BuildDashboard({ templates, journey, platforms, platformsNote, t
   const readablePercent = Math.round((readableFacts / factValues.length) * 100);
   const currentCount = projects.filter((project) => project.current).length;
   const chooseFilter = (next: ProjectFilter) => { setFilter(next); setPage(1); };
+  const platformStatus = (status: string) => (ar ? FACT_AR[status] ?? status : status);
 
-  return <div className={styles.dash} dir="ltr" data-region="project-hub">
+  return <div className={styles.dash} dir={dir} data-region="project-hub">
     <div className={styles.main} data-region="hub-main">
       <section className={`${styles.panel} ${styles.hubHero}`} data-region="hub-hero" aria-labelledby="project-hub-title">
-        <div className={styles.hubHeroCopy}><KnouxMark className={styles.hubHeroMark} /><div><h1 id="project-hub-title">Project Hub</h1><p>Manage real projects, inspect their measured state and continue in Build Studio.</p></div></div>
-        <span className={styles.hubHeroSignature}>Build. Verify. Ship.</span>
+        <div className={styles.hubHeroCopy}>
+          <span className={styles.hubHeroOrb}><KnouxMark className={styles.hubHeroMark} /></span>
+          <div>
+            <h1 id="project-hub-title">{copy('Project Hub', 'مركز المشاريع')}</h1>
+            <p>{copy('Manage real projects, inspect their measured state and continue in Build Studio.', 'أدِر مشاريعك الحقيقية، افحص حالتها المقيسة، وأكمل العمل في استوديو البناء.')}</p>
+          </div>
+        </div>
+        <span className={styles.hubHeroSignature}>{copy('Build. Verify. Ship.', 'ابنِ. تحقّق. أطلِق.')}</span>
       </section>
 
-      <section className={styles.metricGrid} aria-label="Workspace summary">
-        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="folder" /></span><div><small>Known Projects</small><strong>{projects.length}</strong><span>{currentCount} current · {projects.length - currentCount} session</span></div></article>
-        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="box" /></span><div><small>Current Project</small><strong>{currentCount}</strong><span title={facts.project}>{facts.project}</span></div></article>
-        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="pulse" /></span><div><small>Runtime</small><strong className={styles.metricFact}>{facts.runtime}</strong><span>{facts.environment}</span></div></article>
-        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="clock" /></span><div><small>Recent Activity</small><strong className={styles.metricFact}>{activity[0] ? relativeTime(activity[0].at) : 'NONE'}</strong><span>{activity.length} recorded events</span></div></article>
+      <section className={styles.metricGrid} aria-label={copy('Workspace summary', 'ملخص مساحة العمل')}>
+        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="folder" /></span><div><small>{copy('Known Projects', 'المشاريع المعروفة')}</small><strong>{projects.length}</strong><span>{copy(`${currentCount} current · ${projects.length - currentCount} session`, `${currentCount} حالي · ${projects.length - currentCount} جلسة`)}</span></div></article>
+        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="box" /></span><div><small>{copy('Current Project', 'المشروع الحالي')}</small><strong>{currentCount}</strong><span title={facts.project}>{factText(facts.project)}</span></div></article>
+        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="pulse" /></span><div><small>{copy('Runtime', 'التشغيل')}</small><strong className={styles.metricFact}>{factText(facts.runtime)}</strong><span>{factText(facts.environment)}</span></div></article>
+        <article className={styles.metric}><span className={styles.metricIcon}><Icon name="clock" /></span><div><small>{copy('Recent Activity', 'آخر نشاط')}</small><strong className={styles.metricFact}>{activity[0] ? relativeTime(activity[0].at, ar) : copy('NONE', 'لا يوجد')}</strong><span>{copy(`${activity.length} recorded events`, `${activity.length} حدثًا مسجلًا`)}</span></div></article>
       </section>
 
       <section className={`${styles.panel} ${styles.hubQuick}`} data-region="hub-quick" aria-labelledby="hub-quick-title">
-        <div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="spark" /></span><h2 id="hub-quick-title">Quick Actions</h2></div><Link className={styles.moreLink} href="/build/apps">View all actions →</Link></div>
+        <div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="spark" /></span><h2 id="hub-quick-title">{copy('Quick Actions', 'إجراءات سريعة')}</h2></div><Link className={styles.moreLink} href="/build/apps">{copy(`View all actions ${arrow}`, `كل الإجراءات ${arrow}`)}</Link></div>
         <div className={styles.quickRow}>
-          <button type="button" className={`${styles.quick} ${styles.quickPrimary}`} data-primary-cta onClick={onOpenLauncher} disabled={disabled}><span className={styles.quickIcon}><Icon name="create" /></span><span className={styles.quickText}>Create New Project<small>Project launcher</small></span></button>
-          <button type="button" className={styles.quick} onClick={onOpenLauncher} disabled={disabled}><span className={styles.quickIcon}><Icon name="github" /></span><span className={styles.quickText}>Import from GitHub<small>Existing project flow</small></span></button>
-          <Link className={styles.quick} href="/build/market/catalog"><span className={styles.quickIcon}><Icon name="grid" /></span><span className={styles.quickText}>Browse Templates<small>{templates.length} first-party</small></span></Link>
-          <Link className={styles.quick} href="/build/market"><span className={styles.quickIcon}><Icon name="box" /></span><span className={styles.quickText}>Open Marketplace<small>Registry and agents</small></span></Link>
+          <button type="button" className={`${styles.quick} ${styles.quickPrimary}`} data-primary-cta onClick={onOpenLauncher} disabled={disabled}><span className={styles.quickIcon}><Icon name="create" /></span><span className={styles.quickText}>{copy('Create New Project', 'مشروع جديد')}<small>{copy('Project launcher', 'مشغّل المشاريع')}</small></span></button>
+          <button type="button" className={styles.quick} onClick={onOpenLauncher} disabled={disabled}><span className={styles.quickIcon}><Icon name="github" /></span><span className={styles.quickText}>{copy('Import from GitHub', 'استيراد من GitHub')}<small>{copy('Existing project flow', 'مسار مشروع قائم')}</small></span></button>
+          <Link className={styles.quick} href="/build/market/catalog"><span className={styles.quickIcon}><Icon name="grid" /></span><span className={styles.quickText}>{copy('Browse Templates', 'تصفّح القوالب')}<small>{copy(`${templates.length} first-party`, `${templates.length} من الطرف الأول`)}</small></span></Link>
+          <Link className={styles.quick} href="/build/market"><span className={styles.quickIcon}><Icon name="box" /></span><span className={styles.quickText}>{copy('Open Marketplace', 'افتح السوق')}<small>{copy('Registry and agents', 'السجل والوكلاء')}</small></span></Link>
         </div>
       </section>
 
       <section className={`${styles.panel} ${styles.projectsPanel}`} data-region="hub-projects" aria-labelledby="my-projects-title">
-        <div className={styles.projectsHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="folder" /></span><h2 id="my-projects-title">My Projects</h2></div><label className={styles.projectSearch}><span className="visually-hidden">Search known projects</span><Icon name="search" /><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder="Search projects…" /></label><div className={styles.projectFilters} role="group" aria-label="Project filters"><button type="button" aria-pressed={filter === 'all'} onClick={() => chooseFilter('all')}>All ({projects.length})</button><button type="button" aria-pressed={filter === 'current'} onClick={() => chooseFilter('current')}>Current ({currentCount})</button><button type="button" aria-pressed={filter === 'session'} onClick={() => chooseFilter('session')}>Session ({projects.length - currentCount})</button></div></div>
+        <div className={styles.projectsHead}>
+          <div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="folder" /></span><h2 id="my-projects-title">{copy('My Projects', 'مشاريعي')}</h2></div>
+          <label className={styles.projectSearch}><span className="visually-hidden">{copy('Search known projects', 'ابحث في المشاريع المعروفة')}</span><Icon name="search" /><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={copy('Search projects…', 'ابحث في المشاريع…')} /></label>
+          <div className={styles.projectFilters} role="group" aria-label={copy('Project filters', 'مرشحات المشاريع')}>
+            <button type="button" aria-pressed={filter === 'all'} onClick={() => chooseFilter('all')}>{copy(`All (${projects.length})`, `الكل (${projects.length})`)}</button>
+            <button type="button" aria-pressed={filter === 'current'} onClick={() => chooseFilter('current')}>{copy(`Current (${currentCount})`, `الحالي (${currentCount})`)}</button>
+            <button type="button" aria-pressed={filter === 'session'} onClick={() => chooseFilter('session')}>{copy(`Session (${projects.length - currentCount})`, `الجلسة (${projects.length - currentCount})`)}</button>
+          </div>
+        </div>
         <div className={styles.projectList} ref={listRef}>
           {visibleProjects.map((project) => <article className={styles.projectRow} key={`${project.path || 'native'}-${project.name}`}>
             <span className={styles.projectGlyph}><Icon name="box" /></span>
-            <span className={styles.projectIdentity}><strong dir="auto">{project.name}</strong><small dir="auto">{project.path || 'Current adapter checkout'}</small></span>
-            <span className={styles.projectState} data-current={project.current || undefined}>{project.current ? 'CURRENT' : 'SESSION'}</span>
-            <span className={styles.projectBranch}><Icon name="branch" />{project.current ? facts.branch : 'NOT READ'}</span>
-            <button type="button" className={styles.projectOpen} onClick={() => onOpenProject(project.current ? null : project.path)}>Open <span aria-hidden="true">→</span></button>
+            <span className={styles.projectIdentity}><strong dir="auto">{project.name}</strong><small dir="auto">{project.path || copy('Current adapter checkout', 'نسخة المحوّل الحالية')}</small></span>
+            <span className={styles.projectState} data-current={project.current || undefined}>{project.current ? copy('CURRENT', 'حالي') : copy('SESSION', 'جلسة')}</span>
+            <span className={styles.projectBranch}><Icon name="branch" />{project.current ? facts.branch : copy('NOT READ', 'غير مقروء')}</span>
+            <button type="button" className={styles.projectOpen} onClick={() => onOpenProject(project.current ? null : project.path)}>{copy('Open', 'افتح')} <span aria-hidden="true">{arrow}</span></button>
           </article>)}
-          {!visibleProjects.length ? <div className={styles.hubEmpty}><KnouxMark className={styles.hubEmptyMark} /><strong>{projects.length ? 'No projects match this view' : 'No readable projects yet'}</strong><p>{projects.length ? 'Clear the search or choose another real project filter.' : 'Create or import a project. Reference projects are never inserted into this list.'}</p>{projects.length ? <button type="button" onClick={() => { setQuery(''); chooseFilter('all'); }}>Clear filters</button> : <button type="button" onClick={onOpenLauncher} disabled={disabled}>Create or import</button>}</div> : null}
+          {!visibleProjects.length ? <div className={styles.hubEmpty}><KnouxMark className={styles.hubEmptyMark} /><strong>{projects.length ? copy('No projects match this view', 'لا مشاريع تطابق هذا العرض') : copy('No readable projects yet', 'لا مشاريع مقروءة بعد')}</strong><p>{projects.length ? copy('Clear the search or choose another real project filter.', 'امسح البحث أو اختر مرشحًا حقيقيًا آخر.') : copy('Create or import a project. Reference projects are never inserted into this list.', 'أنشئ مشروعًا أو استورده. مشاريع المرجع لا تُدرج أبدًا في هذه القائمة.')}</p>{projects.length ? <button type="button" onClick={() => { setQuery(''); chooseFilter('all'); }}>{copy('Clear filters', 'مسح المرشحات')}</button> : <button type="button" onClick={onOpenLauncher} disabled={disabled}>{copy('Create or import', 'أنشئ أو استورد')}</button>}</div> : null}
         </div>
-        <div className={styles.projectFooter}><span>Showing {visibleProjects.length} of {filteredProjects.length} matching projects</span>{pageCount > 1 ? <nav aria-label="Project pages"><button type="button" disabled={safePage === 1} onClick={() => setPage((value) => Math.max(1, value - 1))} aria-label="Previous project page">←</button>{Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button type="button" key={number} aria-current={safePage === number ? 'page' : undefined} onClick={() => setPage(number)}>{number}</button>)}<button type="button" disabled={safePage === pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))} aria-label="Next project page">→</button></nav> : <span>{facts.branch}</span>}</div>
+        <div className={styles.projectFooter}><span>{copy(`Showing ${visibleProjects.length} of ${filteredProjects.length} matching projects`, `عرض ${visibleProjects.length} من ${filteredProjects.length} مشروعًا مطابقًا`)}</span>{pageCount > 1 ? <nav aria-label={copy('Project pages', 'صفحات المشاريع')}><button type="button" disabled={safePage === 1} onClick={() => setPage((value) => Math.max(1, value - 1))} aria-label={copy('Previous project page', 'صفحة المشاريع السابقة')}>←</button>{Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button type="button" key={number} aria-current={safePage === number ? 'page' : undefined} onClick={() => setPage(number)}>{number}</button>)}<button type="button" disabled={safePage === pageCount} onClick={() => setPage((value) => Math.min(pageCount, value + 1))} aria-label={copy('Next project page', 'صفحة المشاريع التالية')}>→</button></nav> : <span className={styles.projectFooterBranch}><Icon name="branch" />{facts.branch}</span>}</div>
       </section>
 
       <div className={styles.hubBottom} data-region="hub-bottom">
-        <div className={styles.hubTabs} role="tablist" aria-label="Registry panels">
-          {['Templates', 'Plugins', 'Deployment'].map((label, index) => <button key={label} type="button" role="tab" aria-selected={bottomTab === index} onClick={() => setBottomTab(index)}>{label}</button>)}
+        <div className={styles.hubTabs} role="tablist" aria-label={copy('Registry panels', 'لوحات السجل')}>
+          {[copy('Templates', 'القوالب'), copy('Plugins', 'الإضافات'), copy('Deployment', 'النشر')].map((label, index) => <button key={label} type="button" role="tab" aria-selected={bottomTab === index} onClick={() => setBottomTab(index)}>{label}</button>)}
         </div>
-        <section className={`${styles.panel} ${styles.hubLibrary}`} data-hub-active={bottomTab === 0 || undefined} aria-labelledby="hub-templates-title"><div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="layers" /></span><div><h2 id="hub-templates-title">Templates Library</h2><span className={styles.panelSub}>First-party registry</span></div></div><Link className={styles.moreLink} href="/build/market/catalog">View all →</Link></div>{templates.length ? <div className={styles.libraryGrid} ref={libraryRef}>{templates.slice(0, libraryTiles).map((template) => <Link key={template.slug} className={styles.libraryItem} href={`/build/market/templates/${template.slug}`}><span className={styles.libraryArt}>{template.art ? <Image src={template.art} alt="" width={240} height={135} sizes="140px" /> : <Icon name="layers" />}</span><strong>{template.name}</strong><small>{template.category}</small></Link>)}</div> : <p className={styles.emptyNote}>The registry returned no templates for this render.</p>}</section>
-        <section className={`${styles.panel} ${styles.hubIntegrations}`} data-hub-active={bottomTab === 1 || undefined} aria-labelledby="hub-integrations-title"><div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="plug" /></span><div><h2 id="hub-integrations-title">Plugins &amp; Integrations</h2><span className={styles.panelSub}>Measured connection state</span></div></div><Link className={styles.moreLink} href="/build/settings">View all →</Link></div>{platforms.length ? <div className={styles.integrationGrid} ref={integrationRef}>{platforms.slice(0, integrationTiles).map((platform) => <Link key={platform.id} href="/build/settings" className={styles.integrationItem} title={`${platform.label}: ${platform.status} · ${platform.detail}`}><span>{platform.label.slice(0, 2).toUpperCase()}</span><strong>{platform.label}</strong><small data-tone={platform.tone}>{platform.status}</small></Link>)}</div> : <p className={styles.emptyNote}>No integration inventory is readable on this deployment.</p>}{platformsNote ? <p className={styles.noteClamp} title={platformsNote}>{platformsNote}</p> : null}</section>
-        <section className={`${styles.panel} ${styles.hubDeployment}`} data-hub-active={bottomTab === 2 || undefined} aria-labelledby="hub-deployment-title"><div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="ship" /></span><div><h2 id="hub-deployment-title">Deployment Status</h2><span className={styles.panelSub}>Adapter-backed facts</span></div></div><Link className={styles.moreLink} href="/build/deployments">View all →</Link></div><div className={styles.deploymentFace}><span className={styles.deploymentMark}><Icon name={factIsReadable(facts.deployment) ? 'verify' : 'pulse'} /></span><div><strong>{facts.deployment}</strong><span>Deployment adapter</span></div></div><dl className={styles.deploymentFacts}><div><dt>Verification</dt><dd>{facts.verification}</dd></div><div><dt>Head</dt><dd>{facts.head}</dd></div></dl><div className={styles.targetMini}>{targets.map((target) => <span key={target.id} title={target.note} data-tone={target.tone}>{target.label} · {target.status}</span>)}</div></section>
+        <section className={`${styles.panel} ${styles.hubLibrary}`} data-hub-active={bottomTab === 0 || undefined} aria-labelledby="hub-templates-title">
+          <div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="layers" /></span><div><h2 id="hub-templates-title">{copy('Templates Library', 'مكتبة القوالب')}</h2><span className={styles.panelSub}>{copy('First-party registry', 'سجل الطرف الأول')}</span></div></div><Link className={styles.moreLink} href="/build/market/catalog">{copy(`View all ${arrow}`, `عرض الكل ${arrow}`)}</Link></div>
+          {templates.length ? <div className={styles.libraryGrid} ref={libraryRef}>{templates.slice(0, libraryTiles).map((template) => <Link key={template.slug} className={styles.libraryItem} href={`/build/market/templates/${template.slug}`} title={`${template.name} · ${template.category}`}><span className={styles.libraryArt}>{template.art ? <Image src={template.art} alt="" width={240} height={240} sizes="72px" /> : <Icon name="layers" />}</span><span className={styles.libraryCopy}><strong dir="auto">{template.name}</strong></span></Link>)}</div> : <p className={styles.emptyNote}>{copy('The registry returned no templates for this render.', 'لم يُعِد السجل أي قوالب لهذا العرض.')}</p>}
+        </section>
+        <section className={`${styles.panel} ${styles.hubIntegrations}`} data-hub-active={bottomTab === 1 || undefined} aria-labelledby="hub-integrations-title" title={platformsNote || undefined}>
+          <div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="plug" /></span><div><h2 id="hub-integrations-title">{copy('Plugins & Integrations', 'الإضافات والتكاملات')}</h2><span className={styles.panelSub}>{copy('Measured connection state', 'حالة الاتصال المقيسة')}</span></div></div><Link className={styles.moreLink} href="/build/settings">{copy(`View all ${arrow}`, `عرض الكل ${arrow}`)}</Link></div>
+          {platforms.length ? <div className={styles.integrationGrid} ref={integrationRef}>{platforms.slice(0, integrationTiles).map((platform) => <Link key={platform.id} href="/build/settings" className={styles.integrationItem} title={`${platform.label}: ${platform.status} · ${platform.detail}`}><span className={styles.integrationMark} aria-hidden="true">{platform.label.slice(0, 2).toUpperCase()}</span><strong dir="auto">{platform.label}</strong><small data-tone={platform.tone}>{platformStatus(platform.status)}</small></Link>)}</div> : <p className={styles.emptyNote}>{copy('No integration inventory is readable on this deployment.', 'لا جرد تكاملات مقروء على هذا النشر.')}</p>}
+        </section>
+        <section className={`${styles.panel} ${styles.hubDeployment}`} data-hub-active={bottomTab === 2 || undefined} aria-labelledby="hub-deployment-title">
+          <div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="ship" /></span><div><h2 id="hub-deployment-title">{copy('Deployment Status', 'حالة النشر')}</h2><span className={styles.panelSub}>{copy('Adapter-backed facts', 'حقائق من المحوّل')}</span></div></div><Link className={styles.moreLink} href="/build/deployments">{copy(`View all ${arrow}`, `عرض الكل ${arrow}`)}</Link></div>
+          <div className={styles.deploymentFace}><span className={styles.deploymentMark}><Icon name={factIsReadable(facts.deployment) ? 'verify' : 'pulse'} /></span><div><strong>{factText(facts.deployment)}</strong><span>{copy('Deployment adapter', 'محوّل النشر')}</span></div></div>
+          <dl className={styles.deploymentFacts}><div><dt>{copy('Verification', 'التحقق')}</dt><dd>{factText(facts.verification)}</dd></div><div><dt>{copy('Head', 'آخر التزام')}</dt><dd>{facts.head}</dd></div></dl>
+          <div className={styles.targetMini}>{targets.map((target) => <span key={target.id} title={target.note} data-tone={target.tone}><strong>{target.label}</strong><small>{platformStatus(target.status)}</small></span>)}</div>
+        </section>
       </div>
     </div>
 
     <aside className={styles.rail} data-region="hub-rail">
-      <div className={styles.railTabs} role="tablist" aria-label="Rail panels">
-        {['Overview', 'Activity', 'Assistant'].map((label, index) => <button key={label} type="button" role="tab" aria-selected={railTab === index} onClick={() => setRailTab(index)}>{label}</button>)}
+      <div className={styles.railTabs} role="tablist" aria-label={copy('Rail panels', 'لوحات الشريط الجانبي')}>
+        {[copy('Overview', 'نظرة عامة'), copy('Activity', 'النشاط'), copy('Assistant', 'المساعد')].map((label, index) => <button key={label} type="button" role="tab" aria-selected={railTab === index} onClick={() => setRailTab(index)}>{label}</button>)}
       </div>
-      <section className={`${styles.panel} ${styles.overviewPanel}`} data-rail-active={railTab === 0 || undefined} aria-labelledby="project-overview-title"><div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="pulse" /></span><h2 id="project-overview-title">Project Overview</h2></div><span className={styles.moreLink}>CURRENT READ</span></div><div className={styles.overviewBody}><div className={styles.factRing} style={{ '--facts-read': `${readablePercent}%` } as CSSProperties}><div><strong>{readablePercent}%</strong><span>FACTS READ</span></div></div><dl className={styles.overviewFacts}><div><dt>Project</dt><dd>{facts.project}</dd></div><div><dt>Runtime</dt><dd>{facts.runtime}</dd></div><div><dt>Verification</dt><dd>{facts.verification}</dd></div><div><dt>Deployment</dt><dd>{facts.deployment}</dd></div></dl></div><p className={styles.overviewNote}>{readableFacts} of {factValues.length} workspace facts are readable. This is not a project-health or success score.</p><ol className={styles.journeyCompact} aria-label="Build journey">{journey.map((stage) => <li key={stage.id} data-state={stage.state}><span><Icon name={stage.id === 'create' ? 'create' : stage.id === 'develop' ? 'develop' : stage.id === 'verify' ? 'verify' : 'ship'} /></span><div><strong>{stage.label}</strong><small>{stage.detail}</small></div></li>)}</ol></section>
+      <section className={`${styles.panel} ${styles.overviewPanel}`} data-rail-active={railTab === 0 || undefined} aria-labelledby="project-overview-title">
+        <div className={styles.panelHead}><div className={styles.panelTitle}><span className={styles.panelIcon}><Icon name="pulse" /></span><h2 id="project-overview-title">{copy('Project Overview', 'نظرة عامة على المشروع')}</h2></div><span className={styles.moreLink}>{copy('CURRENT READ', 'قراءة حالية')}</span></div>
+        <div className={styles.overviewBody}>
+          <div className={styles.factRing} style={{ '--facts-read': `${readablePercent}%` } as CSSProperties}><div><strong>{readablePercent}%</strong><span>{copy('FACTS READ', 'حقائق مقروءة')}</span></div></div>
+          <dl className={styles.overviewFacts}>
+            <div><dt>{copy('Project', 'المشروع')}</dt><dd dir="auto">{factText(facts.project)}</dd></div>
+            <div><dt>{copy('Runtime', 'التشغيل')}</dt><dd>{factText(facts.runtime)}</dd></div>
+            <div><dt>{copy('Verification', 'التحقق')}</dt><dd>{factText(facts.verification)}</dd></div>
+            <div><dt>{copy('Deployment', 'النشر')}</dt><dd>{factText(facts.deployment)}</dd></div>
+          </dl>
+        </div>
+        <p className={styles.overviewNote}>{copy(`${readableFacts} of ${factValues.length} workspace facts are readable. This is not a project-health or success score.`, `${readableFacts} من ${factValues.length} حقائق لمساحة العمل مقروءة. هذه ليست درجة صحة أو نجاح للمشروع.`)}</p>
+        <ol className={styles.journeyCompact} aria-label={copy('Build journey', 'رحلة البناء')}>
+          {journey.map((stage) => <li key={stage.id} data-state={stage.state}><span><Icon name={stage.id === 'create' ? 'create' : stage.id === 'develop' ? 'develop' : stage.id === 'verify' ? 'verify' : 'ship'} /></span><div><strong>{ar ? STAGE_AR[stage.id] ?? stage.label : stage.label}</strong><small>{factText(stage.detail)}</small></div></li>)}
+        </ol>
+      </section>
 
-      <section ref={activityPanelRef} className={styles.panel} data-rail-active={railTab === 1 || undefined} aria-labelledby="dash-activity"><div className={styles.railPanelTitle}><h2 id="dash-activity"><Icon name="clock" /> Recent Activity</h2><span className={styles.moreLink}>{visibleActivity.length < activity.length ? `${visibleActivity.length} OF ${activity.length} EVENTS` : `${activity.length} EVENTS`}</span></div>{activity.length ? <ul className={styles.activityList}>{visibleActivity.map((entry) => <li key={entry.id} className={styles.activityItem}><span className={styles.activityDot}><Icon name="pulse" /></span><span className={styles.activityBody}><span className={styles.activityMessage}>{entry.message}</span><span className={styles.activityTime}>{relativeTime(entry.at)}</span></span></li>)}</ul> : <p className={styles.emptyNote}>No activity has been recorded in this session. Events appear only after a real workspace read, route or request.</p>}</section>
+      <section ref={activityPanelRef} className={styles.panel} data-rail-active={railTab === 1 || undefined} aria-labelledby="dash-activity">
+        <div className={styles.railPanelTitle}><h2 id="dash-activity"><Icon name="clock" /> {copy('Recent Activity', 'آخر نشاط')}</h2><span className={styles.moreLink}>{visibleActivity.length < activity.length ? copy(`${visibleActivity.length} OF ${activity.length} EVENTS`, `${visibleActivity.length} من ${activity.length} أحداث`) : copy(`${activity.length} EVENTS`, `${activity.length} أحداث`)}</span></div>
+        {activity.length ? <ul className={styles.activityList}>{visibleActivity.map((entry) => <li key={entry.id} className={styles.activityItem}><span className={styles.activityDot}><Icon name="pulse" /></span><span className={styles.activityBody}><span className={styles.activityMessage} dir="auto">{entry.message}</span><span className={styles.activityTime}>{relativeTime(entry.at, ar)}</span></span></li>)}</ul> : <p className={styles.emptyNote}>{copy('No activity has been recorded in this session. Events appear only after a real workspace read, route or request.', 'لم يُسجَّل نشاط في هذه الجلسة. تظهر الأحداث فقط بعد قراءة حقيقية لمساحة العمل أو مسار أو طلب.')}</p>}
+      </section>
 
-      {compactAssistant ? <section className={styles.panel} data-region="hub-assistant-launcher" data-rail-active={railTab === 2 || undefined}><button ref={assistantLauncherRef} type="button" className={styles.assistantLaunch} aria-controls={assistantOpen ? 'knoux-assistant-drawer' : undefined} aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}><Icon name="bot" /> KNOuX Assistant <span>↗</span></button></section> :
-        <section className={styles.panel} data-region="hub-assistant" data-rail-active={railTab === 2 || undefined}><div className={styles.assistant}><div className={styles.assistantTop}><span className={styles.assistantAvatar}><Icon name="bot" /></span><div><div className={styles.assistantName} id="dash-assistant">KNOuX Assistant</div><div className={styles.assistantHint}>Shared canonical planner</div></div></div><div className={styles.chips} role="group" aria-label="Suggested intents">{intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => onQuickIntent(intent.prompt)}>{intent.label}</button>)}</div>{assistant}</div></section>}
+      {compactAssistant ? <section className={styles.panel} data-region="hub-assistant-launcher" data-rail-active={railTab === 2 || undefined}>
+        <button ref={assistantLauncherRef} type="button" className={styles.assistantLaunch} aria-controls={assistantOpen ? 'knoux-assistant-drawer' : undefined} aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}>
+          <span className={styles.assistantOrb}><Icon name="bot" /></span>
+          <span className={styles.assistantLaunchText}><strong>KNOuX Assistant</strong><small>{copy('Shared canonical planner · from idea to a build plan', 'المخطط المشترك المعتمد · من الفكرة إلى خطة بناء')}</small></span>
+          <span className={styles.assistantLaunchCta}><span>{copy('Open assistant', 'افتح المساعد')}</span><span className={styles.assistantLaunchArrow} aria-hidden="true">{arrow}</span></span>
+        </button>
+      </section> : null}
       {compactAssistant && assistantOpen && portalReady ? createPortal(
-        <div ref={assistantDrawerRef} id="knoux-assistant-drawer" className={styles.assistantDrawer} role="dialog" aria-modal="true" aria-labelledby="knoux-assistant-dialog-title" tabIndex={-1}>
+        <div ref={assistantDrawerRef} id="knoux-assistant-drawer" className={styles.assistantDrawer} role="dialog" aria-modal="true" aria-labelledby="knoux-assistant-dialog-title" tabIndex={-1} dir={dir}>
           <div className={styles.assistantDrawerBody}>
             <div className={styles.assistantDrawerHead}>
               <strong id="knoux-assistant-dialog-title">KNOuX Assistant</strong>
-              <button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button>
+              <button type="button" onClick={() => setAssistantOpen(false)} aria-label={copy('Close assistant', 'إغلاق المساعد')}>×</button>
             </div>
-            <div className={styles.chips} role="group" aria-label="Suggested intents">
+            <div className={styles.chips} role="group" aria-label={copy('Suggested intents', 'نوايا مقترحة')}>
               {intents.map((intent) => <button key={intent.label} type="button" className={styles.chip} disabled={disabled} onClick={() => onQuickIntent(intent.prompt)}>{intent.label}</button>)}
             </div>
             {assistant}

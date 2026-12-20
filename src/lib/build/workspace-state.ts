@@ -229,7 +229,7 @@ export const initialBuildState: BuildWorkspaceState = {
   intent: null,
   runtime: { status: 'unavailable', pid: null, port: null, url: null, command: null, startedAt: null, blocker: null },
   terminal: { sessions: [], activeSessionId: null },
-  preview: { url: null, viewport: DEFAULT_PREVIEW_VIEWPORT, refreshKey: 0, consoleState: 'idle' },
+  preview: { url: null, viewport: DEFAULT_PREVIEW_VIEWPORT, refreshKey: 0, consoleState: 'idle', readiness: 'idle', readyUrl: null, readyRoute: null, readyAt: null },
   ai: {
     generationProfile: 'BALANCED',
     buildMode: 'PRO',
@@ -310,6 +310,7 @@ export type BuildAction =
   | { type: 'preview/url'; url: string | null }
   | { type: 'preview/viewport'; viewport: PreviewState['viewport'] }
   | { type: 'preview/refresh' }
+  | { type: 'preview/readiness'; readiness: PreviewState['readiness']; url: string; route: string; at?: string }
   | { type: 'preview/console'; consoleState: PreviewState['consoleState'] }
   | { type: 'runtime/resolved'; runtime: RuntimeProcess }
   | { type: 'marketplace/skill/select'; skillId: string; skillName: string; version: string }
@@ -354,7 +355,7 @@ function adoptInitialCheckout(state: BuildWorkspaceState): BuildWorkspaceState {
 
 export function buildReducer(state: BuildWorkspaceState, action: BuildAction): BuildWorkspaceState {
   switch (action.type) {
-    case 'engineering/begin': return { ...state, engineering: { ...initialBuildState.engineering, host: state.engineering.host, requestId: action.requestId, context: action.context, requested: action.requested ?? null, stage: 'RESOLVING' } };
+    case 'engineering/begin': return { ...state, engineering: { ...initialBuildState.engineering, host: state.engineering.host, requestId: action.requestId, context: action.context, requested: action.requested ?? null, stage: 'RESOLVING' }, preview: { ...state.preview, readiness: 'idle', readyUrl: null, readyRoute: null, readyAt: null } };
     case 'ai/profile': return { ...state, ai: { ...state.ai, generationProfile: action.profile } };
     case 'ai/build-mode': return isKnouxBuildMode(action.buildMode) ? { ...state, ai: { ...state.ai, buildMode: action.buildMode } } : state;
     case 'engineering/update': {
@@ -509,7 +510,7 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
         },
       };
     case 'route/select':
-      return { ...state, workspace: { ...state.workspace, selectedRoute: action.route } };
+      return { ...state, workspace: { ...state.workspace, selectedRoute: action.route }, preview: { ...state.preview, readiness: action.route ? 'loading' : 'idle', readyUrl: null, readyRoute: null, readyAt: null } };
     case 'stage/progress':
       return {
         ...state,
@@ -587,16 +588,18 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
       return { ...state, terminal: { ...state.terminal, activeSessionId: action.id } };
 
     case 'preview/url':
-      return { ...state, preview: { ...state.preview, url: action.url } };
+      return { ...state, preview: { ...state.preview, url: action.url, readiness: action.url ? 'loading' : 'idle', readyUrl: null, readyRoute: null, readyAt: null } };
     case 'preview/viewport':
       return { ...state, preview: { ...state.preview, viewport: action.viewport } };
     case 'preview/refresh':
-      return { ...state, preview: { ...state.preview, refreshKey: state.preview.refreshKey + 1 } };
+      return { ...state, preview: { ...state.preview, refreshKey: state.preview.refreshKey + 1, readiness: 'loading', readyUrl: null, readyRoute: null, readyAt: null } };
+    case 'preview/readiness':
+      return { ...state, preview: { ...state.preview, readiness: action.readiness, readyUrl: action.readiness === 'ready' ? action.url : null, readyRoute: action.readiness === 'ready' ? action.route : null, readyAt: action.readiness === 'ready' ? action.at ?? new Date().toISOString() : null } };
     case 'preview/console':
       return { ...state, preview: { ...state.preview, consoleState: action.consoleState } };
 
     case 'runtime/resolved':
-      return { ...state, runtime: action.runtime };
+      return { ...state, runtime: action.runtime, preview: action.runtime.url === state.runtime.url ? state.preview : { ...state.preview, readiness: action.runtime.url ? 'loading' : 'idle', readyUrl: null, readyRoute: null, readyAt: null } };
 
     case 'marketplace/skill/select': {
       return {

@@ -7,7 +7,9 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import type { EngineeringPlan } from '@/lib/build/engineering-plan';
 import { usePreviewBinding } from './usePreviewBinding';
-import { NeonTubeRail } from './NeonTubeRail';
+import { LumenFlow, LumenConduit } from './LumenFlow';
+import { LivingSigil } from '../dev/LivingSigil';
+import { KnouxMascot, type MascotMood } from '@/components/identity/KnouxMascot';
 import { PromptComposer } from './PromptComposer';
 import { GeneratedFiles } from './GeneratedFiles';
 import { PlanSystemMap } from '../generator/PlanSystemMap';
@@ -44,6 +46,14 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
   const t = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const binding = usePreviewBinding();
   const [panel, setPanel] = useState<StudioPanel>('source');
+  /* The Sentinel that keeps the empty preview company: its mood is the real
+     binding phase, never a timer. Calm when nothing is running, narrowed while
+     a plan/run is in flight, angry on a real error, smiling only when the
+     preview document reported ready. */
+  const emptyMood: MascotMood = binding.phase === 'error' ? 'angry'
+    : binding.phase === 'ready' ? 'happy'
+    : binding.phase === 'planning' || binding.phase === 'writing' || binding.phase === 'building' ? 'focus'
+    : 'idle';
 
   const route = state.workspace.selectedRoute ?? '/';
   const liveUrl = binding.runtimeUrl ? `${binding.runtimeUrl}${route}` : null;
@@ -69,6 +79,7 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
   ];
 
   return <div className={styles.studio} data-region="studio">
+    <LumenConduit binding={binding} />
     <section className={`${styles.previewPane} r3-panel r3-panel--primary`} data-region="project-preview" aria-label={t('Project Preview', 'معاينة المشروع')}>
       <header className={styles.previewHead}>
         <strong>{t('Project Preview', 'معاينة المشروع')}</strong>
@@ -82,11 +93,12 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
         </select>
         <button type="button" className={styles.headButton} onClick={() => dispatch({ type: 'preview/refresh' })}>{t('Refresh', 'تحديث')}</button>
       </header>
-      <div className={styles.previewBody} data-has-runtime={liveUrl ? '' : undefined}>
+      <div className={styles.previewBody} data-has-runtime={liveUrl ? '' : undefined} data-preview-ready={binding.previewReady ? '' : undefined}>
         {liveUrl ? <div className={styles.previewSurface}><PreviewSurface compactFit /></div> :
           <div className={styles.emptyFrame}>
             <div className={styles.emptyFrameGrid} aria-hidden="true" />
             <div className={styles.emptyFrameCopy}>
+              <KnouxMascot mood={emptyMood} size={68} interactive title={`KNOuX Sentinel · ${emptyMood}`} />
               <strong>{t('No runtime connected', 'لا يوجد تشغيل متصل')}</strong>
               <span>{t('A real runtime URL is required before an iframe can be created.', 'يلزم عنوان تشغيل حقيقي قبل إنشاء إطار معاينة.')}</span>
               <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } }))}>{t('Bind Runtime', 'ربط Runtime')}</button>
@@ -96,6 +108,13 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
               {!binding.plannedFiles.length ? <li>{t('No planned files yet', 'لا ملفات مخططة بعد')}</li> : null}
             </ul>
           </div>}
+        {/* The frame is mounted so its document can report readiness, but it is
+            only revealed after that real load event. Generation completion and
+            the mere presence of a runtime URL never light it. */}
+        {liveUrl && !binding.previewReady ? <div className={styles.previewWaiting} role="status">
+          <LivingSigil context="preview" state={binding.error ? 'error' : 'processing'} label={binding.error ? 'Preview document failed to load' : 'Waiting for the preview document to load'} />
+          <span>{binding.error ? t('Preview document failed · last healthy state kept', 'فشل تحميل مستند المعاينة · تم الاحتفاظ بآخر حالة سليمة') : t('Awaiting the real preview document…', 'بانتظار مستند المعاينة الحقيقي…')}</span>
+        </div> : null}
         {/* One gold scanline per real file.written arrival; keyed by the event count. */}
         {binding.scanlineKey > 0 ? <span key={binding.scanlineKey} className={styles.scanline} aria-hidden="true" /> : null}
         {binding.error ? <span className={styles.errorBadge} role="status">{t('ERROR · last healthy state kept', 'خطأ · تم الاحتفاظ بآخر حالة سليمة')}</span> : null}
@@ -123,6 +142,6 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
       <PromptComposer draft={draft} onDraft={onDraft} onSubmit={onSubmit} onCancel={onCancel} planning={planning} binding={binding} sourcePaths={sourcePaths} templates={templates} arabic={arabic} />
     </aside>
 
-    <div className={styles.railRow}><NeonTubeRail binding={binding} arabic={arabic} /></div>
+    <div className={styles.railRow}><LumenFlow binding={binding} arabic={arabic} /></div>
   </div>;
 }

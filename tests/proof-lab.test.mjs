@@ -133,9 +133,10 @@ test('Proof Lab is the fourteenth destination and its sub-routes stay active', (
   assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '14'/);
   assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '15'/);
   assert.match(shell, /export function isDestinationActive/);
-  assert.match(shell, /pathname\.startsWith\('\/build\/proof-lab\/'\)/);
-  assert.match(shell, /isDestinationActive\(pathname, item\.href\)/);
-  // The dashboard paints its own breadcrumb, so the shell's crumb is removed
-  // for this workspace rather than duplicating it.
-  assert.match(shell, /\{proofLab \? null : <div className="dev-crumb">/);
+  assert.match(shell, /href === '\/build\/proof-lab'\) return pathname\.startsWith\('\/build\/proof-lab\/'\)/);
+  // R3: the shared shell renders the navigation and marks the active item from
+  // the same registry predicate; there is no second legacy crumb to remove.
+  const r3 = read('src/components/build/r3/R3Shell.tsx');
+  assert.match(r3, /isDestinationActive\(pathname, item\.href\)/);
+  assert.doesNotMatch(r3, /dev-crumb/);
 });

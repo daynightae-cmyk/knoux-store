@@ -13,22 +13,22 @@
  */
 
 export const UNIVERSE_PALETTE = {
-  /** Matches `--bg`. The field never sits on anything lighter. */
-  void: '#0a0714',
-  panel: '#0a0714',
-  raised: '#171030',
+  /** Matches `--bg` (--knoux-1 #080611). The field never sits on anything lighter. */
+  void: '#080611',
+  panel: '#080611',
+  raised: '#0d0a1b',
   text: '#f4f0ff',
   platinum: '#f4f0ff',
-  silver: '#b9b0d6',
-  muted: '#b9b0d6',
+  silver: '#ceb3fa',
+  muted: '#ceb3fa',
   /** Matches `--dim`; the design-token test keeps this Canvas mirror aligned. */
-  dim: '#8a80ad',
-  graphite: '#171030',
-  line: '#1e1b27',
-  connector: '#8a80ad',
-  violet: '#b9b0d6',
-  violetSoft: '#b9b0d6',
-  violetDeep: '#8a80ad',
+  dim: '#9685bc',
+  graphite: '#0d0a1b',
+  line: '#1c1a24',
+  connector: '#9685bc',
+  violet: '#ceb3fa',
+  violetSoft: '#ceb3fa',
+  violetDeep: '#9685bc',
 } as const;
 
 export type UniverseNodePalette = keyof typeof UNIVERSE_PALETTE;

@@ -231,6 +231,13 @@ visual-audit/
 /qa/visual-parity/r3-pass5/
 /qa/visual-parity/r3-production/
 /qa/visual-parity/r3-verify/
+/qa/visual-parity/r3-audit-before/
+/qa/visual-parity/r3-audit-dest/
+/qa/visual-parity/r3-audit-models/
+/qa/visual-parity/r3-eng/
+/qa/visual-parity/r3-eng2/
+/qa/visual-parity/r3-splash/
+/qa/visual-parity/r3-live/
 /qa/visual-parity/r4-warm/
 /qa/visual-parity/warm-rhythm/
 /qa/visual-parity/warm-rhythm-prod/

@@ -5,8 +5,6 @@ import { useEffect, useState } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { DevEmpty, DevPanel } from './DevUI';
-import { BuildStage } from './BuildStage';
-import { KnouxLivingSignature } from './KnouxLivingSignature';
 import { EngineeringWorkspace } from './EngineeringWorkspace';
 import styles from './operational-v3.module.css';
 
@@ -46,21 +44,9 @@ export function EngineeringConsole({ area }: { area: string }) {
     return () => controller.abort();
   }, [request]);
   const host = context?.host;
+  /* The shared R3 header is the only page header: the old BuildStage banner
+     above the workspace stacked a second identity band on the same page. */
   return <div className="dev-route dev-engineering-console">
-    <BuildStage
-      variant="engineering"
-      className="dev-engineering-banner"
-      kicker="KNOUX / BUILD / ENGINEERING WORKSPACE"
-      title="Engineering Workspace"
-      lede="Build, test and deploy your AI-powered applications with KNOUX Store."
-      stamp={context ? `Last checked ${context.measuredAt}` : busy ? 'MEASURING HOST' : 'HOST UNMEASURED'}
-      decor={
-        <>
-          <KnouxLivingSignature variant="boot" state="held" className="dev-engineering-banner__signature" />
-          <p className="dev-engineering-banner__brand"><i aria-hidden="true" />KNOuX <span>STORE</span></p>
-        </>
-      }
-    >
     <EngineeringWorkspace
       area={active}
       context={context}
@@ -105,6 +91,5 @@ export function EngineeringConsole({ area }: { area: string }) {
     {active === 'permissions' ? <DevPanel title="Permission boundary"><dl className="dev-kv"><dt>Planning</dt><dd>Read-only proposal and provider generation</dd><dt>File / Git / shell / install / deployment</dt><dd>Trusted executor capability and explicit approval</dd><dt>Recovery deletion / reset / prune / force</dt><dd>No automatic actions; no destructive control exposed</dd><dt>Public deployment source</dt><dd>Never writable through a planning request</dd></dl>{state.permissions.decisions.map((decision) => <p key={decision.actionId}>{decision.at} · {decision.approved ? 'Approved' : 'Refused'} · {decision.reason}</p>)}</DevPanel> : null}
     {active === 'diagnostics' ? <DevPanel title="Measured diagnostics">{state.diagnostics.length ? state.diagnostics.map((item) => <p key={item.id}>{item.message}</p>) : <DevEmpty title="NOT RUN" body="No lint, typecheck or test diagnostics have been collected in this session." />}<Link href="/build/pipeline">Run available verification ↗</Link></DevPanel> : null}
     </EngineeringWorkspace>
-    </BuildStage>
   </div>;
 }

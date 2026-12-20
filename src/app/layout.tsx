@@ -7,6 +7,7 @@ import { CommandPalette } from '@/components/CommandPalette';
 import { DocumentCenter } from '@/components/documents/DocumentCenter';
 import { RevealObserver } from '@/components/blocks';
 import { SentinelGuideLauncher } from '@/components/identity/SentinelGuideLauncher';
+import { KnouxSplash } from '@/components/identity/KnouxSplash';
 import { sentinelRegistry } from '@/components/identity/sentinel-registry';
 import { SiteLanguageDocument } from '@/components/i18n/SiteLanguage';
 import { StoreStarfield } from '@/components/identity/StoreStarfield';
@@ -70,7 +71,22 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // governor promotes it once the frame rate has been measured.
     <html lang="ar" dir="rtl" className={arabic.variable} data-ambient="calm" suppressHydrationWarning>
       <body style={motionTokens() as React.CSSProperties}>
+        {/* Arms the Sentinel splash before the first paint, for the same reason
+            the Build arrival arms itself in build/layout.tsx: if the opening
+            waited for hydration the platform would paint, then get covered.
+            It arms only a fresh non-/build arrival (Build keeps its own KNOUX
+            arrival, so the two openings never stack), never a reduced-motion
+            host, and never twice in a tab. KnouxSplash stays display:none
+            without this attribute. */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{
+var path=window.location.pathname.replace(/\\/+$/,'');
+if(path==='/build'||path.indexOf('/build/')===0)return;
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(window.sessionStorage.getItem('knoux-site-splash'))return;
+document.documentElement.dataset.siteSplash='armed';
+}catch(e){}})();` }} />
         <StoreStarfieldProvider>
+        <KnouxSplash />
         <StoreStarfield />
         <AmbientDirector />
         <RevealObserver />

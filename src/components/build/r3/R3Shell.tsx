@@ -11,8 +11,12 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { EdgeSmoke } from './EdgeSmoke';
+import { LivingSigil } from '../dev/LivingSigil';
 import { BuildAtmosphere } from '../dev/BuildAtmosphere';
 import { BuildSound } from '../dev/BuildSound';
+import { BuildBootSequence } from '../dev/BuildBootSequence';
+import { BuildRouteTransition } from '../dev/BuildRouteTransition';
+import { SentinelCompanion } from './SentinelCompanion';
 import { cueAtmosphere } from '../dev/living-atmosphere';
 import { OPEN_EVENT } from '@/components/CommandPalette';
 
@@ -22,6 +26,10 @@ import { OPEN_EVENT } from '@/components/CommandPalette';
 const LivingMark = dynamic(() => import('../dev/BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const WorkspacePalette = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceCommandPalette));
 const WorkspaceActivity = dynamic(() => import('../dev/WorkspaceUtilities').then((mod) => mod.WorkspaceActivity));
+const ProjectLauncher = dynamic(() => import('../dev/ProjectLauncher').then((mod) => mod.ProjectLauncher));
+/* The engineering sky is WebGL: it mounts only on /build/engineering, exactly
+   as the legacy shell did, so every other route never pays for it. */
+const EngineeringSky = dynamic(() => import('../dev/EngineeringSky').then((mod) => mod.EngineeringSky), { ssr: false });
 
 type R3View = 'build' | 'preview' | 'code' | 'registry';
 
@@ -34,7 +42,7 @@ const VIEW_LABELS: Record<R3View, readonly [string, string]> = {
 
 /** Header facts are real reads. No value is invented for an unread field. */
 function Pill({ label, value, tone }: { label: string; value: string; tone?: 'ok' | 'dim' }) {
-  return <span className="r3-pill" data-tone={tone ?? 'default'}><span className="r3-pill__k">{label}</span><span className="r3-pill__v">{value}</span></span>;
+  return <span className="r3-pill" data-tone={tone ?? 'default'}><span className="r3-pill__k">{label}</span><span className="r3-pill__v" title={value}>{value}</span></span>;
 }
 
 /**
@@ -69,6 +77,8 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   };
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<'palette' | 'activity' | null>(null);
+  const [launcherOpen, setLauncherOpen] = useState(false);
+  const [bootNonce, setBootNonce] = useState(0);
   const sidebarRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLButtonElement | null>(null);
   // VISUAL_R3 mobile drawer: trap focus, close on Escape and return focus to the
@@ -99,8 +109,23 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
      render and no setState inside an effect: the transition is driven by the
      key change + CSS only. */
   const displayed = children;
-  const title = view === 'preview' || view === 'code' ? copy('Knoux Build Studio', 'استوديو بناء KNOuX') : copy('KNOuX Build OS', 'نظام KNOuX للبناء');
-  const subtitle = state.intent ? copy('Intent compiled', 'تمت ترجمة النية') : copy('Project workspace', 'مساحة عمل المشاريع');
+  /* One title contract, derived from the destination registry and the real
+     pathname. The header never invents a page name a route does not own. */
+  const hub = pathname === '/build';
+  const current = DEV_DESTINATIONS.find((item) => isDestinationActive(pathname, item.href));
+  const surfaceView: Record<R3View, readonly [string, string]> = {
+    build: ['Project Hub', 'مركز المشاريع'],
+    preview: ['Knoux Build Studio', 'استوديو بناء KNOuX'],
+    code: ['Code Workspace', 'مساحة الشفرة'],
+    registry: ['Registry', 'السجل'],
+  };
+  const title = hub ? copy(surfaceView[view][0], surfaceView[view][1]) : current ? copy(current.label, current.ar) : copy('KNOuX Build OS', 'نظام KNOuX للبناء');
+  const subtitle = hub
+    ? view === 'build'
+      ? copy('Getting Started · KNOuX Build OS', 'البداية · نظام KNOuX للبناء')
+      : copy(`${surfaceView[view][0]} · KNOuX Build OS`, `${surfaceView[view][1]} · نظام KNOuX للبناء`)
+    : current ? copy(current.ar, current.label) : state.intent ? copy('Intent compiled', 'تمت ترجمة النية') : copy('Project workspace', 'مساحة عمل المشاريع');
+  const surfaceLabel = current ? copy(current.label, current.ar) : copy('Workspace', 'مساحة العمل');
   const devServer = state.runtime.status === 'running';
   const notifications = state.activity.length;
 
@@ -110,7 +135,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   /* Owner R4 directive: a real activation gesture wakes the cosmic sky, exactly
      like the legacy shell (DevWorkspaceShell:169-173). cueAtmosphere coalesces
      wakes inside ACTIVATION_DURATION_MS, so repeated gestures never stack. */
-  const openLauncher = () => { cueAtmosphere('wake'); setNavOpen(false); window.dispatchEvent(new CustomEvent('knoux:r3-launcher', { detail: { open: true } })); };
+  const openLauncher = () => { cueAtmosphere('wake'); setNavOpen(false); setLauncherOpen(true); };
 
   return <div className="r3-shell" data-r3-view={view}>
     {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
@@ -122,16 +147,26 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
     <LivingMark />
     <EdgeSmoke />
+    <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
+    {/* Stays mounted on every route: it is the one pending-navigation
+        feedback, driven by real Build link intent and the committed pathname. */}
+    <BuildRouteTransition label={surfaceLabel} code={current?.code} />
+    {pathname === '/build/engineering' ? <EngineeringSky reducedMotion={state.preferences.motion === 'reduced'} /> : null}
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">
         <span className="r3-mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`}><defs><linearGradient id="r3-mark-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--text-1)" /><stop offset="1" stopColor="var(--brand)" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#r3-mark-grad)" />)}</svg></span>
-        <span className="r3-header__titles"><strong>{title}</strong><small>{subtitle}</small></span>
+        <span className="r3-header__titles"><h1 className="r3-header__title">{title}</h1><small>{subtitle}</small></span>
       </div>
 
-      {/* The ONE source of Build surface tabs in the visible DOM (0.2 #1). */}
-      <nav className="r3-views" aria-label={copy('Build surfaces', 'سطوح البناء')}>
-        {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-pressed={view === item} className={`r3-views__tab ${view === item ? 'is-active' : ''}`} onClick={() => setView(item)}>{copy(VIEW_LABELS[item][0], VIEW_LABELS[item][1])}</button>)}
-      </nav>
+      {/* The ONE source of Build surface tabs in the visible DOM (0.2 #1).
+          They describe the /build surfaces only; every other destination is
+          its own page and must not inherit a second tab row. The slot stays in
+          the grid so the header geometry is identical on every route. */}
+      <div className="r3-surface-slot">
+        {hub ? <nav className="r3-views" aria-label={copy('Build surfaces', 'سطوح البناء')}>
+          {(['build', 'preview', 'code', 'registry'] as const).map((item) => <button key={item} type="button" aria-pressed={view === item} className={`r3-views__tab ${view === item ? 'is-active' : ''}`} onClick={() => setView(item)}>{copy(VIEW_LABELS[item][0], VIEW_LABELS[item][1])}</button>)}
+        </nav> : null}
+      </div>
 
       <div className="r3-header__pills">
         <Pill label={copy('Project', 'المشروع')} value={state.project?.name ?? copy('UNREAD', 'غير مقروء')} tone={state.project ? 'ok' : 'dim'} />
@@ -148,6 +183,8 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <button type="button" className="r3-icon" aria-label={copy('Search', 'بحث')} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}><span aria-hidden="true">⌕</span></button>
         <button type="button" className="r3-icon" aria-label={notifications ? copy(`Notifications (${notifications})`, `الإشعارات (${notifications})`) : copy('Notifications', 'الإشعارات')} aria-expanded={noticeOpen} onClick={() => setNoticeOpen((v) => !v)}><span aria-hidden="true">♢</span>{notifications > 0 ? <b className="r3-badge" aria-hidden="true">{notifications}</b> : null}</button>
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
+        {/* OWNER DIRECTIVE (R9): persistent small system indicator. */}
+        <LivingSigil context="indicator" className="r3-indicator" />
         <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>{copy('Details', 'تفاصيل')}</summary>
@@ -171,7 +208,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     <div className="r3-body">
       {navOpen ? <button type="button" className="r3-backdrop" aria-label={copy('Close navigation', 'إغلاق التنقل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebarRef} id="r3-sidebar" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined} className={`r3-sidebar ${navOpen ? 'is-open' : ''}`} data-region="sidebar" aria-label={copy('Workspace navigation', 'تنقل مساحة العمل')}>
-        <div className="r3-sidebar__brand"><span className="r3-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
+        <div className="r3-sidebar__brand"><SentinelCompanion /><strong>KNOuX</strong><small>BUILD</small>{state.status === 'loading' ? <span className="r3-sidebar__loading" role="status">{copy('Measuring…', 'جارٍ القياس…')}</span> : null}</div>
         <button type="button" className="r3-sidebar__new" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
         <nav className="r3-sidebar__nav" aria-label={copy('Destinations', 'الوجهات')}>
           {DEV_DESTINATIONS.slice(0, 9).map((item, index) => <Link key={item.href} href={item.href} style={{ '--r3-index': index } as CSSProperties} className={`r3-nav-link ${isDestinationActive(pathname, item.href) ? 'is-active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span className="r3-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}
@@ -187,11 +224,16 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         </div>
       </aside>
       <main id="main-content" tabIndex={-1} className="r3-main" data-region="content">
-        <div className="r3-warp" data-warp="enter" key={view}>
+        <div className="r3-warp" data-warp="enter" key={`${pathname}:${view}`}>
           <span className="r3-warp__beam" aria-hidden="true" />
           {displayed}
         </div>
-        {state.status === 'loading' ? <div className="r3-skeleton" role="status" aria-label={copy('Loading workspace panels', 'جارٍ تحميل لوحات مساحة العمل')} data-region="loading-skeleton"><i /><i /><i /></div> : null}
+        {/* The old full-region skeleton overlay sat above the real workspace for
+            the whole fact fetch and made `/build#workspace` look empty. A small
+            Living Sigil reports the same real loading state without covering
+            the workspace, which renders its own honest per-field states too
+            (header pills UNREAD, sidebar «Measuring…»). */}
+        {state.status === 'loading' ? <div className="r3-main-loading" role="status"><LivingSigil context="compact" label={copy('Measuring workspace facts', 'جارٍ قياس حقائق مساحة العمل')} /><span>{copy('Measuring workspace facts…', 'جارٍ قياس حقائق مساحة العمل…')}</span></div> : null}
       </main>
     </div>
 
@@ -206,9 +248,12 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <BuildSound />
         <button type="button" onClick={() => setUtility('activity')}>{copy('Activity', 'النشاط')} · {notifications}</button>
         <button type="button" onClick={() => setUtility('palette')}>{copy('Commands', 'الأوامر')}</button>
+        {/* Legacy footer action preserved: replays the KNOUX arrival once. */}
+        <button type="button" onClick={() => setBootNonce((value) => value + 1)} aria-label={copy('Replay the KNOUX ARRIVAL', 'إعادة تشغيل الوصول')}>{copy('Arrival', 'الوصول')} <span aria-hidden="true">↺</span></button>
       </div>
     </footer>
     {utility === 'palette' ? <WorkspacePalette onClose={() => setUtility(null)} onLaunch={openLauncher} /> : null}
     {utility === 'activity' ? <WorkspaceActivity onClose={() => setUtility(null)} /> : null}
+    {launcherOpen ? <ProjectLauncher onClose={() => setLauncherOpen(false)} /> : null}
   </div>;
 }
