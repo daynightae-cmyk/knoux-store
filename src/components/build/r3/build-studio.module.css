@@ -40,11 +40,11 @@
   min-height: auto;
   background: transparent;
 }
-.previewSurface :global(.bo-pane__body) { min-height: 0; display: flex !important; flex-direction: column; padding: 0; overflow: visible !important; }
+.previewSurface :global(.bo-pane__body) { min-height: 0; display: flex !important; flex: 1; flex-direction: column; padding: 0; overflow: visible !important; }
 .previewSurface :global(.bo-pane__body) > * { flex: none; }
 .previewSurface :global(.bo-preview) { flex: 1 1 auto; }
-.previewSurface :global(.dev-preview-modes) { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
-.previewSurface :global(.dev-preview-modes button) { font-size: 12px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; }
+.previewSurface :global(.dev-preview-modes) { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; position: relative; z-index: 10; }
+.previewSurface :global(.dev-preview-modes button) { font-size: 12px; padding: 4px 7px; border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; transition: none; }
 .previewSurface :global(.dev-preview-modes button[aria-pressed='true']) { color: var(--bg-0); background: var(--warm-5); }
 /* Route and device selection are real controls in the R3 preview header; the legacy wrapped chip bars are hidden to protect the fixed frame. */
 .previewSurface :global(.bo-splitbar), .previewSurface :global(.dev-viewport-constellation) { display: none; }
@@ -59,9 +59,8 @@
 .previewSurface :global(.bo-chip), .previewSurface :global(.dev-actions button) { font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; }
 .previewSurface :global(.dev-preview-evidence), .previewSurface :global(.dev-preview-halo), .previewSurface :global(.dev-route-atlas), .previewSurface :global(.dev-reference-ghost) { display: none; }
 .previewSurface :global(.bo-preview) { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0; border: 0; background: transparent; overflow: visible !important; }
-.previewSurface :global(.bo-preview__stage) { overflow: visible !important; }
-.previewSurface :global(.bo-preview__stage) { min-height: 0; height: 100%; display: grid; place-items: center; padding: 0; }
-.previewSurface :global(.bo-preview__scaled) { display: block; }
+.previewSurface :global(.bo-preview__stage) { min-height: 0; height: 100%; display: grid; place-items: center; padding: 0; overflow: hidden; }
+.previewSurface :global(.bo-preview__scaled) { display: block; overflow: hidden; }
 .previewSurface :global(.bo-preview__frame) { border: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent), 0 0 30px color-mix(in srgb, var(--brand) 30%, transparent); overflow: hidden; }
 .previewSurface :global(.bo-preview__frame iframe) { width: 100% !important; height: 100% !important; display: block; }
 .previewSurface :global(section[class*='Section']) { display: none; }

@@ -76,7 +76,9 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   // queueMicrotask so the reset runs before the next render but without
   // calling setState directly in the effect body.
   useEffect(() => {
-    queueMicrotask(() => setUtility(null));
+    let active = true;
+    queueMicrotask(() => { if (active) setUtility(null); });
+    return () => { active = false; };
   }, [pathname]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

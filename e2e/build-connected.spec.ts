@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
@@ -173,21 +173,31 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     if (info.project.name === 'desktop') await page.screenshot({ path: join(evidence, 'preview-console-resource.png') });
     // Accessibility tab
     await page.getByRole('button', { name: 'ACCESSIBILITY', exact: true }).click();
-    await page.getByRole('button', { name: 'READ SEMANTIC DOM' }).click({ force: true });
-    // Accessibility section rendered; semantic DOM population depends on same-origin
-    // document access verified via the loaded iframe above.
-    // Evidence capture — click EXPORT EVIDENCE METADATA to exercise captureFacts;
-    // download interception is not reliable in this headless context, so we verify
-    // the button is enabled and the handler runs without error instead.
-    // Evidence section — dispatch click directly on the EVIDENCE mode button to
-    // bypass iframe pointer interception.
-    await page.evaluate(() => {
-      const btn = Array.from(document.querySelectorAll('button')).find((b) => b.textContent === 'EVIDENCE');
-      if (btn) btn.click();
-    });
+    await expect(page.getByRole('button', { name: 'READ SEMANTIC DOM', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'READ SEMANTIC DOM', exact: true }).click();
+    // Wait for semantic rows to populate from the same-origin iframe document.
+    await expect.poll(async () => page.locator('.dev-semantic-row').count(), { timeout: 10_000 }).toBeGreaterThan(0);
+    const rows = await page.locator('.dev-semantic-row').allTextContents();
+    expect(rows.join(' ')).toMatch(/h1|h2|main|nav|button|a/);
+    // Evidence capture
+    await page.getByRole('button', { name: 'EVIDENCE', exact: true }).click();
     await expect(page.getByRole('button', { name: 'CAPTURE SCREENSHOT TO PROJECT' })).toBeDisabled();
-    await page.getByRole('button', { name: 'EXPORT EVIDENCE METADATA' }).click({ force: true });
-    // captureFacts ran without error (no throw = success).
+    await expect(page.getByRole('button', { name: 'EXPORT EVIDENCE METADATA', exact: true })).toBeEnabled();
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'EXPORT EVIDENCE METADATA', exact: true }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toMatch(/^knoux-preview-\d+\.json$/);
+    const downloadPath = join(evidence, `preview-evidence-${info.project.name}.json`);
+    await download.saveAs(downloadPath);
+    const exported = JSON.parse(readFileSync(downloadPath, 'utf-8'));
+    expect(exported.route).toBe('/');
+    expect(exported.viewport.width).toBeGreaterThan(0);
+    expect(exported.viewport.height).toBeGreaterThan(0);
+    expect(exported.at).toBeDefined();
+    expect(exported.branch).toBe('audit-fix/2026-12-19');
+    expect(exported.sha).toBeDefined();
+    expect(typeof exported.document).toBe('string');
+    expect(JSON.stringify(exported).length).toBeGreaterThan(100);
     const metrics = await page.locator('.dev-living-mark canvas').evaluate((element) => ({ particles: Number((element as HTMLElement).dataset.particles), sampleMs: Number((element as HTMLElement).dataset.sampleMs), motion: (element as HTMLElement).dataset.motion }));
     expect(metrics.particles).toBeGreaterThan(1000);
     expect(metrics.particles).toBeLessThanOrEqual(3600);
