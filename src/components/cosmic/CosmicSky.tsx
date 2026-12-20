@@ -368,8 +368,16 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
         const order: ActivationPhase[] = ['prepare', 'gather', 'discharge', 'settle'];
         const last = stage!.dataset.cosmicPhase as ActivationPhase | undefined;
         const from = last && order.includes(last) ? order.indexOf(last) + 1 : order.indexOf(phase);
-        for (let i = from; i <= order.indexOf(phase); i++) stage!.dataset.cosmicPhase = order[i];
-      } else delete stage!.dataset.cosmicPhase;
+        for (let i = from; i <= order.indexOf(phase); i++) {
+          stage!.dataset.cosmicPhase = order[i];
+          const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+          if (shell) shell.dataset.cosmicPhase = order[i];
+        }
+      } else {
+        delete stage!.dataset.cosmicPhase;
+        const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+        if (shell) delete shell.dataset.cosmicPhase;
+      }
       const energy = phase ? Math.pow(1 - wakeElapsed / ACTIVATION_DURATION_MS, 1.5) : 0;
       const renderStarted = performance.now();
       ctx!.clearRect(0, 0, sky.width, sky.height);
