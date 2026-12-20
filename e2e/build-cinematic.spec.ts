@@ -177,6 +177,13 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
   const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { cwd: process.cwd(), env: { ...process.env, KNOUX_BUILD_ENVIRONMENT: 'local' }, stdio: 'ignore' });
   try {
     await expect.poll(async () => { try { return (await request.get(`${origin}/build`)).status(); } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
+    // This server uses a different origin (port) from the shared Playwright
+    // storage state. Establish the same English visitor preference before
+    // application code runs so this English-contract test is deterministic.
+    await page.addInitScript(() => {
+      localStorage.setItem('knoux.sentinel.language', 'en');
+      window.dispatchEvent(new Event('knoux:sentinel-preferences'));
+    });
     await page.goto(`${origin}/build`);
     // On /build (R3 shell), environment facts are in the footer, not the legacy sidebar.
     await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');

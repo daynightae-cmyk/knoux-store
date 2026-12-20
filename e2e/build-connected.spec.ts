@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 
 const evidence = join(process.cwd(), 'references/build-connected/qa');
 const routes = ['/build', '/build/apps', '/build/services', '/build/pipeline', '/build/deployments', '/build/docs', '/build/terminal', '/build/powershell', '/build/providers', '/build/settings'];
@@ -194,7 +194,11 @@ test('real local Preview studio observes DOM, console, resource failures, respon
     expect(exported.viewport.width).toBeGreaterThan(0);
     expect(exported.viewport.height).toBeGreaterThan(0);
     expect(exported.at).toBeDefined();
-    expect(exported.branch).toBe('audit-fix/2026-12-19');
+    // The local adapter reports Git's actual branch identity. Actions checks
+    // out pull requests detached, for which rev-parse correctly returns HEAD;
+    // a developer checkout reports its checked-out branch name instead.
+    const actualCheckoutBranch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
+    expect(exported.branch).toBe(actualCheckoutBranch);
     expect(exported.sha).toBeDefined();
     expect(typeof exported.document).toBe('string');
     expect(JSON.stringify(exported).length).toBeGreaterThan(100);

@@ -480,13 +480,16 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
         if (sky.pulses.length > 4) sky.pulses.shift();
       }
       if (cue !== 'wake') return;
+      const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+      // A wake is one bounded activation. Repeated user triggers during its
+      // active phase sequence are coalesced instead of restarting at prepare.
+      if (stage.dataset.cosmicEnergy === 'active' || shell?.dataset.cosmicEnergy === 'active') return;
       wakeStarted = performance.now(); sky.pendingWake = true;
       stage.dataset.cosmicEnergy = 'active'; stage.dataset.cosmicPhase = 'prepare';
       // BuildAtmosphere is a sibling (not a child) of .r3-shell on /build, so
       // canvas.parentElement is not the shell root. Decorate .r3-shell too so
       // the R3 shell's activation attribute is visible to consumers (tests,
       // CSS, etc.) that query the shell element directly.
-      const shell = document.querySelector('.r3-shell') as HTMLElement | null;
       if (shell) { shell.dataset.cosmicEnergy = 'active'; shell.dataset.cosmicPhase = 'prepare'; }
       window.clearTimeout(decay); decay = window.setTimeout(clearActivation, ACTIVATION_DURATION_MS);
     });
