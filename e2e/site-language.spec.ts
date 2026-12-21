@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
+// Exercise the shipped Arabic-first default: no stored language preference.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 /**
  * Public-site language switching.
  *
@@ -71,23 +74,31 @@ test.describe('site language switching', () => {
   test('the header exposes a picker with an accessible name', async ({ page }) => {
     const picker = page.locator(PICKER);
     await expect(picker).toBeVisible();
-    await expect(picker).toHaveAttribute('aria-label', 'Language');
+    // The accessible name is the *translated* 'Language', so in this
+    // Arabic-first context it is the Arabic label, not the English one. The
+    // claim under test is "it has a real accessible name", not its language.
+    await expect(picker).toHaveAttribute('aria-label', 'اللغة');
     // Exactly the three shipped languages, each labelled by its own endonym.
     await expect(picker.locator('option')).toHaveCount(3);
     await expect(picker.locator('option')).toHaveText(['English', 'العربية', 'اردو']);
   });
 
-  test('the document defaults to English and left-to-right', async ({ page }) => {
-    await expect(page.locator(PICKER)).toHaveValue('en');
-    await expectDocument(page, 'en');
+  // Arabic-first by design (VISUAL_R3 blueprint): the layout statically anchors
+  // lang="ar" dir="rtl" and the SSR snapshot reads 'ar', so a fresh context with
+  // no stored preference receives Arabic first. The old "defaults to English"
+  // assertion described the pre-integration contract.
+  test('the document defaults to Arabic and right-to-left', async ({ page }) => {
+    await expect(page.locator(PICKER)).toHaveValue('ar');
+    await expectDocument(page, 'ar');
   });
 
   test('the skip link is reachable and translated in the chosen language', async ({ page }) => {
     const skip = page.locator('a.skip-link');
-    await expect(skip).toHaveText('Skip to content');
-
-    await chooseLanguage(page, 'ar');
+    // The Arabic-first default ships the Arabic label first.
     await expect(skip).toHaveText('انتقل إلى المحتوى');
+
+    await chooseLanguage(page, 'en');
+    await expect(skip).toHaveText('Skip to content');
 
     await chooseLanguage(page, 'ur');
     await expect(skip).toHaveText('مواد پر جائیں');
@@ -151,14 +162,16 @@ test.describe('site language switching', () => {
     await expect(page.locator('nav.mobile-panel')).toBeVisible();
   });
 
-  test('a stale stored value degrades to English instead of breaking the page', async ({ page }) => {
+  test('a stale stored value degrades to the Arabic default instead of breaking the page', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('knoux.sentinel.language', 'fr');
     });
     await page.reload();
 
-    await expect(page.locator(PICKER)).toHaveValue('en');
-    await expectDocument(page, 'en');
+    // normalizeGuideLanguage resolves an unsupported tag to the session default,
+    // which the Arabic-first contract anchors at 'ar'.
+    await expect(page.locator(PICKER)).toHaveValue('ar');
+    await expectDocument(page, 'ar');
   });
 
   test('the Sentinel guide falls back to English when no Urdu content exists', async ({ page }) => {

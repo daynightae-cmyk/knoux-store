@@ -110,9 +110,9 @@ describe('AtelierLab source integrity', () => {
     assert.doesNotMatch(body, /set[A-Z]\w*\(/);
   });
 
-  test('RAF skipped when reduced=true — static frame drawn via drawFrame with true last arg', () => {
-    // The static draw call passes `true` as last arg (reduced=true)
-    assert.match(atelierSrc, /drawFrame\([^)]*,\s*true\)/);
+  test('RAF skipped when reduced=true — static frame draws with the reduced flag', () => {
+    // The palette argument follows the reduced flag after the token migration.
+    assert.match(atelierSrc, /drawFrame\([^)]*,\s*true,\s*palette\)/);
     // The animated RAF loop is gated by !reduced
     assert.match(atelierSrc, /if\s*\(!reduced\)/);
   });

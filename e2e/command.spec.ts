@@ -12,13 +12,14 @@ test('Recovered Command Center routes render and fit the viewport', async ({ pag
     const response = await page.goto(`/command${area ? `/${area}` : ''}`);
     expect(response?.status()).toBe(200);
     await expect(page.locator('.command-root h1')).toHaveCount(1);
-    const navigationToggle = page.getByRole('button', { name: /Workspace navigation/ });
-    let navigation = page.getByRole('navigation', { name: 'Command Center sections', exact: true });
+    // The shell localizes accessible names; both language variants are valid.
+    const navigationToggle = page.getByRole('button', { name: /Workspace navigation|تنقل مساحة العمل/ });
+    let navigation = page.getByRole('navigation', { name: /Command Center sections|أقسام مركز القيادة/ });
     if (await navigationToggle.isVisible()) {
-      await expect(page.getByRole('navigation', { name: 'Command Center sections' })).toBeHidden();
+      await expect(navigation).toBeHidden();
       await navigationToggle.click();
       await expect(navigationToggle).toHaveAttribute('aria-expanded', 'true');
-      navigation = page.getByRole('navigation', { name: 'Mobile Command Center sections', exact: true });
+      navigation = page.getByRole('navigation', { name: /Mobile Command Center sections|أقسام مركز القيادة للجوال/ });
     }
     await expect(navigation).toBeVisible();
     if (await navigationToggle.isVisible()) await page.keyboard.press('Escape');
@@ -49,10 +50,17 @@ test('Intelligence refuses cross-site, invalid and oversized requests and labels
 
 test('Report client selection and print control execute', async ({ page }) => {
   await page.goto('/command/reports');
-  const navigationToggle = page.getByRole('button', { name: /Workspace navigation/ });
-  if (await navigationToggle.isVisible()) await navigationToggle.click();
-  await page.getByRole('button', { name: 'North Bay Clinic', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'North Bay Clinic', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const navigationToggle = page.getByRole('button', { name: /Workspace navigation|تنقل مساحة العمل/ });
+  if (await navigationToggle.isVisible()) {
+    await navigationToggle.click();
+    await expect(navigationToggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#command-navigation')).toBeVisible();
+  }
+  const clientSwitcher = page.getByRole('group', { name: /Select client|اختر العميل/ });
+  await expect(clientSwitcher).toBeVisible();
+  const northBay = clientSwitcher.getByRole('button', { name: 'North Bay Clinic', exact: true });
+  await northBay.click();
+  await expect(northBay).toHaveAttribute('aria-pressed', 'true');
   if (await navigationToggle.isVisible()) await page.keyboard.press('Escape');
   await page.evaluate(() => { window.print = () => { document.body.dataset.printRequested = 'yes'; }; });
   await page.getByRole('button', { name: 'Print', exact: true }).click();

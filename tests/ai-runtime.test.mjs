@@ -526,6 +526,7 @@ test("handles empty string", () => {
 
 test("handles large text", () => {
   assert.equal(contract.estimateTokens("x".repeat(4000)), 1000);
+});
 
 // ---------------------------------------------------------------------------
 // Provider error envelopes
@@ -570,7 +571,6 @@ test("a generic message envelope still parses, with no id", () => {
   assert.equal(error.providerErrorId, null);
 });
 
-});
 
 // ---------------------------------------------------------------------------
 // Gemini model identity boundary

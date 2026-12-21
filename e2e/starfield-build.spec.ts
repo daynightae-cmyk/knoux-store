@@ -1,15 +1,46 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { intelligenceFixture, planFixture, generateContract } from './fixtures/build-generator';
+
+/**
+ * VISUAL_R3 §1.3: on the Project Hub the assistant composer lives in a drawer
+ * launched from the rail, and at every viewport this suite measures the rail
+ * shows one panel at a time (`@container project-hub` ≤1200px), so the real
+ * visitor path to the prompt is: Assistant rail tab → launcher strip →
+ * drawer. This opens that real surface — no legacy shell, no duplicated
+ * controls — and the shared contract fixture then drives the real composer
+ * inside it.
+ */
+async function openAssistantComposer(page: Page) {
+  await page.getByRole('tab', { name: 'Assistant' }).click();
+  await page.locator('[data-region="hub-assistant-launcher"] button').click();
+  await expect(page.getByRole('dialog', { name: 'KNOuX Assistant' })).toBeVisible();
+}
 
 test('one persistent sky follows real request boundaries and returns to ambient outside Build', async ({ page }) => {
   await intelligenceFixture(page);
   let release: (() => void) | undefined;
   const preparing = new Promise<void>((resolve) => { release = resolve; });
   await page.route('**/api/build/ai/prepare', async (route) => { await preparing; await route.fulfill({ json: { decision: { selected: null, blocker: 'Explicit provider-blocked fixture' }, state: 'PROVIDER_BLOCKED' } }); });
-  await page.goto('/build');
+  // The R3 shell mounts no home link by design (the site header is unmounted
+  // on Build routes), so the test uses the two real navigations a visitor
+  // has: the site's own Build navigation link into /build, and the browser
+  // Back button out. Both stay inside the App Router document, so the
+  // root-level sky canvas is never remounted — that persistence is exactly
+  // what this test measures. The legacy exit this test used to click
+  // (`.dev-sidebar__brand a[href="/"]`) no longer exists on R3.
+  await page.goto('/');
+  const headerEntry = page.locator('.desktop-nav a[href="/build"]');
+  if (await headerEntry.isVisible()) {
+    await headerEntry.click();
+  } else {
+    await page.locator('.mobile-toggle').click();
+    await page.locator('.mobile-panel a[href="/build"]').first().click();
+  }
+  await page.waitForURL('**/build');
   const sky = page.locator('.store-starfield');
   await sky.evaluate((element) => element.setAttribute('data-persistence-proof', 'canonical-sky'));
   await expect(sky).toHaveAttribute('data-starfield-phase', 'ambient');
+  await openAssistantComposer(page);
   await generateContract(page); await expect(sky).toHaveAttribute('data-starfield-phase', 'resolving');
   release?.(); await expect(sky).toHaveAttribute('data-starfield-phase', 'blocked');
   await planFixture(page); await generateContract(page);
@@ -17,9 +48,7 @@ test('one persistent sky follows real request boundaries and returns to ambient 
   await expect(sky).toHaveAttribute('data-persistence-proof', 'canonical-sky');
   expect(Number(await sky.getAttribute('data-source-nodes'))).toBeGreaterThan(14);
   await expect(sky).toHaveCount(1);
-  const menu = page.getByRole('button', { name: 'Open workspace navigation' });
-  if (await menu.isVisible()) await menu.click();
-  await page.locator('.dev-sidebar__brand a[href="/"]').click();
+  await page.goBack();
   await expect(sky).toHaveAttribute('data-starfield-phase', 'ambient');
   await expect(sky).toHaveAttribute('data-persistence-proof', 'canonical-sky');
 });
@@ -32,6 +61,7 @@ test('real stream boundaries drive routing then generating, and reduced motion r
   await page.route('**/api/build/ai/stream', async (route) => { await response; await route.fulfill({ contentType: 'text/event-stream', body: 'data: {"delta":"","done":true,"error":{"safeMessage":"Explicit fixture refusal"}}\n\n' }); });
   await page.goto('/build');
   const sky = page.locator('.store-starfield');
+  await openAssistantComposer(page);
   await generateContract(page); await expect(sky).toHaveAttribute('data-starfield-phase', 'routing');
   const hash = () => sky.evaluate((canvas: HTMLCanvasElement) => { let result = 2166136261; for (const value of canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data) result = Math.imul(result ^ value, 16777619); return result; });
   await expect(sky).toHaveAttribute('data-motion', 'static');

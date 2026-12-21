@@ -4,15 +4,18 @@ import { usePathname } from 'next/navigation';
 import { buildMarkSamples } from '@/lib/knouxMark';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
 import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 /** Persistent canonical identity; routes change the scatter impulse, never the pool. */
-export function BuildLivingMarkBackdrop() {
+export function BuildLivingMarkBackdrop({ constellation }: { constellation: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const transition = useRef(0);
   const pathname = usePathname();
+  const pathnameRef = useRef(pathname);
   const { state } = useBuildWorkspace();
   const stage = useRef(state.engineering.stage);
   const landing = useRef(pathname === '/build');
+  useEffect(() => { pathnameRef.current = pathname; }, [pathname]);
   // The entry can swap between the constellation and the workspace without a
   // route change; the aperture placement must follow that swap.
   const [surfaceKey, setSurfaceKey] = useState(0);
@@ -74,6 +77,19 @@ export function BuildLivingMarkBackdrop() {
     if (!context) return;
 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const colors = {
+      blocked: readKnouxColor('--text-3'),
+      resolved: readKnouxColor('--gold'),
+      neutral: readKnouxColor('--text-1'),
+      haloStrong: readKnouxColor('--brand', 0.46),
+      haloSoft: readKnouxColor('--text-2', 0.25),
+      haloCentered: readKnouxColor('--brand', 0.25),
+      haloAmbient: readKnouxColor('--text-3', 0.18),
+      haloEdge: readKnouxColor('--bg-2', 0.1),
+      haloClear: readKnouxColor('--bg-0', 0),
+      shadowCentered: readKnouxColor('--brand', 0.98),
+      shadowAmbient: readKnouxColor('--text-2', 0.9),
+    };
     const isCompact = window.innerWidth < 700;
     let level: AmbientLevel = ambientLevel();
     const budget = Math.min(isCompact ? 1200 : 3200, navigator.hardwareConcurrency <= 4 || state.preferences.density === 'low' ? 1700 : 3200);
@@ -127,10 +143,10 @@ export function BuildLivingMarkBackdrop() {
         centerY,
         centered ? height * 0.6 : Math.max(width, height) * 0.78,
       );
-      halo.addColorStop(0, centered ? 'rgba(192,146,255,0.46)' : 'rgba(206,196,244,0.25)');
-      halo.addColorStop(0.2, centered ? 'rgba(151,110,231,0.25)' : 'rgba(151,130,204,0.18)');
-      halo.addColorStop(0.52, 'rgba(91,78,128,0.10)');
-      halo.addColorStop(1, 'rgba(6,8,14,0)');
+      halo.addColorStop(0, centered ? colors.haloStrong : colors.haloSoft);
+      halo.addColorStop(0.2, centered ? colors.haloCentered : colors.haloAmbient);
+      halo.addColorStop(0.52, colors.haloEdge);
+      halo.addColorStop(1, colors.haloClear);
       context.fillStyle = halo;
       context.fillRect(0, 0, width, height);
 
@@ -140,9 +156,9 @@ export function BuildLivingMarkBackdrop() {
       const wave = reduced() ? 0 : Math.sin(elapsed * 0.9) * 0.018;
 
       context.save();
-      context.fillStyle = blocked ? '#a89fac' : resolved ? '#fff7e7' : centered ? '#f4eaff' : '#eef1ff';
+      context.fillStyle = blocked ? colors.blocked : resolved ? colors.resolved : colors.neutral;
       context.shadowBlur = reduced() ? 8 : isCompact ? 17 : level === 'calm' ? 14 : 24;
-      context.shadowColor = centered ? 'rgba(172, 120, 255, 0.98)' : 'rgba(170, 157, 216, 0.9)';
+      context.shadowColor = centered ? colors.shadowCentered : colors.shadowAmbient;
       context.beginPath();
 
       const drawn = particleBudget();
@@ -182,9 +198,13 @@ export function BuildLivingMarkBackdrop() {
       resize();
       // Surface the loop state so verification can wait for a genuine pause
       // instead of guessing from paint-counter samples on a loaded host.
+      // offsetParent is null for display:none, so hiding the mark through its
+      // container pauses the loop synchronously without waiting for the
+      // IntersectionObserver's async callback.
       const still = reduced();
-      surface.dataset.loop = document.hidden || !visible ? 'paused' : still ? 'stable' : 'running';
-      frame = requestAnimationFrame(draw);
+      const isHidden = document.hidden || !visible || surface.offsetParent === null;
+      surface.dataset.loop = isHidden || constellation ? 'paused' : still ? 'stable' : 'running';
+      if (!isHidden && !constellation) frame = requestAnimationFrame(draw);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -218,7 +238,7 @@ export function BuildLivingMarkBackdrop() {
       window.removeEventListener('resize', wake);
       window.removeEventListener('knoux:engineering-visual-state', wake);
     };
-  }, [state.preferences.motion, state.preferences.density]);
+  }, [state.preferences.motion, state.preferences.density, constellation]);
 
   return <div className="dev-living-mark" data-engineering-stage={state.engineering.stage} aria-hidden="true"><canvas ref={canvas} data-state={state.engineering.stage} /></div>;
 }

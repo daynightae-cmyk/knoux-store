@@ -235,18 +235,18 @@ export function AppsPage() {
               <summary>Application hub</summary>
               <nav className={styles.orbitStage} aria-label="Workspace tools">
                 <svg className={styles.connectors} data-connectors="" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                  <ellipse cx="500" cy="300" rx="330" ry="240" stroke="#f0c46a" strokeOpacity=".42" strokeWidth="1.4" strokeDasharray="3 7" transform="rotate(-16 500 300)" />
-                  <ellipse cx="500" cy="300" rx="386" ry="196" stroke="#c9a2ff" strokeOpacity=".26" strokeWidth="1" strokeDasharray="2 8" transform="rotate(12 500 300)" />
-                  <ellipse cx="500" cy="300" rx="250" ry="182" stroke="#e9d5ff" strokeOpacity=".14" strokeWidth="1" strokeDasharray="1 9" />
+                  <ellipse cx="500" cy="300" rx="330" ry="240" stroke="var(--gold)" strokeOpacity=".42" strokeWidth="1.4" strokeDasharray="3 7" transform="rotate(-16 500 300)" />
+                  <ellipse cx="500" cy="300" rx="386" ry="196" stroke="var(--brand)" strokeOpacity=".26" strokeWidth="1" strokeDasharray="2 8" transform="rotate(12 500 300)" />
+                  <ellipse cx="500" cy="300" rx="250" ry="182" stroke="var(--text-1)" strokeOpacity=".14" strokeWidth="1" strokeDasharray="1 9" />
                   {HUB_TOOLS.map((tool) => {
                     const tx = tool.x * 10;
                     const ty = tool.y * 6;
                     const mx = (500 + tx) / 2;
                     return (
                       <g key={tool.href}>
-                        <path d={`M500 300 Q ${mx} ${ty} ${tx} ${ty}`} stroke="#a97fe0" strokeOpacity=".34" strokeWidth="1" strokeDasharray="4 6" />
-                        <circle data-node cx={mx} cy={(300 + ty) / 2 + (ty - 300) / 8} r="3.4" fill="#f0c46a" opacity=".85" />
-                        <circle cx={mx} cy={(300 + ty) / 2 + (ty - 300) / 8} r="1.5" fill="#fff" />
+                        <path d={`M500 300 Q ${mx} ${ty} ${tx} ${ty}`} stroke="var(--brand)" strokeOpacity=".34" strokeWidth="1" strokeDasharray="4 6" />
+                        <circle data-node cx={mx} cy={(300 + ty) / 2 + (ty - 300) / 8} r="3.4" fill="var(--gold)" opacity=".85" />
+                        <circle cx={mx} cy={(300 + ty) / 2 + (ty - 300) / 8} r="1.5" fill="var(--text-1)" />
                       </g>
                     );
                   })}

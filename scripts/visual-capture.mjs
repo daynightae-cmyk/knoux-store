@@ -23,7 +23,8 @@ const VIEWPORTS = [
 ];
 
 const errors = [];
-const browser = await chromium.launch();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
+const browser = await chromium.launch(executablePath ? { executablePath } : {});
 
 async function capture(name, path, states = []) {
   for (const [vname, viewport] of VIEWPORTS) {

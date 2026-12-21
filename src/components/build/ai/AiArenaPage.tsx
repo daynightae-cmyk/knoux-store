@@ -159,7 +159,7 @@ export function AiArenaPage() {
                     border: `1px solid ${isSel ? "var(--dev-ok)" : "var(--dev-line)"}`,
                     borderRadius: 4,
                     background: isSel
-                      ? "rgba(var(--dev-ok-rgb, 40, 200, 80), 0.08)"
+                      ? "color-mix(in srgb, var(--ok) 8%, transparent)"
                       : "transparent",
                     cursor: "pointer",
                     textAlign: "left",

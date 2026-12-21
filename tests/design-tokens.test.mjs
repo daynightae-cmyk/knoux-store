@@ -47,11 +47,20 @@ export function contrast(foreground, background) {
 const globals = readFileSync(join(root, 'src', 'app', 'globals.css'), 'utf8');
 
 /** Every surface a text token is ever painted on. */
-const SURFACES = ['#08090a', '#0b0c0e', '#0d0e10', '#101113', '#16171a', '#17171a'];
+const SURFACES = ['#08090a', '#0a0714', '#100a20', '#171030'];
 
-function token(name) {
-  const match = globals.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`));
-  return match?.[1]?.toLowerCase() ?? null;
+function token(name, seen = new Set()) {
+  if (seen.has(name)) throw new Error(`Circular colour token alias: ${name}`);
+  seen.add(name);
+  const match = globals.match(new RegExp(`--${name}:\\s*([^;]+)`));
+  const value = match?.[1]?.trim();
+  if (!value) return null;
+  const hex = value.match(/^#[0-9a-fA-F]{6}$/);
+  if (hex) return hex[0].toLowerCase();
+  const rgb = value.match(/^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*\)$/);
+  if (rgb) return `#${rgb.slice(1).map((channel) => Number(channel).toString(16).padStart(2, '0')).join('')}`;
+  const alias = value.match(/^var\(--([a-z0-9-]+)\)$/i);
+  return alias ? token(alias[1], seen) : null;
 }
 
 test('every text token clears 4.5:1 on every surface it is used on', () => {
@@ -193,9 +202,16 @@ test('the canvas palette mirrors the CSS tokens', () => {
   for (const [key, cssToken] of pairs) {
     const match = palette.match(new RegExp(`\\b${key}:\\s*'(#[0-9a-fA-F]{6})'`));
     assert.ok(match, `UNIVERSE_PALETTE.${key} must be a hex literal`);
+    let expected = token(cssToken);
+    if (cssToken === 'line') {
+      assert.match(globals, /--line:\s*rgb\(255 255 255 \/ \.08\)/, 'the line token stays white at 8% alpha');
+      const background = token('bg');
+      const composite = [1, 3, 5].map((offset) => Math.round(parseInt(background.slice(offset, offset + 2), 16) * 0.92 + 255 * 0.08));
+      expected = `#${composite.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+    }
     assert.equal(
       match[1].toLowerCase(),
-      token(cssToken),
+      expected,
       `UNIVERSE_PALETTE.${key} is ${match[1]} but --${cssToken} is ${token(cssToken)}. ` +
         `A canvas cannot read a CSS variable, so this file is the copy — it has to be kept equal.`,
     );

@@ -56,7 +56,7 @@ export function Sparkline({ points, label }: Readonly<{ points: number[]; label:
   const min = Math.min(...points);
   const range = max - min || 1;
   const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${(index / (points.length - 1)) * 100} ${30 - ((point - min) / range) * 26}`).join(' ');
-  return <svg className={styles.spark} viewBox="0 0 100 32" role="img" aria-label={label} preserveAspectRatio="none"><path d={path} fill="none" stroke="#c084fc" strokeWidth="1.5" /></svg>;
+  return <svg className={styles.spark} viewBox="0 0 100 32" role="img" aria-label={label} preserveAspectRatio="none"><path d={path} fill="none" stroke="var(--brand)" strokeWidth="1.5" /></svg>;
 }
 
 export function Breadcrumb({ trail }: Readonly<{ trail: string[] }>) {

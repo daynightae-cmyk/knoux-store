@@ -17,6 +17,7 @@ export const SITE_COPY: Record<string, readonly [string, string]> = {
   'Institution': ['المؤسسة', 'ادارہ'], 'Site navigation': ['التنقل في الموقع', 'سائٹ کی نیویگیشن'],
   'Footer navigation': ['روابط التذييل', 'فوٹر کی نیویگیشن'], 'Open search': ['فتح البحث', 'تلاش کھولیں'],
   'Open navigation': ['فتح القائمة', 'نیویگیشن کھولیں'], 'Close navigation': ['إغلاق القائمة', 'نیویگیشن بند کریں'],
+  'Close selector': ['إغلاق المحدد', 'سلیکٹر بند کریں'],
   'KNOuX home': ['الرئيسية في KNOuX', 'KNOuX کا مرکزی صفحہ'],
   'Return to KNOuX home': ['العودة إلى الرئيسية في KNOuX', 'KNOuX کے مرکزی صفحے پر واپس جائیں'],
   'Access your account': ['الدخول إلى حسابك', 'اپنے اکاؤنٹ تک رسائی'],

@@ -38,7 +38,7 @@ export async function getProofLabUser(): Promise<ProofLabUser | null> {
 }
 
 export function proofLabGateHref(nextPath: string): string {
-  return `/proof-lab?next=${encodeURIComponent(nextPath)}`;
+  return `/proof-lab?sign-in=1&next=${encodeURIComponent(nextPath)}`;
 }
 
 /**

@@ -1,7 +1,7 @@
 /* Build landing artwork is decorative and stays behind the live workspace. */
 .dev-cinematic.dev-shell--landing .dev-shell__stage {
-  background-color: #090810;
-  background-image: linear-gradient(#0c0a1550, #0c0a151e 25%, #0c0a151e 85%, #0c0a1550), url('/creative/build-v3-nebula.webp');
+  background-color: var(--bg-0);
+  background-image: linear-gradient(color-mix(in srgb, var(--bg-0) 31.37%, transparent), color-mix(in srgb, var(--bg-0) 11.76%, transparent) 25%, color-mix(in srgb, var(--bg-0) 11.76%, transparent) 85%, color-mix(in srgb, var(--bg-0) 31.37%, transparent)), url('/creative/build-v3-nebula.webp');
   background-size: cover;
   background-position: center;
 }
@@ -11,7 +11,7 @@
    artwork the constellation state already uses — keep it, drop the webp. */
 @media (prefers-reduced-motion: reduce) {
   .dev-cinematic.dev-shell--landing .dev-shell__stage {
-    background-image: radial-gradient(ellipse 60% 44% at 50% 116%, rgba(76, 52, 168, .28), transparent 64%);
+    background-image: radial-gradient(ellipse 60% 44% at 50% 116%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 64%);
   }
 }
 
@@ -27,7 +27,7 @@
 html[data-build-constellation] .dev-cinematic.dev-shell--landing .dev-shell__stage,
 .dev-cinematic.dev-shell--landing:has([data-scene="build-hero"]) .dev-shell__stage {
   background-image:
-    radial-gradient(ellipse 60% 44% at 50% 116%, rgba(76, 52, 168, .28), transparent 64%);
+    radial-gradient(ellipse 60% 44% at 50% 116%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 64%);
 }
 html[data-build-constellation] .dev-shell--landing .dev-living-mark,
 .dev-shell--landing:has([data-scene="build-hero"]) .dev-living-mark { display: none; }
@@ -77,10 +77,10 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
 
 .dev-cinematic.dev-shell--landing .dev-universe__orbit {
   top: 6%;
-  left: 9%;
+  inset-inline-start: 9%;
   width: 83%;
   height: clamp(210px, 30vw, 370px);
-  border: 1px solid #ad79e634;
+  border: 1px solid color-mix(in srgb, var(--brand) 20.39%, transparent);
   border-radius: 50%;
   transform: rotate(-7deg);
   background: none;
@@ -93,31 +93,31 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
   width: 4px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #efdaff;
-  box-shadow: 0 0 5px 2px #c693ff, 0 0 15px 4px #6435c2;
+  background: var(--text-1);
+  box-shadow: 0 0 5px 2px var(--text-2), 0 0 15px 4px var(--brand);
 }
 
-.dev-shell--landing .dev-universe__orbit::before { top: 24%; left: 6%; }
-.dev-shell--landing .dev-universe__orbit::after { bottom: 20%; right: 7%; }
+.dev-shell--landing .dev-universe__orbit::before { top: 24%; inset-inline-start: 6%; }
+.dev-shell--landing .dev-universe__orbit::after { bottom: 20%; inset-inline-end: 7%; }
 
 /* NSIS 82231 — Welcome: centered brand, orbital navigation around the living
    mark, raised-glass pills at the reference positions. The composer keeps its
    centered usable plane below the orbit. */
 .dev-cinematic.dev-shell--landing .dev-build-center { width: min(760px, 100%); text-align: center; }
-.dev-cinematic.dev-shell--landing .dev-build-center__eyebrow { margin: 0 0 6px; padding: 0; font: 11px var(--font-mono, monospace); letter-spacing: .34em; color: #d9c8f2; }
+.dev-cinematic.dev-shell--landing .dev-build-center__eyebrow { margin: 0 0 6px; padding: 0; font: 12px var(--font-mono, monospace); letter-spacing: .34em; color: var(--text-2); }
 .dev-cinematic.dev-shell--landing .dev-build-center h1 {
   max-width: none;
   margin: 0;
-  color: #f5f0fc;
+  color: var(--text-1);
   font-size: clamp(34px, 4vw, 56px);
   font-weight: 450;
   letter-spacing: -.02em;
   line-height: 1.05;
   text-align: center;
 }
-.dev-welcome-lede { margin: 8px 0 0; color: #cbb9e6; font-size: clamp(15px, 1.5vw, 20px); letter-spacing: .02em; }
+.dev-welcome-lede { margin: 8px 0 0; color: var(--text-2); font-size: clamp(15px, 1.5vw, 20px); letter-spacing: .02em; }
 .dev-welcome-orbit { position: relative; margin: 6px auto 0; width: 100%; height: clamp(240px, 26vw, 330px); }
-.dev-welcome-orbit__rings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 3px #a06ae8); }
+.dev-welcome-orbit__rings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 3px var(--brand)); }
 .dev-welcome-pill {
   position: absolute;
   z-index: 3;
@@ -126,23 +126,23 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
   gap: 12px;
   min-height: 48px;
   padding: 10px 26px;
-  border: 1px solid #caa4f580;
+  border: 1px solid color-mix(in srgb, var(--text-2) 50.2%, transparent);
   border-radius: 16px;
-  background: linear-gradient(150deg, #2c1b45cc, #120b21e6 70%);
-  box-shadow: inset 0 1px 0 #f3e8ff30, inset 0 0 16px #a855f726, 0 0 18px #8b4fd94d, 0 10px 26px #02010880;
-  color: #f4edfc !important;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-1) 90.2%, transparent) 70%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 18.82%, transparent), inset 0 0 16px color-mix(in srgb, var(--brand) 14.9%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 30.2%, transparent), 0 10px 26px color-mix(in srgb, var(--bg-0) 50.2%, transparent);
+  color: var(--text-1) !important;
   font-size: clamp(14px, 1.4vw, 18px);
   text-decoration: none !important;
   white-space: nowrap;
   transition: box-shadow .25s, border-color .25s;
 }
-.dev-welcome-pill svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #d9b8ff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #a465ed80); }
-.dev-welcome-pill:hover, .dev-welcome-pill:focus-visible { border-color: #e6ccff; box-shadow: inset 0 1px 0 #f3e8ff40, inset 0 0 20px #b678f840, 0 0 26px #a465ed80, 0 10px 26px #02010880; }
+.dev-welcome-pill svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--brand) 50.2%, transparent)); }
+.dev-welcome-pill:hover, .dev-welcome-pill:focus-visible { border-color: var(--text-1); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 25.1%, transparent), inset 0 0 20px color-mix(in srgb, var(--warm-4) 25.1%, transparent), 0 0 26px color-mix(in srgb, var(--warm-4) 50.2%, transparent), 0 10px 26px color-mix(in srgb, var(--bg-0) 50.2%, transparent); }
 .dev-welcome-pill--build { left: 50%; top: 0; translate: -50% 0; }
-.dev-welcome-pill--providers { left: 2%; top: 30%; }
-.dev-welcome-pill--models { right: 2%; top: 30%; }
-.dev-welcome-pill--terminal { left: 4%; bottom: 6%; }
-.dev-welcome-pill--deployments { right: 4%; bottom: 6%; }
+.dev-welcome-pill--providers { inset-inline-start: 2%; top: 30%; }
+.dev-welcome-pill--models { inset-inline-end: 2%; top: 30%; }
+.dev-welcome-pill--terminal { inset-inline-start: 4%; bottom: 6%; }
+.dev-welcome-pill--deployments { inset-inline-end: 4%; bottom: 6%; }
 .dev-welcome-orbit .dev-engine { position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: min(420px, 60%); height: 100%; margin: 0; }
 .dev-shell--landing .dev-welcome-orbit .dev-engine { height: 100%; margin: 0; }
 .dev-welcome-orbit .dev-engine::before, .dev-welcome-orbit .dev-engine::after { content: none; }
@@ -153,7 +153,7 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
   .dev-welcome-orbit__rings { display: none; }
   .dev-welcome-pill { position: static; translate: none; justify-content: center; padding: 10px 12px; white-space: normal; }
   .dev-welcome-pill--build { grid-column: 1 / -1; }
-  .dev-welcome-orbit .dev-engine { position: relative; left: auto; top: auto; translate: none; grid-column: 1 / -1; width: 100%; height: 170px; order: -1; }
+  .dev-welcome-orbit .dev-engine { position: relative; inset-inline-start: auto; top: auto; translate: none; grid-column: 1 / -1; width: 100%; height: 170px; order: -1; }
   .dev-shell--landing .dev-welcome-orbit .dev-engine { height: 170px; }
 }
 .dev-shell--landing .dev-engine { height: clamp(124px, 9vw, 132px); margin: 0; }
@@ -161,19 +161,19 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
   height: 61%;
   width: min(460px, 93%);
   transform: translate(-50%, -50%) rotate(-8deg);
-  border-color: #d1abff67;
-  box-shadow: 0 0 14px #9f5ce12c;
+  border-color: color-mix(in srgb, var(--text-2) 40.39%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 17.25%, transparent);
 }
 
-.dev-shell--landing .dev-engine::after { height: 47%; border-color: #ae87e02d; }
-.dev-shell--landing .dev-engine[data-stage='PLANNED']::before { border-color: #e5d6faba; box-shadow: 0 0 24px #b69aef65; }
+.dev-shell--landing .dev-engine::after { height: 47%; border-color: color-mix(in srgb, var(--text-3) 17.65%, transparent); }
+.dev-shell--landing .dev-engine[data-stage='PLANNED']::before { border-color: color-mix(in srgb, var(--text-1) 72.94%, transparent); box-shadow: 0 0 24px color-mix(in srgb, var(--text-2) 39.61%, transparent); }
 .dev-shell--landing .dev-engine:not([data-reduced]):is([data-stage='RESOLVING'],[data-stage='ROUTING'],[data-stage='GENERATING'])::before {
   animation: dev-engine-orbit 2.8s ease-in-out infinite;
 }
 
 @keyframes dev-engine-orbit {
-  0%, 100% { border-color: #c394fc6e; box-shadow: 0 0 14px #9f5ce13d; }
-  50% { border-color: #ead3ffca; box-shadow: 0 0 24px #b274f891; }
+  0%, 100% { border-color: color-mix(in srgb, var(--text-2) 43.14%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 23.92%, transparent); }
+  50% { border-color: color-mix(in srgb, var(--text-1) 79.22%, transparent); box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 56.86%, transparent); }
 }
 
 .dev-shell--landing .dev-engine p { gap: 4px; }
@@ -186,52 +186,52 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
   height: 152px;
   transform: translateX(-50%);
   overflow: visible;
-  fill: #b57bf22e;
-  stroke: #ead2ff;
+  fill: color-mix(in srgb, var(--brand) 18.04%, transparent);
+  stroke: var(--text-1);
   stroke-width: 3;
-  filter: drop-shadow(0 0 9px #b16dff) drop-shadow(0 0 22px #9749fc);
+  filter: drop-shadow(0 0 9px var(--brand)) drop-shadow(0 0 22px var(--brand));
   pointer-events: none;
 }
 
 .dev-shell__stage:has(.dev-living-mark canvas[data-motion]) .dev-engine__glyph { visibility: hidden; }
 .dev-shell--landing .dev-living-mark { opacity: 1; }
-.dev-shell--landing .dev-living-mark canvas { filter: drop-shadow(0 0 8px #ab72fc9e); }
+.dev-shell--landing .dev-living-mark canvas { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 61.96%, transparent)); }
 .dev-cinematic.dev-shell--landing .dev-composer-routing { margin: 7px 0 0; }
-.dev-shell--landing .dev-composer-routing button { border-color: #bc8df16b; }
+.dev-shell--landing .dev-composer-routing button { border-color: color-mix(in srgb, var(--text-2) 41.96%, transparent); }
 
 .dev-cinematic.dev-shell--landing .dev-floating-compose {
-  border: 1px solid #c794ff9c;
+  border: 1px solid color-mix(in srgb, var(--text-2) 61.18%, transparent);
   border-radius: 13px;
   padding: 10px 15px 9px;
   background:
-    radial-gradient(ellipse at 86% 0%, #7643a844, transparent 58%),
-    linear-gradient(145deg, #1d152d, #12111d 58%, #191327);
-  box-shadow: inset 0 0 20px #ae69ff26, 0 0 23px #8e47d93b, 0 16px 38px #02010890;
+    radial-gradient(ellipse at 86% 0%, color-mix(in srgb, var(--brand) 26.67%, transparent), transparent 58%),
+    linear-gradient(145deg, var(--bg-2), var(--bg-1) 58%, var(--bg-2));
+  box-shadow: inset 0 0 20px color-mix(in srgb, var(--brand) 14.9%, transparent), 0 0 23px color-mix(in srgb, var(--brand) 23.14%, transparent), 0 16px 38px color-mix(in srgb, var(--bg-0) 56.47%, transparent);
 }
 
 .dev-cinematic.dev-shell--landing .dev-floating-compose textarea { font-size: 16px; }
 .dev-cinematic.dev-shell--landing .dev-compose-modes { background: transparent; }
-.dev-cinematic.dev-shell--landing .dev-compose-modes span { background: linear-gradient(160deg, #654698, #412962); }
+.dev-cinematic.dev-shell--landing .dev-compose-modes span { background: linear-gradient(160deg, var(--brand), var(--bg-2)); }
 .dev-cinematic.dev-shell--landing .dev-compose-actions button {
-  background: linear-gradient(150deg, #7552a3, #412268);
-  border-color: #bd94efb8;
-  box-shadow: inset 0 0 10px #be91f85c;
+  background: linear-gradient(150deg, var(--text-3), var(--bg-2));
+  border-color: color-mix(in srgb, var(--text-2) 72.16%, transparent);
+  box-shadow: inset 0 0 10px color-mix(in srgb, var(--text-2) 36.08%, transparent);
 }
 
 .dev-shell--landing .dev-card-grid--intents { gap: 9px 12px; margin-top: 9px; }
 .dev-cinematic.dev-shell--landing .dev-card-grid--intents .dev-quick-card {
   padding: 8px 11px;
-  background: linear-gradient(155deg, #241733c9, #100e198f 68%);
-  border-color: #b08ddb57;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--bg-2) 78.82%, transparent), color-mix(in srgb, var(--bg-1) 56.08%, transparent) 68%);
+  border-color: color-mix(in srgb, var(--text-3) 34.12%, transparent);
 }
 
 .dev-cinematic.dev-shell--landing .dev-card-grid--intents .dev-quick-card:hover {
-  border-color: #d1a5ff;
-  background: linear-gradient(155deg, #37234dc9, #161023);
+  border-color: var(--warm-4);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--bg-2) 78.82%, transparent), var(--bg-1));
 }
 
-.dev-shell--landing .dev-quick-card__icon { color: #e2c7ff; background: #774bb347; }
-.dev-cinematic.dev-shell--landing .dev-sidebar { scrollbar-color: #5d476f transparent; }
+.dev-shell--landing .dev-quick-card__icon { color: var(--text-2); background: color-mix(in srgb, var(--brand) 27.84%, transparent); }
+.dev-cinematic.dev-shell--landing .dev-sidebar { scrollbar-color: var(--text-3) transparent; }
 
 @media (min-width: 1025px) {
   .dev-cinematic.dev-shell--landing { padding-block: 4px 6px; }
@@ -255,9 +255,9 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
 }
 
 .dev-status-rail [data-build-sound][aria-pressed='true'] {
-  border-color: #c599f4;
-  box-shadow: inset 0 0 12px #a566df55;
-  color: #f2e3ff;
+  border-color: var(--warm-5);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--warm-5) 33.33%, transparent);
+  color: var(--text-1);
 }
 @media (prefers-reduced-motion: no-preference) {
   .dev-shell__stage[data-cosmic-energy='active'] .dev-universe__orbit {
@@ -272,7 +272,7 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
 }
 @keyframes dev-energy-ring {
   0%, 100% { filter: brightness(1); }
-  26% { filter: brightness(1.46) drop-shadow(0 0 10px #bb84f55c); }
+  26% { filter: brightness(1.46) drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 36.08%, transparent)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -285,8 +285,8 @@ html[data-build-constellation] .knoux-sentinel[data-knoux-sentinel],
     padding: 1px;
     pointer-events: none;
     border-radius: inherit;
-    background: conic-gradient(from var(--build-trace-angle), transparent 70%, #c697ff52 89%, #f3d8ff 98%, transparent);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    background: conic-gradient(from var(--build-trace-angle), transparent 70%, color-mix(in srgb, var(--text-2) 32.16%, transparent) 89%, var(--text-1) 98%, transparent);
+    mask: linear-gradient(var(--bg-0) 0 0) content-box, linear-gradient(var(--bg-0) 0 0);
     mask-composite: exclude;
     animation: dev-build-trace 1.25s .25s cubic-bezier(.16, 1, .3, 1) both;
   }

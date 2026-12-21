@@ -61,10 +61,13 @@ or a checkout that refuses.
 
 ## Blockers (not fixed here)
 
-1. **Database target is the new project.** The store runs against
-   `lfelmkweywsfpatythyg` (org `admin@.store's`, region `ap-south-1`). All 37
-   migrations and the repository content seed are applied there. The retired
-   projects `matkdirwevzkwthybwde` and `cnkddxxhcfceokxzaaot` are not resumed,
+1. **Database target is the production project.** The store runs against
+   `cnkddxxhcfceokxzaaot`, confirmed on 2026-12-19 by the live production
+   `/api/health` (`services.supabase=true`, `sources.supabase=environment`), the
+   production CSP `connect-src`, the deployment `.env.local` host (host only),
+   `src/lib/supabase/config.ts`, `src/lib/security/headers.ts` and
+   `tests/supabase-target.test.mjs`. The previously recorded target and
+   destination projects are retired and must not be configured, resumed,
    restored or billed.
 2. **Payment provider still absent.** `KNOUX_STORE_OFFLINE_PAYMENTS`,
    `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` are unset, so the honest
@@ -75,9 +78,9 @@ or a checkout that refuses.
 ## Operator runbook
 
 ```bash
-# 1. The project is migrated; apply any new migration instead of linking the
-#    retired ones.
-npx supabase link --project-ref lfelmkweywsfpatythyg
+# 1. Apply any new migration to the production project; never link a retired
+#    project.
+npx supabase link --project-ref cnkddxxhcfceokxzaaot
 npx supabase db push
 
 # 2. Enable a payment method (choose one).
@@ -96,8 +99,8 @@ Then sign in as an operator listed in `KNOUX_BUILD_OPERATOR_IDS`, open
 
 ## Explicit non-claims
 
-- The migrations and content seed are applied to `lfelmkweywsfpatythyg`; the
-  store catalog is empty until an operator adds real products.
+- The store runtime target is `cnkddxxhcfceokxzaaot`; the store catalog is empty
+  until an operator adds real products.
 - No order has been placed against a real database.
 - Stripe is IMPLEMENTED-NOT-VERIFIED (no key to run it).
 - No shipping carrier, notification or customer-account order history is wired.

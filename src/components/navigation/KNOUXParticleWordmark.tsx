@@ -10,6 +10,7 @@ import {
   smoothstep,
 } from '@/lib/navigation/particle-wordmark';
 import { SIGNATURE_TIMINGS } from '@/lib/navigation/signature-transition';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 import styles from './KNOUXSignatureTransition.module.css';
 
 type Particle = {
@@ -25,7 +26,18 @@ type Particle = {
   violet: boolean;
 };
 
+type WordmarkPalette = {
+  ivory: string;
+  violet: string;
+  mask: string;
+  sweepEdge: string;
+  sweepBrand: string;
+  sweepCore: string;
+  sweepSoft: string;
+};
+
 type Scene = {
+  palette: WordmarkPalette;
   width: number;
   height: number;
   ratio: number;
@@ -37,8 +49,6 @@ type Scene = {
   ambient: { x: number; y: number; size: number; seed: number }[];
 };
 
-const IVORY = '#f7f2ff';
-const VIOLET = '#bd7bff';
 const WORDMARK = 'KNOUX';
 const PERIOD = '.';
 
@@ -54,7 +64,7 @@ function setLetterSpacing(context: CanvasRenderingContext2D, size: number) {
   if ('letterSpacing' in spaced) spaced.letterSpacing = `${-size * 0.075}px`;
 }
 
-function createScene(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): Scene {
+function createScene(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D, palette: WordmarkPalette): Scene {
   const width = canvas.clientWidth || window.innerWidth;
   const height = canvas.clientHeight || window.innerHeight;
   const cores = navigator.hardwareConcurrency || 8;
@@ -67,7 +77,7 @@ function createScene(canvas: HTMLCanvasElement, context: CanvasRenderingContext2
   const layer = document.createElement('canvas');
   const paint = mask.getContext('2d', { willReadFrequently: true });
   if (!paint) {
-    return { width, height, ratio, mask, layer, maskX: 0, maskY: 0, particles: [], ambient: [] };
+    return { palette, width, height, ratio, mask, layer, maskX: 0, maskY: 0, particles: [], ambient: [] };
   }
 
   const targetWidth = Math.min(width * (width < 600 ? 0.82 : 0.66), 880);
@@ -90,10 +100,10 @@ function createScene(canvas: HTMLCanvasElement, context: CanvasRenderingContext2
   paint.textBaseline = 'alphabetic';
   const textX = 16;
   const textY = Math.round(mask.height * 0.75);
-  paint.fillStyle = IVORY;
+  paint.fillStyle = palette.ivory;
   paint.fillText(WORDMARK, textX, textY);
   const lettersWidth = paint.measureText(WORDMARK).width;
-  paint.fillStyle = '#b55cff';
+  paint.fillStyle = palette.violet;
   paint.fillText(PERIOD, textX + lettersWidth, textY);
 
   const pixels = paint.getImageData(0, 0, mask.width, mask.height).data;
@@ -143,7 +153,7 @@ function createScene(canvas: HTMLCanvasElement, context: CanvasRenderingContext2
     size: 0.35 + random() * 1.15,
     seed: random() * Math.PI * 2,
   }));
-  return { width, height, ratio, mask, layer, maskX, maskY, particles, ambient };
+  return { palette, width, height, ratio, mask, layer, maskX, maskY, particles, ambient };
 }
 
 function paintWordmark(
@@ -172,7 +182,7 @@ function paintWordmark(
   for (let index = 0; index <= stops; index += 1) {
     const x = index / stops;
     const alpha = assemblyAt(x, assembly) * (1 - dissolutionAt(x, dissolution));
-    profile.addColorStop(x, `rgba(0, 0, 0, ${alpha.toFixed(4)})`);
+    profile.addColorStop(x, `rgba(${scene.palette.mask}, ${alpha.toFixed(4)})`);
   }
   paint.globalCompositeOperation = 'destination-in';
   paint.fillStyle = profile;
@@ -212,8 +222,17 @@ export function KNOUXParticleWordmark({
     }
 
     root.dataset.canvas = 'available';
+    const palette: WordmarkPalette = {
+      ivory: readKnouxColor('--text-1'),
+      violet: readKnouxColor('--brand'),
+      mask: readKnouxRgb('--bg-0').join(','),
+      sweepEdge: readKnouxColor('--brand', 0),
+      sweepBrand: readKnouxColor('--brand', 0.08),
+      sweepCore: readKnouxColor('--text-1', 0.34),
+      sweepSoft: readKnouxColor('--brand', 0.1),
+    };
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let scene = createScene(element, context);
+    let scene = createScene(element, context, palette);
     let frame = 0;
     let frames = 0;
     let lastPaint = 0;
@@ -258,7 +277,7 @@ export function KNOUXParticleWordmark({
         const drift = Math.sin(time * 0.00022 + star.seed) * 5;
         const alpha = (0.09 + (Math.sin(time * 0.0007 + star.seed) + 1) * 0.055) * reveal * (1 - dissolution);
         context.globalAlpha = alpha;
-        context.fillStyle = star.seed > Math.PI ? '#a875e8' : '#e6d8ff';
+        context.fillStyle = star.seed > Math.PI ? scene.palette.violet : scene.palette.ivory;
         context.fillRect(star.x + drift, star.y + drift * 0.35, star.size, star.size);
       }
 
@@ -281,7 +300,7 @@ export function KNOUXParticleWordmark({
         const alpha = gathered * (1 - dispersed) * reveal * (0.38 + particle.seed * 0.58);
         if (alpha < 0.01) continue;
         context.globalAlpha = Math.min(0.95, alpha);
-        context.fillStyle = particle.violet ? VIOLET : IVORY;
+        context.fillStyle = particle.violet ? scene.palette.violet : scene.palette.ivory;
         const size = particle.size * (0.72 + gathered * 0.38);
         context.fillRect(x, y, size, size);
 
@@ -304,11 +323,11 @@ export function KNOUXParticleWordmark({
         const sweep = clamp01(assembly * 1.12);
         const sweepX = scene.maskX - 46 + sweep * (scene.mask.width + 92);
         const gradient = context.createLinearGradient(sweepX - 46, 0, sweepX + 46, 0);
-        gradient.addColorStop(0, 'rgba(113,38,190,0)');
-        gradient.addColorStop(0.42, 'rgba(162,86,255,0.08)');
-        gradient.addColorStop(0.52, 'rgba(255,247,255,0.34)');
-        gradient.addColorStop(0.62, 'rgba(174,91,255,0.1)');
-        gradient.addColorStop(1, 'rgba(113,38,190,0)');
+        gradient.addColorStop(0, scene.palette.sweepEdge);
+        gradient.addColorStop(0.42, scene.palette.sweepBrand);
+        gradient.addColorStop(0.52, scene.palette.sweepCore);
+        gradient.addColorStop(0.62, scene.palette.sweepSoft);
+        gradient.addColorStop(1, scene.palette.sweepEdge);
         context.globalAlpha = sweepEnvelope;
         context.fillStyle = gradient;
         context.fillRect(sweepX - 46, scene.maskY - 18, 92, scene.mask.height + 36);
@@ -344,7 +363,7 @@ export function KNOUXParticleWordmark({
     const resize = () => {
       scene.mask.width = 1;
       scene.mask.height = 1;
-      scene = createScene(element, context);
+      scene = createScene(element, context, palette);
       root.dataset.particleCount = String(scene.particles.length);
       lastPaint = 0;
       draw(performance.now());

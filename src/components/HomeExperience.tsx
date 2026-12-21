@@ -56,11 +56,28 @@ export function HomeExperience({
   const [settled, setSettled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () =>
-      setProgress(Math.max(0, Math.min(1, (window.scrollY - window.innerHeight * 0.08) / (window.innerHeight * 0.9))));
-    onScroll();
+    let frame = 0;
+    // The progress value drives the particle mark and one class toggle, so it
+    // needs neither sub-percent precision nor a React update per scroll event.
+    // Reading the position at most once per painted frame and quantising it to
+    // 2% keeps the homepage from re-rendering its whole tree on every scroll
+    // tick — the previous handler called setState for each event, which is the
+    // classic source of mobile scroll jank and a long INP.
+    const update = () => {
+      frame = 0;
+      const raw = (window.scrollY - window.innerHeight * 0.08) / (window.innerHeight * 0.9);
+      const next = Math.round(Math.max(0, Math.min(1, raw)) * 50) / 50;
+      setProgress((current) => (current === next ? current : next));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (

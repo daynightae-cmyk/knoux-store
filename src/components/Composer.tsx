@@ -270,7 +270,7 @@ export function Composer() {
       </section>
 
       {result === null ? (
-        <div className="composer-empty" style={{ border: '1px solid var(--line)', borderTop: 0, background: '#0b0c0e' }}>
+        <div className="composer-empty" style={{ border: '1px solid var(--line)', borderTop: 0, background: 'var(--bg-0)' }}>
           <h2>Your KNOuX stack.</h2>
           <p>
             Describe the situation in a sentence. The Composer matches what you said against KNOuX software,
@@ -284,7 +284,7 @@ export function Composer() {
           </ul>
         </div>
       ) : result.empty && total === 0 ? (
-        <div className="composer-empty" style={{ border: '1px solid var(--line)', borderTop: 0, background: '#0b0c0e' }}>
+        <div className="composer-empty" style={{ border: '1px solid var(--line)', borderTop: 0, background: 'var(--bg-0)' }}>
           <h2>Nothing matched that description.</h2>
           <p>
             The Composer only returns entities that exist in a KNOuX registry, so an unmatched sentence produces no

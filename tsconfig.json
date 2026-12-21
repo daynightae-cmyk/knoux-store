@@ -34,7 +34,21 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next-r3/types/**/*.ts",
+    ".next-r3/dev/types/**/*.ts",
+    ".next-r3v2/types/**/*.ts",
+    ".next-r3v2/dev/types/**/*.ts",
+    ".next-r3v3/types/**/*.ts",
+    ".next-r3v3/dev/types/**/*.ts",
+    ".next-r3v4/types/**/*.ts",
+    ".next-r3v4/dev/types/**/*.ts",
+    ".next-r3v5/types/**/*.ts",
+    ".next-r3v5/dev/types/**/*.ts",
+    ".next-r4w1/types/**/*.ts",
+    ".next-r4w1/dev/types/**/*.ts",
+    ".next-r4merge/types/**/*.ts",
+    ".next-r4merge/dev/types/**/*.ts"
   ],
   "exclude": [
     "qa",

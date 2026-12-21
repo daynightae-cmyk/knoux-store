@@ -4,12 +4,39 @@ import { loadTypeScript } from './load.mjs';
 
 // Explicit browser contracts against the already-running server. No server,
 // credentials, screenshots, persistent browser profile or report is created.
+// R3 migration: the canonical composer lives in the KNOuX Assistant drawer on
+// /build (BuildDashboard `compactAssistant = true`), the default KNOUX PRO
+// chain runs five measured role passes through the same canonical stream, the
+// finished-plan review lives in Studio → Artifacts (PlanSystemMap), and the
+// reviewed static application contract lives in the same Artifacts panel.
 const { intelligenceFixture, planFixture, contractPlan, decision } = await loadTypeScript('../e2e/fixtures/build-generator.ts');
 const baseURL = process.env.KNOUX_GENERATION_TEST_URL ?? 'http://127.0.0.1:3000';
+// Same English visitor preference the Playwright config seeds for every spec
+// context: the fresh-visit default is Arabic-first, these contracts assert the
+// English accessible names of the shipped R3 surface.
+const storageState = {
+  cookies: [],
+  origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: 'knoux.sentinel.language', value: 'en' }] }],
+};
 const browser = await chromium.launch({ headless: true, ...(process.env.KNOUX_E2E_BROWSER_CHANNEL === 'chrome' ? { channel: 'chrome' } : {}) });
+
+async function openAssistant(page) {
+  const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+  if (!(await launcher.isVisible())) await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+  await launcher.click();
+  const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+  await expect(assistant).toBeVisible();
+  return assistant;
+}
+
+async function closeAssistant(page, assistant) {
+  await assistant.getByRole('button', { name: 'Close assistant', exact: true }).click();
+  await expect(assistant).toBeHidden();
+}
+
 try {
   for (const width of [1440, 820, 390, 360]) {
-    const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+    const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce', storageState });
     await intelligenceFixture(page);
     await planFixture(page);
     let releasePrepare;
@@ -25,20 +52,16 @@ try {
     let streams = 0, fallbacks = 0;
     page.on('request', (request) => { if (request.url().endsWith('/api/build/ai/stream')) streams++; if (request.url().endsWith('/api/build/ai/generate')) fallbacks++; });
     await page.goto(`${baseURL}/build`);
+    assert.equal(await page.locator('.r3-shell').count(), 1);
     await expect(page.getByText('Reading canonical model metadata…', { exact: true })).toHaveCount(0, { timeout: 15000 });
     await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'LISTENING');
-    // Product invariant: KNOUX PRO is the default and renders first; this
-    // contract measures the single-pass lifecycle, so it selects Standard
-    // explicitly. The five-pass PRO chain is covered by the unit harness.
-    const modes = page.getByRole('group', { name: 'KNOUX build mode' });
-    await expect(modes.locator('button').first()).toHaveAttribute('data-mode', 'PRO');
-    await expect(modes.locator('[data-mode="PRO"]')).toHaveAttribute('aria-pressed', 'true');
-    await modes.locator('[data-mode="STANDARD"]').click();
-    await expect(modes.locator('[data-mode="STANDARD"]')).toHaveAttribute('aria-pressed', 'true');
+    // Cancellation while prepare is held: the real R3 cancel lives in the
+    // Assistant drawer composer and must be a 44px target at every width.
+    const assistant = await openAssistant(page);
     await page.getByLabel('Describe what you want to build', { exact: true }).fill('Explicit test-only lifecycle requirement');
     await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
     await prepareEntered;
-    const homeCancel = page.getByRole('button', { name: 'Cancel planning', exact: true });
+    const homeCancel = assistant.getByRole('button', { name: 'Cancel planning', exact: true });
     await expect(homeCancel).toBeVisible();
     const homeTarget = await homeCancel.boundingBox();
     assert.ok(homeTarget.width >= 44 && homeTarget.height >= 44);
@@ -49,66 +72,81 @@ try {
     assert.equal(streams, 0);
     assert.equal(fallbacks, 0);
     await page.unroute('**/api/build/ai/prepare', blockedPrepare);
+
+    // Default KNOUX PRO chain: five measured role passes, one canonical
+    // stream each, no silent fallback request.
     await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
-    await expect(page.getByRole('region', { name: 'Engineering plan', exact: true })).toBeVisible();
-    assert.equal(streams, 1);
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'PLANNED');
+    assert.equal(streams, 5);
     assert.equal(fallbacks, 0);
-    await page.getByRole('button', { name: 'Open Preview & Code' }).click();
-    const split = page.getByRole('region', { name: 'Generation result: preview and code' });
-    const splitPreview = split.locator('.bo-pane').first();
-    await expect(splitPreview).toBeVisible();
-    const mountedPreview = await splitPreview.elementHandle();
-    await split.getByRole('button', { name: 'Code', exact: true }).click();
-    await expect(splitPreview).toBeHidden();
-    assert.equal(await mountedPreview.evaluate((element) => element.isConnected), true);
-    await split.getByRole('button', { name: 'Split', exact: true }).click();
-    await expect(splitPreview).toBeVisible();
-    await split.getByRole('button', { name: 'Close split view' }).click();
-    await page.getByRole('group', { name: 'Workspace view' }).getByRole('button', { name: 'PREVIEW', exact: true }).click();
-    if (width <= 900) await page.getByRole('group', { name: 'Compact workspace panel' }).getByRole('button', { name: 'Workbench', exact: true }).click();
-    const monitor = page.getByRole('region', { name: 'Generation Process', exact: true });
-    await expect(monitor).toBeVisible();
-    const rail = page.getByRole('region', { name: 'Generation evidence lifecycle' });
-    await expect(rail.locator('li')).toHaveCount(7);
-    await expect(rail).toContainText('READY FOR REVIEW');
-    await expect(rail.locator('li').filter({ hasText: 'Real file execution' })).toContainText('UNCONNECTED');
-    await expect(rail.locator('li').filter({ hasText: 'Deployment' })).toContainText('UNCONNECTED');
-    const revisions = [];
-    await page.route('**/api/build/ai/stream', (route) => {
-      revisions.push(route.request().postDataJSON());
-      return route.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ delta: JSON.stringify(contractPlan('academy')), done: true })}\n\n` });
-    });
-    await monitor.getByLabel('What should change?', { exact: true }).fill('Add an academy learning flow');
-    await monitor.getByRole('button', { name: 'Generate revised plan', exact: true }).click();
-    await expect.poll(() => revisions.length).toBe(1);
-    await expect(monitor.getByRole('status')).toHaveText('PLANNED');
-    assert.equal(revisions.length, 1);
-    const prompt = JSON.parse(revisions[0].messages[0].content);
-    assert.equal(prompt.requirement, 'Add an academy learning flow');
-    assert.ok(prompt.previousProposal.GOAL.length > 0);
-    assert.deepEqual(prompt.tools, []);
-    let releaseMonitor, sawMonitor;
-    const heldMonitor = new Promise((resolve) => { releaseMonitor = resolve; });
-    const monitorEntered = new Promise((resolve) => { sawMonitor = resolve; });
-    await page.route('**/api/build/ai/prepare', async (route) => { sawMonitor(); await heldMonitor; await route.fulfill({ json: { decision } }).catch(() => {}); });
+    const banner = page.locator('[data-region="plan-ready"]');
+    await closeAssistant(page, assistant);
+    await expect(banner).toBeVisible();
+    await banner.getByRole('button', { name: 'Open Studio', exact: true }).click();
+
+    // R3 keeps the project preview mounted while the Studio tools switch
+    // panels (Source Files / Console / Artifacts / Logs).
+    const preview = page.locator('[data-region="project-preview"]');
+    await expect(preview).toBeVisible();
+    const mountedPreview = await preview.elementHandle();
+    assert.ok(mountedPreview);
+    const tools = page.locator('[data-region="studio-tools"]');
+    for (const panel of ['Console', 'Artifacts', 'Logs', 'Source Files']) {
+      await tools.getByRole('button', { name: panel, exact: true }).click();
+      await expect(preview).toBeVisible();
+      assert.equal(await mountedPreview.evaluate((element) => element.isConnected), true);
+    }
+
+    // Finished-plan review: Studio → Artifacts renders the real PlanSystemMap
+    // (fourteen parsed sections) as a read-only proposal without an execution
+    // surface when the fixture carries no bounded generatedProject.
+    await tools.getByRole('button', { name: 'Artifacts', exact: true }).click();
+    const review = page.locator('[data-region="artifact-review"]');
+    await expect(review).toBeVisible();
+    await expect(review).toContainText('14 plan sections received from a real proposal.');
+    const map = review.getByRole('region', { name: 'Plan system map', exact: true });
+    await expect(map).toHaveAttribute('data-map-state', 'proposal');
+    await expect(map).toContainText('Read-only proposal.');
+    await expect(map.getByRole('list', { name: 'Plan section nodes' }).getByRole('button')).toHaveCount(14);
+    await expect(review.getByRole('region', { name: 'Reviewed static application', exact: true })).toHaveCount(0);
+    // The Neon Tube Rail reports only measured phases: plan complete, build /
+    // test / deploy indeterminate, never an invented success.
+    const signature = page.getByRole('region', { name: 'Generation signature', exact: true });
+    await expect(signature).toBeVisible();
+    await expect(signature.locator('[aria-label="Plan: complete"]')).toBeVisible();
+    await expect(signature.locator('[aria-label="Build: indeterminate"]')).toBeVisible();
+    await expect(signature.locator('[aria-label="Test: indeterminate"]')).toBeVisible();
+    await expect(signature.locator('[aria-label="Deploy: indeterminate"]')).toBeVisible();
+    await expect(signature).toContainText('NOT RUN');
+
+    // Second cancellation from the Studio PromptComposer: holding prepare,
+    // cancelling, then releasing it must not open a stream or a fallback.
+    let releaseStudio, sawStudio;
+    const heldStudio = new Promise((resolve) => { releaseStudio = resolve; });
+    const studioEntered = new Promise((resolve) => { sawStudio = resolve; });
+    const holdStudioPrepare = async (route) => {
+      sawStudio();
+      await heldStudio;
+      await route.fulfill({ json: { decision } }).catch(() => {});
+    };
+    await page.route('**/api/build/ai/prepare', holdStudioPrepare);
     const streamCount = streams;
-    await monitor.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
-    await monitorEntered;
-    const monitorCancel = monitor.getByRole('button', { name: 'Cancel planning', exact: true });
-    const monitorTarget = await monitorCancel.boundingBox();
-    assert.ok(monitorTarget.width >= 44 && monitorTarget.height >= 44);
-    await monitorCancel.click();
-    await expect(monitor.getByRole('status')).toHaveText('CANCELLED');
-    releaseMonitor();
+    await page.locator('#r3-prompt').fill('Explicit studio cancel contract');
+    await tools.getByRole('button', { name: 'Generate / Plan', exact: true }).click();
+    await studioEntered;
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'RESOLVING');
+    const studioCancel = tools.getByRole('button', { name: 'Cancel', exact: true });
+    await expect(studioCancel).toBeVisible();
+    const studioTarget = await studioCancel.boundingBox();
+    assert.ok(studioTarget.width >= 44 && studioTarget.height >= 44);
+    await studioCancel.click();
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'CANCELLED');
+    releaseStudio();
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'CANCELLED');
     assert.equal(streams, streamCount);
     assert.equal(fallbacks, 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
-    for (const button of await monitor.getByRole('button').all()) {
-      if (!(await button.isVisible())) continue;
-      const box = await button.boundingBox();
-      assert.ok(box.height >= 44, `Primary monitor target must be >=44px at ${width}px`);
-    }
-    console.log(`PASS explicit browser contract ${width}px: real cancel, no fallback, proposal revision, seven-step rail, primary targets, no overflow`);
+    console.log(`PASS explicit browser contract ${width}px: real cancel, no fallback, five-pass proposal, Studio panel switching, plan review, 44px cancel targets, no overflow`);
     await page.close();
   }
   await generatedProjectScenario();
@@ -117,7 +155,7 @@ try {
 }
 
 async function generatedProjectScenario() {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', storageState });
   try {
     await intelligenceFixture(page);
     const generatedPlan = {
@@ -131,7 +169,7 @@ async function generatedProjectScenario() {
       },
     };
     await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ json: { state: 'ROUTING', decision } }));
-    await page.route('**/api/build/ai/stream', (route) => route.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ delta: JSON.stringify(generatedPlan), done: true })}\n\n` }));
+    await page.route('**/api/build/ai/stream', (route) => route.fulfill({ contentType: 'text/event-stream', body: `data: ${JSON.stringify({ delta: JSON.stringify(generatedPlan), done: false })}\n\ndata: ${JSON.stringify({ delta: '', done: true, actualProviderId: 'gemini', actualModelId: 'contract-thinking-version', usage: { inputTokens: 12, outputTokens: 40 }, latencyMs: 10, ttftMs: 3 })}\n\n` }));
     let appliedBody = null;
     let operationId = null;
     const preview = { url: 'about:blank', origin: 'http://127.0.0.1:4555', processId: 4242, httpStatus: 200, readinessMs: 5, expiresAt: '2026-11-19T00:15:00Z', blocker: null };
@@ -161,12 +199,15 @@ async function generatedProjectScenario() {
       return route.fulfill({ json: { receipt: receipt('cancelled', { preview: { ...preview, processId: null, blocker: 'Preview stopped by the operator.' } }) } });
     });
     await page.goto(`${baseURL}/build`);
-    // This scenario measures the review/apply receipt contract, not the PRO
-    // chain; select the single-pass mode so the fixture answers one stream.
-    await page.getByRole('group', { name: 'KNOUX build mode' }).locator('[data-mode="STANDARD"]').click();
+    // R3 flow: Assistant drawer composer → PRO chain reaches PLANNED →
+    // Studio → Artifacts hosts the reviewed static application contract.
+    const assistant = await openAssistant(page);
     await page.getByLabel('Describe what you want to build', { exact: true }).fill('Explicit generated-project browser contract');
     await page.getByRole('button', { name: 'Generate engineering plan', exact: true }).click();
-    await page.getByRole('button', { name: 'Review plan', exact: true }).click();
+    await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'PLANNED');
+    await closeAssistant(page, assistant);
+    await page.locator('[data-region="plan-ready"]').getByRole('button', { name: 'Open Studio', exact: true }).click();
+    await page.getByRole('button', { name: 'Artifacts', exact: true }).click();
     const panel = page.getByRole('region', { name: 'Reviewed static application', exact: true });
     await expect(panel).toBeVisible();
     await expect(panel).toContainText('static-web · 2 files');
@@ -177,7 +218,10 @@ async function generatedProjectScenario() {
     await expect(apply).toBeEnabled();
     await apply.click();
     await expect(panel).toContainText('PREVIEW LIVE');
-    await expect(page.getByRole('region', { name: 'Generation evidence lifecycle' })).toContainText('PREVIEW LIVE');
+    const signature = page.getByRole('region', { name: 'Generation signature', exact: true });
+    await expect(signature.locator('[data-phase="ready"]')).toHaveText('READY');
+    await expect(signature.locator('[aria-label="Files: complete"]')).toBeVisible();
+    await expect(signature.locator('[aria-label="Build: complete"]')).toBeVisible();
     assert.equal(appliedBody.confirmation, 'APPLY STATIC PROJECT');
     assert.equal(appliedBody.artifact.kind, 'static-web');
     assert.equal(appliedBody.artifact.files.length, 2);

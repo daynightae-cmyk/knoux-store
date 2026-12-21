@@ -15,10 +15,10 @@ import type { SiteLanguage } from '@/lib/i18n/languages';
  * writing their own `useSyncExternalStore` call produced three copies of the
  * same expression and three places to keep the server snapshot in step.
  *
- * The server snapshot is always English: the stored preference exists only in
+ * The server snapshot is always Arabic: the stored preference exists only in
  * this browser, and rendering it during SSR would make the first paint disagree
- * with the markup.
+ * with the Arabic-first markup.
  */
 export function useSiteLanguage(): SiteLanguage {
-  return useSyncExternalStore(subscribeSentinelQuiet, readSentinelLanguage, () => 'en');
+  return useSyncExternalStore(subscribeSentinelQuiet, readSentinelLanguage, () => 'ar');
 }
