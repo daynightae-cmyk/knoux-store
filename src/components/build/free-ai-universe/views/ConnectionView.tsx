@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
-import { Breadcrumb, ChipRow, OfferChip, OrbitMark, Sparkline, StatTile, VerificationChip } from './shared';
+import { ProviderGlyph } from '../ProviderGlyph';
+import { Breadcrumb, ChipRow, OfferChip, Sparkline, StatTile, VerificationChip } from './shared';
 import { hasFreeClaim, offerVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOffer, UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
@@ -25,7 +26,7 @@ function ConnectHero({ provider, offer }: Readonly<{ provider: CatalogProvider; 
     ? <span className={styles.verifiedBadge}>Verified</span>
     : <span className={styles.reviewBadge}>{verification === 'CURATED_REVIEW_REQUIRED' ? 'Review required' : verification === 'STALE' ? 'Stale source' : verification === 'UNVERIFIED' ? 'Unverified' : 'No source'}</span>;
   return <section className={styles.connectHero}>
-    <OrbitMark size={72} />
+    <ProviderGlyph id={provider.id} name={provider.name} size={72} />
     <div className={styles.connectHeroBody}>
       <h1>{provider.name} {badge}</h1>
       <p>{provider.tagline}</p>

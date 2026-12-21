@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
 import { UniverseWorldMap, type MapMarker } from '../UniverseWorldMap';
+import { ProviderGlyph } from '../ProviderGlyph';
 import { ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
 import { weakestVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
@@ -131,15 +132,15 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
       <div className={styles.providerCards}>
         {filtered.slice(0, 12).map((provider) => {
           const primary = provider.offers.find((offer) => offer.classification !== 'PAID_ONLY' && offer.classification !== 'UNKNOWN') ?? provider.offers[0];
+          const api = provider.offers.some((offer) => offer.apiIncluded === true) ? 'ok' : provider.offers.every((offer) => offer.apiIncluded === false) ? 'dim' : 'warn';
           return <article key={provider.id} className={styles.providerCard}>
-            <div className={styles.providerCardTop}><OrbitMark /><div><h3>{provider.name}</h3><p>{provider.providerType.replace(/_/g, ' ').toLowerCase()}</p></div></div>
-            {primary ? <OfferChip classification={primary.classification} /> : null}
-            <ul className={styles.miniFacts}>
-              <li>{provider.offers.length} offer record{provider.offers.length === 1 ? '' : 's'}</li>
-              <li>{provider.offers.some((offer) => offer.apiIncluded === true) ? 'API available' : provider.offers.every((offer) => offer.apiIncluded === false) ? 'No API' : 'API not stated'}</li>
-              <li>{provider.registeredAdapter ? 'Registered adapter' : 'Not in the canonical registry'}</li>
-            </ul>
-            <div className={styles.providerCardFoot}>{primary?.evidence.length ? <VerificationChip status={weakestVerification(primary.evidence.map((record) => record.status))} /> : null}<button type="button" className={styles.cardAction} onClick={() => onSelect(provider.id)}>Connect →</button></div>
+            <div className={styles.providerCardTop}><ProviderGlyph id={provider.id} name={provider.name} size={36} /><div className={styles.cardIdentity}><h3>{provider.name}</h3><p>{provider.providerType.replace(/_/g, ' ').toLowerCase()}</p></div><span className={styles.cardCount} title={`${provider.offers.length} offer records`}>{provider.offers.length}</span></div>
+            <div className={styles.chipRow}>{primary ? <OfferChip classification={primary.classification} /> : null}{primary?.evidence.length ? <VerificationChip status={weakestVerification(primary.evidence.map((record) => record.status))} /> : null}</div>
+            <div className={styles.providerCardFoot}>
+              <span className={styles.factPill} data-tone={api} title={api === 'ok' ? 'API available' : api === 'dim' ? 'No API' : 'API not stated'}>API</span>
+              <span className={styles.factPill} data-tone={provider.registeredAdapter ? 'ok' : 'dim'} title={provider.registeredAdapter ? 'Registered adapter' : 'Not in the canonical registry'}>{provider.registeredAdapter ? 'ADAPTER' : 'NO ADAPTER'}</span>
+              <button type="button" className={styles.cardAction} onClick={() => onSelect(provider.id)}>Connect →</button>
+            </div>
           </article>;
         })}
       </div>
