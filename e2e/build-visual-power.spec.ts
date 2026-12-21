@@ -74,10 +74,19 @@ for (const [width, height] of viewports) {
 
     const links = page.locator(".r3-nav-link[href]");
     await expect(links).toHaveCount(17);
-    const heights = await links.evaluateAll((elements) =>
-      elements.map((element) => element.getBoundingClientRect().height),
-    );
-    for (const value of heights) expect(value).toBeGreaterThanOrEqual(44);
+    // The drawer state is committed by React after the click; the closed rail
+    // is deliberately 36px icons (visual-r3.css) and the open drawer is the
+    // 44px block. Poll for the settled size instead of racing the commit - the
+    // contract stays exactly 44px, never less.
+    await expect
+      .poll(async () =>
+        Math.min(
+          ...(await links.evaluateAll((elements) =>
+            elements.map((element) => element.getBoundingClientRect().height),
+          )),
+        ),
+      )
+      .toBeGreaterThanOrEqual(44);
 
     // The code badge and the label share the block; the active item still owns
     // the aria-current contract the rest of the suite navigates by.
