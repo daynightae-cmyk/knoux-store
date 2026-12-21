@@ -36,6 +36,9 @@ test('all ten connected routes fit and produce fresh evidence at desktop, tablet
 
 test('launcher, command palette and integration controls expose exact blockers with keyboard access', async ({ page }, info) => {
   await page.goto('/build');
+  // DevWorkspaceHome (the launcher listener) mounts through a client-only
+  // dynamic chunk; wait for its landmark so the gesture can never be lost.
+  await expect(page.locator('#build-workspace')).toBeVisible();
   // On narrow frames the sidebar is a drawer opened by the MENU toggle; on
   // desktop it is an always-visible rail.
   if (page.viewportSize()!.width <= 1024) {
@@ -97,6 +100,7 @@ test('launcher, command palette and integration controls expose exact blockers w
 
 test('persistent mark survives route changes and settings apply and persist only display preferences', async ({ page }, info) => {
   await page.goto('/build');
+  await expect(page.locator('#build-workspace')).toBeVisible();
   const canvas = await page.locator('.dev-living-mark canvas').elementHandle();
   await expect(page.locator('.dev-living-mark canvas')).toHaveAttribute('data-motion', 'stable');
   // On narrow frames the sidebar is a drawer; on desktop the rail is always visible.

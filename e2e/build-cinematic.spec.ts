@@ -100,6 +100,9 @@ test('Refused access stays honest in the cinematic preview', async ({ page }) =>
 test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/build');
+  // The workspace landmark mounts after hydration; wait for it so the toggle
+  // is live before it is clicked.
+  await expect(page.locator('#build-workspace')).toBeVisible();
   const toggle = page.getByRole('button', { name: 'Open workspace navigation' });
   await toggle.click();
   // VISUAL_R3: the mobile drawer is the R3 sidebar, promoted to a dialog while

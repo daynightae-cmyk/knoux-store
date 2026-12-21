@@ -49,7 +49,14 @@ test('the existing Build editor reviews saves and retains the draft on a revisio
   });
 
   await page.goto('/build');
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+  // DevWorkspaceHome owns the `knoux:r3-launcher` listener and mounts through
+  // a client-only dynamic chunk; wait for its landmark before dispatching the
+  // gesture, and wait for the drawer to report open before reaching inside.
+  await expect(page.locator('#build-workspace')).toBeVisible();
+  if (page.viewportSize()!.width <= 1024) {
+    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
+    await expect(page.locator('.r3-sidebar.is-open')).toBeVisible();
+  }
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   const launcher = page.getByRole('dialog', { name: 'Project launcher' });
   await launcher.getByLabel('Project folder relative to trusted root').fill('project');

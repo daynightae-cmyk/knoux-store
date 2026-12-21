@@ -52,6 +52,10 @@ for (const [width, height] of viewports) {
       "data-build-constellation",
       "",
     );
+    // The workspace content mounts through a client-only dynamic chunk; its
+    // presence proves the SSR shell is hydrated, so the MENU toggle below is
+    // live (a click that lands before hydration is simply lost).
+    await expect(page.locator("#build-workspace")).toBeVisible();
 
     // R3 Hub sidebar: open it on mobile/tablet
     if (width <= 1024)

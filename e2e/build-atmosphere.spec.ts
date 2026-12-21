@@ -51,6 +51,9 @@ test('shared atmosphere is bounded, click-through, static in reduced motion and 
 
 test('real launcher activation coalesces repeated triggers and follows all four phases before settling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto('/build');
+  // The projector listener lives in the dynamically imported workspace; wait
+  // for its landmark before dispatching the New build gesture.
+  await expect(page.locator('#build-workspace')).toBeVisible();
   // /build is the R3 shell. CosmicSky decorates its own parent element
   // (`stage = surface.parentElement`, CosmicSky.tsx:291); on this route that is
   // the `.r3-shell` root — the R3 counterpart of the legacy `.dev-shell__stage`
