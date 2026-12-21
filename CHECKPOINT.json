@@ -1,0 +1,64 @@
+{
+  "updated": "2026-12-18",
+  "head": "0e31097 - R3Shell recovery + launcher fix DONE & VERIFIED focused (tablet atmosphere 1/2/3 + cinematic t7 = 4 passed, build exit 0). State docs committed next.",
+  "branch": "main",
+  "local_head": "0e31097",
+  "origin_main": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+  "ahead_of_origin_main": 30,
+  "behind_origin_main": 0,
+  "pr": "#224 r4/consolidate-visual-r3 @ 673cbab6c3 (OPEN, BLOCKED, ancestor of local main). Local commits NOT pushed yet.",
+  "r3shell_fix_progress": {
+    "a_buildAtmosphere": "DONE (632062e) - VERIFIED tablet atmosphere t1 pass on 0e31097",
+    "b_sound": "DONE (0a13730) - dead knoux:r3-sound button replaced 1:1 by real <BuildSound /> - VERIFIED atmosphere t3 pass",
+    "c_cueAndPhase": "DONE (0a13730) - cueAtmosphere('wake') on openLauncher + Getting Started (R3 nav link /build); data-cosmic-energy/phase land on real stage canvas.parentElement = .r3-shell - VERIFIED atmosphere t2 pass (exact phases + timings)",
+    "d_tests": "DONE - build-atmosphere tests 1/2/3 + build-cinematic t7 run on real /build (no retarget). 4 passed / 0 failed, PW_EXIT=0, 23.0s. Log D:\\Temp\\opencode\\r4-r3shell-focused2.log"
+  },
+  "launcher_defect": {
+    "found": "DevWorkspaceHome.tsx set _launcherOpen on knoux:r3-launcher but never rendered <ProjectLauncher> => dead New build / Create New Project on R3 /build.",
+    "fix": "0e31097 - DevWorkspaceHome renders real <ProjectLauncher onClose=...> when launcherOpen; R3Shell.openLauncher calls setNavOpen(false) like legacy.",
+    "verified": "tablet atmosphere t2 PASS (dialog appears, energy active, Escape closes, phases settle)."
+  },
+  "decisions": "D-36 (retargets rejected; reverts a85e95d/9c93f01) and D-37 (R3Shell atmosphere/sound/wake/LivingMark/smoke base/test-2 real selectors) in DECISIONS_R4.md (@0a13730).",
+  "build": {
+    "cmd": "$env:NEXT_DIST_DIR='.next-r4merge'; npm run build",
+    "exit": 0,
+    "log": "D:\\Temp\\opencode\\r4-rebuild-r3shell2.log",
+    "tree": "0e31097 + docs (no source changes after 0e31097)"
+  },
+  "lint": "eslint . EXIT 0 (pre-0a13730 full) + targeted eslint on changed files EXIT 0 after launcher fix",
+  "unit": {
+    "run1": "npm test without NEXT_DIST_DIR: 1438 tests, 1424 pass, 14 fail - ALL 14 are tests/auth.test.mjs + tests/site.test.mjs spawning `next start` against `.next` (no production BUILD_ID in `.next`; env artifact, not product). Log D:\\Temp\\opencode\\r4-unit-after-r3shell.log",
+    "run2": "npm test with NEXT_DIST_DIR=.next-r4merge: EXIT 0 - 1438 tests / 1438 pass / 0 fail (63.4s) -> log D:\\Temp\\opencode\\r4-unit-after-r3shell-env.log (confirms run1 14 fails were solely the missing .next production build)"
+  },
+  "docs_written": [
+    "MERGE_STATE.md", "SPEC_CHANGE_AUDIT.md", "CI_FAILURES.md", "OWNER_DECISION_REQUIRED.md",
+    "DEFERRED.md", "PROGRESS.md", "TASK_INDEX.md", "TEST_EVIDENCE.md", "SECURITY_REGISTER.md",
+    "events_reality.md", "CHECKPOINT.json"
+  ],
+  "ruleset_observed": "protect-main 25434973: 7 required checks (CodeQL static analysis; Lint, types, build, tests, coverage, audit; Browser desktop/tablet/mobile; SonarCloud Code Analysis; V4 exact-build visual matrix and server provenance); approvals=0; squash-only repo. Copilot ruleset 29405773 non-blocking for non-draft PR.",
+  "ci_historical": "Run 50123119891 @673cbab: tablet 169 failed, desktop+mobile cancelled; required Lint/CodeQL static/V4/Sonar passed. Not yet re-run at candidate head.",
+  "owner_decisions_open": [
+    "OD-1 LivingMark visible on R3 /build (mounted ssr:false mirroring legacy DevWorkspaceShell; test 7 green) - owner to confirm design intent or say remove (OWNER_DECISION_REQUIRED.md).",
+    "OD-2 Hub/Studio owner reference bitmaps absent -> parity UNVERIFIED."
+  ],
+  "still_open_blockers": {
+    "visual_parity_hub": "Reference 'KNOUX Build OS Project Hub.png' NOT_AVAILABLE; Studio V-REF-01 external -> UNVERIFIED, never PASS.",
+    "production": "No Vercel CLI/.vercel; prod /api/version = 35aa180 == origin/main (pre-merge baseline).",
+    "web_starter_wordpress_arrival": "REAL failures (comparison dialog) - not /build, root cause uninvestigated.",
+    "remaining_r3_drift": "build-cinematic t2/t5/live-preview; build-model-control x5; build-connected x3; engineering-plan x3; starfield-build x2; routes.spec.ts:144; accessibility.spec.ts:36; plus non-build specs - must triage on current head.",
+    "command50_sentinel_guide": "PASS in isolation earlier; timing instability under 1.2h suite load, not formally FLAKE until 3x CI reruns."
+  },
+  "next_steps_in_order": [
+    "1. Finish unit run2 (NEXT_DIST_DIR=.next-r4merge) -> record in TEST_EVIDENCE.md; commit docs + CHECKPOINT (explicit paths; exclude next-env.d.ts).",
+    "2. Push local main to existing PR #224 branch fast-forward (no force): git push origin main:refs/heads/r4/consolidate-visual-r3; or first triage remaining local failures (routes/accessibility/build-* specs) on 0e31097 before pushing.",
+    "3. Inspect PR #224 required checks on exact candidate SHA; fix real product failures; never weaken tests.",
+    "4. Squash merge #224 when 7 required checks green on exact SHA; fetch; verify origin/main SHA + /api/version; reconcile local main preserving work.",
+    "5. Reconcile PRs #223/#202/#219/#212/#213/#215 (unique work), then phases F1 (audit-r3 clip detector) -> F8."
+  ],
+  "test_commands": {
+    "e2e_focused": "Set-Location Base; $env:NEXT_DIST_DIR='.next-r4merge'; $env:KNOUX_E2E_BROWSER_CHANNEL='chrome'; npx playwright test --project=tablet --grep '<titles>' e2e/<spec>.spec.ts",
+    "build": "$env:NEXT_DIST_DIR='.next-r4merge'; npm run build",
+    "unit_against_dist": "$env:NEXT_DIST_DIR='.next-r4merge'; npm test"
+  },
+  "evidence_dir": "D:\\Temp\\opencode\\r4-state\\ (rulesets, CI failed log + extracted list) and D:\\Temp\\opencode\\r4-*.log"
+}

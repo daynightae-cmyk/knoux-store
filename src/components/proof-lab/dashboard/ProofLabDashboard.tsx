@@ -87,7 +87,15 @@ function GhostLink({ href, children, label }: { href: string; children: React.Re
 
 /* ------------------------------------------------------------------ header */
 
-function Header({ data, signature }: { data: DashboardData; signature: string }) {
+function Header({
+  data,
+  signature,
+  authenticationRequired,
+}: {
+  data: DashboardData;
+  signature: string;
+  authenticationRequired: boolean;
+}) {
   return (
     <header className={styles.header}>
       <div className={styles.topline}>
@@ -95,9 +103,12 @@ function Header({ data, signature }: { data: DashboardData; signature: string })
           KNOUX <span>/</span> BUILD <span>/</span> <strong>PROOF LAB</strong>
         </p>
         <div className={styles.topActions}>
-          <DashboardLive signature={signature} engineOnline={data.available} />
-          <Link className={styles.primaryCta} href="/build/proof-lab/new">
-            <PlusIcon size={15} /> New Benchmark
+          {authenticationRequired ? null : <DashboardLive signature={signature} engineOnline={data.available} />}
+          <Link
+            className={styles.primaryCta}
+            href={authenticationRequired ? '/proof-lab?sign-in=1' : '/build/proof-lab/new'}
+          >
+            <PlusIcon size={15} /> {authenticationRequired ? 'Sign in to Proof Lab' : 'New Benchmark'}
           </Link>
         </div>
       </div>
@@ -174,7 +185,7 @@ function StageTrack({ data }: { data: DashboardData }) {
   );
 }
 
-function Workbench({ data }: { data: DashboardData }) {
+function Workbench({ data, authenticationRequired }: { data: DashboardData; authenticationRequired: boolean }) {
   const run = data.latestRun;
   const verify = data.latestVerify;
   const taskTitle = data.latestTask?.title ?? run?.task_id ?? null;
@@ -195,7 +206,20 @@ function Workbench({ data }: { data: DashboardData }) {
 
       {data.available && data.stages.length > 0 ? <StageTrack data={data} /> : null}
 
-      {!data.available ? (
+      {authenticationRequired ? (
+        <div className={styles.workbenchBody}>
+          <div className={styles.emptyState}>
+            <span className={styles.emptyGlyph} aria-hidden="true">
+              <FlaskIcon size={44} />
+            </span>
+            <h3>Open your evaluation workbench</h3>
+            <p>Sign in to load your models, benchmark tasks and private run records.</p>
+            <Link className={styles.goldCta} href="/proof-lab?sign-in=1">
+              Sign in to Proof Lab
+            </Link>
+          </div>
+        </div>
+      ) : !data.available ? (
         <div className={styles.workbenchBody}>
           <div className={styles.emptyState}>
             <span className={styles.emptyGlyph} aria-hidden="true">
@@ -284,9 +308,9 @@ function Workbench({ data }: { data: DashboardData }) {
 
 /* -------------------------------------------------------- evidence panel */
 
-function EvidenceIntegrity({ data }: { data: DashboardData }) {
+function EvidenceIntegrity({ data, authenticationRequired }: { data: DashboardData; authenticationRequired: boolean }) {
   const evidence = data.evidence;
-  const state = !data.available
+  const state = authenticationRequired || !data.available
     ? 'unknown'
     : evidence && evidence.valid > 0
       ? 'verified'
@@ -294,8 +318,9 @@ function EvidenceIntegrity({ data }: { data: DashboardData }) {
         ? 'failed'
         : 'pending';
 
-  const title =
-    state === 'verified'
+  const title = authenticationRequired
+    ? 'AUTHENTICATION REQUIRED'
+    : state === 'verified'
       ? 'VERIFIED EVIDENCE'
       : state === 'failed'
         ? 'VERIFICATION FAILED'
@@ -303,8 +328,9 @@ function EvidenceIntegrity({ data }: { data: DashboardData }) {
           ? 'INTEGRITY UNKNOWN'
           : 'PENDING VERIFICATION';
 
-  const copy =
-    state === 'verified'
+  const copy = authenticationRequired
+    ? 'Sign in to inspect verification reports, signatures and the private evidence chain.'
+    : state === 'verified'
       ? 'Independent verification re-read the recorded evidence, signature and hash chain. Every check passed.'
       : state === 'failed'
         ? 'Verification was attempted and did not pass. Nothing on this surface is presented as proven.'
@@ -376,8 +402,8 @@ function EvidenceIntegrity({ data }: { data: DashboardData }) {
           <FlaskIcon size={15} /> Create first benchmark
         </Link>
       ) : state === 'unknown' ? (
-        <Link className={styles.wideGhost} href="/build/proof-lab">
-          <ClockIcon size={15} /> Retry connection
+        <Link className={styles.wideGhost} href={authenticationRequired ? '/proof-lab?sign-in=1' : '/build/proof-lab'}>
+          <ClockIcon size={15} /> {authenticationRequired ? 'Sign in to verify evidence' : 'Retry connection'}
         </Link>
       ) : (
         <Link className={styles.wideGhost} href="/build/proof-lab/runs">
@@ -394,7 +420,7 @@ function modelLabel(name: string): string {
   return name.replace(/^[^:]{2,24}:\s*/, '');
 }
 
-function ModelComparison({ data }: { data: DashboardData }) {
+function ModelComparison({ data, authenticationRequired }: { data: DashboardData; authenticationRequired: boolean }) {
   const rows = data.modelRows.slice(0, 3);
 
   return (
@@ -415,8 +441,8 @@ function ModelComparison({ data }: { data: DashboardData }) {
           <span aria-hidden="true">
             <ScalesIcon size={32} />
           </span>
-          <p>No comparison data yet</p>
-          <small>Run evaluations to compare models.</small>
+          <p>{authenticationRequired ? 'Model results are protected' : 'No comparison data yet'}</p>
+          <small>{authenticationRequired ? 'Sign in to compare real model results.' : 'Run evaluations to compare models.'}</small>
         </div>
       ) : (
         <ul className={styles.compareList}>
@@ -442,7 +468,7 @@ function ModelComparison({ data }: { data: DashboardData }) {
 
 /* ------------------------------------------------------------ activity */
 
-function RecentActivity({ data }: { data: DashboardData }) {
+function RecentActivity({ data, authenticationRequired }: { data: DashboardData; authenticationRequired: boolean }) {
   return (
     <section className={`${styles.panel} ${styles.bottomPanel}`} aria-labelledby="activity-title">
       <PanelHead
@@ -461,8 +487,8 @@ function RecentActivity({ data }: { data: DashboardData }) {
           <span aria-hidden="true">
             <DocumentIcon size={32} />
           </span>
-          <p>No benchmark runs recorded yet</p>
-          <small>Start a new evaluation to see activity here.</small>
+          <p>{authenticationRequired ? 'Your run ledger is protected' : 'No benchmark runs recorded yet'}</p>
+          <small>{authenticationRequired ? 'Sign in to view recent benchmark activity.' : 'Start a new evaluation to see activity here.'}</small>
         </div>
       ) : (
         <ul className={styles.activityList}>
@@ -491,7 +517,7 @@ function RecentActivity({ data }: { data: DashboardData }) {
 
 /* ------------------------------------------------------------- passport */
 
-function CapabilityPassport({ data }: { data: DashboardData }) {
+function CapabilityPassport({ data, authenticationRequired }: { data: DashboardData; authenticationRequired: boolean }) {
   const passport = data.latestPassport;
   const model =
     passport && (data.modelRows.find((row) => row.modelId === passport.model_id)?.name ?? passport.model_id);
@@ -509,8 +535,8 @@ function CapabilityPassport({ data }: { data: DashboardData }) {
           <span aria-hidden="true">
             <PassportIcon size={32} />
           </span>
-          <p>No passport published yet</p>
-          <small>A passport is published only after a successful evaluation is verified.</small>
+          <p>{authenticationRequired ? 'Capability passports are protected' : 'No passport published yet'}</p>
+          <small>{authenticationRequired ? 'Sign in to inspect verified passports.' : 'A passport is published only after a successful evaluation is verified.'}</small>
         </div>
       ) : (
         <div className={styles.passportBody}>
@@ -548,7 +574,13 @@ function CapabilityPassport({ data }: { data: DashboardData }) {
 
 /* ---------------------------------------------------------------- shell */
 
-export function ProofLabDashboard({ data }: { data: DashboardData }) {
+export function ProofLabDashboard({
+  data,
+  authenticationRequired = false,
+}: {
+  data: DashboardData;
+  authenticationRequired?: boolean;
+}) {
   const signature =
     data.available && data.stats && data.latestRun
       ? [data.stats.benchmarks, data.stats.evaluated, data.latestRun.run_id, data.latestRun.state].join(':')
@@ -558,9 +590,22 @@ export function ProofLabDashboard({ data }: { data: DashboardData }) {
 
   return (
     <div className={styles.dashboard}>
-      <Header data={data} signature={signature} />
+      <Header data={data} signature={signature} authenticationRequired={authenticationRequired} />
 
-      {!data.available ? (
+      {authenticationRequired ? (
+        <div className={styles.offline} role="status">
+          <span className={styles.offlineIcon} aria-hidden="true">
+            <KeyIcon size={22} />
+          </span>
+          <div>
+            <strong>Sign in to open your Proof Lab records</strong>
+            <p>All workspace sections are available below. Private runs, engine state and verification data stay protected until sign-in.</p>
+          </div>
+          <Link className={styles.ghostCta} href="/proof-lab?sign-in=1">
+            Sign in
+          </Link>
+        </div>
+      ) : !data.available ? (
         <div className={styles.offline} role="alert">
           <span className={styles.offlineIcon} aria-hidden="true">
             <EngineIcon size={22} />
@@ -578,14 +623,14 @@ export function ProofLabDashboard({ data }: { data: DashboardData }) {
       <EvidenceBanner />
 
       <div className={styles.mainGrid}>
-        <Workbench data={data} />
-        <EvidenceIntegrity data={data} />
+        <Workbench data={data} authenticationRequired={authenticationRequired} />
+        <EvidenceIntegrity data={data} authenticationRequired={authenticationRequired} />
       </div>
 
       <div className={styles.footerGrid}>
-        <ModelComparison data={data} />
-        <RecentActivity data={data} />
-        <CapabilityPassport data={data} />
+        <ModelComparison data={data} authenticationRequired={authenticationRequired} />
+        <RecentActivity data={data} authenticationRequired={authenticationRequired} />
+        <CapabilityPassport data={data} authenticationRequired={authenticationRequired} />
       </div>
 
       <p className={styles.provenance}>

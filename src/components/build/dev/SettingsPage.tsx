@@ -123,21 +123,21 @@ export function SettingsPage() {
           <div className={styles.bridgePanel}>
             <div className={styles.crystalScene} aria-hidden="true">
               <svg viewBox="0 0 340 128" fill="none">
-                <ellipse cx="170" cy="102" rx="128" ry="14" stroke="#c9a2ff" strokeOpacity=".4" strokeWidth="1" />
-                <ellipse cx="170" cy="102" rx="74" ry="8" stroke="#d9bcff" strokeOpacity=".3" strokeWidth="1" />
-                <circle cx="170" cy="56" r="40" stroke="#bb8ef2" strokeOpacity=".45" strokeWidth="1" strokeDasharray="2 4" />
-                <path data-shimmer d="M170 16l16 34-16 44-16-44Z" fill="url(#set-crystal-fill)" stroke="#e9d5ff" strokeOpacity=".85" strokeWidth="1.2" />
-                <path d="M170 16v78M154 50h32" stroke="#f3e8ff" strokeOpacity=".5" strokeWidth=".8" />
-                <path d="M84 56a14 14 0 1 0 14 14 11 11 0 0 1-14-14Z" fill="#c9a2ff" opacity=".65" />
-                <path d="M256 56a14 14 0 1 1-14 14 11 11 0 0 0 14-14Z" fill="#c9a2ff" opacity=".65" />
+                <ellipse cx="170" cy="102" rx="128" ry="14" stroke="var(--brand)" strokeOpacity=".4" strokeWidth="1" />
+                <ellipse cx="170" cy="102" rx="74" ry="8" stroke="var(--text-2)" strokeOpacity=".3" strokeWidth="1" />
+                <circle cx="170" cy="56" r="40" stroke="var(--brand)" strokeOpacity=".45" strokeWidth="1" strokeDasharray="2 4" />
+                <path data-shimmer d="M170 16l16 34-16 44-16-44Z" fill="url(#set-crystal-fill)" stroke="var(--text-1)" strokeOpacity=".85" strokeWidth="1.2" />
+                <path d="M170 16v78M154 50h32" stroke="var(--text-1)" strokeOpacity=".5" strokeWidth=".8" />
+                <path d="M84 56a14 14 0 1 0 14 14 11 11 0 0 1-14-14Z" fill="var(--brand)" opacity=".65" />
+                <path d="M256 56a14 14 0 1 1-14 14 11 11 0 0 0 14-14Z" fill="var(--brand)" opacity=".65" />
                 {[[62, 96], [278, 96], [110, 26], [230, 26]].map(([x, y]) => (
-                  <circle key={`${x}-${y}`} cx={x} cy={y} r="1.7" fill="#d9bcff" opacity=".85" />
+                  <circle key={`${x}-${y}`} cx={x} cy={y} r="1.7" fill="var(--text-2)" opacity=".85" />
                 ))}
                 <defs>
                   <linearGradient id="set-crystal-fill" x1="170" y1="16" x2="170" y2="94" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#e9d5ff" stopOpacity=".85" />
-                    <stop offset=".55" stopColor="#8b54c9" stopOpacity=".55" />
-                    <stop offset="1" stopColor="#2a1745" stopOpacity=".8" />
+                    <stop stopColor="var(--text-1)" stopOpacity=".85" />
+                    <stop offset=".55" stopColor="var(--brand)" stopOpacity=".55" />
+                    <stop offset="1" stopColor="var(--bg-2)" stopOpacity=".8" />
                   </linearGradient>
                 </defs>
               </svg>

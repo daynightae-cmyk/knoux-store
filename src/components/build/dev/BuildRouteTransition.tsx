@@ -31,7 +31,7 @@ function intendedAnchor(event: MouseEvent) {
   return destination;
 }
 
-export function BuildRouteTransition({ label, code }: Readonly<{ label?: string; code?: string }>) {
+export function BuildRouteTransition({ label, code: _code }: Readonly<{ label?: string; code?: string }>) {
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -126,8 +126,8 @@ export function BuildRouteTransition({ label, code }: Readonly<{ label?: string;
         <span className="dev-route-transition__mark">
           <KnouxLivingSignature variant="inline" state="forming" />
         </span>
-        {code ? <span className="dev-route-transition__code">{`SECTION ${code}`}</span> : null}
-        <span className="dev-route-transition__word">KNOuX</span>
+        {/* VISUAL_R3 C5: the "SECTION N / KNOuX" box is removed permanently.
+            The signature mark and progress bar remain the only transition. */}
         <span className="dev-route-transition__bar"><i /></span>
         <span className="dev-route-transition__label">{label ? `BUILD · ${label}` : 'BUILD ENGINE'}</span>
       </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface RepositoryTopologySceneProps {
   seed: number;
@@ -23,6 +24,11 @@ export function RepositoryTopologyScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const text2 = readKnouxRgb('--text-2').join(',');
+    const ok = readKnouxRgb('--ok').join(',');
     const rand = seeded(seed);
     const graph = buildGraph(rand);
     let width = 0;
@@ -56,15 +62,15 @@ export function RepositoryTopologyScene({
       ctx.beginPath();
       ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
       if (isRegistry) {
-        ctx.fillStyle = `rgba(161,138,203,${0.14 * alpha})`;
+        ctx.fillStyle = `rgba(${brand},${0.14 * alpha})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(161,138,203,${0.55 * alpha})`;
+        ctx.strokeStyle = `rgba(${brand},${0.55 * alpha})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
       } else {
-        ctx.fillStyle = `rgba(232,229,238,${0.05 * alpha})`;
+        ctx.fillStyle = `rgba(${text1},${0.05 * alpha})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(232,229,238,${0.28 * alpha})`;
+        ctx.strokeStyle = `rgba(${text1},${0.28 * alpha})`;
         ctx.lineWidth = 0.8;
         ctx.stroke();
       }
@@ -81,8 +87,8 @@ export function RepositoryTopologyScene({
           ctx.moveTo(x - lineW / 2, ly);
           ctx.lineTo(x + lineW / 2, ly);
           ctx.strokeStyle = isRegistry
-            ? `rgba(178,150,214,${0.35 * alpha})`
-            : `rgba(232,229,238,${0.2 * alpha})`;
+            ? `rgba(${text2},${0.35 * alpha})`
+            : `rgba(${text1},${0.2 * alpha})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -91,7 +97,7 @@ export function RepositoryTopologyScene({
 
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08090a';
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       assembly = Math.min(1, assembly + dt * 0.22);
@@ -110,7 +116,7 @@ export function RepositoryTopologyScene({
         if (alpha <= 0.02) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226,224,231,${alpha})`;
+        ctx.fillStyle = `rgba(${text1},${alpha})`;
         ctx.fill();
       }
 
@@ -157,7 +163,7 @@ export function RepositoryTopologyScene({
           ctx.beginPath();
           ctx.moveTo(from.x, from.y);
           ctx.quadraticCurveTo(ex, ey, to.x, to.y);
-          ctx.strokeStyle = `rgba(161,138,203,${0.14 * eased})`;
+          ctx.strokeStyle = `rgba(${brand},${0.14 * eased})`;
           ctx.lineWidth = 1;
           ctx.stroke();
 
@@ -166,7 +172,7 @@ export function RepositoryTopologyScene({
             const bAlpha = 0.18 * eased;
             ctx.beginPath();
             ctx.arc(from.x, from.y, 3, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(178,150,214,${bAlpha})`;
+            ctx.fillStyle = `rgba(${text2},${bAlpha})`;
             ctx.fill();
           }
         }
@@ -195,8 +201,8 @@ export function RepositoryTopologyScene({
 
             // Glow
             const grad = ctx.createRadialGradient(tx, ty, 0, tx, ty, 8);
-            grad.addColorStop(0, `rgba(169,209,142,${0.8 * traceAlpha})`);
-            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            grad.addColorStop(0, `rgba(${ok},${0.8 * traceAlpha})`);
+            grad.addColorStop(1, 'transparent');
             ctx.beginPath();
             ctx.arc(tx, ty, 8, 0, Math.PI * 2);
             ctx.fillStyle = grad;
@@ -204,7 +210,7 @@ export function RepositoryTopologyScene({
 
             ctx.beginPath();
             ctx.arc(tx, ty, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(169,209,142,${traceAlpha})`;
+            ctx.fillStyle = `rgba(${ok},${traceAlpha})`;
             ctx.fill();
           }
         }
@@ -233,8 +239,8 @@ export function RepositoryTopologyScene({
         // Glow for registry
         if (node.isRegistry && eased > 0.4) {
           const g = ctx.createRadialGradient(fx, fy, 0, fx, fy, nw);
-          g.addColorStop(0, `rgba(161,138,203,${0.15 * eased})`);
-          g.addColorStop(1, 'rgba(0,0,0,0)');
+          g.addColorStop(0, `rgba(${brand},${0.15 * eased})`);
+          g.addColorStop(1, 'transparent');
           ctx.beginPath();
           ctx.arc(fx, fy, nw, 0, Math.PI * 2);
           ctx.fillStyle = g;
@@ -252,7 +258,7 @@ export function RepositoryTopologyScene({
           const pulse = 1 + Math.sin(t * 2.2) * 0.05 * cA;
           ctx.beginPath();
           ctx.arc(centralPos.x, centralPos.y, 22 * pulse, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(161,138,203,${0.3 * cA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.3 * cA})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

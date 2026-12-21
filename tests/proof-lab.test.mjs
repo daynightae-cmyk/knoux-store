@@ -29,11 +29,12 @@ test('the account boundary is still protected while the Proof Lab gate is public
 test('the gate resolves next through the shared same-origin resolver and falls back to the workspace', () => {
   const page = read('src/app/proof-lab/page.tsx');
   assert.match(page, /resolveRedirect\(candidate/);
-  assert.match(page, /const origin = configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/);
+  assert.match(page, /const origin = await requestOriginForCallbacks\(\)/);
   assert.match(page, /trustedOrigins\(origin, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
   assert.match(page, /fallback: PROOF_LAB_ENTRY/);
   assert.match(page, /const PROOF_LAB_ENTRY = '\/build\/proof-lab'/);
   assert.match(page, /if \(data\.user\) redirect\(next\)/);
+  assert.match(page, /if \(!params\['sign-in'\]\) redirect\(PROOF_LAB_ENTRY\)/);
   assert.match(page, /getAuthCapabilities\(\)/);
   // The gate must not read the evaluation engine.
   assert.doesNotMatch(page, /proof-lab\/engine|getEngine/);
@@ -41,16 +42,23 @@ test('the gate resolves next through the shared same-origin resolver and falls b
 
 test('OAuth sign-in carries the requested destination into the callback', () => {
   const actions = read('src/lib/auth/actions.ts');
-  assert.match(actions, /const next = resolveSignInDestination\(formData\)/);
-  assert.match(actions, /return configuredAuthOrigin\(\) \?\? 'http:\/\/localhost:3000'/, 'OAuth initiation must use the trusted deployment origin');
+  assert.match(actions, /const next = await resolveSignInDestination\(formData\)/);
+  assert.match(actions, /requestOriginForCallbacks\(\)/, 'OAuth initiation must use the trusted deployment origin, never a localhost fallback');
   assert.match(actions, /redirectTo: `\$\{origin\}\/auth\/callback\?next=\$\{encodeURIComponent\(next\)\}`/);
   // An absent next still resolves to DEFAULT_REDIRECT rather than an open URL.
   assert.match(actions, /resolveRedirect\(read\(formData, 'next'\)/);
 });
 
-test('every Proof Lab page uses the verified-session guard with its own deep link', () => {
+test('the anonymous dashboard exposes sections without reading private engine data', () => {
+  const page = read('src/app/build/proof-lab/page.tsx');
+  assert.match(page, /getProofLabUser\(\)/);
+  assert.match(page, /if \(!user\) return <ProofLabDashboard data=\{ANONYMOUS_DASHBOARD\} authenticationRequired \/>/);
+  assert.match(page, /const data = await loadDashboardData\(\)/);
+  assert.ok(page.indexOf('if (!user)') < page.indexOf('loadDashboardData()'), 'the anonymous return must precede the engine read');
+});
+
+test('every privileged Proof Lab page uses the verified-session guard with its own deep link', () => {
   const pages = {
-    'src/app/build/proof-lab/page.tsx': "'/build/proof-lab'",
     'src/app/build/proof-lab/new/page.tsx': "'/build/proof-lab/new'",
     'src/app/build/proof-lab/runs/page.tsx': "'/build/proof-lab/runs'",
     'src/app/build/proof-lab/runs/[id]/page.tsx': '`/build/proof-lab/runs/${id}`',
@@ -118,10 +126,12 @@ test('the live dashboard endpoint is authenticated and exposes only a ledger fin
   assert.doesNotMatch(route, /KNOUX_PROOF_LAB_ENGINE_KEY|x-api-key/);
 });
 
-test('Proof Lab is the thirteenth destination and its sub-routes stay active', () => {
+test('Proof Lab is the fourteenth destination and its sub-routes stay active', () => {
   const shell = read('src/components/build/dev/DevWorkspaceShell.tsx');
-  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '13'/);
-  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '14'/);
+  // Connected 01–17 numbering (VISUAL_R4 §3): FAU took 11 after Providers 10,
+  // so Proof Lab is the fourteenth destination and Settings the fifteenth.
+  assert.match(shell, /label: 'Proof Lab'[\s\S]*?href: BUILD_ROUTES\.proofLab[\s\S]*?code: '14'/);
+  assert.match(shell, /label: 'Settings'[\s\S]*?href: BUILD_ROUTES\.settings[\s\S]*?code: '15'/);
   assert.match(shell, /export function isDestinationActive/);
   assert.match(shell, /pathname\.startsWith\('\/build\/proof-lab\/'\)/);
   assert.match(shell, /isDestinationActive\(pathname, item\.href\)/);

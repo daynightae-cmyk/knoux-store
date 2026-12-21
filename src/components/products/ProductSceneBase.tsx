@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 interface ProductSceneBaseProps {
   motif: string;
@@ -28,6 +29,7 @@ export function ProductSceneBase({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
     let width = 0;
     let height = 0;
     let ratio = 1;
@@ -50,7 +52,7 @@ export function ProductSceneBase({
       time = timestamp;
 
       ctx.clearRect(0, 0, width, height);
-      drawScene(ctx, width, height, timestamp / 1000, dt, pointer);
+      drawScene(ctx, width, height, timestamp / 1000, dt, pointer, background);
 
       frame = requestAnimationFrame(tick);
     };
@@ -69,7 +71,7 @@ export function ProductSceneBase({
 
     const onResize = () => {
       layout();
-      if (reduced) drawScene(ctx, width, height, 0, 0, pointer);
+      if (reduced) drawScene(ctx, width, height, 0, 0, pointer, background);
     };
 
     const onVisibility = () => {
@@ -79,7 +81,7 @@ export function ProductSceneBase({
 
     layout();
     if (reduced) {
-      drawScene(ctx, width, height, 0, 0, pointer);
+      drawScene(ctx, width, height, 0, 0, pointer, background);
     } else {
       window.addEventListener('resize', onResize);
       document.addEventListener('visibilitychange', onVisibility);
@@ -102,9 +104,10 @@ function drawScene(
   height: number,
   _time: number,
   _dt: number,
-  _pointer: { x: number; y: number; active: boolean }
+  _pointer: { x: number; y: number; active: boolean },
+  background: string
 ) {
   // Base implementation - overridden by specific scenes
-  ctx.fillStyle = '#08090a';
+  ctx.fillStyle = background;
   ctx.fillRect(0, 0, width, height);
 }

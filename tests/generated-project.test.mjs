@@ -194,15 +194,17 @@ test('operation execution cannot adopt an existing destination', async () => {
 
 test('the workbench wires reviewed static execution into its shipped surfaces', async () => {
   const read = (relative) => fs.readFile(new URL(relative, import.meta.url), 'utf8');
-  const [monitor, home, component] = await Promise.all([
+  const [monitor, studio, component] = await Promise.all([
     read('../src/components/build/generator/GenerationMonitor.tsx'),
-    read('../src/components/build/dev/DevWorkspaceHome.tsx'),
+    // R3: Build Studio is the surface that mounts the reviewed execution now
+    // (DevWorkspaceHome routes /build#workspace to BuildStudio).
+    read('../src/components/build/r3/BuildStudio.tsx'),
     read('../src/components/build/generator/GeneratedProjectExecution.tsx'),
   ]);
   assert.match(monitor, /GeneratedProjectExecution/);
   assert.match(monitor, /plan\?\.generatedProject/);
-  assert.match(home, /GeneratedProjectExecution/);
-  assert.match(home, /plan\.generatedProject/);
+  assert.match(studio, /GeneratedProjectExecution/);
+  assert.match(studio, /plan\?\.generatedProject/);
   assert.match(component, /GENERATED_PROJECT_CONFIRMATION/);
   assert.match(component, /\/api\/build\/generated-projects/);
   assert.match(component, /method: 'DELETE'/);

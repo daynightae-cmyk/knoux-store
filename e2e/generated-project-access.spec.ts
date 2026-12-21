@@ -23,8 +23,14 @@ test('the published Build routes enforce sign-in and same-origin execution', asy
 test('production Build hash renders an interactive workspace entry', async ({ page }, info) => {
   await page.goto('/build/#workspace');
   const workspace = page.getByRole('region', { name: 'Build workspace', exact: true });
-  const view = workspace.getByRole('group', { name: 'Workspace view' });
-  await view.getByRole('button', { name: 'REGISTRY', exact: true }).click();
+  // The hash entry really renders the workspace section (R3 BuildStudio).
+  await expect(workspace).toBeVisible();
+  // R3: the old `group "Workspace view"` inside the workspace no longer
+  // exists; the R3 shell header owns the ONE source of Build surface tabs,
+  // `nav "Build surfaces"` (R3Shell.tsx). The old label survives only in the
+  // i18n dictionary (route-copy.ts), never rendered.
+  const surfaces = page.getByRole('navigation', { name: 'Build surfaces' });
+  await surfaces.getByRole('button', { name: 'REGISTRY', exact: true }).click();
   await expect(page.getByRole('group', { name: 'KNOuX products', exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath('production-build-entry.png') });
 });

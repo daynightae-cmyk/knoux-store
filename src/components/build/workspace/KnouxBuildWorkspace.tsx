@@ -23,6 +23,7 @@ import {
   type ReactNode,
 } from 'react';
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 import {
   buildReducer,
   initialBuildState,
@@ -147,6 +148,14 @@ async function getJson<T>(url: string): Promise<FactResult<T>> {
   }
 }
 
+/**
+ * The exact copy the workspace reports when the deployment answers 401/403.
+ * Exported so consumers (the preview binding) can tell the access boundary —
+ * a deployment policy, not a generation failure — apart from a real error.
+ */
+export const ACCESS_REFUSED_MESSAGE =
+  'This deployment is read behind a KNOuX account. Sign in to inspect the project, its Git state and its environment.';
+
 const UNREADABLE_GIT: NonNullable<BuildWorkspaceState['git']> = {
   available: false,
   branch: null,
@@ -180,7 +189,7 @@ export async function readWorkspaceFacts(
     dispatch({
       type: 'status/error',
       error: project.refused
-        ? 'This deployment is read behind a KNOuX account. Sign in to inspect the project, its Git state and its environment.'
+        ? ACCESS_REFUSED_MESSAGE
         : 'The project snapshot could not be read on this deployment. Every surface below is therefore showing an unknown state rather than an assumed one.',
     });
   } else {
@@ -333,6 +342,7 @@ export function KnouxBuildWorkspace() {
 export type { BuildWorkspaceState };
 export function BuildStateProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(buildReducer, initialBuildState);
+  const pathname = usePathname();
   const setSky = useSetStarfieldVisual();
   const formation = useMemo(() => {
     const topology = deriveTopology(state.engineering.plan ?? state.engineering.draftPlan ?? {});
@@ -342,13 +352,17 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
   useEffect(() => () => { setSky?.({ phase: 'ambient', nodes: [], edges: [] }); }, [setSky]);
   const generation = useRef(0);
   const refresh = useCallback(async () => {
+    // Proof Lab owns an independent engine snapshot; it does not use the
+    // Project/Git/Environment/Integrations facts and must not request them
+    // anonymously merely because it shares the Build navigation shell.
+    if (pathname === '/build/proof-lab') return;
     const current = ++generation.current;
     dispatch({ type: 'status/loading' });
     await Promise.all([
       readWorkspaceFacts(dispatch, () => current !== generation.current, state.projectRef),
       getJson<import('@/lib/build/integration-types').IntegrationSnapshot>('/api/build/integrations').then((result) => { if (current === generation.current && result.ok) dispatch({ type: 'integrations/resolved', snapshot: result.value }); }),
     ]);
-  }, [state.projectRef]);
+  }, [pathname, state.projectRef]);
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem('knoux-build-active-project');

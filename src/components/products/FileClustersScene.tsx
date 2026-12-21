@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface FileClustersSceneProps {
   seed: number;
@@ -23,6 +24,9 @@ export function FileClustersScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
     const rand = seeded(seed);
     const layers = buildLayers(rand);
     let width = 0;
@@ -54,15 +58,15 @@ export function FileClustersScene({
         const fh = size;
         ctx.beginPath();
         ctx.roundRect(x - fw / 2, y - fh / 2, fw, fh, r);
-        ctx.fillStyle = `rgba(161,138,203,${0.08 * alpha})`;
+        ctx.fillStyle = `rgba(${brand},${0.08 * alpha})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(161,138,203,${0.45 * alpha})`;
+        ctx.strokeStyle = `rgba(${brand},${0.45 * alpha})`;
         ctx.lineWidth = 1;
         ctx.stroke();
         // Folder tab
         ctx.beginPath();
         ctx.roundRect(x - fw * 0.35, y - fh / 2 - 4, fw * 0.4, 5, [2, 2, 0, 0]);
-        ctx.fillStyle = `rgba(161,138,203,${0.25 * alpha})`;
+        ctx.fillStyle = `rgba(${brand},${0.25 * alpha})`;
         ctx.fill();
       } else {
         // File: rectangular
@@ -71,17 +75,17 @@ export function FileClustersScene({
         ctx.beginPath();
         ctx.roundRect(x - fw / 2, y - fh / 2, fw, fh, r);
         if (isDuplicate) {
-          ctx.fillStyle = `rgba(161,138,203,${0.06 * alpha})`;
+          ctx.fillStyle = `rgba(${brand},${0.06 * alpha})`;
           ctx.fill();
           ctx.setLineDash([2, 2]);
-          ctx.strokeStyle = `rgba(161,138,203,${0.3 * alpha})`;
+          ctx.strokeStyle = `rgba(${brand},${0.3 * alpha})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
           ctx.setLineDash([]);
         } else {
-          ctx.fillStyle = `rgba(232,229,238,${0.06 * alpha})`;
+          ctx.fillStyle = `rgba(${text1},${0.06 * alpha})`;
           ctx.fill();
-          ctx.strokeStyle = `rgba(232,229,238,${0.3 * alpha})`;
+          ctx.strokeStyle = `rgba(${text1},${0.3 * alpha})`;
           ctx.lineWidth = 0.7;
           ctx.stroke();
         }
@@ -93,7 +97,7 @@ export function FileClustersScene({
             ctx.beginPath();
             ctx.moveTo(x - lw / 2, ly);
             ctx.lineTo(x + lw / 2, ly);
-            ctx.strokeStyle = `rgba(232,229,238,${0.15 * alpha})`;
+            ctx.strokeStyle = `rgba(${text1},${0.15 * alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -103,7 +107,7 @@ export function FileClustersScene({
 
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08090a';
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       assembly = Math.min(1, assembly + dt * 0.22);
@@ -122,7 +126,7 @@ export function FileClustersScene({
         if (alpha <= 0.02) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226,224,231,${alpha})`;
+        ctx.fillStyle = `rgba(${text1},${alpha})`;
         ctx.fill();
       }
 
@@ -140,14 +144,14 @@ export function FileClustersScene({
           ctx.beginPath();
           ctx.moveTo(cx - bw, zy);
           ctx.lineTo(cx + bw, zy);
-          ctx.strokeStyle = `rgba(161,138,203,${0.06 * bandA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.06 * bandA})`;
           ctx.lineWidth = 16;
           ctx.stroke();
           // Label line
           ctx.beginPath();
           ctx.moveTo(cx - bw, zy);
           ctx.lineTo(cx + bw, zy);
-          ctx.strokeStyle = `rgba(161,138,203,${0.12 * bandA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.12 * bandA})`;
           ctx.lineWidth = 0.5;
           ctx.stroke();
         }
@@ -177,7 +181,7 @@ export function FileClustersScene({
           ctx.setLineDash([3, 4]);
           ctx.moveTo(axp, ayp);
           ctx.lineTo(bxp, byp);
-          ctx.strokeStyle = `rgba(161,138,203,${0.2 * connA})`;
+          ctx.strokeStyle = `rgba(${brand},${0.2 * connA})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
           ctx.setLineDash([]);

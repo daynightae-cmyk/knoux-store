@@ -38,7 +38,7 @@ export function OrbitRings({ className }: { className?: string }) {
         ))}
         {CONNECTORS.map((d) => <path key={d} d={d} opacity=".26" />)}
       </g>
-      <g fill="#f3e8ff">
+      <g fill="var(--text-1)">
         {NODES.map((node) => <circle key={`${node.cx}-${node.cy}`} {...node} />)}
       </g>
     </svg>

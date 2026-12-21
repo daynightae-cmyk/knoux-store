@@ -15,8 +15,8 @@ export function ParticleMark({ patternId, className, dense = false }: Readonly<{
   dense?: boolean;
 }>) {
   const cell = dense
-    ? { w: 8, h: 9, dots: [[2, 2, 1.9, '#fff'], [6, 6, 1.3, '#c6a4ff'], [1, 7, 0.9, '#fff'], [6, 1, 0.7, '#b486ff']] as ReadonlyArray<readonly [number, number, number, string]> }
-    : { w: 12, h: 13, dots: [[3, 3, 1.6, '#fff'], [9, 9, 1, '#c6a4ff'], [1, 10, 0.7, '#fff'], [8, 2, 0.5, '#b486ff']] as ReadonlyArray<readonly [number, number, number, string]> };
+    ? { w: 8, h: 9, dots: [[2, 2, 1.9, 'var(--text-1)'], [6, 6, 1.3, 'var(--text-2)'], [1, 7, 0.9, 'var(--text-1)'], [6, 1, 0.7, 'var(--brand)']] as ReadonlyArray<readonly [number, number, number, string]> }
+    : { w: 12, h: 13, dots: [[3, 3, 1.6, 'var(--text-1)'], [9, 9, 1, 'var(--text-2)'], [1, 10, 0.7, 'var(--text-1)'], [8, 2, 0.5, 'var(--brand)']] as ReadonlyArray<readonly [number, number, number, string]> };
   return (
     <svg className={className} viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} aria-hidden="true">
       <defs>
@@ -27,7 +27,7 @@ export function ParticleMark({ patternId, className, dense = false }: Readonly<{
         </pattern>
       </defs>
       {MARK_PATHS.map(({ id, d }) => (
-        <path key={id} d={d} fill={`url(#${patternId})`} stroke="#f3e8ff" strokeWidth="3.5" strokeDasharray="2 3" />
+        <path key={id} d={d} fill={`url(#${patternId})`} stroke="var(--text-1)" strokeWidth="3.5" strokeDasharray="2 3" />
       ))}
     </svg>
   );

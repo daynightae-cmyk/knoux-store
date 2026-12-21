@@ -64,6 +64,30 @@ function StageIcon({ kind }: { kind: string }) {
   );
 }
 
+/**
+ * The one-second runtime clock owns its own state so a running generation does
+ * not re-render the whole engineering workspace — preview, code and terminal
+ * surfaces included — once per second while tokens stream in.
+ */
+function RuntimeClock({ startedAt }: { startedAt: number | null }) {
+  // The seed comes from the lazy initialiser, not a setState inside the effect:
+  // a synchronous `setNow(Date.now())` here is exactly what
+  // `react-hooks/set-state-in-effect` rejects, and it is redundant. `elapsed`
+  // clamps with `Math.max(0, …)`, so a stale seed between the startedAt change
+  // and the first tick reads 00:00:00 — correct for a request that has only
+  // just started — and the interval takes over from there.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (startedAt === null) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [startedAt]);
+  if (startedAt === null) return <span className={styles.runtimeClock}>NO ACTIVE REQUEST</span>;
+  const elapsed = Math.max(0, Math.floor((now - startedAt) / 1000));
+  const clock = `${String(Math.floor(elapsed / 3600)).padStart(2, '0')}:${String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
+  return <span className={styles.runtimeClock}>RUNTIME {clock}</span>;
+}
+
 export function EngineeringWorkspace({
   area,
   context,
@@ -132,14 +156,6 @@ export function EngineeringWorkspace({
     ? runner
     : { enabled: false, allowedTasks: [], message: 'Verification requires a signed-in operator on this deployment.', loading: state.access === 'unknown' };
 
-  const [now, setNow] = useState(0);
-  useEffect(() => {
-    if (startedAt === null) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, [startedAt]);
-  const elapsed = startedAt === null ? 0 : Math.max(0, Math.floor((now - startedAt) / 1000));
-
   const scope = `${state.projectRef ?? ''}|${state.git?.headSha ?? ''}`;
   const scopeRef = useRef(scope);
   useEffect(() => { scopeRef.current = scope; }, [scope]);
@@ -157,7 +173,7 @@ export function EngineeringWorkspace({
     const record = (message: string) => { if (isCurrent()) dispatch({ type: 'activity/record', message }); };
     const checkout = { project: state.project?.name ?? null, worktree: state.project?.root ?? null, branch: state.git?.branch ?? null, projectRef: state.projectRef, projectId: state.project?.id ?? null, headSha: state.git?.headSha ?? null };
     dispatch({ type: 'engineering/begin', requestId: request.id, context: checkout, requested: { mode: state.ai.routingMode, profile: state.ai.generationProfile, providerId: state.ai.routingMode === 'manual' ? state.ai.providerId : null, modelId: state.ai.routingMode === 'manual' ? state.ai.modelId : null, buildMode: state.ai.buildMode } });
-    setStartedAt(Date.now()); setNow(Date.now());
+    setStartedAt(Date.now());
     record(`Engineering request submitted: ${requirement.slice(0, 120)}`);
     try {
       const { compileBuildIntent } = await import('@/lib/build/intent');
@@ -245,7 +261,6 @@ export function EngineeringWorkspace({
     { id: 'build', label: 'Build', task: 'build' },
   ];
 
-  const clock = `${String(Math.floor(elapsed / 3600)).padStart(2, '0')}:${String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
   const previewUrl = state.runtime.url && !state.projectRef ? `${state.runtime.url}${state.workspace.selectedRoute ?? '/'}` : null;
 
   const activitySteps = [
@@ -276,7 +291,7 @@ export function EngineeringWorkspace({
           <div><strong>{state.git?.available ? (synced ? 'SYNCED' : `AHEAD ${state.git.ahead ?? '?'} / BEHIND ${state.git.behind ?? '?'}`) : 'GIT UNREAD'}</strong><small>{state.environment.fetchedAt ? `Measured ${state.environment.fetchedAt.slice(11, 19)}` : 'Not measured'}</small></div>
         </div>
         <button type="button" className={styles.projectLauncher} onClick={() => setLauncherOpen(true)}>Open / Import project</button>
-        <span className={styles.runtimeClock}>{startedAt === null ? 'NO ACTIVE REQUEST' : `RUNTIME ${clock}`}</span>
+        <RuntimeClock startedAt={startedAt} />
         <div className={styles.mobileZoneTabs} role="group" aria-label="Workspace panel">
           <button type="button" aria-pressed={mobileZone === 'preview'} onClick={() => setMobileZone('preview')}>Preview</button>
           <button type="button" aria-pressed={mobileZone === 'engine'} onClick={() => setMobileZone('engine')}>Generation</button>

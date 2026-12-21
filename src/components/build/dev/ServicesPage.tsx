@@ -93,10 +93,10 @@ export function ServicesPage() {
         </div>
         <div className={styles.mastheadScene} data-masthead-scene="" aria-hidden="true">
           <svg className={styles.orbit} viewBox="0 0 420 240" fill="none">
-            <ellipse cx="210" cy="120" rx="190" ry="74" stroke="#bb8ef2" strokeOpacity=".45" strokeWidth="1" transform="rotate(-8 210 120)" />
-            <ellipse cx="210" cy="120" rx="120" ry="44" stroke="#c9a2ff" strokeOpacity=".35" strokeWidth="1" transform="rotate(6 210 120)" />
+            <ellipse cx="210" cy="120" rx="190" ry="74" stroke="var(--brand)" strokeOpacity=".45" strokeWidth="1" transform="rotate(-8 210 120)" />
+            <ellipse cx="210" cy="120" rx="120" ry="44" stroke="var(--brand)" strokeOpacity=".35" strokeWidth="1" transform="rotate(6 210 120)" />
             {[[40, 150], [120, 60], [300, 52], [382, 140], [250, 196]].map(([x, y]) => (
-              <g key={`${x}-${y}`}><circle cx={x} cy={y} r="4" fill="#c07cff" opacity=".85" /><circle cx={x} cy={y} r="1.8" fill="#fff" /></g>
+              <g key={`${x}-${y}`}><circle cx={x} cy={y} r="4" fill="var(--brand)" opacity=".85" /><circle cx={x} cy={y} r="1.8" fill="var(--text-1)" /></g>
             ))}
           </svg>
           <ParticleMark patternId="services-platform-mark" className={styles.mark} dense />

@@ -13,8 +13,8 @@
   justify-content: center;
   background: radial-gradient(
     ellipse at center,
-    rgba(10, 5, 20, 0.95) 0%,
-    rgba(5, 2, 10, 0.98) 100%
+    color-mix(in srgb, var(--bg-0) 95%, transparent) 0%,
+    color-mix(in srgb, var(--bg-0) 98%, transparent) 100%
   );
   pointer-events: none;
   opacity: 1;
@@ -32,8 +32,8 @@
   height: 600px;
   background: radial-gradient(
     circle,
-    rgba(88, 28, 135, 0.3) 0%,
-    rgba(88, 28, 135, 0.1) 40%,
+    color-mix(in srgb, var(--bg-2) 30%, transparent) 0%,
+    color-mix(in srgb, var(--bg-2) 10%, transparent) 40%,
     transparent 70%
   );
   border-radius: 50%;
@@ -166,7 +166,7 @@
   letter-spacing: 0.2em;
   color: var(--signal-amber);
   text-transform: uppercase;
-  text-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--gold) 60%, transparent);
 }
 
 @keyframes kcore-label-appear {
@@ -216,6 +216,6 @@
   }
   
   .kcore-label-text {
-    font-size: 10px;
+    font-size: 12px;
   }
 }

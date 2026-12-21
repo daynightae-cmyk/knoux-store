@@ -1,0 +1,19 @@
+{
+  "screen": "hub",
+  "basis": "VISUAL_R3 §1 target structure, expressed on the same 1672x941 canvas as §2.1",
+  "referenceFile": null,
+  "referenceAvailability": "The named Hub reference (KNOUX Build OS Project Hub.png) and the three fallback candidates are NOT present in this repository. Region geometry below is the owner-written §1 composition (hero, 4 KPI, quick actions, My Projects, right rail, bottom cards); it is a spec-derived map, not a copy of a missing bitmap. SSIM is therefore Unverified for Hub.",
+  "canvas": { "w": 1672, "h": 941 },
+  "regions": {
+    "header": { "x": 0, "y": 0, "w": 1672, "h": 56 },
+    "sidebar": { "x": 1424, "y": 56, "w": 248, "h": 857 },
+    "footer": { "x": 0, "y": 913, "w": 1672, "h": 28 },
+    "project-hub": { "x": 20, "y": 56, "w": 1404, "h": 857 },
+    "hub-main": { "x": 20, "y": 76, "w": 1040, "h": 790 },
+    "hub-rail": { "x": 1088, "y": 76, "w": 316, "h": 790 },
+    "hub-hero": { "x": 20, "y": 76, "w": 1040, "h": 92 },
+    "hub-quick": { "x": 20, "y": 274, "w": 1040, "h": 120 },
+    "hub-projects": { "x": 20, "y": 410, "w": 1040, "h": 280 },
+    "hub-bottom": { "x": 20, "y": 706, "w": 1040, "h": 160 }
+  }
+}

@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+/**
+ * R3 migration (CI run 50390278266, e2e/build-hub.spec.ts:21 element not
+ * found): on /build#workspace the workspace section now renders the R3
+ * BuildStudio, whose preview surface is `region "Project Preview"`
+ * (BuildStudio.tsx). The old `region "Preview workspace"` exists only as an
+ * i18n dictionary entry. The surface tabs moved out of the workspace section:
+ * the R3 shell header owns the ONE tab source, `nav "Build surfaces"`
+ * (R3Shell.tsx), so that assertion is page-scoped. Tests 2-4 below already
+ * pass against the real R3 hub and are unchanged.
+ */
 test('Build hub links to the real platform and preserves workspace entry in browser history', async ({ page }) => {
   await page.goto('/build?intro=1');
   const hub = page.getByRole('region', { name: 'Welcome to KNOUX STORE' });
@@ -18,9 +28,10 @@ test('Build hub links to the real platform and preserves workspace entry in brow
   await expect(page).toHaveURL(/\/build(\?intro=1)?#workspace$/);
   const workspace = page.getByRole('region', { name: 'Build workspace' });
   await expect(workspace).toBeFocused();
-  await expect(workspace.getByRole('region', { name: 'Preview workspace' })).toBeVisible();
+  await expect(workspace.getByRole('region', { name: 'Project Preview' })).toBeVisible();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(workspace.getByRole('group', { name: 'Workspace view' })).toBeVisible();
+  // The shell header owns the tab source; it is not inside the workspace section.
+  await expect(page.getByRole('navigation', { name: 'Build surfaces' })).toBeVisible();
   await page.goBack();
   await expect(hub).toBeVisible();
 });

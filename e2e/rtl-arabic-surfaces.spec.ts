@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// Exercise the shipped Arabic-first default: no stored language preference.
+test.use({ storageState: { cookies: [], origins: [] } });
+
 const ARABIC_FEATURES = [
   'استكشف المجموعة',
   'أنشئ موقعك',
@@ -14,25 +17,13 @@ const ENGLISH_FEATURES = [
   'Go Premium',
 ];
 
-test('WordPress arrival shortcuts and studio journeys render Arabic in AR and preserve English + bilingual heading', async ({ page }) => {
+test('WordPress arrival shortcuts and studio journeys render in the visitor language (Arabic-first default) and preserve English + bilingual heading', async ({ page }) => {
   await page.goto('/wordpress');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-
-  const featuresNav = page.locator('[data-scene="wordpress-welcome"] nav').last();
-  await expect(featuresNav).toHaveAttribute('aria-label', 'Studio shortcuts');
-  for (const label of ENGLISH_FEATURES) {
-    await expect(featuresNav).toContainText(label);
-  }
-
-  // Switch to Arabic via the persistent picker.
-  await page.locator('header select:visible').first().selectOption('ar');
+  // The Arabic-first document receives AR/RTL by default.
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 
-  // Intentional bilingual arrival header stays intact.
-  await expect(page.locator('#wp-welcome-title')).toContainText('ARRIVAL EXPERIENCE');
-  await expect(page.locator('[data-scene="wordpress-welcome"]')).toContainText('بوابة الدخول إلى الاستوديو');
-
+  const featuresNav = page.locator('[data-scene="wordpress-welcome"] nav').last();
   // Feature rail Arabic labels, aria-label, and tooltips must be active and visible.
   await expect(featuresNav).toHaveAttribute('aria-label', 'اختصارات الاستوديو');
   for (const label of ARABIC_FEATURES) {
@@ -40,6 +31,24 @@ test('WordPress arrival shortcuts and studio journeys render Arabic in AR and pr
   }
   const firstShortcut = featuresNav.locator('a').first();
   await expect(firstShortcut).toHaveAttribute('title', /استكشف المجموعة/);
+
+  // Intentional bilingual arrival header stays intact.
+  await expect(page.locator('#wp-welcome-title')).toContainText('ARRIVAL EXPERIENCE');
+  await expect(page.locator('[data-scene="wordpress-welcome"]')).toContainText('بوابة الدخول إلى الاستوديو');
+
+  // Switch to English via the persistent picker — the English contract must survive.
+  await page.locator('header select:visible').first().selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(featuresNav).toHaveAttribute('aria-label', 'Studio shortcuts');
+  for (const label of ENGLISH_FEATURES) {
+    await expect(featuresNav).toContainText(label);
+  }
+
+  // Back to Arabic for the studio-journey part (Arabic rail names below).
+  await page.locator('header select:visible').first().selectOption('ar');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 
   // Open WordPress Studio and verify Arabic journey rail labels + active state.
   await page.locator('[data-enter-studio]').click();

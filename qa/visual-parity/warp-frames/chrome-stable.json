@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-12-16T17:54:38.289Z",
+  "chrome": {
+    "header": [
+      0,
+      0,
+      1672,
+      56
+    ],
+    "sidebar": [
+      1424,
+      56,
+      248,
+      857
+    ],
+    "footer": [
+      0,
+      913,
+      1672,
+      28
+    ]
+  },
+  "document": [
+    1672,
+    941
+  ],
+  "chromeStableNoScroll": true,
+  "frames": "qa/visual-parity/warp-frames/frame-1..5.png",
+  "instrument": "qa/visual-parity/warp-r3.mjs"
+}

@@ -6,8 +6,8 @@
  * the site or, worse, is quietly widened until it does not. The evidence this
  * file is built from:
  *
- *   fonts        system stack only — `--sans: Arial, Helvetica, sans-serif`
- *                and friends. No `next/font`, no `@font-face`, no webfont host.
+ *   fonts        IBM Plex Sans Arabic is loaded through `next/font/google` and
+ *                served self-hosted, so `font-src 'self' data:` is sufficient.
  *   images       every third-party image is requested through `/api/wp-image`,
  *                so the browser only ever loads an image from this origin.
  *   frames       the workspace previews are same-origin (`/products/[slug]`).

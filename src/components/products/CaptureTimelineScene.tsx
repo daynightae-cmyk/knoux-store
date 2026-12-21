@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { readKnouxColor, readKnouxRgb } from '@/lib/knoux-runtime-colors';
 
 interface CaptureTimelineSceneProps {
   seed: number;
@@ -23,6 +24,10 @@ export function CaptureTimelineScene({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const background = readKnouxColor('--bg-0');
+    const brand = readKnouxRgb('--brand').join(',');
+    const text1 = readKnouxRgb('--text-1').join(',');
+    const text2 = readKnouxRgb('--text-2').join(',');
     const rand = seeded(seed);
     const layers = buildLayers(rand);
     let width = 0;
@@ -47,7 +52,7 @@ export function CaptureTimelineScene({
 
     const draw = (t: number, dt: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#08090a';
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
 
       assembly = Math.min(1, assembly + dt * 0.2);
@@ -66,7 +71,7 @@ export function CaptureTimelineScene({
         if (alpha <= 0.02) continue;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226,224,231,${alpha})`;
+        ctx.fillStyle = `rgba(${text1},${alpha})`;
         ctx.fill();
       }
 
@@ -85,7 +90,7 @@ export function CaptureTimelineScene({
           { x: cx + size, y: cy + size * 0.7 },
         ];
 
-        ctx.strokeStyle = `rgba(161,138,203,${alpha})`;
+        ctx.strokeStyle = `rgba(${brand},${alpha})`;
         ctx.lineWidth = 2;
 
         for (const c of corners) {
@@ -107,7 +112,7 @@ export function CaptureTimelineScene({
         // Subtle frame boundary (very low alpha)
         ctx.beginPath();
         ctx.rect(cx - size, cy - size * 0.7, size * 2, size * 1.4);
-        ctx.strokeStyle = `rgba(161,138,203,${0.06 * eased})`;
+        ctx.strokeStyle = `rgba(${brand},${0.06 * eased})`;
         ctx.lineWidth = 0.7;
         ctx.stroke();
       }
@@ -127,7 +132,7 @@ export function CaptureTimelineScene({
           ctx.beginPath();
           ctx.moveTo(cx - laneWidth, ly);
           ctx.lineTo(cx + laneWidth, ly);
-          ctx.strokeStyle = `rgba(161,138,203,${alpha})`;
+          ctx.strokeStyle = `rgba(${brand},${alpha})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
 
@@ -142,7 +147,7 @@ export function CaptureTimelineScene({
               ctx.beginPath();
               ctx.moveTo(mx, ly - (majorMark ? 4 : 2));
               ctx.lineTo(mx, ly + (majorMark ? 4 : 2));
-              ctx.strokeStyle = `rgba(232,229,238,${(majorMark ? 0.4 : 0.2) * markerA})`;
+              ctx.strokeStyle = `rgba(${text1},${(majorMark ? 0.4 : 0.2) * markerA})`;
               ctx.lineWidth = majorMark ? 1 : 0.6;
               ctx.stroke();
             }
@@ -157,9 +162,9 @@ export function CaptureTimelineScene({
         const waveY = cy + scale * 0.06;
 
         const channels = [
-          { freq: 4.2, amp: 18, phase: 0, alpha: 0.55, color: [161, 138, 203] },
-          { freq: 7.1, amp: 11, phase: 1.1, alpha: 0.35, color: [200, 180, 230] },
-          { freq: 2.8, amp: 8, phase: 2.4, alpha: 0.2, color: [232, 229, 238] },
+          { freq: 4.2, amp: 18, phase: 0, alpha: 0.55, color: brand },
+          { freq: 7.1, amp: 11, phase: 1.1, alpha: 0.35, color: text2 },
+          { freq: 2.8, amp: 8, phase: 2.4, alpha: 0.2, color: text1 },
         ];
 
         for (const ch of channels) {
@@ -172,8 +177,7 @@ export function CaptureTimelineScene({
             if (xi === 0) ctx.moveTo(wx, wy);
             else ctx.lineTo(wx, wy);
           }
-          const [cr, cg, cb] = ch.color;
-          ctx.strokeStyle = `rgba(${cr},${cg},${cb},${ch.alpha * waveA})`;
+          ctx.strokeStyle = `rgba(${ch.color},${ch.alpha * waveA})`;
           ctx.lineWidth = ch.amp > 15 ? 1.8 : 1;
           ctx.stroke();
         }
@@ -191,13 +195,13 @@ export function CaptureTimelineScene({
         // Background track
         ctx.beginPath();
         ctx.roundRect(cx - barMaxW / 2, barY - barH / 2, barMaxW, barH, 1);
-        ctx.fillStyle = `rgba(161,138,203,${0.08 * diskA})`;
+        ctx.fillStyle = `rgba(${brand},${0.08 * diskA})`;
         ctx.fill();
 
         // Fill
         ctx.beginPath();
         ctx.roundRect(cx - barMaxW / 2, barY - barH / 2, barMaxW * diskProgress, barH, 1);
-        ctx.fillStyle = `rgba(161,138,203,${0.4 * diskA})`;
+        ctx.fillStyle = `rgba(${brand},${0.4 * diskA})`;
         ctx.fill();
       }
 
@@ -210,12 +214,12 @@ export function CaptureTimelineScene({
 
         ctx.beginPath();
         ctx.arc(rx, ry, 5 * pulse, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(161,138,203,${0.5 * recA})`;
+        ctx.fillStyle = `rgba(${brand},${0.5 * recA})`;
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(rx, ry, 10 * pulse, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(161,138,203,${0.2 * recA})`;
+        ctx.strokeStyle = `rgba(${brand},${0.2 * recA})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }

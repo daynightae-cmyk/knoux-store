@@ -13,7 +13,7 @@
   isolation: isolate;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  gap: clamp(10px, 1.5vh, 20px);
+  gap: clamp(12px, 1.5vh, 20px);
   min-height: 100svh;
   box-sizing: border-box;
   padding: clamp(14px, 2.2vh, 26px) clamp(18px, 2.8vw, 44px) clamp(16px, 2.6vh, 30px);
@@ -31,24 +31,24 @@
 .knoux-stage__sky {
   position: absolute; inset: 0; z-index: -4; pointer-events: none;
   background:
-    radial-gradient(ellipse 54% 46% at 50% 108%, rgba(124, 58, 237, .34), transparent 66%),
-    radial-gradient(ellipse 46% 40% at 6% -8%, rgba(109, 40, 217, .30), transparent 72%),
-    radial-gradient(ellipse 44% 38% at 94% 4%, rgba(88, 28, 135, .34), transparent 70%),
-    linear-gradient(180deg, #07040f 0%, #05030b 48%, #090514 100%);
+    radial-gradient(ellipse 54% 46% at 50% 108%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 66%),
+    radial-gradient(ellipse 46% 40% at 6% -8%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 72%),
+    radial-gradient(ellipse 44% 38% at 94% 4%, color-mix(in srgb, var(--bg-2) 34%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-0) 48%, var(--bg-0) 100%);
 }
 .knoux-stage__nebula {
   position: absolute; inset: -12%; z-index: -3; pointer-events: none;
   background:
-    radial-gradient(ellipse 30% 24% at 26% 58%, rgba(168, 85, 247, .28), transparent 72%),
-    radial-gradient(ellipse 26% 20% at 74% 36%, rgba(192, 132, 252, .22), transparent 74%),
-    radial-gradient(ellipse 40% 22% at 52% 96%, rgba(147, 51, 234, .26), transparent 74%);
+    radial-gradient(ellipse 30% 24% at 26% 58%, color-mix(in srgb, var(--brand) 28%, transparent), transparent 72%),
+    radial-gradient(ellipse 26% 20% at 74% 36%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 74%),
+    radial-gradient(ellipse 40% 22% at 52% 96%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 74%);
   filter: blur(22px);
 }
 .knoux-stage__stars {
   position: absolute; inset: 0; z-index: -3; pointer-events: none; opacity: .6;
   background-image:
-    radial-gradient(rgba(238, 225, 255, .72) .7px, transparent .8px),
-    radial-gradient(rgba(196, 164, 255, .5) .6px, transparent .7px);
+    radial-gradient(color-mix(in srgb, var(--text-1) 72%, transparent) .7px, transparent .8px),
+    radial-gradient(color-mix(in srgb, var(--text-2) 50%, transparent) .6px, transparent .7px);
   background-size: 56px 56px, 33px 33px;
   background-position: 0 0, 19px 27px;
 }
@@ -56,52 +56,52 @@
   position: absolute; z-index: -2; pointer-events: none;
   left: 50%; top: 44%; translate: -50% -50%;
   width: min(1560px, 124%); aspect-ratio: 1200 / 540;
-  color: #cfa4ff; opacity: .5;
-  filter: drop-shadow(0 0 9px rgba(178, 116, 244, .55));
+  color: var(--text-2); opacity: .5;
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--brand) 55%, transparent));
 }
 .knoux-stage__limb {
   position: absolute; z-index: -2; pointer-events: none;
-  left: -14%; right: -14%; bottom: -34%; height: 56%;
+  inset-inline-start: -14%; inset-inline-end: -14%; bottom: -34%; height: 56%;
   border-radius: 50% 50% 0 0 / 18% 18% 0 0;
-  border-top: 2px solid rgba(240, 226, 255, .86);
+  border-top: 2px solid color-mix(in srgb, var(--text-1) 86%, transparent);
   background:
-    radial-gradient(ellipse 58% 62% at 50% 0%, rgba(126, 72, 208, .42), transparent 72%),
-    radial-gradient(ellipse at 50% 0%, rgba(71, 34, 121, .42), rgba(7, 3, 15, .98) 58%);
-  box-shadow: 0 -24px 110px rgba(140, 82, 224, .46), inset 0 2px 0 rgba(240, 222, 255, .34);
+    radial-gradient(ellipse 58% 62% at 50% 0%, color-mix(in srgb, var(--brand) 42%, transparent), transparent 72%),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--bg-2) 42%, transparent), color-mix(in srgb, var(--bg-0) 98%, transparent) 58%);
+  box-shadow: 0 -24px 110px color-mix(in srgb, var(--brand) 46%, transparent), inset 0 2px 0 color-mix(in srgb, var(--text-1) 34%, transparent);
 }
 .knoux-stage__limb::after {
   content: ''; position: absolute; left: 50%; top: 0; pointer-events: none;
   width: clamp(280px, 38vw, 620px); height: clamp(70px, 11vh, 140px);
   translate: -50% -48%;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, .74), rgba(233, 213, 255, .4) 28%, rgba(168, 85, 247, .18) 56%, transparent 74%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in srgb, var(--text-1) 74%, transparent), color-mix(in srgb, var(--text-1) 40%, transparent) 28%, color-mix(in srgb, var(--brand) 18%, transparent) 56%, transparent 74%);
   filter: blur(9px); mix-blend-mode: screen;
 }
 
 /* ---- title block (reference field, never a separate band) ---------------- */
 .knoux-stage__title { position: relative; z-index: 2; min-width: 0; max-width: min(720px, 62%); text-align: start; }
 .knoux-stage__kicker {
-  display: block; color: #cbb9e6; font: 600 clamp(8.5px, .7vw, 10.5px) var(--font-mono, monospace);
+  display: block; color: var(--text-2); font: 600 clamp(12px, .7vw, 10.5px) var(--font-mono, monospace);
   letter-spacing: .34em; text-transform: uppercase;
 }
 .knoux-stage__title h1 {
-  margin: clamp(6px, 1vh, 12px) 0 clamp(6px, 1vh, 12px);
-  color: #f6f0ff; font-size: clamp(30px, 3.7vw, 56px); font-weight: 400;
+  margin: clamp(12px, 1vh, 12px) 0 clamp(12px, 1vh, 12px);
+  color: var(--text-1); font-size: clamp(30px, 3.7vw, 56px); font-weight: 400;
   letter-spacing: -.028em; line-height: 1.03;
-  text-shadow: 0 0 36px rgba(178, 116, 244, .32), 0 2px 22px rgba(2, 1, 8, .8);
+  text-shadow: 0 0 36px color-mix(in srgb, var(--brand) 32%, transparent), 0 2px 22px color-mix(in srgb, var(--bg-0) 80%, transparent);
 }
 .knoux-stage__title p {
-  margin: 0; max-width: 60ch; color: #cbb9e6;
+  margin: 0; max-width: 60ch; color: var(--text-2);
   font-size: clamp(12px, 1.02vw, 14.5px); line-height: 1.6;
 }
 .knoux-stage__stamp {
-  display: inline-block; margin-top: clamp(8px, 1.2vh, 14px);
-  color: #b9a0d4; font: 9px var(--font-mono, monospace); letter-spacing: .16em;
+  display: inline-block; margin-top: clamp(12px, 1.2vh, 14px);
+  color: var(--text-2); font: 12px var(--font-mono, monospace); letter-spacing: .16em;
 }
 
 /* ---- HUD: every piece of section content lives inside the stage ---------- */
 .knoux-stage__hud {
   position: relative; z-index: 2;
-  display: grid; gap: clamp(10px, 1.1vw, 18px);
+  display: grid; gap: clamp(12px, 1.1vw, 18px);
   align-content: start; min-height: 0; min-width: 0;
 }
 .knoux-stage__hud > * { min-width: 0; }
@@ -109,43 +109,43 @@
 /* Glass instrument modules — one system for every stage. */
 .knoux-stage .dev-panel {
   margin: 0; padding: 0;
-  border: 1px solid rgba(186, 155, 211, .4);
+  border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent);
   border-radius: 14px;
-  background: linear-gradient(150deg, rgba(30, 20, 48, .86), rgba(14, 11, 23, .95) 68%);
-  box-shadow: 0 14px 38px rgba(4, 3, 8, .5), inset 0 0 20px rgba(159, 112, 195, .11), inset 0 1px 0 rgba(243, 232, 255, .1);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 95%, transparent) 68%);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--bg-0) 50%, transparent), inset 0 0 20px color-mix(in srgb, var(--text-3) 11%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
   backdrop-filter: blur(10px);
   min-height: 0; overflow: hidden;
 }
 .knoux-stage .dev-panel__head {
-  padding: clamp(9px, 1.1vh, 13px) clamp(12px, 1.2vw, 17px);
-  border: 0; border-bottom: 1px solid rgba(190, 161, 219, .2);
+  padding: clamp(12px, 1.1vh, 13px) clamp(12px, 1.2vw, 17px);
+  border: 0; border-bottom: 1px solid color-mix(in srgb, var(--text-2) 20%, transparent);
   border-radius: 14px 14px 0 0;
-  background: rgba(43, 26, 58, .55);
-  color: #efe6fb; font-size: 12.5px; letter-spacing: .06em;
+  background: color-mix(in srgb, var(--bg-2) 55%, transparent);
+  color: var(--text-1); font-size: 12.5px; letter-spacing: .06em;
 }
-.knoux-stage .dev-panel__body { padding: clamp(10px, 1.2vh, 14px) clamp(12px, 1.2vw, 17px); min-height: 0; }
+.knoux-stage .dev-panel__body { padding: clamp(12px, 1.2vh, 14px) clamp(12px, 1.2vw, 17px); min-height: 0; }
 .knoux-stage .dev-evidence-strip { margin: 0; }
 .knoux-stage .dev-evidence-strip > div {
-  border-color: rgba(216, 180, 254, .2);
-  background: linear-gradient(150deg, rgba(38, 27, 69, .5), rgba(13, 10, 25, .6));
-  box-shadow: inset 0 1px 0 rgba(243, 232, 255, .09), 0 8px 24px rgba(4, 3, 8, .34);
+  border-color: color-mix(in srgb, var(--text-2) 20%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 50%, transparent), color-mix(in srgb, var(--bg-1) 60%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 9%, transparent), 0 8px 24px color-mix(in srgb, var(--bg-0) 34%, transparent);
 }
 .knoux-stage .dev-engineering-tabs { margin: 0; }
 .knoux-stage .dev-engineering-tabs a {
-  border-radius: 9px; border-color: rgba(200, 191, 211, .2);
-  background: rgba(20, 12, 34, .6); color: #d7c8ec;
-  font-size: 11.5px; padding: 7px 11px; min-height: 34px; display: inline-flex; align-items: center;
+  border-radius: 9px; border-color: color-mix(in srgb, var(--text-2) 20%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 60%, transparent); color: var(--text-2);
+  font-size: 12px; padding: 7px 11px; min-height: 34px; display: inline-flex; align-items: center;
 }
 .knoux-stage .dev-engineering-tabs a[aria-current='page'] {
-  background: rgba(185, 160, 223, .2); color: #f5edff; border-color: rgba(185, 160, 223, .5);
-  box-shadow: 0 0 18px rgba(168, 85, 247, .22), inset 0 1px 0 rgba(243, 232, 255, .12);
+  background: color-mix(in srgb, var(--text-2) 20%, transparent); color: var(--text-1); border-color: color-mix(in srgb, var(--warm-5) 50%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-5) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
 }
 .knoux-stage .dev-actions { margin: 0; }
 .knoux-stage .dev-kv { font-size: 12.5px; }
 .knoux-stage .dev-kv dd { font-size: 13px; }
 .knoux-stage .dev-list { font-size: 12px; }
-.knoux-stage .dev-note { font-size: 11.5px; }
-.knoux-stage .dev-console { border-color: rgba(190, 161, 219, .28); border-radius: 12px; }
+.knoux-stage .dev-note { font-size: 12px; }
+.knoux-stage .dev-console { border-color: color-mix(in srgb, var(--text-2) 28%, transparent); border-radius: 12px; }
 .knoux-stage .dev-terminal-mount { border-radius: 12px; }
 
 @media (max-width: 980px) {
@@ -188,15 +188,15 @@
 
 /* ---- reference tuning: logo in the open upper-left field, brighter sky --- */
 .knoux-stage .dev-engineering-banner__brand {
-  position: static; margin: 0 0 clamp(8px, 1.2vh, 14px);
+  position: static; margin: 0 0 clamp(12px, 1.2vh, 14px);
   font-size: clamp(15px, 1.5vw, 21px);
 }
 .knoux-stage__title h1 { font-weight: 320; letter-spacing: -.012em; }
 .knoux-stage__nebula { opacity: 1; filter: blur(20px) saturate(1.25); }
-.knoux-stage__limb { border-top-color: rgba(246, 236, 255, .95); }
-.knoux-stage .dev-evidence-strip span { color: #d3c2ec; font-size: 9.5px; }
-.knoux-stage .dev-evidence-strip strong { color: #fbf6ff; font-size: 15px; }
-.knoux-stage .dev-evidence-strip small { color: #c2b1da; }
+.knoux-stage__limb { border-top-color: color-mix(in srgb, var(--text-1) 95%, transparent); }
+.knoux-stage .dev-evidence-strip span { color: var(--text-2); font-size: 12px; }
+.knoux-stage .dev-evidence-strip strong { color: var(--text-1); font-size: 15px; }
+.knoux-stage .dev-evidence-strip small { color: var(--text-2); }
 
 /* ---- runtime: the console is the hero, facts become a compact side deck -- */
 .knoux-stage[data-stage='runtime'] .knoux-stage__hud {
@@ -208,7 +208,7 @@
   display: grid;
   grid-template-columns: minmax(0, 2.15fr) minmax(240px, .85fr);
   grid-template-rows: minmax(0, 1fr) auto;
-  gap: clamp(10px, 1vw, 16px);
+  gap: clamp(12px, 1vw, 16px);
   min-height: 0;
 }
 .knoux-stage[data-stage='runtime'] .dev-route__grid--session > .dev-panel:first-child {
@@ -218,14 +218,14 @@
 .knoux-stage[data-stage='runtime'] .dev-console--terminal {
   min-height: 100%; height: 100%;
   border-radius: 12px;
-  background: #07060d;
-  border-color: rgba(190, 161, 219, .3);
-  box-shadow: inset 0 0 60px rgba(2, 1, 8, .7), 0 18px 44px rgba(2, 1, 8, .5);
+  background: var(--bg-0);
+  border-color: color-mix(in srgb, var(--text-2) 30%, transparent);
+  box-shadow: inset 0 0 60px color-mix(in srgb, var(--bg-0) 70%, transparent), 0 18px 44px color-mix(in srgb, var(--bg-0) 50%, transparent);
 }
 .knoux-stage[data-stage='runtime'] .dev-console--blocked { min-height: 100%; }
 .knoux-stage[data-stage='runtime'] .dev-panel:not(:first-child) .dev-empty { padding: 10px 0; }
 .knoux-stage[data-stage='runtime'] .dev-panel:not(:first-child) { align-self: start; }
-.knoux-stage[data-stage='runtime'] .dev-facts { font-size: 11.5px; }
+.knoux-stage[data-stage='runtime'] .dev-facts { font-size: 12px; }
 @media (max-width: 1100px) {
   .knoux-stage[data-stage='runtime'] .dev-route__grid--session {
     grid-template-columns: minmax(0, 1fr);
@@ -237,23 +237,23 @@
 /* ---- AI model discovery: the catalog is an instrument, not a database ---- */
 .knoux-stage[data-stage='ai'] .tableFrame {
   max-height: min(46dvh, 420px);
-  border: 1px solid rgba(186, 155, 211, .34);
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
   border-radius: 12px;
-  background: linear-gradient(160deg, rgba(28, 18, 46, .82), rgba(12, 9, 22, .92) 70%);
-  box-shadow: 0 14px 36px rgba(4, 3, 8, .46), inset 0 0 22px rgba(159, 112, 195, .1);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 82%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 70%);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--bg-0) 46%, transparent), inset 0 0 22px color-mix(in srgb, var(--text-3) 10%, transparent);
   overflow: auto;
 }
 .knoux-stage[data-stage='ai'] .tableFrame thead th {
-  background: rgba(43, 26, 58, .92);
-  color: #ead9fb; border-bottom: 1px solid rgba(190, 161, 219, .28);
+  background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+  color: var(--text-1); border-bottom: 1px solid color-mix(in srgb, var(--text-2) 28%, transparent);
 }
-.knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 7px 8px; font-size: 11.5px; }
-.knoux-stage[data-stage='ai'] .tableFrame tbody tr:hover { background: rgba(126, 83, 173, .22); }
+.knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 7px 8px; font-size: 12px; }
+.knoux-stage[data-stage='ai'] .tableFrame tbody tr:hover { background: color-mix(in srgb, var(--warm-4) 22%, transparent); }
 
 .knoux-stage[data-stage='ai'] .content { min-width: 0; max-width: 100%; }
 .knoux-stage[data-stage='ai'] .tableFrame { max-width: 100%; overflow-x: auto; scrollbar-gutter: stable; }
 .knoux-stage[data-stage='ai'] .tableFrame table { width: 100%; min-width: 0; }
-.knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 6px 7px; font-size: 11px; }
+.knoux-stage[data-stage='ai'] .tableFrame :is(th, td) { padding: 6px 7px; font-size: 12px; }
 
 /* Stable global hook: the discovery table is a glass instrument pane that fits
    the stage; wide catalogs scroll inside the pane, never past the viewport. */
@@ -262,15 +262,15 @@
   max-height: min(46dvh, 420px);
   overflow: auto;
   scrollbar-gutter: stable;
-  border: 1px solid rgba(186, 155, 211, .34);
+  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
   border-radius: 12px;
-  background: linear-gradient(160deg, rgba(28, 18, 46, .82), rgba(12, 9, 22, .92) 70%);
-  box-shadow: 0 14px 36px rgba(4, 3, 8, .46), inset 0 0 22px rgba(159, 112, 195, .1);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 82%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 70%);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--bg-0) 46%, transparent), inset 0 0 22px color-mix(in srgb, var(--text-3) 10%, transparent);
 }
 .knoux-stage .knoux-table-frame table { width: 100%; }
-.knoux-stage .knoux-table-frame thead th { background: rgba(43, 26, 58, .94); color: #ead9fb; }
-.knoux-stage .knoux-table-frame :is(th, td) { padding: 6px 7px; font-size: 11px; }
-.knoux-stage .knoux-table-frame tbody tr:hover { background: rgba(126, 83, 173, .22); }
+.knoux-stage .knoux-table-frame thead th { background: color-mix(in srgb, var(--bg-2) 94%, transparent); color: var(--text-1); }
+.knoux-stage .knoux-table-frame :is(th, td) { padding: 6px 7px; font-size: 12px; }
+.knoux-stage .knoux-table-frame tbody tr:hover { background: color-mix(in srgb, var(--warm-4) 22%, transparent); }
 
 /* One Platform: decorative vapor wisps extend past the frame; clip them so the
    section owns the viewport exactly like every other stage. */

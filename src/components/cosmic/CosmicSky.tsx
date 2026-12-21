@@ -32,6 +32,7 @@ import {
   seededRandom, type ActivationPhase, type AtmosphereCue, type LightningPoint,
 } from '@/components/build/dev/living-atmosphere';
 import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/ambient-director';
+import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 type Star = { x: number; y: number; depth: number; phase: number; cadence: number; spectrum: number };
 type Planet = { x: number; y: number; depth: number; radius: number; tone: [number, number, number]; ring: boolean; drift: number; phase: number };
@@ -163,14 +164,13 @@ function lightning(ctx: CanvasRenderingContext2D, sky: Sky, visibleSeconds: numb
   if (flash <= .02) return;
   const x = sky.width * sky.cloudX, y = sky.height * sky.cloudY, radius = Math.min(sky.width * .27, 290);
   const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  glow.addColorStop(0, `rgba(143,100,241,${flash * .44})`);
-  glow.addColorStop(.45, `rgba(108,105,241,${flash * .15})`);
-  glow.addColorStop(1, '#8660ed00');
+  glow.addColorStop(0, readKnouxColor('--brand', flash * .44));
+  glow.addColorStop(.45, readKnouxColor('--brand', flash * .15));
+  glow.addColorStop(1, readKnouxColor('--brand', 0));
   ctx.fillStyle = glow; ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
   ctx.save(); ctx.translate(x, y); ctx.scale(radius, radius); ctx.lineWidth = 1 / radius;
   for (const [index, branch] of sky.branches.entries()) {
-    const color = index === 0 ? '225,213,255' : '155,150,255';
-    ctx.strokeStyle = `rgba(${color},${flash * .8})`;
+    ctx.strokeStyle = readKnouxColor(index === 0 ? '--text-1' : '--text-2', flash * .8);
     ctx.beginPath(); ctx.moveTo(...branch[0]);
     for (const point of branch.slice(1)) ctx.lineTo(...point);
     ctx.stroke();
@@ -211,7 +211,7 @@ function activation(ctx: CanvasRenderingContext2D, sky: Sky, phase: ActivationPh
   if (!phase || phase === 'prepare') return;
   const x = sky.width * .52, y = sky.height * .36;
   const radius = Math.min(sky.width * .42, 430);
-  ctx.save(); ctx.strokeStyle = `rgba(200,164,255,${energy * .12})`;
+  ctx.save(); ctx.strokeStyle = readKnouxColor('--text-2', energy * .12);
   ctx.beginPath(); ctx.ellipse(x, y, radius, radius * .18, -.12, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
 }
 
@@ -334,6 +334,8 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       wakeStarted = -Infinity;
       sky.pendingWake = false; sky.storm = -100; sky.trail = -100;
       window.clearTimeout(decay); delete stage!.dataset.cosmicEnergy; delete stage!.dataset.cosmicPhase;
+      const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+      if (shell) { delete shell.dataset.cosmicEnergy; delete shell.dataset.cosmicPhase; }
     }
     function draw(now: number) {
       frame = 0;
@@ -366,8 +368,16 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
         const order: ActivationPhase[] = ['prepare', 'gather', 'discharge', 'settle'];
         const last = stage!.dataset.cosmicPhase as ActivationPhase | undefined;
         const from = last && order.includes(last) ? order.indexOf(last) + 1 : order.indexOf(phase);
-        for (let i = from; i <= order.indexOf(phase); i++) stage!.dataset.cosmicPhase = order[i];
-      } else delete stage!.dataset.cosmicPhase;
+        for (let i = from; i <= order.indexOf(phase); i++) {
+          stage!.dataset.cosmicPhase = order[i];
+          const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+          if (shell) shell.dataset.cosmicPhase = order[i];
+        }
+      } else {
+        delete stage!.dataset.cosmicPhase;
+        const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+        if (shell) delete shell.dataset.cosmicPhase;
+      }
       const energy = phase ? Math.pow(1 - wakeElapsed / ACTIVATION_DURATION_MS, 1.5) : 0;
       const renderStarted = performance.now();
       ctx!.clearRect(0, 0, sky.width, sky.height);
@@ -470,8 +480,17 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
         if (sky.pulses.length > 4) sky.pulses.shift();
       }
       if (cue !== 'wake') return;
+      const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+      // A wake is one bounded activation. Repeated user triggers during its
+      // active phase sequence are coalesced instead of restarting at prepare.
+      if (stage.dataset.cosmicEnergy === 'active' || shell?.dataset.cosmicEnergy === 'active') return;
       wakeStarted = performance.now(); sky.pendingWake = true;
       stage.dataset.cosmicEnergy = 'active'; stage.dataset.cosmicPhase = 'prepare';
+      // BuildAtmosphere is a sibling (not a child) of .r3-shell on /build, so
+      // canvas.parentElement is not the shell root. Decorate .r3-shell too so
+      // the R3 shell's activation attribute is visible to consumers (tests,
+      // CSS, etc.) that query the shell element directly.
+      if (shell) { shell.dataset.cosmicEnergy = 'active'; shell.dataset.cosmicPhase = 'prepare'; }
       window.clearTimeout(decay); decay = window.setTimeout(clearActivation, ACTIVATION_DURATION_MS);
     });
     // The sky follows the real clock without polling every frame. A static

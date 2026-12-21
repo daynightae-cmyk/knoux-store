@@ -13,8 +13,8 @@ import { BuildSound } from './BuildSound';
 import { cueAtmosphere, engineeringCue } from './living-atmosphere';
 import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
-import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { BUILD_ROUTES } from '@/lib/build/routes';
+import { R3Shell } from '../r3/R3Shell';
 
 const LivingMark = dynamic(() => import('./BuildLivingMarkBackdrop').then((mod) => mod.BuildLivingMarkBackdrop), { ssr: false });
 const Launcher = dynamic(() => import('./ProjectLauncher').then((mod) => mod.ProjectLauncher));
@@ -36,13 +36,13 @@ export const DEV_DESTINATIONS = [
   { label: 'Terminal', ar: 'الطرفية', href: BUILD_ROUTES.terminal, code: '08', icon: '▸' },
   { label: 'PowerShell', ar: 'باورشل', href: BUILD_ROUTES.powershell, code: '09', icon: '▷' },
   { label: 'Providers', ar: 'المزودون', href: BUILD_ROUTES.providers, code: '10', icon: '✣' },
-  { label: 'Free AI Universe', ar: 'كون الذكاء الحر', href: BUILD_ROUTES.freeAiUniverse, code: '10A', icon: '◉' },
-  { label: 'Models', ar: 'النماذج', href: BUILD_ROUTES.models, code: '11', icon: '◈' },
-  { label: 'Model Routing', ar: 'توجيه النماذج', href: BUILD_ROUTES.modelRouting, code: '12', icon: '⧉' },
-  { label: 'Proof Lab', ar: 'مختبر الإثبات', href: BUILD_ROUTES.proofLab, code: '13', icon: '⚗' },
-  { label: 'Settings', ar: 'الإعدادات', href: BUILD_ROUTES.settings, code: '14', icon: '⚙' },
-  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '15', icon: '⚙' },
-  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '16', icon: '⚙' },
+  { label: 'Free AI Universe', ar: 'كون الذكاء الحر', href: BUILD_ROUTES.freeAiUniverse, code: '11', icon: '◉' },
+  { label: 'Models', ar: 'النماذج', href: BUILD_ROUTES.models, code: '12', icon: '◈' },
+  { label: 'Model Routing', ar: 'توجيه النماذج', href: BUILD_ROUTES.modelRouting, code: '13', icon: '⧉' },
+  { label: 'Proof Lab', ar: 'مختبر الإثبات', href: BUILD_ROUTES.proofLab, code: '14', icon: '⚗' },
+  { label: 'Settings', ar: 'الإعدادات', href: BUILD_ROUTES.settings, code: '15', icon: '⚙' },
+  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '16', icon: '⚙' },
+  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '17', icon: '⚙' },
 ] as const;
 
 /**
@@ -87,9 +87,21 @@ function shellRouteState(pathname: string) {
  * focus to the toggle on teardown. Returns its own cleanup so the effect body
  * stays one call.
  */
-function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | null, onClose: () => void): () => void {
+export function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | null, onClose: () => void): () => void {
   const controls = () => Array.from(rail?.querySelectorAll<HTMLElement>('a, button:not(:disabled)') ?? []);
-  controls()[0]?.focus();
+  /* The drawer opens in the same commit that mounts this trap, but the first
+     control can still be unfocusable for a frame while its visibility settles
+     (measured under reduced motion, where no transition delays the flip).
+     Retry on the next frames until focus really enters the rail, then stop. */
+  let frame = 0;
+  let attempts = 0;
+  const focusFirst = () => {
+    if (!rail) return;
+    controls()[0]?.focus();
+    attempts += 1;
+    if (!rail.contains(document.activeElement) && attempts < 5) frame = requestAnimationFrame(focusFirst);
+  };
+  focusFirst();
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') { onClose(); event.preventDefault(); return; }
     if (event.key !== 'Tab') return;
@@ -102,7 +114,7 @@ function armNavFocusTrap(rail: HTMLElement | null, toggle: HTMLButtonElement | n
   const onResize = () => { if (window.innerWidth > 1024) onClose(); };
   document.addEventListener('keydown', onKey);
   window.addEventListener('resize', onResize);
-  return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); toggle?.focus(); };
+  return () => { cancelAnimationFrame(frame); document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize); toggle?.focus(); };
 }
 
 /**
@@ -125,17 +137,41 @@ export function DevWorkspaceShell({
   registryCount?: number;
 }) {
   const pathname = usePathname();
-  const { state } = useBuildWorkspace();
+  const { state, dispatch } = useBuildWorkspace();
   const facts = workspaceFacts(state, { registryCount });
+
+  const shellSurface = state.workspace.activeSurface;
+  const shellView = shellSurface === 'preview' || shellSurface === 'code' ? shellSurface : shellSurface === 'data' ? 'registry' : 'build';
+  function setShellView(view: 'build' | 'preview' | 'code' | 'registry') {
+    dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
+  }
   const [navOpen, setNavOpen] = useState(false);
   const [utility, setUtility] = useState<UtilityKind>(null);
+  // Close any open utility (palette/activity) when the route changes so a
+  // dialog opened on one surface cannot leak onto another. Deferred via
+  // queueMicrotask so the reset runs before the next render but without
+  // calling setState directly in the effect body.
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => { if (active) setUtility(null); });
+    return () => { active = false; };
+  }, [pathname]);
   /*
    * The arrival is a signature, not a one-off. A visitor can replay it from the
    * rail without reloading the workspace: the nonce remounts the presentational
    * overlay, and the attribute is armed first so its effect runs the sequence.
    * The demo path never depends on a remembered session flag.
    */
-  const [bootNonce, setBootNonce] = useState(0);
+  /** The four Build surfaces, mirrored from DevWorkspaceHome so the shell row
+   stays in sync with the workspace's active surface without duplicating state. */
+const SHELL_VIEW_LABELS: Record<'build' | 'preview' | 'code' | 'registry', readonly [string, string]> = {
+  build: ['BUILD', 'بناء'],
+  preview: ['PREVIEW', 'معاينة'],
+  code: ['CODE', 'شفرة'],
+  registry: ['REGISTRY', 'السجل'],
+};
+
+const [bootNonce, setBootNonce] = useState(0);
   function replayArrival() {
     setBootNonce((value) => value + 1);
   }
@@ -151,14 +187,14 @@ export function DevWorkspaceShell({
     if (state.projectRef) cueAtmosphere('wake');
   }, [state.projectRef]);
   function openLauncher() {
-    cueAtmosphere('wake');
+    cueAtmosphere('wake', true);
     setNavOpen(false);
     setUtility('launcher');
   }
   useEffect(() => {
-    const key = (event: KeyboardEvent) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setNavOpen(false); setUtility((value) => value === 'palette' ? null : 'palette'); } };
+    const key = (event: KeyboardEvent) => { if (pathname === '/build') return; if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setNavOpen(false); setUtility((value) => value === 'palette' ? null : 'palette'); } };
     document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key);
-  }, []);
+  }, [pathname]);
   const sidebar = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -255,27 +291,53 @@ export function DevWorkspaceShell({
   // shared particle mark rests there. Rendering both put a second animated mark
   // behind the constellation. The mark stays mounted (its own loop reports the
   // pause) rather than being removed, so nothing else in the shell changes shape.
-  return <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
+  /* VISUAL_R3: /build owns the two measured screens. It gets the fixed 100dvh
+     grid shell instead of the legacy scroll-and-clip stage; every other Build
+     route keeps its existing shell until its own phase is measured. */
+  /* BuildAtmosphere and LivingMark are mounted once at the shell level, above
+     the R3Shell/legacy-shell branch, so the cosmic canvas and particle mark
+     persist across surface navigation instead of unmounting with each shell. */
+  return (
+    <>
+      <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
+      <LivingMark constellation={constellation} />
+      {pathname === '/build' ? <R3Shell projects={projects} registryCount={registryCount}>{children}</R3Shell> : (
+        <div data-cosmic-reduced={state.preferences.motion === 'reduced' ? '' : undefined} className={`dev-shell dev-cinematic ${landing ? 'dev-shell--landing' : 'dev-shell--operational'}${constellation ? ' dev-shell--constellation' : ''}${platform ? ' dev-shell--platform' : ''}${applicationHub ? ' dev-shell--apps' : ''}`}>
     {/* A `header` element, not a styled `div`: this bar carries the site
         identity and the navigation control, and content outside every landmark
         is exactly what landmark navigation cannot reach. The class list is
         unchanged, so the existing layout rules that target `.dev-shell__top`
         and its children still apply to it. */}
     <header className="dev-shell__top"><Link href="/" className="dev-shell__identity">KNOuX <strong>BUILD</strong>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link>{applicationHub ? <nav className="dev-shell__trail" aria-label={copy('Workspace location', 'موقع مساحة العمل')}><span>KNOUX</span><span aria-hidden="true">/</span><span>ENGINEERING ENVIRONMENT</span><span aria-hidden="true">/</span><span>Apps</span><span aria-hidden="true">/</span><span className="dev-shell__trail-current">Application Hub</span></nav> : <span className="dev-mini-label">{surfaceLabel}</span>}{applicationHub ? <span className="dev-shell__status" role="status"><i aria-hidden="true" />{facts.environment} · {facts.runtime}</span> : null}<button ref={menu} type="button" className="dev-menu-button" aria-expanded={navOpen} aria-controls="dev-sidebar" aria-label={`MENU — ${navOpen ? copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل') : copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((open) => !open)}>☰ MENU{' '}<span className="visually-hidden">{copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}</span></button></header>
+    <nav className="dev-shell__views" role="navigation" aria-label={copy('Build surfaces', 'سطوح البناء')}>
+      {(['build', 'preview', 'code', 'registry'] as const).map((item) => {
+        const isActive = shellView === item;
+        return (
+          <button
+            key={item}
+            type="button"
+            aria-pressed={isActive}
+            className={`dev-shell__view ${isActive ? 'dev-shell__view--active' : ''}`}
+            onClick={() => setShellView(item)}
+          >
+            {copy(SHELL_VIEW_LABELS[item][0], SHELL_VIEW_LABELS[item][1])}
+          </button>
+        );
+      })}
+    </nav>
     <div className="dev-shell__grid">
       {navOpen ? <button type="button" className="dev-nav-backdrop" tabIndex={-1} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')} onClick={() => setNavOpen(false)} /> : null}
       <aside ref={sidebar} id="dev-sidebar" className={`dev-sidebar ${navOpen ? 'dev-sidebar--open' : ''}`} aria-label="KNOuX DEV workspace" role={navOpen ? 'dialog' : undefined} aria-modal={navOpen ? true : undefined}>
-        <div className="dev-sidebar__brand"><Link href="/"><span className="dev-sidebar__mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false"><defs><linearGradient id="knoux-rail-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#ddc9ff" /><stop offset="1" stopColor="#a855f7" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#knoux-rail-mark)" />)}</svg></span>KNOuX <small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
+        <div className="dev-sidebar__brand"><Link href="/" className="dev-sidebar__brand-link"><span className="dev-sidebar__sigil" aria-hidden="true">◈</span><strong>KNOuX</strong><small>BUILD</small>{' '}<span className="visually-hidden">{copy('KNOuX Store home', 'الرئيسية في متجر نوكس')}</span></Link><button className="dev-sidebar__close" type="button" onClick={() => setNavOpen(false)} aria-label={copy('Close workspace navigation', 'إغلاق تنقل مساحة العمل')}>×</button></div>
         <button type="button" className="dev-sidebar__action" onClick={openLauncher}>{copy('New build', 'بناء جديد')} <span aria-hidden="true">↗</span></button>
-        <nav ref={destinations} aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item, index) => <Link key={item.href} href={item.href} style={{ '--rail-index': index } as CSSProperties} className={`dev-nav-link ${isDestinationActive(pathname, item.href) ? 'dev-nav-link--active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake'); }}><span aria-hidden="true">{item.icon}</span><small>{item.code}</small>{copy(item.label, item.ar)}</Link>)}</nav>
+        <nav ref={destinations} aria-label={copy('Workspace destinations', 'وجهات مساحة العمل')}>{DEV_DESTINATIONS.map((item, index) => <Link key={item.href} href={item.href} style={{ '--rail-index': index } as CSSProperties} className={`dev-nav-link ${isDestinationActive(pathname, item.href) ? 'dev-nav-link--active' : ''}`} aria-current={isDestinationActive(pathname, item.href) ? 'page' : undefined} onClick={() => { setNavOpen(false); if (item.href === '/build') cueAtmosphere('wake', true); }}><span className="dev-nav-link__code">{item.code}</span><span aria-hidden="true">{item.icon}</span>{copy(item.label, item.ar)}</Link>)}</nav>
         <div className="dev-sidebar__projects"><div className="dev-mini-label">{copy('PROJECTS', 'المشاريع')} <button type="button" onClick={openLauncher} aria-label={copy('Add or open project', 'إضافة أو فتح مشروع')}>+</button></div>{projects.map((product) => <Link key={product.id} href={`/build/apps?product=${product.slug}`} onClick={() => setNavOpen(false)}>{product.name}</Link>)}</div>
         <dl className="dev-sidebar__facts"><dt>ADAPTER STATUS</dt><dd>{facts.adapter}</dd><dt>PROJECT STATUS</dt><dd>{facts.project}</dd><dt>ENVIRONMENT</dt><dd>{facts.environment}</dd></dl>
       </aside>
       <div className="dev-shell__stage" ref={stage} inert={navOpen}>
         <div className="dev-drawn-sky" aria-hidden="true" />
         <div className="dev-drawn-limb" aria-hidden="true" />
-        <BuildAtmosphere reduced={state.preferences.motion === 'reduced'} />
-        <LivingMark />
+        {/* BuildAtmosphere and LivingMark mounted at shell level above */}
         <BuildBootSequence key={bootNonce} replay={bootNonce > 0} />
         {/* BuildRouteTransition stays mounted: it is the platform transition the
             suite measures (data-route-count, aria-hidden, no tab stop). The
@@ -290,7 +352,11 @@ export function DevWorkspaceShell({
           <div className="dev-scroll-scrim" aria-hidden="true" />
         </main>
         <footer className="dev-status-rail" aria-label="Workspace status">
-          <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button><button type="button" className="dev-utility-replay" onClick={replayArrival} aria-label={copy('Replay the KNOUX arrival', 'إعادة تشغيل وصول كنوكس')}>{copy('ARRIVAL', 'الوصول')} <span aria-hidden="true">↺</span></button><BuildSound /></div>
+          <div className="dev-utility-actions"><button type="button" onClick={() => setUtility('palette')}>COMMANDS · Ctrl K</button><button type="button" onClick={() => setUtility('activity')}>ACTIVITY · {state.activity.length}</button>{/* The aria-label must contain the visible text verbatim in both languages
+    (axe label-content-name-mismatch, serious): visible «الوصول» / «ARRIVAL».
+    The old labels («إعادة تشغيل وصول كنوكس», «Replay the KNOUX arrival»)
+    failed the automated accessibility suite on every workspace route. */}
+<button type="button" className="dev-utility-replay" onClick={replayArrival} aria-label={copy('Replay the KNOUX ARRIVAL', 'إعادة تشغيل الوصول')}>{copy('ARRIVAL', 'الوصول')} <span aria-hidden="true">↺</span></button><BuildSound /></div>
           <div className="dev-status-rail__facts">
             <span><i aria-hidden="true" />{facts.runtime}</span>
             <Link href="/build/pipeline">{facts.verification}</Link>
@@ -300,6 +366,9 @@ export function DevWorkspaceShell({
         </footer>
       </div>
     </div>
-    <UtilitySurface utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
-  </div>;
+    <UtilitySurface key={pathname} utility={utility} onClose={() => setUtility(null)} onLaunch={openLauncher} />
+        </div>
+      )}
+    </>
+  );
 }
