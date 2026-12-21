@@ -279,6 +279,37 @@ export function routeV2(
     const model = discovered.find((m) => m.modelId === modelId);
     const displayName = model?.displayName ?? modelId;
 
+    // Honouring a manual selection means selecting that exact model — it
+    // does not mean inventing it. AUTO scores only discovered models, so a
+    // manual name absent from the same catalogue is refused honestly
+    // (selected: null) instead of resolving to a model that may not exist.
+    if (!model) {
+      return {
+        taskClass: input.taskClass,
+        mode: "manual",
+        selected: null,
+        candidates: [
+          {
+            providerId,
+            modelId,
+            displayName: modelId,
+            score: 0,
+            accepted: false,
+            rejectionReason: "Not found in the discovered catalogue for this provider.",
+          },
+        ],
+        fallbackChain: [],
+        estimatedCost: null,
+        health: { [providerId]: health.generation },
+        contextFit: "unknown",
+        reasons: [
+          `Manual selection ${providerId}/${modelId} rejected: the model is not in this provider's discovered catalogue. Selection was not overridden.`,
+        ],
+        status: "unavailable",
+        blocker: "Discover models for this provider, or explicitly select a discovered model. Manual selection was not overridden.",
+      };
+    }
+
     if (['BLOCKED', 'FAILED', 'RATE_LIMITED', 'DEGRADED'].includes(health.generation) || (input.taskClass === 'engineering-plan' && (!runtimeEligible(health) || !model))) {
       return { taskClass: input.taskClass, mode: 'manual', selected: null, candidates: [], fallbackChain: [], estimatedCost: null, health: {}, contextFit: 'unknown', reasons: ['Manual selection is not runtime eligible. Selection was not overridden.'], status: 'unavailable', blocker: 'Authenticate and discover the selected model; resolve any provider generation blocker.' };
     }

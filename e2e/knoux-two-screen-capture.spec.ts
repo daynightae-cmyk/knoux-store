@@ -138,7 +138,7 @@ async function measureRouter(
         clientHeight: doc.clientHeight,
         horizontalOverflow: doc.scrollWidth - doc.clientWidth,
       },
-      sidebar: rect(document.querySelector(".dev-sidebar")),
+      sidebar: rect(document.querySelector(".r3-sidebar")),
       orbitalRing: rect(document.querySelector("[data-orbital-ring]")),
       orbitalInspector: rect(
         document.querySelector("[data-orbital-inspector]"),
@@ -222,7 +222,7 @@ test.describe("KNOUX two-screen visual evidence", () => {
       await page.setViewportSize(viewport);
       await page.goto("/build/ai/router");
       await expect(page.locator("[data-orbital-ring]")).toBeVisible();
-      await page.locator(".dev-shell__content").evaluate((element) => {
+      await page.locator(".r3-main").evaluate((element) => {
         element.scrollTop = 0;
       });
 
