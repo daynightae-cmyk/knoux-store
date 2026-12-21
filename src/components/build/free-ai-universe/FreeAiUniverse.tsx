@@ -43,7 +43,7 @@ function UniverseHeader({ brandContext, unread, notificationsOpen, onToggleNotif
   return <header className={styles.topBar}>
     <div className={styles.topBarLeft}><span className={styles.brandMark} aria-hidden="true" />KNOUX <b>FREE AI UNIVERSE</b></div>
     <div className={styles.topBarStatus}>
-      <span>{brandContext}</span>
+      <span dir="ltr">{brandContext}</span>
       <button type="button" className={styles.syncButton} aria-expanded={notificationsOpen} aria-controls="universe-notifications" onClick={onToggleNotifications}>
         Notifications{unread > 0 ? <span aria-label={`${unread} unread`}> {unread}</span> : null}
       </button>
@@ -172,7 +172,7 @@ export function FreeAiUniverse() {
     create: <CreateView snapshot={snapshot} trialActivations={trialActivations} onActivateTrial={activateTrial} persistence={providerOs?.persistence ?? 'BLOCKED'} blocker={providerOs?.blocker} />,
   } satisfies Record<Tab, ReactNode> : null;
 
-  return <section className={styles.universe} aria-labelledby="free-ai-heading">
+  return <section className={styles.universe} data-view={tab} aria-labelledby="free-ai-heading">
     <UniverseHeader
       brandContext={brandContext}
       unread={unread}

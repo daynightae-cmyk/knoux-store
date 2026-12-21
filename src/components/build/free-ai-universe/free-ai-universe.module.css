@@ -116,7 +116,7 @@
 .mapEmpty{min-height:240px;display:grid;place-items:center;color:var(--text-3);font-size:12px;padding:24px;text-align:center}
 .marker{cursor:pointer;outline-offset:4px}.marker:focus-visible{outline:2px solid var(--warm-4);outline-offset:3px;border-radius:4px}.marker:focus-visible .markerDot{filter:drop-shadow(0 0 10px var(--text-2))}
 .markerDot{filter:drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 95%, transparent))}
-.markerLabel{fill:var(--text-1);font-size:12px;font-family:var(--sans);pointer-events:none}
+.markerLabel{fill:var(--text-1);font-size:12px;font-family:var(--sans);pointer-events:none;direction:ltr}
 .regionDetail{padding:16px;display:grid;gap:8px;align-content:start}
 .regionDetail h2{margin:0;font-size:20px}
 .regionStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
@@ -429,11 +429,140 @@
 .universe > div[class*='Grid'],.universe > .stack > div[class*='Grid']{min-height:0}
 
 @keyframes fau-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes fau-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14px,-26px,0)}}
+@keyframes fau-drift{from{background-position:0 0}to{background-position:-14px -26px}}
 @keyframes fau-twinkle{0%,100%{opacity:.16}50%{opacity:.95}}
 @keyframes fau-halo{0%,100%{opacity:.18}50%{opacity:.75}}
 
 @media (prefers-reduced-motion: reduce){
   .universe::before,.starA,.starB,.starC,.markerHalo,.universe > .stack{animation:none!important}
   .tab,.providerCard,.modelCard,.modelPick,.primaryAction,.cardAction,.syncButton{transition:none!important}
+}
+
+/* =====================================================================
+   FAU REFERENCE PARITY V2 — owner directive 2026-12-21
+   "قسم البحث عن المزودين والنماذج كالمرجعيات تمامًا، بالألوان الحالية
+   ومعها الأصفر". Composition follows the five approved references:
+   one wide workspace, a map-dominant overview, a provider shelf at the
+   bottom and the detail rail beside the content. Amber (--gold) becomes
+   the second identity pigment on the section faces: face numbers, the
+   primary metric, active pills, hairline rules and hover rims. Violet
+   stays the structure and primary-action color. Tokens only, no hex.
+   ===================================================================== */
+
+/* The drifting star veil paints inside the section only: paint
+   containment clips it at the padding box so its animation can never
+   widen the workspace (measure: root sw == cw afterwards). */
+.universe{height:100%;min-height:0;padding:10px 14px 8px;gap:8px;contain:paint}
+
+/* Slim single-row top bar; the brand carries a gold core. */
+.topBar{margin-bottom:0;min-height:30px;gap:10px}
+.topBarLeft{letter-spacing:.14em}
+.brandMark{background:radial-gradient(circle at 34% 30%,var(--gold) 0 26%,var(--brand) 60%);box-shadow:0 0 14px color-mix(in srgb,var(--brand) 70%, transparent),0 0 6px color-mix(in srgb,var(--gold) 60%, transparent)}
+.topBarStatus{font-size:12px}
+.syncButton{border-color:color-mix(in srgb,var(--brand) 55%, transparent);padding:6px 10px;border-radius:8px;transition:border-color .16s ease,box-shadow .16s ease,color .16s ease}
+.syncButton:hover:not(:disabled){border-color:var(--gold);color:var(--text-1);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 30%, transparent)}
+
+/* The six section faces: gold number, active face in violet with a
+   gold rim and a gold underline. */
+.tabs{gap:6px;margin-bottom:2px}
+.tab,.tabActive{padding:7px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg-0) 66%, transparent);border-color:color-mix(in srgb,var(--brand) 22%, transparent)}
+.tab span,.tabActive span{color:var(--gold);font-weight:700}
+.tab:hover{border-color:color-mix(in srgb,var(--gold) 55%, transparent);color:var(--text-1)}
+.tabActive{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 34%, transparent),color-mix(in srgb,var(--bg-2) 70%, transparent));border-color:color-mix(in srgb,var(--gold) 70%, transparent);box-shadow:0 0 20px color-mix(in srgb,var(--brand) 38%, transparent),inset 0 -2px 0 var(--gold)}
+
+/* Overview: title band on one line, the map owns the middle, the
+   provider shelf is the bottom row (reference 01). */
+.universe[data-view='overview'] > .stack{
+  grid-template-rows:auto minmax(0,1fr) minmax(0,222px);
+  gap:8px;
+}
+.heroBand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:10px;align-items:stretch;min-width:0}
+.hero{padding:8px 16px;border-radius:14px;align-items:center;gap:12px}
+.heroCopy{max-width:none;min-width:0}
+.heroEyebrow{margin:0 0 3px;font-size:12px}
+.heroEyebrow span{color:var(--gold)}
+.hero h1{font-size:clamp(16px,1.4vw,21px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero h1 em{display:inline;margin-inline-start:4px}
+.heroSub{margin-top:3px;font-size:12px;line-height:1.3;max-width:none;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.heroMark{display:none}
+.statRow{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0}
+.statTile,.statTileAccent{padding:6px 10px;border-radius:10px;gap:0}
+.statTile span,.statTileAccent span{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statTile strong,.statTileAccent strong{font-size:16px}
+.statTile small,.statTileAccent small{font-size:12px;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statTileAccent{border-color:color-mix(in srgb,var(--gold) 80%, transparent);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 26%, transparent),inset 0 0 18px color-mix(in srgb,var(--gold) 10%, transparent)}
+.statTileAccent strong{color:var(--gold)}
+
+/* Rails hold real content with a thin visible scrollbar, never cut. */
+.overviewGrid{grid-template-columns:minmax(216px,238px) minmax(0,1fr) minmax(236px,266px);gap:8px;min-height:0}
+.overviewGrid > *{min-height:0}
+.railColumn{gap:8px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
+.mapCard{min-height:0;height:100%}
+.mapWrap{flex:1 1 auto;min-height:0}
+.map{min-height:0;height:100%}
+.regionList{padding:4px 8px 8px;gap:2px;max-height:150px;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
+.regionList button{padding:6px 8px}
+.regionDetail{padding:12px;gap:6px}
+.regionDetail h2{font-size:16px}
+.regionStats div{padding:7px}
+.regionStats strong{font-size:16px;color:var(--gold)}
+.activityList{padding:4px 10px 10px;gap:6px}
+.activityList li{padding-bottom:6px}
+.cardHead{padding:10px 12px}
+.sectionLabel{margin:8px 12px 4px}
+.toggleList{padding:4px 10px 8px}
+.checkRow{padding:4px 6px}
+.runtimePanel .runtimeBody{padding:10px 12px}
+
+/* Bottom shelf: one visible row of cards, the rest scrolls inside. */
+.providerSection{min-height:0}
+.sectionBar{padding:8px 10px;gap:8px}
+.sectionTab,.sectionTabActive{padding:5px 10px}
+.sectionTabActive{border-color:color-mix(in srgb,var(--gold) 60%, transparent);box-shadow:inset 0 -1px 0 var(--gold)}
+.providerCards{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:8px;padding:8px;align-content:start}
+.providerCard,.providerCardSelected{padding:8px 10px;gap:3px;border-radius:12px}
+.providerCardTop h3,.providerCard h3,.providerCardSelected h3{font-size:13px}
+.providerCardTop p,.providerCard p,.providerCardSelected p{font-size:12px}
+.cardTagline{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.miniFacts{gap:2px}
+.miniFacts li{font-size:12px}
+.providerCardFoot{margin-top:2px}
+
+/* The other five faces scroll inside their own pane, never the page. */
+.universe:not([data-view='overview']) > .stack{overflow:auto;align-content:start;gap:10px;padding-inline-end:4px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
+
+/* Shared view header: gold hairline under the title block. */
+.viewHeader{padding:0 2px 6px;border-bottom:1px solid color-mix(in srgb,var(--gold) 24%, transparent)}
+.viewTitle{font-size:clamp(22px,2.4vw,32px)}
+.viewSubtitle{margin-top:6px}
+.statRowCompact{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+
+/* Dense rails breathe less so more real rows fit without clipping. */
+.detailAside{padding:12px;gap:8px}
+.offerBlock{padding:9px;gap:4px}
+.factList{gap:3px 10px}
+.filterBar{padding:7px 10px;gap:6px}
+.filterPill,.filterPillActive{padding:5px 10px}
+
+/* Horizontal containment: containers may shrink, text atoms may not. */
+.stack,.overviewGrid > *,.heroBand > *,.statRow > *,.providerCards > *,.discoveryGrid > *,.modelsGrid > *,.agentsGrid > *,.sectionBar > *,.filterBar > *{min-width:0}
+.universe{overflow-x:clip}
+.chip,.chipQuiet{flex:none;max-width:100%}
+.providerCard .chip,.providerCardSelected .chip,.modelCard .chip,.modelCardSelected .chip,.detailAside .chip,.connectHero .chip{justify-self:start}
+.overviewGrid,.heroBand,.statRow,.providerCards,.sectionBar,.filterBar,.discoveryGrid,.modelsGrid,.agentsGrid{max-width:100%}
+
+@media(max-width:1180px){
+  .heroBand{grid-template-columns:1fr}
+  .statRow{min-width:0}
+  .universe[data-view='overview'] > .stack{overflow:auto;align-content:start}
+  .universe[data-view='overview'] > .stack > *{max-height:none}
+  .overviewGrid{grid-template-columns:1fr}
+  .mapCard{min-height:320px}
+  .heroSub{white-space:normal}
+}
+@media(max-width:760px){
+  .statRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  .syncButton,.tab,.sectionTab,.filterPill{transition:none!important}
 }

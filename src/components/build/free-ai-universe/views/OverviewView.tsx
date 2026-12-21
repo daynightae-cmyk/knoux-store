@@ -34,21 +34,23 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
   const selectedRegion = regionFact ? (snapshot.regionRollup.find((row) => row.region === regionFact.region) ?? null) : null;
 
   return <div className={styles.stack}>
-    <header className={styles.hero}>
-      <div className={styles.heroCopy}>
-        <p className={styles.heroEyebrow}>KNOUX <span>FREE AI UNIVERSE</span></p>
-        <h1>Discover · Connect · <em>Explore the world of free AI</em></h1>
-        <p className={styles.heroSub}>Free providers, hosted models, trials, credits and self-hosted runtimes — every claim cites an official source, and its verification state is shown rather than assumed.</p>
+    <div className={styles.heroBand}>
+      <header className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <p className={styles.heroEyebrow}>KNOUX <span>FREE AI UNIVERSE</span></p>
+          <h1>Discover · Connect · <em>Explore the world of free AI</em></h1>
+          <p className={styles.heroSub}>Free providers, hosted models, trials, credits and self-hosted runtimes — every claim cites an official source, and its verification state is shown rather than assumed.</p>
+        </div>
+        <div className={styles.heroMark} aria-hidden="true"><OrbitMark size={78} /></div>
+      </header>
+      <div className={styles.statRow}>
+        <StatTile label="Providers" value={snapshot.metrics.providers} hint="in the source-backed catalogue" accent />
+        <StatTile label="Free" value={snapshot.metrics.knownFreeProviders} hint="weakest evidence VERIFIED" />
+        <StatTile label="Offers" value={snapshot.metrics.offers} hint="free-access records" />
+        <StatTile label="Review" value={snapshot.metrics.reviewRequired} hint="curated or stale, not confirmed" />
+        <StatTile label="Check" value={latestCheck ? latestCheck.slice(5) : '—'} hint={latestCheck ? `latest source date ${latestCheck}` : 'latest captured source date'} />
+        <StatTile label="Regions" value={snapshot.metrics.regions} hint="headquarters facts only" />
       </div>
-      <div className={styles.heroMark} aria-hidden="true"><OrbitMark size={120} /></div>
-    </header>
-    <div className={styles.statRow}>
-      <StatTile label="Curated providers" value={snapshot.metrics.providers} hint="in the source-backed catalogue" accent />
-      <StatTile label="Confirmed free providers" value={snapshot.metrics.knownFreeProviders} hint="weakest evidence VERIFIED" />
-      <StatTile label="Classified offers" value={snapshot.metrics.offers} hint="free-access records" />
-      <StatTile label="Offers awaiting review" value={snapshot.metrics.reviewRequired} hint="curated or stale, not confirmed" />
-      <StatTile label="Last evidence check" value={latestCheck ?? '—'} hint="latest captured source date" />
-      <StatTile label="Regions observed" value={snapshot.metrics.regions} hint="headquarters facts only" />
     </div>
 
     <div className={styles.overviewGrid}>
@@ -56,7 +58,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
         <section className={styles.card} aria-labelledby="region-heading">
           <header className={styles.cardHead}><div><p>Worldwide discovery</p><h2 id="region-heading">Explore by region</h2></div><span aria-hidden="true">🌐</span></header>
           <ul className={styles.regionList}>
-            {snapshot.regionRollup.map((row) => <li key={row.region}><button type="button" aria-pressed={regionFact?.region === row.region} onClick={() => { const first = snapshot.providers.find((provider) => provider.geo.some((fact) => fact.region === row.region)); if (first) onSelect(first.id); }}><span className={styles.regionName}><i className={styles.dotOn} aria-hidden="true" />{row.region}</span><small>{row.providers} providers · {row.offers} offers</small></button></li>)}
+            {snapshot.regionRollup.map((row) => <li key={row.region}><button type="button" aria-pressed={regionFact?.region === row.region} onClick={() => { const first = snapshot.providers.find((provider) => provider.geo.some((fact) => fact.region === row.region)); if (first) onSelect(first.id); }}><span className={styles.regionName}><i className={styles.dotOn} aria-hidden="true" />{row.region}</span><small dir="ltr">{row.providers} providers · {row.offers} offers</small></button></li>)}
           </ul>
         </section>
 

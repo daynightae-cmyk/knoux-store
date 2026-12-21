@@ -23,7 +23,7 @@ export function StatTile({ label, value, hint, accent }: Readonly<{ label: strin
   return <article className={accent ? styles.statTileAccent : styles.statTile}>
     <span>{label}</span>
     <strong>{value}</strong>
-    {hint ? <small>{hint}</small> : null}
+    {hint ? <small title={hint}>{hint}</small> : null}
   </article>;
 }
 
