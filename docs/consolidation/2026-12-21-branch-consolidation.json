@@ -1,19 +1,29 @@
 {
   "generatedAt": "2026-12-21",
   "repository": "daynightae-cmyk/knoux-store",
+  "consolidationPullRequest": 234,
   "mainAtConsolidation": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
   "archiveTag": "archive/pre-consolidation-2026-12-21",
-  "archiveCommit": "69f716c88e12bb19665c985e0e5c4cd99230cb25",
-  "branchCount": 88,
-  "distinctTipCount": 70,
+  "archiveCommit": "38a092d040900016c6dcb2a8c0fba96a275c9438",
+  "branchCount": 94,
+  "distinctTipCount": 76,
   "containedTipCount": 6,
   "supersededTipCount": 64,
+  "landedInThisPrTipCount": 5,
+  "rejectedInThisPrTipCount": 1,
+  "statusLegend": {
+    "contained": "Every line of the branch is already in main; merging changes nothing.",
+    "superseded": "Holds paths or lines main lacks, all older-generation content superseded by main (see the consolidation report).",
+    "landed-in-this-pr": "Dependabot branch whose change is carried into main by pull request 234.",
+    "rejected-in-this-pr": "Dependabot branch whose change was evaluated and rejected in pull request 234 (fails verify and browser jobs)."
+  },
   "method": [
     "For every remote branch tip: diff against git merge-base origin/main <tip>;",
     "compare each changed file against the same path on origin/main;",
     "a path is listed in pathsWithBranchOnlyLines when the branch copy holds at least one non-empty line that main's copy does not;",
     "a path is listed in branchAddedPathsAbsentFromMain when the branch adds a path main does not have;",
-    "mergeWouldChangeMain comes from git merge-tree --write-tree origin/main <tip> (simulation, nothing merged)."
+    "mergeWouldChangeMain comes from git merge-tree --write-tree origin/main <tip> (simulation, nothing merged);",
+    "status landed-in-this-pr / rejected-in-this-pr is assigned to the six Dependabot tips that appeared at 16:35Z on 2026-12-21 and is stated in the report."
   ],
   "tips": [
     {
@@ -148,6 +158,23 @@
       "branchOnlyLineCount": 5
     },
     {
+      "tip": "07941a131e36e2e1a32434d4748edfe497f797a1",
+      "date": "2026-12-21T16:36:56Z",
+      "subject": "build(deps): bump the dependencies group with 8 updates",
+      "branches": [
+        "dependabot/npm_and_yarn/dependencies-66e6be40b4"
+      ],
+      "status": "landed-in-this-pr",
+      "mergeBase": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "branchOnlyLineCount": 217
+    },
+    {
       "tip": "0b09543d9482dfced79fd90c7988558dcb0487fd",
       "date": "2026-12-14T21:41:51+04:00",
       "subject": "Router Screen 02: strengthen violet/gold edge atmosphere and panel breathing room",
@@ -230,6 +257,22 @@
         "src/components/wordpress/WordPressStudio.tsx"
       ],
       "branchOnlyLineCount": 350
+    },
+    {
+      "tip": "0eb2538e714e9078f21694dc5ebb4c973aac47e1",
+      "date": "2026-12-21T16:35:43Z",
+      "subject": "build(deps): bump the dependencies group with 2 updates",
+      "branches": [
+        "dependabot/pip/dependencies-f2b2d7ad05"
+      ],
+      "status": "landed-in-this-pr",
+      "mergeBase": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 2
     },
     {
       "tip": "133373aea91fecebacaaa78dc64676289189bf65",
@@ -466,6 +509,23 @@
         "requirements-signal.txt"
       ],
       "branchOnlyLineCount": 1
+    },
+    {
+      "tip": "30087c3f002240c9f93035f7ed119f01c7eeb39c",
+      "date": "2026-12-21T16:35:33Z",
+      "subject": "build(deps): bump fastmcp in /gateway in the dependencies group",
+      "branches": [
+        "dependabot/uv/gateway/dependencies-5544fd424d"
+      ],
+      "status": "landed-in-this-pr",
+      "mergeBase": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "gateway/pyproject.toml",
+        "gateway/uv.lock"
+      ],
+      "branchOnlyLineCount": 8
     },
     {
       "tip": "306639eeaecf392b86e9c7fc00a712f55076c1ee",
@@ -1267,6 +1327,22 @@
       "branchOnlyLineCount": 213
     },
     {
+      "tip": "6b55999aef168b87e02272dbe4f1f6015131e009",
+      "date": "2026-12-21T16:35:23Z",
+      "subject": "build(deps): bump github/codeql-action/init from 4.39.6 to 4.39.7",
+      "branches": [
+        "dependabot/github_actions/github/codeql-action/init-4.39.7"
+      ],
+      "status": "landed-in-this-pr",
+      "mergeBase": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml"
+      ],
+      "branchOnlyLineCount": 1
+    },
+    {
       "tip": "6e5c1decdf6d52c77af1c5d65ec3f8bef18b61fd",
       "date": "2026-12-19T04:32:02+04:00",
       "subject": "wip: preserve local R3 agent recovery work (20261219, excludes next-env.d.ts)",
@@ -1570,6 +1646,22 @@
       "branchOnlyLineCount": 4193
     },
     {
+      "tip": "786e07b06aed15c988441282f1d0d72126cda588",
+      "date": "2026-12-21T16:35:29Z",
+      "subject": "build(deps): bump github/codeql-action/analyze from 4.39.6 to 4.39.7",
+      "branches": [
+        "dependabot/github_actions/github/codeql-action/analyze-4.39.7"
+      ],
+      "status": "landed-in-this-pr",
+      "mergeBase": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml"
+      ],
+      "branchOnlyLineCount": 1
+    },
+    {
       "tip": "78ac884d26ea0e906931e7163765c53e28bcdc4b",
       "date": "2026-12-03T17:53:02+04:00",
       "subject": "docs(closure): remove the last fixed count, and record the fourth deployment",
@@ -1690,6 +1782,23 @@
         "docs/ops/KNOUX_SELF_HEALING_LEDGER.md"
       ],
       "branchOnlyLineCount": 453
+    },
+    {
+      "tip": "a0334592a839c1ee65659dbd9b0217488e3f9bac",
+      "date": "2026-12-21T16:37:10Z",
+      "subject": "build(deps-dev): bump typescript from 5.9.3 to 7.1.2",
+      "branches": [
+        "dependabot/npm_and_yarn/typescript-7.1.2"
+      ],
+      "status": "rejected-in-this-pr",
+      "mergeBase": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "branchOnlyLineCount": 205
     },
     {
       "tip": "a0b30ca8ea68ea58f71b279214ebe9b8765ef35c",
