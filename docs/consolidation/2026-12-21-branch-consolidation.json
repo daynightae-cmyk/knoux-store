@@ -1,0 +1,2225 @@
+{
+  "generatedAt": "2026-12-21",
+  "repository": "daynightae-cmyk/knoux-store",
+  "mainAtConsolidation": "0320b3f80012da15f95cb3b541ab5c215c8d0c04",
+  "archiveTag": "archive/pre-consolidation-2026-12-21",
+  "archiveCommit": "69f716c88e12bb19665c985e0e5c4cd99230cb25",
+  "branchCount": 88,
+  "distinctTipCount": 70,
+  "containedTipCount": 6,
+  "supersededTipCount": 64,
+  "method": [
+    "For every remote branch tip: diff against git merge-base origin/main <tip>;",
+    "compare each changed file against the same path on origin/main;",
+    "a path is listed in pathsWithBranchOnlyLines when the branch copy holds at least one non-empty line that main's copy does not;",
+    "a path is listed in branchAddedPathsAbsentFromMain when the branch adds a path main does not have;",
+    "mergeWouldChangeMain comes from git merge-tree --write-tree origin/main <tip> (simulation, nothing merged)."
+  ],
+  "tips": [
+    {
+      "tip": "00e9b9e2488d4613ff47d10a9033675535c564c3",
+      "date": "2026-12-19T03:37:44+04:00",
+      "subject": "docs: relax agent execution constraints while preserving safeguards",
+      "branches": [
+        "docs/relax-agent-guidance-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "9806bfd42f848e72f061255b7a12c25c27a67241",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md"
+      ],
+      "branchOnlyLineCount": 2
+    },
+    {
+      "tip": "021a84f3b0c699ccbff3434c23887d5000a55ba1",
+      "date": "2026-12-18T17:36:57+04:00",
+      "subject": "docs(r4): unit suite verified 1438/1438 pass with NEXT_DIST_DIR=.next-r4merge (plain npm test 14 env-only fails due to empty .next)",
+      "branches": [
+        "backup/main-20261219",
+        "integration/final-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "e2e/accessibility.spec.ts",
+        "e2e/build-atmosphere.spec.ts",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "next-env.d.ts",
+        "package.json",
+        "src/app/build/layout.tsx",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/r3/BuildStudio.tsx",
+        "src/components/build/r3/R3Shell.tsx",
+        "src/components/build/r3/build-studio.module.css",
+        "src/components/build/r3/usePreviewBinding.ts",
+        "src/components/build/r3/visual-r3.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 1280
+    },
+    {
+      "tip": "025a1140e1fc22b44039a498b46090a19a39d190",
+      "date": "2026-12-13T19:57:35+04:00",
+      "subject": "Merge remote-tracking branch 'origin/main' into feat/free-ai-universe-isolated",
+      "branches": [
+        "backup/feat/free-ai-universe-isolated-20261219",
+        "feat/free-ai-universe-isolated"
+      ],
+      "status": "superseded",
+      "mergeBase": "16eb01ad801a1c5cbcae101ccd4f95f4657fafea",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "src/components/build/free-ai-universe/UniverseWorldMap.tsx",
+        "src/components/build/free-ai-universe/free-ai-universe.module.css"
+      ],
+      "branchOnlyLineCount": 215
+    },
+    {
+      "tip": "057e4ecb5f9b5b57d8a474281db14b83aebef3f5",
+      "date": "2026-12-04T22:09:32+04:00",
+      "subject": "docs(closure): name the eighth deployment, and prove the property survived it",
+      "branches": [
+        "docs/closure-eighth-deployment"
+      ],
+      "status": "superseded",
+      "mergeBase": "636f876b8af800cf7e13db363dc30a219f875ec1",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md"
+      ],
+      "branchOnlyLineCount": 5
+    },
+    {
+      "tip": "0b09543d9482dfced79fd90c7988558dcb0487fd",
+      "date": "2026-12-14T21:41:51+04:00",
+      "subject": "Router Screen 02: strengthen violet/gold edge atmosphere and panel breathing room",
+      "branches": [
+        "backup/feat/engineering-golden-redesign-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "10f8374c70353a076fb1016417c1d0cc38b9dee6",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "docs/free-ai-universe/README.md",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-generator-profile-touch.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-hub.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-workspace-reference.spec.ts",
+        "e2e/generated-artifact-preview.spec.ts",
+        "e2e/knoux-two-screen-capture.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "package-lock.json",
+        "package.json",
+        "src/app/proof-lab/page.tsx",
+        "src/components/HomeExperience.tsx",
+        "src/components/build/ai/AiRouterPage.tsx",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/BuildEntryGate.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringWorkspace.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/SignatureBoot.tsx",
+        "src/components/build/dev/WorkspaceUtilities.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/build-stage.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/signature-boot.module.css",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/build/workspace/marketplace-panel.module.css",
+        "src/lib/ai/router-orbit.ts",
+        "src/lib/build/workspace-state.ts",
+        "tests/generation-preview.browser.mjs",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 2644
+    },
+    {
+      "tip": "0c7449ea7283eb620290e71e76cf72e988b842cc",
+      "date": "2026-12-09T19:12:02+04:00",
+      "subject": "feat(navigation): cinematic KNOUX signature transition + intent prefetch",
+      "branches": [
+        "backup/feat/knoux-signature-transition-performance-20261219",
+        "feat/knoux-signature-transition-performance"
+      ],
+      "status": "superseded",
+      "mergeBase": "61a8e4eeca4d3c1b3d2b01eb9d5d887039f24de8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/signature-transition.spec.ts",
+        "src/app/layout.tsx",
+        "src/components/Composer.tsx",
+        "src/components/SiteHeader.tsx",
+        "src/components/build/dev/build-signature.css",
+        "src/components/navigation/KNOUXParticleWordmark.tsx",
+        "src/components/navigation/KNOUXSignatureTransition.module.css",
+        "src/components/store/StoreFront.tsx",
+        "src/components/wordpress/WordPressExperience.tsx",
+        "src/components/wordpress/WordPressStudio.tsx"
+      ],
+      "branchOnlyLineCount": 350
+    },
+    {
+      "tip": "133373aea91fecebacaaa78dc64676289189bf65",
+      "date": "2026-12-03T04:53:31+04:00",
+      "subject": "Merge branch 'main' into dependabot/npm_and_yarn/bridge/ws-8.23.0",
+      "branches": [
+        "dependabot/npm_and_yarn/bridge/ws-8.23.0"
+      ],
+      "status": "contained",
+      "mergeBase": "7777c376dc36665ebdd1bcb12abcb5240e1e23b6",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [],
+      "branchOnlyLineCount": 0
+    },
+    {
+      "tip": "157f6a59c49e4ca2ef53ab7cac4eff39e651f1d2",
+      "date": "2026-11-30T16:37:55Z",
+      "subject": "build(deps): bump polars from 1.9.0 to 2.2.0",
+      "branches": [
+        "dependabot/pip/polars-2.2.0"
+      ],
+      "status": "superseded",
+      "mergeBase": "61237d97887f1205431f0372a1d6eeebbfc442ae",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 8
+    },
+    {
+      "tip": "1932c1ea5c8e81f0e34960a89dbc3d9ff5e49697",
+      "date": "2026-12-03T05:29:27+04:00",
+      "subject": "build(gateway): regenerate the Docker-facing lock from the updated uv.lock",
+      "branches": [
+        "dependabot/uv/gateway/dependencies-1eeb8e6a3d"
+      ],
+      "status": "superseded",
+      "mergeBase": "61237d97887f1205431f0372a1d6eeebbfc442ae",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "gateway/pyproject.toml",
+        "gateway/uv.lock"
+      ],
+      "branchOnlyLineCount": 8
+    },
+    {
+      "tip": "1afcc8613ef7ea856ab3e8e29a5ec317ba8d5a54",
+      "date": "2026-12-13T15:40:51+04:00",
+      "subject": "docs(security): add repository security policy",
+      "branches": [
+        "docs/security-policy-2026-12-13"
+      ],
+      "status": "contained",
+      "mergeBase": "1f4ec95f143b37c25f52aa7cadcac43b76fe6262",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [],
+      "branchOnlyLineCount": 0
+    },
+    {
+      "tip": "1b09de14ef302c0b3bf252d89a99a4469045c138",
+      "date": "2026-12-19T19:38:12Z",
+      "subject": "Update dependabot/github_actions/github/codeql-action/init-4.39.6 wit...",
+      "branches": [
+        "dependabot/github_actions/github/codeql-action/init-4.39.6"
+      ],
+      "status": "superseded",
+      "mergeBase": "67d9bf4a1e96f015eb859143155f2a6e466fd701",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml"
+      ],
+      "branchOnlyLineCount": 1
+    },
+    {
+      "tip": "1eabfd441505b9623b425643568364f46fe011d6",
+      "date": "2026-12-19T01:09:50+04:00",
+      "subject": "Merge branch 'main' into dependabot/uv/gateway/dependencies-8706561494",
+      "branches": [
+        "dependabot/uv/gateway/dependencies-8706561494"
+      ],
+      "status": "contained",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [],
+      "branchOnlyLineCount": 0
+    },
+    {
+      "tip": "1eb526890f658887ac6eacac4fb6a77e342c1901",
+      "date": "2026-12-14T19:52:57+04:00",
+      "subject": "fix(build): cap the model picker sheet to the room on its chosen side",
+      "branches": [
+        "backup/feat/build-preview-workspace-20261219",
+        "feat/build-preview-workspace"
+      ],
+      "status": "superseded",
+      "mergeBase": "10f8374c70353a076fb1016417c1d0cc38b9dee6",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "docs/free-ai-universe/README.md",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-generator-profile-touch.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-hub.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-workspace-reference.spec.ts",
+        "e2e/generated-artifact-preview.spec.ts",
+        "e2e/knoux-two-screen-capture.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "package-lock.json",
+        "package.json",
+        "src/components/HomeExperience.tsx",
+        "src/components/build/ai/AiRouterPage.tsx",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/BuildEntryGate.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringWorkspace.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/SignatureBoot.tsx",
+        "src/components/build/dev/WorkspaceUtilities.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/build-stage.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/signature-boot.module.css",
+        "src/components/build/generator/ComposerModelPicker.tsx",
+        "src/components/build/generator/GenerationMonitor.tsx",
+        "src/components/build/generator/IntelligenceStrip.tsx",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/generator/intelligence-strip.module.css",
+        "src/components/build/generator/preview-onboarding.module.css",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/MarketplaceControls.tsx",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/build/workspace/marketplace-panel.module.css",
+        "src/lib/ai/router-orbit.ts",
+        "src/lib/build/workspace-state.ts",
+        "tests/generation-preview.browser.mjs",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 3353
+    },
+    {
+      "tip": "2178cbed90c4b4242f9456b8c1fe46795ad5d896",
+      "date": "2026-12-03T09:01:46+04:00",
+      "subject": "test(closure): regenerate the visual matrix on the final head",
+      "branches": [
+        "integration/dependency-closure"
+      ],
+      "status": "superseded",
+      "mergeBase": "0200bd234cb5f6006c4fed7f5572684a8d815145",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "gateway/pyproject.toml",
+        "gateway/uv.lock",
+        "next.config.mjs",
+        "package-lock.json",
+        "package.json",
+        "qa/overflow/README.md",
+        "qa/verify-dependency-closure.mjs",
+        "references/visual-v4-verified/after/capture-matrix.json",
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 4572
+    },
+    {
+      "tip": "229eeb9e9fe6f2d6dab8bf2fdb28ad175291106c",
+      "date": "2026-12-10T12:36:31+04:00",
+      "subject": "docs(ops): record run 2 ΓÇö PR #189 merged and verified, local main unsynchronised, catalog entry repaired",
+      "branches": [
+        "backup/integration/main-reconciliation-20261219",
+        "integration/main-reconciliation"
+      ],
+      "status": "superseded",
+      "mergeBase": "df48ec9ba75396a8d85a00c4484d2a2198b9384a",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/dev/KnouxWordmark.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "docs/ops/KNOUX_SELF_HEALING_LEDGER_RUN2.md",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/KnouxWordmark.tsx",
+        "src/components/build/dev/build-hero.module.css"
+      ],
+      "branchOnlyLineCount": 878
+    },
+    {
+      "tip": "263b829d98a8ad09489f196e777817be0cf46376",
+      "date": "2026-12-11T02:49:14+04:00",
+      "subject": "Merge branch 'main' into dependabot/github_actions/actions/setup-node-7.2.0",
+      "branches": [
+        "dependabot/github_actions/actions/setup-node-7.2.0"
+      ],
+      "status": "superseded",
+      "mergeBase": "3c19cacac8c4e1a10604b52f3a9384e2034b21ae",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml"
+      ],
+      "branchOnlyLineCount": 5
+    },
+    {
+      "tip": "2f2812989077ae273d705d3a3624cb1dbc9be4ae",
+      "date": "2026-12-15T11:39:44+04:00",
+      "subject": "Merge branch 'main' into dependabot/pip/dependencies-dce44927e0",
+      "branches": [
+        "dependabot/pip/dependencies-dce44927e0"
+      ],
+      "status": "superseded",
+      "mergeBase": "293ee995e47140062d893766f81cce8ca9ab5cd7",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 1
+    },
+    {
+      "tip": "306639eeaecf392b86e9c7fc00a712f55076c1ee",
+      "date": "2026-12-03T03:08:12Z",
+      "subject": "build(deps): bump the dependencies group across 1 directory with 5 updates",
+      "branches": [
+        "dependabot/npm_and_yarn/dependencies-edd453eff8"
+      ],
+      "status": "superseded",
+      "mergeBase": "0200bd234cb5f6006c4fed7f5572684a8d815145",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "branchOnlyLineCount": 466
+    },
+    {
+      "tip": "3481471c18d8b7996847b62f9f5d77202df4318f",
+      "date": "2026-12-07T01:53:40+04:00",
+      "subject": "test(build): record the granted-workspace capture for the rails and the ring",
+      "branches": [
+        "backup/feat/knoux-remaining-refinement-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "965a92d5d6c85ffe589580260f4ec3339e02709b",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "e2e/command-rails-capture.mjs",
+        "e2e/refinement-visual-capture.mjs",
+        "e2e/router-orbit.spec.ts",
+        "qa/refinement/command-rails-1796583685798/evidence.json",
+        "qa/refinement/granted-workspace-1796593895884/evidence.json",
+        "src/components/build/ai/ProviderOrbit.tsx",
+        "src/components/build/ai/provider-orbit.module.css",
+        "src/components/build/ai/router-orbit-facts.ts",
+        "tests/router-orbit-facts.test.mjs"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "e2e/command-rails-capture.mjs",
+        "e2e/refinement-visual-capture.mjs",
+        "e2e/router-orbit.spec.ts",
+        "qa/refinement/command-rails-1796583685798/evidence.json",
+        "qa/refinement/granted-workspace-1796593895884/evidence.json",
+        "src/components/build/ai/AiRouterPage.tsx",
+        "src/components/build/ai/ProviderOrbit.tsx",
+        "src/components/build/ai/provider-orbit.module.css",
+        "src/components/build/ai/router-orbit-facts.ts",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/BuildCommandRails.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/build-command-facts.ts",
+        "src/components/build/dev/build-hero.module.css",
+        "tests/build-command-facts.test.mjs",
+        "tests/router-orbit-facts.test.mjs"
+      ],
+      "branchOnlyLineCount": 3830
+    },
+    {
+      "tip": "371f73484374322cb29b53cdb7d6b1914ff8de75",
+      "date": "2026-12-06T20:21:34+04:00",
+      "subject": "refactor(build): lower cognitive complexity of the workspace header and shell",
+      "branches": [
+        "backup/integration/knoux-store-unique-work-recovery-20261219",
+        "integration/knoux-store-unique-work-recovery"
+      ],
+      "status": "superseded",
+      "mergeBase": "dbf8a5a604299c139fa2a9f6aa290cce9a3839a8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "VISUAL_QA_RESULTS.md"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "VISUAL_EXECUTION_MANIFEST.md",
+        "VISUAL_QA_RESULTS.md",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-generator-profile-touch.spec.ts",
+        "next.config.mjs",
+        "src/app/engineering/engineering.module.css",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/workspace/build-os.css"
+      ],
+      "branchOnlyLineCount": 746
+    },
+    {
+      "tip": "440ffd6ae8dbe2da6ad04aa972c5b1b8b133b597",
+      "date": "2026-12-10T15:37:53+04:00",
+      "subject": "Merge remote-tracking branch 'origin/main' into wip/providers-catalog-hero",
+      "branches": [
+        "wip/providers-catalog-hero"
+      ],
+      "status": "superseded",
+      "mergeBase": "95873eec96a53843c5c707a980712f1070175132",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/build/providers/ProviderHero.tsx",
+        "src/components/build/providers/providers.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "src/components/build/dev/BuildBootSequence.tsx",
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/build/providers/ProviderHero.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/providers.module.css"
+      ],
+      "branchOnlyLineCount": 2365
+    },
+    {
+      "tip": "457de90e69473e349a6e9fd843b2631a5d68e067",
+      "date": "2026-12-12T14:10:40+04:00",
+      "subject": "test(e2e): expect 14 Build destinations now that Proof Lab is numbered",
+      "branches": [
+        "backup/feat/proof-lab-auth-dashboard-20261219",
+        "feat/proof-lab-auth-dashboard"
+      ],
+      "status": "superseded",
+      "mergeBase": "dda6441735e33ffa87b5250b5017c86cdbea190d",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/build-visual-power.spec.ts",
+        "e2e/metadata-routes.spec.ts",
+        "e2e/routes.ts",
+        "src/app/build/proof-lab/page.tsx",
+        "src/app/proof-lab/page.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/proof-lab/admin/proof-lab-admin.module.css",
+        "src/components/proof-lab/dashboard/ProofLabDashboard.tsx",
+        "src/components/proof-lab/dashboard/proof-lab.module.css",
+        "src/components/proof-lab/gate/ProofGate.tsx",
+        "src/components/proof-lab/gate/ProofGateScene.tsx",
+        "src/components/proof-lab/gate/proof-gate.module.css",
+        "src/lib/auth/actions.ts",
+        "src/lib/proof-lab/session.ts",
+        "tests/metadata.test.mjs",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 691
+    },
+    {
+      "tip": "469306a2c4a8d1ed16cb174d7626a1c8de5660cd",
+      "date": "2026-12-19T07:31:28+04:00",
+      "subject": "wip: preserve main merge and R3 recovery fixes (20261219, excludes next-env.d.ts)",
+      "branches": [
+        "wip/r3-agent-recovery-20261219-r3"
+      ],
+      "status": "superseded",
+      "mergeBase": "67d9bf4a1e96f015eb859143155f2a6e466fd701",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "DECISIONS_R4.md",
+        "e2e/accessibility.spec.ts",
+        "e2e/build-atmosphere.spec.ts",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-editor-save.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-visual-power.spec.ts",
+        "e2e/engineering-plan.spec.ts",
+        "e2e/generated-project-access.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "next-env.d.ts",
+        "package.json",
+        "src/app/build/layout.tsx",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/r3/BuildStudio.tsx",
+        "src/components/build/r3/R3Shell.tsx",
+        "src/components/build/r3/build-studio.module.css",
+        "src/components/build/r3/usePreviewBinding.ts",
+        "src/components/build/r3/visual-r3.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 1740
+    },
+    {
+      "tip": "4bd9002a00e36e127b5ad3c344e33dd864b5469f",
+      "date": "2026-12-11T01:07:04+04:00",
+      "subject": "Merge branch 'main' into dependabot/pip/dependencies-ed78e8d649",
+      "branches": [
+        "dependabot/pip/dependencies-ed78e8d649"
+      ],
+      "status": "superseded",
+      "mergeBase": "78cb029cf2110504e4aecf3f9a79737a1b8a0137",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 2
+    },
+    {
+      "tip": "4d771915713382ac5ca1c4061bcc42bb77619217",
+      "date": "2026-12-15T23:00:51+04:00",
+      "subject": "docs: enforce main-first shared engineering constitution",
+      "branches": [
+        "feat/engineering-golden-redesign"
+      ],
+      "status": "superseded",
+      "mergeBase": "10f8374c70353a076fb1016417c1d0cc38b9dee6",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "docs/free-ai-universe/README.md",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-generator-profile-touch.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-hub.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-workspace-reference.spec.ts",
+        "e2e/generated-artifact-preview.spec.ts",
+        "e2e/knoux-two-screen-capture.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "package-lock.json",
+        "package.json",
+        "src/app/proof-lab/page.tsx",
+        "src/components/HomeExperience.tsx",
+        "src/components/build/ai/AiRouterPage.tsx",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/BuildEntryGate.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringWorkspace.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/SignatureBoot.tsx",
+        "src/components/build/dev/WorkspaceUtilities.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/build-stage.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/signature-boot.module.css",
+        "src/components/build/generator/ComposerModelPicker.tsx",
+        "src/components/build/generator/GenerationMonitor.tsx",
+        "src/components/build/generator/IntelligenceStrip.tsx",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/generator/intelligence-strip.module.css",
+        "src/components/build/generator/preview-onboarding.module.css",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/MarketplaceControls.tsx",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/build/workspace/marketplace-panel.module.css",
+        "src/lib/ai/router-orbit.ts",
+        "src/lib/build/workspace-state.ts",
+        "tests/generation-preview.browser.mjs",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 3244
+    },
+    {
+      "tip": "4dfa8da7c7bf4e886051fe5c60fc83faba09efa5",
+      "date": "2026-12-10T00:37:45+04:00",
+      "subject": "fix(wordpress): focus the mounted studio and harden launch contracts",
+      "branches": [
+        "backup/integration/knoux-main-linear-20261219",
+        "integration/knoux-main-linear"
+      ],
+      "status": "superseded",
+      "mergeBase": "61a8e4eeca4d3c1b3d2b01eb9d5d887039f24de8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/signature-transition.spec.ts",
+        "knip.json",
+        "src/app/layout.tsx",
+        "src/components/Composer.tsx",
+        "src/components/SiteHeader.tsx",
+        "src/components/build/dev/BuildBootSequence.tsx",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringConsole.tsx",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/one-platform.module.css",
+        "src/components/build/dev/release-center.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/navigation/KNOUXParticleWordmark.tsx",
+        "src/components/navigation/KNOUXSignatureTransition.module.css",
+        "src/components/store/StoreFront.tsx",
+        "src/components/wordpress/WordPressExperience.tsx"
+      ],
+      "branchOnlyLineCount": 2136
+    },
+    {
+      "tip": "4e3b3762291456f676abc5a5e5bfe4e5317dd069",
+      "date": "2026-12-03T17:00:14+04:00",
+      "subject": "docs(closure): state the deployment property instead of counting deployments",
+      "branches": [
+        "docs/closure-third-deployment"
+      ],
+      "status": "superseded",
+      "mergeBase": "06376bb5c40fd671b4e428eda58e31c48ebd7018",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "qa/verify-closure-report.ps1"
+      ],
+      "branchOnlyLineCount": 130
+    },
+    {
+      "tip": "4f269b31cf61733528b8d159c0fee998adffd8c3",
+      "date": "2026-12-12T03:33:47+04:00",
+      "subject": "feat(build): providers orbit router milestone 1 - catalog, profiles, vault-backed connect/test/sync",
+      "branches": [
+        "backup/feat/build-living-signature-20261219",
+        "feat/build-living-signature"
+      ],
+      "status": "superseded",
+      "mergeBase": "f9555b5f5e508f27b46b279d941e1a24d71ee859",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/build-atmosphere.spec.ts",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/providers/ProviderProfileView.tsx",
+        "src/components/build/providers/ProviderStage.tsx",
+        "src/components/build/providers/provider-stage.module.css"
+      ],
+      "branchOnlyLineCount": 440
+    },
+    {
+      "tip": "5000dd8d3bd6d2890ddc57b653fc6ba43eda0c53",
+      "date": "2026-12-10T05:20:26+04:00",
+      "subject": "feat(build): living KNOUX wordmark on a reflective arrival floor",
+      "branches": [
+        "backup/fix/build-visual-parity-20261219",
+        "fix/build-visual-parity"
+      ],
+      "status": "superseded",
+      "mergeBase": "61a8e4eeca4d3c1b3d2b01eb9d5d887039f24de8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/dev/KnouxWordmark.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "src/components/build/dev/BuildBootSequence.tsx",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringConsole.tsx",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/KnouxWordmark.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/one-platform.module.css",
+        "src/components/build/dev/release-center.module.css",
+        "src/components/build/dev/visual-v3.css"
+      ],
+      "branchOnlyLineCount": 2102
+    },
+    {
+      "tip": "52265468ba5316086e944c1b7464e83c2a80590c",
+      "date": "2026-12-19T01:03:18+04:00",
+      "subject": "wip: preserve uncommitted work (handoff 20261219)",
+      "branches": [
+        "backup/wip-20261219/integration/knoux-store-unique-work-recovery"
+      ],
+      "status": "superseded",
+      "mergeBase": "dbf8a5a604299c139fa2a9f6aa290cce9a3839a8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "VISUAL_QA_RESULTS.md",
+        "qa/owner-curation/integration/report.json"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "VISUAL_EXECUTION_MANIFEST.md",
+        "VISUAL_QA_RESULTS.md",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-generator-profile-touch.spec.ts",
+        "next.config.mjs",
+        "qa/owner-curation/integration/report.json",
+        "src/app/engineering/engineering.module.css",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/workspace/build-os.css"
+      ],
+      "branchOnlyLineCount": 2707
+    },
+    {
+      "tip": "53ed028cbec706fe047fe4e996ec5fa55e3b079c",
+      "date": "2026-12-03T22:53:10+04:00",
+      "subject": "docs(closure): name this pull request in the report's own row",
+      "branches": [
+        "docs/closure-sixth-deployment"
+      ],
+      "status": "superseded",
+      "mergeBase": "851b3530b0a61b228c874ea2af36626bd69d2e58",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "qa/verify-closure-report.ps1"
+      ],
+      "branchOnlyLineCount": 144
+    },
+    {
+      "tip": "547788ab194d724847635a24ee4679b3c988cccb",
+      "date": "2026-10-18T13:31:16+04:00",
+      "subject": "docs(visual-qa): record route sweep results for 16 families on exact-head build",
+      "branches": [
+        "backup/feat/visual-singularity-platform-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "899f95dd76f57f51e8a9ebb1c9b93c79dc0a98c5",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "KNOuX_STORE_RELEASE_READINESS.md",
+        "VISUAL_QA_RESULTS.md",
+        "src/components/SpatialExperiences.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        ".gitignore",
+        "KNOuX_STORE_RELEASE_READINESS.md",
+        "VISUAL_EXECUTION_MANIFEST.md",
+        "VISUAL_QA_RESULTS.md",
+        "VISUAL_ROUTE_COVERAGE.md",
+        "scripts/capture-build-workspace.mjs",
+        "scripts/verify-build-gate.mjs",
+        "scripts/visual-capture-baseline.mjs",
+        "scripts/visual-capture.mjs",
+        "src/app/engineering/engineering.module.css",
+        "src/app/layout.tsx",
+        "src/app/visual-system-v3.css",
+        "src/app/web/page.tsx",
+        "src/app/web/web.module.css",
+        "src/components/HomeSoftwareField.tsx",
+        "src/components/SpatialExperiences.tsx",
+        "src/components/WebSystems.tsx",
+        "src/components/WordPressCatalog.tsx",
+        "src/components/blocks/index.tsx",
+        "src/components/build/dev/BuildEntryGate.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/command/command.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/GrowthExperience.tsx",
+        "src/components/growth/growth-experience.module.css",
+        "src/components/wordpress/ExternalMarketplace.tsx",
+        "src/components/wordpress/FirstPartyRail.tsx",
+        "src/lib/knouxSoftwareUniverseRuntime.js",
+        "tests/site.test.mjs"
+      ],
+      "branchOnlyLineCount": 841
+    },
+    {
+      "tip": "563300e0047a8ba80c6208dcc49e59df1b041c8e",
+      "date": "2026-12-09T05:05:21+04:00",
+      "subject": "fix(build): keep the rail seam inside its own box so the navigation never scrolls sideways",
+      "branches": [
+        "fix/rail-seam-overflow"
+      ],
+      "status": "superseded",
+      "mergeBase": "61a8e4eeca4d3c1b3d2b01eb9d5d887039f24de8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "src/components/build/dev/build-signature.css"
+      ],
+      "branchOnlyLineCount": 233
+    },
+    {
+      "tip": "5c8d7958a3716ed870baea6584b3e86aaaeafa01",
+      "date": "2026-12-16T12:48:01+04:00",
+      "subject": "fix(build): create selector portal after hydration and drop a dead conditional",
+      "branches": [
+        "backup/backup/main-pre-squash-2026-12-17-20261219",
+        "deliver/visual-r2-20261216"
+      ],
+      "status": "superseded",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "package.json",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/ai/model-discovery.module.css",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/build/dev/build-orchestration.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/build-stage.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-connected.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/docs-reader.module.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/kcore-boot.module.css",
+        "src/components/build/dev/landing-v3.css",
+        "src/components/build/dev/one-platform.module.css",
+        "src/components/build/dev/operational-v3.module.css",
+        "src/components/build/dev/release-center.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/services-platform.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/signature-boot.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/free-ai-universe/free-ai-universe.module.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/code-constellation.module.css",
+        "src/components/build/generator/generated-project-execution.module.css",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/generator/intelligence-strip.module.css",
+        "src/components/build/generator/preview-onboarding.module.css",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/build/workspace/marketplace-panel.module.css",
+        "src/components/build/workspace/workspace-layout.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs",
+        "tests/site.test.mjs"
+      ],
+      "branchOnlyLineCount": 2349
+    },
+    {
+      "tip": "634175c44a163587fbd029963141f13d10520a47",
+      "date": "2026-12-06T15:29:05+04:00",
+      "subject": "feat(build): mount the reusable workspace instrument bar and ship owner-curation QA evidence",
+      "branches": [
+        "backup/feat/engineering-route-03-polish-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "61237d97887f1205431f0372a1d6eeebbfc442ae",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/SpecialistArchives.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        ".gitignore",
+        "VISUAL_EXECUTION_MANIFEST.md",
+        "VISUAL_ROUTE_COVERAGE.md",
+        "package-lock.json",
+        "package.json",
+        "src/app/engineering/engineering.module.css",
+        "src/components/SpecialistArchives.tsx",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/workspace/BuildWorkspaceHeader.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/engineering/EngineeringExperience.module.css"
+      ],
+      "branchOnlyLineCount": 1347
+    },
+    {
+      "tip": "655d5cbce025e40b6700dc8ed7e428561f6bec2c",
+      "date": "2026-12-13T09:52:38+04:00",
+      "subject": "Merge remote-tracking branch 'origin/main' into feat/market-agents-integration",
+      "branches": [
+        "backup/feat/market-agents-integration-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "6d569a55e16e95e9d250b56a9515a7eaeb6c81b8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "qa/visual-parity/vsp.mjs",
+        "src/components/market-agents/market-agents.module.css"
+      ],
+      "branchOnlyLineCount": 131
+    },
+    {
+      "tip": "673a1a4cc0af80c2a86a089659a57b5c7889fb1c",
+      "date": "2026-12-03T06:29:33+04:00",
+      "subject": "ci: pin actions/setup-python to a resolvable commit",
+      "branches": [
+        "fix/e2e-transport-binding-and-closure"
+      ],
+      "status": "superseded",
+      "mergeBase": "7777c376dc36665ebdd1bcb12abcb5240e1e23b6",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "e2e/accessibility.spec.ts",
+        "e2e/routes.spec.ts",
+        "package.json"
+      ],
+      "branchOnlyLineCount": 40
+    },
+    {
+      "tip": "673cbab6c3de37834b00c643cabfe5e3260f88e5",
+      "date": "2026-12-17T22:12:07+04:00",
+      "subject": "docs(r4): D-27..D-28 - ruleset-forced PR transport, CI knip failure analysis",
+      "branches": [
+        "r4/consolidate-visual-r3"
+      ],
+      "status": "superseded",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "knip.json",
+        "next-env.d.ts",
+        "package.json",
+        "qa/visual-parity/audit-r3.mjs",
+        "qa/visual-parity/r4-platform-scan.mjs",
+        "src/app/build/layout.tsx",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/r3/BuildStudio.tsx",
+        "src/components/build/r3/R3Shell.tsx",
+        "src/components/build/r3/build-studio.module.css",
+        "src/components/build/r3/usePreviewBinding.ts",
+        "src/components/build/r3/visual-r3.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 1257
+    },
+    {
+      "tip": "684894e090589dcd685bb8220422a791eb951761",
+      "date": "2026-12-14T16:37:00Z",
+      "subject": "build(deps): bump @vercel/connect from 2.9.8 to 3.0.0",
+      "branches": [
+        "dependabot/npm_and_yarn/vercel/connect-3.0.0"
+      ],
+      "status": "superseded",
+      "mergeBase": "10f8374c70353a076fb1016417c1d0cc38b9dee6",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "branchOnlyLineCount": 213
+    },
+    {
+      "tip": "6e5c1decdf6d52c77af1c5d65ec3f8bef18b61fd",
+      "date": "2026-12-19T04:32:02+04:00",
+      "subject": "wip: preserve local R3 agent recovery work (20261219, excludes next-env.d.ts)",
+      "branches": [
+        "wip/r3-agent-recovery-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "DECISIONS_R4.md",
+        "e2e/accessibility.spec.ts",
+        "e2e/build-atmosphere.spec.ts",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-editor-save.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-visual-power.spec.ts",
+        "e2e/engineering-plan.spec.ts",
+        "e2e/generated-project-access.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "next-env.d.ts",
+        "package.json",
+        "src/app/build/layout.tsx",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/r3/BuildStudio.tsx",
+        "src/components/build/r3/R3Shell.tsx",
+        "src/components/build/r3/build-studio.module.css",
+        "src/components/build/r3/usePreviewBinding.ts",
+        "src/components/build/r3/visual-r3.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 1741
+    },
+    {
+      "tip": "70b5b1fb4c93179061941d719b1ef3b83d59fd1d",
+      "date": "2026-12-16T05:01:27+04:00",
+      "subject": "docs(recovery): record executed cleanup and retained evidence (2026-12-16)",
+      "branches": [
+        "deliver/r2-repair-integration"
+      ],
+      "status": "contained",
+      "mergeBase": "a9c20ad52ed1b8cecb49c18e6ffdbfed315992c2",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [],
+      "branchOnlyLineCount": 0
+    },
+    {
+      "tip": "720a04a097aa8ed3d93a016263281b6c75cd3d1e",
+      "date": "2026-12-19T05:36:25+04:00",
+      "subject": "wip: preserve current R3 recovery delta (20261219, excludes next-env.d.ts)",
+      "branches": [
+        "wip/r3-agent-recovery-20261219-r2"
+      ],
+      "status": "superseded",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "DECISIONS_R4.md",
+        "e2e/accessibility.spec.ts",
+        "e2e/build-atmosphere.spec.ts",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-editor-save.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-visual-power.spec.ts",
+        "e2e/engineering-plan.spec.ts",
+        "e2e/generated-project-access.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "next-env.d.ts",
+        "package.json",
+        "src/app/build/layout.tsx",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/r3/BuildStudio.tsx",
+        "src/components/build/r3/R3Shell.tsx",
+        "src/components/build/r3/build-studio.module.css",
+        "src/components/build/r3/usePreviewBinding.ts",
+        "src/components/build/r3/visual-r3.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 1741
+    },
+    {
+      "tip": "7287805d30649a3b0980421cf4306354f19b5250",
+      "date": "2026-12-11T18:46:18+04:00",
+      "subject": "Merge branch 'main' into dependabot/npm_and_yarn/minimatch-11.0.10",
+      "branches": [
+        "dependabot/npm_and_yarn/minimatch-11.0.10"
+      ],
+      "status": "superseded",
+      "mergeBase": "f2bd8822ae563fc606ba822824c9c9aa99b43c59",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package-lock.json"
+      ],
+      "branchOnlyLineCount": 218
+    },
+    {
+      "tip": "738d3c88aa51f94372f79987e8d30c89a3c6d8fd",
+      "date": "2026-12-10T11:37:26+04:00",
+      "subject": "docs(ops): open the self-healing ledger with run 1",
+      "branches": [
+        "feat/living-knoux-hero"
+      ],
+      "status": "superseded",
+      "mergeBase": "df48ec9ba75396a8d85a00c4484d2a2198b9384a",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/dev/KnouxWordmark.tsx",
+        "src/components/build/providers/ProviderCenter.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "e2e/build-hub.spec.ts",
+        "e2e/build-workspace-reference.spec.ts",
+        "qa/visual-parity/capture.mjs",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/KnouxWordmark.tsx",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/build/dev/landing-v3.css",
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/navigation/KNOUXParticleWordmark.tsx"
+      ],
+      "branchOnlyLineCount": 1505
+    },
+    {
+      "tip": "7409afd16a594bfb5016ece9f3199401f16dbdd3",
+      "date": "2026-12-21T11:45:56+04:00",
+      "subject": "Merge remote-tracking branch 'origin/audit-fix/2026-12-19' into HEAD",
+      "branches": [
+        "audit-fix/2026-12-19"
+      ],
+      "status": "contained",
+      "mergeBase": "a88a1f1872b709e3fceb25e9473250e73108512b",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [],
+      "branchOnlyLineCount": 0
+    },
+    {
+      "tip": "7539e995728f571a75077b6ca7181cef7e59c50c",
+      "date": "2026-12-19T01:03:13+04:00",
+      "subject": "wip: preserve uncommitted work (handoff 20261219)",
+      "branches": [
+        "backup/wip-20261219/feat/knoux-remaining-refinement"
+      ],
+      "status": "superseded",
+      "mergeBase": "965a92d5d6c85ffe589580260f4ec3339e02709b",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "e2e/arabic-rtl-capture.mjs",
+        "e2e/arabic-rtl.spec.ts",
+        "e2e/command-rails-capture.mjs",
+        "e2e/page-metadata.spec.ts",
+        "e2e/refinement-visual-capture.mjs",
+        "e2e/router-orbit.spec.ts",
+        "qa/refinement/command-rails-1796583685798/evidence.json",
+        "qa/refinement/granted-workspace-1796593895884/evidence.json",
+        "src/components/build/ai/ProviderOrbit.tsx",
+        "src/components/build/ai/provider-orbit.module.css",
+        "src/components/build/ai/router-orbit-facts.ts",
+        "tests/router-orbit-facts.test.mjs"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "e2e/arabic-rtl-capture.mjs",
+        "e2e/arabic-rtl.spec.ts",
+        "e2e/command-rails-capture.mjs",
+        "e2e/page-metadata.spec.ts",
+        "e2e/refinement-visual-capture.mjs",
+        "e2e/router-orbit.spec.ts",
+        "qa/refinement/command-rails-1796583685798/evidence.json",
+        "qa/refinement/granted-workspace-1796593895884/evidence.json",
+        "src/components/build/ai/AiRouterPage.tsx",
+        "src/components/build/ai/ProviderOrbit.tsx",
+        "src/components/build/ai/provider-orbit.module.css",
+        "src/components/build/ai/router-orbit-facts.ts",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/BuildCommandRails.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/build-command-facts.ts",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/wordpress/WordPressWelcome.tsx",
+        "src/lib/metadata.ts",
+        "tests/build-command-facts.test.mjs",
+        "tests/router-orbit-facts.test.mjs"
+      ],
+      "branchOnlyLineCount": 4193
+    },
+    {
+      "tip": "78ac884d26ea0e906931e7163765c53e28bcdc4b",
+      "date": "2026-12-03T17:53:02+04:00",
+      "subject": "docs(closure): remove the last fixed count, and record the fourth deployment",
+      "branches": [
+        "docs/closure-count-free"
+      ],
+      "status": "superseded",
+      "mergeBase": "a604abb57deec1c91cfe057aed06e390e449f9d5",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "qa/verify-closure-report.ps1"
+      ],
+      "branchOnlyLineCount": 131
+    },
+    {
+      "tip": "7983e16448a599142ec89eeaadfe7e10bceef33e",
+      "date": "2026-12-20T22:04:50Z",
+      "subject": "Update dependabot/npm_and_yarn/dependencies-954343b987 with main",
+      "branches": [
+        "dependabot/npm_and_yarn/dependencies-954343b987"
+      ],
+      "status": "superseded",
+      "mergeBase": "607fc84546f0daf8543960ed92684f600a6403c0",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package.json"
+      ],
+      "branchOnlyLineCount": 1
+    },
+    {
+      "tip": "8996bd38a0c26a2cf23d1c3c1bedd7a5e1157f83",
+      "date": "2026-12-12T18:20:48+04:00",
+      "subject": "test(build): cover all sidebar destinations on short desktops",
+      "branches": [
+        "fix/build-sidebar-14-destinations-fit-20261212"
+      ],
+      "status": "superseded",
+      "mergeBase": "3931b71c67cef2eea75ce83b332e91bc09f8ecf1",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/proof-lab-sidebar-fit.spec.ts",
+        "src/components/build/dev/visual-v3.css"
+      ],
+      "branchOnlyLineCount": 113
+    },
+    {
+      "tip": "8c4bbdd2a52da195e7ebfae8c41ae57cb628bfc1",
+      "date": "2026-12-10T16:07:12+04:00",
+      "subject": "feat(build): provider intelligence catalog surface on current main",
+      "branches": [
+        "backup/recover/catalog-on-main-20261219",
+        "recover/catalog-on-main"
+      ],
+      "status": "superseded",
+      "mergeBase": "95873eec96a53843c5c707a980712f1070175132",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/build/providers/ProviderHero.tsx",
+        "src/components/build/providers/providers.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/build/providers/ProviderHero.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/providers.module.css"
+      ],
+      "branchOnlyLineCount": 2345
+    },
+    {
+      "tip": "965a92d5d6c85ffe589580260f4ec3339e02709b",
+      "date": "2026-12-06T21:14:29+04:00",
+      "subject": "integration: port the unique Route 03 workspace work onto main (#175)",
+      "branches": [
+        "backup/main-integration-checkout-20261219"
+      ],
+      "status": "contained",
+      "mergeBase": "965a92d5d6c85ffe589580260f4ec3339e02709b",
+      "mergeWouldChangeMain": false,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [],
+      "branchOnlyLineCount": 0
+    },
+    {
+      "tip": "9917db861e7416659f561313008e33d8a8298c39",
+      "date": "2026-12-13T10:43:21+04:00",
+      "subject": "Potential fix for pull request finding 'CodeQL / Unused variable, import, function or class'",
+      "branches": [
+        "feat/market-agents-integration"
+      ],
+      "status": "superseded",
+      "mergeBase": "6d569a55e16e95e9d250b56a9515a7eaeb6c81b8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "qa/visual-parity/vsp.mjs",
+        "src/components/market-agents/market-agents.module.css"
+      ],
+      "branchOnlyLineCount": 130
+    },
+    {
+      "tip": "9a92d8c26765b771908f58a7cf526bfa9c5aaa09",
+      "date": "2026-12-10T19:14:15+04:00",
+      "subject": "docs(ops): run 9 ΓÇö main CI re-checked, e67c3d3 proven integrated, tree gated",
+      "branches": [
+        "backup/ci/providers-catalog-reconcile-20261219",
+        "ci/providers-catalog-reconcile"
+      ],
+      "status": "superseded",
+      "mergeBase": "62be43781bfd758559d780b172b40ffc172f8817",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "docs/ops/KNOUX_SELF_HEALING_LEDGER.md"
+      ],
+      "branchOnlyLineCount": 453
+    },
+    {
+      "tip": "a0b30ca8ea68ea58f71b279214ebe9b8765ef35c",
+      "date": "2026-12-12T09:36:49+04:00",
+      "subject": "feat(build): engineering golden orbital visual redesign - owner reference, engine preserved",
+      "branches": [
+        "backup/feat/market-agents-data-20261219",
+        "feat/market-agents-data"
+      ],
+      "status": "superseded",
+      "mergeBase": "dda6441735e33ffa87b5250b5017c86cdbea190d",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/build-living-signature.spec.ts",
+        "src/components/build/dev/EngineeringWorkspace.tsx",
+        "src/components/build/dev/engineering-workspace.module.css"
+      ],
+      "branchOnlyLineCount": 356
+    },
+    {
+      "tip": "a8c7482a2295a61d62eda68d6765cacb1ec78404",
+      "date": "2026-11-30T16:37:53Z",
+      "subject": "build(deps): bump pymupdf from 1.28.2 to 2.2",
+      "branches": [
+        "dependabot/pip/pymupdf-2.2"
+      ],
+      "status": "superseded",
+      "mergeBase": "61237d97887f1205431f0372a1d6eeebbfc442ae",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 8
+    },
+    {
+      "tip": "abebbf31173590625e2ce1143257a552dee81b9c",
+      "date": "2026-12-15T23:55:11+04:00",
+      "subject": "fix: remove unused latestScanRun export (knip)",
+      "branches": [
+        "backup/deliver/r2-repair-integration-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "2328883bd18c3bae9b2c553d73ca4c74b0ae1240",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml",
+        "package.json",
+        "src/app/proof-lab/page.tsx",
+        "src/components/build/free-ai-universe/UniverseWorldMap.tsx",
+        "src/lib/auth/actions.ts",
+        "src/lib/auth/callback-origin.ts",
+        "tests/proof-lab.test.mjs",
+        "tsconfig.json"
+      ],
+      "branchOnlyLineCount": 46
+    },
+    {
+      "tip": "af3f43cbf78d88e249547481fa9092a755503cdc",
+      "date": "2026-11-30T16:37:46Z",
+      "subject": "build(deps): bump the dependencies group with 6 updates",
+      "branches": [
+        "dependabot/pip/dependencies-e5d55da60f"
+      ],
+      "status": "superseded",
+      "mergeBase": "61237d97887f1205431f0372a1d6eeebbfc442ae",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "requirements-signal.txt"
+      ],
+      "branchOnlyLineCount": 5
+    },
+    {
+      "tip": "ba9d16004e5b7790787463d559fc9382ee2f2e37",
+      "date": "2026-12-03T21:08:06+04:00",
+      "subject": "qa: make the report survive the deployment it is about to cause",
+      "branches": [
+        "docs/closure-fifth-deployment"
+      ],
+      "status": "superseded",
+      "mergeBase": "8734c88f19e2a764d1cede18804a409331ce285b",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "qa/verify-closure-report.ps1",
+        "qa/verify-deployment-invariant.mjs"
+      ],
+      "branchOnlyLineCount": 132
+    },
+    {
+      "tip": "bafc4bab6d034a06e02a6ac07da1504900778dbc",
+      "date": "2026-12-01T23:27:14+04:00",
+      "subject": "WIP: backup incomplete route redesign (Creative/Software Universe) - NOT READY",
+      "branches": [
+        "backup/recovery/software-universe-bafc4ba-20261219",
+        "recovery/software-universe-bafc4ba"
+      ],
+      "status": "superseded",
+      "mergeBase": "61237d97887f1205431f0372a1d6eeebbfc442ae",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/app/software-universe/page.tsx",
+        "src/components/ProductCard.tsx",
+        "src/components/VantaCanvas.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "VISUAL_EXECUTION_MANIFEST.md",
+        "VISUAL_ROUTE_COVERAGE.md",
+        "next-env.d.ts",
+        "src/app/creative/page.tsx",
+        "src/app/globals.css",
+        "src/app/layout.tsx",
+        "src/app/page.tsx",
+        "src/app/products/[slug]/page.tsx",
+        "src/app/products/page.tsx",
+        "src/app/software-universe/page.tsx",
+        "src/components/ProductCard.tsx",
+        "src/components/ProductUniverse.tsx",
+        "src/components/VantaCanvas.tsx"
+      ],
+      "branchOnlyLineCount": 564
+    },
+    {
+      "tip": "bcc6ace285f30a85269572d37247ed9caddf6161",
+      "date": "2026-12-03T12:57:01+04:00",
+      "subject": "docs(closure): report the merge commit's own browser and visual gate",
+      "branches": [
+        "docs/closure-report"
+      ],
+      "status": "superseded",
+      "mergeBase": "917bf510b5519f9fba6081af247cef038a7cea7a",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "qa/production/20261203-0554/focus-probe.json",
+        "qa/production/20261203-0554/transient-overflow-probe.json",
+        "qa/verify-closure-report.ps1"
+      ],
+      "branchOnlyLineCount": 108
+    },
+    {
+      "tip": "bfb3b21f97e1f66985cef365df7d0076f32ed105",
+      "date": "2026-12-13T02:30:06+04:00",
+      "subject": "chore(runtime): pin Node engine to 24.x",
+      "branches": [
+        "backup/fix/auth-callback-public-origin-20261219",
+        "fix/auth-callback-public-origin"
+      ],
+      "status": "superseded",
+      "mergeBase": "8106aa4d161daaceb6c49d95ef4e87783c184bf4",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "package-lock.json",
+        "package.json",
+        "src/app/proof-lab/page.tsx",
+        "src/lib/auth/actions.ts",
+        "src/lib/auth/callback-origin.ts",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 257
+    },
+    {
+      "tip": "c96152d22d7e979b9f6940ed8c40f8fa12c11114",
+      "date": "2026-12-19T01:02:57+04:00",
+      "subject": "wip: UNVERIFIED t16 tablet loop (test-fitting hacks, do not merge)",
+      "branches": [
+        "wip/r3-tablet-t16-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "35aa1806705968bcd47edc9a90c9735aaa08ab7e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/universal-provider-engine.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "AGENTS.md",
+        "e2e/accessibility.spec.ts",
+        "e2e/build-atmosphere.spec.ts",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-editor-save.spec.ts",
+        "e2e/build-hub.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/generated-project-access.spec.ts",
+        "e2e/routes.spec.ts",
+        "e2e/starfield-build.spec.ts",
+        "knip.json",
+        "next-env.d.ts",
+        "package.json",
+        "src/app/build/layout.tsx",
+        "src/app/engineering/engineering.module.css",
+        "src/app/globals.css",
+        "src/app/proof-lab/page.tsx",
+        "src/app/visual-system-v2.css",
+        "src/app/visual-system-v3.css",
+        "src/app/web/web.module.css",
+        "src/components/AboutOriginRoom.module.css",
+        "src/components/InstitutionalWings.module.css",
+        "src/components/ProductUniverse.module.css",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntryGate.tsx",
+        "src/components/build/dev/BuildLivingMarkBackdrop.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-cinematic.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/runtime-hero.module.css",
+        "src/components/build/dev/settings-orbit.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/build/generator/AnchoredPopover.tsx",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/providers/UniversalProviderEngine.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/provider-stage.module.css",
+        "src/components/build/providers/universal-provider-engine.module.css",
+        "src/components/build/r3/BuildStudio.tsx",
+        "src/components/build/r3/R3Shell.tsx",
+        "src/components/build/r3/build-studio.module.css",
+        "src/components/build/r3/usePreviewBinding.ts",
+        "src/components/build/r3/visual-r3.css",
+        "src/components/build/spatial/spatial.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/build-os.css",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/command/command.module.css",
+        "src/components/command/studio/campaign-studio.module.css",
+        "src/components/cosmic/CosmicSky.tsx",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/channel-workbench.module.css",
+        "src/components/kxvpn/KxPortal.module.css",
+        "src/components/solutions/SolutionsMissionPath.module.css",
+        "src/components/store/store.module.css",
+        "src/components/wordpress/StudioLayoutLibrary.module.css",
+        "src/components/wordpress/WordPressStudio.module.css",
+        "src/components/wordpress/journeys/journeys.module.css",
+        "src/components/wordpress/wordpress-masthead.module.css",
+        "tests/proof-lab.test.mjs"
+      ],
+      "branchOnlyLineCount": 1566
+    },
+    {
+      "tip": "cb166b731c2b5b9cb995a92df0d21a314e469c35",
+      "date": "2026-12-10T18:11:27+04:00",
+      "subject": "docs(ops): run 7 ΓÇö PR #193 merged, #194 ledger conflict repaired, parity prompts committed",
+      "branches": [
+        "feat/build-living-k-parity"
+      ],
+      "status": "superseded",
+      "mergeBase": "ee0caf578efdeef0b45a6ff01bf8e28ed14866b3",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/build/providers/ProviderHero.tsx",
+        "src/components/build/providers/providers.module.css"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "docs/ops/KNOUX_SELF_HEALING_LEDGER.md",
+        "src/components/build/dev/BuildBootSequence.tsx",
+        "src/components/build/providers/ProviderCenter.tsx",
+        "src/components/build/providers/ProviderHero.tsx",
+        "src/components/build/providers/provider-hero.module.css",
+        "src/components/build/providers/providers.module.css"
+      ],
+      "branchOnlyLineCount": 2639
+    },
+    {
+      "tip": "cdad541113ae81d2e496b0f65cb80ca1e2a7404c",
+      "date": "2026-12-10T13:05:52+04:00",
+      "subject": "docs(ops): run 2 ΓÇö record the test-harness repair (29 phantom failures) as fixed and verified",
+      "branches": [
+        "backup/recovery/local-main-tree-20261219",
+        "recovery/local-main-tree"
+      ],
+      "status": "superseded",
+      "mergeBase": "df48ec9ba75396a8d85a00c4484d2a2198b9384a",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "src/components/build/dev/KnouxWordmark.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/KnouxWordmark.tsx",
+        "src/components/build/dev/build-hero.module.css"
+      ],
+      "branchOnlyLineCount": 868
+    },
+    {
+      "tip": "d09724a83d925e7a1a280fef348440aaa4d82509",
+      "date": "2026-12-15T23:21:04+04:00",
+      "subject": "merge: auth callback origin fixes (fix/auth-callback-public-origin)",
+      "branches": [
+        "integration/studio-v2-base"
+      ],
+      "status": "superseded",
+      "mergeBase": "2328883bd18c3bae9b2c553d73ca4c74b0ae1240",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml",
+        "package.json",
+        "src/app/proof-lab/page.tsx",
+        "src/components/build/free-ai-universe/UniverseWorldMap.tsx",
+        "src/lib/auth/actions.ts",
+        "src/lib/auth/callback-origin.ts",
+        "src/lib/free-ai-universe/repository.ts",
+        "tests/proof-lab.test.mjs",
+        "tsconfig.json"
+      ],
+      "branchOnlyLineCount": 49
+    },
+    {
+      "tip": "d169763528f7c3bf3d4be859e8c8c3b1201f4212",
+      "date": "2026-12-04T16:13:10+04:00",
+      "subject": "qa: decide what one API page means, and stop the living-mark measurement racing the placement effect",
+      "branches": [
+        "docs/closure-seventh-deployment"
+      ],
+      "status": "superseded",
+      "mergeBase": "04a141a5128af59a32ab3e2631168c117193485e",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "e2e/build-connected.spec.ts",
+        "qa/verify-closure-report.ps1"
+      ],
+      "branchOnlyLineCount": 90
+    },
+    {
+      "tip": "d61a1095237ea1bb2094f524ac737ff27220fc72",
+      "date": "2026-12-15T23:13:50+04:00",
+      "subject": "fix(r2): commerce integrity + Free AI Universe honesty + CI gates",
+      "branches": [
+        "backup/integration/studio-v2-base-20261219"
+      ],
+      "status": "superseded",
+      "mergeBase": "a2b4879261b305eb65907d8c0aaf07693117da28",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        ".github/workflows/ci.yml",
+        "AGENTS.md",
+        "e2e/build-cinematic.spec.ts",
+        "e2e/build-connected.spec.ts",
+        "e2e/build-generator-profile-touch.spec.ts",
+        "e2e/build-generator-visual.spec.ts",
+        "e2e/build-hub.spec.ts",
+        "e2e/build-living-signature.spec.ts",
+        "e2e/build-model-control.spec.ts",
+        "e2e/build-workspace-reference.spec.ts",
+        "e2e/generated-artifact-preview.spec.ts",
+        "e2e/knoux-two-screen-capture.spec.ts",
+        "e2e/routes.spec.ts",
+        "knip.json",
+        "package-lock.json",
+        "package.json",
+        "qa/visual-parity/knoux-two-screen-capture/build/measurements.json",
+        "src/app/globals.css",
+        "src/app/layout.tsx",
+        "src/app/proof-lab/page.tsx",
+        "src/components/HomeExperience.tsx",
+        "src/components/build/ai/AiRouterPage.tsx",
+        "src/components/build/ai/router-workspace.module.css",
+        "src/components/build/dev/AppsPage.tsx",
+        "src/components/build/dev/BuildDashboard.tsx",
+        "src/components/build/dev/BuildEntry.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringWorkspace.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/SignatureBoot.tsx",
+        "src/components/build/dev/WorkspaceUtilities.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-dashboard.module.css",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/build-stage.css",
+        "src/components/build/dev/engineering-workspace.module.css",
+        "src/components/build/dev/kcore-boot.module.css",
+        "src/components/build/dev/ktrace-transition.module.css",
+        "src/components/build/dev/signature-boot.module.css",
+        "src/components/build/free-ai-universe/UniverseWorldMap.tsx",
+        "src/components/build/generator/ComposerModelPicker.tsx",
+        "src/components/build/generator/IntelligenceStrip.tsx",
+        "src/components/build/generator/generator.module.css",
+        "src/components/build/generator/intelligence-strip.module.css",
+        "src/components/build/generator/preview-onboarding.module.css",
+        "src/components/build/generator/preview-workspace.module.css",
+        "src/components/build/surfaces/PreviewSurface.tsx",
+        "src/components/build/surfaces/kflux-frame.module.css",
+        "src/components/build/workspace/KnouxBuildWorkspace.tsx",
+        "src/components/build/workspace/marketplace-controls.module.css",
+        "src/components/build/workspace/marketplace-panel.module.css",
+        "src/components/build/workspace/workspace-layout.module.css",
+        "src/components/documents/DocumentCenter.module.css",
+        "src/components/store/store.module.css",
+        "src/lib/ai/router-orbit.ts",
+        "src/lib/auth/callback-origin.ts",
+        "src/lib/free-ai-universe/repository.ts",
+        "src/lib/security/headers.ts",
+        "tests/generation-preview.browser.mjs",
+        "tests/proof-lab.test.mjs",
+        "tsconfig.json"
+      ],
+      "branchOnlyLineCount": 4700
+    },
+    {
+      "tip": "e3e8a5293e351c52179d3923d7b8f5d8dc00cd7f",
+      "date": "2026-12-19T01:03:08+04:00",
+      "subject": "wip: preserve uncommitted work (handoff 20261219)",
+      "branches": [
+        "backup/wip-20261219/feat/visual-singularity-platform"
+      ],
+      "status": "superseded",
+      "mergeBase": "899f95dd76f57f51e8a9ebb1c9b93c79dc0a98c5",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [
+        "KNOuX_STORE_RELEASE_READINESS.md",
+        "VISUAL_QA_RESULTS.md",
+        "qa/engineering/after-1796085258989/report.json",
+        "qa/engineering/after-1796085465913/report.json",
+        "src/components/SpatialExperiences.tsx"
+      ],
+      "pathsWithBranchOnlyLines": [
+        ".gitignore",
+        "KNOuX_STORE_RELEASE_READINESS.md",
+        "VISUAL_EXECUTION_MANIFEST.md",
+        "VISUAL_QA_RESULTS.md",
+        "VISUAL_ROUTE_COVERAGE.md",
+        "qa/engineering/after-1796085258989/report.json",
+        "qa/engineering/after-1796085465913/report.json",
+        "scripts/capture-build-workspace.mjs",
+        "scripts/verify-build-gate.mjs",
+        "scripts/visual-capture-baseline.mjs",
+        "scripts/visual-capture.mjs",
+        "src/app/engineering/engineering.module.css",
+        "src/app/layout.tsx",
+        "src/app/visual-system-v3.css",
+        "src/app/web/page.tsx",
+        "src/app/web/web.module.css",
+        "src/components/HomeSoftwareField.tsx",
+        "src/components/SpatialExperiences.tsx",
+        "src/components/WebSystems.tsx",
+        "src/components/WordPressCatalog.tsx",
+        "src/components/blocks/index.tsx",
+        "src/components/build/dev/BuildEntryGate.tsx",
+        "src/components/build/dev/DevWorkspaceHome.tsx",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/command/command.module.css",
+        "src/components/engineering/EngineeringExperience.module.css",
+        "src/components/growth/GrowthExperience.tsx",
+        "src/components/growth/growth-experience.module.css",
+        "src/components/wordpress/ExternalMarketplace.tsx",
+        "src/components/wordpress/FirstPartyRail.tsx",
+        "src/lib/knouxSoftwareUniverseRuntime.js",
+        "tests/site.test.mjs"
+      ],
+      "branchOnlyLineCount": 1329
+    },
+    {
+      "tip": "e9d489c12021c235ff63aa745fd4543da3c676b4",
+      "date": "2026-12-09T20:53:26+04:00",
+      "subject": "test(build): align release center reference contracts",
+      "branches": [
+        "backup/integration/knoux-main-20261219",
+        "integration/knoux-main"
+      ],
+      "status": "superseded",
+      "mergeBase": "61a8e4eeca4d3c1b3d2b01eb9d5d887039f24de8",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "e2e/signature-transition.spec.ts",
+        "src/app/layout.tsx",
+        "src/components/Composer.tsx",
+        "src/components/SiteHeader.tsx",
+        "src/components/build/dev/BuildBootSequence.tsx",
+        "src/components/build/dev/BuildCommandRails.module.css",
+        "src/components/build/dev/DevWorkspaceShell.tsx",
+        "src/components/build/dev/EngineeringConsole.tsx",
+        "src/components/build/dev/HeroBuild.tsx",
+        "src/components/build/dev/OnePlatformPage.tsx",
+        "src/components/build/dev/application-hub.module.css",
+        "src/components/build/dev/build-hero.module.css",
+        "src/components/build/dev/build-signature.css",
+        "src/components/build/dev/dev-workspace.css",
+        "src/components/build/dev/engineering-os.css",
+        "src/components/build/dev/one-platform.module.css",
+        "src/components/build/dev/release-center.module.css",
+        "src/components/build/dev/visual-v3.css",
+        "src/components/navigation/KNOUXParticleWordmark.tsx",
+        "src/components/navigation/KNOUXSignatureTransition.module.css",
+        "src/components/store/StoreFront.tsx",
+        "src/components/wordpress/WordPressExperience.tsx",
+        "src/components/wordpress/WordPressStudio.tsx"
+      ],
+      "branchOnlyLineCount": 2139
+    },
+    {
+      "tip": "f40b8014766a1d03f240eb76719cc58b1dc16a64",
+      "date": "2026-12-03T15:49:27+04:00",
+      "subject": "docs(closure): restore section 4's heading, and check the structure",
+      "branches": [
+        "docs/closure-post-merge"
+      ],
+      "status": "superseded",
+      "mergeBase": "820170cb27d55c69abd530313f96891148406f18",
+      "mergeWouldChangeMain": true,
+      "branchAddedPathsAbsentFromMain": [],
+      "pathsWithBranchOnlyLines": [
+        "audit/closure/DEPENDENCY_AND_HISTORICAL_ARTIFACT_CLOSURE.md",
+        "qa/overflow/README.md",
+        "qa/verify-closure-report.ps1"
+      ],
+      "branchOnlyLineCount": 153
+    }
+  ]
+}

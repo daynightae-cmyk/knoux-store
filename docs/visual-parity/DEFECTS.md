@@ -96,3 +96,13 @@ The following have NOT been measured on current HEAD:
 - Broader Batch 1 E2E, unit, typecheck and lint results at current HEAD.
 
 Do not relabel these unknowns as PASS or defects without executing the baseline capture and tests.
+
+## Resolved in the Build visual recovery (2026-12-10)
+
+| Defect | Resolution | Evidence |
+|---|---|---|
+| Eight zero-size focusable links from the hidden shared header on Build routes | `SiteHeader` returns `null` on `/build*`; other product routes keep the header | tab sweep in `e2e/build-living-signature.spec.ts` |
+| Mobile status bar wrapped into four rows | three columns, compact type, values wrap inside their own tracks | same spec, LTR and RTL |
+| Terminal/PowerShell measured-state window pushed the real session down | compact 120px runtime identity; console starts at ≤240px | same spec |
+| Engineering banner was 4.8:1 with the title on the right | 2.64:1 banner, title in the left field, glow lower right | `docs/visual-parity/BUILD_RECOVERY_20261210.md` |
+| Landing wordmark stage competed with the canonical mark | orbital composition around the official mark | same document |
