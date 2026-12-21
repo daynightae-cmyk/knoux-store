@@ -63,6 +63,14 @@ for (const [width, height] of viewports) {
         .getByRole("button", { name: "Open workspace navigation" })
         .click();
     await expect(page.locator(".r3-sidebar")).toBeVisible();
+    // The click only dispatches a React update: the compact rail is already
+    // visible, so wait for the OPEN drawer before measuring. The closed rail
+    // is deliberately 36px icons (visual-r3.css), and measuring it would
+    // report a target size the design never claimed.
+    if (width <= 1024)
+      await expect(
+        page.getByRole("dialog", { name: "Workspace navigation" }),
+      ).toBeVisible();
 
     const links = page.locator(".r3-nav-link[href]");
     await expect(links).toHaveCount(17);
