@@ -1278,3 +1278,6 @@ https://react.dev/link/hydration-mismatch
  GET /api/build/integrations 200 in 77ms (next.js: 3ms, application-code: 74ms)
  GET /api/build/git 200 in 681ms (next.js: 3ms, application-code: 679ms)
  GET /api/build/file?path=AGENTS.md 200 in 139ms (next.js: 42ms, application-code: 98ms)
+ GET /api/build/project 200 in 13.4s (next.js: 2ms, application-code: 13.4s)
+ GET /api/build/project 200 in 41s (next.js: 2ms, application-code: 41s)
+ GET /api/build/project 200 in 8.0s (next.js: 2ms, application-code: 8.0s)

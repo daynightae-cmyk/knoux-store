@@ -1157,6 +1157,18 @@ span.moreLink { color: var(--text-3); }
 }
 
 /* ============================================= reduced motion */
+/* Mascot dock safe zone: the fixed Living Sentinel dock occupies the bottom-left
+   corner (RTL: inset-inline-end = left) above the footer. The assistant launcher
+   lives in the rail — also left in RTL — so at intermediate widths the two share
+   the same corner. Lifting the launcher's bottom edge above the dock's vertical
+   footprint (footer 48px + inset 12px + mascot ~90px + button ~30px ≈ 180px)
+   resolves the intersection without hiding either element. */
+@media (min-width: 1024px) and (max-width: 1500px) {
+  .panel[data-region='hub-assistant-launcher'] {
+    padding-block-end: 190px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .panel,
   .metric,
