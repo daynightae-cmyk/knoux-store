@@ -1,0 +1,58 @@
+/* "Replay film" header key: same quiet typographic weight as the awakening
+   key next to it, sized to sit inside `.header-actions` without pushing the
+   header into overflow on 360px screens. Logical properties only (RTL). */
+
+.header-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  min-width: 44px;
+  margin-inline-end: 20px;
+  padding: 7px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 180ms ease;
+}
+
+.header-replay:hover,
+.header-replay:focus-visible {
+  color: var(--text);
+}
+
+.header-replay:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.header-replay__icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+@media (max-width: 1320px) {
+  .header-replay__label {
+    display: none;
+  }
+
+  .header-replay {
+    margin-inline-end: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-replay {
+    margin-inline-end: 8px;
+    padding: 8px 2px;
+  }
+}

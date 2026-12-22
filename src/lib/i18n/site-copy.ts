@@ -310,6 +310,7 @@ export const SITE_COPY: Record<string, readonly [string, string]> = {
   'Sequence complete': ['اكتمل التسلسل', 'تسلسل مکمل'],
   'Skip to the reveal': ['التخطي إلى الكشف', 'انکشاف تک جائیں'],
   'Replay the awakening': ['إعادة الاستيقاظ', 'بیداری دوبارہ چلائیں'],
+  'Replay film': ['أعد الفيلم', 'فلم دوبارہ چلائیں'],
   'Close experience': ['إغلاق التجربة', 'تجربہ بند کریں'],
   'The awakening could not start.': ['تعذّر بدء الاستيقاظ.', 'بیداری شروع نہ ہو سکی۔'],
   'The published software registry is unavailable, so no product was invented to fill the scene.': ['سجل البرمجيات المنشور غير متاح، لذلك لم يُختَرع أي منتج لملء المشهد.', 'شائع شدہ سافٹ ویئر رجسٹری دستیاب نہیں، اس لیے منظر بھرنے کے لیے کوئی پروڈکٹ ایجاد نہیں کی گئی۔'],

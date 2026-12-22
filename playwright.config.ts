@@ -105,10 +105,25 @@ const ENGLISH_VISITOR_STORAGE = {
   origins: [
     {
       origin: new URL(BASE_URL).origin,
-      localStorage: [{ name: 'knoux.sentinel.language', value: 'en' }],
+      localStorage: [
+        { name: 'knoux.sentinel.language', value: 'en' },
+        // The V3 Living Identity film plays in full on a first visit (no skip,
+        // 31.4s). The existing suites are not about the intro, so every default
+        // context starts as a returning visitor: Home straight away, mascot
+        // above the real K. `e2e/splash-pace.spec.ts` opts out with a fresh
+        // context to exercise the first-visit film itself.
+        { name: 'knoux_seen', value: '1' },
+      ],
     },
   ],
 };
+
+/**
+ * Visitor storage for the V3 intro specs (`e2e/splash-pace.spec.ts`): a fresh
+ * visitor (no `knoux_seen`, no language override) so the Arabic-first default
+ * and the first-visit film are what the browser actually receives.
+ */
+const FRESH_VISITOR_STORAGE = { cookies: [], origins: [] };
 
 export default defineConfig({
   testDir: './e2e',
@@ -134,17 +149,28 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
+      testIgnore: /e2e\/splash-pace\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
     {
       name: 'tablet',
+      testIgnore: /e2e\/splash-pace\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 820, height: 1180 }, isMobile: false },
     },
     {
       name: 'mobile',
       // A real mobile profile, not a narrow desktop window: the user agent,
       // touch points and device scale all change what a page must handle.
+      testIgnore: /e2e\/splash-pace\.spec\.ts/,
       use: { ...devices['Pixel 7'] },
+    },
+    {
+      // The V3 intro suite runs once on desktop with fresh visitor storage:
+      // the first-visit film is a 31.4s once-per-store experience and the
+      // bypass/fallback assertions do not depend on the viewport.
+      name: 'intro',
+      testMatch: /e2e\/splash-pace\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 }, storageState: FRESH_VISITOR_STORAGE },
     },
   ],
 

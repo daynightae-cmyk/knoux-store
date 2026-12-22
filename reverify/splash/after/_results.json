@@ -1,0 +1,3189 @@
+{
+  "reduced": {
+    "ranAt": "2026-12-22T16:14:07.711Z",
+    "durationMs": 8018,
+    "passed": 13,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "reduced motion: lands in still gate (state still, reducedMotion true)",
+        "pass": true,
+        "detail": {
+          "state": "still",
+          "paused": false,
+          "muted": false,
+          "reducedMotion": true,
+          "quiet": true,
+          "time": 0,
+          "presence": "full",
+          "quality": "medium",
+          "pausedByHidden": false
+        }
+      },
+      {
+        "name": "reduced motion: skip hidden, quiet/note/hint hidden",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "skipVisible": false,
+          "quiet": true,
+          "note": true,
+          "hint": false
+        }
+      },
+      {
+        "name": "reduced motion: enter button says \"دخول\" and holds focus",
+        "pass": true,
+        "detail": {
+          "text": "دخول",
+          "active": {
+            "cls": "kx-btn kx-primary kx-enter",
+            "text": "دخول",
+            "tag": "BUTTON"
+          }
+        }
+      },
+      {
+        "name": "reduced motion: official KNOuX mark (svg, 4 paths, role img, label KNOuX) visible, animation none",
+        "pass": true,
+        "detail": {
+          "visible": true,
+          "rect": {
+            "x": 682,
+            "y": 16,
+            "w": 77,
+            "h": 77,
+            "top": 16,
+            "bottom": 93,
+            "left": 682,
+            "right": 758
+          },
+          "display": "grid",
+          "animation": "none",
+          "svg": true,
+          "label": "KNOuX",
+          "role": "img",
+          "paths": 4,
+          "viewBox": "0 0 312 532",
+          "hasSpanK": false
+        }
+      },
+      {
+        "name": "reduced motion: rain/grain disabled",
+        "pass": true,
+        "detail": {
+          "rain": "none",
+          "grain": "none"
+        }
+      },
+      {
+        "name": "reduced motion: no render loop in still (frame counter frozen)",
+        "pass": true,
+        "detail": {
+          "f1": 1,
+          "f2": 1
+        }
+      },
+      {
+        "name": "reduced motion: knoux_seen not written, no onComplete yet",
+        "pass": true,
+        "detail": {
+          "seen": null,
+          "complete": null
+        }
+      },
+      {
+        "name": "reduced motion: real click on \"دخول\" opens Home (complete reduced)",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "complete": "reduced"
+        }
+      },
+      {
+        "name": "reduced motion: knoux_seen still not written after reduced exit",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "reduced motion: site usable after exit (h1 visible, replay visible)",
+        "pass": true,
+        "detail": {
+          "h1": true,
+          "replay": true
+        }
+      },
+      {
+        "name": "reduced motion: Replay film returns to the still gate (no film)",
+        "pass": true,
+        "detail": {
+          "state": "still",
+          "enter": "دخول",
+          "skipHidden": true
+        }
+      },
+      {
+        "name": "reduced motion: still enter works again; knoux_seen remains unset",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "seen": null
+        }
+      },
+      {
+        "name": "reduced motion: no console errors",
+        "pass": true,
+        "detail": []
+      }
+    ],
+    "data": {
+      "shots": [
+        "after-07-still-1440x900.png",
+        "after-07-home-reduced.png"
+      ],
+      "still": {
+        "state": {
+          "state": "still",
+          "paused": false,
+          "muted": false,
+          "reducedMotion": true,
+          "quiet": true,
+          "time": 0,
+          "presence": "full",
+          "quality": "medium",
+          "pausedByHidden": false
+        },
+        "mark": {
+          "visible": true,
+          "rect": {
+            "x": 682,
+            "y": 16,
+            "w": 77,
+            "h": 77,
+            "top": 16,
+            "bottom": 93,
+            "left": 682,
+            "right": 758
+          },
+          "display": "grid",
+          "animation": "none",
+          "svg": true,
+          "label": "KNOuX",
+          "role": "img",
+          "paths": 4,
+          "viewBox": "0 0 312 532",
+          "hasSpanK": false
+        },
+        "enter": {
+          "visible": true,
+          "hidden": false,
+          "text": "دخول",
+          "rect": {
+            "x": 683,
+            "y": 775,
+            "w": 74,
+            "h": 44,
+            "top": 775,
+            "bottom": 819,
+            "left": 683,
+            "right": 757
+          }
+        },
+        "skip": {
+          "exists": true,
+          "visible": false,
+          "hidden": true,
+          "text": "تخطي",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        },
+        "quiet": {
+          "visible": false,
+          "hidden": true,
+          "text": "دخول هادئ",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        },
+        "note": {
+          "visible": false,
+          "hidden": true,
+          "text": "يحتوي على ومضات ضوئية ومشهد مفاجئ · الدخول الهادئ يخففها",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        },
+        "hint": {
+          "visible": false,
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        },
+        "rain": "none",
+        "grain": "none",
+        "active": {
+          "cls": "kx-btn kx-primary kx-enter",
+          "text": "دخول",
+          "tag": "BUTTON"
+        },
+        "frames": [
+          1,
+          1
+        ],
+        "seen": null,
+        "complete": null
+      },
+      "events": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "reason": "reduced"
+        },
+        null,
+        null,
+        {
+          "reason": "reduced"
+        }
+      ],
+      "logs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 2,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      }
+    }
+  },
+  "_env": {
+    "ranAt": "2026-12-22T17:01:58.656Z",
+    "baseUrl": "http://127.0.0.1:3342",
+    "launch": {
+      "channel": "chromium",
+      "headless": true,
+      "args": [
+        "--ignore-gpu-blocklist",
+        "--autoplay-policy=no-user-gesture-required"
+      ]
+    },
+    "gpu": {
+      "webgl": true,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Intel)"
+    }
+  },
+  "fail-bundle": {
+    "ranAt": "2026-12-22T17:02:05.227Z",
+    "durationMs": 6569,
+    "passed": 7,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "bundle blocked: site opens normally (h1 present, no #knoux-intro host)",
+        "pass": true,
+        "detail": {
+          "h1": true,
+          "hasHost": false,
+          "hostCount": 0
+        }
+      },
+      {
+        "name": "bundle blocked: runtime state is failed and host complete is fallback",
+        "pass": true,
+        "detail": {
+          "state": {
+            "state": "failed"
+          },
+          "complete": "fallback"
+        }
+      },
+      {
+        "name": "bundle blocked: console warning \"[KNOuX] intro disabled, continuing without it:\"",
+        "pass": true,
+        "detail": [
+          "[KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js"
+        ]
+      },
+      {
+        "name": "bundle blocked: runtime script tag cleaned up, global not defined",
+        "pass": true,
+        "detail": {
+          "scriptTag": false,
+          "identityGlobal": "undefined"
+        }
+      },
+      {
+        "name": "bundle blocked: only the vendor bundle request failed",
+        "pass": true,
+        "detail": [
+          "http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js"
+        ]
+      },
+      {
+        "name": "bundle blocked: no unexpected console/page errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "bundle blocked: site is interactive (real link click navigates to /build)",
+        "pass": true,
+        "detail": {
+          "url": "http://127.0.0.1:3342/build"
+        }
+      }
+    ],
+    "data": {
+      "shots": [
+        "after-04a-bundle-blocked.png"
+      ],
+      "state": {
+        "state": "failed"
+      },
+      "complete": "fallback",
+      "booted": true,
+      "identityGlobal": "undefined",
+      "logs": {
+        "consoleErrorCount": 1,
+        "consoleErrors": [
+          {
+            "kind": "console",
+            "type": "error",
+            "text": "Failed to load resource: net::ERR_FAILED"
+          }
+        ],
+        "requestFailureCount": 1,
+        "requestFailures": [
+          "http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js"
+        ],
+        "knouxWarnings": [
+          {
+            "kind": "console",
+            "type": "warning",
+            "text": "[KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js"
+          }
+        ],
+        "otherWarningCount": 1,
+        "otherWarnings": [
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      }
+    }
+  },
+  "fail-webgl": {
+    "ranAt": "2026-12-22T17:02:10.221Z",
+    "durationMs": 4992,
+    "passed": 5,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "WebGL unavailable: site opens normally (h1 present, intro host torn down)",
+        "pass": true,
+        "detail": {
+          "h1": true,
+          "hasHost": false,
+          "hasKxHost": false
+        }
+      },
+      {
+        "name": "WebGL unavailable: runtime state failed, host complete fallback",
+        "pass": true,
+        "detail": {
+          "state": {
+            "state": "failed",
+            "paused": false,
+            "muted": false,
+            "reducedMotion": false,
+            "quiet": false,
+            "time": 0,
+            "presence": "full",
+            "quality": "medium",
+            "pausedByHidden": false
+          },
+          "complete": "fallback"
+        }
+      },
+      {
+        "name": "WebGL unavailable: console warning \"[KNOuX] intro disabled, continuing without it:\"",
+        "pass": true,
+        "detail": [
+          "[KNOuX] intro disabled, continuing without it: THREE.WebGLRenderer: Error creating WebGL context."
+        ]
+      },
+      {
+        "name": "WebGL unavailable: no uncaught page errors from the intro",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "WebGL unavailable: page content is rendered and readable",
+        "pass": true,
+        "detail": {
+          "bodyLen": 4740
+        }
+      }
+    ],
+    "data": {
+      "shots": [
+        "after-04b-webgl-blocked.png"
+      ],
+      "state": {
+        "state": "failed",
+        "paused": false,
+        "muted": false,
+        "reducedMotion": false,
+        "quiet": false,
+        "time": 0,
+        "presence": "full",
+        "quality": "medium",
+        "pausedByHidden": false
+      },
+      "complete": "fallback",
+      "hasHost": false,
+      "hasKxHost": false,
+      "logs": {
+        "consoleErrorCount": 1,
+        "consoleErrors": [
+          {
+            "kind": "console",
+            "type": "error",
+            "text": "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."
+          }
+        ],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [
+          {
+            "kind": "console",
+            "type": "warning",
+            "text": "[KNOuX] intro disabled, continuing without it: THREE.WebGLRenderer: Error creating WebGL context."
+          }
+        ],
+        "otherWarningCount": 1,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported."
+        ]
+      },
+      "bodyLen": 4740
+    }
+  },
+  "keys": {
+    "ranAt": "2026-12-22T16:14:47.522Z",
+    "durationMs": 7881,
+    "passed": 8,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "typing \"K\" into a real host field types the letter",
+        "pass": true,
+        "detail": {
+          "value": "K"
+        }
+      },
+      {
+        "name": "pressing K in Home (focus outside the intro) does not start the film",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "rootOpen": false
+        }
+      },
+      {
+        "name": "Tab in film cycles only visible controls (mute/pause/skip)",
+        "pass": true,
+        "detail": [
+          "kx-btn kx-mute",
+          "kx-btn kx-pause",
+          "kx-btn kx-skip",
+          "kx-btn kx-mute",
+          "kx-btn kx-pause"
+        ]
+      },
+      {
+        "name": "host field still receives \"Kx\" while the film plays",
+        "pass": true,
+        "detail": {
+          "value": "Kx"
+        }
+      },
+      {
+        "name": "film keeps playing while typing in a host field",
+        "pass": true,
+        "detail": {
+          "state": "film",
+          "time": 1.58
+        }
+      },
+      {
+        "name": "Escape while focus is in a host field does not end the film",
+        "pass": true,
+        "detail": {
+          "state": "film"
+        }
+      },
+      {
+        "name": "Escape with focus inside the intro (returning film) skips to Home",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "complete": "skipped"
+        }
+      },
+      {
+        "name": "keyboard test: no console errors",
+        "pass": true,
+        "detail": []
+      }
+    ],
+    "data": {
+      "shots": [],
+      "tabCycle": [
+        "kx-btn kx-mute",
+        "kx-btn kx-pause",
+        "kx-btn kx-skip",
+        "kx-btn kx-mute",
+        "kx-btn kx-pause"
+      ],
+      "logs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 0,
+        "otherWarnings": []
+      }
+    }
+  },
+  "first": {
+    "ranAt": "2026-12-22T16:16:27.469Z",
+    "durationMs": 37125,
+    "passed": 22,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "auto-starts the full film without a gate or click",
+        "pass": true,
+        "detail": {
+          "state": "film",
+          "mountMs": 3994
+        }
+      },
+      {
+        "name": "first-visit film: gate hidden, no \"start film\" control shown",
+        "pass": true,
+        "detail": {
+          "gate": {
+            "visible": false,
+            "hidden": true,
+            "still": false
+          },
+          "enterVisible": false
+        }
+      },
+      {
+        "name": "first-visit film: .kx-skip hidden and not visible",
+        "pass": true,
+        "detail": {
+          "exists": true,
+          "visible": false,
+          "hidden": true,
+          "text": "تخطي",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        }
+      },
+      {
+        "name": "first-visit film: focus rests on .kx-pause",
+        "pass": true,
+        "detail": {
+          "cls": "kx-btn kx-pause",
+          "text": "إيقاف مؤقت",
+          "tag": "BUTTON"
+        }
+      },
+      {
+        "name": "first-visit film: root open (modal) with pointer-events auto",
+        "pass": true,
+        "detail": {
+          "rootOpen": true,
+          "pe": "auto"
+        }
+      },
+      {
+        "name": "first visit: .kx-skip stays hidden, gate stays hidden mid-film",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "skipVisible": false,
+          "gate": false,
+          "enter": false
+        }
+      },
+      {
+        "name": "first visit: Escape does not end/skip the film (still film, time advances)",
+        "pass": true,
+        "detail": {
+          "before": 10.28,
+          "after": 11.08,
+          "state": "film"
+        }
+      },
+      {
+        "name": "first visit: Tab cycles only visible controls (mute/pause); never skip/enter/quiet",
+        "pass": true,
+        "detail": [
+          "kx-btn kx-mute",
+          "kx-btn kx-pause",
+          "kx-btn kx-mute",
+          "kx-btn kx-pause",
+          "kx-btn kx-mute"
+        ]
+      },
+      {
+        "name": "first visit: after keyboard probes skip still hidden, gate hidden, focus on visible control",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "gate": false,
+          "active": {
+            "cls": "kx-btn kx-mute",
+            "text": "كتم الصوت",
+            "tag": "BUTTON"
+          }
+        }
+      },
+      {
+        "name": "first visit: film still playing past 25 s (no gate timeout / safety timeout)",
+        "pass": true,
+        "detail": {
+          "key": "name",
+          "target": 27.3,
+          "time": 27.34,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0.57,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        }
+      },
+      {
+        "name": "film shows captions (whisper text painted at stations)",
+        "pass": true,
+        "detail": [
+          "s1:أراك.",
+          "s2:أراك.",
+          "s3:أراك.",
+          "knock:أراك.",
+          "shock:لا تفتحها.",
+          "open:لا تفتحها.",
+          "pull:لا تفتحها.",
+          "slam:لا تفتحها.",
+          "name:لا تفتحها.",
+          "tag:لا تفتحها.",
+          "homeStart:لا تفتحها."
+        ]
+      },
+      {
+        "name": "film paints wordmark and tagline near the end",
+        "pass": true,
+        "detail": [
+          {
+            "key": "name",
+            "name": 0.57,
+            "tag": 0
+          },
+          {
+            "key": "tag",
+            "name": 1,
+            "tag": 1
+          }
+        ]
+      },
+      {
+        "name": "film ends in Home (state home, complete finished)",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "complete": "finished"
+        }
+      },
+      {
+        "name": "knoux_seen written as \"1\" only on finished",
+        "pass": true,
+        "detail": "1"
+      },
+      {
+        "name": "host received onComplete({reason:\"finished\"})",
+        "pass": true,
+        "detail": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "reason": "finished"
+          }
+        ]
+      },
+      {
+        "name": "after film: root closed, pointer-events none, gate not visible",
+        "pass": true,
+        "detail": {
+          "rootOpen": false,
+          "pe": "none",
+          "gate": false
+        }
+      },
+      {
+        "name": "after film: world/storm canvases display:none",
+        "pass": true,
+        "detail": [
+          {
+            "display": "none",
+            "z": "2147483646"
+          },
+          {
+            "display": "none",
+            "z": "2147483647"
+          }
+        ]
+      },
+      {
+        "name": "#knoux-intro is a direct child of body, aria-hidden, no transform, single host",
+        "pass": true,
+        "detail": {
+          "count": 1,
+          "parent": "BODY",
+          "aria": "true",
+          "transform": "none"
+        }
+      },
+      {
+        "name": "no foreign scripts inside #knoux-intro",
+        "pass": true,
+        "detail": null
+      },
+      {
+        "name": "after film: page scrolls with the wheel (no scroll lock)",
+        "pass": true,
+        "detail": {
+          "before": 0,
+          "after": 1000,
+          "scrollH": 10109,
+          "innerH": 941,
+          "bodyOverflow": "visible",
+          "htmlOverflow": "visible"
+        }
+      },
+      {
+        "name": "no console errors / page errors / failed requests during the film",
+        "pass": true,
+        "detail": {
+          "errors": [],
+          "reqFail": []
+        }
+      },
+      {
+        "name": "no [KNOuX] warnings during a normal film",
+        "pass": true,
+        "detail": []
+      }
+    ],
+    "data": {
+      "stations": [
+        {
+          "key": "s1",
+          "target": 7.15,
+          "time": 7.45,
+          "quiet": false,
+          "whisper": {
+            "text": "أراك.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "s2",
+          "target": 9.75,
+          "time": 9.8,
+          "quiet": false,
+          "whisper": {
+            "text": "أراك.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "s3",
+          "target": 12.75,
+          "time": 12.92,
+          "quiet": false,
+          "whisper": {
+            "text": "أراك.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "knock",
+          "target": 15.5,
+          "time": 15.57,
+          "quiet": false,
+          "whisper": {
+            "text": "أراك.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "shock",
+          "target": 20.35,
+          "time": 20.42,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "open",
+          "target": 22.05,
+          "time": 22.07,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "pull",
+          "target": 23.2,
+          "time": 23.27,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "slam",
+          "target": 24.35,
+          "time": 24.42,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "name",
+          "target": 27.3,
+          "time": 27.34,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0.57,
+          "tag": 0,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "tag",
+          "target": 28.45,
+          "time": 28.45,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 1,
+          "tag": 1,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "#000"
+        },
+        {
+          "key": "homeStart",
+          "target": 29.75,
+          "time": 29.75,
+          "quiet": false,
+          "whisper": {
+            "text": "لا تفتحها.",
+            "opacity": 0
+          },
+          "name": 0.2,
+          "tag": 0.2,
+          "rootOpen": true,
+          "skipHidden": true,
+          "gateHidden": true,
+          "siteVar": "transparent"
+        }
+      ],
+      "shots": [
+        "station-01-s1.png",
+        "station-02-s2.png",
+        "station-03-s3.png",
+        "station-04-knock.png",
+        "station-05-shock.png",
+        "station-06-open.png",
+        "station-07-pull.png",
+        "station-08-slam.png",
+        "station-09-name.png",
+        "station-10-tag.png",
+        "station-11-homeStart.png",
+        "after-01-home-first.png"
+      ],
+      "mountMs": 3994,
+      "initial": {
+        "state": {
+          "state": "film",
+          "paused": false,
+          "muted": false,
+          "reducedMotion": false,
+          "quiet": false,
+          "time": 0.6443000000044703,
+          "presence": "full",
+          "quality": "medium",
+          "pausedByHidden": false
+        },
+        "skip": {
+          "exists": true,
+          "visible": false,
+          "hidden": true,
+          "text": "تخطي",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
+        },
+        "active": {
+          "cls": "kx-btn kx-pause",
+          "text": "إيقاف مؤقت",
+          "tag": "BUTTON"
+        },
+        "gate": {
+          "visible": false,
+          "hidden": true,
+          "still": false
+        }
+      },
+      "tabCycle": [
+        "kx-btn kx-mute",
+        "kx-btn kx-pause",
+        "kx-btn kx-mute",
+        "kx-btn kx-pause",
+        "kx-btn kx-mute"
+      ],
+      "keyboardProbe": {
+        "at": 10.28,
+        "afterEsc": "film",
+        "activeAfter": {
+          "cls": "kx-btn kx-mute",
+          "text": "كتم الصوت",
+          "tag": "BUTTON"
+        }
+      },
+      "whispers": [
+        {
+          "key": "s1",
+          "text": "أراك.",
+          "opacity": 0
+        },
+        {
+          "key": "s2",
+          "text": "أراك.",
+          "opacity": 0
+        },
+        {
+          "key": "s3",
+          "text": "أراك.",
+          "opacity": 0
+        },
+        {
+          "key": "knock",
+          "text": "أراك.",
+          "opacity": 0
+        },
+        {
+          "key": "shock",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        },
+        {
+          "key": "open",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        },
+        {
+          "key": "pull",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        },
+        {
+          "key": "slam",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        },
+        {
+          "key": "name",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        },
+        {
+          "key": "tag",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        },
+        {
+          "key": "homeStart",
+          "text": "لا تفتحها.",
+          "opacity": 0
+        }
+      ],
+      "home": {
+        "state": {
+          "state": "home",
+          "paused": false,
+          "muted": false,
+          "reducedMotion": false,
+          "quiet": false,
+          "time": 31.41660000000149,
+          "presence": "full",
+          "quality": "low",
+          "pausedByHidden": false
+        },
+        "seen": "1",
+        "complete": "finished",
+        "rootOpen": false,
+        "rootPointerEvents": "none",
+        "gate": {
+          "visible": false,
+          "hidden": true,
+          "still": false
+        },
+        "canvases": [
+          {
+            "display": "none",
+            "visibility": "visible",
+            "z": "2147483646"
+          },
+          {
+            "display": "none",
+            "visibility": "visible",
+            "z": "2147483647"
+          }
+        ],
+        "hostCount": 1,
+        "hostParent": "BODY",
+        "hostAriaHidden": "true",
+        "hostTransform": "none",
+        "hostPosition": "static"
+      },
+      "events": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "reason": "finished"
+        }
+      ],
+      "scroll": {
+        "before": 0,
+        "after": 1000,
+        "scrollH": 10109,
+        "innerH": 941,
+        "bodyOverflow": "visible",
+        "htmlOverflow": "visible"
+      },
+      "logs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 2,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      }
+    }
+  },
+  "return": {
+    "ranAt": "2026-12-22T16:16:38.927Z",
+    "durationMs": 11358,
+    "passed": 14,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "returning visitor: lands in Home immediately (no film, no gate)",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "complete": "seen",
+          "gate": false
+        }
+      },
+      {
+        "name": "returning visitor: onComplete({reason:\"seen\"}) delivered",
+        "pass": true,
+        "detail": [
+          null,
+          null,
+          null,
+          {
+            "reason": "seen"
+          },
+          null
+        ]
+      },
+      {
+        "name": "returning visitor: knoux_seen stays \"1\"",
+        "pass": true,
+        "detail": "1"
+      },
+      {
+        "name": "returning visitor: mascot canvas visible in Home",
+        "pass": true,
+        "detail": {
+          "visibility": "visible",
+          "opacity": "1",
+          "rect": {
+            "x": 726,
+            "y": 167,
+            "w": 221,
+            "h": 170,
+            "top": 167,
+            "bottom": 337,
+            "left": 726,
+            "right": 947
+          },
+          "transform": "translate(726px, 167px)",
+          "display": "block",
+          "pointerEvents": "none"
+        }
+      },
+      {
+        "name": "mascot sits above the real hero K key (centred, feet at key top)",
+        "pass": true,
+        "detail": {
+          "canvas": {
+            "x": 726,
+            "y": 167,
+            "w": 221,
+            "h": 170,
+            "top": 167,
+            "bottom": 337,
+            "left": 726,
+            "right": 947
+          },
+          "key": {
+            "x": 779,
+            "y": 315,
+            "w": 115,
+            "h": 94,
+            "top": 315,
+            "bottom": 409,
+            "left": 779,
+            "right": 893
+          }
+        }
+      },
+      {
+        "name": "mascot canvas does not intersect header brand or replay button",
+        "pass": true,
+        "detail": {
+          "brand": {
+            "x": 1493,
+            "y": 24,
+            "w": 91,
+            "h": 30,
+            "top": 24,
+            "bottom": 54,
+            "left": 1493,
+            "right": 1583
+          },
+          "replay": {
+            "x": 251,
+            "y": 17,
+            "w": 66,
+            "h": 44,
+            "top": 17,
+            "bottom": 61,
+            "left": 251,
+            "right": 317
+          }
+        }
+      },
+      {
+        "name": "replay button visible in Home and ≥44px",
+        "pass": true,
+        "detail": {
+          "visible": true,
+          "text": "↻أعد الفيلم",
+          "aria": "أعد الفيلم",
+          "rect": {
+            "x": 251,
+            "y": 17,
+            "w": 66,
+            "h": 44,
+            "top": 17,
+            "bottom": 61,
+            "left": 251,
+            "right": 317
+          }
+        }
+      },
+      {
+        "name": "replay #1: state film, quiet=false, skip visible, focus on skip",
+        "pass": true,
+        "detail": {
+          "st": {
+            "state": "film",
+            "paused": false,
+            "muted": false,
+            "reducedMotion": false,
+            "quiet": false,
+            "time": 1.8345,
+            "presence": "full",
+            "quality": "medium",
+            "pausedByHidden": false
+          },
+          "skip": true,
+          "active": {
+            "cls": "kx-btn kx-skip",
+            "text": "تخطي",
+            "tag": "BUTTON"
+          }
+        }
+      },
+      {
+        "name": "replay #1: film time advances",
+        "pass": true,
+        "detail": 1.8345
+      },
+      {
+        "name": "replay #1: Escape ends the returning film (complete skipped, knoux_seen unchanged)",
+        "pass": true,
+        "detail": {
+          "complete": "skipped",
+          "seen": "1",
+          "state": "home"
+        }
+      },
+      {
+        "name": "replay #2: state film, quiet=false, skip visible",
+        "pass": true,
+        "detail": {
+          "st": {
+            "state": "film",
+            "paused": false,
+            "muted": false,
+            "reducedMotion": false,
+            "quiet": false,
+            "time": 0.8438999999985098,
+            "presence": "full",
+            "quality": "medium",
+            "pausedByHidden": false
+          },
+          "skipVisible": true
+        }
+      },
+      {
+        "name": "replay #2: Skip button ends the film (complete skipped, seen still 1)",
+        "pass": true,
+        "detail": {
+          "complete": "skipped",
+          "seen": "1",
+          "state": "home"
+        }
+      },
+      {
+        "name": "replay button returns after each replay",
+        "pass": true,
+        "detail": {
+          "visible": true,
+          "text": "↻أعد الفيلم",
+          "aria": "أعد الفيلم",
+          "rect": {
+            "x": 251,
+            "y": 17,
+            "w": 66,
+            "h": 44,
+            "top": 17,
+            "bottom": 61,
+            "left": 251,
+            "right": 317
+          }
+        }
+      },
+      {
+        "name": "no console errors during returning flow",
+        "pass": true,
+        "detail": {
+          "errors": [],
+          "reqFail": []
+        }
+      }
+    ],
+    "data": {
+      "shots": [
+        "after-02-home-returning.png",
+        "after-02-replay-film.png",
+        "after-02-home-after-replays.png"
+      ],
+      "events": [
+        null,
+        null,
+        null,
+        {
+          "reason": "seen"
+        },
+        null,
+        null,
+        null,
+        {
+          "reason": "skipped"
+        },
+        null,
+        null,
+        {
+          "reason": "skipped"
+        }
+      ],
+      "logs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 2,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      }
+    }
+  },
+  "hidden": {
+    "ranAt": "2026-12-22T16:16:47.488Z",
+    "durationMs": 8551,
+    "passed": 5,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "tab hidden: runtime pauses (pausedByHidden=true, paused=true)",
+        "pass": true,
+        "detail": {
+          "hide": {
+            "ok": true,
+            "hidden": true,
+            "vis": "hidden"
+          },
+          "paused": {
+            "paused": true,
+            "pausedByHidden": true,
+            "time": 1.3535999999940396
+          }
+        }
+      },
+      {
+        "name": "tab hidden: film time is frozen while hidden",
+        "pass": true,
+        "detail": {
+          "t1": 1.3535999999940396,
+          "t2": 1.3535999999940396
+        }
+      },
+      {
+        "name": "tab visible again: runtime resumes (pausedByHidden=false, paused=false, time advances)",
+        "pass": true,
+        "detail": {
+          "resumed": {
+            "paused": false,
+            "pausedByHidden": false,
+            "time": 2.4
+          },
+          "was": 1.35
+        }
+      },
+      {
+        "name": "tab visibility flow ends cleanly (home, skipped)",
+        "pass": true,
+        "detail": {
+          "state": "home",
+          "complete": "skipped"
+        }
+      },
+      {
+        "name": "tab hidden flow: no console errors",
+        "pass": true,
+        "detail": []
+      }
+    ],
+    "data": {
+      "hide": {
+        "before": 1.35,
+        "hide": {
+          "ok": true,
+          "hidden": true,
+          "vis": "hidden"
+        },
+        "paused": {
+          "state": "film",
+          "paused": true,
+          "muted": false,
+          "reducedMotion": false,
+          "quiet": false,
+          "time": 1.3535999999940396,
+          "presence": "full",
+          "quality": "medium",
+          "pausedByHidden": true
+        },
+        "paused2": {
+          "state": "film",
+          "paused": true,
+          "muted": false,
+          "reducedMotion": false,
+          "quiet": false,
+          "time": 1.3535999999940396,
+          "presence": "full",
+          "quality": "medium",
+          "pausedByHidden": true
+        }
+      },
+      "show": {
+        "show": {
+          "hidden": false,
+          "vis": "visible"
+        },
+        "resumed": {
+          "state": "film",
+          "paused": false,
+          "muted": false,
+          "reducedMotion": false,
+          "quiet": false,
+          "time": 2.39910000000149,
+          "presence": "full",
+          "quality": "medium",
+          "pausedByHidden": false
+        }
+      },
+      "logs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 2,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      }
+    }
+  },
+  "responsive": {
+    "ranAt": "2026-12-22T16:17:18.618Z",
+    "durationMs": 24986,
+    "passed": 33,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "[360x640] still: KNOuX mark crest visible inside viewport (svg, 4 paths, role img)",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 153,
+            "y": 16,
+            "w": 54,
+            "h": 54,
+            "top": 16,
+            "bottom": 70,
+            "left": 153,
+            "right": 207
+          },
+          "visible": true
+        }
+      },
+      {
+        "name": "[360x640] still: \"دخول\" button visible, ≥44px, inside viewport",
+        "pass": true,
+        "detail": {
+          "enter": {
+            "x": 143,
+            "y": 538,
+            "w": 74,
+            "h": 44,
+            "top": 538,
+            "bottom": 582,
+            "left": 143,
+            "right": 217
+          },
+          "text": "دخول"
+        }
+      },
+      {
+        "name": "[360x640] still: mark and enter do not overlap",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 153,
+            "y": 16,
+            "w": 54,
+            "h": 54,
+            "top": 16,
+            "bottom": 70,
+            "left": 153,
+            "right": 207
+          },
+          "enter": {
+            "x": 143,
+            "y": 538,
+            "w": 74,
+            "h": 44,
+            "top": 538,
+            "bottom": 582,
+            "left": 143,
+            "right": 217
+          }
+        }
+      },
+      {
+        "name": "[360x640] still: skip/quiet/note/hint hidden, no horizontal overflow",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "quiet": false,
+          "note": false,
+          "hint": false,
+          "scrollW": 360,
+          "innerW": 360
+        }
+      },
+      {
+        "name": "[360x640] still: every visible control button ≥44px and inside viewport",
+        "pass": true,
+        "detail": [
+          {
+            "cls": "kx-enter",
+            "text": "دخول",
+            "x": 143,
+            "y": 538,
+            "w": 74,
+            "h": 44,
+            "left": 143,
+            "right": 217,
+            "top": 538,
+            "bottom": 582,
+            "minH": "44px",
+            "minW": "44px",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      {
+        "name": "[360x640] still: no console errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "[390x844] still: KNOuX mark crest visible inside viewport (svg, 4 paths, role img)",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 159,
+            "y": 16,
+            "w": 72,
+            "h": 72,
+            "top": 16,
+            "bottom": 88,
+            "left": 159,
+            "right": 231
+          },
+          "visible": true
+        }
+      },
+      {
+        "name": "[390x844] still: \"دخول\" button visible, ≥44px, inside viewport",
+        "pass": true,
+        "detail": {
+          "enter": {
+            "x": 158,
+            "y": 724,
+            "w": 74,
+            "h": 44,
+            "top": 724,
+            "bottom": 768,
+            "left": 158,
+            "right": 232
+          },
+          "text": "دخول"
+        }
+      },
+      {
+        "name": "[390x844] still: mark and enter do not overlap",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 159,
+            "y": 16,
+            "w": 72,
+            "h": 72,
+            "top": 16,
+            "bottom": 88,
+            "left": 159,
+            "right": 231
+          },
+          "enter": {
+            "x": 158,
+            "y": 724,
+            "w": 74,
+            "h": 44,
+            "top": 724,
+            "bottom": 768,
+            "left": 158,
+            "right": 232
+          }
+        }
+      },
+      {
+        "name": "[390x844] still: skip/quiet/note/hint hidden, no horizontal overflow",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "quiet": false,
+          "note": false,
+          "hint": false,
+          "scrollW": 390,
+          "innerW": 390
+        }
+      },
+      {
+        "name": "[390x844] still: every visible control button ≥44px and inside viewport",
+        "pass": true,
+        "detail": [
+          {
+            "cls": "kx-enter",
+            "text": "دخول",
+            "x": 158,
+            "y": 724,
+            "w": 74,
+            "h": 44,
+            "left": 158,
+            "right": 232,
+            "top": 724,
+            "bottom": 768,
+            "minH": "44px",
+            "minW": "44px",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      {
+        "name": "[390x844] still: no console errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "[1440x900] still: KNOuX mark crest visible inside viewport (svg, 4 paths, role img)",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 682,
+            "y": 16,
+            "w": 77,
+            "h": 77,
+            "top": 16,
+            "bottom": 93,
+            "left": 682,
+            "right": 758
+          },
+          "visible": true
+        }
+      },
+      {
+        "name": "[1440x900] still: \"دخول\" button visible, ≥44px, inside viewport",
+        "pass": true,
+        "detail": {
+          "enter": {
+            "x": 683,
+            "y": 775,
+            "w": 74,
+            "h": 44,
+            "top": 775,
+            "bottom": 819,
+            "left": 683,
+            "right": 757
+          },
+          "text": "دخول"
+        }
+      },
+      {
+        "name": "[1440x900] still: mark and enter do not overlap",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 682,
+            "y": 16,
+            "w": 77,
+            "h": 77,
+            "top": 16,
+            "bottom": 93,
+            "left": 682,
+            "right": 758
+          },
+          "enter": {
+            "x": 683,
+            "y": 775,
+            "w": 74,
+            "h": 44,
+            "top": 775,
+            "bottom": 819,
+            "left": 683,
+            "right": 757
+          }
+        }
+      },
+      {
+        "name": "[1440x900] still: skip/quiet/note/hint hidden, no horizontal overflow",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "quiet": false,
+          "note": false,
+          "hint": false,
+          "scrollW": 1440,
+          "innerW": 1440
+        }
+      },
+      {
+        "name": "[1440x900] still: every visible control button ≥44px and inside viewport",
+        "pass": true,
+        "detail": [
+          {
+            "cls": "kx-enter",
+            "text": "دخول",
+            "x": 683,
+            "y": 775,
+            "w": 74,
+            "h": 44,
+            "left": 683,
+            "right": 757,
+            "top": 775,
+            "bottom": 819,
+            "minH": "44px",
+            "minW": "44px",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      {
+        "name": "[1440x900] still: no console errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "[1672x941] still: KNOuX mark crest visible inside viewport (svg, 4 paths, role img)",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 796,
+            "y": 16,
+            "w": 80,
+            "h": 80,
+            "top": 16,
+            "bottom": 96,
+            "left": 796,
+            "right": 876
+          },
+          "visible": true
+        }
+      },
+      {
+        "name": "[1672x941] still: \"دخول\" button visible, ≥44px, inside viewport",
+        "pass": true,
+        "detail": {
+          "enter": {
+            "x": 799,
+            "y": 812,
+            "w": 74,
+            "h": 44,
+            "top": 812,
+            "bottom": 856,
+            "left": 799,
+            "right": 873
+          },
+          "text": "دخول"
+        }
+      },
+      {
+        "name": "[1672x941] still: mark and enter do not overlap",
+        "pass": true,
+        "detail": {
+          "mark": {
+            "x": 796,
+            "y": 16,
+            "w": 80,
+            "h": 80,
+            "top": 16,
+            "bottom": 96,
+            "left": 796,
+            "right": 876
+          },
+          "enter": {
+            "x": 799,
+            "y": 812,
+            "w": 74,
+            "h": 44,
+            "top": 812,
+            "bottom": 856,
+            "left": 799,
+            "right": 873
+          }
+        }
+      },
+      {
+        "name": "[1672x941] still: skip/quiet/note/hint hidden, no horizontal overflow",
+        "pass": true,
+        "detail": {
+          "skip": true,
+          "quiet": false,
+          "note": false,
+          "hint": false,
+          "scrollW": 1672,
+          "innerW": 1672
+        }
+      },
+      {
+        "name": "[1672x941] still: every visible control button ≥44px and inside viewport",
+        "pass": true,
+        "detail": [
+          {
+            "cls": "kx-enter",
+            "text": "دخول",
+            "x": 799,
+            "y": 812,
+            "w": 74,
+            "h": 44,
+            "left": 799,
+            "right": 873,
+            "top": 812,
+            "bottom": 856,
+            "minH": "44px",
+            "minW": "44px",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      {
+        "name": "[1672x941] still: no console errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "[360x640] home: no horizontal overflow with replay button in header",
+        "pass": true,
+        "detail": {
+          "scrollW": 360,
+          "innerW": 360
+        }
+      },
+      {
+        "name": "[360x640] home: replay button visible, ≥44px, inside viewport",
+        "pass": true,
+        "detail": {
+          "x": 91,
+          "y": 12,
+          "w": 44,
+          "h": 44,
+          "top": 12,
+          "bottom": 56,
+          "left": 91,
+          "right": 135
+        }
+      },
+      {
+        "name": "[390x844] home: no horizontal overflow with replay button in header",
+        "pass": true,
+        "detail": {
+          "scrollW": 390,
+          "innerW": 390
+        }
+      },
+      {
+        "name": "[390x844] home: replay button visible, ≥44px, inside viewport",
+        "pass": true,
+        "detail": {
+          "x": 91,
+          "y": 12,
+          "w": 44,
+          "h": 44,
+          "top": 12,
+          "bottom": 56,
+          "left": 91,
+          "right": 135
+        }
+      },
+      {
+        "name": "[360x640] film: mute/pause/skip visible, ≥44px, inside viewport, no overlap",
+        "pass": true,
+        "detail": {
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "overlap": false,
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 223,
+              "r": 313,
+              "t": 588,
+              "b": 632
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 119,
+              "r": 215,
+              "t": 588,
+              "b": 632
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 47,
+              "r": 111,
+              "t": 588,
+              "b": 632
+            }
+          ]
+        }
+      },
+      {
+        "name": "[390x844] film: mute/pause/skip visible, ≥44px, inside viewport, no overlap",
+        "pass": true,
+        "detail": {
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "overlap": false,
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 238,
+              "r": 328,
+              "t": 790,
+              "b": 834
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 134,
+              "r": 230,
+              "t": 790,
+              "b": 834
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 62,
+              "r": 126,
+              "t": 790,
+              "b": 834
+            }
+          ]
+        }
+      },
+      {
+        "name": "[1440x900] film: mute/pause/skip visible, ≥44px, inside viewport, no overlap",
+        "pass": true,
+        "detail": {
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "overlap": false,
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 763,
+              "r": 853,
+              "t": 845,
+              "b": 889
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 659,
+              "r": 755,
+              "t": 845,
+              "b": 889
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 587,
+              "r": 651,
+              "t": 845,
+              "b": 889
+            }
+          ]
+        }
+      },
+      {
+        "name": "[1672x941] film: mute/pause/skip visible, ≥44px, inside viewport, no overlap",
+        "pass": true,
+        "detail": {
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "overlap": false,
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 879,
+              "r": 969,
+              "t": 886,
+              "b": 930
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 775,
+              "r": 871,
+              "t": 886,
+              "b": 930
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 703,
+              "r": 767,
+              "t": 886,
+              "b": 930
+            }
+          ]
+        }
+      },
+      {
+        "name": "responsive flow: no console errors",
+        "pass": true,
+        "detail": []
+      }
+    ],
+    "data": {
+      "still": {
+        "360x640": {
+          "mark": {
+            "x": 153,
+            "y": 16,
+            "w": 54,
+            "h": 54,
+            "top": 16,
+            "bottom": 70,
+            "left": 153,
+            "right": 207
+          },
+          "enter": {
+            "x": 143,
+            "y": 538,
+            "w": 74,
+            "h": 44,
+            "top": 538,
+            "bottom": 582,
+            "left": 143,
+            "right": 217
+          },
+          "hint": false,
+          "quiet": false,
+          "note": false,
+          "controls": {
+            "buttons": [
+              {
+                "cls": "kx-enter",
+                "text": "دخول",
+                "x": 143,
+                "y": 538,
+                "w": 74,
+                "h": 44,
+                "left": 143,
+                "right": 217,
+                "top": 538,
+                "bottom": 582,
+                "minH": "44px",
+                "minW": "44px",
+                "bg": "rgba(0, 0, 0, 0)"
+              }
+            ],
+            "controls": {
+              "x": 0,
+              "y": 632,
+              "w": 360,
+              "h": 0,
+              "right": 360,
+              "bottom": 632,
+              "display": "flex",
+              "visibility": "visible"
+            },
+            "vw": 360,
+            "vh": 640
+          },
+          "innerW": 360,
+          "innerH": 640,
+          "scrollW": 360,
+          "scrollH": 9723
+        },
+        "390x844": {
+          "mark": {
+            "x": 159,
+            "y": 16,
+            "w": 72,
+            "h": 72,
+            "top": 16,
+            "bottom": 88,
+            "left": 159,
+            "right": 231
+          },
+          "enter": {
+            "x": 158,
+            "y": 724,
+            "w": 74,
+            "h": 44,
+            "top": 724,
+            "bottom": 768,
+            "left": 158,
+            "right": 232
+          },
+          "hint": false,
+          "quiet": false,
+          "note": false,
+          "controls": {
+            "buttons": [
+              {
+                "cls": "kx-enter",
+                "text": "دخول",
+                "x": 158,
+                "y": 724,
+                "w": 74,
+                "h": 44,
+                "left": 158,
+                "right": 232,
+                "top": 724,
+                "bottom": 768,
+                "minH": "44px",
+                "minW": "44px",
+                "bg": "rgba(0, 0, 0, 0)"
+              }
+            ],
+            "controls": {
+              "x": 0,
+              "y": 834,
+              "w": 390,
+              "h": 0,
+              "right": 390,
+              "bottom": 834,
+              "display": "flex",
+              "visibility": "visible"
+            },
+            "vw": 390,
+            "vh": 844
+          },
+          "innerW": 390,
+          "innerH": 844,
+          "scrollW": 390,
+          "scrollH": 9879
+        },
+        "1440x900": {
+          "mark": {
+            "x": 682,
+            "y": 16,
+            "w": 77,
+            "h": 77,
+            "top": 16,
+            "bottom": 93,
+            "left": 682,
+            "right": 758
+          },
+          "enter": {
+            "x": 683,
+            "y": 775,
+            "w": 74,
+            "h": 44,
+            "top": 775,
+            "bottom": 819,
+            "left": 683,
+            "right": 757
+          },
+          "hint": false,
+          "quiet": false,
+          "note": false,
+          "controls": {
+            "buttons": [
+              {
+                "cls": "kx-enter",
+                "text": "دخول",
+                "x": 683,
+                "y": 775,
+                "w": 74,
+                "h": 44,
+                "left": 683,
+                "right": 757,
+                "top": 775,
+                "bottom": 819,
+                "minH": "44px",
+                "minW": "44px",
+                "bg": "rgba(0, 0, 0, 0)"
+              }
+            ],
+            "controls": {
+              "x": 0,
+              "y": 889,
+              "w": 1440,
+              "h": 0,
+              "right": 1440,
+              "bottom": 889,
+              "display": "flex",
+              "visibility": "visible"
+            },
+            "vw": 1440,
+            "vh": 900
+          },
+          "innerW": 1440,
+          "innerH": 900,
+          "scrollW": 1440,
+          "scrollH": 9797
+        },
+        "1672x941": {
+          "mark": {
+            "x": 796,
+            "y": 16,
+            "w": 80,
+            "h": 80,
+            "top": 16,
+            "bottom": 96,
+            "left": 796,
+            "right": 876
+          },
+          "enter": {
+            "x": 799,
+            "y": 812,
+            "w": 74,
+            "h": 44,
+            "top": 812,
+            "bottom": 856,
+            "left": 799,
+            "right": 873
+          },
+          "hint": false,
+          "quiet": false,
+          "note": false,
+          "controls": {
+            "buttons": [
+              {
+                "cls": "kx-enter",
+                "text": "دخول",
+                "x": 799,
+                "y": 812,
+                "w": 74,
+                "h": 44,
+                "left": 799,
+                "right": 873,
+                "top": 812,
+                "bottom": 856,
+                "minH": "44px",
+                "minW": "44px",
+                "bg": "rgba(0, 0, 0, 0)"
+              }
+            ],
+            "controls": {
+              "x": 0,
+              "y": 930,
+              "w": 1672,
+              "h": 0,
+              "right": 1672,
+              "bottom": 930,
+              "display": "flex",
+              "visibility": "visible"
+            },
+            "vw": 1672,
+            "vh": 941
+          },
+          "innerW": 1672,
+          "innerH": 941,
+          "scrollW": 1672,
+          "scrollH": 10109
+        }
+      },
+      "film": {
+        "360x640": {
+          "state": "film",
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 223,
+              "r": 313,
+              "t": 588,
+              "b": 632
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 119,
+              "r": 215,
+              "t": 588,
+              "b": 632
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 47,
+              "r": 111,
+              "t": 588,
+              "b": 632
+            }
+          ],
+          "overlap": false,
+          "controls": {
+            "x": 0,
+            "y": 588,
+            "w": 360,
+            "h": 44,
+            "right": 360,
+            "bottom": 632,
+            "display": "flex",
+            "visibility": "visible"
+          }
+        },
+        "390x844": {
+          "state": "film",
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 238,
+              "r": 328,
+              "t": 790,
+              "b": 834
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 134,
+              "r": 230,
+              "t": 790,
+              "b": 834
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 62,
+              "r": 126,
+              "t": 790,
+              "b": 834
+            }
+          ],
+          "overlap": false,
+          "controls": {
+            "x": 0,
+            "y": 790,
+            "w": 390,
+            "h": 44,
+            "right": 390,
+            "bottom": 834,
+            "display": "flex",
+            "visibility": "visible"
+          }
+        },
+        "1440x900": {
+          "state": "film",
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 763,
+              "r": 853,
+              "t": 845,
+              "b": 889
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 659,
+              "r": 755,
+              "t": 845,
+              "b": 889
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 587,
+              "r": 651,
+              "t": 845,
+              "b": 889
+            }
+          ],
+          "overlap": false,
+          "controls": {
+            "x": 0,
+            "y": 845,
+            "w": 1440,
+            "h": 44,
+            "right": 1440,
+            "bottom": 889,
+            "display": "flex",
+            "visibility": "visible"
+          }
+        },
+        "1672x941": {
+          "state": "film",
+          "names": [
+            "kx-mute",
+            "kx-pause",
+            "kx-skip"
+          ],
+          "buttons": [
+            {
+              "c": "kx-mute",
+              "w": 90,
+              "h": 44,
+              "l": 879,
+              "r": 969,
+              "t": 886,
+              "b": 930
+            },
+            {
+              "c": "kx-pause",
+              "w": 96,
+              "h": 44,
+              "l": 775,
+              "r": 871,
+              "t": 886,
+              "b": 930
+            },
+            {
+              "c": "kx-skip",
+              "w": 65,
+              "h": 44,
+              "l": 703,
+              "r": 767,
+              "t": 886,
+              "b": 930
+            }
+          ],
+          "overlap": false,
+          "controls": {
+            "x": 0,
+            "y": 886,
+            "w": 1672,
+            "h": 44,
+            "right": 1672,
+            "bottom": 930,
+            "display": "flex",
+            "visibility": "visible"
+          }
+        }
+      },
+      "home": {
+        "360x640": {
+          "scrollW": 360,
+          "innerW": 360,
+          "replay": {
+            "x": 91,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "top": 12,
+            "bottom": 56,
+            "left": 91,
+            "right": 135
+          },
+          "brand": {
+            "x": 245,
+            "y": 19,
+            "w": 91,
+            "h": 30,
+            "top": 19,
+            "bottom": 49,
+            "left": 245,
+            "right": 336
+          },
+          "replayVisible": true
+        },
+        "390x844": {
+          "scrollW": 390,
+          "innerW": 390,
+          "replay": {
+            "x": 91,
+            "y": 12,
+            "w": 44,
+            "h": 44,
+            "top": 12,
+            "bottom": 56,
+            "left": 91,
+            "right": 135
+          },
+          "brand": {
+            "x": 275,
+            "y": 19,
+            "w": 91,
+            "h": 30,
+            "top": 19,
+            "bottom": 49,
+            "left": 275,
+            "right": 366
+          },
+          "replayVisible": true
+        }
+      },
+      "shots": [
+        "after-06-still-360x640.png",
+        "after-06-still-390x844.png",
+        "after-06-still-1440x900.png",
+        "after-06-still-1672x941.png",
+        "after-06-home-360x640.png",
+        "after-06-home-390x844.png",
+        "after-06-film-360x640.png",
+        "after-06-film-1672x941.png"
+      ],
+      "logs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 2,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      }
+    }
+  },
+  "integration": {
+    "ranAt": "2026-12-22T16:22:10.498Z",
+    "durationMs": 42728,
+    "passed": 21,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "home: mascot canvas visible with pointer-events none; root pointer-events none",
+        "pass": true,
+        "detail": {
+          "cv": "visible",
+          "pe": "none",
+          "rootPe": "none"
+        }
+      },
+      {
+        "name": "home: mascot canvas clear of header brand and header replay button",
+        "pass": true,
+        "detail": {
+          "cv": {
+            "x": 726,
+            "y": 167,
+            "w": 221,
+            "h": 170,
+            "top": 167,
+            "bottom": 337,
+            "left": 726,
+            "right": 947
+          },
+          "brand": {
+            "x": 1493,
+            "y": 24,
+            "w": 91,
+            "h": 30,
+            "top": 24,
+            "bottom": 54,
+            "left": 1493,
+            "right": 1583
+          },
+          "replay": {
+            "x": 251,
+            "y": 17,
+            "w": 66,
+            "h": 44,
+            "top": 17,
+            "bottom": 61,
+            "left": 251,
+            "right": 317
+          }
+        }
+      },
+      {
+        "name": "home: world/storm canvases display:none after the intro",
+        "pass": true,
+        "detail": [
+          {
+            "display": "none",
+            "z": "2147483646"
+          },
+          {
+            "display": "none",
+            "z": "2147483647"
+          }
+        ]
+      },
+      {
+        "name": "home: brand, replay and hero K are the real hit targets (nothing covers them)",
+        "pass": true,
+        "detail": {
+          "brand": {
+            "tag": "A",
+            "cls": "brand",
+            "inBrand": true,
+            "inReplay": false,
+            "inHero": false
+          },
+          "replay": {
+            "tag": "SPAN",
+            "cls": "header-replay__label",
+            "inBrand": false,
+            "inReplay": true,
+            "inHero": false
+          },
+          "hero": {
+            "tag": "SPAN",
+            "cls": "awakening-key__legend",
+            "inBrand": false,
+            "inReplay": false,
+            "inHero": true
+          }
+        }
+      },
+      {
+        "name": "hero K click opens the real Awakening dialog (role dialog, aria-modal)",
+        "pass": true,
+        "detail": {
+          "stage": {
+            "present": true,
+            "role": "dialog",
+            "ariaModal": "true"
+          },
+          "awakening": "open",
+          "presence": "hidden",
+          "cv": "hidden"
+        }
+      },
+      {
+        "name": "V3 mascot hides while [aria-modal=\"true\"] is open (presence hidden, canvas hidden)",
+        "pass": true,
+        "detail": {
+          "stage": {
+            "present": true,
+            "role": "dialog",
+            "ariaModal": "true"
+          },
+          "awakening": "open",
+          "presence": "hidden",
+          "cv": "hidden"
+        }
+      },
+      {
+        "name": "closing the dialog restores the mascot (presence full, canvas visible)",
+        "pass": true,
+        "detail": {
+          "presence": "full",
+          "cv": "visible"
+        }
+      },
+      {
+        "name": "integration home flow: no console errors",
+        "pass": true,
+        "detail": []
+      },
+      {
+        "name": "?splash=off home: no host, no script tag, no vendor request, no global, not booted",
+        "pass": true,
+        "detail": {
+          "url": "http://127.0.0.1:3342/?splash=off",
+          "hasHost": false,
+          "scriptTag": false,
+          "identityGlobal": "undefined",
+          "booted": null,
+          "complete": null,
+          "vendorRequests": 0,
+          "h1": true,
+          "bodyLen": 4740,
+          "scrollW": 1440,
+          "innerW": 1440
+        }
+      },
+      {
+        "name": "?splash=off home: page rendered",
+        "pass": true,
+        "detail": {
+          "bodyLen": 4740
+        }
+      },
+      {
+        "name": "?splash=off build: no host, no script tag, no vendor request, no global, not booted",
+        "pass": true,
+        "detail": {
+          "url": "http://127.0.0.1:3342/build?splash=off",
+          "hasHost": false,
+          "scriptTag": false,
+          "identityGlobal": "undefined",
+          "booted": null,
+          "complete": null,
+          "vendorRequests": 0,
+          "h1": true,
+          "bodyLen": 2022,
+          "scrollW": 1440,
+          "innerW": 1440
+        }
+      },
+      {
+        "name": "?splash=off build: page rendered",
+        "pass": true,
+        "detail": {
+          "bodyLen": 2022
+        }
+      },
+      {
+        "name": "?splash=off providers: no host, no script tag, no vendor request, no global, not booted",
+        "pass": true,
+        "detail": {
+          "url": "http://127.0.0.1:3342/build/providers?splash=off",
+          "hasHost": false,
+          "scriptTag": false,
+          "identityGlobal": "undefined",
+          "booted": null,
+          "complete": null,
+          "vendorRequests": 0,
+          "h1": true,
+          "bodyLen": 1810,
+          "scrollW": 1440,
+          "innerW": 1440
+        }
+      },
+      {
+        "name": "?splash=off providers: page rendered",
+        "pass": true,
+        "detail": {
+          "bodyLen": 1810
+        }
+      },
+      {
+        "name": "/build (returning): V3 host mounts, mascot hidden; MascotDock present and visible",
+        "pass": true,
+        "detail": {
+          "presence": "hidden",
+          "cv": "hidden",
+          "dock": {
+            "present": true,
+            "display": "flex",
+            "visibility": "visible",
+            "rect": {
+              "x": 16,
+              "y": 622,
+              "w": 160,
+              "h": 238,
+              "top": 622,
+              "bottom": 860,
+              "left": 16,
+              "right": 176
+            }
+          },
+          "hasHost": true,
+          "brandPresent": false,
+          "replay": null
+        }
+      },
+      {
+        "name": "/build: header (brand/replay) absent as designed",
+        "pass": true,
+        "detail": {
+          "brandPresent": false,
+          "replay": null
+        }
+      },
+      {
+        "name": "history back to /: mascot re-targeted above hero K, presence full",
+        "pass": true,
+        "detail": {
+          "presence": "full",
+          "cv": {
+            "x": 614,
+            "y": 152,
+            "w": 212,
+            "h": 162,
+            "top": 152,
+            "bottom": 314,
+            "left": 614,
+            "right": 826
+          },
+          "key": {
+            "x": 665,
+            "y": 294,
+            "w": 110,
+            "h": 90,
+            "top": 294,
+            "bottom": 384,
+            "left": 665,
+            "right": 775
+          }
+        }
+      },
+      {
+        "name": "client nav to /signal: no hero key -> V3 corner mascot visible, presence full",
+        "pass": true,
+        "detail": {
+          "presence": "full",
+          "heroKey": null,
+          "cv": "visible"
+        }
+      },
+      {
+        "name": "brand click back to /: header re-created and mascot re-targeted above hero K",
+        "pass": true,
+        "detail": {
+          "presence": "full",
+          "cv": {
+            "x": 614,
+            "y": 152,
+            "w": 212,
+            "h": 162,
+            "top": 152,
+            "bottom": 314,
+            "left": 614,
+            "right": 826
+          },
+          "key": {
+            "x": 665,
+            "y": 294,
+            "w": 110,
+            "h": 90,
+            "top": 294,
+            "bottom": 384,
+            "left": 665,
+            "right": 775
+          }
+        }
+      },
+      {
+        "name": "client nav / -> /build: presence hidden again, MascotDock present",
+        "pass": true,
+        "detail": {
+          "presence": "hidden",
+          "cv": "hidden",
+          "dock": true
+        }
+      },
+      {
+        "name": "/build + internal navigation: no console errors from the intro (pre-existing /build layout <script> dev warning excluded)",
+        "pass": true,
+        "detail": {
+          "unexpected": [],
+          "preexisting": 1
+        }
+      }
+    ],
+    "data": {
+      "shots": [
+        "after-09-home-returning.png",
+        "after-09-awakening-open.png",
+        "after-09-splash-off-home.png",
+        "after-09-splash-off-build.png",
+        "after-09-splash-off-providers.png",
+        "after-09-build-returning.png",
+        "after-09-nav-back-home.png",
+        "after-09-nav-home-again.png"
+      ],
+      "hits": {
+        "brand": {
+          "tag": "A",
+          "cls": "brand",
+          "inBrand": true,
+          "inReplay": false,
+          "inHero": false
+        },
+        "replay": {
+          "tag": "SPAN",
+          "cls": "header-replay__label",
+          "inBrand": false,
+          "inReplay": true,
+          "inHero": false
+        },
+        "hero": {
+          "tag": "SPAN",
+          "cls": "awakening-key__legend",
+          "inBrand": false,
+          "inReplay": false,
+          "inHero": true
+        }
+      },
+      "awakeningOpen": {
+        "stage": {
+          "present": true,
+          "role": "dialog",
+          "ariaModal": "true"
+        },
+        "awakening": "open",
+        "presence": "hidden",
+        "cv": "hidden"
+      },
+      "homeLogs": {
+        "consoleErrorCount": 0,
+        "consoleErrors": [],
+        "requestFailureCount": 0,
+        "requestFailures": [],
+        "knouxWarnings": [],
+        "otherWarningCount": 2,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      },
+      "splashOff_home": {
+        "url": "http://127.0.0.1:3342/?splash=off",
+        "hasHost": false,
+        "scriptTag": false,
+        "identityGlobal": "undefined",
+        "booted": null,
+        "complete": null,
+        "vendorRequests": 0,
+        "h1": true,
+        "bodyLen": 4740,
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "splashOff_build": {
+        "url": "http://127.0.0.1:3342/build?splash=off",
+        "hasHost": false,
+        "scriptTag": false,
+        "identityGlobal": "undefined",
+        "booted": null,
+        "complete": null,
+        "vendorRequests": 0,
+        "h1": true,
+        "bodyLen": 2022,
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "splashOff_providers": {
+        "url": "http://127.0.0.1:3342/build/providers?splash=off",
+        "hasHost": false,
+        "scriptTag": false,
+        "identityGlobal": "undefined",
+        "booted": null,
+        "complete": null,
+        "vendorRequests": 0,
+        "h1": true,
+        "bodyLen": 1810,
+        "scrollW": 1440,
+        "innerW": 1440
+      },
+      "build": {
+        "presence": "hidden",
+        "cv": "hidden",
+        "dock": {
+          "present": true,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 16,
+            "y": 622,
+            "w": 160,
+            "h": 238,
+            "top": 622,
+            "bottom": 860,
+            "left": 16,
+            "right": 176
+          }
+        },
+        "hasHost": true,
+        "brandPresent": false,
+        "replay": null
+      },
+      "buildLogs": {
+        "consoleErrorCount": 1,
+        "consoleErrors": [
+          {
+            "kind": "console",
+            "type": "error",
+            "text": "Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template)."
+          }
+        ],
+        "requestFailureCount": 6,
+        "requestFailures": [
+          "http://127.0.0.1:3342/api/build/ai/models",
+          "http://127.0.0.1:3342/api/build/ai/providers",
+          "http://127.0.0.1:3342/api/build/ai/models",
+          "http://127.0.0.1:3342/api/build/ai/providers",
+          "http://127.0.0.1:3342/api/build/ai/models",
+          "http://127.0.0.1:3342/api/build/ai/providers"
+        ],
+        "knouxWarnings": [],
+        "otherWarningCount": 6,
+        "otherWarnings": [
+          "THREE.WARNING: Multiple instances of Three.js being imported.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior=\"smooth\"` to your <html> element. Learn more: https://nextjs",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+          "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+        ]
+      },
+      "preexistingBuildConsoleError": 1
+    }
+  }
+}

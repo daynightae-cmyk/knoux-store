@@ -1,0 +1,1280 @@
+
+> knoux-digital-headquarters@0.1.0 dev
+> next dev --port 3342
+
+Γû▓ Next.js 16.5.0 (Turbopack)
+- Local:         http://localhost:3342
+- Network:       http://192.168.137.1:3342
+- Environments: .env.local
+Γ£ô Ready in 1514ms
+Γ£ô Running next.config.mjs took 461ms
+ΓÜá Slow filesystem detected. The benchmark took 551ms. If \\?\K:\Knoux Projects\KNOuX Store\Base\.next-dev\dev is a network drive, consider moving it to a local folder.
+See more: https://nextjs.org/docs/app/guides/local-development
+- Experiments (use with caution):
+  Γ¿» serverSourceMaps
+  Γ¿» turbopackSourceMaps
+
+Γùï Compiling / ...
+ GET / 200 in 1457ms (next.js: 553ms, application-code: 903ms)
+ GET /build/ai/control 200 in 353ms (next.js: 42ms, application-code: 311ms)
+ GET /api/build/environment 200 in 424ms (next.js: 106ms, application-code: 318ms)
+ GET /api/build/integrations 200 in 70ms (next.js: 25ms, application-code: 45ms)
+ GET /api/build/environment 200 in 26ms (next.js: 3ms, application-code: 23ms)
+ GET /api/build/git 200 in 1329ms (next.js: 40ms, application-code: 1289ms)
+ GET /api/build/integrations 200 in 22ms (next.js: 3ms, application-code: 20ms)
+ GET /api/sentinel/catalog 200 in 94ms (next.js: 57ms, application-code: 37ms)
+ GET /api/build/git 200 in 596ms (next.js: 3ms, application-code: 592ms)
+ GET /api/build/project 200 in 9.7s (next.js: 58ms, application-code: 9.6s)
+ GET /api/build/project 200 in 8.5s (next.js: 3ms, application-code: 8.5s)
+ GET /api/build/ai/providers 200 in 11.2s (next.js: 135ms, application-code: 11.0s)
+ GET /api/build/ai/models 200 in 11.8s (next.js: 41ms, application-code: 11.7s)
+ GET / 200 in 115ms (next.js: 2ms, application-code: 113ms)
+ GET /api/sentinel/catalog 200 in 20ms (next.js: 3ms, application-code: 17ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 13.4s (next.js: 2ms, application-code: 13.4s)
+ GET /api/build/providers?task=general&mode=auto 200 in 13.6s (next.js: 33ms, application-code: 13.6s)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+Γùï Compiling /api/sentinel/session ...
+Γ£ô Finished writing to filesystem cache in 16.1s
+ POST /api/sentinel/session 200 in 50s (next.js: 39.2s, application-code: 10.6s)
+ GET /command/creative 200 in 310ms (next.js: 61ms, application-code: 249ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 3ms, application-code: 13ms)
+ GET / 200 in 233ms (next.js: 8ms, application-code: 225ms)
+ GET / 200 in 173ms (next.js: 2ms, application-code: 170ms)
+ GET /api/sentinel/catalog 200 in 30ms (next.js: 3ms, application-code: 27ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+ GET / 200 in 1833ms (next.js: 6ms, application-code: 1827ms)
+ GET /api/sentinel/catalog 200 in 762ms (next.js: 310ms, application-code: 452ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+ POST /api/sentinel/session 200 in 22ms (next.js: 10ms, application-code: 13ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 1765ms (next.js: 162ms, application-code: 1603ms)
+ GET /api/sentinel/catalog 200 in 1638ms (next.js: 308ms, application-code: 1330ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 275ms (next.js: 27ms, application-code: 248ms)
+ GET / 200 in 146ms (next.js: 3ms, application-code: 143ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 3ms, application-code: 13ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 81ms (next.js: 3ms, application-code: 78ms)
+ GET /contact?splash=off 200 in 160ms (next.js: 11ms, application-code: 149ms)
+ GET /api/sentinel/catalog 200 in 20ms (next.js: 3ms, application-code: 17ms)
+Γùï Compiling /build ...
+ POST /api/sentinel/session 200 in 31ms (next.js: 7ms, application-code: 24ms)
+ GET /build?splash=off 200 in 6.3s (next.js: 1347ms, application-code: 5.0s)
+ GET / 200 in 387ms (next.js: 3ms, application-code: 384ms)
+ GET /api/build/git 200 in 346ms (next.js: 3ms, application-code: 344ms)
+ GET /api/build/integrations 200 in 148ms (next.js: 1.9ms, application-code: 146ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 1133ms (next.js: 193ms, application-code: 940ms)
+ GET /build 200 in 150ms (next.js: 46ms, application-code: 104ms)
+ GET /api/build/environment 200 in 558ms (next.js: 3ms, application-code: 555ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/integrations 200 in 641ms (next.js: 27ms, application-code: 615ms)
+ GET /api/build/git 200 in 2.4s (next.js: 5ms, application-code: 2.4s)
+ GET /api/build/ai/providers 200 in 11.8s (next.js: 6ms, application-code: 11.7s)
+ GET /api/build/ai/models 200 in 12.2s (next.js: 27ms, application-code: 12.2s)
+ GET /api/build/project 200 in 28.2s (next.js: 63ms, application-code: 28.1s)
+ GET / 200 in 92ms (next.js: 2ms, application-code: 90ms)
+ GET /contact 200 in 85ms (next.js: 2ms, application-code: 83ms)
+ GET /build 200 in 109ms (next.js: 2ms, application-code: 107ms)
+ GET /build/ai/providers 307 in 143ms (next.js: 12ms, application-code: 130ms)
+ GET /build/providers 200 in 172ms (next.js: 13ms, application-code: 159ms)
+ GET /signal 200 in 104ms (next.js: 10ms, application-code: 94ms)
+ GET /contact 200 in 80ms (next.js: 2ms, application-code: 78ms)
+ GET / 200 in 136ms (next.js: 2ms, application-code: 133ms)
+ GET /api/sentinel/catalog 200 in 29ms (next.js: 3ms, application-code: 26ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 28ms (next.js: 3ms, application-code: 25ms)
+ GET / 200 in 136ms (next.js: 4ms, application-code: 132ms)
+ GET /api/sentinel/catalog 200 in 20ms (next.js: 3ms, application-code: 17ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+ POST /api/sentinel/session 200 in 17ms (next.js: 3ms, application-code: 13ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 126ms (next.js: 3ms, application-code: 123ms)
+ GET /api/sentinel/catalog 200 in 14ms (next.js: 2ms, application-code: 12ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 119ms (next.js: 24ms, application-code: 96ms)
+ GET / 200 in 150ms (next.js: 3ms, application-code: 146ms)
+ GET /api/sentinel/catalog 200 in 13ms (next.js: 2ms, application-code: 11ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 36ms (next.js: 4ms, application-code: 32ms)
+ GET / 200 in 557ms (next.js: 3ms, application-code: 554ms)
+[browser] [KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js (.next-dev\dev\static\chunks\src_0cxhp08--mgqu._.js:4083:33)
+ GET /api/sentinel/catalog 200 in 6.0s (next.js: 589ms, application-code: 5.4s)
+ GET /api/sentinel/catalog 200 in 3.0s (next.js: 1190ms, application-code: 1764ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 2.6s (next.js: 256ms, application-code: 2.3s)
+Γ£ô Finished writing to filesystem cache in 15.0s
+ POST /api/sentinel/session 200 in 177ms (next.js: 68ms, application-code: 109ms)
+ GET /build 200 in 866ms (next.js: 124ms, application-code: 742ms)
+ GET / 200 in 562ms (next.js: 9ms, application-code: 554ms)
+ GET /contact?splash=off 200 in 361ms (next.js: 6ms, application-code: 355ms)
+ GET /command/creative 200 in 717ms (next.js: 44ms, application-code: 673ms)
+ GET /api/sentinel/catalog 200 in 839ms (next.js: 197ms, application-code: 642ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <RedirectBoundary>
+      <RedirectErrorBoundary router={{...}}>
+        <InnerLayoutRouter url="/contact?s..." tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+          <SegmentViewNode type="page" pagePath="contact/pa...">
+            <SegmentTrieNode>
+            <ContactPage>
+              <main id="main-content" tabIndex={-1}>
+                <PageIntro>
+                <section className="shell" style={{...}}>
+                  <div className="contact-la...">
+                    <aside>
+                    <div className="contact-fo...">
+                      <Suspense fallback={{...}}>
+                        <RequestForm>
+                          <form className="form-grid" onSubmit={function submit}>
+                            <fieldset style={{border:0,padding:0, ...}}>
+                              <legend>
+                              <div className="option-grid">
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="software"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="wordpress"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="web"
+                                    checked={true}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="growth"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="creative"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="solution"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="radio"
+                                    name="requestType"
+                                    value="custom"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                              ...
+                            <fieldset style={{border:0,padding:0, ...}}>
+                              <legend>
+                              <div className="checkbox-grid">
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="checkbox"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="checkbox"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="checkbox"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="checkbox"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="checkbox"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                                <label className="checkbox" style={{...}}>
+                                  <input
+                                    type="checkbox"
+                                    checked={false}
+                                    onChange={function onChange}
+-                                   style={{caret-color:"transparent"}}
+                                  >
+                                  ...
+                            <div>
+                            <div>
+                            <div className="form-row">
+                              <div className="field">
+                                <label>
+                                <input
+                                  id="name"
+                                  name="name"
+                                  required={true}
+                                  minLength={2}
+                                  maxLength={100}
+                                  autoComplete="name"
+                                  placeholder="╪º┘ä╪º╪│┘à"
+-                                 style={{caret-color:"transparent"}}
+                                >
+                              <div className="field">
+                                <label>
+                                <input
+                                  id="email"
+                                  name="email"
+                                  type="email"
+                                  required={true}
+                                  maxLength={254}
+                                  autoComplete="email"
+                                  placeholder="you@example.com"
+-                                 style={{caret-color:"transparent"}}
+                                >
+                            <div className="field">
+                              <label>
+                              <input
+                                id="organisation"
+                                name="organisation"
+                                maxLength={160}
+                                autoComplete="organization"
+                                placeholder="╪º╪«╪¬┘è╪º╪▒┘è"
+-                               style={{caret-color:"transparent"}}
+                              >
+                            <div className="field">
+                              <label>
+                              <textarea
+                                id="message"
+                                name="message"
+                                required={true}
+                                minLength={10}
+                                maxLength={4000}
+                                rows={6}
+                                placeholder="┘à╪º ┘è┘ê╪¼╪» ╪º┘ä╪ó┘å╪î ┘ê┘à╪º ┘ä╪º ┘è╪╣┘à┘ä╪î ┘ê┘â┘è┘ü ┘è╪¿╪»┘ê ╪º┘ä┘å╪º╪¬╪¼ ╪º┘ä╪¼┘è╪»."
+-                               style={{caret-color:"transparent"}}
+                              >
+                            <div className="honeypot" aria-hidden="true">
+                              <label>
+                              <input
+                                id="website"
+                                name="website"
+                                tabIndex={-1}
+                                autoComplete="off"
+-                               style={{caret-color:"transparent"}}
+                              >
+                            ...
+          ...
+        ...
+ 
+    at <unknown> (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:3262:25)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at emitPendingHydrationWarnings (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:3261:13)
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6940:32)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:3262:25)
+ GET /api/sentinel/catalog 200 in 984ms (next.js: 183ms, application-code: 801ms)
+ POST /api/sentinel/session 200 in 15.7s (next.js: 12ms, application-code: 15.6s)
+ GET /api/sentinel/catalog 200 in 1801ms (next.js: 4ms, application-code: 1797ms)
+ GET /contact?splash=off 200 in 548ms (next.js: 43ms, application-code: 505ms)
+ GET /api/sentinel/catalog 200 in 134ms (next.js: 11ms, application-code: 123ms)
+ POST /api/sentinel/session 200 in 388ms (next.js: 5ms, application-code: 383ms)
+ GET /contact?splash=off 200 in 166ms (next.js: 2ms, application-code: 164ms)
+ GET /api/sentinel/catalog 200 in 637ms (next.js: 9ms, application-code: 629ms)
+ POST /api/sentinel/session 200 in 1405ms (next.js: 947ms, application-code: 458ms)
+ GET /contact?splash=off 200 in 240ms (next.js: 2ms, application-code: 238ms)
+ GET /api/sentinel/catalog 200 in 19ms (next.js: 4ms, application-code: 15ms)
+ GET /contact?splash=off 200 in 225ms (next.js: 7ms, application-code: 218ms)
+ GET /api/sentinel/catalog 200 in 29ms (next.js: 8ms, application-code: 21ms)
+ GET / 200 in 246ms (next.js: 5ms, application-code: 241ms)
+ GET /api/sentinel/catalog 200 in 40ms (next.js: 3ms, application-code: 38ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 27ms (next.js: 4ms, application-code: 23ms)
+ GET / 200 in 251ms (next.js: 3ms, application-code: 248ms)
+[browser] [KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js (.next-dev\dev\static\chunks\src_0cxhp08--mgqu._.js:4083:33)
+ GET /api/sentinel/catalog 200 in 170ms (next.js: 6ms, application-code: 163ms)
+ GET /api/sentinel/catalog 200 in 120ms (next.js: 34ms, application-code: 86ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 147ms (next.js: 10ms, application-code: 138ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 100ms (next.js: 2ms, application-code: 98ms)
+ GET /api/build/environment 200 in 134ms (next.js: 3ms, application-code: 131ms)
+ GET /api/build/project 200 in 1449ms (next.js: 3ms, application-code: 1446ms)
+ GET /api/build/git 200 in 1375ms (next.js: 4ms, application-code: 1371ms)
+ GET /api/build/project 200 in 1498ms (next.js: 3ms, application-code: 1495ms)
+ GET /api/build/integrations 200 in 1431ms (next.js: 4ms, application-code: 1427ms)
+ GET / 200 in 330ms (next.js: 2ms, application-code: 328ms)
+ GET /api/sentinel/catalog 200 in 170ms (next.js: 5ms, application-code: 165ms)
+[browser] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context. 
+    at Ge (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:1:2912)
+    at new ll (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4370:24168)
+    at J (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4632:5494)
+    at async eh (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4632:21717) (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:1:2912)
+[browser] [KNOuX] intro disabled, continuing without it: THREE.WebGLRenderer: Error creating WebGL context. (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4632:20796)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+ GET /contact 200 in 251ms (next.js: 3ms, application-code: 248ms)
+ GET /api/sentinel/catalog 200 in 64ms (next.js: 5ms, application-code: 58ms)
+ POST /api/sentinel/session 200 in 118ms (next.js: 4ms, application-code: 114ms)
+ GET /contact 200 in 157ms (next.js: 3ms, application-code: 154ms)
+ GET /api/sentinel/catalog 200 in 61ms (next.js: 3ms, application-code: 58ms)
+ POST /api/sentinel/session 200 in 53ms (next.js: 3ms, application-code: 50ms)
+ GET / 200 in 177ms (next.js: 2ms, application-code: 175ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 4ms, application-code: 11ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 28ms (next.js: 4ms, application-code: 24ms)
+ GET / 200 in 228ms (next.js: 4ms, application-code: 224ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 2ms, application-code: 14ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 47ms (next.js: 5ms, application-code: 42ms)
+ GET / 200 in 185ms (next.js: 2ms, application-code: 183ms)
+ GET /api/sentinel/catalog 200 in 41ms (next.js: 6ms, application-code: 35ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 28ms (next.js: 3ms, application-code: 25ms)
+ GET / 200 in 154ms (next.js: 2ms, application-code: 152ms)
+ GET /api/sentinel/catalog 200 in 41ms (next.js: 6ms, application-code: 35ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 155ms (next.js: 2ms, application-code: 153ms)
+ GET /api/sentinel/catalog 200 in 27ms (next.js: 2ms, application-code: 25ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 163ms (next.js: 2ms, application-code: 161ms)
+ GET /api/sentinel/catalog 200 in 11ms (next.js: 2ms, application-code: 9ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 155ms (next.js: 2ms, application-code: 152ms)
+ GET /api/sentinel/catalog 200 in 19ms (next.js: 3ms, application-code: 16ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 168ms (next.js: 2ms, application-code: 165ms)
+ GET /api/sentinel/catalog 200 in 80ms (next.js: 3ms, application-code: 77ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 179ms (next.js: 4ms, application-code: 175ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 2ms, application-code: 14ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 24ms (next.js: 6ms, application-code: 18ms)
+ GET / 200 in 283ms (next.js: 3ms, application-code: 281ms)
+ GET /api/sentinel/catalog 200 in 58ms (next.js: 6ms, application-code: 52ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 19ms (next.js: 4ms, application-code: 15ms)
+ GET /?splash=off 200 in 156ms (next.js: 2ms, application-code: 154ms)
+ GET /api/sentinel/catalog 200 in 25ms (next.js: 4ms, application-code: 21ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build?splash=off 200 in 935ms (next.js: 11ms, application-code: 925ms)
+ GET /api/build/integrations 200 in 146ms (next.js: 19ms, application-code: 127ms)
+ GET /api/build/environment 200 in 23ms (next.js: 4ms, application-code: 18ms)
+ GET /api/build/environment 200 in 461ms (next.js: 6ms, application-code: 455ms)
+ GET /api/build/git 200 in 3.3s (next.js: 3ms, application-code: 3.3s)
+ GET /api/build/integrations 200 in 152ms (next.js: 45ms, application-code: 106ms)
+ GET /api/build/git 200 in 2.2s (next.js: 10ms, application-code: 2.2s)
+ GET /build/ai/providers?splash=off 307 in 932ms (next.js: 8ms, application-code: 924ms)
+ GET /api/build/project 200 in 6.3s (next.js: 16ms, application-code: 6.3s)
+ GET /api/build/project 200 in 6.5s (next.js: 18ms, application-code: 6.5s)
+ GET /api/build/ai/models 200 in 1435ms (next.js: 7ms, application-code: 1428ms)
+ GET /api/build/ai/providers 200 in 1388ms (next.js: 6ms, application-code: 1382ms)
+ GET /build/providers 200 in 720ms (next.js: 11ms, application-code: 709ms)
+ GET /api/build/environment 200 in 723ms (next.js: 5ms, application-code: 718ms)
+ GET /api/build/integrations 200 in 827ms (next.js: 45ms, application-code: 782ms)
+ GET /api/build/environment 200 in 381ms (next.js: 41ms, application-code: 341ms)
+ GET /api/build/integrations 200 in 519ms (next.js: 71ms, application-code: 447ms)
+Γùï Compiling /api/build/provider-os ...
+ GET /api/build/project 200 in 1884ms (next.js: 95ms, application-code: 1788ms)
+ GET /api/build/git 200 in 2.4s (next.js: 2ms, application-code: 2.4s)
+ GET /api/build/git 200 in 909ms (next.js: 2ms, application-code: 907ms)
+ GET /api/build/project 200 in 2.6s (next.js: 7ms, application-code: 2.6s)
+ GET /build 200 in 415ms (next.js: 10ms, application-code: 405ms)
+ GET /api/build/environment 200 in 526ms (next.js: 2ms, application-code: 524ms)
+ GET /api/build/integrations 200 in 270ms (next.js: 14ms, application-code: 255ms)
+ GET /api/sentinel/catalog 200 in 174ms (next.js: 58ms, application-code: 116ms)
+ GET /api/build/environment 200 in 132ms (next.js: 5ms, application-code: 127ms)
+ GET /api/build/integrations 200 in 122ms (next.js: 25ms, application-code: 97ms)
+ GET /api/build/git 200 in 2.3s (next.js: 2ms, application-code: 2.3s)
+ GET /api/build/git 200 in 2.1s (next.js: 6ms, application-code: 2.1s)
+ GET /api/build/project 200 in 3.1s (next.js: 4ms, application-code: 3.1s)
+ GET /api/build/project 200 in 3.8s (next.js: 33ms, application-code: 3.8s)
+ GET /api/build/ai/models 200 in 1131ms (next.js: 6ms, application-code: 1125ms)
+ GET /api/build/ai/providers 200 in 965ms (next.js: 17ms, application-code: 948ms)
+Γ£ô Compiled in 79ms
+ GET /command/creative 200 in 72ms (next.js: 10ms, application-code: 61ms)
+ GET /build/ai/providers?splash=off 307 in 300ms (next.js: 27ms, application-code: 273ms)
+ GET /build/ai?splash=off 307 in 193ms (next.js: 20ms, application-code: 173ms)
+ GET / 200 in 166ms (next.js: 3ms, application-code: 163ms)
+ GET /api/sentinel/catalog 200 in 39ms (next.js: 3ms, application-code: 36ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 28ms (next.js: 5ms, application-code: 23ms)
+ GET /?splash=off 200 in 163ms (next.js: 2ms, application-code: 160ms)
+ GET /api/sentinel/catalog 200 in 27ms (next.js: 6ms, application-code: 20ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build?splash=off 200 in 724ms (next.js: 11ms, application-code: 712ms)
+ GET /api/build/environment 200 in 27ms (next.js: 3ms, application-code: 25ms)
+ GET /api/build/integrations 200 in 44ms (next.js: 3ms, application-code: 41ms)
+ GET /api/build/environment 200 in 1468ms (next.js: 3ms, application-code: 1465ms)
+ GET /api/build/integrations 200 in 651ms (next.js: 115ms, application-code: 536ms)
+ GET /api/build/git 200 in 2.3s (next.js: 3ms, application-code: 2.3s)
+ GET /api/build/git 200 in 1906ms (next.js: 2ms, application-code: 1904ms)
+ GET /build/ai/providers?splash=off 307 in 512ms (next.js: 3ms, application-code: 509ms)
+ GET /api/build/project 200 in 4.5s (next.js: 3ms, application-code: 4.5s)
+ GET /api/build/ai/models 200 in 1930ms (next.js: 20ms, application-code: 1910ms)
+ GET /api/build/project 200 in 4.5s (next.js: 2ms, application-code: 4.5s)
+ GET /api/build/ai/providers 200 in 1872ms (next.js: 6ms, application-code: 1866ms)
+ GET /build/providers?splash=off 200 in 419ms (next.js: 4ms, application-code: 416ms)
+ GET /api/build/environment 200 in 175ms (next.js: 3ms, application-code: 171ms)
+ GET /api/build/integrations 200 in 125ms (next.js: 75ms, application-code: 50ms)
+ GET /api/build/provider-os 401 in 1286ms (next.js: 223ms, application-code: 1063ms)
+ GET /api/build/environment 200 in 432ms (next.js: 4ms, application-code: 428ms)
+ GET /api/build/git 200 in 1767ms (next.js: 4ms, application-code: 1763ms)
+ GET /api/build/integrations 200 in 341ms (next.js: 11ms, application-code: 330ms)
+ GET /api/build/project 200 in 1848ms (next.js: 13ms, application-code: 1835ms)
+ GET /api/build/git 200 in 1325ms (next.js: 7ms, application-code: 1318ms)
+ GET /api/build/project 200 in 2.7s (next.js: 6ms, application-code: 2.7s)
+ GET / 200 in 273ms (next.js: 2ms, application-code: 271ms)
+ GET /api/sentinel/catalog 200 in 76ms (next.js: 7ms, application-code: 69ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 438ms (next.js: 45ms, application-code: 392ms)
+ GET /build 200 in 603ms (next.js: 58ms, application-code: 545ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 448ms (next.js: 11ms, application-code: 437ms)
+ GET /api/build/integrations 200 in 460ms (next.js: 102ms, application-code: 358ms)
+ GET /api/build/environment 200 in 171ms (next.js: 6ms, application-code: 165ms)
+ GET /api/build/integrations 200 in 137ms (next.js: 4ms, application-code: 133ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/git 200 in 3.5s (next.js: 7ms, application-code: 3.4s)
+ GET /api/build/git 200 in 3.5s (next.js: 13ms, application-code: 3.5s)
+ GET /signal 200 in 460ms (next.js: 111ms, application-code: 349ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 217ms (next.js: 6ms, application-code: 211ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 491ms (next.js: 12ms, application-code: 479ms)
+ POST /api/sentinel/session 200 in 20ms (next.js: 2ms, application-code: 18ms)
+ GET /api/build/environment 200 in 170ms (next.js: 4ms, application-code: 167ms)
+ GET /api/build/integrations 200 in 128ms (next.js: 5ms, application-code: 123ms)
+ GET /api/build/ai/providers 200 in 606ms (next.js: 36ms, application-code: 570ms)
+ GET /api/build/project 200 in 79ms (next.js: 23ms, application-code: 56ms)
+ GET /api/build/project 200 in 12.6s (next.js: 4ms, application-code: 12.6s)
+ GET /api/build/project 200 in 12.7s (next.js: 4ms, application-code: 12.7s)
+ GET /api/build/project 200 in 1230ms (next.js: 11ms, application-code: 1220ms)
+ GET /api/build/git 200 in 1090ms (next.js: 5ms, application-code: 1085ms)
+ GET /api/build/ai/models 200 in 410ms (next.js: 9ms, application-code: 401ms)
+ GET /?splash=off 200 in 154ms (next.js: 3ms, application-code: 151ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 4ms, application-code: 12ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 156ms (next.js: 5ms, application-code: 151ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 228ms (next.js: 5ms, application-code: 223ms)
+ GET /api/build/integrations 200 in 360ms (next.js: 5ms, application-code: 354ms)
+ GET /api/build/environment 200 in 281ms (next.js: 14ms, application-code: 267ms)
+ GET /api/build/project 200 in 526ms (next.js: 2ms, application-code: 524ms)
+ GET /api/build/project 200 in 258ms (next.js: 3ms, application-code: 255ms)
+ GET /api/build/integrations 200 in 195ms (next.js: 3ms, application-code: 192ms)
+ GET /api/build/ai/providers 200 in 149ms (next.js: 2ms, application-code: 146ms)
+ GET /api/build/git 200 in 1403ms (next.js: 4ms, application-code: 1399ms)
+ GET /api/build/git 200 in 1039ms (next.js: 3ms, application-code: 1036ms)
+ GET /api/build/ai/models 200 in 1202ms (next.js: 4ms, application-code: 1199ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 61ms (next.js: 23ms, application-code: 38ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 15ms (next.js: 1.9ms, application-code: 13ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 24ms (next.js: 3ms, application-code: 21ms)
+ GET /signal 200 in 144ms (next.js: 4ms, application-code: 141ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 183ms (next.js: 3ms, application-code: 180ms)
+ GET /api/sentinel/catalog 200 in 22ms (next.js: 3ms, application-code: 18ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 15ms (next.js: 2ms, application-code: 12ms)
+ GET /?splash=off 200 in 161ms (next.js: 4ms, application-code: 157ms)
+ GET /api/sentinel/catalog 200 in 27ms (next.js: 7ms, application-code: 20ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build?splash=off 200 in 322ms (next.js: 3ms, application-code: 319ms)
+ GET /api/build/environment 200 in 52ms (next.js: 2ms, application-code: 50ms)
+ GET /api/build/integrations 200 in 674ms (next.js: 2ms, application-code: 672ms)
+ GET /api/build/environment 200 in 563ms (next.js: 3ms, application-code: 560ms)
+ GET /api/build/git 200 in 1763ms (next.js: 3ms, application-code: 1760ms)
+ GET /api/build/integrations 200 in 162ms (next.js: 28ms, application-code: 134ms)
+ GET /api/build/git 200 in 1339ms (next.js: 7ms, application-code: 1332ms)
+ GET /api/build/ai/providers 200 in 1201ms (next.js: 4ms, application-code: 1197ms)
+ GET /build/ai/providers?splash=off 307 in 546ms (next.js: 12ms, application-code: 533ms)
+ GET /api/build/ai/models 200 in 1892ms (next.js: 4ms, application-code: 1888ms)
+ GET /api/build/project 200 in 4.0s (next.js: 33ms, application-code: 4.0s)
+ GET /api/build/project 200 in 4.6s (next.js: 2ms, application-code: 4.6s)
+ GET /build/providers?splash=off 200 in 522ms (next.js: 6ms, application-code: 516ms)
+ GET /api/build/provider-os 401 in 291ms (next.js: 3ms, application-code: 288ms)
+ GET /api/build/environment 200 in 227ms (next.js: 13ms, application-code: 214ms)
+ GET /api/build/integrations 200 in 44ms (next.js: 6ms, application-code: 38ms)
+ GET /api/build/provider-os 401 in 680ms (next.js: 8ms, application-code: 672ms)
+ GET /api/build/environment 200 in 390ms (next.js: 8ms, application-code: 382ms)
+ GET /api/build/integrations 200 in 337ms (next.js: 33ms, application-code: 304ms)
+ GET /api/build/git 200 in 2.1s (next.js: 9ms, application-code: 2.0s)
+ GET /api/build/git 200 in 1383ms (next.js: 17ms, application-code: 1366ms)
+ GET /api/build/project 200 in 2.2s (next.js: 5ms, application-code: 2.1s)
+ GET /api/build/project 200 in 2.8s (next.js: 3ms, application-code: 2.8s)
+ GET / 200 in 217ms (next.js: 3ms, application-code: 215ms)
+ GET /api/sentinel/catalog 200 in 84ms (next.js: 11ms, application-code: 72ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 343ms (next.js: 18ms, application-code: 325ms)
+ POST /api/sentinel/session 200 in 93ms (next.js: 9ms, application-code: 83ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 115ms (next.js: 12ms, application-code: 103ms)
+ GET /api/build/integrations 200 in 695ms (next.js: 17ms, application-code: 678ms)
+ GET /api/build/environment 200 in 116ms (next.js: 4ms, application-code: 112ms)
+ GET /api/build/integrations 200 in 231ms (next.js: 4ms, application-code: 227ms)
+ GET /api/build/ai/providers 200 in 553ms (next.js: 143ms, application-code: 410ms)
+ GET /api/build/ai/models 200 in 1117ms (next.js: 31ms, application-code: 1086ms)
+ GET /api/build/git 200 in 2.5s (next.js: 9ms, application-code: 2.5s)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/git 200 in 2.1s (next.js: 4ms, application-code: 2.1s)
+ GET /signal 200 in 118ms (next.js: 9ms, application-code: 109ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 207ms (next.js: 20ms, application-code: 187ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 219ms (next.js: 31ms, application-code: 189ms)
+ GET /api/build/environment 200 in 49ms (next.js: 6ms, application-code: 43ms)
+ GET /api/build/integrations 200 in 33ms (next.js: 3ms, application-code: 30ms)
+ GET /api/build/ai/providers 200 in 267ms (next.js: 77ms, application-code: 190ms)
+ GET /api/build/git 200 in 1025ms (next.js: 5ms, application-code: 1020ms)
+ GET /api/build/environment 200 in 58ms (next.js: 3ms, application-code: 55ms)
+ GET /api/build/ai/models 200 in 1023ms (next.js: 16ms, application-code: 1007ms)
+ GET /api/build/git 200 in 282ms (next.js: 3ms, application-code: 279ms)
+ GET /api/build/project 200 in 746ms (next.js: 5ms, application-code: 742ms)
+ GET /api/build/project 200 in 12.7s (next.js: 33ms, application-code: 12.7s)
+ GET /api/build/project 200 in 1520ms (next.js: 4ms, application-code: 1515ms)
+ GET /api/build/project 200 in 12.5s (next.js: 32ms, application-code: 12.5s)
+ GET /growth 200 in 216ms (next.js: 18ms, application-code: 199ms)
+ GET /api/sentinel/catalog 200 in 23ms (next.js: 4ms, application-code: 19ms)
+ POST /api/sentinel/session 200 in 19ms (next.js: 4ms, application-code: 14ms)
+ GET / 200 in 162ms (next.js: 2ms, application-code: 159ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 28ms (next.js: 4ms, application-code: 24ms)
+ GET / 200 in 123ms (next.js: 2ms, application-code: 121ms)
+ GET /api/sentinel/catalog 200 in 13ms (next.js: 3ms, application-code: 10ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 13ms (next.js: 3ms, application-code: 9ms)
+ POST /api/sentinel/session 200 in 22ms (next.js: 4ms, application-code: 19ms)
+ GET /solutions 200 in 185ms (next.js: 37ms, application-code: 148ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 12ms (next.js: 3ms, application-code: 10ms)
+ GET /signal 200 in 82ms (next.js: 3ms, application-code: 80ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 92ms (next.js: 9ms, application-code: 83ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+ GET /api/build/integrations 200 in 1553ms (next.js: 6ms, application-code: 1547ms)
+ GET /api/build/environment 200 in 968ms (next.js: 7ms, application-code: 961ms)
+ GET /api/build/environment 200 in 414ms (next.js: 40ms, application-code: 375ms)
+ GET /api/build/git 200 in 1625ms (next.js: 2ms, application-code: 1623ms)
+ GET /api/build/integrations 200 in 340ms (next.js: 4ms, application-code: 336ms)
+ GET /api/build/git 200 in 1058ms (next.js: 4ms, application-code: 1054ms)
+Γùï Compiling /build/engineering ...
+ GET /build/engineering 200 in 193ms (next.js: 29ms, application-code: 164ms)
+ GET /api/build/ai/providers 200 in 11.4s (next.js: 4ms, application-code: 11.4s)
+ GET /api/build/ai/models 200 in 12.9s (next.js: 4ms, application-code: 12.9s)
+ GET /api/build/ai/providers 200 in 144ms (next.js: 16ms, application-code: 129ms)
+ GET /api/build/ai/models 200 in 277ms (next.js: 4ms, application-code: 273ms)
+ GET /api/build/context 200 in 1621ms (next.js: 103ms, application-code: 1517ms)
+ GET /api/build/environment 200 in 929ms (next.js: 165ms, application-code: 764ms)
+ GET /api/build/integrations 200 in 734ms (next.js: 6ms, application-code: 729ms)
+ GET /api/build/ai/providers 200 in 766ms (next.js: 146ms, application-code: 620ms)
+ GET /api/build/git 200 in 4.4s (next.js: 17ms, application-code: 4.4s)
+ GET /api/build/ai/models 200 in 3.6s (next.js: 32ms, application-code: 3.6s)
+ GET /api/build/context 200 in 9.0s (next.js: 17ms, application-code: 9.0s)
+ GET /api/build/project 200 in 44s (next.js: 8ms, application-code: 44s)
+ GET /api/build/project 200 in 42s (next.js: 2ms, application-code: 42s)
+ GET /api/build/project 200 in 28.3s (next.js: 3ms, application-code: 28.3s)
+ GET / 200 in 141ms (next.js: 2ms, application-code: 139ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 47ms (next.js: 3ms, application-code: 45ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 36ms (next.js: 2ms, application-code: 34ms)
+ GET /api/build/verify 403 in 45ms (next.js: 24ms, application-code: 21ms)
+ GET / 200 in 234ms (next.js: 2ms, application-code: 232ms)
+ GET /api/sentinel/catalog 200 in 64ms (next.js: 18ms, application-code: 47ms)
+ GET /api/sentinel/catalog 200 in 38ms (next.js: 2ms, application-code: 35ms)
+[browser] [KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js (.next-dev\dev\static\chunks\src_0cxhp08--mgqu._.js:4083:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 66ms (next.js: 8ms, application-code: 58ms)
+ GET / 200 in 196ms (next.js: 2ms, application-code: 194ms)
+ GET /api/sentinel/catalog 200 in 27ms (next.js: 3ms, application-code: 24ms)
+ GET /api/sentinel/catalog 200 in 17ms (next.js: 2ms, application-code: 15ms)
+[browser] [KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js (.next-dev\dev\static\chunks\src_0cxhp08--mgqu._.js:4083:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 116ms (next.js: 6ms, application-code: 110ms)
+ POST /api/sentinel/session 200 in 28ms (next.js: 4ms, application-code: 24ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 53ms (next.js: 3ms, application-code: 49ms)
+ GET /api/build/integrations 200 in 66ms (next.js: 2ms, application-code: 63ms)
+ GET /api/build/environment 200 in 775ms (next.js: 3ms, application-code: 772ms)
+ GET /api/build/git 200 in 1370ms (next.js: 3ms, application-code: 1367ms)
+ GET /api/build/project 200 in 1295ms (next.js: 2ms, application-code: 1292ms)
+ GET /api/build/project 200 in 1285ms (next.js: 1.9ms, application-code: 1283ms)
+ GET / 200 in 204ms (next.js: 2ms, application-code: 201ms)
+ GET /api/sentinel/catalog 200 in 55ms (next.js: 3ms, application-code: 52ms)
+[browser] THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context. 
+    at Ge (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:1:2912)
+    at new ll (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4370:24168)
+    at J (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4632:5494)
+    at async eh (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4632:21717) (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:1:2912)
+[browser] [KNOuX] intro disabled, continuing without it: THREE.WebGLRenderer: Error creating WebGL context. (http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js:4632:20796)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+ GET /build/apps 200 in 104ms (next.js: 24ms, application-code: 80ms)
+ GET /api/build/integrations 200 in 294ms (next.js: 5ms, application-code: 289ms)
+ GET /api/build/environment 200 in 249ms (next.js: 6ms, application-code: 243ms)
+ GET /api/build/git 200 in 2.1s (next.js: 6ms, application-code: 2.1s)
+ GET /api/build/project 200 in 35.3s (next.js: 12ms, application-code: 35.2s)
+ GET / 200 in 154ms (next.js: 3ms, application-code: 151ms)
+ GET / 200 in 576ms (next.js: 5ms, application-code: 571ms)
+ GET /api/sentinel/catalog 200 in 61ms (next.js: 7ms, application-code: 54ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 6.5s (next.js: 34ms, application-code: 6.5s)
+ GET /build 200 in 588ms (next.js: 284ms, application-code: 303ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+ GET /api/build/environment 200 in 13ms (next.js: 2ms, application-code: 10ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/integrations 200 in 25ms (next.js: 3ms, application-code: 22ms)
+ GET /api/build/environment 200 in 77ms (next.js: 3ms, application-code: 74ms)
+Γ£ô Finished filesystem cache database compaction in 34.5s
+ GET /api/build/integrations 200 in 46s (next.js: 145ms, application-code: 45s)
+ GET /api/build/git 200 in 50s (next.js: 2ms, application-code: 50s)
+ GET /api/build/git 200 in 49s (next.js: 32ms, application-code: 49s)
+ GET /build/engineering 200 in 446ms (next.js: 23ms, application-code: 424ms)
+ GET /api/build/ai/providers 200 in 11.5s (next.js: 32ms, application-code: 11.4s)
+ GET /api/build/ai/models 200 in 12.9s (next.js: 46ms, application-code: 12.9s)
+ GET /api/build/ai/providers 200 in 64ms (next.js: 11ms, application-code: 53ms)
+ GET /api/build/ai/models 200 in 101ms (next.js: 16ms, application-code: 84ms)
+ GET /api/build/context 200 in 20ms (next.js: 3ms, application-code: 17ms)
+ GET /api/build/environment 200 in 139ms (next.js: 4ms, application-code: 134ms)
+ GET /api/build/integrations 200 in 141ms (next.js: 5ms, application-code: 136ms)
+ GET /api/build/ai/providers 200 in 47ms (next.js: 3ms, application-code: 45ms)
+ GET /api/build/ai/models 200 in 325ms (next.js: 2ms, application-code: 323ms)
+ GET /api/build/git 200 in 666ms (next.js: 4ms, application-code: 662ms)
+ GET /api/build/context 200 in 2.5s (next.js: 3ms, application-code: 2.5s)
+ GET / 200 in 210ms (next.js: 2ms, application-code: 208ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 608ms (next.js: 26ms, application-code: 582ms)
+ GET /api/build/project 200 in 3.1min (next.js: 111ms, application-code: 3.1min)
+ GET /api/build/project 200 in 3.1min (next.js: 15ms, application-code: 3.1min)
+ GET /api/build/project 200 in 2.1min (next.js: 2ms, application-code: 2.1min)
+ GET / 200 in 165ms (next.js: 4ms, application-code: 162ms)
+ GET /api/build/verify 403 in 18ms (next.js: 4ms, application-code: 14ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 739ms (next.js: 3ms, application-code: 736ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 1061ms (next.js: 15ms, application-code: 1046ms)
+Γ£ô Compiled in 2.5s
+Γ£ô Compiled in 222ms
+ GET /build 200 in 563ms (next.js: 70ms, application-code: 493ms)
+ GET /api/build/environment 200 in 2.2s (next.js: 9ms, application-code: 2.2s)
+ GET /api/build/integrations 200 in 2.1s (next.js: 5ms, application-code: 2.1s)
+ GET /api/sentinel/catalog 200 in 1134ms (next.js: 13ms, application-code: 1122ms)
+ GET /api/build/git 200 in 2.9s (next.js: 4ms, application-code: 2.9s)
+ GET /api/build/environment 200 in 38ms (next.js: 2ms, application-code: 36ms)
+ GET /api/build/integrations 200 in 90ms (next.js: 2ms, application-code: 88ms)
+ GET /api/build/git 200 in 498ms (next.js: 2.0ms, application-code: 496ms)
+ GET /api/build/ai/providers 200 in 11.3s (next.js: 2ms, application-code: 11.3s)
+ GET /api/build/ai/models 200 in 11.8s (next.js: 1.8ms, application-code: 11.8s)
+ GET /api/build/project 200 in 17.7s (next.js: 5ms, application-code: 17.7s)
+ GET /api/build/project 200 in 49ms (next.js: 2ms, application-code: 46ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 32ms (next.js: 2ms, application-code: 30ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 20ms (next.js: 3ms, application-code: 17ms)
+ GET /build 200 in 328ms (next.js: 7ms, application-code: 321ms)
+ GET /api/build/integrations 200 in 3.6s (next.js: 59ms, application-code: 3.5s)
+ GET /api/build/environment 200 in 3.0s (next.js: 3ms, application-code: 3.0s)
+ GET /api/build/environment 200 in 56ms (next.js: 1.9ms, application-code: 54ms)
+ GET /api/build/git 200 in 4.1s (next.js: 4ms, application-code: 4.1s)
+ GET /api/build/integrations 200 in 29ms (next.js: 2ms, application-code: 26ms)
+ GET /api/build/git 200 in 503ms (next.js: 2ms, application-code: 501ms)
+ GET /api/build/ai/providers 200 in 1169ms (next.js: 2ms, application-code: 1167ms)
+ GET /api/build/ai/models 200 in 1888ms (next.js: 3ms, application-code: 1885ms)
+ GET /api/build/project 200 in 25.9s (next.js: 23ms, application-code: 25.9s)
+ GET /api/build/project 200 in 22.1s (next.js: 3ms, application-code: 22.1s)
+ GET /api/build/providers?task=general&mode=auto 200 in 31ms (next.js: 4ms, application-code: 28ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 35ms (next.js: 2ms, application-code: 33ms)
+Γ£ô Compiled in 303ms
+Γ£ô Compiled in 267ms
+Γ£ô Compiled in 80ms
+ GET /build/apps 200 in 631ms (next.js: 48ms, application-code: 583ms)
+ GET /api/build/environment 200 in 2.3s (next.js: 7ms, application-code: 2.3s)
+ GET /api/build/integrations 200 in 2.2s (next.js: 18ms, application-code: 2.2s)
+ GET /api/sentinel/catalog 200 in 569ms (next.js: 2ms, application-code: 567ms)
+ GET /api/build/git 200 in 3.3s (next.js: 9ms, application-code: 3.3s)
+ GET /api/build/environment 200 in 93ms (next.js: 3ms, application-code: 89ms)
+ GET /api/build/integrations 200 in 111ms (next.js: 2ms, application-code: 109ms)
+ GET /api/build/git 200 in 603ms (next.js: 2ms, application-code: 601ms)
+ GET /api/build/project 200 in 30.5s (next.js: 5ms, application-code: 30.5s)
+ GET /api/build/project 200 in 10.4s (next.js: 2ms, application-code: 10.4s)
+ GET /api/build/providers?task=general&mode=auto 200 in 11.3s (next.js: 4ms, application-code: 11.3s)
+ GET /api/build/providers?task=general&mode=auto 200 in 29ms (next.js: 2ms, application-code: 26ms)
+Γ£ô Compiled in 351ms
+ GET /?splash=off 200 in 1425ms (next.js: 101ms, application-code: 1324ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 2ms, application-code: 13ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /build 200 in 665ms (next.js: 30ms, application-code: 635ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+ POST /api/sentinel/session 200 in 21ms (next.js: 4ms, application-code: 17ms)
+ GET /api/build/environment 200 in 113ms (next.js: 2ms, application-code: 111ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 294ms (next.js: 5ms, application-code: 290ms)
+ GET /api/build/integrations 200 in 1057ms (next.js: 2ms, application-code: 1055ms)
+ GET /api/build/integrations 200 in 356ms (next.js: 9ms, application-code: 347ms)
+ GET /api/build/ai/models 200 in 744ms (next.js: 52ms, application-code: 693ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/git 200 in 2.4s (next.js: 13ms, application-code: 2.4s)
+ GET /api/build/git 200 in 1991ms (next.js: 5ms, application-code: 1986ms)
+ GET /signal 200 in 238ms (next.js: 21ms, application-code: 217ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/project 200 in 11.9s (next.js: 2ms, application-code: 11.9s)
+ GET /api/build/project 200 in 10.7s (next.js: 60ms, application-code: 10.6s)
+ GET / 200 in 214ms (next.js: 2ms, application-code: 212ms)
+ GET /api/sentinel/catalog 200 in 15ms (next.js: 2ms, application-code: 12ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 132ms (next.js: 2ms, application-code: 129ms)
+ GET /api/sentinel/catalog 200 in 15ms (next.js: 2ms, application-code: 13ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 129ms (next.js: 2.0ms, application-code: 127ms)
+ GET /api/sentinel/catalog 200 in 17ms (next.js: 2ms, application-code: 15ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 131ms (next.js: 4ms, application-code: 127ms)
+ GET /api/sentinel/catalog 200 in 16ms (next.js: 3ms, application-code: 13ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 13ms (next.js: 2ms, application-code: 11ms)
+ GET / 200 in 171ms (next.js: 2ms, application-code: 169ms)
+ GET /api/sentinel/catalog 200 in 14ms (next.js: 4ms, application-code: 10ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET / 200 in 136ms (next.js: 2ms, application-code: 134ms)
+ GET /api/sentinel/catalog 200 in 12ms (next.js: 3ms, application-code: 9ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 9ms (next.js: 2ms, application-code: 7ms)
+ GET / 200 in 171ms (next.js: 3ms, application-code: 168ms)
+ GET /api/sentinel/catalog 200 in 15ms (next.js: 3ms, application-code: 12ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+Γùï Compiling /build/pipeline ...
+ GET /build/pipeline 200 in 95ms (next.js: 27ms, application-code: 68ms)
+ GET /build/pipeline 200 in 75ms (next.js: 6ms, application-code: 69ms)
+ GET /api/build/verify 403 in 986ms (next.js: 7ms, application-code: 979ms)
+ GET /api/build/environment 200 in 931ms (next.js: 5ms, application-code: 926ms)
+ GET /api/build/integrations 200 in 996ms (next.js: 3ms, application-code: 993ms)
+ GET /api/build/verify 403 in 211ms (next.js: 50ms, application-code: 162ms)
+ GET /api/build/git 200 in 1156ms (next.js: 3ms, application-code: 1154ms)
+ GET /build/apps 200 in 582ms (next.js: 58ms, application-code: 523ms)
+ GET /api/build/environment 200 in 136ms (next.js: 5ms, application-code: 131ms)
+ GET /api/build/integrations 200 in 249ms (next.js: 6ms, application-code: 243ms)
+ GET /api/build/git 200 in 1059ms (next.js: 2ms, application-code: 1057ms)
+ GET /api/build/project 200 in 29.1s (next.js: 4ms, application-code: 29.1s)
+ GET /api/build/project 200 in 20.2s (next.js: 7ms, application-code: 20.1s)
+ GET /build 200 in 259ms (next.js: 4ms, application-code: 255ms)
+ GET /api/build/environment 200 in 61ms (next.js: 2ms, application-code: 59ms)
+ GET /api/build/integrations 200 in 67ms (next.js: 3ms, application-code: 64ms)
+ GET /api/sentinel/catalog 200 in 62ms (next.js: 7ms, application-code: 55ms)
+ GET /api/build/environment 200 in 47ms (next.js: 2ms, application-code: 45ms)
+ GET /api/build/integrations 200 in 39ms (next.js: 3ms, application-code: 36ms)
+ GET /api/build/git 200 in 1266ms (next.js: 2ms, application-code: 1264ms)
+ GET /api/build/git 200 in 1287ms (next.js: 1.9ms, application-code: 1285ms)
+ GET /build/engineering 200 in 441ms (next.js: 16ms, application-code: 425ms)
+ GET /api/build/ai/providers 200 in 6.3s (next.js: 4ms, application-code: 6.3s)
+ GET /api/build/ai/models 200 in 6.4s (next.js: 4ms, application-code: 6.4s)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ GET /api/build/environment 200 in 299ms (next.js: 4ms, application-code: 294ms)
+ GET /api/build/integrations 200 in 925ms (next.js: 33ms, application-code: 892ms)
+ GET /api/build/git 200 in 2.1s (next.js: 5ms, application-code: 2.1s)
+ GET /api/build/context 200 in 7.8s (next.js: 638ms, application-code: 7.1s)
+ GET /api/build/ai/models 200 in 12.2s (next.js: 4ms, application-code: 12.2s)
+ GET /api/build/ai/providers 200 in 13.5s (next.js: 3ms, application-code: 13.5s)
+ GET /api/build/project 200 in 32.7s (next.js: 2ms, application-code: 32.7s)
+ GET /api/build/project 200 in 12.7s (next.js: 1.8ms, application-code: 12.7s)
+ GET /api/build/project 200 in 3.8s (next.js: 1.9ms, application-code: 3.8s)
+ GET / 200 in 209ms (next.js: 4ms, application-code: 205ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 34ms (next.js: 3ms, application-code: 31ms)
+ GET /api/build/verify 403 in 23ms (next.js: 2ms, application-code: 21ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 17ms (next.js: 3ms, application-code: 14ms)
+Γ£ô Compiled in 353ms
+Γ£ô Compiled in 249ms
+Γ£ô Compiled in 1594ms
+ GET /build/free-ai-universe 200 in 234ms (next.js: 106ms, application-code: 128ms)
+ GET /api/build/environment 200 in 2.4s (next.js: 47ms, application-code: 2.4s)
+Γùï Compiling /api/build/free-ai-universe ...
+ GET /api/build/git 200 in 4.3s (next.js: 6ms, application-code: 4.3s)
+ GET /api/build/free-ai-universe/trials 200 in 457ms (next.js: 93ms, application-code: 364ms)
+ GET /api/build/free-ai-universe/notifications 200 in 294ms (next.js: 48ms, application-code: 246ms)
+ GET /api/build/free-ai-universe 200 in 242ms (next.js: 40ms, application-code: 202ms)
+ GET /api/build/integrations 200 in 123ms (next.js: 5ms, application-code: 118ms)
+ GET /api/build/free-ai-universe 200 in 88ms (next.js: 4ms, application-code: 83ms)
+ GET /api/build/free-ai-universe/trials 200 in 233ms (next.js: 5ms, application-code: 227ms)
+ GET /api/build/free-ai-universe/notifications 200 in 200ms (next.js: 5ms, application-code: 195ms)
+ GET /api/build/provider-os 401 in 129ms (next.js: 7ms, application-code: 122ms)
+ GET /api/build/ai/models 200 in 1694ms (next.js: 4ms, application-code: 1689ms)
+Γ£ô Compiled in 996ms
+Γ£ô Compiled in 277ms
+ GET /build/engineering 200 in 760ms (next.js: 17ms, application-code: 744ms)
+ GET /api/build/ai/models 200 in 68ms (next.js: 6ms, application-code: 62ms)
+ GET /api/build/integrations 200 in 437ms (next.js: 37ms, application-code: 400ms)
+ GET / 200 in 1284ms (next.js: 36ms, application-code: 1248ms)
+ GET /api/build/environment 200 in 461ms (next.js: 7ms, application-code: 455ms)
+ GET /api/build/ai/providers 200 in 233ms (next.js: 48ms, application-code: 185ms)
+ GET /api/build/verify 403 in 66ms (next.js: 2ms, application-code: 64ms)
+ GET /api/build/ai/models 200 in 2.6s (next.js: 17ms, application-code: 2.6s)
+ GET /api/build/git 200 in 4.3s (next.js: 9ms, application-code: 4.3s)
+ GET /build 200 in 1240ms (next.js: 62ms, application-code: 1178ms)
+ GET /api/build/context 200 in 5.3s (next.js: 13ms, application-code: 5.3s)
+ GET /api/build/environment 200 in 121ms (next.js: 2ms, application-code: 118ms)
+ GET /api/build/integrations 200 in 108ms (next.js: 2ms, application-code: 105ms)
+ GET /api/build/ai/providers 200 in 431ms (next.js: 12ms, application-code: 419ms)
+ GET /api/build/ai/models 200 in 1798ms (next.js: 27ms, application-code: 1771ms)
+ GET /api/build/git 200 in 2.9s (next.js: 2ms, application-code: 2.9s)
+ GET /api/build/ai/providers 200 in 104ms (next.js: 3ms, application-code: 102ms)
+ GET / 200 in 544ms (next.js: 4ms, application-code: 540ms)
+ GET /api/build/ai/models 200 in 508ms (next.js: 3ms, application-code: 505ms)
+ GET /api/sentinel/catalog 200 in 111ms (next.js: 8ms, application-code: 103ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+ GET /api/build/project 200 in 72s (next.js: 6ms, application-code: 72s)
+ GET /api/build/project 200 in 33.8s (next.js: 7ms, application-code: 33.8s)
+ GET /api/build/project 200 in 26.5s (next.js: 3ms, application-code: 26.5s)
+Γ£ô Compiled in 155ms
+ GET /build/pipeline 200 in 115ms (next.js: 47ms, application-code: 69ms)
+ GET /api/build/verify 403 in 609ms (next.js: 6ms, application-code: 604ms)
+ GET /api/build/environment 200 in 564ms (next.js: 18ms, application-code: 546ms)
+ GET /api/build/integrations 200 in 1407ms (next.js: 28ms, application-code: 1380ms)
+ GET /api/build/verify 403 in 916ms (next.js: 5ms, application-code: 911ms)
+ GET /api/build/git 200 in 2.4s (next.js: 4ms, application-code: 2.4s)
+ GET /build/engineering 200 in 381ms (next.js: 20ms, application-code: 361ms)
+ GET /api/build/context 200 in 108ms (next.js: 5ms, application-code: 103ms)
+ GET /api/build/ai/providers 200 in 40ms (next.js: 6ms, application-code: 34ms)
+ GET /api/build/verify 403 in 98ms (next.js: 6ms, application-code: 92ms)
+ GET /api/build/environment 200 in 355ms (next.js: 2ms, application-code: 353ms)
+ GET /api/build/integrations 200 in 392ms (next.js: 21ms, application-code: 371ms)
+ GET / 200 in 1356ms (next.js: 3ms, application-code: 1352ms)
+ GET /api/build/git 200 in 1425ms (next.js: 94ms, application-code: 1331ms)
+ GET /api/build/verify 403 in 118ms (next.js: 7ms, application-code: 111ms)
+ GET /build 200 in 601ms (next.js: 23ms, application-code: 578ms)
+ GET /api/build/ai/providers 200 in 3.7s (next.js: 13ms, application-code: 3.7s)
+ GET /api/build/ai/models 200 in 4.0s (next.js: 119ms, application-code: 3.9s)
+ GET /api/build/context 200 in 2.2s (next.js: 61ms, application-code: 2.2s)
+ GET / 200 in 358ms (next.js: 5ms, application-code: 353ms)
+ GET /api/build/integrations 200 in 572ms (next.js: 27ms, application-code: 544ms)
+ GET /api/build/environment 200 in 132ms (next.js: 6ms, application-code: 126ms)
+ GET /api/build/git 200 in 1227ms (next.js: 6ms, application-code: 1221ms)
+ GET /api/build/ai/models 200 in 1327ms (next.js: 4ms, application-code: 1323ms)
+ GET /api/build/ai/providers 200 in 1470ms (next.js: 6ms, application-code: 1464ms)
+ GET / 200 in 414ms (next.js: 7ms, application-code: 408ms)
+ GET /api/sentinel/catalog 200 in 35ms (next.js: 2ms, application-code: 33ms)
+ GET /api/build/ai/models 200 in 10.8s (next.js: 2ms, application-code: 10.8s)
+ GET /api/build/ai/providers 200 in 11.7s (next.js: 2ms, application-code: 11.7s)
+ GET /api/build/project 200 in 31.1s (next.js: 30ms, application-code: 31.1s)
+ GET /api/build/project 200 in 22.0s (next.js: 26ms, application-code: 21.9s)
+ GET /api/build/project 200 in 27.7s (next.js: 7ms, application-code: 27.7s)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+ GET /build/engineering 200 in 113ms (next.js: 21ms, application-code: 92ms)
+ GET / 200 in 209ms (next.js: 6ms, application-code: 203ms)
+ GET /api/build/integrations 200 in 2.9s (next.js: 9ms, application-code: 2.9s)
+ GET /api/build/environment 200 in 3.6s (next.js: 11ms, application-code: 3.6s)
+ GET /api/build/verify 403 in 232ms (next.js: 81ms, application-code: 151ms)
+ GET /api/build/git 200 in 3.3s (next.js: 7ms, application-code: 3.3s)
+Γùï Compiling /build/proof-lab ...
+ GET /api/sentinel/catalog 200 in 259ms (next.js: 4ms, application-code: 255ms)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\turbopack-_0fchecvzksp84._.js:1663:9)
+ GET /api/build/context 200 in 10.3s (next.js: 17ms, application-code: 10.3s)
+ GET /api/build/ai/models 200 in 14.3s (next.js: 5ms, application-code: 14.3s)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+ GET /build/proof-lab 200 in 1819ms (next.js: 348ms, application-code: 1471ms)
+ GET /api/build/ai/providers 200 in 13.9s (next.js: 72ms, application-code: 13.8s)
+ GET /build/free-ai-universe 200 in 378ms (next.js: 108ms, application-code: 270ms)
+ GET /api/build/free-ai-universe/trials 200 in 112ms (next.js: 3ms, application-code: 109ms)
+ GET /api/build/free-ai-universe/notifications 200 in 126ms (next.js: 3ms, application-code: 124ms)
+ GET /api/build/environment 200 in 103ms (next.js: 3ms, application-code: 100ms)
+ GET /api/build/free-ai-universe 200 in 88ms (next.js: 3ms, application-code: 85ms)
+ GET /api/build/integrations 200 in 94ms (next.js: 6ms, application-code: 88ms)
+ GET /api/build/free-ai-universe 200 in 27ms (next.js: 3ms, application-code: 24ms)
+ GET /api/build/free-ai-universe/trials 200 in 253ms (next.js: 33ms, application-code: 220ms)
+ GET /api/build/free-ai-universe/notifications 200 in 112ms (next.js: 2ms, application-code: 110ms)
+ GET /api/build/git 200 in 919ms (next.js: 6ms, application-code: 913ms)
+ GET /api/build/provider-os 401 in 307ms (next.js: 5ms, application-code: 302ms)
+ GET /api/build/ai/models 200 in 694ms (next.js: 2ms, application-code: 692ms)
+ GET /account 200 in 363ms (next.js: 62ms, application-code: 300ms)
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+Γùï Compiling /login ...
+ GET /login 200 in 1460ms (next.js: 30ms, application-code: 1429ms)
+ GET /login 200 in 1294ms (next.js: 13ms, application-code: 1282ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+    at completeWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+    at runWithFiberInDEV (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:776:74)
+    at completeUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9526:23)
+    at performUnitOfWork (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9461:28)
+    at workLoopConcurrentByScheduler (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9455:58)
+    at renderRootConcurrent (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:9438:71)
+    at performWorkOnRoot (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:8963:150)
+    at performWorkOnRootViaSchedulerTask (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:10174:9) (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:6820:102)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /login 200 in 997ms (next.js: 10ms, application-code: 988ms)
+  ΓööΓöÇ ╞Æ oauthSignInAction({"errors":{},"message":"","provider":null,"...":"1 item not stringified"}, {}) in 859ms src/lib/auth/actions.ts
+ GET /api/build/project 200 in 72s (next.js: 7ms, application-code: 72s)
+ GET /api/build/project 200 in 54s (next.js: 5ms, application-code: 54s)
+ GET /build/engineering 200 in 160ms (next.js: 38ms, application-code: 122ms)
+ GET / 200 in 282ms (next.js: 3ms, application-code: 279ms)
+ GET /api/build/environment 200 in 516ms (next.js: 3ms, application-code: 514ms)
+ GET /api/build/integrations 200 in 63ms (next.js: 2.0ms, application-code: 61ms)
+ GET /api/build/verify 403 in 68ms (next.js: 2ms, application-code: 66ms)
+ GET /api/build/git 200 in 1127ms (next.js: 4ms, application-code: 1123ms)
+ GET /api/build/ai/models 200 in 1722ms (next.js: 3ms, application-code: 1719ms)
+ GET /api/build/ai/providers 200 in 3.1s (next.js: 2.0ms, application-code: 3.1s)
+ GET /api/sentinel/catalog 200 in 29ms (next.js: 4ms, application-code: 24ms)
+ GET /api/build/context 200 in 5.5s (next.js: 2ms, application-code: 5.5s)
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+ GET /api/build/project 200 in 64s (next.js: 3ms, application-code: 64s)
+ GET / 200 in 349ms (next.js: 7ms, application-code: 342ms)
+ GET /?splash=off 200 in 428ms (next.js: 5ms, application-code: 423ms)
+ GET /api/sentinel/catalog 200 in 251ms (next.js: 23ms, application-code: 228ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 152ms (next.js: 4ms, application-code: 149ms)
+ GET /build 200 in 1997ms (next.js: 12ms, application-code: 1985ms)
+ GET /api/build/environment 200 in 137ms (next.js: 3ms, application-code: 134ms)
+ GET /api/build/integrations 200 in 261ms (next.js: 4ms, application-code: 257ms)
+ GET /api/build/git 200 in 12.7s (next.js: 3ms, application-code: 12.7s)
+ GET /api/build/environment 200 in 913ms (next.js: 2ms, application-code: 910ms)
+ GET /api/build/integrations 200 in 213ms (next.js: 7ms, application-code: 206ms)
+ GET /api/build/git 200 in 7.3s (next.js: 2ms, application-code: 7.3s)
+ GET /api/build/project 200 in 17.2s (next.js: 289ms, application-code: 16.9s)
+ GET /api/build/ai/models 200 in 6.3s (next.js: 29ms, application-code: 6.3s)
+ GET /api/build/ai/providers 200 in 6.7s (next.js: 31ms, application-code: 6.7s)
+ GET /api/build/project 200 in 25.1s (next.js: 6ms, application-code: 25.1s)
+ GET /build/providers 200 in 3.2s (next.js: 23ms, application-code: 3.2s)
+ GET /api/build/environment 200 in 838ms (next.js: 12ms, application-code: 826ms)
+ GET /api/build/integrations 200 in 539ms (next.js: 12ms, application-code: 527ms)
+ GET /api/build/provider-os 401 in 1399ms (next.js: 4ms, application-code: 1394ms)
+ GET /api/build/environment 200 in 1363ms (next.js: 3ms, application-code: 1360ms)
+ GET /api/build/integrations 200 in 1170ms (next.js: 33ms, application-code: 1137ms)
+ GET /api/build/git 200 in 11.4s (next.js: 26ms, application-code: 11.4s)
+ GET /api/build/git 200 in 8.2s (next.js: 89ms, application-code: 8.2s)
+ GET /api/build/project 200 in 10.5s (next.js: 26ms, application-code: 10.5s)
+ GET /api/build/project 200 in 11.9s (next.js: 14ms, application-code: 11.9s)
+ GET /build/free-ai-universe 200 in 4.4s (next.js: 284ms, application-code: 4.1s)
+ GET /api/build/free-ai-universe 200 in 206ms (next.js: 12ms, application-code: 194ms)
+ GET /api/build/free-ai-universe/trials 200 in 663ms (next.js: 99ms, application-code: 564ms)
+ GET /api/build/free-ai-universe/notifications 200 in 480ms (next.js: 8ms, application-code: 472ms)
+ GET /api/build/environment 200 in 2.3s (next.js: 41ms, application-code: 2.3s)
+ GET /api/build/integrations 200 in 2.7s (next.js: 58ms, application-code: 2.7s)
+ GET /api/build/free-ai-universe 200 in 1344ms (next.js: 283ms, application-code: 1060ms)
+ GET /api/build/free-ai-universe/trials 200 in 815ms (next.js: 80ms, application-code: 735ms)
+Γùï Compiling /wordpress ...
+ GET /api/build/free-ai-universe/notifications 200 in 5.8s (next.js: 57ms, application-code: 5.7s)
+ GET /api/build/git 200 in 17.0s (next.js: 14ms, application-code: 17.0s)
+ GET /api/build/environment 200 in 621ms (next.js: 21ms, application-code: 600ms)
+ GET /api/build/integrations 200 in 237ms (next.js: 8ms, application-code: 229ms)
+ GET /api/build/project 200 in 20.9s (next.js: 24ms, application-code: 20.8s)
+ GET /api/build/ai/models 200 in 972ms (next.js: 11ms, application-code: 962ms)
+ GET /api/build/project 200 in 3.8s (next.js: 11ms, application-code: 3.7s)
+ GET /api/build/git 200 in 3.4s (next.js: 7ms, application-code: 3.4s)
+ GET /wordpress 200 in 1943ms (next.js: 208ms, application-code: 1735ms)
+ POST /api/sentinel/session 200 in 248ms (next.js: 5ms, application-code: 243ms)
+ GET /solutions 200 in 632ms (next.js: 17ms, application-code: 615ms)
+ GET /?splash=off 200 in 703ms (next.js: 7ms, application-code: 697ms)
+ GET /api/sentinel/catalog 200 in 92ms (next.js: 17ms, application-code: 75ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 104ms (next.js: 15ms, application-code: 89ms)
+ GET /build 200 in 1393ms (next.js: 7ms, application-code: 1385ms)
+ GET /api/build/integrations 200 in 115ms (next.js: 27ms, application-code: 88ms)
+ GET /api/build/environment 200 in 1236ms (next.js: 39ms, application-code: 1197ms)
+ GET /api/build/environment 200 in 431ms (next.js: 81ms, application-code: 351ms)
+ GET /api/build/git 200 in 5.8s (next.js: 46ms, application-code: 5.8s)
+ GET /api/build/integrations 200 in 737ms (next.js: 158ms, application-code: 579ms)
+ GET /api/build/git 200 in 6.5s (next.js: 18ms, application-code: 6.4s)
+ GET /api/build/ai/providers 200 in 1002ms (next.js: 16ms, application-code: 987ms)
+ GET /api/build/ai/models 200 in 1742ms (next.js: 4ms, application-code: 1738ms)
+ GET /api/build/project 200 in 58s (next.js: 72ms, application-code: 58s)
+ GET /api/build/project 200 in 59s (next.js: 99ms, application-code: 58s)
+ GET /build/providers 200 in 808ms (next.js: 8ms, application-code: 800ms)
+ GET /api/build/environment 200 in 498ms (next.js: 7ms, application-code: 491ms)
+ GET /api/build/integrations 200 in 636ms (next.js: 153ms, application-code: 484ms)
+ GET /api/build/provider-os 401 in 478ms (next.js: 49ms, application-code: 429ms)
+ GET /api/build/environment 200 in 291ms (next.js: 4ms, application-code: 286ms)
+ GET /api/build/integrations 200 in 234ms (next.js: 40ms, application-code: 194ms)
+ GET /api/build/git 200 in 3.2s (next.js: 14ms, application-code: 3.1s)
+ GET /api/build/git 200 in 2.9s (next.js: 4ms, application-code: 2.9s)
+ GET /api/build/project 200 in 3.7s (next.js: 41ms, application-code: 3.7s)
+ GET /api/build/project 200 in 3.1s (next.js: 41ms, application-code: 3.0s)
+ GET /build/free-ai-universe 200 in 549ms (next.js: 5ms, application-code: 544ms)
+ GET /api/build/free-ai-universe 200 in 471ms (next.js: 37ms, application-code: 433ms)
+ GET /api/build/free-ai-universe/notifications 200 in 339ms (next.js: 63ms, application-code: 275ms)
+ GET /api/build/free-ai-universe/trials 200 in 162ms (next.js: 8ms, application-code: 154ms)
+ GET /api/build/environment 200 in 172ms (next.js: 8ms, application-code: 164ms)
+ GET /api/build/integrations 200 in 34ms (next.js: 4ms, application-code: 30ms)
+ GET /api/build/free-ai-universe 200 in 588ms (next.js: 4ms, application-code: 584ms)
+ GET /api/build/free-ai-universe/notifications 200 in 563ms (next.js: 4ms, application-code: 559ms)
+ GET /api/build/free-ai-universe/trials 200 in 534ms (next.js: 5ms, application-code: 529ms)
+ GET /api/build/environment 200 in 467ms (next.js: 26ms, application-code: 441ms)
+ GET /api/build/integrations 200 in 548ms (next.js: 105ms, application-code: 442ms)
+ GET /api/build/provider-os 401 in 710ms (next.js: 5ms, application-code: 705ms)
+ GET /api/build/git 200 in 4.0s (next.js: 11ms, application-code: 4.0s)
+ GET /wordpress 200 in 2.4s (next.js: 164ms, application-code: 2.2s)
+ GET /api/build/project 200 in 5.5s (next.js: 144ms, application-code: 5.4s)
+ GET /api/build/project 200 in 6.7s (next.js: 5ms, application-code: 6.7s)
+ GET /api/build/git 200 in 4.6s (next.js: 8ms, application-code: 4.6s)
+ GET /api/build/ai/models 200 in 4.1s (next.js: 4ms, application-code: 4.1s)
+ GET /solutions 200 in 630ms (next.js: 6ms, application-code: 625ms)
+ POST /api/sentinel/session 200 in 199ms (next.js: 17ms, application-code: 182ms)
+Γ£ô Compiled in 2.6s
+Γ£ô Compiled in 1411ms
+Γ£ô Compiled in 2.3s
+Γ£ô Finished filesystem cache database compaction in 10.0s
+Γ£ô Compiled in 722ms
+Γ£ô Compiled in 761ms
+Γ£ô Compiled in 940ms
+Γ£ô Compiled in 820ms
+Γ£ô Compiled in 1926ms
+Γ£ô Finished writing to filesystem cache in 19.4s
+Γ£ô Compiled in 3.4s
+ GET /command/creative 200 in 312ms (next.js: 39ms, application-code: 273ms)
+ GET / 200 in 193ms (next.js: 5ms, application-code: 189ms)
+ GET /build/engineering 200 in 361ms (next.js: 11ms, application-code: 351ms)
+ GET / 200 in 183ms (next.js: 11ms, application-code: 173ms)
+ GET /build/engineering 200 in 202ms (next.js: 7ms, application-code: 195ms)
+ GET /build/apps 200 in 150ms (next.js: 12ms, application-code: 138ms)
+ GET / 200 in 118ms (next.js: 7ms, application-code: 111ms)
+ GET /build/pipeline 200 in 104ms (next.js: 7ms, application-code: 97ms)
+ GET /api/build/verify 403 in 592ms (next.js: 4ms, application-code: 588ms)
+ GET /api/build/environment 200 in 172ms (next.js: 17ms, application-code: 155ms)
+ GET /api/build/integrations 200 in 63ms (next.js: 2ms, application-code: 61ms)
+ GET /api/build/verify 403 in 73ms (next.js: 2ms, application-code: 71ms)
+ GET /api/build/git 200 in 1825ms (next.js: 6ms, application-code: 1819ms)
+ GET /build/deployments 200 in 319ms (next.js: 66ms, application-code: 253ms)
+ GET /api/build/environment 200 in 310ms (next.js: 4ms, application-code: 306ms)
+ GET /api/build/integrations 200 in 284ms (next.js: 50ms, application-code: 234ms)
+ GET /api/build/git 200 in 2.2s (next.js: 3ms, application-code: 2.2s)
+Γùï Compiling /build/terminal ...
+ GET /build/terminal 200 in 413ms (next.js: 50ms, application-code: 363ms)
+ GET /api/build/environment 200 in 297ms (next.js: 4ms, application-code: 293ms)
+ GET /api/build/bridge/status 401 in 325ms (next.js: 98ms, application-code: 227ms)
+ GET /api/build/bridge/status 401 in 154ms (next.js: 5ms, application-code: 149ms)
+ GET /api/build/integrations 200 in 87ms (next.js: 5ms, application-code: 83ms)
+ GET /api/build/git 200 in 967ms (next.js: 2ms, application-code: 964ms)
+ GET /api/build/project 200 in 53s (next.js: 5ms, application-code: 53s)
+ GET /api/build/project 200 in 58s (next.js: 5ms, application-code: 58s)
+ GET /api/build/project 200 in 43s (next.js: 3ms, application-code: 43s)
+Γ£ô Compiled in 182ms
+[browser] THREE.WARNING: Multiple instances of Three.js being imported. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\src_1sgbtxm3qchdg._.js:2779:33)
+ GET /?splash=off 200 in 452ms (next.js: 14ms, application-code: 438ms)
+ GET /api/sentinel/catalog 200 in 24ms (next.js: 4ms, application-code: 20ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead. (.next-dev\dev\static\chunks\1daa_next_dist_compiled_react-dom_cjs_react-dom-client_development_0mp0cp_t-ezj9.js:15116:22)
+ POST /api/sentinel/session 200 in 55ms (next.js: 4ms, application-code: 52ms)
+ GET /build 200 in 550ms (next.js: 14ms, application-code: 535ms)
+ GET /api/build/integrations 200 in 26ms (next.js: 5ms, application-code: 21ms)
+ GET /api/build/environment 200 in 204ms (next.js: 3ms, application-code: 201ms)
+ GET /api/build/environment 200 in 287ms (next.js: 32ms, application-code: 255ms)
+ GET /api/build/integrations 200 in 25ms (next.js: 1.9ms, application-code: 23ms)
+ GET /api/build/git 200 in 1994ms (next.js: 3ms, application-code: 1991ms)
+ GET /api/build/git 200 in 1049ms (next.js: 1.9ms, application-code: 1047ms)
+ GET /api/build/ai/providers 200 in 11.4s (next.js: 21ms, application-code: 11.4s)
+ GET /api/build/ai/models 200 in 11.9s (next.js: 7ms, application-code: 11.9s)
+ GET /api/build/project 200 in 48s (next.js: 18ms, application-code: 48s)
+ GET /api/build/project 200 in 48s (next.js: 2ms, application-code: 48s)
+ GET /api/build/providers?task=general&mode=auto 200 in 177ms (next.js: 4ms, application-code: 173ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 97ms (next.js: 4ms, application-code: 93ms)
+ GET /build/providers 200 in 526ms (next.js: 6ms, application-code: 520ms)
+ GET /api/build/environment 200 in 242ms (next.js: 5ms, application-code: 237ms)
+ GET /api/build/integrations 200 in 58ms (next.js: 5ms, application-code: 53ms)
+ GET /api/build/provider-os 401 in 322ms (next.js: 31ms, application-code: 292ms)
+ GET /api/build/project 200 in 760ms (next.js: 2ms, application-code: 758ms)
+ GET /api/build/environment 200 in 305ms (next.js: 22ms, application-code: 283ms)
+ GET /api/build/integrations 200 in 88ms (next.js: 5ms, application-code: 84ms)
+ GET /api/build/project 200 in 890ms (next.js: 62ms, application-code: 828ms)
+ GET /api/build/git 200 in 2.4s (next.js: 17ms, application-code: 2.4s)
+ GET /api/build/git 200 in 1857ms (next.js: 9ms, application-code: 1848ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 40ms (next.js: 7ms, application-code: 33ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 60ms (next.js: 8ms, application-code: 52ms)
+ GET /build/free-ai-universe 200 in 319ms (next.js: 6ms, application-code: 313ms)
+ GET /api/build/environment 200 in 444ms (next.js: 13ms, application-code: 431ms)
+ GET /api/build/free-ai-universe 200 in 531ms (next.js: 149ms, application-code: 382ms)
+ GET /api/build/free-ai-universe/notifications 200 in 361ms (next.js: 9ms, application-code: 352ms)
+ GET /api/build/free-ai-universe/trials 200 in 234ms (next.js: 195ms, application-code: 39ms)
+ GET /api/build/project 200 in 919ms (next.js: 6ms, application-code: 913ms)
+ GET /api/build/integrations 200 in 431ms (next.js: 54ms, application-code: 377ms)
+ GET /api/build/free-ai-universe 200 in 237ms (next.js: 8ms, application-code: 229ms)
+ GET /api/build/free-ai-universe/trials 200 in 265ms (next.js: 5ms, application-code: 259ms)
+ GET /api/build/free-ai-universe/notifications 200 in 241ms (next.js: 35ms, application-code: 207ms)
+ GET /api/build/environment 200 in 50ms (next.js: 4ms, application-code: 46ms)
+ GET /api/build/integrations 200 in 37ms (next.js: 10ms, application-code: 27ms)
+ GET /api/build/project 200 in 403ms (next.js: 7ms, application-code: 397ms)
+ GET /api/build/provider-os 401 in 79ms (next.js: 8ms, application-code: 71ms)
+ GET /api/build/git 200 in 2.1s (next.js: 20ms, application-code: 2.1s)
+ GET /api/build/ai/models 200 in 978ms (next.js: 4ms, application-code: 974ms)
+ GET /api/build/git 200 in 1852ms (next.js: 12ms, application-code: 1840ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 71ms (next.js: 7ms, application-code: 64ms)
+ GET /api/build/providers?task=general&mode=auto 200 in 54ms (next.js: 9ms, application-code: 44ms)
+ GET /wordpress 200 in 403ms (next.js: 5ms, application-code: 398ms)
+ GET /solutions 200 in 642ms (next.js: 10ms, application-code: 632ms)
+ POST /api/sentinel/session 200 in 15ms (next.js: 2ms, application-code: 13ms)
+ GET /build 200 in 89ms (next.js: 16ms, application-code: 73ms)
+ GET /api/build/ai/models 200 in 315ms (next.js: 5ms, application-code: 310ms)
+ GET /api/build/environment 200 in 136ms (next.js: 18ms, application-code: 118ms)
+ GET /api/build/integrations 200 in 1128ms (next.js: 4ms, application-code: 1124ms)
+ GET /api/build/git 200 in 2.5s (next.js: 12ms, application-code: 2.4s)
+ GET /build/deployments 200 in 450ms (next.js: 18ms, application-code: 432ms)
+ GET /api/build/ai/providers 200 in 6.2s (next.js: 8ms, application-code: 6.2s)
+ GET /api/build/ai/models 200 in 5.9s (next.js: 7ms, application-code: 5.9s)
+ GET /api/build/environment 200 in 93ms (next.js: 4ms, application-code: 88ms)
+ GET /api/build/integrations 200 in 86ms (next.js: 4ms, application-code: 82ms)
+ GET /api/build/git 200 in 1407ms (next.js: 2.0ms, application-code: 1405ms)
+ GET /build/docs 200 in 133ms (next.js: 20ms, application-code: 113ms)
+ GET /api/build/environment 200 in 96ms (next.js: 3ms, application-code: 93ms)
+ GET /api/build/integrations 200 in 77ms (next.js: 3ms, application-code: 74ms)
+ GET /api/build/git 200 in 681ms (next.js: 3ms, application-code: 679ms)
+ GET /api/build/file?path=AGENTS.md 200 in 139ms (next.js: 42ms, application-code: 98ms)

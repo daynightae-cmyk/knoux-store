@@ -8,6 +8,7 @@ import { mayPrefetch } from '@/data/prefetch';
 import { OPEN_EVENT } from '@/components/CommandPalette';
 import { SiteLanguagePicker } from '@/components/i18n/SiteLanguage';
 import { AwakeningLauncher } from '@/components/awakening/AwakeningLauncher';
+import { ReplayFilmButton } from '@/components/identity/ReplayFilmButton';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 import { siteDirection } from '@/lib/i18n/languages';
@@ -90,7 +91,7 @@ export function SiteHeader() {
   return (
     <>
       <header lang={language} dir={siteDirection(language)} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <Link href="/" className="brand">
+        <Link href="/" className="brand" data-k-key="knoux-home">
           <span className="brand-dot" aria-hidden="true" />
           KNOuX
           <span className="brand-end">r</span>{' '}
@@ -111,7 +112,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="header-actions"><AwakeningLauncher variant="header" /><SiteLanguagePicker />
+        <div className="header-actions"><AwakeningLauncher variant="header" /><SiteLanguagePicker /><ReplayFilmButton />
           {authRoute ? (
             <Link className="header-access header-home" href="/" aria-label={t('Return to KNOuX home')}>
               <svg className="header-home__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

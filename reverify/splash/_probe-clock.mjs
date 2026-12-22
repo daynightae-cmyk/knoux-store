@@ -1,0 +1,25 @@
+import { chromium } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1672, height: 941 }, reducedMotion: 'no-preference', storageState: { cookies: [], origins: [] } });
+const page = await ctx.newPage();
+await page.clock.install({ time: new Date() });
+await page.clock.pauseAt(new Date(Date.now() + 50));
+await page.goto('http://127.0.0.1:3342/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+await page.waitForSelector('[data-splash]', { state: 'visible', timeout: 15000 });
+console.log('visible at', await page.evaluate(() => ({ attr: document.documentElement.getAttribute('data-site-splash'), now: Date.now() })));
+await page.clock.runFor(1100);
+const state = await page.evaluate(() => {
+  const el = document.querySelector('[data-splash]');
+  const cs = getComputedStyle(el);
+  return { display: cs.display, attr: document.documentElement.getAttribute('data-site-splash'), opacity: cs.opacity, cls: el.className };
+});
+console.log('state before shot', JSON.stringify(state));
+const cdp = await ctx.newCDPSession(page);
+const t = Date.now();
+const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true });
+await writeFile('reverify/splash/baseline/01-old-splash.png', Buffer.from(data, 'base64'));
+console.log('shot ms', Date.now() - t);
+const after = await page.evaluate(() => ({ display: getComputedStyle(document.querySelector('[data-splash]')).display, attr: document.documentElement.getAttribute('data-site-splash') }));
+console.log('state after shot', JSON.stringify(after));
+await browser.close();

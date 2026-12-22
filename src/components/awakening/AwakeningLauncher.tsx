@@ -109,6 +109,7 @@ export function AwakeningLauncher({
       <button
         type="button"
         className="awakening-key"
+        data-knoux-key="hero"
         onClick={activate}
         aria-label={t('Activate the KNOuX awakening')}
       >

@@ -1,0 +1,29 @@
+
+> knoux-digital-headquarters@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+Γ£ô Types generated successfully
+src/components/identity/KnouxIntroV3.tsx(35,3): error TS2300: Duplicate identifier '__knouxIntro'.
+src/components/identity/KnouxIntroV3.tsx(36,3): error TS2300: Duplicate identifier '__knouxIntro'.
+src/components/identity/KnouxIntroV3.tsx(36,3): error TS2717: Subsequent property declarations must have the same type.  Property '__knouxIntro' must be of type 'KnouxIntroApi | null | undefined', but here has type '({ getState: () => KnouxIntroState; } & KnouxIntroApi) | null | undefined'.
+src/components/identity/KnouxIntroV3.tsx(80,11): error TS2339: Property '__knouxBooted' does not exist on type 'IntroWindow'.
+src/components/identity/KnouxIntroV3.tsx(86,7): error TS2339: Property '__knouxBooted' does not exist on type 'IntroWindow'.
+src/components/identity/KnouxIntroV3.tsx(113,13): error TS2322: Type '{ getState: () => KnouxIntroState; } & KnouxIntroApi' is not assignable to type '({ getState(): IntroState; } & KnouxIntroApi) | undefined'.
+  Type '{ getState: () => KnouxIntroState; } & KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+    Type '{ getState: () => KnouxIntroState; } & KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+      The types of 'getState().presence' are incompatible between these types.
+        Type 'string | undefined' is not assignable to type 'string'.
+          Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(139,11): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(158,9): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(175,13): error TS2339: Property '__knouxBooted' does not exist on type 'IntroWindow'.
+src/components/identity/KnouxIntroV3.tsx(175,37): error TS2339: Property '__knouxBooted' does not exist on type 'IntroWindow'.
