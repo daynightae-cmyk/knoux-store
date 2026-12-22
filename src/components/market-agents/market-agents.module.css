@@ -20,7 +20,7 @@
   --mg-gold-deep: var(--gold);
   --mg-violet: var(--brand);
   --mg-violet-soft: var(--text-2);
-  --mg-cyan: var(--cyan);
+  --mg-signal: var(--violet-soft);
   --mg-ink: var(--text-1);
   --mg-muted: var(--text-2);
   --mg-dim: var(--text-2);
@@ -322,7 +322,7 @@
   padding: 10px;
   background:
     radial-gradient(ellipse 55% 55% at 28% 22%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 72%),
-    radial-gradient(ellipse 55% 55% at 82% 82%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 74%),
+    radial-gradient(ellipse 55% 55% at 82% 82%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 74%),
     linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 96%, transparent), color-mix(in srgb, var(--bg-0) 99%, transparent));
 }
 .artFallback b { font: 500 clamp(15px, 1.25vw, 18px) var(--font-mono, monospace); letter-spacing: .18em; color: color-mix(in srgb, var(--gold) 82%, transparent); }
@@ -546,7 +546,7 @@
 .node { display: grid; gap: 1px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-1) 82%, transparent); min-width: 0; }
 .node strong { font-size: 11px; font-weight: 500; }
 .node small { color: var(--mg-dim); font: 8.5px var(--font-mono, monospace); }
-.node[data-gate='true'] { border-color: color-mix(in srgb, var(--cyan) 40%, transparent); }
+.node[data-gate='true'] { border-color: color-mix(in srgb, var(--brand) 40%, transparent); }
 .arrow { color: color-mix(in srgb, var(--text-2) 40%, transparent); }
 
 /* ---- empty / blocked ----------------------------------------------------- */
@@ -572,9 +572,9 @@
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
   border-radius: 999px;
-  color: var(--mg-cyan);
+  color: var(--mg-signal);
   font: 8.5px var(--font-mono, monospace);
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -920,32 +920,32 @@
 .tag,
 .searchField,
 .sortSelect {
-  --mg-accent: 138, 43, 226;
+  --mg-accent: 138, 92, 243;
 }
 
 .card:nth-child(4n + 1),
 .promo:nth-child(4n + 1),
 .statCard:nth-child(4n + 1),
 .categoryTile:nth-child(4n + 1),
-.chip:nth-child(4n + 1) { --mg-accent: 255, 215, 0; }
+.chip:nth-child(4n + 1) { --mg-accent: 229, 166, 59; }
 
 .card:nth-child(4n + 2),
 .promo:nth-child(4n + 2),
 .statCard:nth-child(4n + 2),
 .categoryTile:nth-child(4n + 2),
-.chip:nth-child(4n + 2) { --mg-accent: 138, 43, 226; }
+.chip:nth-child(4n + 2) { --mg-accent: 138, 92, 243; }
 
 .card:nth-child(4n + 3),
 .promo:nth-child(4n + 3),
 .statCard:nth-child(4n + 3),
 .categoryTile:nth-child(4n + 3),
-.chip:nth-child(4n + 3) { --mg-accent: 103, 232, 249; }
+.chip:nth-child(4n + 3) { --mg-accent: 206, 179, 250; }
 
 .card:nth-child(4n),
 .promo:nth-child(4n),
 .statCard:nth-child(4n),
 .categoryTile:nth-child(4n),
-.chip:nth-child(4n) { --mg-accent: 255, 95, 210; }
+.chip:nth-child(4n) { --mg-accent: 195, 181, 252; }
 
 .card,
 .panel,

@@ -33,7 +33,7 @@
   "installSteps": ["npm install", "npm run dev"],
   "useSteps": ["Import InteractiveHero component", "Configure particle system in config", "Add narrative sections", "Set fallback image for reduced motion", "Deploy to Vercel"],
   "customizationSlots": [
-    { "id": "particle_config", "label": "Particle Config", "type": "config", "description": "Count, size, color, physics parameters", "defaultValue": "{ count: 1000, size: 2, color: '#9c6bff', physics: { gravity: 0.1, friction: 0.98 } }" },
+    { "id": "particle_config", "label": "Particle Config", "type": "config", "description": "Count, size, color, physics parameters", "defaultValue": "{ count: 1000, size: 2, color: '#8a5cf3', physics: { gravity: 0.1, friction: 0.98 } }" },
     { "id": "interaction_mode", "label": "Interaction Mode", "type": "config", "description": "Mouse, scroll, gyro, or auto", "defaultValue": "mouse" },
     { "id": "narrative_sections", "label": "Narrative Sections", "type": "component", "description": "Content sections with scroll trigger points", "defaultValue": "[]" },
     { "id": "fallback_image", "label": "Fallback Image", "type": "image", "description": "Static hero image for reduced motion", "defaultValue": "/hero-fallback.png" },

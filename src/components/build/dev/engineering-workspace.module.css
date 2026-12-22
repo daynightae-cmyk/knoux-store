@@ -106,7 +106,6 @@
   --gold-deep: var(--gold);
   --violet: var(--brand);
   --violet-soft: var(--brand);
-  --cyan: inherit;
   --good: var(--ok);
   --bad: var(--text-2);
   --ink: var(--text-1);
@@ -645,7 +644,7 @@
 .activity li[data-state='done'] em { color: var(--good); }
 .activity li[data-state='active'] { color: var(--gold-soft); }
 .activity li[data-state='active'] em { color: var(--gold); }
-.activity code { display: block; margin-top: 6px; color: var(--cyan); font: 12px var(--font-mono, monospace); overflow-wrap: anywhere; }
+.activity code { display: block; margin-top: 6px; color: var(--violet-soft); font: 12px var(--font-mono, monospace); overflow-wrap: anywhere; }
 .activity p { margin: 6px 0 0; color: var(--bad); font-size: 12px; }
 
 .result { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }

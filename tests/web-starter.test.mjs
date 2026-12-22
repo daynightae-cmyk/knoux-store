@@ -7,7 +7,7 @@ const system = { slug: 'corporate', title: 'Corporate site', tagline: 'Your intr
 test('standalone web starters escape edited content and reject CSS injection', () => {
   const identity = starterIdentity(system, { name: '<script>alert(1)</script>', description: '" onload="alert(1)', accent: 'red;}</style><script>' });
   const html = starterDocument(system, identity, 'rtl');
-  assert.equal(identity.accent, '#9c6bff');
+  assert.equal(identity.accent, '#8a5cf3');
   assert.match(html, /&lt;script&gt;/);
   assert.doesNotMatch(html, /<script\b|onload\s*=\s*"alert/i);
   assert.match(html, /dir="rtl"/);
@@ -20,11 +20,11 @@ test('starter normalization bounds persisted content and preserves intentional e
   assert.equal(starterIdentity(system, { name: '' }).name, '');
   assert.equal(starterIdentity(system, { name: 'x'.repeat(200) }).name.length, 80);
   assert.equal(starterIdentity(system, { description: 'x'.repeat(800) }).description.length, 500);
-  assert.deepEqual(starterIdentity(system), { name: system.title, description: system.tagline, accent: '#9c6bff' });
+  assert.deepEqual(starterIdentity(system), { name: system.title, description: system.tagline, accent: '#8a5cf3' });
 });
 
 test('downloaded starters retain Urdu language and contrasting action text for extreme accents', () => {
   assert.match(starterDocument(system, starterIdentity(system, { accent: '#090513' }), 'rtl', 'ur'), /lang="ur" dir="rtl"/);
-  assert.match(starterDocument(system, starterIdentity(system, { accent: '#000000' })), /color:#ffffff;font-weight:700/);
-  assert.match(starterDocument(system, starterIdentity(system, { accent: '#ffffff' })), /color:#000000;font-weight:700/);
+  assert.match(starterDocument(system, starterIdentity(system, { accent: '#000000' })), /color:#f5f4f7;font-weight:700/);
+  assert.match(starterDocument(system, starterIdentity(system, { accent: '#ffffff' })), /color:#080611;font-weight:700/);
 });

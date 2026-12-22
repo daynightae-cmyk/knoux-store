@@ -253,7 +253,7 @@
 }
 
 .counter[data-tone='cyan'] strong {
-  color: var(--cyan);
+  color: var(--violet);
 }
 
 /* ------------------------------------------------------------------ banner */

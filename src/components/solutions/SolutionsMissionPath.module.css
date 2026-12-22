@@ -90,7 +90,7 @@
   border-block: 1px solid var(--bg-2);
 }
 .diagram[data-mission-group="build"] { --mission-light: var(--text-2); }
-.diagram[data-mission-group="operate"] { --mission-light: var(--cyan); }
+.diagram[data-mission-group="operate"] { --mission-light: var(--violet-soft); }
 .diagram[data-mission-group="reach"] { --mission-light: var(--text-2); }
 .diagram::before, .diagram::after {
   content: "";

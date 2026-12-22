@@ -42,7 +42,7 @@
     { "id": "viewer_settings", "label": "Viewer Settings", "type": "config", "description": "Default camera, lighting, background, controls", "defaultValue": "{}" },
     { "id": "showcase_mode", "label": "Showcase Mode", "type": "config", "description": "Turntable, Explode, Wireframe modes", "defaultValue": "turntable" },
     { "id": "case_studies", "label": "Case Studies", "type": "component", "description": "Project breakdowns with process images, wireframes", "defaultValue": "[]" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "UI accent color", "defaultValue": "#9c6bff" }
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "UI accent color", "defaultValue": "#8a5cf3" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved", "3D assets retain original licenses"], "attributionRequired": true, "licenseInheritance": "full" },
   "integritySha256": "package_integrity_hash_d4e5f6a7b8c9...",

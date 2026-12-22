@@ -46,7 +46,7 @@
     { "id": "activity_types", "label": "Activity Types", "type": "config", "description": "Activity categories (email, call, meeting, note)", "defaultValue": "[]" },
     { "id": "email_templates", "label": "Email Templates", "type": "component", "description": "Template library with variables, preview", "defaultValue": "[]" },
     { "id": "report_metrics", "label": "Report Metrics", "type": "config", "description": "KPI definitions for dashboard", "defaultValue": "{}" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" }
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },
   "integritySha256": "package_integrity_hash_a7b8c9d0e1f2...",

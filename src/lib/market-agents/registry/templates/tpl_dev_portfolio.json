@@ -38,7 +38,7 @@
     { "id": "site_name", "label": "Site Name", "type": "text", "description": "Portfolio title displayed in header and metadata", "defaultValue": "Developer Portfolio" },
     { "id": "developer_name", "label": "Developer Name", "type": "text", "description": "Your full name", "defaultValue": "Your Name" },
     { "id": "tagline", "label": "Tagline", "type": "text", "description": "One-line summary under your name", "defaultValue": "Full-stack developer building for the web" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color for links, buttons, highlights", "defaultValue": "#9c6bff" },
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color for links, buttons, highlights", "defaultValue": "#8a5cf3" },
     { "id": "avatar_image", "label": "Avatar Image", "type": "image", "description": "Profile photo (recommended: 400x400, WebP)", "defaultValue": "/avatar.webp" },
     { "id": "projects", "label": "Projects", "type": "component", "description": "Array of project objects with title, description, tech stack, links", "defaultValue": "[]" },
     { "id": "skills", "label": "Skills Matrix", "type": "config", "description": "Categorized skills with proficiency levels", "defaultValue": "{}", "validation": { "required": true } },

@@ -50,13 +50,13 @@ function rgba(hex: string, alpha: number): string {
 /** Only the tokens the accepted Hero already uses. */
 const INK = {
   /** Structural construction lines. */
-  hairline: '#3a3a41',
+  hairline: '#322e44',
   /** Dashed survey lines, quieter than structure. */
-  survey: '#2c2b32',
+  survey: '#221f31',
   /** A system body: graphite, so interiors stay dark. */
   body: UNIVERSE_PALETTE.graphite,
   /** An open rim. */
-  rim: '#5b5a64',
+  rim: '#55506c',
   platinum: UNIVERSE_PALETTE.platinum,
   muted: UNIVERSE_PALETTE.muted,
   violet: UNIVERSE_PALETTE.violet,
@@ -116,7 +116,7 @@ const systemNucleus: MotifPainter = (context, cx, cy, r, t, alpha) => {
     const lift = (plane - 1) * r * 0.24;
     const width = r * (1.18 - plane * 0.2);
     const height = r * (0.42 - plane * 0.06);
-    context.strokeStyle = rgba(plane === 1 ? '#6d6a78' : INK.hairline, 0.62 * alpha);
+    context.strokeStyle = rgba(plane === 1 ? '#6b6781' : INK.hairline, 0.62 * alpha);
     context.lineWidth = plane === 1 ? 1.2 : 1;
     context.strokeRect(cx - width / 2, cy + lift - height / 2, width, height);
     // Registered modules along the plane's leading edge.
@@ -154,7 +154,7 @@ const repositoryTopology: MotifPainter = (context, cx, cy, r, t, alpha) => {
     const tipY = cy - r * 0.06 - Math.abs(spread) * r * 0.1;
     ends.push({ elbowX, elbowY, tipX, tipY });
 
-    context.strokeStyle = rgba('#4c4b55', 0.66 * alpha);
+    context.strokeStyle = rgba('#443f5a', 0.66 * alpha);
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(cx, footY);
@@ -275,7 +275,7 @@ const fileClusters: MotifPainter = (context, cx, cy, r, t, alpha) => {
       const px = cx - r * 1.02 + share * r * 2.04;
       const py = scatterY + (laneY - scatterY) * eased;
       const size = 3 + eased * 4.4;
-      context.strokeStyle = rgba('#514f5a', (0.3 + eased * 0.55) * alpha);
+      context.strokeStyle = rgba('#55506c', (0.3 + eased * 0.55) * alpha);
       context.strokeRect(px - size / 2, py - size / 2, size, size);
     }
   }
@@ -294,7 +294,7 @@ const captureTimeline: MotifPainter = (context, cx, cy, r, t, alpha) => {
   const close = Math.min(1, Math.max(0, t * 0.3));
   const reach = half * (0.6 + 0.4 * (close * close * (3 - 2 * close)));
   context.lineWidth = 1.2;
-  context.strokeStyle = rgba('#5c5b66', 0.8 * alpha);
+  context.strokeStyle = rgba('#55506c', 0.8 * alpha);
   const corners: Array<[number, number, number, number]> = [
     [cx - reach, cy - reach * PLANE_SQUASH, 1, 1],
     [cx + reach, cy - reach * PLANE_SQUASH, -1, 1],
@@ -354,7 +354,7 @@ const mediaSpectrum: MotifPainter = (context, cx, cy, r, t, alpha) => {
       (Math.sin(share * 41 - t * 0.8) * 0.5 + 0.5) * 0.4;
     const height = value * envelope * r * 0.86;
     const barX = cx - r * 0.96 + share * r * 1.92;
-    context.fillStyle = rgba('#4f4e59', (0.24 + value * 0.5) * alpha);
+    context.fillStyle = rgba('#55506c', (0.24 + value * 0.5) * alpha);
     context.fillRect(barX - 2.4, baseline - height, 4.8, height);
   }
   context.lineWidth = 1;
@@ -365,7 +365,7 @@ const mediaSpectrum: MotifPainter = (context, cx, cy, r, t, alpha) => {
   context.stroke();
 
   const ring = r * 0.36;
-  context.strokeStyle = rgba('#4a4952', 0.6 * alpha);
+  context.strokeStyle = rgba('#443f5a', 0.6 * alpha);
   context.beginPath();
   context.arc(cx, cy, ring, 0, Math.PI * 2);
   context.stroke();
@@ -435,7 +435,7 @@ const guardedClipboard: MotifPainter = (context, cx, cy, r, t, alpha) => {
       const cardH = r * 0.1;
       const passed = travel > 0;
       context.lineWidth = 1;
-      context.strokeStyle = rgba(passed ? INK.rim : '#5a5866', (passed ? 0.75 : 0.5) * alpha);
+      context.strokeStyle = rgba(passed ? INK.rim : '#55506c', (passed ? 0.75 : 0.5) * alpha);
       context.strokeRect(cardX - cardW / 2, laneY - cardH / 2, cardW, cardH);
       if (Math.abs(travel) < 0.04) {
         context.fillStyle = rgba(INK.platinum, 0.9 * alpha);
@@ -528,7 +528,7 @@ function drawDust(context: CanvasRenderingContext2D, frame: FieldFrame, count: n
       (star.alpha + star.amplitude * Math.sin(frame.seconds * star.speed + star.phase)) * frame.reveal,
     );
     if (alpha <= 0.03) continue;
-    context.fillStyle = star.violet ? rgba('#bea8e0', alpha * 0.8) : rgba('#e2e0e7', alpha);
+    context.fillStyle = star.violet ? rgba('#c3b5fc', alpha * 0.8) : rgba('#eae9ed', alpha);
     context.beginPath();
     context.arc(x, y, star.radius, 0, Math.PI * 2);
     context.fill();
@@ -540,7 +540,7 @@ function drawArchitecture(context: CanvasRenderingContext2D, frame: FieldFrame, 
   context.lineWidth = 1;
   // Two construction axes, interrupted at the motif, so the field reads as drawn
   // around a subject rather than as graph paper behind it.
-  context.strokeStyle = rgba('#33333a', 0.5 * alpha);
+  context.strokeStyle = rgba('#322e44', 0.5 * alpha);
   context.setLineDash([1, 9]);
   context.beginPath();
   context.moveTo(0, cy);

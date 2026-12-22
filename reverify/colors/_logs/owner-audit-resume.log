@@ -1,0 +1,47 @@
+KNOuX colour audit ΓÇö K:\Knoux Projects\KNOuX Store\Base
+palette: 9 anchors + 98 ramp stops from owner files
+scanned: 1002 files ┬╖ 131 raw hex occurrences
+hex categories (raw literal occurrences): anchor=37 ramp=35 exception=17 brand-mark=41 off-palette=1
+retired var(--cyan) references: 0
+off-palette files:
+  src/lib/universePalette.ts ΓÇö 1├ù (#1c1a24)
+token values:
+  --knoux-1 = #080611
+  --knoux-2 = #0d0a1b
+  --knoux-3 = #100c23
+  --knoux-4 = #201438
+  --knoux-5 = #190e2c
+  --knoux-6 = #281b49
+  --knoux-7 = #8a5cf3
+  --knoux-8 = #ceb3fa
+  --knoux-9 = #e5a63b
+  --bg-0 = #080611
+  --bg-1 = #0d0a1b
+  --bg-2 = #100c23
+  --brand = #8a5cf3
+  --gold = #e5a63b
+  --surface-0 = #080611
+  --surface-1 = #0d0a1b
+  --surface-2 = #100c23
+  --surface-3 = #190e2c
+  --surface-4 = #201438
+  --surface-5 = #281b49
+  --text-1 = #f5f4f7
+  --text-2 = #d6d5dd
+  --text-3 = #b6b4c2
+  --text-4 = #908da1
+  --text = #f5f4f7
+  --text-dim = #d6d5dd
+  --muted = #d6d5dd
+  --dim = #b6b4c2
+  --violet-soft = #ceb3fa
+  --violet = #ceb3fa
+  --violet-dim = #c3b5fc
+  --ok = #ceb3fa
+  --warn = #e5a63b
+  --err = #f87171
+  --signal-red = #f87171
+  --error-main = #f87171
+
+FAIL ΓÇö 1 violation(s):
+  src/lib/universePalette.ts:27: off-palette #1c1a24

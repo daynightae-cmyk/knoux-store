@@ -1,0 +1,5 @@
+
+> knoux-digital-headquarters@0.1.0 audit:colors
+> node scripts/color-tokens.mjs
+
+Color token guard PASS: 486 CSS/TSX files; 56 canonical RGB token declarations; documented semantic HEX exceptions only.

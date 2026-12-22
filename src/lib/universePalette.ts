@@ -17,18 +17,18 @@ export const UNIVERSE_PALETTE = {
   void: '#080611',
   panel: '#080611',
   raised: '#0d0a1b',
-  text: '#f4f0ff',
-  platinum: '#f4f0ff',
-  silver: '#ceb3fa',
-  muted: '#ceb3fa',
+  text: '#f5f4f7',
+  platinum: '#f5f4f7',
+  silver: '#d6d5dd',
+  muted: '#d6d5dd',
   /** Matches `--dim`; the design-token test keeps this Canvas mirror aligned. */
-  dim: '#9685bc',
+  dim: '#b6b4c2',
   graphite: '#0d0a1b',
   line: '#1c1a24',
-  connector: '#9685bc',
+  connector: '#b6b4c2',
   violet: '#ceb3fa',
   violetSoft: '#ceb3fa',
-  violetDeep: '#9685bc',
+  violetDeep: '#c3b5fc',
 } as const;
 
 export type UniverseNodePalette = keyof typeof UNIVERSE_PALETTE;
@@ -86,7 +86,7 @@ export const UNIVERSE_NODE_INK: Record<'core' | 'product' | 'capability', NodeIn
 /** Dotted particles, matching the hero's neutral field. Violet is the minority. */
 export const UNIVERSE_DUST = {
   neutral: 'rgba(226,224,231,',
-  violet: 'rgba(167,139,250,',
+  violet: 'rgba(165,139,248,',
   /** Share of dust carrying the violet signal. Matches the hero's field. */
   violetShare: 0.05,
 } as const;

@@ -41,7 +41,7 @@
     { "id": "services", "label": "Services", "type": "component", "description": "Array of service objects with title, description, icon", "defaultValue": "[]" },
     { "id": "case_studies", "label": "Case Studies", "type": "component", "description": "Project case study data with metrics, images, links", "defaultValue": "[]" },
     { "id": "team_members", "label": "Team Members", "type": "component", "description": "Team member profiles with photos, roles, bios", "defaultValue": "[]" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" },
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" },
     { "id": "font_pairing", "label": "Font Pairing", "type": "config", "description": "Heading and body font families", "defaultValue": "{ heading: 'Inter', body: 'Inter' }" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },

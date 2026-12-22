@@ -1,0 +1,6 @@
+
+> knoux-digital-headquarters@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+Γ£ô Types generated successfully

@@ -44,7 +44,7 @@
     { "id": "clients", "label": "Client Logos", "type": "image[]", "description": "Client logo files for marquee", "defaultValue": "[]" },
     { "id": "process_steps", "label": "Process Steps", "type": "component", "description": "Step-by-step process with illustrations", "defaultValue": "[]" },
     { "id": "contact_info", "label": "Contact Info", "type": "config", "description": "Email, phone, address, social links", "defaultValue": "{}" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" },
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" },
     { "id": "font_pairing", "label": "Font Pairing", "type": "config", "description": "Heading and body font families", "defaultValue": "{ heading: 'Inter', body: 'Inter' }" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },

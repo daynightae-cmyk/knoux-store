@@ -49,7 +49,7 @@
     { "id": "tax_rates", "label": "Tax Rates", "type": "config", "description": "Tax configuration by region", "defaultValue": "[]" },
     { "id": "stripe_config", "label": "Stripe Config", "type": "config", "description": "Publishable key, webhook secret, currency", "defaultValue": "{}" },
     { "id": "currency", "label": "Currency", "type": "config", "description": "ISO 4217 currency code", "defaultValue": "USD" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" }
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },
   "integritySha256": "package_integrity_hash_b8c9d0e1f2a3...",

@@ -293,7 +293,7 @@
   isolation:isolate;
   background:
     radial-gradient(ellipse 62% 46% at 82% -8%,color-mix(in srgb, var(--brand) 55%, transparent),transparent 62%),
-    radial-gradient(ellipse 50% 40% at 4% 2%,color-mix(in srgb, var(--cyan) 22%, transparent),transparent 66%),
+    radial-gradient(ellipse 50% 40% at 4% 2%,color-mix(in srgb, var(--violet-soft) 22%, transparent),transparent 66%),
     radial-gradient(ellipse 70% 50% at 50% 120%,color-mix(in srgb, var(--brand) 42%, transparent),transparent 64%),
     linear-gradient(180deg,var(--bg-0),var(--bg-0) 60%,var(--bg-0));
   color:var(--text-1);
@@ -337,7 +337,7 @@
   border-radius:16px;
   background:
     radial-gradient(ellipse 60% 130% at 88% 0%,color-mix(in srgb, var(--brand) 45%, transparent),transparent 60%),
-    radial-gradient(ellipse 44% 100% at 8% 100%,color-mix(in srgb, var(--cyan) 18%, transparent),transparent 64%),
+    radial-gradient(ellipse 44% 100% at 8% 100%,color-mix(in srgb, var(--violet-soft) 18%, transparent),transparent 64%),
     linear-gradient(150deg,color-mix(in srgb, var(--bg-2) 90%, transparent),color-mix(in srgb, var(--bg-0) 96%, transparent));
   box-shadow:0 0 46px color-mix(in srgb, var(--brand) 28%, transparent),0 22px 56px color-mix(in srgb, var(--bg-0) 60%, transparent),0 0 0 1px color-mix(in srgb, var(--text-2) 8%, transparent) inset;
 }
