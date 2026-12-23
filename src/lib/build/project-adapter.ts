@@ -45,8 +45,12 @@ import {
  * `src/app/api/build` all exist in this project — so skipping it everywhere
  * would silently drop real modules from the topology.
  */
-const ROOT_ONLY_SKIP = new Set(['node_modules', 'build', 'dist', 'out', 'coverage']);
-const ANY_DEPTH_SKIP = new Set(['.git', '.next', '.vercel', '.traycer', '.turbo', '.cache']);
+const ROOT_ONLY_SKIP = new Set(['build', 'dist', 'out', 'coverage']);
+// `node_modules` is skipped at every depth: an installed dependency tree is
+// never source of this checkout, wherever a nested package or legacy clone
+// keeps one. A nested checkout (a directory carrying its own `.git`) is a
+// separate project and is skipped in `walk` for the same reason.
+const ANY_DEPTH_SKIP = new Set(['node_modules', '.git', '.next', '.vercel', '.traycer', '.turbo', '.cache']);
 
 const MAX_FILE_BYTES = 512 * 1024;
 const MAX_FILES = 4000;
@@ -167,8 +171,14 @@ function walk(dir: string, root: string, out: string[], depth = 0): Promise<void
   if (depth > 8 || out.length >= MAX_FILES) return Promise.resolve();
   return fs
     .readdir(dir, { withFileTypes: true })
-    .then((entries) =>
-      Promise.all(
+    .then(async (entries) => {
+      // A directory that carries its own `.git` is a nested checkout — a
+      // separate project that happens to live inside this tree. Walking it
+      // would report another repository's files as this workspace's source
+      // (and could fill MAX_FILES with an ignored clone, starving the real
+      // tree). The root is the workspace itself, so only depth > 0 is skipped.
+      if (depth > 0 && entries.some((entry) => entry.name === '.git')) return;
+      await Promise.all(
         entries.map(async (entry) => {
           if (entry.name.startsWith('.') && entry.name !== '.env.example' && entry.name !== '.gitignore') return;
           const full = path.join(dir, entry.name);
@@ -180,8 +190,8 @@ function walk(dir: string, root: string, out: string[], depth = 0): Promise<void
           }
           if (entry.isFile()) out.push(path.relative(root, full).split(path.sep).join('/'));
         }),
-      ).then(() => undefined),
-    )
+      );
+    })
     .catch(() => undefined);
 }
 
@@ -552,17 +562,21 @@ export class FsProjectAdapter implements ProjectAdapter {
       });
     }
 
-    // Real import edges, read from the actual module sources.
+    // Real import edges, read from the actual module sources. The reads are
+    // independent, so they run with the same bounded worker pool as the
+    // measurement pass instead of one awaited file at a time; `mapWithLimit`
+    // preserves file order, so the edge list is identical to the serial walk.
     const aliasRoot = path.join(this.root, 'src');
-    for (const file of files) {
-      if (file.language !== 'typescript' && file.language !== 'javascript') continue;
-      if (file.bytes > MAX_FILE_BYTES) continue;
+    const importEdges = await mapWithLimit(files, MEASURE_CONCURRENCY, async (file) => {
+      if (file.language !== 'typescript' && file.language !== 'javascript') return [];
+      if (file.bytes > MAX_FILE_BYTES) return [];
       let text = '';
       try {
         text = await fs.readFile(path.join(this.root, file.path), 'utf8');
       } catch {
-        continue;
+        return [];
       }
+      const found: ProjectGraphEdge[] = [];
       const from = `mod:${file.path}`;
       for (const match of text.matchAll(/from\s+'(\.[^']+)'/g)) {
         const target = path
@@ -572,12 +586,14 @@ export class FsProjectAdapter implements ProjectAdapter {
         const resolved = [target, `${target}.ts`, `${target}.tsx`, `${target}/index.ts`, `${target}/index.tsx`]
           .find((candidate) => candidate.startsWith('src/'));
         if (!resolved) continue;
-        edges.push({
+        found.push({
           from, to: `mod:${resolved}`, kind: 'imports',
           evidence: `${file.path} imports "${match[1]}"`,
         });
       }
-    }
+      return found;
+    });
+    for (const found of importEdges) edges.push(...found);
 
     // Auth topology reports implementation presence only; runtime provider health is resolved by the auth capability probe.
     const hasAuth = relative.some((file) => file.startsWith('src/lib/auth/'));

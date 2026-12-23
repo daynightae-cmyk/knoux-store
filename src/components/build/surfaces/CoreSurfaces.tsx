@@ -11,6 +11,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { OPERATOR_REQUIRED, useBuildSession } from '../workspace/BuildSession';
 import { Blocked, Empty, KV, Pane, Section, StatusBadge } from '../workspace/Primitives';
 import { VERIFICATION_CHECKS, measurableScore } from '@/lib/build/verification';
 import type { Diagnostic, VerificationCheck } from '@/lib/build/types';
@@ -186,13 +187,19 @@ type VerifyResponse = {
 };
 
 export function TestSurface() {
-  const { dispatch } = useBuildWorkspace();
-  const [runner, setRunner] = useState<VerifyResponse | null>(null);
+  const { state, dispatch } = useBuildWorkspace();
+  const session = useBuildSession();
+  const [runnerState, setRunner] = useState<VerifyResponse | null>(null);
   const [running, setRunning] = useState<string | null>(null);
   const [result, setResult] = useState<{ task: string; snapshot: { checks: VerificationCheck[]; capturedAt: string; headSha: string | null }; diagnostics: Diagnostic[] } | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
 
+  /* The runner is operator-only and can be disabled on the deployment. Both
+     facts are known before any request, so the suppressed state is derived
+     instead of set from an effect that would otherwise trigger a 403. */
+  const verificationBlocked = !session.operator || state.verificationRunner?.enabled === false;
   useEffect(() => {
+    if (verificationBlocked) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -205,10 +212,19 @@ export function TestSurface() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [verificationBlocked]);
+  const runner = verificationBlocked ? null : runnerState;
 
   const run = useCallback(
     async (task: string) => {
+      if (!session.operator) {
+        setFailure(OPERATOR_REQUIRED.ar);
+        return;
+      }
+      if (state.verificationRunner && state.verificationRunner.enabled === false) {
+        setFailure(state.verificationRunner.reason);
+        return;
+      }
       setRunning(task);
       setFailure(null);
       try {
@@ -235,7 +251,7 @@ export function TestSurface() {
         setRunning(null);
       }
     },
-    [dispatch],
+    [dispatch, session.operator, state.verificationRunner],
   );
 
   const checks = result?.snapshot.checks ?? [];
@@ -258,7 +274,7 @@ export function TestSurface() {
         <Blocked
           title="VERIFICATION RUNNER DISABLED"
           body="This deployment refuses to execute package scripts. Only four allowlisted tasks can ever run, and the argument vector is assembled inside the server adapter rather than by the request."
-          requirement={runner?.status.evidence}
+          requirement={!session.operator ? OPERATOR_REQUIRED.ar : state.verificationRunner?.enabled === false ? state.verificationRunner.reason : runner?.status.evidence}
         >
           <div className="bo-actions">
             {(runner?.allowedTasks ?? ['lint', 'typecheck', 'test', 'build']).map((task) => (

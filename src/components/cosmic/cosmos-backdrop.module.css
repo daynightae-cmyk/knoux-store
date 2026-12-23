@@ -1,0 +1,128 @@
+/* CosmosBackdrop — shared cosmic canvas.
+   Only --knoux-1..9 (or color-mix/transparent over them). No hex, no rgb(). */
+
+.cosmos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(120% 88% at 50% 112%, color-mix(in srgb, var(--knoux-4) 86%, var(--knoux-7)) 0%, transparent 58%),
+    radial-gradient(76% 62% at 50% 22%, color-mix(in srgb, var(--knoux-5) 78%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, var(--knoux-1) 0%, var(--knoux-2) 50%, var(--knoux-3) 100%);
+}
+
+.cosmos > span {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nebula {
+  background:
+    radial-gradient(34% 32% at 16% 20%, color-mix(in srgb, var(--knoux-7) 38%, transparent) 0%, transparent 70%),
+    radial-gradient(30% 36% at 86% 74%, color-mix(in srgb, var(--knoux-9) 20%, transparent) 0%, transparent 72%),
+    radial-gradient(28% 26% at 74% 14%, color-mix(in srgb, var(--knoux-6) 62%, transparent) 0%, transparent 72%),
+    radial-gradient(36% 30% at 24% 82%, color-mix(in srgb, var(--knoux-7) 22%, transparent) 0%, transparent 74%);
+  animation: cosmos-breathe 14s ease-in-out infinite alternate;
+  will-change: opacity, transform;
+}
+
+.aurora {
+  background:
+    linear-gradient(104deg, transparent 28%, color-mix(in srgb, var(--knoux-7) 24%, transparent) 44%, transparent 60%),
+    linear-gradient(78deg, transparent 54%, color-mix(in srgb, var(--knoux-9) 14%, transparent) 70%, transparent 84%);
+  opacity: 0.75;
+  animation: cosmos-drift 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.starsFar {
+  background-image:
+    radial-gradient(1px 1px at 6% 14%, color-mix(in srgb, var(--knoux-8) 75%, transparent) 50%, transparent 52%),
+    radial-gradient(1px 1px at 18% 48%, color-mix(in srgb, var(--knoux-8) 60%, transparent) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 31% 24%, color-mix(in srgb, var(--knoux-8) 70%, transparent) 50%, transparent 52%),
+    radial-gradient(1px 1px at 44% 70%, color-mix(in srgb, var(--knoux-8) 55%, transparent) 50%, transparent 52%),
+    radial-gradient(1.1px 1.1px at 57% 38%, color-mix(in srgb, var(--knoux-9) 62%, transparent) 50%, transparent 52%),
+    radial-gradient(1px 1px at 68% 82%, color-mix(in srgb, var(--knoux-8) 60%, transparent) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 79% 18%, color-mix(in srgb, var(--knoux-8) 72%, transparent) 50%, transparent 52%),
+    radial-gradient(1px 1px at 92% 58%, color-mix(in srgb, var(--knoux-8) 58%, transparent) 50%, transparent 52%),
+    radial-gradient(1px 1px at 12% 86%, color-mix(in srgb, var(--knoux-9) 48%, transparent) 50%, transparent 52%),
+    radial-gradient(1px 1px at 86% 38%, color-mix(in srgb, var(--knoux-8) 48%, transparent) 50%, transparent 52%);
+  background-size: 240px 196px;
+  background-position: 12px 18px;
+  opacity: 0.62;
+  animation: cosmos-twinkle 5.6s ease-in-out infinite alternate;
+}
+
+.starsNear {
+  background-image:
+    radial-gradient(1.7px 1.7px at 14% 22%, var(--knoux-8) 50%, transparent 54%),
+    radial-gradient(1.4px 1.4px at 28% 64%, color-mix(in srgb, var(--knoux-8) 86%, transparent) 50%, transparent 54%),
+    radial-gradient(1.9px 1.9px at 41% 34%, color-mix(in srgb, var(--knoux-9) 82%, transparent) 50%, transparent 54%),
+    radial-gradient(1.3px 1.3px at 55% 78%, color-mix(in srgb, var(--knoux-8) 82%, transparent) 50%, transparent 54%),
+    radial-gradient(1.6px 1.6px at 69% 44%, var(--knoux-8) 50%, transparent 54%),
+    radial-gradient(1.4px 1.4px at 82% 16%, color-mix(in srgb, var(--knoux-8) 78%, transparent) 50%, transparent 54%),
+    radial-gradient(1.8px 1.8px at 94% 72%, color-mix(in srgb, var(--knoux-9) 76%, transparent) 50%, transparent 54%);
+  background-size: 340px 268px;
+  background-position: 38px 26px;
+  opacity: 0.78;
+  animation: cosmos-twinkle 4.2s ease-in-out infinite alternate-reverse;
+}
+
+.horizon {
+  inset: auto 0 0 0;
+  block-size: 46%;
+  background:
+    radial-gradient(62% 78% at 50% 100%, color-mix(in srgb, var(--knoux-9) 26%, transparent) 0%, transparent 68%),
+    radial-gradient(86% 96% at 50% 108%, color-mix(in srgb, var(--knoux-7) 30%, transparent) 0%, transparent 72%);
+}
+
+.embers {
+  inset: auto 0 -4% 0;
+  block-size: 34%;
+  background-image:
+    radial-gradient(2px 2px at 12% 74%, var(--knoux-9) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 27% 58%, color-mix(in srgb, var(--knoux-9) 82%, transparent) 50%, transparent 52%),
+    radial-gradient(2.2px 2.2px at 43% 84%, var(--knoux-9) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 61% 66%, color-mix(in srgb, var(--knoux-9) 76%, transparent) 50%, transparent 52%),
+    radial-gradient(2px 2px at 76% 80%, var(--knoux-9) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 89% 62%, color-mix(in srgb, var(--knoux-9) 82%, transparent) 50%, transparent 52%);
+  opacity: 0.66;
+  animation: cosmos-embers 6.4s ease-in-out infinite alternate;
+}
+
+.vignette {
+  background:
+    radial-gradient(124% 104% at 50% 46%, transparent 52%, color-mix(in srgb, var(--knoux-1) 76%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--knoux-1) 42%, transparent) 0%, transparent 18%, transparent 84%, color-mix(in srgb, var(--knoux-1) 36%, transparent) 100%);
+}
+
+@keyframes cosmos-breathe {
+  from { opacity: 0.78; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.035); }
+}
+
+@keyframes cosmos-drift {
+  from { opacity: 0.55; transform: translateX(-1.5%); }
+  to { opacity: 0.85; transform: translateX(1.5%); }
+}
+
+@keyframes cosmos-twinkle {
+  from { opacity: 0.4; }
+  to { opacity: 0.86; }
+}
+
+@keyframes cosmos-embers {
+  from { opacity: 0.42; transform: translateY(5px); }
+  to { opacity: 0.78; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmos,
+  .cosmos * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

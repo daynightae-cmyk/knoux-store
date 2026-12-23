@@ -126,6 +126,8 @@ export type BuildWorkspaceState = {
   };
   git: GitSnapshot | null;
   environment: { signals: EnvironmentSignal[]; fetchedAt: string | null };
+  /** Runner configuration reported by `/api/build/environment`, or null until read. */
+  verificationRunner: { enabled: boolean; allowedTasks: string[]; reason: string } | null;
   database: DatabaseStatus | null;
   diagnostics: Diagnostic[];
   verification: VerificationSnapshot | null;
@@ -246,6 +248,7 @@ export const initialBuildState: BuildWorkspaceState = {
   permissions: { pending: null, decisions: [] },
   git: null,
   environment: { signals: [], fetchedAt: null },
+  verificationRunner: null,
   database: null,
   diagnostics: [],
   verification: null,
@@ -318,6 +321,7 @@ export type BuildAction =
   | { type: 'ai/agent/select'; agentId: string; agentName: string; version: string }
   | { type: 'ai/agent/clear' }
   | { type: 'marketplace/connector/tool/remove'; toolId: string }
+  | { type: 'verification-runner/resolved'; runner: BuildWorkspaceState['verificationRunner'] }
   | { type: 'reset' };
 
 /**
@@ -394,6 +398,8 @@ export function buildReducer(state: BuildWorkspaceState, action: BuildAction): B
       return adoptInitialCheckout({ ...state, git: action.git, project: state.project ? { ...state.project, currentBranch: action.git.branch, headSha: action.git.headSha } : state.project });
     case 'environment/resolved':
       return { ...state, environment: { signals: action.signals, fetchedAt: action.fetchedAt } };
+    case 'verification-runner/resolved':
+      return { ...state, verificationRunner: action.runner };
     case 'database/resolved':
       return { ...state, database: action.database };
     case 'providers/resolved':

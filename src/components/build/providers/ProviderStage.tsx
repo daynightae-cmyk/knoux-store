@@ -28,6 +28,7 @@ import {
   type StageView,
 } from './provider-stage-types';
 import { cueAtmosphere } from '../dev/living-atmosphere';
+import { useBuildSession } from '../workspace/BuildSession';
 import s from './provider-stage.module.css';
 
 /**
@@ -66,8 +67,13 @@ export function ProviderStage({
   featuredIds: readonly string[];
   initialDefinitions?: readonly ProviderDefinition[];
 }>) {
-  const [snapshot, setSnapshot] = useState<ProviderWorkspaceSnapshot | null>(null);
-  const [message, setMessage] = useState('');
+  const session = useBuildSession();
+  const [snapshotState, setSnapshot] = useState<ProviderWorkspaceSnapshot | null>(null);
+  const [messageState, setMessage] = useState('');
+  /* Anonymous visitors have no provider-os session; the account layer is
+     derived as empty until the server-proven session is authenticated. */
+  const snapshot = session.authenticated ? snapshotState : null;
+  const message = session.authenticated ? messageState : '';
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<StageView>('stage');
   const [selectedId, setSelectedId] = useState('');
@@ -103,6 +109,7 @@ export function ProviderStage({
   const profile = selected ? activeProfileOf(selected.id) : undefined;
 
   const load = useCallback(async (signal?: AbortSignal) => {
+    if (!session.authenticated) return;
     try {
       const response = await fetch('/api/build/provider-os', { cache: 'no-store', signal });
       const result = await response.json();
@@ -112,9 +119,13 @@ export function ProviderStage({
       if ((error as Error)?.name !== 'AbortError')
         setMessage('Cannot reach provider persistence. No connection is claimed.');
     }
-  }, []);
+  }, [session.authenticated]);
 
   useEffect(() => {
+    /* Anonymous visitors have no provider-os session, and the guard answers
+       401. The definitions already came from the server; the account layer
+       waits for sign-in instead of firing a request that cannot succeed. */
+    if (!session.authenticated) return;
     const controller = new AbortController();
     async function initialize() {
       try {
@@ -129,11 +140,15 @@ export function ProviderStage({
     }
     void initialize();
     return () => controller.abort();
-  }, []);
+  }, [session.authenticated]);
 
   const command = useCallback(
     async (input: Record<string, unknown>): Promise<boolean> => {
       if (inFlight.current) return false;
+      if (!session.authenticated) {
+        setMessage('تسجيل الدخول مطلوب لإدارة المزوّدين والمفاتيح.');
+        return false;
+      }
       inFlight.current = true;
       setBusy(true);
       const before = profile;
@@ -165,7 +180,7 @@ export function ProviderStage({
         setBusy(false);
       }
     },
-    [profile],
+    [profile, session.authenticated],
   );
 
   const syncModels = useCallback(async (providerId: string) => {
@@ -220,9 +235,12 @@ export function ProviderStage({
   const notices = (
     <>
       {message ? <p className={s.message} role="status">{message}</p> : null}
-      {snapshot?.persistence === 'AUTH_REQUIRED' ? (
+      {!session.authenticated || snapshot?.persistence === 'AUTH_REQUIRED' ? (
         <p className={s.authNotice} role="status">
-          {snapshot.blocker ?? 'Sign in to manage your provider profiles.'} <a href="/login?next=%2Fbuild%2Fproviders">Sign in</a>
+          {session.authenticated
+            ? snapshot?.blocker ?? 'سجّل الدخول لإدارة ملفات المزوّدين.'
+            : 'إدارة الحساب والمفاتيح تتطلب تسجيل الدخول. سجّل الدخول لعرض المزوّدين المهيّئين وربط المفاتيح.'}{' '}
+          <a href="/login?next=%2Fbuild%2Fproviders">تسجيل الدخول</a>
         </p>
       ) : null}
     </>

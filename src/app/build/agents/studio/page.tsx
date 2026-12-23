@@ -6,8 +6,8 @@ import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog } from '@/lib/market-agents/catalog';
 
 export const metadata: Metadata = {
-  title: 'KNOUX Agents — agent studio',
-  description: 'The orchestration overview: registered agents, executable DAG workflows, approval gates and handoff contracts.',
+  title: 'استوديو وكلاء KNOuX',
+  description: 'نظرة على الوكلاء والمسارات وسياسات الموافقة ومسارات المزوّدين المسجلة في السجل المحلي.',
 };
 
 export default function AgentStudioPage() {
@@ -15,95 +15,81 @@ export default function AgentStudioPage() {
   const handoffs = catalog.agents.reduce((total, agent) => total + agent.handoffContracts.length, 0);
   const nodes = catalog.workflows.reduce((total, workflow) => total + workflow.nodeCount, 0);
   const tools = new Set(catalog.agents.flatMap((agent) => agent.toolAllowlist.map((tool) => tool.toolId))).size;
+  const localRuntime = catalog.agents.some((agent) => agent.providerRequirements?.localRuntimeOk);
 
   return (
-    <div className={styles.route}>
+    <div className={`${styles.route} ${styles.studioFit}`}>
       <SectionMasthead area="agents" active="studio" />
 
       <section className={styles.sectionHead}>
         <div>
-          <h1><MgIcon name="network" size={18} /> Agent Studio</h1>
-          <p>Discover. Configure. Collaborate. Automate. The studio reads the registry&apos;s real graphs and policies; execution itself needs an orchestration runtime this deployment does not connect.</p>
+          <h1><MgIcon name="network" size={18} /> استوديو الوكلاء</h1>
+          <p>قراءة واعية للسجل الحقيقي للوكيل والسياسات والمخططات. التأليف والتنفيذ غير متصلين هنا؛ لا يُفترض أن المحرر جاهز.</p>
         </div>
-        <Link href="/build/agents">Directory <MgIcon name="arrow" size={12} /></Link>
+        <Link href="/build/agents">العودة إلى الدليل <MgIcon name="arrow" size={12} /></Link>
       </section>
 
-      <div className={styles.statRow}>
-        <div className={styles.statCard}><i><MgIcon name="bot" size={17} /></i><span><b>{catalog.agents.length}</b><span>Registered agents</span></span></div>
-        <div className={styles.statCard}><i><MgIcon name="workflow" size={17} /></i><span><b>{catalog.workflows.length}</b><span>DAG workflows</span></span></div>
-        <div className={styles.statCard}><i><MgIcon name="branch" size={17} /></i><span><b>{nodes}</b><span>Workflow nodes</span></span></div>
-        <div className={styles.statCard}><i><MgIcon name="key" size={17} /></i><span><b>{gates}</b><span>Approval gates</span></span></div>
+      <div className={styles.studioStats} aria-label="إحصاءات الاستوديو">
+        <div className={styles.statCard}><i><MgIcon name="bot" size={17} /></i><span><b>{catalog.agents.length}</b><span>وكيلًا مسجّلًا</span></span></div>
+        <div className={styles.statCard}><i><MgIcon name="workflow" size={17} /></i><span><b>{catalog.workflows.length}</b><span>DAG مسجّلًا</span></span></div>
+        <div className={styles.statCard}><i><MgIcon name="branch" size={17} /></i><span><b>{nodes}</b><span>عقدة workflow</span></span></div>
+        <div className={styles.statCard}><i><MgIcon name="key" size={17} /></i><span><b>{gates}</b><span>بوابة موافقة</span></span></div>
       </div>
 
-      <div className={styles.columns}>
-        <div style={{ display: 'grid', gap: 'clamp(12px, 1.4vw, 18px)' }}>
+      <div className={styles.studioColumns}>
+        <div className={styles.studioMain}>
           <section className={styles.panel}>
-            <div className={styles.panelHead}><MgIcon name="workflow" size={16} /><h3>Workflows</h3><small>{catalog.workflows.length}</small></div>
+            <div className={styles.panelHead}><MgIcon name="workflow" size={16} /><h2>سير العمل المسجل ({catalog.workflows.length})</h2></div>
             <div className={styles.slotTable}>
-              {catalog.workflows.map((workflow) => (
+              {catalog.workflows.slice(0, 4).map((workflow) => (
                 <div key={workflow.slug} className={styles.slotRow}>
                   <strong>{workflow.name}</strong>
                   <span>{workflow.description}</span>
-                  <em>{workflow.nodeCount} nodes</em>
+                  <em><bdi dir="ltr">{workflow.nodeCount} عقدة</bdi></em>
                 </div>
               ))}
             </div>
             <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/agents/workflows">
-              <MgIcon name="branch" size={13} /> Open workflow graphs
+              <MgIcon name="branch" size={13} /> افتح مخططات سير العمل
             </Link>
           </section>
 
           <section className={styles.panel}>
-            <div className={styles.panelHead}><MgIcon name="shield" size={16} /><h3>Policies declared by the registry</h3></div>
+            <div className={styles.panelHead}><MgIcon name="shield" size={16} /><h2>السياسات المعلنة والمزوّد</h2></div>
             <dl className={styles.specList}>
-              <div><dt>Approval gates</dt><dd>{gates} agents require an approver before they execute</dd></div>
-              <div><dt>Handoff contracts</dt><dd>{handoffs} typed handoffs between agents</dd></div>
-              <div><dt>Tool allowlist</dt><dd>{tools} distinct tools declared across the roster</dd></div>
-              <div><dt>Budgets</dt><dd>{catalog.agents.filter((agent) => agent.budgetPolicy?.maxCostUsdPerRun).length} agents declare a per-run cost ceiling</dd></div>
+              <div><dt>بوابات الموافقة</dt><dd><bdi dir="ltr">{gates}</bdi> وكيل يحتاج موافقة قبل التنفيذ</dd></div>
+              <div><dt>التسليمات</dt><dd><bdi dir="ltr">{handoffs}</bdi> عقد تسليم موقّت بين الوكلاء</dd></div>
+              <div><dt>الأدوات المسموحة</dt><dd><bdi dir="ltr">{tools}</bdi> معرف أدوات فريد</dd></div>
+              <div><dt>Runtime محلي</dt><dd>{localRuntime ? 'مقبول لوكيل واحد على الأقل' : 'غير مقبول لسجل الوكلاء الحالي'}</dd></div>
             </dl>
           </section>
         </div>
 
-        <aside style={{ display: 'grid', gap: 'clamp(12px, 1.4vw, 18px)' }}>
+        <aside className={styles.studioAside}>
           <section className={styles.panel}>
-            <div className={styles.panelHead}><MgIcon name="settings" size={16} /><h3>Agent studio</h3></div>
-            <ol className={styles.steps}>
-              <li>Choose a registered agent — its mission and capabilities are already declared.</li>
-              <li>Read the provider requirement: categories, capabilities and context window.</li>
-              <li>Review the approval policy and the tool allowlist before any run.</li>
-              <li>Test &amp; deploy requires the orchestration runtime; it is not connected here.</li>
-            </ol>
-            <button type="button" className={`${styles.button} ${styles.smallButton}`} disabled title="No orchestration runtime is connected, so agent creation cannot run.">
-              <MgIcon name="bot" size={13} /> Create agent
+            <div className={styles.panelHead}><MgIcon name="settings" size={16} /><h2>تأليف الوكيل</h2></div>
+            <button type="button" className={`${styles.button} ${styles.smallButton}`} disabled title="المحرر غير متصل: محرك التأليف غير متصل">
+              <MgIcon name="bot" size={13} /> إنشاء وكيل
             </button>
+            <p className={styles.note}><strong>السبب:</strong> المحرر غير متصل. التشغيل يتطلب runtime/جلسة مشغّل غير متصلة.</p>
+            <ol className={styles.steps}>
+              <li>اختر وكيلًا مسجّلًا واقرأ مهمته وقدراته من السجل.</li>
+              <li>راجع متطلبات المزوّد والسياق والأدوات المسموحة.</li>
+              <li>راجع موافقات العقد قبل أي تشغيل حيّ.</li>
+            </ol>
           </section>
 
           <section className={styles.panel}>
-            <div className={styles.panelHead}><MgIcon name="plug" size={16} /><h3>Provider surface</h3></div>
+            <div className={styles.panelHead}><MgIcon name="plug" size={16} /><h2>ما المطلوب لتفعيل التأليف؟</h2></div>
             <dl className={styles.specList}>
-              <div><dt>Categories</dt><dd>{[...new Set(catalog.agents.flatMap((agent) => agent.providerRequirements?.categories ?? []))].join(' · ') || 'None declared'}</dd></div>
-              <div><dt>Capabilities</dt><dd>{[...new Set(catalog.agents.flatMap((agent) => agent.providerRequirements?.capabilities ?? []))].join(' · ') || 'None declared'}</dd></div>
-              <div><dt>Local runtime</dt><dd>{catalog.agents.some((agent) => agent.providerRequirements?.localRuntimeOk) ? 'Accepted by at least one agent' : 'Not accepted by the roster'}</dd></div>
+              <div><dt>محرك التأليف</dt><dd>غير متصل</dd></div>
+              <div><dt>الجلسة المشغّلة</dt><dd>غير متصلة</dd></div>
+              <div><dt>المزوّدون</dt><dd>غير مطلوبين للتسجيل؛ مطلوبون للتشغيل</dd></div>
             </dl>
-            <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/providers"><MgIcon name="cable" size={13} /> Open Providers</Link>
-          </section>
-
-          <section className={styles.panel}>
-            <div className={styles.panelHead}><MgIcon name="history" size={16} /><h3>Recent activity</h3></div>
-            <div className={styles.empty} style={{ padding: '20px 14px' }}>
-              <MgIcon name="history" size={22} />
-              <strong>No runs recorded</strong>
-              <p>Run history is written by the execution engine. Nothing has executed in this deployment, so the list is genuinely empty.</p>
-            </div>
+            <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/providers"><MgIcon name="cable" size={13} /> افتح المزوّدين</Link>
           </section>
         </aside>
       </div>
-
-      <section className={styles.promo} style={{ minHeight: 118 }}>
-        <strong>Unlock the full roster</strong>
-        <p>{catalog.workflows.length} executable DAGs are registered, from idea-to-product to full production delivery with security and test gates.</p>
-        <Link className={`${styles.button} ${styles.smallButton}`} href="/build/agents/workflows">Explore agent teams <MgIcon name="arrow" size={12} /></Link>
-      </section>
     </div>
   );
 }

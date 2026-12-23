@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { useBuildSession } from '../workspace/BuildSession';
 import type { AgentsSnapshot } from './views/AgentsView';
 import type { UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
@@ -49,6 +50,7 @@ const INITIAL: UniverseState = { snapshot: null, models: [], providerOs: null, l
  * loaded, so each one is settled separately.
  */
 export function useUniverseCatalogue(reloadKey: number): UniverseState {
+  const session = useBuildSession();
   const [state, setState] = useState<UniverseState>(INITIAL);
 
   useEffect(() => {
@@ -72,7 +74,11 @@ export function useUniverseCatalogue(reloadKey: number): UniverseState {
 
       const [modelsResult, osResult] = await Promise.allSettled([
         fetch('/api/build/ai/models', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null)),
-        fetch('/api/build/provider-os', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null)),
+        /* Provider OS is an account surface: for an anonymous reader the guard
+           answers 401. The catalogue stays complete without it. */
+        session.authenticated
+          ? fetch('/api/build/provider-os', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null))
+          : Promise.resolve(null),
       ]);
       if (cancelled) return;
       const catalogueModels = modelsResult.status === 'fulfilled' && Array.isArray(modelsResult.value?.providers)
@@ -88,7 +94,7 @@ export function useUniverseCatalogue(reloadKey: number): UniverseState {
 
     void readCatalogue();
     return () => { cancelled = true; };
-  }, [reloadKey]);
+  }, [reloadKey, session.authenticated]);
 
   return state;
 }

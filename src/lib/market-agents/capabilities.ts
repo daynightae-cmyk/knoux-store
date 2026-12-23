@@ -1,0 +1,202 @@
+/**
+ * Arabic display labels for the capability keys recorded in the agent registry.
+ *
+ * The registry keeps capabilities as English snake_case identifiers (160 unique
+ * keys across the 20 agent records, 163 recorded occurrences). The UI never
+ * renders those keys verbatim: cards, profiles and workflow views read the
+ * label from here. An unknown future key falls back to the identifier with
+ * underscores turned into spaces — never snake_case, never an invented Arabic
+ * claim about a capability that is not in the record.
+ */
+export const CAPABILITY_LABELS: Readonly<Record<string, string>> = {
+  acceptance_criteria_writing: 'كتابة معايير القبول',
+  access_control_review: 'مراجعة ضبط الوصول',
+  accessibility_audit: 'تدقيق الإتاحة',
+  accessibility_implementation: 'تطبيق الإتاحة',
+  accessibility_visual_check: 'فحص الإتاحة البصري',
+  accessibility_writing: 'كتابة الإتاحة',
+  animation_creation: 'إنشاء الحركة',
+  animation_design: 'تصميم الحركة',
+  api_design: 'تصميم الواجهات',
+  approval_gate_enforcement: 'إنفاذ بوابة الموافقة',
+  architecture_alignment_check: 'فحص مواءمة المعمارية',
+  asset_optimization: 'تحسين الأصول',
+  asset_review: 'مراجعة الأصول',
+  audience_segmentation: 'تقسيم الجمهور',
+  authentication_authorization: 'المصادقة والتفويض',
+  baseline_management: 'إدارة خط الأساس',
+  behavioral_analysis: 'تحليل السلوك',
+  brand_asset_management: 'إدارة أصول العلامة',
+  brand_audit: 'تدقيق العلامة',
+  brand_guideline_creation: 'إرشادات العلامة',
+  brand_strategy: 'استراتيجية العلامة',
+  camera_design: 'تصميم الكاميرا',
+  choreography: 'إخراج الحركة',
+  ci_integration: 'تكامل مستمر',
+  citation_management: 'إدارة الاستشهادات',
+  code_review_response: 'الرد على مراجعة الكود',
+  comparative_analysis: 'تحليل مقارن',
+  competitive_positioning: 'التموضع التنافسي',
+  completion_certification: 'شهادة الإكمال',
+  compliance_check: 'فحص الامتثال',
+  component_integration: 'تكامل المكونات',
+  component_library_design: 'تصميم مكتبة المكونات',
+  component_state_specification: 'مواصفات حالة المكونات',
+  composition_design: 'تصميم التكوين',
+  conflict_resolution: 'حل التعارضات',
+  consistency_enforcement: 'إنفاذ الاتساق',
+  content_integration: 'تكامل المحتوى',
+  content_strategy: 'استراتيجية المحتوى',
+  critical_path_identification: 'تحديد المسار الحرج',
+  cross_browser_testing: 'اختبار عبر المتصفحات',
+  data_modeling: 'نمذجة البيانات',
+  database_design: 'تصميم قواعد البيانات',
+  defect_detection: 'كشف العيوب',
+  dependency_audit: 'تدقيق الاعتماديات',
+  dependency_management: 'إدارة الاعتماديات',
+  dependency_mapping: 'خريطة الاعتماديات',
+  deployment_preparation: 'التحضير للنشر',
+  design_system_contribution: 'إسهام نظام التصميم',
+  design_token_definition: 'تعريف رموز التصميم',
+  diff_analysis: 'تحليل الفروقات',
+  discrepancy_reporting: 'الإبلاغ عن التباينات',
+  documentation_generation: 'توليد التوثيق',
+  documentation_writing: 'كتابة التوثيق',
+  drift_prevention: 'منع الانحراف',
+  e2e_test_design: 'تصميم اختبارات شاملة',
+  easing_system_design: 'منحنيات الحركة',
+  effort_estimation: 'تقدير الجهد',
+  experience_metrics: 'مؤشرات التجربة',
+  fact_verification: 'التحقق من الحقائق',
+  failure_injection: 'حقن الأعطال',
+  file_safety_analysis: 'تحليل سلامة الملفات',
+  flakiness_detection: 'كشف تقلب الاختبارات',
+  format_conversion: 'تحويل الصيغ',
+  gap_analysis: 'تحليل الفجوات',
+  geometry_validation: 'التحقق من الهندسة',
+  go_to_market_strategy: 'استراتيجية الإطلاق',
+  handoff_validation: 'التحقق من التسليم',
+  implementation_handoff: 'تسليم التنفيذ',
+  inclusive_design: 'التصميم الشامل',
+  information_architecture: 'معمارية المعلومات',
+  infrastructure_planning: 'تخطيط البنية التحتية',
+  integration_design: 'تصميم التكامل',
+  integration_implementation: 'تنفيذ التكامل',
+  integration_test_design: 'تصميم اختبار التكامل',
+  integration_testing: 'اختبار التكامل',
+  interaction_design: 'تصميم التفاعل',
+  least_privilege_audit: 'تدقيق أقل صلاحية',
+  lighting_design: 'تصميم الإضاءة',
+  literature_review: 'مراجعة الأدبيات',
+  localization_preparation: 'التحضير للتوطين',
+  lod_generation: 'توليد مستويات التفاصيل',
+  logo_system_management: 'إدارة نظام الشعار',
+  maintainability_assessment: 'تقييم قابلية الصيانة',
+  market_analysis: 'تحليل السوق',
+  material_creation: 'إنشاء المواد',
+  material_specification: 'مواصفات المواد',
+  microinteraction_design: 'تصميم التفاعلات الدقيقة',
+  migration_management: 'إدارة الترحيل',
+  migration_tooling: 'أدوات الترحيل',
+  milestone_definition: 'تعريف المعالم',
+  model_creation: 'إنشاء النماذج',
+  motion_specification: 'مواصفات الحركة',
+  observability_instrumentation: 'أدوات الرصد',
+  page_assembly: 'تجميع الصفحات',
+  performance_budgeting: 'ميزانية الأداء',
+  performance_optimization: 'تحسين الأداء',
+  performance_pattern_review: 'مراجعة أنماط الأداء',
+  performance_tuning: 'ضبط الأداء',
+  persona_development: 'بناء الشخصيات',
+  pipeline_integration: 'تكامل خطوط الإنتاج',
+  product_copywriting: 'كتابة نصوص المنتج',
+  progress_tracking: 'تتبع التقدم',
+  project_scaffolding: 'هيكلة المشروع',
+  prompt_injection_detection: 'كشف حقن الأوامر',
+  react_component_development: 'تطوير مكونات React',
+  reduced_motion_implementation: 'تطبيق تقليل الحركة',
+  regression_prevention: 'منع الانحدار',
+  resource_allocation: 'توزيع الموارد',
+  responsive_breakpoint_design: 'تصميم نقاط التجاوب',
+  responsive_testing: 'اختبار التجاوب',
+  risk_assessment: 'تقييم المخاطر',
+  risk_identification: 'تحديد المخاطر',
+  risk_mitigation_planning: 'تخفيف المخاطر',
+  routing_configuration: 'إعداد التوجيه',
+  routing_implementation: 'تنفيذ التوجيه',
+  scalability_analysis: 'تحليل قابلية التوسع',
+  scene_conceptualization: 'تصور المشاهد',
+  scope_boundary_setting: 'ضبط نطاق العمل',
+  screen_layout_design: 'تصميم تخطيط الشاشات',
+  screenshot_capture: 'التقاط اللقطات',
+  secret_scanning: 'فحص الأسرار',
+  security_architecture: 'معمارية الأمان',
+  security_boundary_review: 'مراجعة حدود الأمان',
+  security_hardening: 'تقوية الأمان',
+  seo_copywriting: 'كتابة نصوص الظهور',
+  seo_implementation: 'تطبيق تحسين الظهور',
+  source_evaluation: 'تقييم المصادر',
+  state_management: 'إدارة الحالة',
+  style_guide_creation: 'إنشاء دليل الأسلوب',
+  sub_brand_architecture: 'بنية العلامات الفرعية',
+  success_metric_definition: 'تعريف مقاييس النجاح',
+  supply_chain_audit: 'تدقيق سلسلة التوريد',
+  system_design: 'تصميم الأنظمة',
+  task_decomposition: 'تفكيك المهام',
+  technology_selection: 'اختيار التقنيات',
+  test_architecture: 'معمارية الاختبارات',
+  test_coverage_analysis: 'تحليل تغطية الاختبار',
+  testing_implementation: 'تنفيذ الاختبارات',
+  token_architecture: 'معمارية الرموز',
+  tool_scope_validation: 'التحقق من نطاق الأدوات',
+  trade_off_documentation: 'توثيق المقايضات',
+  transaction_management: 'إدارة المعاملات',
+  transition_design: 'تصميم الانتقالات',
+  trend_identification: 'رصد الاتجاهات',
+  typescript_implementation: 'تنفيذ TypeScript',
+  ui_text_design: 'تصميم نصوص الواجهة',
+  uncertainty_quantification: 'قياس عدم اليقين',
+  unit_test_design: 'تصميم اختبارات الوحدة',
+  usability_testing_design: 'تصميم اختبار الاستخدام',
+  user_journey_mapping: 'رسم رحلة المستخدم',
+  validation_testing: 'اختبار التحقق',
+  value_proposition_design: 'تصميم عرض القيمة',
+  variant_system_design: 'تصميم نظام المتغيرات',
+  version_management: 'إدارة الإصدارات',
+  visual_hierarchy_design: 'تصميم التسلسل البصري',
+  visual_identity_design: 'تصميم الهوية البصرية',
+  visual_qa_specification: 'مواصفات الجودة البصرية',
+  visual_regression_detection: 'كشف الانحدار البصري',
+  voice_tone_application: 'تطبيق نبرة الصوت',
+  workflow_orchestration: 'تنسيق سير العمل',
+};
+
+/** Humanise an unknown key without leaving snake_case on screen. */
+
+/**
+ * Common Arabic labels for registry fields that appear outside capability lists:
+ * task types, output artifact keys, tool IDs and provider categories.
+ * Registry identifiers are preserved only as data keys; they are never painted.
+ */
+export const REGISTRY_VALUE_LABELS: Readonly<Record<string,string>> = {
+  'creative_lead':'قائد الإبداع', 'art_director':'مدير فني', 'lead_engineer':'مهندس قائد', 'brand_owner':'مالك العلامة', 'design_lead':'قائد التصميم', 'engineering_lead':'مهندس تنفيذي', 'security_reviewer':'مراجع الأمان', 'security_lead':'قائد الأمان', 'portfolio_owner':'مالك المحفظة', 'project_owner':'مالك المشروع',
+
+  '3d':'ثلاثي الأبعاد', coding:'برمجة', design:'تصميم', planning:'تخطيط', reasoning:'استدلال', research:'بحث', security:'أمان', testing:'اختبار', writing:'كتابة', vision:'رؤية',
+  // Task types
+  '3d_modeling':'نمذجة ثلاثية الأبعاد', '3d_scene_design':'تصميم مشاهد ثلاثية الأبعاد', accessibility_review:'مراجعة الإتاحة', animation:'حركة', animation_design:'تصميم الحركة', api_development:'تطوير واجهات', architecture_design:'تصميم المعمارية', architecture_review:'مراجعة المعمارية', art_direction:'إدارة فنية', asset_optimization:'تحسين الأصول', asset_review:'مراجعة الأصول', backend_implementation:'تنفيذ الخلفية', backend_development:'تطوير الخلفية', best_practice_review:'مراجعة أفضل الممارسات', brand_audit:'تدقيق العلامة', brand_development:'تطوير العلامة', brand_guidelines:'إرشادات العلامة', bug_fix:'إصلاح الأعطال', code_review:'مراجعة الكود', competitive_intelligence:'ذكاء تنافسي', compliance_audit:'تدقيق الامتثال', component_design:'تصميم المكونات', component_development:'تطوير المكونات', content_strategy:'استراتيجية المحتوى', copywriting:'كتابة النصوص', cross_browser_check:'فحص المتصفحات', database_work:'عمل قواعد البيانات', dependency_review:'مراجعة الاعتماديات', design_fidelity_audit:'تدقيق مطابقة التصميم', design_system_build:'بناء نظام التصميم', design_system_work:'عمل نظام التصميم', documentation:'توثيق', drift_audit:'تدقيق الانحراف', frontend_implementation:'تنفيذ واجهة المستخدم', ia_design:'تصميم معمارية المعلومات', injection_testing:'اختبار الحقن', integration_development:'تطوير التكامل', interaction_design:'تصميم التفاعل', journey_design:'تصميم الرحلات', landing_page_build:'بناء صفحة هبوط', localization:'توطين', market_research:'بحث سوقي', material_authoring:'إنشاء المواد', motion_system:'نظام الحركة', privilege_audit:'تدقيق الصلاحيات', product_discovery:'اكتشاف المنتج', project_governance:'حوكمة المشروع', project_planning:'تخطيط المشروع', quality_gate_design:'تصميم بوابات الجودة', quality_gate_review:'مراجعة بوابات الجودة', refactor:'إعادة هيكلة', release_planning:'تخطيط الإصدار', responsive_validation:'تحقق التجاوب', screen_design:'تصميم الشاشات', security_review:'مراجعة الأمان', sprint_planning:'تخطيط السبرنت', strategy_definition:'تعريف الاستراتيجية', system_integration:'تكامل الأنظمة', task_breakdown:'تفكيك المهام', team_coordination:'تنسيق الفريق', technical_specification:'مواصفة تقنية', technology_evaluation:'تقييم التقنيات', technology_research:'بحث تقني', template_customization:'تخصيص قالب', test_architecture:'معمارية الاختبار', test_design:'تصميم الاختبار', test_implementation:'تنفيذ الاختبار', token_management:'إدارة الرموز', transition_design:'تصميم الانتقالات', ui_design:'تصميم واجهات', ux_research:'بحث تجربة المستخدم', vision_alignment:'مواءمة الرؤية', visual_development:'تطوير بصري', visual_direction:'إدارة بصريّة', visual_regression_test:'اختبار الانحدار البصري', web_app_assembly:'تجميع تطبيق ويب', website_build:'بناء موقع', workflow_execution:'تنفيذ سير العمل',
+  // Output artifacts / data keys
+  '3d_models':'نماذج ثلاثية الأبعاد', accessibility_spec:'مواصفة الإتاحة', adr_records:'سجلات قرارات معمارية', animation_specs:'مواصفات الحركة', animations:'رسوم الحركة', annotated_bibliography:'مراجع مشروحة', api_code:'كود الواجهات', api_contracts:'عقود الواجهات', approval_decision:'قرار الموافقة', architecture_spec:'مواصفة المعمارية', asset_library:'مكتبة الأصول', asset_list:'قائمة الأصول', audience_personas:'شخصيات الجمهور', auth_code:'كود المصادقة',  build_artifacts:'مخرجات البناء', camera_specs:'مواصفات الكاميرا', certification_report:'تقرير الاعتماد', ci_config:'إعداد التكامل المستمر', color_palette:'لوحة الألوان', comparison_report:'تقرير مقارن', compliance_certificate:'شهادة الامتثال', component_code:'كود المكونات', component_library:'مكتبة المكونات', component_specs:'مواصفات المكونات', copy_documents:'مستندات النصوص', coverage_report:'تقرير التغطية', data_models:'نماذج البيانات', dependency_graph:'رسم الاعتماديات', design_tokens:'رموز التصميم', diff_images:'صور الفروقات',  documentation_site:'موقع التوثيق', easing_system:'نظام منحنيات الحركة', evidence_matrix:'مصفوفة الأدلة', findings:'نتائج', findings_list:'قائمة النتائج', fixtures:'بيانات الاختبار', handoff_audit:'تدقيق التسليم', implementation_code:'كود التنفيذ', infrastructure_plan:'خطة البنية التحتية', integration_code:'كود التكامل', interaction_specs:'مواصفات التفاعل', journey_maps:'خرائط الرحلات', lighting_rig:'إعداد الإضاءة', localization_files:'ملفات التوطين', logo_system:'نظام الشعار', material_library:'مكتبة المواد', materials:'المواد', milestone_calendar:'تقويم المعالم', motion_specs:'مواصفات الحركة', observability_config:'إعداد الرصد', optimized_assets:'أصول محسّنة', performance_report:'تقرير الأداء', persona_documents:'مستندات الشخصيات', product_strategy_document:'وثيقة استراتيجية المنتج', project_plan:'خطة المشروع', remediation_plan:'خطة المعالجة', research_report:'تقرير البحث', responsive_specs:'مواصفات التجاوب', review_report:'تقرير المراجعة', scene_spec:'مواصفة المشهد', screen_specs:'مواصفات الشاشات', screenshots:'لقطات شاشة', security_report:'تقرير الأمان', site_maps:'خرائط الموقع', stories:'سيناريوهات', style_guide:'دليل الأسلوب', task_board:'لوحة المهام', test_files:'ملفات الاختبار', test_plan:'خطة الاختبار', test_protocols:'بروتوكولات الاختبار', test_suite:'حزمة الاختبارات', tests:'اختبارات', token_packages:'حزم الرموز', transition_specs:'مواصفات الانتقالات', types:'أنواع', typography_system:'نظام الخطوط', ui_text_specs:'مواصفات نصوص الواجهة', validation_reports:'تقارير التحقق', web_project:'مشروع ويب', workflow_execution_record:'سجل تنفيذ سير العمل'
+};
+
+export function registryValueLabel(key:string):string {
+  return REGISTRY_VALUE_LABELS[key] ?? (key.includes('_') ? key.replaceAll('_',' ').replace(/^tool /,'أداة ') : key);
+}
+
+
+export function humaniseCapabilityKey(key: string): string {
+  return key.replaceAll('_', ' ').trim();
+}
+
+export function capabilityLabel(key: string): string {
+  return CAPABILITY_LABELS[key] ?? humaniseCapabilityKey(key);
+}

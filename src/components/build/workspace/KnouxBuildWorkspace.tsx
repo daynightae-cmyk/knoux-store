@@ -169,15 +169,60 @@ export async function readWorkspaceFacts(
   let refused = false;
 
   const suffix = projectRef ? `?project=${encodeURIComponent(projectRef)}` : '';
-  const [project, environment, git] = await Promise.all([
-    getJson<ProjectResponse>(`/api/build/project${suffix}`),
-    getJson<EnvironmentResponse>('/api/build/environment'),
-    getJson<GitResponse>(`/api/build/git${suffix}`),
-  ]);
+
+  const applyEnvironment = (value: EnvironmentResponse) => {
+    if (value.host) dispatch({ type: 'engineering/update', patch: { host: value.host } });
+    dispatch({ type: 'environment/resolved', signals: value.signals, fetchedAt: new Date().toISOString() });
+    dispatch({ type: 'verification-runner/resolved', runner: value.verificationRunner ?? null });
+    dispatch({ type: 'providers/resolved', providers: value.providers });
+    dispatch({
+      type: 'runtime/resolved',
+      runtime: {
+        // The deployed site is the only runtime that exists, and it is
+        // serving. No process here is startable or stoppable.
+        status: projectRef ? 'unavailable' : 'running',
+        pid: null,
+        port: null,
+        url: projectRef || typeof window === 'undefined' ? null : window.location.origin,
+        command: null,
+        startedAt: null,
+        blocker: 'This deployment is itself the runtime. It cannot supervise processes.',
+      },
+    });
+  };
+
+  // Each fact is independent and is applied the moment it arrives. The
+  // environment and Git reads answer in well under a second while the project
+  // snapshot walks the tree; holding them behind `Promise.all` kept the whole
+  // workspace in `loading` until the slowest read finished. The snapshot still
+  // owns `status`: until it resolves the workspace is honestly still loading.
+  let environmentValue: EnvironmentResponse | null = null;
+  const environmentRead = getJson<EnvironmentResponse>('/api/build/environment').then((environment) => {
+    if (isCancelled()) return;
+    if (environment.ok) {
+      environmentValue = environment.value;
+      applyEnvironment(environment.value);
+    } else {
+      refused = refused || environment.refused;
+      dispatch({ type: 'environment/resolved', signals: [], fetchedAt: '' });
+      dispatch({ type: 'verification-runner/resolved', runner: null });
+    }
+  });
+  const gitRead = getJson<GitResponse>(`/api/build/git${suffix}`).then((git) => {
+    if (isCancelled()) return;
+    if (!git.ok) refused = refused || git.refused;
+    dispatch({ type: 'git/resolved', git: git.ok ? git.value.git : UNREADABLE_GIT });
+  });
+
+  const project = await getJson<ProjectResponse>(`/api/build/project${suffix}`);
   if (isCancelled()) return;
   if (!project.ok) {
-    dispatch({ type: 'facts/unavailable' });
     refused = refused || project.refused;
+    dispatch({ type: 'facts/unavailable' });
+    // `facts/unavailable` resets runtime and adapter to "not yet known". The
+    // environment read may have landed before the failure and been wiped by
+    // that reset, so its facts are re-applied to keep the runtime truthful.
+    if (environmentValue) applyEnvironment(environmentValue);
     dispatch({
       type: 'status/error',
       error: project.refused
@@ -210,35 +255,8 @@ export async function readWorkspaceFacts(
     });
   }
 
-
+  await Promise.all([environmentRead, gitRead]);
   if (isCancelled()) return;
-  if (environment.ok) {
-    if (environment.value.host) dispatch({ type: 'engineering/update', patch: { host: environment.value.host } });
-    dispatch({ type: 'environment/resolved', signals: environment.value.signals, fetchedAt: new Date().toISOString() });
-    dispatch({ type: 'providers/resolved', providers: environment.value.providers });
-    dispatch({
-      type: 'runtime/resolved',
-      runtime: {
-        // The deployed site is the only runtime that exists, and it is
-        // serving. No process here is startable or stoppable.
-        status: projectRef ? 'unavailable' : 'running',
-        pid: null,
-        port: null,
-        url: projectRef || typeof window === 'undefined' ? null : window.location.origin,
-        command: null,
-        startedAt: null,
-        blocker: 'This deployment is itself the runtime. It cannot supervise processes.',
-      },
-    });
-  } else {
-    refused = refused || environment.refused;
-    dispatch({ type: 'environment/resolved', signals: [], fetchedAt: '' });
-  }
-
-
-  if (isCancelled()) return;
-  if (!git.ok) refused = refused || git.refused;
-  dispatch({ type: 'git/resolved', git: git.ok ? git.value.git : UNREADABLE_GIT });
 
   dispatch({ type: 'access/set', access: refused ? 'refused' : 'granted' });
   if (project.ok) {

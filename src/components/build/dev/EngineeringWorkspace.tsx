@@ -18,6 +18,9 @@ import type { EngineeringSession } from '@/lib/build/engineering-plan';
 import { planPrompt } from '@/lib/build/engineering-plan';
 import { resolveExecutionMode } from '@/lib/build/execution-mode';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { OPERATOR_REQUIRED, useBuildSession } from '../workspace/BuildSession';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { createGenerationRequestLock, generateEngineeringProposal } from './DevWorkspaceHome';
 import { currentWorkspaceVerificationChecks } from './verification-results';
@@ -129,11 +132,14 @@ export function EngineeringWorkspace({
   children: React.ReactNode;
 }) {
   const { state, dispatch } = useBuildWorkspace();
+  const session = useBuildSession();
+  const language = useSiteLanguage();
+  const copy = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const intelligence = useCanonicalModels();
   const requests = useRef(createGenerationRequestLock());
   const [prompt, setPrompt] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [runner, setRunner] = useState<Runner>({ enabled: false, allowedTasks: [], message: null, loading: true });
+  const [runnerState, setRunner] = useState<Runner>({ enabled: false, allowedTasks: [], message: null, loading: true });
   const [running, setRunning] = useState<string | null>(null);
   const [runnerNote, setRunnerNote] = useState<string | null>(null);
   const [leftTab, setLeftTab] = useState<LeftTab>('preview');
@@ -151,8 +157,20 @@ export function EngineeringWorkspace({
   const plan = state.engineering.plan;
   const host = context?.host ?? null;
 
+  /* The guard answers 403 outside KNOUX_BUILD_OPERATOR_IDS and a disabled
+     deployment cannot run anything. Both facts are known from the session
+     and environment facts before any request is made, so the blocked runner
+     is derived here instead of written from an effect. */
+  const blockedRunnerMessage = state.access !== 'granted'
+    ? null
+    : !session.operator
+      ? copy(OPERATOR_REQUIRED.en, OPERATOR_REQUIRED.ar)
+      : state.verificationRunner?.enabled === false
+        ? state.verificationRunner.reason
+        : null;
+
   useEffect(() => {
-    if (state.access !== 'granted') return;
+    if (state.access !== 'granted' || blockedRunnerMessage !== null) return;
     const controller = new AbortController();
     async function read() {
       try {
@@ -166,7 +184,11 @@ export function EngineeringWorkspace({
     }
     void read();
     return () => controller.abort();
-  }, [state.access]);
+  }, [state.access, blockedRunnerMessage]);
+
+  const runner: Runner = blockedRunnerMessage === null
+    ? runnerState
+    : { enabled: false, allowedTasks: [], message: blockedRunnerMessage, loading: false };
 
   const activeRunner: Runner = state.access === 'granted'
     ? runner
@@ -218,6 +240,7 @@ export function EngineeringWorkspace({
 
   async function runTask(task: 'lint' | 'typecheck' | 'test' | 'build') {
     if (!activeRunner.enabled || running) return;
+    if (!session.operator) { setRunnerNote(copy(OPERATOR_REQUIRED.en, OPERATOR_REQUIRED.ar)); return; }
     setRunning(task);
     setRunnerNote(null);
     try {
