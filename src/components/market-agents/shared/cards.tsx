@@ -81,7 +81,7 @@ export function AgentCard({ slug, displayName, roleLabel, summary, capabilities,
             <bdi dir="ltr">{displayName}</bdi>
           </Link>
         </h3>
-        <p className={styles.cardText} dir="ltr">{shortSummary}</p>
+        <p className={styles.cardText} dir="ltr" style={{ textAlign: 'right' }}>{shortSummary}</p>
         <div className={styles.tags} aria-label="أبرز القدرات">
           {shown.map((capability) => (
             <span key={capability} className={styles.tag}>{capabilityLabel(capability)}</span>
