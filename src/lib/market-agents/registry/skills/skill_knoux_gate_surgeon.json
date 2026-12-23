@@ -1,0 +1,55 @@
+{
+  "id": "skill_knoux_gate_surgeon",
+  "slug": "knoux-gate-surgeon",
+  "displayName": "KNOuX Gate Surgeon",
+  "version": "1.0.0",
+  "status": "active",
+  "kind": "repair",
+  "summary": "يقرأ فشل البوابات (typecheck/lint/test/build) من سجلها الحقيقي، يشخّص الجذر، يرتب الإصلاحات بالأولوية، ويمنع أي إصلاح بدون دليل من السجل.",
+  "mission": "إصلاح أسرع فشل بوابة بأقل تغيير آمن، مع إثبات exit 0 قبل إعلان النجاح.",
+  "role": "repair",
+  "exclusivity": "knoux-original",
+  "seal": {
+    "mark": "K",
+    "label": "KNOuX Original",
+    "description": "حزمة أصلية من ورشة KNOuX — مبنية على عادات البوابات في KNOuX Build."
+  },
+  "capabilities": [
+    "failure_triage",
+    "typecheck_repair",
+    "lint_repair",
+    "build_repair",
+    "exit_code_proof"
+  ],
+  "nonGoals": [
+    "تجاوز بوابة",
+    "إخفاء خطأ",
+    "تغيير قيود الأمان لتجاوز فحص"
+  ],
+  "steps": [
+    { "n": "01", "title": "قراءة السجل", "text": "أمر فاشل واحد + exit code حقيقي + أول رسالة خطأ — لا تخمين." },
+    { "n": "02", "title": "تشخيص الجذر", "text": "تحديد الجذر لا العَرَض: ملف، سطر، رمز، أو تكوين." },
+    { "n": "03", "title": "أصغر إصلاح", "text": "أصغر تغيير آمن يعالج الجذر مع الحفاظ على كل الأدلة." },
+    { "n": "04", "title": "إعادة التشغيل", "text": "تشغيل البوابة نفسها وإثبات exit 0 بدليل محفوظ." }
+  ],
+  "inputs": [
+    { "id": "gateLog", "label": "سجل البوابة الفاشلة", "required": true, "kind": "text" },
+    { "id": "gateName", "label": "اسم البوابة", "required": true, "kind": "text" }
+  ],
+  "outputs": [
+    { "id": "diagnosis", "label": "تشخيص الجذر", "kind": "document" },
+    { "id": "patchPlan", "label": "خطة الإصلاح", "kind": "document" },
+    { "id": "proof", "label": "دليل exit 0", "kind": "receipt" }
+  ],
+  "agentSlugs": ["code-reviewer", "test-engineer", "frontend-engineer"],
+  "permissionLevel": "modify",
+  "providerRequirements": {
+    "required": true,
+    "categories": ["chat"],
+    "capabilities": ["tools"],
+    "localRuntimeOk": true
+  },
+  "approvalPolicy": { "required": false, "approvers": [] },
+  "outputArtifactTypes": ["diagnosis", "patch_plan", "exit_code_proof"],
+  "compat": { "buildSurfaces": ["engineering", "proof-lab", "market"] }
+}

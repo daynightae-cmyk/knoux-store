@@ -1,0 +1,55 @@
+{
+  "id": "skill_knoux_flow_weaver",
+  "slug": "knoux-flow-weaver",
+  "displayName": "KNOuX Flow Weaver",
+  "version": "1.0.0",
+  "status": "active",
+  "kind": "workflow",
+  "summary": "يبني سير عمل وكلاء من سجل الوكلاء المعتمد: ترتيب تنفيذ بلا اعتمادية دائرية، بوابات موافقة في الأماكن الخطرة، وخطة فشل مكتوبة لكل عقدة.",
+  "mission": "سير عمل قابل للتشغيل على الورق — أعقده واضحة، بوابة موافقته معلنة، وفشله مُدار قبل أن يحدث.",
+  "role": "orchestration",
+  "exclusivity": "knoux-original",
+  "seal": {
+    "mark": "K",
+    "label": "KNOuX Original",
+    "description": "حزمة أصلية من ورشة KNOuX — تعمل على سجل الوكلاء المعتمد وبواباته."
+  },
+  "capabilities": [
+    "agent_composition",
+    "dependency_planning",
+    "approval_gates",
+    "failure_policy",
+    "budget_boundaries"
+  ],
+  "nonGoals": [
+    "استدعاء وكلاء غير مسجّلين",
+    "تجاوز موافقة صاحب العمل",
+    "سير عمل بلا خطة فشل"
+  ],
+  "steps": [
+    { "n": "01", "title": "اختيار الوكلاء", "text": "من السجل المعتمد فقط — كل وكيل بأدواره الحقيقية." },
+    { "n": "02", "title": "ترتيب الاعتماديات", "text": "رسم DAG بلا دورات — ما لا يعتمد يُنفَّذ متوازيًا." },
+    { "n": "03", "title": "بوابات الموافقة", "text": "بوابة صريحة قبل كل خطوة خطرة (كتابة، حذف، نشر)." },
+    { "n": "04", "title": "خطة الفشل", "text": "لكل عقدة: ماذا يحدث عند الفشل، ومن يُعاد تشغيله، ومتى يتوقف." }
+  ],
+  "inputs": [
+    { "id": "goal", "label": "الهدف النهائي", "required": true, "kind": "text" },
+    { "id": "riskTone", "label": "درجة الخطورة المسموحة", "required": false, "kind": "text" }
+  ],
+  "outputs": [
+    { "id": "graph", "label": "رسم سير العمل", "kind": "data" },
+    { "id": "gates", "label": "بوابات الموافقة", "kind": "document" },
+    { "id": "failurePolicies", "label": "خطط الفشل", "kind": "document" }
+  ],
+  "agentSlugs": ["architect", "planner", "test-engineer"],
+  "permissionLevel": "plan",
+  "providerRequirements": {
+    "required": true,
+    "categories": ["chat"],
+    "capabilities": ["structuredOutput"],
+    "localRuntimeOk": true
+  },
+  "approvalPolicy": { "required": true, "approvers": ["owner"] },
+  "outputArtifactTypes": ["workflow_graph", "approval_gates", "failure_policies"],
+  "compat": { "buildSurfaces": ["pipeline", "agents", "market"] }
+}

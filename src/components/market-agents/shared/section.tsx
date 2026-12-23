@@ -7,6 +7,7 @@ const MARKET_TABS: { href: string; label: string; icon: MgIconName; key: string 
   { key: 'catalog', href: '/build/market/catalog', label: 'الكتالوج', icon: 'compass' },
   { key: 'library', href: '/build/market/library', label: 'مكتبتي', icon: 'layers' },
   { key: 'studio', href: '/build/market/studio', label: 'استوديو الإبداع', icon: 'palette' },
+  { key: 'skills', href: '/build/market/skills', label: 'KNOuX Skills', icon: 'gem' },
   { key: 'remix', href: '/build/market/remix', label: 'مختبر الدمج', icon: 'move' },
 ];
 
