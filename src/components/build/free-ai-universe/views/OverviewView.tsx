@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
-import { UniverseWorldMap, type MapMarker } from '../UniverseWorldMap';
+import { UniverseLiveMap, type LivePin } from '../UniverseLiveMap';
 import { ProviderGlyph } from '../ProviderGlyph';
 import { ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
 import { weakestVerification } from '@/lib/free-ai-universe/classify';
@@ -18,7 +18,7 @@ export type OverviewFilters = {
 
 export function OverviewView({ snapshot, markers, selected, onSelect, recentEvidence, filters, latestCheck }: Readonly<{
   snapshot: UniverseSnapshot;
-  markers: MapMarker[];
+  markers: LivePin[];
   selected: CatalogProvider | null;
   onSelect: (id: string) => void;
   recentEvidence: Array<{ providerName: string; claim: string; checkedAt: string; status: VerificationState; sourceUrl: string }>;
@@ -86,7 +86,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
 
       <section className={styles.mapCard} aria-labelledby="map-heading">
         <div className={styles.cardHead}><div><p>Headquarters facts (curated)</p><h2 id="map-heading">Provider map</h2></div><span>{markers.length} markers · {snapshot.metrics.regions} regions</span></div>
-        <UniverseWorldMap markers={markers} selectedId={selected?.id ?? null} onSelect={onSelect} />
+        <UniverseLiveMap pins={markers} activeId={selected?.id ?? null} onSelect={onSelect} />
       </section>
 
       <div className={styles.railColumn}>

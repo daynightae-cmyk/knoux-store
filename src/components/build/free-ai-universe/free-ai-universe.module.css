@@ -588,3 +588,197 @@
 @media (prefers-reduced-motion: reduce){
   .syncButton,.tab,.sectionTab,.filterPill{transition:none!important}
 }
+
+/* =====================================================================
+   FAU CINEMATIC IDENTITY V3 — owner directive 2026-12-24
+   «انطلق بكل قوتك الإبداعية: أجمل قسم في المنصة». Composition keeps the
+   contained one-screen shell (no page scroll, no hidden clipping) while
+   the section reads as one illuminated KNOuX instrument: nebula depth,
+   gold/violet edge smoke, oversized display numerals, glowing map stage
+   and glass provider cards. Tokens only — no raw hex, no physical
+   direction properties, no new fonts, animations respect reduced motion.
+   ===================================================================== */
+
+/* —— 0. EdgeSmoke mounts inside the section: lift it above the section's
+   own background layers (universe::before stars sit at z-index 0) while
+   staying under every control (all real children are z-index 1+). ———— */
+.universe > .r3-smoke{z-index:0;border-radius:inherit}
+.universe::before{z-index:1}
+.universe > *{position:relative;z-index:2}
+
+/* —— 0b. UniverseCinema: the constellation canvas sits behind controls,
+   the toggle is a tiny instrument in the corner. Pointer coordinates
+   (--mx/--my/--tx/--ty) drive hover-light and map tilt with zero
+   per-frame JS style writes. ———— */
+.cinemaCanvas{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen}
+.cinemaToggle,.cinemaToggleActive{position:absolute;inset-block-end:8px;inset-inline-start:10px;z-index:3;
+  padding:3px 9px;border-radius:8px;font:600 11px var(--mono);cursor:pointer;
+  border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background:color-mix(in srgb, var(--bg-2) 88%, transparent);color:var(--gold);
+  transition:box-shadow .16s ease,border-color .16s ease}
+.cinemaToggleActive{border-color:color-mix(in srgb, var(--gold) 80%, transparent);
+  box-shadow:0 0 14px color-mix(in srgb, var(--gold) 30%, transparent)}
+.cinemaToggle:hover,.cinemaToggleActive:hover{border-color:var(--gold)}
+
+/* Pointer-aimed card light: every card surface reads the section pointer. */
+.cinemaOn .providerCard,.cinemaOn .modelCard,.cinemaOn .modelPick,.cinemaOn .mapCard,.cinemaOn .regionDetail,.cinemaOn .detailAside,.cinemaOn .chatPanel,.cinemaOn .hero{
+  background-image:radial-gradient(240px circle at var(--mx,-9999px) var(--my,-9999px),color-mix(in srgb,var(--knoux-8) 14%,transparent),color-mix(in srgb,var(--gold) 6%,transparent) 45%,transparent 72%);
+  background-repeat:no-repeat}
+/* Card beam: a slow conic gold/violet rim, one per card, stopped for RM. */
+@property --fau-beam{syntax:'<angle>';inherits:false;initial-value:0deg}
+.cinemaOn .providerCard::after,.cinemaOn .modelCardSelected::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--fau-beam),transparent 0 68%,color-mix(in srgb,var(--brand) 80%,transparent) 80%,color-mix(in srgb,var(--gold) 55%,var(--text-1)) 88%,transparent 96%);
+  -webkit-mask:linear-gradient(var(--bg-0) 0 0) content-box,linear-gradient(var(--bg-0) 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:fau-beam 5.5s linear infinite}
+.providerCard,.modelCardSelected{position:relative}
+@keyframes fau-beam{to{--fau-beam:360deg}}
+/* The map tilts a whisper toward the pointer; the SVG keeps its stage. */
+.cinemaOn .map{transform:perspective(900px) rotateX(calc(var(--ty,0)*-4deg)) rotateY(calc(var(--tx,0)*4deg));transition:transform .25s ease-out}
+
+/* —— 1. The stage: deeper nebula, gold horizon, luminous frame ———— */
+.universe{
+  background:
+    radial-gradient(ellipse 72% 52% at 84% -12%, color-mix(in srgb, var(--brand) 62%, transparent), transparent 64%),
+    radial-gradient(ellipse 44% 34% at 96% 30%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 58% 44% at 0% 108%, color-mix(in srgb, color-mix(in srgb, var(--brand) 70%, var(--gold)) 40%, transparent), transparent 68%),
+    radial-gradient(ellipse 90% 30% at 50% 118%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-0));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 26%, transparent);
+  border-radius: 18px;
+}
+/* Gold ember ring along the bottom edge — the reference "warm horizon". */
+.universe::after{
+  content:'';
+  position:absolute; inset-inline:6%; inset-block-end:0; height:1px; z-index:2; pointer-events:none;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 65%, transparent) 30%, color-mix(in srgb, var(--text-1) 55%, transparent) 50%, color-mix(in srgb, var(--gold) 65%, transparent) 70%, transparent);
+  filter:drop-shadow(0 0 12px color-mix(in srgb, var(--gold) 55%, transparent));
+}
+
+/* —— 2. Header: gold-cored brand + hairline with light ————————— */
+.topBar{border-bottom:1px solid color-mix(in srgb, var(--brand) 24%, transparent); padding-bottom:8px}
+.brandMark{width:18px;height:18px;border-radius:6px;
+  background:radial-gradient(circle at 32% 28%, var(--gold) 0 30%, var(--brand) 62%, var(--bg-2) 100%);
+  box-shadow:0 0 18px color-mix(in srgb, var(--brand) 80%, transparent), 0 0 8px color-mix(in srgb, var(--gold) 70%, transparent)}
+.topBarLeft{letter-spacing:.22em}
+.topBarLeft b{background:linear-gradient(92deg, var(--text-1) 20%, var(--gold) 58%, var(--text-1) 92%); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+/* —— 3. Section faces: instrument-style tabs with gold numerals ———— */
+.tabs{gap:7px}
+.tab,.tabActive{padding:8px 13px;border-radius:11px;
+  background:color-mix(in srgb, var(--bg-0) 62%, transparent);
+  border-color:color-mix(in srgb, var(--brand) 30%, transparent);
+  font-weight:600}
+.tab span,.tabActive span{color:var(--gold);font-weight:700;text-shadow:0 0 12px color-mix(in srgb, var(--gold) 55%, transparent)}
+.tabActive{background:linear-gradient(140deg, color-mix(in srgb, var(--brand) 42%, transparent), color-mix(in srgb, var(--bg-2) 78%, transparent));
+  border-color:color-mix(in srgb, var(--gold) 78%, transparent);
+  box-shadow:0 0 26px color-mix(in srgb, var(--brand) 45%, transparent), inset 0 -2px 0 var(--gold), inset 0 0 18px color-mix(in srgb, var(--gold) 12%, transparent)}
+
+/* —— 4. Hero: display headline with gold em + constellation mark ———— */
+.hero{border-radius:18px; padding:14px 20px;
+  background:
+    radial-gradient(ellipse 62% 140% at 90% 0%, color-mix(in srgb, var(--brand) 52%, transparent), transparent 58%),
+    radial-gradient(ellipse 40% 90% at 6% 100%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 66%),
+    linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 92%, transparent), color-mix(in srgb, var(--bg-0) 97%, transparent));
+  box-shadow:0 0 52px color-mix(in srgb, var(--brand) 30%, transparent), 0 24px 60px color-mix(in srgb, var(--bg-0) 62%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--text-2) 9%, transparent)}
+.heroEyebrow{letter-spacing:.3em}
+.heroEyebrow span{color:var(--gold);text-shadow:0 0 16px color-mix(in srgb, var(--gold) 50%, transparent)}
+.hero h1 em{color:var(--gold);font-style:normal;text-shadow:0 0 34px color-mix(in srgb, var(--gold) 42%, transparent)}
+
+/* —— 5. Stats: oversized luminous figures, gold primary tile ———— */
+.statTile,.statTileAccent{border-radius:14px;padding:10px 13px;position:relative;overflow:hidden}
+.statTile::after,.statTileAccent::after{content:'';position:absolute;inset-block-start:0;inset-inline:12%;height:1px;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 55%, transparent), transparent)}
+.statTileAccent::after{background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 75%, transparent), transparent)}
+.statTile strong,.statTileAccent strong{font-size:24px;letter-spacing:-.03em;text-shadow:0 0 26px color-mix(in srgb, var(--brand) 65%, transparent)}
+.statTileAccent strong{color:var(--gold);text-shadow:0 0 30px color-mix(in srgb, var(--gold) 60%, transparent)}
+.statTileAccent{background:linear-gradient(155deg, color-mix(in srgb, var(--brand) 22%, var(--bg-2)), color-mix(in srgb, var(--bg-0) 92%, transparent))}
+
+/* —— 6. The map: glowing observatory stage ——————————————————— */
+.mapCard{border-radius:18px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 66%),
+    linear-gradient(170deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent));
+  box-shadow:0 0 44px color-mix(in srgb, var(--brand) 24%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent)}
+.map{filter:drop-shadow(0 0 30px color-mix(in srgb, var(--brand) 45%, transparent))}
+.markerDot{filter:drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 100%, transparent))}
+.markerLabel{font-weight:600;paint-order:stroke;stroke:color-mix(in srgb, var(--bg-0) 82%, transparent);stroke-width:3px}
+
+/* —— 6b. UniverseLiveMap: the reference observatory — real geometry,
+   drag/zoom camera, scan sweep, glowing pins. Tokens only. ————— */
+.mapStage{position:relative;overflow:hidden;border-radius:12px;flex:1;min-height:0;
+  background:radial-gradient(60% 80% at 50% 45%, color-mix(in srgb,var(--knoux-5) 88%,transparent) 0%, var(--bg-0) 72%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--knoux-8) 25%,transparent), inset 0 0 80px color-mix(in srgb,var(--brand) 25%,transparent)}
+.mapStage svg{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.mapStage svg:active{cursor:grabbing}
+.mapOcean{fill:transparent}
+.mapGrat{fill:none;stroke:color-mix(in srgb,var(--knoux-8) 34%,transparent);stroke-width:.55;opacity:.7}
+.mapLand{fill:color-mix(in srgb,var(--brand) 52%,var(--bg-2));stroke:color-mix(in srgb,var(--gold) 55%,transparent);stroke-width:1.1}
+.mapBorders{fill:none;stroke:color-mix(in srgb,var(--knoux-8) 45%,transparent);stroke-width:.45;opacity:.7}
+.mapScan{fill:url(#fauScanGrad);opacity:.5;animation:fau-scan 7.5s linear infinite}
+.mapPin{cursor:pointer;outline-offset:4px}
+.mapPin:focus-visible{outline:2px solid var(--gold);border-radius:6px}
+.pinCore{fill:var(--gold);stroke:var(--bg-0);stroke-width:1.3}
+.pinRing{fill:none;stroke:var(--knoux-8);stroke-width:1.4}
+.pinGlow{fill:var(--knoux-8);opacity:.4}
+.pinHalo{fill:none;stroke:var(--knoux-8);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:fau-halo 2.8s ease-out infinite}
+.pinLabel{fill:var(--text-1);stroke:color-mix(in srgb,var(--bg-0) 85%,transparent);stroke-width:3px;paint-order:stroke;font-family:var(--sans);font-size:13px;font-weight:700;direction:ltr;pointer-events:none}
+.pinCountDot{fill:var(--gold)}
+.pinCount{fill:var(--bg-0);font-family:var(--mono);font-size:9px;font-weight:600;pointer-events:none}
+.mapFanLine{stroke:color-mix(in srgb,var(--gold) 70%,transparent);stroke-width:.6}
+.mapTools{position:absolute;inset-block-end:8px;inset-inline-end:10px;display:flex;gap:6px}
+.mapTool{min-width:34px;min-height:30px;padding:0 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  background:color-mix(in srgb,var(--bg-0) 78%,transparent);color:var(--gold);font:600 13px var(--mono);cursor:pointer;
+  box-shadow:0 0 14px color-mix(in srgb,var(--gold) 22%,transparent);transition:box-shadow .16s ease,border-color .16s ease}
+.mapTool:hover{border-color:var(--gold);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 36%,transparent)}
+@keyframes fau-scan{from{transform:translateX(-30%)}to{transform:translateX(330%)}}
+
+/* —— 7. Provider cards: glass slabs with identity light ——————————— */
+.providerSection{border-radius:18px;border-color:color-mix(in srgb, var(--brand) 34%, transparent);
+  background:linear-gradient(165deg, color-mix(in srgb, var(--bg-2) 84%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent))}
+.sectionBar{border-bottom:1px solid color-mix(in srgb, var(--brand) 22%, transparent)}
+.sectionTabActive{background:linear-gradient(140deg, color-mix(in srgb, var(--brand) 38%, transparent), color-mix(in srgb, var(--bg-2) 80%, transparent));
+  border-color:color-mix(in srgb, var(--gold) 66%, transparent);
+  box-shadow:inset 0 -1px 0 var(--gold), 0 0 18px color-mix(in srgb, var(--brand) 30%, transparent)}
+.providerCard,.providerCardSelected{border-radius:15px;
+  background:linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 90%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent))}
+.providerCard:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--gold) 72%, transparent);
+  box-shadow:0 24px 54px color-mix(in srgb, var(--bg-0) 62%, transparent), 0 0 34px color-mix(in srgb, var(--gold) 30%, transparent)}
+.providerCardSelected{border-color:color-mix(in srgb, var(--gold) 82%, transparent);
+  box-shadow:0 0 32px color-mix(in srgb, var(--gold) 32%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent)}
+.providerGlyph{border-radius:15px;
+  background:radial-gradient(circle at 30% 24%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 70%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 22%, transparent)}
+.cardCount{border-color:color-mix(in srgb, var(--gold) 62%, transparent);background:color-mix(in srgb, var(--gold) 14%, transparent);
+  color:var(--gold);text-shadow:0 0 12px color-mix(in srgb, var(--gold) 45%, transparent)}
+
+/* —— 8. Region detail + evidence: the reading rail lights up ——————— */
+.regionDetail{border-radius:16px;border-color:color-mix(in srgb, var(--brand) 34%, transparent)}
+.regionDetail h2{color:var(--gold);text-shadow:0 0 24px color-mix(in srgb, var(--gold) 40%, transparent)}
+.regionStats strong{text-shadow:0 0 20px color-mix(in srgb, var(--gold) 40%, transparent)}
+.runtimePanel{border-color:color-mix(in srgb, var(--gold) 34%, transparent);border-radius:16px}
+.runtimeDot{box-shadow:0 0 16px color-mix(in srgb, var(--gold) 80%, transparent)}
+.primaryAction{border-radius:12px;font-weight:600}
+
+/* —— 9. Secondary views keep the identity: view titles + pills ————— */
+.viewTitle{text-shadow:0 0 34px color-mix(in srgb, var(--brand) 42%, transparent)}
+.viewTitle span{color:var(--gold)}
+.viewHeader{border-bottom:1px solid color-mix(in srgb, var(--gold) 26%, transparent)}
+.modelCardSelected{border-color:color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow:0 0 30px color-mix(in srgb, var(--gold) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 36%, transparent)}
+.connectHero{border-radius:18px;border-color:color-mix(in srgb, var(--brand) 36%, transparent)}
+.verifiedBadge{color:var(--ok);border-color:color-mix(in srgb, var(--ok) 60%, transparent);box-shadow:0 0 16px color-mix(in srgb, var(--ok) 22%, transparent)}
+
+/* —— 10. Motion: one warm light path on entry, stopped for RM ————— */
+.universe > .stack{animation:fau-rise .5s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){
+  .universe > .stack{animation:none!important}
+  .providerCard:hover{transform:none}
+  .statTile::after,.statTileAccent::after{display:none}
+  .cinemaOn .providerCard::after,.cinemaOn .modelCardSelected::after{display:none}
+  .cinemaOn .map{transform:none}
+  .cinemaToggle,.cinemaToggleActive{transition:none}
+  .pinHalo,.mapScan{animation:none!important;opacity:.45}
+  .mapTool{transition:none}
+}
+

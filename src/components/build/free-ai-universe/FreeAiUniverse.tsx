@@ -1,7 +1,9 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { EdgeSmoke } from '@/components/build/r3/EdgeSmoke';
+import { UniverseCinema } from './UniverseCinema';
 import styles from './free-ai-universe.module.css';
 import { OverviewView } from './views/OverviewView';
 import { ProviderDiscoveryView } from './views/ProviderDiscoveryView';
@@ -53,6 +55,7 @@ function UniverseHeader({ brandContext, unread, notificationsOpen, onToggleNotif
 }
 
 export function FreeAiUniverse() {
+  const stageRef = useRef<HTMLElement>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [tab, setTab] = useState<Tab>('overview');
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
@@ -172,7 +175,9 @@ export function FreeAiUniverse() {
     create: <CreateView snapshot={snapshot} trialActivations={trialActivations} onActivateTrial={activateTrial} persistence={providerOs?.persistence ?? 'BLOCKED'} blocker={providerOs?.blocker} />,
   } satisfies Record<Tab, ReactNode> : null;
 
-  return <section className={styles.universe} data-view={tab} aria-labelledby="free-ai-heading">
+  return <section ref={stageRef} className={styles.universe} data-view={tab} aria-labelledby="free-ai-heading">
+    <EdgeSmoke />
+    <UniverseCinema stageRef={stageRef} />
     <UniverseHeader
       brandContext={brandContext}
       unread={unread}
