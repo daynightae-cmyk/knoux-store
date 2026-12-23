@@ -40,12 +40,16 @@
 .kx[data-pose='dormant'] { --eye-sy: 0.28; --eye-rot: -4deg; }
 .kx[data-pose='cancelled'] { --eye-sy: 0.45; }
 .kx[data-pose='flying'] { transform: rotate(-7deg) translateY(-4px); }
+/* Cheer: the playfulness pose — squeezed happy eyes, gold shards fly. */
+.kx[data-pose='cheer'] { --eye-sy: 0.3; }
+.kx[data-pose='cheer'] [data-part='shards'] { display: inline; }
 
 /* Hand per pose: exactly one is visible. */
 .kx [data-part^='hand-'] { display: none; }
 .kx[data-pose='success'] [data-part='hand-thumb'] { display: inline; }
 .kx[data-pose='waiting'] [data-part='hand-point'] { display: inline; }
 .kx[data-pose='error'] [data-part='hand-fist'] { display: inline; }
+.kx[data-pose='cheer'] [data-part='hand-thumb'] { display: inline; }
 .kx:is([data-pose='dormant'], [data-pose='idle'], [data-pose='writing'], [data-pose='cancelled'], [data-pose='flying'])
   [data-part='hand-relaxed'] { display: inline; }
 
@@ -79,6 +83,13 @@
   transform-origin: center;
 }
 
+/* Eye contact: the head (and with it the eyes) leans toward the pointer via
+   --kx-look-x/--kx-look-y written by MascotDock's passive pointer listener. */
+.kx [data-part='head'] {
+  translate: calc(var(--kx-look-x, 0) * 9px) calc(var(--kx-look-y, 0) * 7px);
+  transition: translate 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 .kx .briefcase {
   transform-box: fill-box;
   transform-origin: 50% 0;
@@ -87,6 +98,18 @@
 
 .kx[data-pose='dormant'] .briefcase { animation-duration: 1.2s; }
 .kx[data-pose='writing'] .briefcase { animation-duration: 3.6s; }
+
+/* Cheer bounces once per reaction; the reaction is event-driven so the bounce
+   replays exactly when the operator touches. */
+.kx[data-pose='cheer'] [data-part='head'] {
+  animation: kx-cheer 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 2;
+}
+@keyframes kx-cheer {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(-16px) rotate(-4deg); }
+  70% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
 
 /* Anger escalates with the real attempt counter. */
 .kx[data-anger='0'] [data-part='anger-mark'],
@@ -224,6 +247,56 @@
   filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--knoux-1) 80%, transparent));
 }
 
+/* The touch layer: a real button so keyboard activation also plays. */
+.dockTouch {
+  display: block;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  line-height: 0;
+  cursor: grab;
+  border-radius: 18px;
+  transition: filter 0.16s ease, transform 0.16s ease;
+}
+.dockTouch:hover { filter: brightness(1.12); }
+.dockTouch:active { transform: scale(0.96); cursor: grabbing; }
+.dockTouch:focus-visible { outline: 2px solid var(--knoux-9); outline-offset: 3px; }
+
+/* Reaction glow: one warm ring while the reaction is live. */
+.dock[data-reaction] .dockTouch { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--knoux-9) 45%, transparent)); }
+
+/* Thinking puffs: during writing, bubbles rise from the head — the mascot
+   "thinks out loud". Puffs are pure CSS on a ::before layer of the dock row. */
+.dock[data-pose='writing'] .dockMascot { position: relative; }
+.dock[data-pose='writing'] .dockMascot::before,
+.dock[data-pose='writing'] .dockMascot::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 14%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--knoux-8) 85%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--knoux-7) 55%, transparent);
+  pointer-events: none;
+  animation: kx-puff 2.6s ease-out infinite;
+}
+.dock[data-pose='writing'] .dockMascot::before {
+  inset-block-start: 4%;
+  width: 12px;
+  height: 12px;
+}
+.dock[data-pose='writing'] .dockMascot::after {
+  inset-block-start: -2%;
+  inset-inline-end: 24%;
+  width: 8px;
+  height: 8px;
+  animation-delay: 1.3s;
+}
+@keyframes kx-puff {
+  0% { opacity: 0; transform: translateY(6px) scale(0.5); }
+  30% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.3); }
+}
+
 .dockActions {
   display: flex;
   gap: 6px;
@@ -293,5 +366,8 @@
 @media (prefers-reduced-motion: reduce) {
   .kx, .kx * { animation: none !important; transition: none !important; }
   .kx[data-pose='flying'] { transform: none; }
+  .kx [data-part='head'] { translate: 0 0; }
   .bubble, .dock, .dockMascot { transition: none !important; animation: none !important; }
+  .dock[data-pose='writing'] .dockMascot::before,
+  .dock[data-pose='writing'] .dockMascot::after { display: none; }
 }

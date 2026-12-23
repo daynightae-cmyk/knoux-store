@@ -8,13 +8,19 @@
  * The fields are read through the same contract the R3 surfaces already use
  * (`usePreviewBinding`) so the mascot and the Preview never disagree about what
  * is written, ready or failed.
+ *
+ * Playfulness (owner directive 2026-12-24): pointer interactions on the dock
+ * publish mascot.pat / mascot.tease / mascot.hello through the same reducer.
+ * A suggestion bubble appears only from real build facts (a live failure the
+ * mascot watched). Reactions clear on the next pipeline event — never on a
+ * timer — so the mascot never pretends a run changed.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useBuildWorkspace } from '@/components/build/workspace/KnouxBuildWorkspace';
 import { usePreviewBinding } from '@/components/build/r3/usePreviewBinding';
 import { bridge, createMascotSource, toFailure } from './mascot-bridge';
-import { initial, reduce, type MascotEvent, type Model } from './mascot-state';
+import { initial, reduce, suggestionFor, type MascotEvent, type Model } from './mascot-state';
 import { MascotDock, type MascotLogEntry } from './MascotDock';
 import { Announce } from './MascotBubble';
 
@@ -37,13 +43,23 @@ export function MascotRuntime() {
   const pendingAnnounce = useRef('');
 
   const emit = useCallback((e: MascotEvent) => {
-    setModel((m) => reduce(m, e));
+    setModel((m) => {
+      const next = reduce(m, e);
+      /* A suggestion rides on the model only while a real failure is live. */
+      const suggestion = e.type === 'gen.failed' || e.type === 'gen.started' ? suggestionFor(next) : next.suggestion;
+      return { ...next, suggestion };
+    });
     if (e.type !== 'gen.chunk') {
       setLog((entries) =>
         [{ at: new Date().toISOString(), label: e.type, detail: JSON.stringify(e) }, ...entries].slice(0, 12),
       );
     }
   }, []);
+
+  /* Playful interactions — direct reducer events from real pointer input. */
+  const onPat = useCallback(() => emit({ type: 'mascot.pat' }), [emit]);
+  const onTease = useCallback(() => emit({ type: 'mascot.tease' }), [emit]);
+  const onHello = useCallback(() => emit({ type: 'mascot.hello' }), [emit]);
 
   useEffect(() => bridge(source, emit), [source, emit]);
 
@@ -161,7 +177,7 @@ export function MascotRuntime() {
 
   return (
     <>
-      <MascotDock model={model} log={log} />
+      <MascotDock model={model} log={log} onPat={onPat} onTease={onTease} onHello={onHello} />
       <Announce text={announced} />
     </>
   );

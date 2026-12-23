@@ -11,6 +11,11 @@
  * The editor in this checkout is the CodeSurface textarea (`textarea.bo-code__body`)
  * — there is no Monaco or CodeMirror. `[data-active-line]` is honoured when a
  * surface marks its active line, which is the documented fallback.
+ *
+ * Playfulness (owner directive): the mascot is touch-reactive — a tap is a
+ * "pat", a double-tap is a "tease", and eye pupils track the pointer with one
+ * passive pointermove listener. Every reaction publishes a real MascotEvent
+ * through the same reducer; nothing here fakes pipeline state.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -44,11 +49,18 @@ function locateActiveLine(): LineBox | null {
   return { right: rect.right, top, height: lineHeight };
 }
 
-export function MascotDock({ model, log }: Readonly<{ model: Model; log: readonly MascotLogEntry[] }>) {
+export function MascotDock({ model, log, onPat, onTease, onHello }: Readonly<{
+  model: Model;
+  log: readonly MascotLogEntry[];
+  onPat?: () => void;
+  onTease?: () => void;
+  onHello?: () => void;
+}>) {
   const nodeRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
   const curRef = useRef({ x: 0, y: 0 });
   const [details, setDetails] = useState(false);
+  const greeted = useRef(false);
 
   const moveTo = useCallback((next: { x: number; y: number }) => {
     cancelAnimationFrame(rafRef.current);
@@ -125,12 +137,58 @@ export function MascotDock({ model, log }: Readonly<{ model: Model; log: readonl
     };
   }, [model.pose, moveTo, reset]);
 
+  /* Eye tracking: the pupils lean toward the pointer via two CSS variables on
+     the dock node; the SVG eyes already read --eye-rot/--eye-sy, and the lean
+     is applied to the head group through --kx-look-x/--kx-look-y. One passive
+     listener, no rAF, no layout writes. */
+  useEffect(() => {
+    const onMove = (event: PointerEvent) => {
+      const node = nodeRef.current;
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      const dx = (event.clientX - (rect.left + rect.width / 2)) / window.innerWidth;
+      const dy = (event.clientY - (rect.top + rect.height / 2)) / window.innerHeight;
+      node.style.setProperty('--kx-look-x', String(Math.max(-1, Math.min(1, dx * 2))));
+      node.style.setProperty('--kx-look-y', String(Math.max(-1, Math.min(1, dy * 2))));
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
+
+  /* First pointer arrival near the dock = a hello (once per mount). */
+  useEffect(() => {
+    const onMove = (event: PointerEvent) => {
+      const node = nodeRef.current;
+      if (!node || greeted.current) return;
+      const rect = node.getBoundingClientRect();
+      const near = event.clientX > rect.left - 90 && event.clientY > rect.top - 90;
+      if (near) {
+        greeted.current = true;
+        onHello?.();
+      }
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, [onHello]);
+
   return (
-    <div className={styles.dock} data-kx-mascot data-pose={model.pose} ref={nodeRef}>
+    <div className={styles.dock} data-kx-mascot data-pose={model.pose} data-reaction={model.reaction ?? undefined} ref={nodeRef}>
       <div className={styles.dockRow}>
+        {model.suggestion ? <Bubble c={model.suggestion} /> : null}
         <Bubble c={model.caption} />
         <div className={styles.dockMascot}>
-          <KnouxMascot pose={model.pose} anger={model.anger} size={SIZE} lineLengths={model.lineLengths} />
+          <button
+            type="button"
+            className={styles.dockTouch}
+            aria-label="فاعل التميمة"
+            onPointerDown={(event) => {
+              if (event.detail === 2) onTease?.();
+              else onPat?.();
+            }}
+            onDoubleClick={onTease}
+          >
+            <KnouxMascot pose={model.reaction === 'pat' || model.reaction === 'tease' ? 'cheer' : model.pose} anger={model.anger} size={SIZE} lineLengths={model.lineLengths} />
+          </button>
         </div>
         <div className={styles.dockActions}>
           <button
