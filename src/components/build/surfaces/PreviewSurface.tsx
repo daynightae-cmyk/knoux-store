@@ -87,6 +87,13 @@ export function PreviewSurface({ cinematic = false, workspace = false, compactFi
     const stop = observePreview(view, (entry) => setObservations((old) => [...old, { ...entry, id: Date.now() + old.length }].slice(-100)));
     return () => { stop(); dispatch({ type: 'preview/console', consoleState: 'idle' }); };
   }, [ready, frameLoad, dispatch]);
+  /* The Engineering Quick Actions card arms this inspector through one window
+     event — the same toggle as the pane's own INSPECT button, no second state. */
+  useEffect(() => {
+    const arm = () => setInspecting((value) => !value);
+    window.addEventListener('knoux:preview-inspect', arm);
+    return () => window.removeEventListener('knoux:preview-inspect', arm);
+  }, []);
   useEffect(() => {
     if (!ready) return;
     let root: HTMLElement | null = null;

@@ -24,6 +24,7 @@ import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { createGenerationRequestLock, generateEngineeringProposal } from './DevWorkspaceHome';
 import { currentWorkspaceVerificationChecks } from './verification-results';
+import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { IntelligenceStrip } from '../generator/IntelligenceStrip';
 import { KFluxFrame } from '../surfaces/KFluxFrame';
 import { LivingSigil } from './LivingSigil';
@@ -252,6 +253,7 @@ export function EngineeringWorkspace({
   }
 
   const checks = currentWorkspaceVerificationChecks(state);
+  const buildCheck = checks.find((entry) => entry.id === 'build');
   const check = (id: string) => checks.find((entry) => entry.id === id);
   const checkState = (id: string, task: string): StageState => {
     const receipt = check(id);
@@ -300,6 +302,30 @@ export function EngineeringWorkspace({
   /* The preview is ready only when the real iframe document reported it for
      this exact URL. A runtime URL alone is not readiness. */
   const previewReady = state.preview.readiness === 'ready' && state.preview.readyUrl === previewUrl;
+
+  /* Reference side column: every action is a real bridge to the measured
+     preview. Reload dispatches the reducer event, the inspector arms
+     PreviewSurface's same-origin DOM reader through one window event, and the
+     copy action writes the measured runtime URL — nothing here invents a
+     result; each outcome is reported back as a status note. */
+  const [sideNote, setSideNote] = useState<string | null>(null);
+  const copyPreviewLink = useCallback(async () => {
+    if (!previewUrl) return;
+    try {
+      await navigator.clipboard.writeText(previewUrl);
+      setSideNote('Preview link copied to the clipboard.');
+    } catch {
+      setSideNote('Clipboard access was refused by the browser.');
+    }
+  }, [previewUrl]);
+  const armInspector = useCallback(() => {
+    if (!previewReady) {
+      setSideNote('Inspection needs a loaded same-origin document.');
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('knoux:preview-inspect'));
+    setSideNote('DOM inspector armed — click an element in the canvas.');
+  }, [previewReady]);
 
   const activitySteps = [
     { label: 'Preparing', state: planning ? 'done' : 'pending' },
@@ -379,6 +405,7 @@ export function EngineeringWorkspace({
         <div className={styles.viewBody}>
         <section className={styles.preview} data-active={primaryTab === 'preview'} aria-label="Live preview">
           {leftTab === 'preview' ? (
+            <div className={styles.previewSplit}>
             <div className={styles.previewBody} ref={previewBody} data-preview-ready={previewReady ? '' : undefined}>
               <KFluxFrame state={planning ? 'generating' : previewReady ? 'connected' : previewUrl ? 'validating' : 'idle'}>
                 {previewUrl ? (
@@ -395,6 +422,38 @@ export function EngineeringWorkspace({
                   </div>
                 )}
               </KFluxFrame>
+            </div>
+            <aside className={styles.previewSide} aria-label="Preview overview and quick actions">
+              <section className={styles.overviewCard}>
+                <header>
+                  <StageIcon kind="runtime" />
+                  <h2>Preview Overview</h2>
+                  <span className={styles.liveBadge} data-state={previewReady ? 'live' : previewUrl ? 'pending' : 'idle'}>{previewReady ? 'Live' : previewUrl ? 'Loading' : 'Offline'}</span>
+                </header>
+                <div className={styles.overviewBody}>
+                  <span className={styles.overviewGlyph} aria-hidden="true">
+                    <svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false">
+                      {MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="none" stroke="var(--gold-soft)" strokeWidth="10" strokeLinejoin="round" />)}
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>{previewReady ? 'Application Ready' : previewUrl ? 'Awaiting document' : 'No preview runtime'}</strong>
+                    <small>{previewReady ? 'The same-origin document is loaded and serving.' : previewUrl ? 'The preview reports live only after the real document loads.' : 'Open or import a project that reports a runtime URL.'}</small>
+                  </div>
+                </div>
+                <button type="button" className={styles.openTab} disabled={!previewUrl} title={previewUrl ? 'Open the preview in a new browser tab' : 'No runtime URL measured yet'} onClick={() => { if (previewUrl) window.open(previewUrl, '_blank', 'noopener'); }}>Open in New Tab ↗</button>
+              </section>
+              <section className={styles.actionsCard}>
+                <header>
+                  <StageIcon kind="check" />
+                  <h2>Quick Actions</h2>
+                </header>
+                <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}><strong>Reload Preview</strong><small>Refresh the preview</small></button>
+                <button type="button" disabled={!previewReady} title={previewReady ? 'Arm the DOM inspector over the loaded document' : 'Inspection needs a loaded same-origin document'} onClick={armInspector}><strong>Inspect DOM</strong><small>Inspect and debug</small></button>
+                <button type="button" disabled={!previewUrl} title={previewUrl ? 'Copy the measured preview URL' : 'No runtime URL measured yet'} onClick={() => void copyPreviewLink()}><strong>Copy Preview Link</strong><small>Share the preview URL</small></button>
+                {sideNote ? <p className={styles.sideNote} role="status">{sideNote}</p> : null}
+              </section>
+            </aside>
             </div>
           ) : (
             <div className={styles.previewBody}>
@@ -533,6 +592,17 @@ export function EngineeringWorkspace({
         </aside>
         </div>
       </section>
+
+      {/* Reference fact strip: the five facts the operator checks first, read
+          from the real state — adapter environment, measured project, branch,
+          the build receipt at this exact HEAD, and the runtime status. */}
+      <dl className={styles.factStrip} aria-label="Workspace facts">
+        <div><StageIcon kind="runtime" /><div><dt>Environment</dt><dd>{state.adapter.environment}</dd></div></div>
+        <div><StageIcon kind="build" /><div><dt>Project</dt><dd>{state.project?.name ?? 'UNREAD'}</dd></div></div>
+        <div><StageIcon kind="code" /><div><dt>Branch</dt><dd>{state.git?.branch ?? 'NO BRANCH'}</dd></div></div>
+        <div><StageIcon kind="test" /><div><dt>Last Build</dt><dd>{buildCheck ? `${buildCheck.status.toUpperCase()}${state.verification?.capturedAt ? ` · ${state.verification.capturedAt.slice(11, 19)}` : ''}` : 'NOT RUN AT THIS HEAD'}</dd></div></div>
+        <div><StageIcon kind="check" /><div><dt>Status</dt><dd data-state={state.runtime.status === 'running' ? 'ok' : undefined}>{state.runtime.url ? state.runtime.status.toUpperCase() : 'NO RUNTIME REPORTED'}</dd></div></div>
+      </dl>
 
       <form ref={composerRef} className={styles.composer} onSubmit={(event) => void submit(event)}>
         <label className={styles.visuallyHidden} htmlFor="engineering-requirement">Describe what KNOUX should build or refine</label>

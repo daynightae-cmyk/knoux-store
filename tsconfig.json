@@ -48,7 +48,15 @@
     ".next-r4w1/types/**/*.ts",
     ".next-r4w1/dev/types/**/*.ts",
     ".next-r4merge/types/**/*.ts",
-    ".next-r4merge/dev/types/**/*.ts"
+    ".next-r4merge/dev/types/**/*.ts",
+    ".next-fau/types/**/*.ts",
+    ".next-fau/dev/types/**/*.ts",
+    ".next-fauverify/types/**/*.ts",
+    ".next-fauverify/dev/types/**/*.ts",
+    ".next-verify/types/**/*.ts",
+    ".next-verify/dev/types/**/*.ts",
+    ".next-dev/types/**/*.ts",
+    ".next-dev/dev/types/**/*.ts"
   ],
   "exclude": [
     "qa",
