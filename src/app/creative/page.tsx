@@ -61,18 +61,22 @@ export default function CreativePage() {
                   <p className="discipline__statement">{discipline.statement}</p>
                   <Link href={`/creative/${discipline.slug}`} className="action" style={{ marginTop: 18 }}>EXPLORE DISCIPLINE <span className="action-arrow" aria-hidden="true">↗</span></Link>
                   <div className="discipline__list">
-                    <h3>DELIVERABLES</h3>
-                    <ul>
-                      {discipline.deliverables.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <h3>PRINCIPLES</h3>
-                    <ul>
-                      {discipline.principles.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    <div className="discipline__block">
+                      <h3>DELIVERABLES</h3>
+                      <ul>
+                        {discipline.deliverables.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="discipline__block">
+                      <h3>PRINCIPLES</h3>
+                      <ul>
+                        {discipline.principles.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
                 <div>
