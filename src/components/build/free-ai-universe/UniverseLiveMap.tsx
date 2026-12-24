@@ -247,8 +247,8 @@ export function UniverseLiveMap({ pins, activeId, onSelect }: Readonly<{
               <circle className={styles.pinRing} cx={x} cy={y} r={hot ? 8.5 : 7} />
               <circle className={styles.pinCore} cx={x} cy={y} r={hot ? 4.2 : 3.6} />
               {!spread && group.length > 1 ? <>
-                <circle className={styles.pinCountDot} cx={x + 7} cy={y - 6} r={6} />
-                <text className={styles.pinCount} x={x + 7} y={y - 3.2} textAnchor="middle">{group.length}</text>
+                <circle className={styles.pinCountDot} cx={x + 9} cy={y - 8} r={8.5} />
+                <text className={styles.pinCount} x={x + 9} y={y - 4.2} textAnchor="middle">{group.length}</text>
               </> : null}
               {spread || hot || labelIds.has(anchor.id) ? (
                 <text className={styles.pinLabel} x={x} y={y - 16} textAnchor="middle">{spread || hot ? pin.name : pin.label.split(',')[0]}</text>

@@ -167,11 +167,11 @@ export function FreeAiUniverse() {
   // One element per tab, built only when the catalogue is renderable. React
   // mounts just the selected entry, so no hidden view runs its own effects.
   const views = snapshot && !loading && !error ? {
-    overview: <OverviewView snapshot={snapshot} markers={markers} selected={selected} onSelect={selectProvider} recentEvidence={recentEvidence} filters={{ query, setQuery, classes, toggleClass, resetFilters }} latestCheck={latestCheck} />,
+    overview: <OverviewView snapshot={snapshot} markers={markers} selected={selected} onSelect={selectProvider} recentEvidence={recentEvidence} filters={{ query, setQuery, classes, toggleClass, resetFilters }} latestCheck={latestCheck} onOpenProviders={() => setTab('providers')} />,
     providers: <ProviderDiscoveryView snapshot={snapshot} providers={discoveryProviders} query={query} setQuery={setQuery} offerClass={offerClass} setOfferClass={setOfferClass} apiOnly={apiOnly} setApiOnly={setApiOnly} noCard={noCard} setNoCard={setNoCard} selected={selected} onSelect={selectProvider} detailTab={detailTab} setDetailTab={setDetailTab} />,
     models: <ModelExplorerView models={filteredModels} total={canonicalModels.length} freeByProvider={freeByProvider} query={query} setQuery={setQuery} modelFilter={modelFilter} setModelFilter={setModelFilter} capability={capability} setCapability={setCapability} selectedModel={selectedModel} onSelectModel={setSelectedModel} />,
     connect: <ConnectionView snapshot={snapshot} selected={selected} onSelect={selectProvider} connectionByProvider={connections} persistence={providerOs?.persistence ?? 'BLOCKED'} blocker={providerOs?.blocker} />,
-    agents: <AgentsView providerOs={providerOs} />,
+    agents: <AgentsView providerOs={providerOs} onOpenConnection={() => setTab('connect')} />,
     create: <CreateView snapshot={snapshot} trialActivations={trialActivations} onActivateTrial={activateTrial} persistence={providerOs?.persistence ?? 'BLOCKED'} blocker={providerOs?.blocker} />,
   } satisfies Record<Tab, ReactNode> : null;
 

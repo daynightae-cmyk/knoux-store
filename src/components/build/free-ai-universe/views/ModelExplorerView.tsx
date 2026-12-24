@@ -81,7 +81,7 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
           const key = `${model.providerId}:${model.modelId}`;
           const selected = key === selectedModel;
           return <article key={key} className={selected ? styles.modelCardSelected : styles.modelCard}>
-            <div className={styles.modelCardHead}><ProviderGlyph id={model.providerId} name={model.providerId} size={36} /><div className={styles.cardIdentity}><h3>{model.displayName}</h3><p>{model.providerId} · {model.modelId}</p></div></div>
+            <div className={styles.modelCardHead}><ProviderGlyph id={model.providerId} name={model.providerId} size={36} /><div className={styles.cardIdentity}><h3 title={model.displayName}>{model.displayName}</h3><p title={`${model.providerId} · ${model.modelId}`}>{model.providerId} · {model.modelId}</p></div></div>
             <div className={styles.chipRow}>
               {/* The pills state this MODEL's registry flag, its lifecycle and
                   its context. The provider's plan is a separate chip; it is
@@ -109,7 +109,7 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
           {['Chat', 'Playground', 'Code', 'Studio'].map((label, index) => <button key={label} type="button" role="tab" aria-selected={index === 0} tabIndex={index === 0 ? 0 : -1}>{label}</button>)}
         </div>
         <div className={styles.chatBody}>
-          <OrbitMark size={64} />
+          <OrbitMark size={48} />
           <h2>KNOUX Runtime</h2>
           <p>The managed runtime identity is not verified in this deployment. Run-now stays disabled until a real connected provider supplies a measured model.</p>
           <ul className={styles.chatHints}><li>Select a model</li><li>Connect a provider</li><li>Send a prompt</li></ul>

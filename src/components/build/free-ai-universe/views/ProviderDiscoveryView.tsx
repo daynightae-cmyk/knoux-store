@@ -54,7 +54,7 @@ function ProviderCard({ provider, selected, onSelect }: Readonly<{ provider: Cat
   return <article className={selected ? styles.providerCardSelected : styles.providerCard}>
     <div className={styles.providerCardTop}>
       <ProviderGlyph id={provider.id} name={provider.name} size={40} />
-      <div className={styles.cardIdentity}><h3>{provider.name}</h3><p>{humanise(provider.providerType)}</p></div>
+      <div className={styles.cardIdentity}><h3 title={provider.name}>{provider.name}</h3><p>{humanise(provider.providerType)}</p></div>
       <span className={styles.cardCount} title={offerCount}>{provider.offers.length}</span>
     </div>
     <div className={styles.chipRow}>

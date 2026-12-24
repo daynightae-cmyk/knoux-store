@@ -45,7 +45,6 @@ export function SearchInput({ value, onChange, placeholder }: Readonly<{ value: 
   return <label className={styles.searchField}>
     <span className={styles.searchGlyph} aria-hidden="true">⌕</span>
     <input type="search" value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} aria-label={placeholder} />
-    <kbd aria-hidden="true">⌘ K</kbd>
   </label>;
 }
 
