@@ -117,7 +117,38 @@ Live inspection (`scripts/alt-diag.mjs`):
 
 ---
 
-## Stage 2b/2d (2026-12-25) — global text floor + shell hit boxes
+## Stage 2c (2026-12-25) — deep visual composition
+
+**Creative discipline rows (committed `0a9ab342`):**
+- Root-caused an inverted hierarchy: markup used `<h3>` for the
+  DELIVERABLES/PRINCIPLES eyebrows while CSS styled `.discipline__list h4`
+  (matches nothing) — both eyebrows inherited the 40px display size meant
+  for the title. Fixed: display style moved to `.discipline h2`
+  (clamp 26–42px), eyebrows are 10px mono with a 34px rule accent, and the
+  two lists now sit in a two-column grid (1 column < 700px), breaking the
+  seven-fold vertical repetition. Verified at 1672×941 and 390×844
+  (`p8-s2c-shots/creative_*.png`).
+
+**/build guest view — evaluated, measured, left intact (already strong):**
+- Command-center composition with violet/gold edge atmosphere, full
+  sidebar, honest zero states ("لا مشاريع بعد", UNKNOWN/WITHHELD labels) —
+  matches the owner's visual laws (C1–C7 spirit, no data fabrication).
+- Three suspected defects were disproven by live measurement:
+  1. broken bidi title "الم Projectو" — actual DOM text is
+     "نظرة عامة على المشروع" (screenshot artifact);
+  2. "غير م" truncation on Android/Windows chips — actual text
+     "غير متاح", overflow: visible, height 15px, nothing clipped;
+  3. mascot over the assistant launch button — the dock has
+     `pointer-events: none` and `elementFromPoint` at button center
+     returns the button itself. No occlusion.
+
+**/growth SystemIndex:** five index rows at opacity 0 until scrolled into
+view; verified the reveal fires on `scrollIntoView` (opacity 0 → 1) —
+intended reveal-on-scroll, not missing content.
+
+---
+
+## Stage 2b/2d (2026-12-25) - global text floor + shell hit boxes
 
 **Text floor:** every CSS `font-size` rule below **10px** in crawled page
 content was raised to 10px: 152 rules in `globals.css` + 108 rules across 16
