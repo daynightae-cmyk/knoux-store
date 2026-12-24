@@ -1,4 +1,4 @@
-# P8 — Visual Recovery Evidence (stage 1)
+# P8 — Visual Recovery Evidence (stage 1 + stage 2a)
 
 Measured: production build on `http://127.0.0.1:3457` (`.next-verify`), Playwright 390×844 `isMobile`, HEAD `575e1956` + working-tree fixes.
 
@@ -114,3 +114,28 @@ Live inspection (`scripts/alt-diag.mjs`):
   /build/free-ai-universe 60 (60). Remaining per-route controls are stage 2.
 - Intro film state machine observed live: `film` → `home` after ~30s; host stays
   mounted as the corner mascot afterwards (explains old audit captures).
+
+---
+
+## Stage 2a (2026-12-25)
+
+Measured and fixed (all hit-area fixes use padding + equal negative margins or
+touch-only media queries, so visual layout is unchanged):
+
+| Control | Before | After | Fix |
+|---|---|---|---|
+| `.footer-bottom nav a` (every route) | 16×14 | 36–53×**48** | padding 17px + margin −17px (≤760px) |
+| `button.mobile-toggle` (header, every route) | 59×16 | 63×**48** | padding 17px 8px + equal block margins (≤860px and ≤1100px) |
+| `.sr__record-activate` "إظهار" (/products) | 45×19 | 65×**47** | coarse-pointer padding 18px |
+| `.sr__record-link` "REPOSITORY ↗" (/products) | 80×12 | 96×**48** | coarse-pointer padding 18px |
+| `/store` hero kicker under fixed header | kicker top ≈26px under 68px header | `.store` padding-top **84px** (≤600px) | clears the header |
+| `/products` route tapSmall count | 91 | **81** | footer + sr-panel fixes |
+
+Non-defects verified (no change):
+- `button.constellation__node` measured 13×3px by the probe is an **entry-
+  animation artifact**; after settle they are 52–74 × 84–89px
+  (`scripts/products-settle.mjs` output). Real hit areas are large.
+
+Stage 2 remaining (per-route catalog rows, 18px tall: `/creative` CR-0x rows,
+`/engineering`, `/web`, `/growth` division links; tiny-text campaign on
+`/products` 286 tiny / 193 ultra and `/wordpress/*`).
