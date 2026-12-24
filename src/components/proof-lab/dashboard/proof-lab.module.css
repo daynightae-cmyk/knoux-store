@@ -107,7 +107,7 @@
 
 .liveLabel {
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -118,7 +118,7 @@
   padding: 0;
   background: none;
   color: var(--text-2);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   text-decoration: underline;
@@ -237,7 +237,7 @@
 
 .counter span {
   color: var(--text-2);
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -538,7 +538,7 @@
 .stageLabel {
   max-width: 96px;
   color: var(--text-3);
-  font-size: 9.5px;
+  font-size: 10px;
   line-height: 1.18;
   text-align: center;
 }
@@ -697,7 +697,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg-2) 22%, transparent);
   color: var(--text-2);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -723,7 +723,7 @@
 
 .currentWhen {
   color: var(--text-3);
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -769,7 +769,7 @@
 
 .runFacts dt {
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
@@ -795,7 +795,7 @@
   gap: 5px;
   margin-inline-start: auto;
   color: var(--kpl-gold);
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -969,7 +969,7 @@
 
 .evidenceFacts dt {
   color: var(--text-3);
-  font-size: 7px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
@@ -987,7 +987,7 @@
   gap: 5px;
   margin: 7px 14px 0;
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -1081,7 +1081,7 @@
 .compareList p {
   margin: 0;
   color: var(--text-3);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.02em;
 }
 
@@ -1155,7 +1155,7 @@
   margin: 1px 0 0;
   overflow: hidden;
   color: var(--text-3);
-  font-size: 8.5px;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1168,7 +1168,7 @@
   border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
   border-radius: 999px;
   color: var(--text-2);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-overflow: ellipsis;
@@ -1220,7 +1220,7 @@
 .smallEmpty small {
   max-width: 260px;
   color: var(--text-3);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1.45;
 }
 
@@ -1285,7 +1285,7 @@
 .passportKind {
   margin-top: 2px;
   color: var(--text-2);
-  font-size: 5.5px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.13em;
 }
@@ -1294,7 +1294,7 @@
   margin-top: 6px;
   overflow: hidden;
   color: var(--text-1);
-  font-size: 8px;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1303,7 +1303,7 @@
   margin-top: auto;
   padding-top: 5px;
   color: var(--text-3);
-  font-size: 5.5px;
+  font-size: 10px;
   letter-spacing: 0.04em;
 }
 
@@ -1318,7 +1318,7 @@
 .passportCopy p {
   margin: 0;
   color: var(--text-3);
-  font-size: 9.5px;
+  font-size: 10px;
   line-height: 1.45;
 }
 
@@ -1332,14 +1332,14 @@
   align-items: center;
   gap: 4px;
   color: var(--text-3) !important;
-  font-size: 8.5px !important;
+  font-size: 10px !important;
 }
 
 .passportCopy .solidCta {
   min-height: 28px;
   padding: 6px 10px;
   margin-top: 2px;
-  font-size: 9.5px;
+  font-size: 10px;
 }
 
 /* ---------------------------------------------------------------- states */
@@ -1390,7 +1390,7 @@
   padding-top: 11px;
   border-top: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.13em;
 }
@@ -1438,7 +1438,7 @@
   }
 
   .stageLabel {
-    font-size: 9px;
+    font-size: 10px;
   }
 }
 
@@ -1575,7 +1575,7 @@
 
   .stageLabel {
     max-width: 100px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .workbench {
@@ -1632,7 +1632,7 @@
 
   .provenance {
     gap: 6px 12px;
-    font-size: 7px;
+    font-size: 10px;
   }
 }
 
@@ -1654,7 +1654,7 @@
   }
 
   .counter span {
-    font-size: 7.5px;
+    font-size: 10px;
     letter-spacing: 0.1em;
   }
 

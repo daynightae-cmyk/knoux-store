@@ -78,6 +78,21 @@ Stage 2a (committed `5c588b03`):
 - Non-defect: `constellation__node` 13×3px probe reading is an entry-
   animation artifact — settled size 52–74 × 84–89px (products-settle.mjs).
 
+Stage 2b/2d (2026-12-25) — global text floor + shell hit areas:
+- Every CSS font-size rule < 10px in crawled page content raised to 10px:
+  152 rules in globals.css + 108 across 16 component modules. Remaining
+  <10px rules are only in the awakening intro-film overlays (by design).
+- Ultra text (<10px) measured on mobile: /products 193→28, /creative 24→0,
+  /store 12→0, /web 28→0, /engineering 13→0, /growth 30→7.
+- Shell hit boxes to 48px on touch/small screens: page crumbs (45/route),
+  signal-rail links (43/route), actions and tags (border-preserving
+  pseudo-element overlays), brand, footer logo, header replay. A +4px row
+  overflow this introduced on /growth (nowrap rail) was measured and fixed
+  with vertical-only margins — overflow 0 on all nine probed routes.
+- Route tapSmall (before → after): /store 39→35, /products 91→75,
+  /creative 83→79, /web 60→49, /growth 60→50, /engineering 74→71.
+  Evidence: p8-s2d.json, p8-s2-shots/mobile_growth_s2d.png.
+
 Stage 2 remainder OPEN (next session):
 - Per-route tap targets < 48px: `/products` 81, `/creative` 83,
   `/engineering` 74, `/web` 60, `/growth` 60, `/build/free-ai-universe` 60

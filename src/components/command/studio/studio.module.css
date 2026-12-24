@@ -103,7 +103,7 @@
 [data-production-theatre] .toolbar h2 { margin: 0; font-size: clamp(16px, 1.4vw, 22px); font-weight: 650; line-height: 1.15; }
 [data-production-theatre] .toolbar .state {
   padding: 4px 8px; border-color: color-mix(in srgb, var(--brand) 40%, transparent); border-radius: 999px;
-  font-size: 9px; color: var(--text-1); background: var(--bg-2); text-align: center;
+  font-size: 10px; color: var(--text-1); background: var(--bg-2); text-align: center;
 }
 [data-production-theatre] .body { display: block; }
 [data-production-theatre] .canvasColumn { background: transparent; }

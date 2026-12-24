@@ -1,4 +1,4 @@
-# P8 — Visual Recovery Evidence (stage 1 + stage 2a)
+# P8 - Visual Recovery Evidence (stage 1 + stage 2a/2b/2d)
 
 Measured: production build on `http://127.0.0.1:3457` (`.next-verify`), Playwright 390×844 `isMobile`, HEAD `575e1956` + working-tree fixes.
 
@@ -114,6 +114,41 @@ Live inspection (`scripts/alt-diag.mjs`):
   /build/free-ai-universe 60 (60). Remaining per-route controls are stage 2.
 - Intro film state machine observed live: `film` → `home` after ~30s; host stays
   mounted as the corner mascot afterwards (explains old audit captures).
+
+---
+
+## Stage 2b/2d (2026-12-25) — global text floor + shell hit boxes
+
+**Text floor:** every CSS `font-size` rule below **10px** in crawled page
+content was raised to 10px: 152 rules in `globals.css` + 108 rules across 16
+component CSS modules (proof-lab, command, wordpress, documents, signal,
+kxvpn, i18n, identity, build/dev, navigation). Remaining <10px rules exist
+only in the awakening intro-film overlays (`src/components/awakening/*`, 42
+rules) — cinematic overlay, not crawled page content, unchanged by design.
+
+**Ultra text (<10px) measured on mobile (before → after):** `/products`
+193→28, `/creative` 24→0, `/store` 12→0, `/web` 28→0, `/engineering` 13→0,
+`/growth` 30→7, `/command/campaigns` 6, `/wordpress/plugins` 1. Residuals
+come from computed styles of dynamic components, not CSS rules.
+
+**Shell hit boxes (padding + equal negative margins under
+`(pointer:coarse), (max-width:760px)`; pseudo-element overlays for bordered
+controls so the visible border is pixel-identical):**
+
+| Control | Before | After |
+|---|---|---|
+| `.page-crumb a` (every route) | 48×18 | 48px tall |
+| `.signal-rail a` (43 links/route) | ~118×18 | **48px tall** (vertical-only padding — horizontal margins caused a +4px row overflow on `/growth`, measured and fixed) |
+| `a.action` | 44px | 44px visible + overlay → 48px hit |
+| `.tag--button` | 40px | 40px visible + overlay → 48px hit |
+| `.brand`, `.footer-logo`, `.header-replay` | 30/39/44 | 48 |
+
+**Route tapSmall counts (before this run → after, mobile 390px):** `/store`
+39→35, `/products` 91→**75**, `/creative` 83→**79**, `/web` 60→**49**,
+`/growth` 60→**50**, `/engineering` 74→**71**, `/wordpress/plugins` →77,
+`/work` →33, `/command/campaigns` →21. Overflow = 0 on all nine probed
+routes (`p8-s2d.json`), console errors 0 everywhere.
+Screenshot: `p8-s2-shots/mobile_growth_s2d.png`.
 
 ---
 

@@ -553,7 +553,7 @@
     radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 60%),
     var(--bg-0);
   color: var(--text-3);
-  font-size: 9px;
+  font-size: 10px;
 }
 .themeChoiceImage img {
   width: 100%;
@@ -586,7 +586,7 @@
   white-space: nowrap;
 }
 .choiceCopy strong { font-size: 11.5px; font-weight: 650; }
-.choiceCopy small { color: var(--text-2); font-size: 9.5px; }
+.choiceCopy small { color: var(--text-2); font-size: 10px; }
 .choiceArrow {
   align-self: center;
   color: var(--brand);
@@ -719,7 +719,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--brand) 8%, transparent);
   color: var(--text-1) !important;
-  font-size: 8px !important;
+  font-size: 10px !important;
   letter-spacing: .08em !important;
 }
 .previewStatus i {
@@ -796,7 +796,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--brand) 7%, transparent);
   color: var(--text-1);
-  font-size: 9px;
+  font-size: 10px;
 }
 .pluginPreviewHero {
   display: flex;
@@ -919,7 +919,7 @@
   cursor: not-allowed;
   opacity: .72;
 }
-.previewActions button:disabled small { font-size: 8px; }
+.previewActions button:disabled small { font-size: 10px; }
 .shareStatus {
   flex-basis: 100%;
   padding: 8px 11px;
@@ -1035,7 +1035,7 @@
     box-shadow: 0 0 18px color-mix(in srgb, var(--warm-5) 18%, transparent);
   }
   .mobileCockpitDock button span { color: var(--text-2); font-size: 15px; }
-  .mobileCockpitDock button small { color: var(--text-3); font-size: 8px; }
+  .mobileCockpitDock button small { color: var(--text-3); font-size: 10px; }
 }
 
 @media (max-width: 600px) {
@@ -1059,13 +1059,13 @@
     border-radius: 22px;
   }
   .previewHeader { gap: 5px; min-height: 49px; padding: 7px 7px; }
-  .previewScope button { min-height: 29px; padding: 4px 8px; font-size: 9.5px; }
+  .previewScope button { min-height: 29px; padding: 4px 8px; font-size: 10px; }
   .deviceSwitch { gap: 1px; padding: 2px; }
   .deviceSwitch button { width: 28px; min-height: 29px; font-size: 13px; }
   .previewScroll { padding: 10px 10px 15px; }
   .previewIdentity { gap: 7px; margin-bottom: 8px; }
   .previewIdentity h2 { font-size: clamp(17px, 5vw, 22px); }
-  .previewIdentity p { font-size: 9.5px; }
+  .previewIdentity p { font-size: 10px; }
   .previewStatus { display: none; }
   .previewDetails { margin-top: 9px; padding: 10px; }
   .cockpitFacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1077,7 +1077,7 @@
   }
   .pluginPreviewIcon { width: 68px; height: 68px; border-radius: 18px; }
   .pluginPreviewHero strong { font-size: clamp(17px, 5vw, 23px); }
-  .pluginPreviewHero small { font-size: 9.5px; }
+  .pluginPreviewHero small { font-size: 10px; }
   .previewActions { min-height: 55px; padding: 8px; gap: 6px; }
   .previewActions button, .previewActions a { flex: 1 1 auto; min-height: 44px; padding: 7px 9px; font-size: 11px; }
   .cockpitSheet, .draftPanel {
