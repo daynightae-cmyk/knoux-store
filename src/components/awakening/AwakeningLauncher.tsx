@@ -111,17 +111,17 @@ export function AwakeningLauncher({
         className="awakening-key"
         data-knoux-key="hero"
         onClick={activate}
-        aria-label={t('Activate the KNOuX awakening')}
+        aria-label={`${t('Activate the KNOuX awakening')} — K ${t('AWAKEN')}`}
       >
         <span className="awakening-key__halo" aria-hidden="true" />
         <span className="awakening-key__rim" aria-hidden="true" />
         <span className="awakening-key__surface">
           <span className="awakening-key__cursor" aria-hidden="true">
             ↖
-          </span>
+          </span>{' '}
           <span className="awakening-key__legend" aria-hidden="true">
             K
-          </span>
+          </span>{' '}
           <span className="awakening-key__sub" aria-hidden="true">
             {t('AWAKEN')}
           </span>

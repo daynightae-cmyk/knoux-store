@@ -52,7 +52,7 @@ export default async function MarketCatalogPage({ searchParams }: Readonly<{ sea
       <CatalogBrowser items={cards} categories={categories} initialCategory={category ?? 'all'} initialQuery={q ?? ''} />
 
       <div className={styles.panel}>
-        <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h3>Why there is no price, rating or download figure</h3></div>
+        <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h2>Why there is no price, rating or download figure</h2></div>
         <p className={styles.note}>
           The registry contract in this repository stores template manifests, licences and remix rights. It does not store a price,
           a rating, a sale or a download. A marketplace service would own those measurements, and none is connected to this

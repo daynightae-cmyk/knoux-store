@@ -22,7 +22,7 @@ export default async function WebPage({ searchParams }: WebPageProps) {
   const { system } = await searchParams;
   const initialSystem = Array.isArray(system) ? system[0] : system;
   return (
-    <main id="main-content" className={styles.page} tabIndex={-1}>
+    <main id="main-content" className={styles.page} tabIndex={-1} aria-label="Web systems studio">
       <TrackOnView event={{ type: 'division_opened', division: 'web', route: '/web' }} />
       <PageIntro
         index="03"

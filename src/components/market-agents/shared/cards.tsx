@@ -25,7 +25,7 @@ export type TemplateCardProps = {
   readonly headingLevel?: 'h2' | 'h3';
 };
 
-export function TemplateCard({ slug, name, category, version, technologies, meta, art, headingLevel = 'h3' }: TemplateCardProps) {
+export function TemplateCard({ slug, name, category, version, technologies, meta, art, headingLevel = 'h2' }: TemplateCardProps) {
   const Heading = headingLevel;
   return (
     <article className={styles.card} title={`v${version} · ${meta} · ${technologies.join(', ') || 'no technology list recorded'}`}>
@@ -76,11 +76,11 @@ export function AgentCard({ slug, displayName, roleLabel, summary, capabilities,
       </div>
       <div className={styles.cardBody}>
         <span className={styles.agentRole}>{roleLabel}</span>
-        <h3 className={styles.cardTitle}>
+        <h2 className={styles.cardTitle}>
           <Link className={styles.cardTitleLink} href={`/build/agents/${slug}`}>
             <bdi dir="ltr">{displayName}</bdi>
           </Link>
-        </h3>
+        </h2>
         <p className={styles.cardText} dir="ltr" style={{ textAlign: 'right' }}>{shortSummary}</p>
         <div className={styles.tags} aria-label="أبرز القدرات">
           {shown.map((capability) => (

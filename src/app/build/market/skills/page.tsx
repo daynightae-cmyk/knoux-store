@@ -38,7 +38,7 @@ export default function MarketSkillsPage() {
       </section>
 
       <div className={styles.panel}>
-        <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h3>Registry integrity</h3></div>
+        <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h2>Registry integrity</h2></div>
         <p className={styles.note}>
           parsed {integrity.parsed}/{integrity.total} skill records
           {integrity.rejected.length > 0 ? ` — rejected: ${integrity.rejected.join(', ')}` : ' — none rejected'}

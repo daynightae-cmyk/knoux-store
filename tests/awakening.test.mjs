@@ -609,7 +609,7 @@ test('no per-frame React state, no new renderer, no unbounded loop', () => {
 
 test('the trigger surface is a real keyboard control in the header and menu', () => {
   assert.match(launcherSource, /<button\s+type="button"/);
-  assert.match(launcherSource, /aria-label=\{t\('Activate the KNOuX awakening'\)\}/);
+  assert.match(launcherSource, /aria-label=\{`\$\{t\('Activate the KNOuX awakening'\)\} — K \$\{t\('AWAKEN'\)\}`\}/);
   assert.match(triggerCss, /\.awakening-key/);
   assert.match(triggerCss, /\.awakening-header/);
   assert.match(triggerCss, /\.awakening-menu/);

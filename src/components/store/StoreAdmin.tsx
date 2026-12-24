@@ -228,9 +228,9 @@ export function StoreAdmin() {
     }
   }
 
-  if (state === 'loading') return <p className={styles.muted}>Loading the back office…</p>;
-  if (state === 'forbidden') return <p className={`${styles.notice} ${styles['notice--warn']}`}>The back office requires a signed-in operator listed in <code>KNOUX_BUILD_OPERATOR_IDS</code>. No store data is shown to anyone else.</p>;
-  if (state === 'error') return <p className={`${styles.notice} ${styles['notice--warn']}`}>The back office could not reach the store database.</p>;
+  if (state === 'loading') return <div className={styles.stack}><h1 className={styles.heading}>Store back office</h1><p className={styles.muted}>Loading the back office…</p></div>;
+  if (state === 'forbidden') return <div className={styles.stack}><h1 className={styles.heading}>Store back office</h1><p className={`${styles.notice} ${styles['notice--warn']}`}>The back office requires a signed-in operator listed in <code>KNOUX_BUILD_OPERATOR_IDS</code>. No store data is shown to anyone else.</p></div>;
+  if (state === 'error') return <div className={styles.stack}><h1 className={styles.heading}>Store back office</h1><p className={`${styles.notice} ${styles['notice--warn']}`}>The back office could not reach the store database.</p></div>;
 
   return (
     <div className={styles.stack}>

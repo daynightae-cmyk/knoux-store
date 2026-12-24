@@ -90,7 +90,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header lang={language} dir={siteDirection(language)} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header lang={language} dir={siteDirection(language)} aria-label={t('Site header')} className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <Link href="/" className="brand" data-k-key="knoux-home">
           <span className="brand-dot" aria-hidden="true" />
           KNOuX

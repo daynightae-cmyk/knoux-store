@@ -247,7 +247,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
   gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
+.categoryRow > li { display: flex; min-width: 0; list-style: none; }
+.categoryRow > li > .categoryTile { flex: 1 1 auto; min-width: 0; }
 .categoryTile {
   position: relative;
   isolation: isolate;

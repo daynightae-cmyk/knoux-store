@@ -174,8 +174,8 @@ export function UniverseLiveMap({ pins, activeId, onSelect }: Readonly<{
   return <div className={styles.mapStage}>
     <svg
       viewBox="0 0 1000 520"
-      role="img"
-      aria-label="Headquarters map. Pins are company seats, not inference sites."
+      role="group"
+      aria-label="Headquarters map. Pins are company seats, not inference sites. Tab to a pin, then press Enter or Space to open it."
       onPointerDown={(event) => {
         if (event.pointerType !== 'mouse' || event.button !== 0) return;
         drag.current = { x: event.clientX, y: event.clientY, cx: target.current.x, cy: target.current.y, moved: false };
@@ -219,12 +219,20 @@ export function UniverseLiveMap({ pins, activeId, onSelect }: Readonly<{
             const x = anchor.x + Math.cos(angle) * radius;
             const y = anchor.y + Math.sin(angle) * radius;
             const hot = activeId === pin.id || hover === pin.id;
+            const countBadge = !spread && group.length > 1;
+            /* What the pin shows is what its name starts with: the city (or
+               provider name when focused/spread) plus the count badge. Axe
+               label-content-name-mismatch requires the visible words to be a
+               contiguous part of the accessible name. */
+            const shownText = spread || hot ? pin.name : pin.label.split(',')[0];
+            const visibleLead = countBadge ? `${group.length} ${shownText}` : shownText;
+            const pinName = `${visibleLead} — ${pin.name}, headquarters ${pin.label}`;
             return <g
               key={pin.id}
               className={styles.mapPin}
               tabIndex={0}
               role="button"
-              aria-label={`${pin.name}, headquarters ${pin.label}`}
+              aria-label={pinName}
               onMouseEnter={() => setHover(pin.id)}
               onMouseLeave={() => setHover((value) => (value === pin.id ? null : value))}
               onClick={(event) => {
@@ -246,12 +254,12 @@ export function UniverseLiveMap({ pins, activeId, onSelect }: Readonly<{
               <circle className={styles.pinHalo} cx={x} cy={y} r={11} />
               <circle className={styles.pinRing} cx={x} cy={y} r={hot ? 8.5 : 7} />
               <circle className={styles.pinCore} cx={x} cy={y} r={hot ? 4.2 : 3.6} />
-              {!spread && group.length > 1 ? <>
+              {countBadge ? <>
                 <circle className={styles.pinCountDot} cx={x + 9} cy={y - 8} r={8.5} />
-                <text className={styles.pinCount} x={x + 9} y={y - 4.2} textAnchor="middle">{group.length}</text>
+                <text className={styles.pinCount} x={x + 9} y={y - 4.2} textAnchor="middle">{group.length}{' '}</text>
               </> : null}
               {spread || hot || labelIds.has(anchor.id) ? (
-                <text className={styles.pinLabel} x={x} y={y - 16} textAnchor="middle">{spread || hot ? pin.name : pin.label.split(',')[0]}</text>
+                <text className={styles.pinLabel} x={x} y={y - 16} textAnchor="middle">{shownText}</text>
               ) : null}
             </g>;
           });

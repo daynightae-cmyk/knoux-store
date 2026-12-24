@@ -1256,13 +1256,14 @@
   background: var(--panel);
   box-shadow: 0 12px 32px color-mix(in srgb, var(--bg-0) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 8%, transparent);
 }
-.factStrip > div { display: flex; align-items: center; gap: 8px; min-width: 0; padding-inline-end: 12px; color: var(--gold-soft); }
-.factStrip dt { font-size: 11px; letter-spacing: .06em; color: var(--text-2); }
-.factStrip dd { margin: 0; min-width: 0; font-size: 12px; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.factStrip dd[data-state='ok'] { color: var(--good); }
+.factStrip > li { display: flex; align-items: center; gap: 8px; min-width: 0; padding-inline-end: 12px; color: var(--gold-soft); list-style: none; }
+.factPair { display: grid; min-width: 0; }
+.factLabel { font-size: 11px; letter-spacing: .06em; color: var(--text-2); }
+.factValue { margin: 0; min-width: 0; font-size: 12px; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.factValue[data-state='ok'] { color: var(--good); }
 @media (max-width: 1000px) {
   .factStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 0; }
-  .factStrip > div:nth-child(odd) { padding-inline-start: 2px; }
+  .factStrip > li:nth-child(odd) { padding-inline-start: 2px; }
   /* The two side cards stack to ~300px on a 390px viewport and starve the
      canvas row. Side by side, with the secondary lines hidden (the header
      badge and the primary labels keep the state honest), they cost ~130px

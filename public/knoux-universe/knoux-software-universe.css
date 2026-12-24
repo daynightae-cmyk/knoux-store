@@ -5,7 +5,7 @@
   --ksu-lav: #c9bdf2;
   --ksu-silver: #d8d6e0;
   --ksu-white: #f2f0eb;
-  --ksu-muted: #6b6a80;
+  --ksu-muted: #7a7992; /* 4.77:1 on --ksu-black; was #6b6a80 (3.83:1, failed axe color-contrast) */
   position: relative;
   background: var(--ksu-black);
   color: var(--ksu-white);

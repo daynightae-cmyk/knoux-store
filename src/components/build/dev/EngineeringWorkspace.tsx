@@ -603,13 +603,18 @@ export function EngineeringWorkspace({
       {/* Reference fact strip: the five facts the operator checks first, read
           from the real state — adapter environment, measured project, branch,
           the build receipt at this exact HEAD, and the runtime status. */}
-      <dl className={styles.factStrip} aria-label="Workspace facts">
-        <div><StageIcon kind="runtime" /><div><dt>Environment</dt><dd>{state.adapter.environment}</dd></div></div>
-        <div><StageIcon kind="build" /><div><dt>Project</dt><dd>{state.project?.name ?? 'UNREAD'}</dd></div></div>
-        <div><StageIcon kind="code" /><div><dt>Branch</dt><dd>{state.git?.branch ?? 'NO BRANCH'}</dd></div></div>
-        <div><StageIcon kind="test" /><div><dt>Last Build</dt><dd>{buildCheck ? `${buildCheck.status.toUpperCase()}${state.verification?.capturedAt ? ` · ${state.verification.capturedAt.slice(11, 19)}` : ''}` : 'NOT RUN AT THIS HEAD'}</dd></div></div>
-        <div><StageIcon kind="check" /><div><dt>Status</dt><dd data-state={state.runtime.status === 'running' ? 'ok' : undefined}>{state.runtime.url ? state.runtime.status.toUpperCase() : 'NO RUNTIME REPORTED'}</dd></div></div>
-      </dl>
+      {/* A <dl> allows only dt/dd groups, script, template or a single <div>
+          per group; the icon wrapper around dt/dd is a nested <div>, which is
+          what axe reported as definition-list/dlitem on every engine load. A
+          labelled list of the same five facts keeps the visual grid and gives
+          each fact a valid structure. */}
+      <ul className={styles.factStrip} aria-label="Workspace facts">
+        <li><StageIcon kind="runtime" /><span className={styles.factPair}><span className={styles.factLabel}>Environment</span><span className={styles.factValue}>{state.adapter.environment}</span></span></li>
+        <li><StageIcon kind="build" /><span className={styles.factPair}><span className={styles.factLabel}>Project</span><span className={styles.factValue}>{state.project?.name ?? 'UNREAD'}</span></span></li>
+        <li><StageIcon kind="code" /><span className={styles.factPair}><span className={styles.factLabel}>Branch</span><span className={styles.factValue}>{state.git?.branch ?? 'NO BRANCH'}</span></span></li>
+        <li><StageIcon kind="test" /><span className={styles.factPair}><span className={styles.factLabel}>Last Build</span><span className={styles.factValue}>{buildCheck ? `${buildCheck.status.toUpperCase()}${state.verification?.capturedAt ? ` · ${state.verification.capturedAt.slice(11, 19)}` : ''}` : 'NOT RUN AT THIS HEAD'}</span></span></li>
+        <li><StageIcon kind="check" /><span className={styles.factPair}><span className={styles.factLabel}>Status</span><span className={styles.factValue} data-state={state.runtime.status === 'running' ? 'ok' : undefined}>{state.runtime.url ? state.runtime.status.toUpperCase() : 'NO RUNTIME REPORTED'}</span></span></li>
+      </ul>
 
       <form ref={composerRef} className={styles.composer} onSubmit={(event) => void submit(event)}>
         <label className={styles.visuallyHidden} htmlFor="engineering-requirement">Describe what KNOUX should build or refine</label>

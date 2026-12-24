@@ -53,14 +53,16 @@ export default function MarketHomePage() {
         alt="A crystalline marketplace of translucent glass structures orbiting inside a violet nebula"
       />
 
-      <div className={styles.categoryRow} role="list" aria-label="Market categories">
+      <ul className={styles.categoryRow} aria-label="Market categories">
         {tiles.map((tile) => (
-          <Link key={tile.key} role="listitem" href={tile.href} className={styles.categoryTile} data-active={tile.active ? 'true' : undefined}>
-            <i aria-hidden="true"><MgIcon name={tile.icon} size={18} /></i>
-            <strong>{tile.label}</strong>
-          </Link>
+          <li key={tile.key}>
+            <Link href={tile.href} className={styles.categoryTile} data-active={tile.active ? 'true' : undefined}>
+              <i aria-hidden="true"><MgIcon name={tile.icon} size={18} /></i>
+              <strong>{tile.label}</strong>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
 
       <SectionHead title="Featured templates" href="/build/market/catalog" />
 
