@@ -249,39 +249,3 @@
   .timelineNode span { display: none; }
   .fileGrid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
 }
-
-/* --- Lumen Conduit: optical glass path from generation to preview ------- */
-.studio { position: relative; }
-.conduitLayer { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
-.conduitSvg { width: 100%; height: 100%; display: block; }
-.conduitGlass { stroke: url(#lumen-conduit-glass); stroke-width: 12; stroke-linecap: round; opacity: .5; }
-.conduitCore {
-  stroke: url(#lumen-conduit-energy);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-dasharray: 0.14 0.36;
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-.conduitLayer[data-active] .conduitCore { opacity: .9; animation: lumen-core-flow 1.5s linear infinite; filter: drop-shadow(0 0 6px var(--knoux-7)); }
-.conduitLayer[data-ignited] .conduitCore { opacity: 1; stroke: var(--knoux-9); animation: none; }
-.conduitBranch { stroke: color-mix(in srgb, var(--knoux-8) 42%, transparent); stroke-width: 1.2; stroke-dasharray: 0.08 0.3; opacity: 0; transition: opacity 300ms ease; }
-.conduitLayer[data-active] .conduitBranch { opacity: .75; animation: lumen-core-flow 2.1s linear infinite; }
-.conduitLayer[data-ignited] .conduitBranch { opacity: 1; stroke: var(--knoux-9); }
-.conduitEntrance { fill: var(--knoux-1); stroke: color-mix(in srgb, var(--knoux-8) 55%, transparent); stroke-width: 1.5; }
-.conduitLayer[data-active] .conduitEntrance { stroke: var(--knoux-9); filter: drop-shadow(0 0 8px var(--knoux-9)); }
-.conduitEntrancePulse { fill: none; stroke: var(--knoux-9); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.conduitLayer[data-ignited] .conduitEntrancePulse { animation: lumen-entrance 760ms ease-out 1 both; }
-.conduitPacket { fill: var(--knoux-8); opacity: 0; filter: drop-shadow(0 0 6px var(--knoux-7)); transition: opacity 240ms ease; }
-.conduitLayer[data-active] .conduitPacket { opacity: .95; }
-/* On real readiness the travelling packets are consumed by the preview:
-   they merge into the frame as the ignition pulse runs the path. */
-.conduitLayer[data-ignited] .conduitPacket,
-.conduitLayer[data-failed] .conduitPacket { opacity: 0; }
-.conduitLayer[data-failed] .conduitCore { opacity: .18; animation: none; }
-.conduitIgnitionPulse { fill: var(--knoux-9); filter: drop-shadow(0 0 10px var(--knoux-9)); }
-@keyframes lumen-core-flow { to { stroke-dashoffset: -0.5; } }
-@keyframes lumen-entrance { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5); } }
-@media (prefers-reduced-motion: reduce) {
-  .conduitLayer { display: none; }
-}

@@ -105,10 +105,6 @@ export const catalog = {
   schemaVersion: seed.schemaVersion,
 };
 
-export function skillBySlug(slug: string): SkillView | null {
-  return skills.find((skill) => skill.slug === slug) ?? null;
-}
-
 export function templateBySlug(slug: string): TemplateView | null {
   return templates.find((template) => template.slug === slug) ?? null;
 }

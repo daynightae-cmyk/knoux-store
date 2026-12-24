@@ -42,8 +42,3 @@ export function roleLabel(role: string | null | undefined): string {
   if (!role) return UNCLASSIFIED_ROLE;
   return ROLE_LABELS[normaliseRoleKey(role)] ?? UNCLASSIFIED_ROLE;
 }
-
-/** True when the role key has a curated Arabic label. */
-export function hasRoleLabel(role: string): boolean {
-  return normaliseRoleKey(role) in ROLE_LABELS;
-}

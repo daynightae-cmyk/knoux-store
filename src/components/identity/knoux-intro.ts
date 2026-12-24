@@ -30,9 +30,6 @@ export const KNOUX_INTRO_STATE_EVENT = 'knoux:intro-state';
  */
 export const KNOUX_MASCOT_TARGET = '[data-knoux-key="hero"], .awakening-key';
 
-/** The header brand link keeps a stable marker even though it is not the V3 target. */
-export const KNOUX_BRAND_SELECTOR = '[data-k-key="knoux-home"]';
-
 /**
  * The V3 mascot stays out of the way of open dialogs and of the Build mascot
  * dock (`MascotDock`, `[data-kx-mascot]`), which owns the bottom corner on

@@ -111,13 +111,8 @@
 .dotOn{background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .dotOff{background:var(--text-3)}
 .mapCard{overflow:hidden}
-.mapWrap{padding:8px}
-.map{width:100%;height:auto;display:block}
 .mapLegend{font:12px var(--mono);color:var(--text-3);padding:0 14px 14px;margin:0}
 .mapEmpty{min-height:240px;display:grid;place-items:center;color:var(--text-3);font-size:12px;padding:24px;text-align:center}
-.marker{cursor:pointer;outline-offset:4px}.marker:focus-visible{outline:2px solid var(--warm-4);outline-offset:3px;border-radius:4px}.marker:focus-visible .markerDot{filter:drop-shadow(0 0 10px var(--text-2))}
-.markerDot{filter:drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 95%, transparent))}
-.markerLabel{fill:var(--text-1);font-size:12px;font-family:var(--sans);pointer-events:none;direction:ltr}
 .regionDetail{padding:16px;display:grid;gap:8px;align-content:start}
 .regionDetail h2{margin:0;font-size:20px}
 .regionStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
@@ -405,17 +400,9 @@
 
 /* Map panel: brighter stage, room to breathe, internal fit. */
 .mapCard{display:flex;flex-direction:column;min-height:0}
-.mapWrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 8px 4px}
-.map{flex:1;min-height:0;width:100%;height:100%;filter:drop-shadow(0 0 24px color-mix(in srgb, var(--brand) 35%, transparent))}
 .mapLegend{padding:2px 10px 8px;color:var(--text-2)}
 .mapEmpty{min-height:0;height:100%}
 
-/* Star dots: three phase groups so the field breathes instead of strobing. */
-.starA,.starB,.starC{animation:fau-twinkle 4.6s ease-in-out infinite}
-.starB{animation-duration:6.2s;animation-delay:1.4s}
-.starC{animation-duration:7.8s;animation-delay:2.9s}
-.markerHalo{transform-box:fill-box;transform-origin:center;animation:fau-halo 3.4s ease-in-out infinite}
-.markerHalo[data-active='true']{animation-duration:1.9s}
 
 /* Rails fit and scroll internally, never the page. */
 .overviewGrid{min-height:0;align-items:stretch}
@@ -431,11 +418,10 @@
 
 @keyframes fau-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fau-drift{from{background-position:0 0}to{background-position:-14px -26px}}
-@keyframes fau-twinkle{0%,100%{opacity:.16}50%{opacity:.95}}
 @keyframes fau-halo{0%,100%{opacity:.18}50%{opacity:.75}}
 
 @media (prefers-reduced-motion: reduce){
-  .universe::before,.starA,.starB,.starC,.markerHalo,.universe > .stack{animation:none!important}
+  .universe::before,.universe > .stack{animation:none!important}
   .tab,.providerCard,.modelCard,.modelPick,.primaryAction,.cardAction,.syncButton{transition:none!important}
 }
 
@@ -499,8 +485,6 @@
 .overviewGrid > *{min-height:0}
 .railColumn{gap:8px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
 .mapCard{min-height:0;height:100%}
-.mapWrap{flex:1 1 auto;min-height:0}
-.map{min-height:0;height:100%}
 .regionList{padding:4px 8px 8px;gap:2px;max-height:150px;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
 .regionList button{padding:6px 8px}
 .regionDetail{padding:12px;gap:6px}
@@ -635,7 +619,6 @@
 .providerCard,.modelCardSelected{position:relative}
 @keyframes fau-beam{to{--fau-beam:360deg}}
 /* The map tilts a whisper toward the pointer; the SVG keeps its stage. */
-.cinemaOn .map{transform:perspective(900px) rotateX(calc(var(--ty,0)*-4deg)) rotateY(calc(var(--tx,0)*4deg));transition:transform .25s ease-out}
 
 /* —— 1. The stage: deeper nebula, gold horizon, luminous frame ———— */
 .universe{
@@ -701,9 +684,6 @@
     radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 66%),
     linear-gradient(170deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent));
   box-shadow:0 0 44px color-mix(in srgb, var(--brand) 24%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent)}
-.map{filter:drop-shadow(0 0 30px color-mix(in srgb, var(--brand) 45%, transparent))}
-.markerDot{filter:drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 100%, transparent))}
-.markerLabel{font-weight:600;paint-order:stroke;stroke:color-mix(in srgb, var(--bg-0) 82%, transparent);stroke-width:3px}
 
 /* —— 6b. UniverseLiveMap: the reference observatory — real geometry,
    drag/zoom camera, scan sweep, glowing pins. Tokens only. ————— */
@@ -777,7 +757,6 @@
   .providerCard:hover{transform:none}
   .statTile::after,.statTileAccent::after{display:none}
   .cinemaOn .providerCard::after,.cinemaOn .modelCardSelected::after{display:none}
-  .cinemaOn .map{transform:none}
   .cinemaToggle,.cinemaToggleActive{transition:none}
   .pinHalo,.mapScan{animation:none!important;opacity:.45}
   .mapTool{transition:none}

@@ -1,7 +1,7 @@
 import type { LivePin } from './UniverseLiveMap';
 import type { ModelRow } from './useUniverseData';
 import { isPositiveFree } from '@/lib/free-ai-universe/service';
-import type { CatalogProvider, FreeOffer, FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
+import type { FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
 
 /**
  * Pure derivations over one catalogue snapshot.
@@ -30,10 +30,6 @@ export type EvidenceRow = {
   status: VerificationState;
   sourceUrl: string;
 };
-
-export function freeOffersOf(provider: CatalogProvider): FreeOffer[] {
-  return provider.offers.filter((offer) => isPositiveFree(offer));
-}
 
 /** Headquarters facts with real coordinates become map pins; nothing is projected without them. */
 export function markersOf(snapshot: UniverseSnapshot | null): LivePin[] {
