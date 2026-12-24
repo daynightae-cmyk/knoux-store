@@ -50,7 +50,7 @@ bucket pattern). Evidence: `P6-RLS-VERIFIED.md`. No fake RLS created.
 resources; no list handlers exist by contract. Re-verified live with the
 audit API key: control route 200, both paths 404. `P7-API-404-VERIFIED.md`.
 
-### P8 — visuals — stage 1 IMPLEMENTED, VERIFIED; stage 2 OPEN
+### P8 — visuals — stages 1 + 2a IMPLEMENTED, VERIFIED; remainder OPEN
 Stage 1 (committed `79d06a2d`, evidence `evidence/postfix/P8-EVIDENCE.md`):
 - `/store` 390px overflow **16px → 0** (root cause: `.store::before` glow
   bleed `clamp(-4vw,-40px,-16px)` escaping a full-bleed section; fixed
@@ -66,14 +66,26 @@ Stage 1 (committed `79d06a2d`, evidence `evidence/postfix/P8-EVIDENCE.md`):
   `?splash=off` bypass; failures leave the site usable. Verified by code
   review + live state observation.
 
-Stage 2 OPEN (next session):
-- Per-route tap targets < 48px: `/products` 91, `/creative` 83,
+Stage 2a (committed `5c588b03`):
+- `button.mobile-toggle` (header, every route) 59×16 → **63×48** (padding +
+  equal negative block margins, ≤860px and ≤1100px).
+- Sentinel records controls on `/products` via the existing pointer:coarse
+  block: `sr__record-activate` 45×19 → **65×47**, `sr__record-link` 80×12 →
+  **96×48**. `/products` route tapSmall count 91 → **81**.
+- `/store` hero kicker cleared the fixed header: `.store` padding-top 84px
+  below 600px (kickerTop 84 vs headerBottom 68, measured; screenshot
+  `p8-s2-shots/mobile_store_s2.png`).
+- Non-defect: `constellation__node` 13×3px probe reading is an entry-
+  animation artifact — settled size 52–74 × 84–89px (products-settle.mjs).
+
+Stage 2 remainder OPEN (next session):
+- Per-route tap targets < 48px: `/products` 81, `/creative` 83,
   `/engineering` 74, `/web` 60, `/growth` 60, `/build/free-ai-universe` 60
-  (route-specific controls; footer already fixed).
+  (page-specific catalog rows at ~18px height — per-route design pass).
 - Tiny text < 11px on `/products` (286 tiny / 193 ultra), `/wordpress/*`,
   `/work`, `/command/*` (raise < 10px first, then < 12px).
-- `/store` mobile: hero kicker renders under the fixed transparent header
-  (overlap seen in `mobile_store_content.png`).
+- `/store` mobile: hero kicker under the fixed transparent header — FIXED in
+  stage 2a (`5c588b03`).
 
 ## Gates (2026-12-25, this session)
 
