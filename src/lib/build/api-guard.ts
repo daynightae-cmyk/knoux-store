@@ -23,6 +23,15 @@ import { clientAddress, rateLimit } from '../http/rate-limit';
 type SessionLookup = () => Promise<{ id: string } | null>;
 
 async function defaultSessionLookup(): Promise<{ id: string } | null> {
+  // A session cookie is the only credential `getUser()` can read here; without
+  // one the auth round-trip is a guaranteed null that still costs a network
+  // call (seconds on a cold connection). Skip it when no auth cookie exists.
+  const { cookies } = await import('next/headers');
+  const store = await cookies();
+  const hasSessionCookie = store.getAll().some(
+    (cookie) => /^sb-.+-auth-token(?:\.\d+)?$/.test(cookie.name) && cookie.value.length > 0,
+  );
+  if (!hasSessionCookie) return null;
   // Imported lazily so the policy in `deployment` can be exercised without
   // pulling in the Supabase client and its `cookies()` requirement.
   const { createClient } = await import('../supabase/server');
@@ -62,6 +71,10 @@ export async function guardBuildApi(
   } = { scope: 'build' },
 ): Promise<Response | null> {
   if (providerRuntimeContext()?.authorizedRequest === request) return null;
+  // Any mutating workspace call may have changed the tree on disk. Drop the
+  // slower-window facts now rather than letting the next read answer stale.
+  const method = (request.method ?? 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') invalidateSlowFacts();
   const env = options.env ?? process.env;
   const access = evaluateBuildAccess(env);
 
@@ -127,6 +140,23 @@ const CACHE_TTL_MS = 15_000;
 const CACHE_MAX = 64;
 
 /**
+ * Per-kind windows: a source-tree walk costs seconds, while a Git read costs
+ * hundreds of milliseconds and must stay fresher. The windows are deliberately
+ * still short, and `invalidateSlowFacts()` clears them the moment the workspace
+ * knows the tree changed (a generation wrote files), so a refresh after a real
+ * edit never answers from a stale walk.
+ */
+const SLOW_TTL_MS = 60_000;
+/** Git state must stay fresher than the tree walk; a refresh should see a new commit. */
+const GIT_TTL_MS = 5_000;
+
+export function invalidateSlowFacts(): void {
+  for (const key of [...cache.keys()]) {
+    if (key.startsWith('slow:')) cache.delete(key);
+  }
+}
+
+/**
  * A very short response cache.
  *
  * The expensive reads are read-only and identical for every caller, so
@@ -157,7 +187,8 @@ export async function withShortCache<T>(
       const oldest = [...cache.entries()].sort((a, b) => a[1].expiresAt - b[1].expiresAt)[0];
       if (oldest) cache.delete(oldest[0]);
     }
-    cache.set(key, { expiresAt: Date.now() + CACHE_TTL_MS, value: Promise.resolve(value) });
+    const ttl = key.startsWith('slow:') ? SLOW_TTL_MS : key.startsWith('git:') ? GIT_TTL_MS : CACHE_TTL_MS;
+    cache.set(key, { expiresAt: Date.now() + ttl, value: Promise.resolve(value) });
     return value;
   } catch (error) {
     // A failed read is not an answer. Nothing about it may be cached.

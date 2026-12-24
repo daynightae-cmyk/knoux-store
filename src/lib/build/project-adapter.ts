@@ -428,6 +428,11 @@ export class FsProjectAdapter implements ProjectAdapter {
     // a serial loop, so a checkout with a few thousand files spent seconds
     // inside the adapter before the shell could show a single fact. The
     // reads are independent, so they run with a bounded number of workers.
+    //
+    // The graph used to re-read every TypeScript file after this pass had
+    // already held its text, doubling the reads on a cold snapshot. The
+    // relative import specifiers are captured from this same read instead.
+    const importsByFile = new Map<string, string[]>();
     const measured = await mapWithLimit(relative, MEASURE_CONCURRENCY, async (file) => {
       const role = roleOf(file);
       if (role === 'reference') return null;
@@ -440,8 +445,14 @@ export class FsProjectAdapter implements ProjectAdapter {
       let lines = 0;
       if (bytes < MAX_FILE_BYTES && !BINARY_EXTENSIONS.has(extensionOf(file))) {
         try {
-          const text = await fs.readFile(path.join(this.root, file), 'utf8');
+          const text = (await fs.readFile(path.join(this.root, file))).toString('utf8');
           lines = text.length === 0 ? 0 : text.split('\n').length;
+          const language = languageOf(file);
+          if (language === 'typescript' || language === 'javascript') {
+            const specifiers: string[] = [];
+            for (const match of text.matchAll(/from\s+'(\.[^']+)'/g)) specifiers.push(match[1]);
+            if (specifiers.length > 0) importsByFile.set(file, specifiers);
+          }
         } catch {
           lines = 0;
         }
@@ -469,7 +480,7 @@ export class FsProjectAdapter implements ProjectAdapter {
       ...Object.entries(manifest.devDependencies ?? {}).map(([name, version]) => ({ name, version, dev: true })),
     ].sort((a, b) => a.name.localeCompare(b.name));
 
-    const graph = await this.buildGraph(relative, routes, apiRoutes, dependencies, tests, files);
+    const graph = await this.buildGraph(relative, routes, apiRoutes, dependencies, tests, files, importsByFile);
 
     return {
       name: manifest.name ?? path.basename(this.root),
@@ -515,6 +526,7 @@ export class FsProjectAdapter implements ProjectAdapter {
     dependencies: { name: string; version: string; dev: boolean }[],
     tests: { file: string; bytes: number }[],
     files: SourceFileEntry[],
+    importsByFile: Map<string, string[]>,
   ): Promise<ProjectGraph> {
     const nodes: ProjectGraphNode[] = [];
     const edges: ProjectGraphEdge[] = [];
@@ -562,38 +574,32 @@ export class FsProjectAdapter implements ProjectAdapter {
       });
     }
 
-    // Real import edges, read from the actual module sources. The reads are
-    // independent, so they run with the same bounded worker pool as the
-    // measurement pass instead of one awaited file at a time; `mapWithLimit`
-    // preserves file order, so the edge list is identical to the serial walk.
+    // Real import edges, captured from the same read as the line count. No
+    // file is opened a second time, and the order (files, then match order)
+    // is identical to the previous re-read pass.
     const aliasRoot = path.join(this.root, 'src');
-    const importEdges = await mapWithLimit(files, MEASURE_CONCURRENCY, async (file) => {
-      if (file.language !== 'typescript' && file.language !== 'javascript') return [];
-      if (file.bytes > MAX_FILE_BYTES) return [];
-      let text = '';
-      try {
-        text = await fs.readFile(path.join(this.root, file.path), 'utf8');
-      } catch {
-        return [];
-      }
-      const found: ProjectGraphEdge[] = [];
+    const importEdges: ProjectGraphEdge[] = [];
+    for (const file of files) {
+      if (file.language !== 'typescript' && file.language !== 'javascript') continue;
+      if (file.bytes > MAX_FILE_BYTES) continue;
+      const specifiers = importsByFile.get(file.path);
+      if (!specifiers) continue;
       const from = `mod:${file.path}`;
-      for (const match of text.matchAll(/from\s+'(\.[^']+)'/g)) {
+      for (const specifier of specifiers) {
         const target = path
-          .relative(this.root, path.resolve(path.dirname(path.join(aliasRoot, file.path)), match[1]))
+          .relative(this.root, path.resolve(path.dirname(path.join(aliasRoot, file.path)), specifier))
           .split(path.sep)
           .join('/');
         const resolved = [target, `${target}.ts`, `${target}.tsx`, `${target}/index.ts`, `${target}/index.tsx`]
           .find((candidate) => candidate.startsWith('src/'));
         if (!resolved) continue;
-        found.push({
+        importEdges.push({
           from, to: `mod:${resolved}`, kind: 'imports',
-          evidence: `${file.path} imports "${match[1]}"`,
+          evidence: `${file.path} imports "${specifier}"`,
         });
       }
-      return found;
-    });
-    for (const found of importEdges) edges.push(...found);
+    }
+    for (const found of importEdges) edges.push(found);
 
     // Auth topology reports implementation presence only; runtime provider health is resolved by the auth capability probe.
     const hasAuth = relative.some((file) => file.startsWith('src/lib/auth/'));
