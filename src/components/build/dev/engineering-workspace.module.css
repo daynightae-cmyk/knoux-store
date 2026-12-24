@@ -437,39 +437,58 @@
 
 /* Embedded preview studio: the shared PreviewSurface keeps every real control
    but lays out inside this measured frame. No scroll, no clipped pane body. */
-.previewBody :global(.bo-pane) { height: 100%; min-height: 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 5px 6px; background: transparent; border: 0; box-shadow: none; }
-.previewBody :global(.bo-pane__head) { display: flex; align-items: center; gap: 6px; padding: 0 0 3px; border: 0; min-height: 0; background: transparent; }
-.previewBody :global(.bo-pane__title) { font-size: 12px; }
-.previewBody :global(.bo-pane__meta) { gap: 5px; }
-.previewBody :global(.bo-pane__body) { min-height: 0; min-width: 0; display: flex !important; flex-direction: column; gap: 3px; padding: 0; overflow: hidden !important; }
+.previewBody :global(.bo-pane) { height: 100%; min-height: 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 2px 8px 4px; background: transparent; border: 0; box-shadow: none; }
+.previewBody :global(.bo-pane__head) { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 2px; border: 0; min-height: 0; background: transparent; }
+.previewBody :global(.bo-pane__title) { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.previewBody :global(.bo-pane__meta) { gap: 6px; }
+.previewBody :global(.bo-pane__body) { flex: 1 1 auto; position: relative; min-height: 0; min-width: 0; display: flex !important; flex-direction: column; gap: 0; padding: 0; overflow: hidden !important; }
 .previewBody :global(.bo-pane__body) > * { flex: none; min-width: 0; }
 .previewBody :global(.dev-preview-modes) { display: flex; flex-wrap: wrap; gap: 4px; }
 .previewBody :global(.dev-preview-modes button) { font-size: 12px; padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; cursor: pointer; }
 .previewBody :global(.dev-preview-modes button[aria-pressed='true']) { color: var(--bg-0); background: var(--gold); border-color: var(--gold); }
-.previewBody :global(.bo-splitbar), .previewBody :global(.dev-viewport-constellation), .previewBody :global(.dev-preview-evidence), .previewBody :global(.dev-preview-halo), .previewBody :global(.dev-route-atlas), .previewBody :global(.dev-reference-ghost), .previewBody :global(section[class*='Section']) { display: none; }
+.previewBody :global(.bo-splitbar), .previewBody :global(.dev-preview-evidence), .previewBody :global(.dev-preview-halo), .previewBody :global(.dev-route-atlas), .previewBody :global(.dev-reference-ghost), .previewBody :global(section[class*='Section']) { display: none; }
 .previewBody :global(.dev-dir-flip) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.previewBody :global(.dev-dir-flip__label) { font-size: 12px; color: var(--text-3); letter-spacing: .05em; }
 .previewBody :global(.dev-dir-flip button[aria-pressed='true']) { color: var(--bg-0); background: var(--gold); }
 .previewBody :global(.bo-chip) { font-size: 12px; padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent); border-radius: 6px; color: var(--text-2); background: transparent; }
-.previewBody :global(.runtimeToolbar) { display: flex; align-items: end; gap: 6px; padding: 0; min-width: 0; }
-.previewBody :global(.runtimeToolbar label) { display: grid; gap: 2px; flex: 1; min-width: 0; color: var(--text-2); font-size: 12px; }
-.previewBody :global(.runtimeToolbar select) { width: 100%; min-width: 0; min-height: 28px; font-size: 12px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent); background: var(--bg-1); color: var(--text-1); padding-inline: 7px; }
+.previewBody :global(.runtimeToolbar) { display: flex; align-items: center; gap: 6px; padding: 0; min-width: 0; }
+.previewBody :global(.runtimeToolbar label) { display: flex; flex-direction: row; align-items: center; gap: 6px; min-width: 0; color: var(--text-2); font-size: 0; }
+.previewBody :global(.runtimeToolbar select) { width: auto; max-width: 170px; min-width: 0; min-height: 26px; height: 26px; font-size: 12px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent); background: var(--bg-1); color: var(--text-1); padding-inline: 7px; }
+
 /* The height chain must be definite end-to-end: previewBody → kflux-frame →
    kflux-content → Pane → Pane body → bo-preview → stage. If any link sizes
    from content, the fit-to-stage scale feeds back on itself and the preview
    collapses to a thumbnail. */
 .previewBody :global(.kflux-frame),
-.previewBody :global(.kflux-content),
-.previewBody :global(.bo-pane) { height: 100%; min-height: 0; }
-.previewBody :global(.bo-pane) { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-.previewBody :global(.bo-pane__body) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-/* Beats the generic `.bo-pane__body > * { flex: 0 0 auto }` filler rule and the
-   indefinite-percentage chain: absolute positioning resolves against the pane
-   body's real box, so the fit-to-stage scale always measures a true canvas. */
-.previewBody :global(.bo-pane__body) { position: relative; }
-.previewBody :global(.bo-pane__body > .bo-preview) { position: absolute; inset: 0; flex: none; height: auto; min-height: 0; }
-.previewBody :global(.bo-preview) { height: 100%; flex: 1 1 auto; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 0; border: 0; background: transparent; overflow: hidden; }
-.previewBody :global(.bo-preview__stage) { min-height: 0; height: 100%; width: 100%; display: grid; place-items: center; padding: 0; overflow: hidden; }
+.previewBody :global(.kflux-content) { height: 100%; min-height: 0; }
+
+/* HERO PREVIEW — the canvas is the page. The pane body is the stage: a single
+   32px tool strip (direction at the start edge, viewport chips centred, route
+   + refresh at the end) rides above the frame, and the instruments drawer
+   folds to a one-line summary underneath. */
+.previewBody :global(.bo-pane__body > .bo-preview) { position: absolute; inset: 0; inset-block-start: 32px; flex: none; height: auto; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; border: 0; background: transparent; overflow: hidden; }
+.previewBody :global(.dev-dir-flip),
+.previewBody :global([class*='runtimeToolbar']),
+.previewBody :global(.dev-viewport-constellation) {
+  position: absolute;
+  inset-block-start: 3px;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+}
+.previewBody :global(.dev-dir-flip) { inset-inline-start: 4px; }
+.previewBody :global([class*='runtimeToolbar']) { inset-inline-end: 4px; }
+.previewBody :global(.dev-viewport-constellation) { inset-inline: 0; margin-inline: auto; width: fit-content; max-width: calc(100% - 470px); overflow: hidden; }
+.previewBody :global(.dev-viewport-constellation > div) { margin: 0; }
+.previewBody :global(.dev-dir-flip__label) { display: none; }
+.previewBody :global([class*='instruments']) { margin: 0; padding: 0; border-radius: 8px; }
+.previewBody :global([class*='instruments'] > summary) { min-height: 24px; padding: 2px 8px; font-size: 11px; line-height: 1.3; letter-spacing: .06em; color: var(--text-3); cursor: pointer; }
+.previewBody :global(.bo-preview__stage) { min-height: 0; height: 100%; width: 100%; display: grid; place-items: center; padding: 2px 6px 4px; overflow: hidden; }
 .previewBody :global(.bo-preview__scaled) { display: block; }
 .previewBody :global(.bo-preview__frame) { border: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 26%, transparent); overflow: hidden; }
 .previewBody :global(.bo-preview__frame iframe) { width: 100% !important; height: 100% !important; display: block; }
@@ -1012,4 +1031,121 @@
   .timeline li { padding-inline-end: 6px; }
   .timelineText small { display: none; }
   .activity { max-height: 150px; }
+}
+/* ---- hero layout (desktop ≥1001px) ----------------------------------------
+   The preview is the page. Every row around it is a single compact strip so
+   the live canvas owns most of the viewport: masthead one line, pipeline
+   strip, one 32px tab bar (workspace tabs + preview views + address), a
+   one-row composer, and a one-strip verification timeline. Mobile keeps its
+   own stacked rules above. */
+@media (min-width: 1001px) {
+  :global(.knoux-stage[data-stage='engineering']):has(.workspace) {
+    padding-block: 8px;
+    gap: 8px;
+  }
+  /* Under the R3 shell the route wrapper is `.dev-route`, whose base rule
+     reserves 25px above and 60px below for scrolling catalog pages. On this
+     single-screen workspace that reservation was 85px of dead air under the
+     timeline; here the route is the full column and the workspace fills it. */
+  :global(.r3-warp) > :global(.dev-route):has(.workspace) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+  :global(.r3-warp) > :global(.dev-route):has(.workspace) > .workspace {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+  .workspace { gap: 7px; }
+  .masthead { gap: 8px; }
+  .statusPill { padding: 4px 10px; }
+  .projectCard { padding: 4px 9px; gap: 7px; }
+  .pipeline { padding: 6px 14px; border-radius: 12px; }
+  .pipelineNode { width: 24px; height: 24px; }
+  .pipelineText strong { font-size: 11px; line-height: 1.15; letter-spacing: .1em; }
+  .pipelineText small { font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* One tab strip: workspace tabs, preview views, then address + controls. */
+  .tabBar {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0 10px;
+    min-width: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--text-2) 18%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 50%, transparent);
+    border-start-start-radius: 16px;
+    border-start-end-radius: 16px;
+  }
+  .tabBar .primaryTabs,
+  .tabBar .panelTabs {
+    flex: none;
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tabBar .panelTabs {
+    margin-inline-start: 4px;
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
+  }
+  .tabBar .primaryTabs button,
+  .tabBar .panelTabs button {
+    min-height: 32px;
+    padding: 6px 10px 7px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .tabBar .browserBar {
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+  }
+  .tabBar .browserBar .address {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 280px;
+    justify-content: flex-end;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .addressText { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabBar .browserControls button { width: 26px; height: 26px; }
+
+  .viewBody { min-height: 0; }
+  .preview { grid-template-rows: minmax(0, 1fr); }
+  .previewBody { padding: 2px 4px 4px; }
+  .previewBody :global(.bo-pane) { padding: 2px 6px 4px; }
+
+  /* Composer: one row. The inline-end corner below is the mascot dock's
+     reserved zone (fixed, inset-inline-end 8px); the row's last control —
+     the primary Generate button — stops short of it instead of hiding behind
+     the mascot. */
+  .workspace > .composer {
+    gap: 8px;
+    padding-block: 5px;
+    padding-inline: 12px 136px;
+    border-radius: 12px;
+  }
+  .workspace > .composer textarea { min-height: 36px; max-height: 36px; padding: 7px 10px; line-height: 1.5; }
+
+  /* Timeline: one strip, same reserved corner. */
+  .timeline { padding-block: 6px; padding-inline: 12px 124px; gap: clamp(10px, 1vw, 16px); }
+  .timeline header small { display: none; }
+  .timelineNode { width: 22px; height: 22px; }
+  .timelineText strong { font-size: 11px; line-height: 1.15; letter-spacing: .06em; }
+  .timelineText small { font-size: 11px; line-height: 1.15; }
+  .viewDetails, .refresh { min-height: 28px; padding: 4px 10px; font-size: 12px; }
 }

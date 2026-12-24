@@ -34,12 +34,6 @@ const PreviewSurface = dynamic(() => import('../surfaces/PreviewSurface').then((
 const CodeSurface = dynamic(() => import('../surfaces/CodeSurface').then((module) => module.CodeSurface));
 const TerminalSurface = dynamic(() => import('../surfaces/CoreSurfaces').then((module) => module.TerminalSurface));
 
-const DEVICES = [
-  { id: 'desktop', label: 'Desktop', viewport: { id: 'desktop', label: 'DESKTOP', width: 1600, height: 1000 } },
-  { id: 'tablet', label: 'Tablet', viewport: { id: 'tablet', label: 'TABLET', width: 768, height: 1024 } },
-  { id: 'mobile', label: 'Mobile', viewport: { id: 'phone', label: 'PHONE', width: 390, height: 844 } },
-] as const;
-
 const LEFT_TABS = ['preview', 'editor', 'terminal', 'logs', 'output'] as const;
 type LeftTab = (typeof LEFT_TABS)[number];
 const LEFT_LABELS: Record<LeftTab, string> = { preview: 'Live Preview', editor: 'Editor', terminal: 'Terminal', logs: 'Logs', output: 'Output' };
@@ -349,58 +343,59 @@ export function EngineeringWorkspace({
       </ol>
 
       <section className={styles.mainBlock} aria-label="Engineering workspace">
-        <div className={styles.primaryTabs} role="tablist" aria-label="Engineering workspace views">
-          {PRIMARY_TABS.map((tab) => (
-            <button key={tab} type="button" role="tab" aria-selected={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
-              {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{PRIMARY_LABELS[tab]}
-            </button>
-          ))}
-        </div>
-        <div className={styles.viewBody}>
-        <section className={styles.preview} data-active={primaryTab === 'preview'} aria-label="Live preview">
-          <div className={styles.panelTabs} role="tablist" aria-label="Preview workspace views">
-            {LEFT_TABS.map((tab) => (
-              <button key={tab} type="button" role="tab" aria-selected={leftTab === tab} onClick={() => setLeftTab(tab)}>
-                {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{LEFT_LABELS[tab]}
+        {/* One tab strip: the workspace tabs, and — while the preview is the
+            active view — the preview's own views plus its address/reload
+            controls ride the same 36px row. Three stacked header rows used to
+            stand between the pipeline and the canvas. */}
+        <div className={styles.tabBar}>
+          <div className={styles.primaryTabs} role="tablist" aria-label="Engineering workspace views">
+            {PRIMARY_TABS.map((tab) => (
+              <button key={tab} type="button" role="tab" aria-selected={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
+                {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{PRIMARY_LABELS[tab]}
               </button>
             ))}
           </div>
+          {primaryTab === 'preview' ? (
+            <div className={styles.panelTabs} role="tablist" aria-label="Preview workspace views">
+              {LEFT_TABS.map((tab) => (
+                <button key={tab} type="button" role="tab" aria-selected={leftTab === tab} onClick={() => setLeftTab(tab)}>
+                  {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{LEFT_LABELS[tab]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {primaryTab === 'preview' && leftTab === 'preview' ? (
+            <div className={styles.browserBar}>
+              <span className={styles.browserControls}>
+                <button type="button" aria-label="Reload preview" onClick={() => dispatch({ type: 'preview/refresh' })}>⟳</button>
+                <button type="button" aria-label="Fullscreen preview" onClick={() => { void previewBody.current?.requestFullscreen?.(); }}>⛶</button>
+              </span>
+              <span className={styles.address} title={previewUrl ?? undefined}>
+                {previewUrl ? <><i data-secure={previewUrl.startsWith('https://')} aria-hidden="true" /><span className={styles.addressText}>{previewUrl}</span>{previewReady ? <em data-ready="true">Ready</em> : <em data-pending="true">Awaiting document…</em>}</> : <span className={styles.addressText}>no runtime measured · preview unavailable</span>}
+              </span>
+            </div>
+          ) : null}
+        </div>
+        <div className={styles.viewBody}>
+        <section className={styles.preview} data-active={primaryTab === 'preview'} aria-label="Live preview">
           {leftTab === 'preview' ? (
-            <>
-              <div className={styles.browserBar}>
-                <span className={styles.browserControls}>
-                  <button type="button" aria-label="Reload preview" onClick={() => dispatch({ type: 'preview/refresh' })}>⟳</button>
-                  <button type="button" aria-label="Fullscreen preview" onClick={() => { void previewBody.current?.requestFullscreen?.(); }}>⛶</button>
-                </span>
-                <span className={styles.address}>
-                  {previewUrl ? <><i data-secure={previewUrl.startsWith('https://')} aria-hidden="true" />{previewUrl}{previewUrl.startsWith('https://') ? <em>Secure</em> : null}{previewReady ? <em data-ready="true">Ready</em> : <em data-pending="true">Awaiting document…</em>}</> : 'no runtime measured · preview unavailable'}
-                </span>
-                <span className={styles.devices} role="group" aria-label="Preview device">
-                  {DEVICES.map((device) => (
-                    <button key={device.id} type="button" aria-pressed={state.preview.viewport.id === device.viewport.id} aria-label={device.label} onClick={() => dispatch({ type: 'preview/viewport', viewport: device.viewport })}>
-                      {device.id === 'desktop' ? '🖥' : device.id === 'tablet' ? '▭' : '▯'}
-                    </button>
-                  ))}
-                </span>
-              </div>
-              <div className={styles.previewBody} ref={previewBody} data-preview-ready={previewReady ? '' : undefined}>
-                <KFluxFrame state={planning ? 'generating' : previewReady ? 'connected' : previewUrl ? 'validating' : 'idle'}>
-                  {previewUrl ? (
-                    <PreviewSurface compactFit workspace />
-                  ) : (
-                    <div className={styles.noRuntime}>
-                      <LivingSigil context="preview" state={planning ? 'processing' : state.preview.readiness === 'error' ? 'error' : 'waiting'} label="Preview runtime waiting for a real document" />
-                      <strong>No preview runtime measured</strong>
-                      <p>{state.runtime.blocker ?? 'This deployment reports no runtime URL for the preview field.'}</p>
-                      <div className={styles.noRuntimeActions}>
-                        <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>
-                        <button type="button" onClick={() => setLauncherOpen(true)}>Open / Import project</button>
-                      </div>
+            <div className={styles.previewBody} ref={previewBody} data-preview-ready={previewReady ? '' : undefined}>
+              <KFluxFrame state={planning ? 'generating' : previewReady ? 'connected' : previewUrl ? 'validating' : 'idle'}>
+                {previewUrl ? (
+                  <PreviewSurface compactFit workspace />
+                ) : (
+                  <div className={styles.noRuntime}>
+                    <LivingSigil context="preview" state={planning ? 'processing' : state.preview.readiness === 'error' ? 'error' : 'waiting'} label="Preview runtime waiting for a real document" />
+                    <strong>No preview runtime measured</strong>
+                    <p>{state.runtime.blocker ?? 'This deployment reports no runtime URL for the preview field.'}</p>
+                    <div className={styles.noRuntimeActions}>
+                      <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>
+                      <button type="button" onClick={() => setLauncherOpen(true)}>Open / Import project</button>
                     </div>
-                  )}
-                </KFluxFrame>
-              </div>
-            </>
+                  </div>
+                )}
+              </KFluxFrame>
+            </div>
           ) : (
             <div className={styles.previewBody}>
               {leftTab === 'editor' ? <CodeSurface /> : null}

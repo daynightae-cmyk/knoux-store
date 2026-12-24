@@ -59,11 +59,14 @@ export function PreviewSurface({ cinematic = false, workspace = false, compactFi
   const viewport = state.preview.viewport;
   // Fit to the canvas, not just to its width: the contained workspace gives the
   // stage a real height, and a document measured only by width would be cropped.
-  // The 160px floor keeps the preview legible if the stage height is measured
-  // during a transient layout collapse, without forcing an overflow of the
-  // real measured canvas.
-  const heightBudget = workspace && availableHeight > 0 ? Math.max(160, availableHeight - 4) : 620;
-  const scale = fit ? Math.min(1, (availableWidth || viewport.width) / viewport.width, heightBudget / viewport.height) : zoom;
+  // Implausible readings (a width under 320 or a height under 120, which only
+  // happen during a transient layout collapse) fall back to the viewport's own
+  // dimensions, and the height floor keeps the preview legible. Together they
+  // make the fit immune to measuring a half-built frame.
+  const measuredWidth = availableWidth >= 320 ? availableWidth : viewport.width;
+  const measuredHeight = availableHeight >= 120 ? availableHeight : 0;
+  const heightBudget = workspace && measuredHeight > 0 ? Math.max(160, measuredHeight - 4) : 620;
+  const scale = fit ? Math.min(1, measuredWidth / viewport.width, heightBudget / viewport.height) : zoom;
   /* VISUAL_R3: in the fixed Studio frame the iframe is laid out at its fitted
      size instead of being transform-scaled inside a full-size box. Nothing is
      clipped and no scrollable overflow is left behind. */
@@ -236,7 +239,10 @@ export function PreviewSurface({ cinematic = false, workspace = false, compactFi
       </select></label> : <Chips ariaLabel="Preview route" options={routes.map((item) => ({ id: item, label: item }))} value={route} onChange={chooseRoute} />}
       <button type="button" className="bo-chip" onClick={() => { setReadyKey(null); setLoadedKey(null); dispatch({ type: 'preview/refresh' }); }}>REFRESH</button>
     </div>
-    <div className="dev-viewport-constellation"><Chips ariaLabel="Preview viewport" options={(cinematic ? VIEWPORTS.filter((v) => ['desktop', 'tablet', 'phone'].includes(v.id)) : VIEWPORTS).map((v) => ({ id: v.id, label: v.id === 'phone' && cinematic ? 'MOBILE' : v.label }))} value={viewport.id} onChange={(id) => { const found = VIEWPORTS.find((v) => v.id === id); if (found) chooseViewport(found); }} />{cinematic ? <Chips ariaLabel="Additional preview viewports" options={VIEWPORTS.filter((v) => !['desktop', 'tablet', 'phone'].includes(v.id)).map((v) => ({ id: v.id, label: `${v.width}` }))} value={viewport.id} onChange={(id) => { const found = VIEWPORTS.find((v) => v.id === id); if (found) chooseViewport(found); }} /> : null}</div>
+    {/* The compact tool strip carries the three primary viewports (desktop,
+        tablet, mobile); the full eight-chip constellation is reserved for the
+        panoramic cinematic preview where it has room for every size. */}
+    <div className="dev-viewport-constellation"><Chips ariaLabel="Preview viewport" options={((cinematic || workspace) ? VIEWPORTS.filter((v) => ['desktop', 'tablet', 'phone'].includes(v.id)) : VIEWPORTS).map((v) => ({ id: v.id, label: v.id === 'phone' && (cinematic || workspace) ? 'MOBILE' : v.label }))} value={viewport.id} onChange={(id) => { const found = VIEWPORTS.find((v) => v.id === id); if (found) chooseViewport(found); }} />{cinematic ? <Chips ariaLabel="Additional preview viewports" options={VIEWPORTS.filter((v) => !['desktop', 'tablet', 'phone'].includes(v.id)).map((v) => ({ id: v.id, label: `${v.width}` }))} value={viewport.id} onChange={(id) => { const found = VIEWPORTS.find((v) => v.id === id); if (found) chooseViewport(found); }} /> : null}</div>
     {!workspace && canvasControls}
     {mode === 'ROUTE ATLAS' ? <section className="dev-route-atlas" aria-label="Route atlas">{routes.map((item) => <button type="button" key={item} onClick={() => chooseRoute(item)} aria-pressed={route === item}><span>◌ {item}</span><small>{routeFacts[item] ?? 'NOT LOADED IN THIS SESSION'}</small></button>)}</section> : null}
     <div className="bo-preview"><div ref={stage} className="bo-preview__stage"><div className="bo-preview__scaled" data-portrait={viewport.height > viewport.width} style={{ width: viewport.width * scale, height: viewport.height * scale }}><div className="bo-preview__frame" style={{ width: frameW, height: frameH, transform: compactFit ? undefined : `scale(${scale})`, position: 'relative' }}><iframe key={`${target}-${state.preview.refreshKey}`} ref={frame} src={target} title={`Live preview of ${route}`} width={compactFit ? frameW : viewport.width} height={compactFit ? frameH : viewport.height} style={{ width: compactFit ? frameW : viewport.width, height: compactFit ? frameH : viewport.height }} sandbox="allow-same-origin allow-scripts allow-popups" referrerPolicy="no-referrer" onLoad={() => { let readable = false; try { const doc = frame.current?.contentDocument; readable = !!doc?.body && doc.location.origin === window.location.origin; } catch { /* browser origin restriction */ } setLoadedKey(loadKey); setReadyKey(readable ? loadKey : null); dispatch({ type: 'preview/readiness', readiness: 'ready', url: target, route }); setFrameLoad((n) => n + 1); setInspected(null); setA11y(null); setObservations([]); setRouteFacts((old) => ({ ...old, [route]: readable ? 'SAME-ORIGIN LOADED · HTTP STATUS UNMEASURED' : 'DOCUMENT LOADED · INSPECTION BLOCKED BY ORIGIN POLICY' })); }} onError={() => { setLoadedKey(null); setReadyKey(null); dispatch({ type: 'preview/readiness', readiness: 'error', url: target, route }); }} />{ghost && opacity > 0 ? <div className="dev-reference-ghost" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity, backgroundImage: `url(${ghost})`, backgroundSize: '100% 100%', mixBlendMode: difference ? 'difference' : 'normal' }} aria-label="Reference ghost overlay" /> : null}</div></div></div>
