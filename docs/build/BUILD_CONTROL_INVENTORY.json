@@ -1747,7 +1747,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 63,
+    "line": 58,
     "tag": "button",
     "label": "\"Previous page\"",
     "status": "conditional",
@@ -1765,7 +1765,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 65,
+    "line": 60,
     "tag": "button",
     "label": "\"Next page\"",
     "status": "conditional",
@@ -1783,7 +1783,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 337,
+    "line": 357,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.projectLauncher} onClick={() => setLauncherOpen(true)}>Open / Import project</button>",
     "status": "enabled",
@@ -1801,7 +1801,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 354,
+    "line": 379,
     "tag": "button",
     "label": "<button key={tab} type=\"button\" role=\"tab\" aria-selected={primaryTab === tab} onClick={() => setPrimaryTab(tab)}> {tab === 'preview' ? <StageIcon kind=\"runtime\" /> : null}{PRIMARY_",
     "status": "enabled",
@@ -1819,7 +1819,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 363,
+    "line": 387,
     "tag": "button",
     "label": "<button key={tab} type=\"button\" role=\"tab\" aria-selected={leftTab === tab} onClick={() => setLeftTab(tab)}> {tab === 'preview' ? <StageIcon kind=\"runtime\" /> : null}{LEFT_LABELS[ta",
     "status": "enabled",
@@ -1837,7 +1837,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 372,
+    "line": 396,
     "tag": "button",
     "label": "\"Reload preview\"",
     "status": "enabled",
@@ -1855,7 +1855,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 373,
+    "line": 397,
     "tag": "button",
     "label": "\"Fullscreen preview\"",
     "status": "enabled",
@@ -1873,25 +1873,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 380,
-    "tag": "button",
-    "label": "{device.label}",
-    "status": "enabled",
-    "enabled": true,
-    "blocked": false,
-    "blocker": null,
-    "handler": "{() => dispatch({ type: 'preview/viewport', viewport: device.viewport })}",
-    "destination": null,
-    "capability": "preview",
-    "data source": "source declaration + build state reducer / runtime route",
-    "auth requirement": "proper Vercel API credentials + adapter",
-    "verification evidence": "static source declaration; runtime state not evaluated",
-    "disabled": null,
-    "type": "\"button\""
-  },
-  {
-    "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 396,
+    "line": 419,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>",
     "status": "enabled",
@@ -1909,7 +1891,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 397,
+    "line": 420,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => setLauncherOpen(true)}>Open / Import project</button>",
     "status": "enabled",
@@ -1927,7 +1909,79 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 445,
+    "line": 444,
+    "tag": "button",
+    "label": "{previewUrl ? 'Open the preview in a new browser tab' : 'No runtime URL measured yet'}",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{() => { if (previewUrl) window.open(previewUrl, '_blank', 'noopener'); }}",
+    "destination": null,
+    "capability": "preview",
+    "data source": "source declaration + build state reducer / runtime route",
+    "auth requirement": "proper Vercel API credentials + adapter",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{!previewUrl}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/dev/EngineeringWorkspace.tsx",
+    "line": 451,
+    "tag": "button",
+    "label": "<button type=\"button\" onClick={() => dispatch({ type: 'preview/refresh' })}><strong>Reload Preview</strong><small>Refresh the preview</small></button>",
+    "status": "enabled",
+    "enabled": true,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{() => dispatch({ type: 'preview/refresh' })}",
+    "destination": null,
+    "capability": "preview",
+    "data source": "source declaration + build state reducer / runtime route",
+    "auth requirement": "proper Vercel API credentials + adapter",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": null,
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/dev/EngineeringWorkspace.tsx",
+    "line": 452,
+    "tag": "button",
+    "label": "{previewReady ? 'Arm the DOM inspector over the loaded document' : 'Inspection needs a loaded same-origin document'}",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{armInspector}",
+    "destination": null,
+    "capability": "preview",
+    "data source": "source declaration + build state reducer / runtime route",
+    "auth requirement": "proper Vercel API credentials + adapter",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{!previewReady}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/dev/EngineeringWorkspace.tsx",
+    "line": 453,
+    "tag": "button",
+    "label": "{previewUrl ? 'Copy the measured preview URL' : 'No runtime URL measured yet'}",
+    "status": "conditional",
+    "enabled": false,
+    "blocked": false,
+    "blocker": null,
+    "handler": "{() => void copyPreviewLink()}",
+    "destination": null,
+    "capability": "preview",
+    "data source": "source declaration + build state reducer / runtime route",
+    "auth requirement": "proper Vercel API credentials + adapter",
+    "verification evidence": "static source declaration; runtime state not evaluated",
+    "disabled": "{!previewUrl}",
+    "type": "\"button\""
+  },
+  {
+    "file": "src/components/build/dev/EngineeringWorkspace.tsx",
+    "line": 499,
     "tag": "button",
     "label": "<button key={tab} type=\"button\" role=\"tab\" aria-selected={consoleTab === tab} onClick={() => setConsoleTab(tab)}>{tab === 'activity' ? 'Activity' : tab === 'result' ? 'Result' : ta",
     "status": "enabled",
@@ -1945,7 +1999,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 489,
+    "line": 543,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.run} disabled={!prompt.trim() || planning} onClick={() => composerRef.current?.requestSubmit()}>Run</button>",
     "status": "conditional",
@@ -1963,7 +2017,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 490,
+    "line": 544,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!planning} onClick={cancel}>Stop Generation</button>",
     "status": "conditional",
@@ -1981,7 +2035,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 491,
+    "line": 545,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!plan} onClick={() => { setPrimaryTab('generate'); setConsoleTab('output'); }}>Review</button>",
     "status": "conditional",
@@ -1999,7 +2053,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 492,
+    "line": 546,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('test')}>{running === 'test' ? 'Testing…' : 'Test'}</button>",
     "status": "conditional",
@@ -2017,7 +2071,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 493,
+    "line": 547,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('build')}>{running === 'build' ? 'Building…' : 'Build'}</button>",
     "status": "conditional",
@@ -2035,7 +2089,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 544,
+    "line": 609,
     "tag": "textarea",
     "label": "<form ref={composerRef} className={styles.composer} onSubmit={(event) => void submit(event)}> <label className={styles.visuallyHidden} htmlFor=\"engineering-requirement\">Describe wh",
     "status": "enabled",
@@ -2053,7 +2107,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 553,
+    "line": 618,
     "tag": "button",
     "label": "{activeRunner.enabled ? 'Run the allowlisted test task' : activeRunner.message ?? 'Verification runner unavailable'}",
     "status": "conditional",
@@ -2071,7 +2125,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 554,
+    "line": 619,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.run} onClick={cancel}>Stop Generation</button>",
     "status": "enabled",
@@ -2089,7 +2143,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 554,
+    "line": 619,
     "tag": "button",
     "label": "<button type=\"submit\" className={styles.run} disabled={!prompt.trim()}><StageIcon kind=\"plan\" />{plan ? 'Continue / Refine' : 'Generate Plan'}</button>",
     "status": "conditional",
@@ -2107,7 +2161,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 580,
+    "line": 645,
     "tag": "Link",
     "label": "<Link className={styles.viewDetails} href=\"/build/pipeline\">View Details →</Link>",
     "status": "enabled",
@@ -2125,7 +2179,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 581,
+    "line": 646,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.refresh} disabled={busy} onClick={onRefresh}>{busy ? 'Measuring…' : 'Refresh host facts'}</button>",
     "status": "conditional",
@@ -3655,7 +3709,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 174,
+    "line": 181,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" onClick={() => setPublicRefresh((n) => n + 1)}>Refresh public preview</button>",
     "status": "enabled",
@@ -3673,7 +3727,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 201,
+    "line": 208,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={showPublicStore} onClick={() => setShowPublicStore((open) => !open)}> {showPublicStore ? 'Close public preview' : 'Preview p",
     "status": "enabled",
@@ -3691,7 +3745,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 204,
+    "line": 211,
     "tag": "Link",
     "label": "<Link href=\"/login?next=%2Fbuild\">Sign in to inspect</Link>",
     "status": "enabled",
@@ -3709,7 +3763,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 211,
+    "line": 218,
     "tag": "button",
     "label": "<button type=\"button\" key={item} aria-pressed={mode === item} onClick={() => setMode(item)}>{item}</button>",
     "status": "enabled",
@@ -3727,7 +3781,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "summary",
     "label": "<summary>Canvas dimensions, zoom & reference</summary>",
     "status": "enabled",
@@ -3745,7 +3799,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "input",
     "label": "\"Preview width\"",
     "status": "enabled",
@@ -3763,7 +3817,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "input",
     "label": "\"Preview height\"",
     "status": "enabled",
@@ -3781,7 +3835,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "<button type=\"submit\">APPLY SIZE</button>",
     "status": "unknown",
@@ -3799,7 +3853,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => chooseViewport({ ...viewport, width: viewport.height, height: viewport.width, id: 'rotated', label: 'ROTATED' })}>SWAP ORIENTATION</button>",
     "status": "enabled",
@@ -3817,7 +3871,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "<button type=\"button\" aria-pressed={fit} onClick={() => setFit(true)}>FIT</button>",
     "status": "enabled",
@@ -3835,7 +3889,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => { setFit(false); setZoom(1); }}>100%</button>",
     "status": "enabled",
@@ -3853,7 +3907,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "input",
     "label": "\"Preview zoom\"",
     "status": "enabled",
@@ -3871,7 +3925,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "input",
     "label": "<label className=\"dev-input-label\">Approved reference screenshot<input type=\"file\" accept=\"image/png,image/jpeg,image/webp\" onChange={(e) => { const file = e.target.files?.[0]; if ",
     "status": "enabled",
@@ -3889,7 +3943,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "{!ghost ? 'Load a reference screenshot first.' : 'Reference overlay opacity'}",
     "status": "conditional",
@@ -3907,7 +3961,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "{!ghost ? 'Load a reference screenshot first.' : 'CSS difference blend of the reference pixels and preview'}",
     "status": "conditional",
@@ -3925,7 +3979,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "input",
     "label": "<label>Real baseline URL<input value={comparisonInput} onChange={(e) => setComparisonInput(e.target.value)} placeholder=\"Same-origin URL\" /></label>",
     "status": "enabled",
@@ -3943,7 +3997,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "<button type=\"submit\" disabled={!comparisonInput.trim()}>COMPARE URL</button>",
     "status": "conditional",
@@ -3961,7 +4015,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 212,
+    "line": 219,
     "tag": "button",
     "label": "\"No baseline selected\"",
     "status": "conditional",
@@ -3979,7 +4033,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 221,
+    "line": 228,
     "tag": "summary",
     "label": "<summary>Runtime & preview evidence</summary>",
     "status": "enabled",
@@ -3997,7 +4051,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 223,
+    "line": 230,
     "tag": "button",
     "label": "{!ready ? 'Inspection requires a loaded same-origin document.' : 'Arm DOM inspection'}",
     "status": "conditional",
@@ -4015,7 +4069,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 232,
+    "line": 239,
     "tag": "button",
     "label": "{!ready ? 'A loaded same-origin document is required.' : 'Render the previewed document left-to-right'}",
     "status": "conditional",
@@ -4033,7 +4087,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 233,
+    "line": 240,
     "tag": "button",
     "label": "{!ready ? 'A loaded same-origin document is required.' : 'Render the previewed document right-to-left'}",
     "status": "conditional",
@@ -4051,7 +4105,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 236,
+    "line": 243,
     "tag": "select",
     "label": "<select value={route} onChange={(event) => chooseRoute(event.currentTarget.value)}> {!routes.includes(route) && <option value={route}>{route}</option>} {routes.map((item) => <optio",
     "status": "enabled",
@@ -4069,7 +4123,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 240,
+    "line": 247,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" onClick={() => { setReadyKey(null); setLoadedKey(null); dispatch({ type: 'preview/refresh' }); }}>REFRESH</button>",
     "status": "enabled",
@@ -4087,7 +4141,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 244,
+    "line": 254,
     "tag": "button",
     "label": "<button type=\"button\" key={item} onClick={() => chooseRoute(item)} aria-pressed={route === item}><span>◌ {item}</span><small>{routeFacts[item] ?? 'NOT LOADED IN THIS SESSION'}</sma",
     "status": "enabled",
@@ -4105,7 +4159,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 247,
+    "line": 257,
     "tag": "summary",
     "label": "<summary>Studio states, canvas, zoom &amp; receipts</summary>",
     "status": "enabled",
@@ -4123,7 +4177,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 254,
+    "line": 264,
     "tag": "button",
     "label": "<button type=\"button\" className=\"bo-chip\" aria-pressed={syncScroll} onClick={() => setSyncScroll((v) => !v)}>SYNC SCROLL</button>",
     "status": "enabled",
@@ -4141,7 +4195,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 257,
+    "line": 267,
     "tag": "button",
     "label": "\"Requires same-origin access\"",
     "status": "conditional",
@@ -4159,7 +4213,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 258,
+    "line": 268,
     "tag": "button",
     "label": "\"No captured messages\"",
     "status": "conditional",
@@ -4177,7 +4231,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 259,
+    "line": 269,
     "tag": "button",
     "label": "{!ready ? 'A loaded same-origin document is required.' : !state.preferences.evidence ? 'Enable evidence exports in settings.' : 'Download measured metadata as JSON'}",
     "status": "conditional",
@@ -4195,7 +4249,7 @@
   },
   {
     "file": "src/components/build/surfaces/PreviewSurface.tsx",
-    "line": 259,
+    "line": 269,
     "tag": "button",
     "label": "\"No authenticated bridge screenshot writer is installed. Browser metadata export does not capture pixels.\"",
     "status": "unknown",

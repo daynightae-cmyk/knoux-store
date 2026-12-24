@@ -13,6 +13,8 @@ const common = {
   entryPoints: ['src/index.js'],
   bundle: true,
   minify: true,
+  treeShaking: true,
+  platform: 'browser',
   target: ['es2020'],
   legalComments: 'eof',
   loader: { '.css': 'text', '.woff2': 'dataurl' },

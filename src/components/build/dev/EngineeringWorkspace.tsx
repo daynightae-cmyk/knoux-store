@@ -77,6 +77,8 @@ function StageIcon({ kind }: { kind: string }) {
     typecheck: 'M4 6h16M4 12h10M4 18h7M17 15l3 3-3 3',
     lint: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4zM9 12l2 2 4-4',
     runtime: 'M4 5h16v11H4zM9 20h6M12 16v4M8 9l3 3-3 3M13 12h4',
+    refresh: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5',
+    link: 'M9 15l6-6M10.5 6.5l2-2a4 4 0 0 1 5.66 5.66l-2 2M13.5 17.5l-2 2a4 4 0 0 1-5.66-5.66l2-2',
   };
   return (
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -336,7 +338,7 @@ export function EngineeringWorkspace({
   ] as const;
 
   return (
-    <div className={styles.workspace} data-area={area}>
+    <div className={styles.workspace} data-area={area} dir="ltr">
       <header className={styles.masthead}>
         <span className={styles.statusPill} data-state={planning ? 'active' : plan ? 'done' : 'idle'}>
           <i aria-hidden="true" />
@@ -406,6 +408,11 @@ export function EngineeringWorkspace({
         <section className={styles.preview} data-active={primaryTab === 'preview'} aria-label="Live preview">
           {leftTab === 'preview' ? (
             <div className={styles.previewSplit}>
+            <header className={styles.canvasHead}>
+              <StageIcon kind="runtime" />
+              <strong>Live Preview</strong>
+              <small>Real-time preview of your application</small>
+            </header>
             <div className={styles.previewBody} ref={previewBody} data-preview-ready={previewReady ? '' : undefined}>
               <KFluxFrame state={planning ? 'generating' : previewReady ? 'connected' : previewUrl ? 'validating' : 'idle'}>
                 {previewUrl ? (
@@ -448,9 +455,9 @@ export function EngineeringWorkspace({
                   <StageIcon kind="check" />
                   <h2>Quick Actions</h2>
                 </header>
-                <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}><strong>Reload Preview</strong><small>Refresh the preview</small></button>
-                <button type="button" disabled={!previewReady} title={previewReady ? 'Arm the DOM inspector over the loaded document' : 'Inspection needs a loaded same-origin document'} onClick={armInspector}><strong>Inspect DOM</strong><small>Inspect and debug</small></button>
-                <button type="button" disabled={!previewUrl} title={previewUrl ? 'Copy the measured preview URL' : 'No runtime URL measured yet'} onClick={() => void copyPreviewLink()}><strong>Copy Preview Link</strong><small>Share the preview URL</small></button>
+                <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}><span className={styles.actionIcon} aria-hidden="true"><StageIcon kind="refresh" /></span><span className={styles.actionText}><strong>Reload Preview</strong><small>Refresh the preview</small></span></button>
+                <button type="button" disabled={!previewReady} title={previewReady ? 'Arm the DOM inspector over the loaded document' : 'Inspection needs a loaded same-origin document'} onClick={armInspector}><span className={styles.actionIcon} aria-hidden="true"><StageIcon kind="code" /></span><span className={styles.actionText}><strong>Inspect DOM</strong><small>Inspect and debug</small></span></button>
+                <button type="button" disabled={!previewUrl} title={previewUrl ? 'Copy the measured preview URL' : 'No runtime URL measured yet'} onClick={() => void copyPreviewLink()}><span className={styles.actionIcon} aria-hidden="true"><StageIcon kind="link" /></span><span className={styles.actionText}><strong>Copy Preview Link</strong><small>Share the preview URL</small></span></button>
                 {sideNote ? <p className={styles.sideNote} role="status">{sideNote}</p> : null}
               </section>
             </aside>
