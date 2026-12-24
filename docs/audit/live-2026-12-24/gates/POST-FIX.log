@@ -1,0 +1,223 @@
+================================================================
+KNOUX POST-FIX GATES LOG — docs/audit/live-2026-12-24/gates/POST-FIX.log
+Every line is produced by a real command in K:\Knoux Projects\KNOuX Store\Base (branch main, NEXT_DIST_DIR=.next-verify, Node v24.21.0).
+Raw logs: docs/audit/live-2026-12-24/gates/postfix/<label>-<gate>.log
+
+================================================================
+RUN [before] 2026-12-24 12:51–13:12 +04:00 | HEAD=82e0c8ec2e4915287499527d307bf2241c3c5d2d | unmodified tree
+GATE build EXIT=0 SECONDS=38.2 RAW=docs/audit/live-2026-12-24/gates/postfix/before-build.log
+    | ✓ Compiled successfully in 16.0s; 143/143 static pages; BUILD_EXIT=0
+GATE typecheck EXIT=0 SECONDS=36.6 RAW=docs/audit/live-2026-12-24/gates/postfix/before-typecheck.log
+GATE lint EXIT=1 RAW=docs/audit/live-2026-12-24/gates/postfix/before-lint.log
+    | 2 errors, both in UNTRACKED audit helper scripts (ignored by git): docs/audit/live-2026-12-24/scripts/sweep.mjs:107 unused 'ready', title-check.mjs:18 unused 'overlap'. Zero errors in tracked app source. Both helper lines fixed before the p1 run; no tracked source involved.
+GATE test EXIT=1 SECONDS=99.7 RAW=docs/audit/live-2026-12-24/gates/postfix/before-test.log
+    | tests 1459 | pass 1451 | fail 8 — all 8 in tests/build-verification-evidence.test.mjs (P1: 401 !== 403 / 401 !== 200)
+GATE knip EXIT=1 SECONDS=6.6 RAW=docs/audit/live-2026-12-24/gates/postfix/before-knip.log
+    | Unused files (2): src/components/build/free-ai-universe/UniverseWorldMap.tsx, src/components/cosmic/CosmosBackdrop.tsx; Unused exports (5): freeOffersOf, LumenConduit, KNOUX_BRAND_SELECTOR, skillBySlug, hasRoleLabel (P2)
+GATE audit:colors EXIT=0 RAW=docs/audit/live-2026-12-24/gates/postfix/before-audit-colors.log
+    | Color token guard PASS: 494 CSS/TSX files; 56 canonical RGB token declarations
+GATE audit:logical-css EXIT=0 RAW=docs/audit/live-2026-12-24/gates/postfix/before-audit-logical-css.log
+    | Logical CSS audit: PASS (105 stylesheets)
+GATE audit:css-integrity EXIT=0 RAW=docs/audit/live-2026-12-24/gates/postfix/before-audit-css-integrity.log
+    | CSS integrity PASS: 68 emitted documents, 28 byte-matched HTTP 200 stylesheets, 15 route families; head 82e0c8ec2e4915287499527d307bf2241c3c5d2d
+GATE audit:assets EXIT=1 RAW=docs/audit/live-2026-12-24/gates/postfix/before-audit-assets.log
+    | public assets: 100 files, 6.57 MB, limit 500 KB per file | OVER BUDGET: public/vendor/knoux-identity/knoux-identity.iife.js is 752.8 KB (P3)
+GATE audit:controls EXIT=0 RAW=docs/audit/live-2026-12-24/gates/postfix/before-audit-controls.log
+    | 411 control declarations inventoried; docs/build/BUILD_CONTROL_INVENTORY.json unchanged (sha256 B13A34656C4A, pre-existing dirty file preserved)
+GATE audit:dead EXIT=1 RAW=docs/audit/live-2026-12-24/gates/postfix/before-audit-dead.log
+    | same as knip (P2)
+BEFORE-PROBE (prod server PID 17040, next start -p 3461 on .next-verify, /api/health 200):
+    cmd: node docs/audit/live-2026-12-24/scripts/postfix-probe.mjs --base http://127.0.0.1:3461 --mode before
+    exit=0, 71 rows (52 desktop @1440x900 with axe wcag2a/aa/21a/21aa/best-practice, 19 mobile @390x844)
+    out: docs/audit/live-2026-12-24/evidence/postfix/before.json + before-shots/*.png
+    baseline deltas vs audit HEAD 7e851a7a on 82e0c8ec:
+      axe: /build/engineering (definition-list 1 + dlitem 10), /build/free-ai-universe (label-content-name-mismatch 2 + nested-interactive 1), /build/market/remix + /build/market/studio (scrollable-region-focusable, heading-order, landmark-unique), /products (color-contrast 3), /build/proof-lab, /build/proof-lab/new, /build/proof-lab/runs (label-content-name-mismatch), /command/campaigns (label-content-name-mismatch 1), / (label-content-name-mismatch .awakening-key), /build/market (aria-allowed-role 8), /build/market/{catalog,skills}, /build/agents, /web, /solutions (heading-order/landmark-unique), /store/admin (page-has-heading-one)
+      console: 401 Unauthorized from /api/build/* on 33 desktop routes (all /build/* + /build) and /api/commerce/{products,orders} on /store/admin; zero non-401 failed requests
+      mobile overflow: /store scrollW 406 vs clientW 390 (+16px) — the only overflow
+      optics: /products tiny 287 (desktop) / 286 (mobile), tapSmall 100/93; /creative tap 85; /engineering tap 86; /web tap 62; /growth tap 61; /build/free-ai-universe tap 90/60; /solutions 61; /about 48; /software/kx-private-vpn 57/47; /docs/kx-private-vpn 56/46
+================================================================
+RUN [p1] 2026-12-24 13:49:50 +04:00 | branch=main HEAD=82e0c8ec2e4915287499527d307bf2241c3c5d2d | NEXT_DIST_DIR=.next-verify | node=v24.21.0
+GATE typecheck EXIT=0 SECONDS=49.8 RAW=docs/audit/live-2026-12-24/gates/postfix/p1-typecheck.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 typecheck
+    | > next typegen && tsc --noEmit
+    | 
+    | Generating route types...
+    | ✓ Types generated successfully
+GATE lint EXIT=0 SECONDS=168.9 RAW=docs/audit/live-2026-12-24/gates/postfix/p1-lint.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 lint
+    | > eslint .
+    | 
+GATE test EXIT=0 SECONDS=53.5 RAW=docs/audit/live-2026-12-24/gates/postfix/p1-test.log
+    | ℹ pass 1461
+    | ℹ fail 0
+    | ℹ cancelled 0
+    | ℹ skipped 0
+    | ℹ todo 0
+    | ℹ duration_ms 52743.0549
+NOTE docs/build/BUILD_CONTROL_INVENTORY.json unchanged by audit:controls (sha B13A34656C4A).
+RUN [p1] COMPLETE 2026-12-24 13:54:23 +04:00
+
+================================================================
+RUN [p2] 2026-12-24 14:37:06 +04:00 | branch=main HEAD=6cba85550bec9a1746cf19630195152ce2289a46 | NEXT_DIST_DIR=.next-verify | node=v24.21.0
+GATE typecheck EXIT=0 SECONDS=7.9 RAW=docs/audit/live-2026-12-24/gates/postfix/p2-typecheck.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 typecheck
+    | > next typegen && tsc --noEmit
+    | 
+    | Generating route types...
+    | ✓ Types generated successfully
+GATE lint EXIT=0 SECONDS=69.6 RAW=docs/audit/live-2026-12-24/gates/postfix/p2-lint.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 lint
+    | > eslint .
+    | 
+GATE test EXIT=0 SECONDS=56.9 RAW=docs/audit/live-2026-12-24/gates/postfix/p2-test.log
+    | ℹ pass 1461
+    | ℹ fail 0
+    | ℹ cancelled 0
+    | ℹ skipped 0
+    | ℹ todo 0
+    | ℹ duration_ms 56250.8096
+NOTE docs/build/BUILD_CONTROL_INVENTORY.json unchanged by audit:controls (sha B13A34656C4A).
+RUN [p2] COMPLETE 2026-12-24 14:39:21 +04:00
+
+================================================================
+RUN [p3] 2026-12-24 16:09:12 +04:00 | branch=main HEAD=51532b2b3f23675136883a237d415b51ec6b9c09 | NEXT_DIST_DIR=.next-verify | node=v24.21.0
+GATE typecheck EXIT=0 SECONDS=14 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-typecheck.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 typecheck
+    | > next typegen && tsc --noEmit
+    | 
+    | Generating route types...
+    | ✓ Types generated successfully
+GATE lint EXIT=0 SECONDS=69.9 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-lint.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 lint
+    | > eslint .
+    | 
+GATE test EXIT=0 SECONDS=55.9 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-test.log
+    | ℹ pass 1461
+    | ℹ fail 0
+    | ℹ cancelled 0
+    | ℹ skipped 0
+    | ℹ todo 0
+    | ℹ duration_ms 55261.5919
+GATE knip EXIT=0 SECONDS=5.5 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-knip.log
+GATE audit:assets EXIT=0 SECONDS=0.6 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-audit-assets.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 audit:assets
+    | > node scripts/public-assets.mjs
+    | 
+    | public assets: 103 files, 6.73 MB, limit 500 KB per file
+GATE audit:colors EXIT=0 SECONDS=0.8 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-audit-colors.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 audit:colors
+    | > node scripts/color-tokens.mjs
+    | 
+    | Color token guard PASS: 491 CSS/TSX files; 56 canonical RGB token declarations; documented semantic HEX exceptions only.
+GATE audit:logical-css EXIT=0 SECONDS=1 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-audit-logical-css.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 audit:logical-css
+    | > node scripts/logical-css.mjs
+    | 
+    | Logical CSS audit: PASS (104 stylesheets).
+    | Documented physical-coordinate exceptions: {"centred-coordinate":112,"runtime-coordinate":5,"named-physical-side":10,"explicit-bidi-override":8,"keyframe-coordinate":7,"safe-area":7}
+GATE audit:css-integrity EXIT=0 SECONDS=5.3 RAW=docs/audit/live-2026-12-24/gates/postfix/p3-audit-css-integrity.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 audit:css-integrity
+    | > node scripts/css-integrity.mjs
+    | 
+    | CSS integrity PASS: 68 emitted documents, 28 byte-matched HTTP 200 stylesheets, 15 route families; owned PID 3516, port 4469, head 51532b2b3f23675136883a237d415b51ec6b9c09
+NOTE docs/build/BUILD_CONTROL_INVENTORY.json unchanged by audit:controls (sha B13A34656C4A).
+RUN [p3] COMPLETE 2026-12-24 16:11:46 +04:00
+
+================================================================
+RUN [p4] 2026-12-24 19:16:21 +04:00 | branch=main HEAD=3563a81457b0f2f47d5c379c8a35d45c1f384883 | NEXT_DIST_DIR=.next-verify | node=v24.21.0
+GATE typecheck EXIT=0 SECONDS=41.7 RAW=docs/audit/live-2026-12-24/gates/postfix/p4-typecheck.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 typecheck
+    | > next typegen && tsc --noEmit
+    | 
+    | Generating route types...
+    | ✓ Types generated successfully
+GATE lint EXIT=0 SECONDS=89.7 RAW=docs/audit/live-2026-12-24/gates/postfix/p4-lint.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 lint
+    | > eslint .
+    | 
+GATE test EXIT=1 SECONDS=55.2 RAW=docs/audit/live-2026-12-24/gates/postfix/p4-test.log
+    |       }
+    |       at waitForServer (file:///K:/Knoux%20Projects/KNOuX%20Store/Base/tests/server.mjs:114:13)
+    |       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    |       at async TestContext.<anonymous> (file:///K:/Knoux%20Projects/KNOuX%20Store/Base/tests/site.test.mjs:287:3)
+    |       at async Test.run (node:internal/test_runner/test:1409:7)
+    |       at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+NOTE docs/build/BUILD_CONTROL_INVENTORY.json unchanged by audit:controls (sha B13A34656C4A).
+RUN [p4] COMPLETE 2026-12-24 19:19:28 +04:00
+
+GATE test (rerun after transient EADDRINUSE on 127.0.0.1:32219 from the p4 run; no listener present on rerun) EXIT=0 SECONDS=? RAW=docs/audit/live-2026-12-24/gates/postfix/p4-test-rerun.log
+    | tests 1461 | pass 1461 | fail 0
+
+================================================================
+RUN [p5] 2026-12-24 23:03:25 +04:00 | branch=main HEAD=575e1956f8b51548888ce6673e8759e78852478d | NEXT_DIST_DIR=.next-verify | node=v24.21.0
+GATE typecheck EXIT=0 SECONDS=17.1 RAW=docs/audit/live-2026-12-24/gates/postfix/p5-typecheck.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 typecheck
+    | > next typegen && tsc --noEmit
+    | 
+    | Generating route types...
+    | ✓ Types generated successfully
+GATE lint EXIT=0 SECONDS=62.4 RAW=docs/audit/live-2026-12-24/gates/postfix/p5-lint.log
+    | 
+    | > knoux-digital-headquarters@0.1.0 lint
+    | > eslint .
+    | 
+GATE test EXIT=0 SECONDS=50.3 RAW=docs/audit/live-2026-12-24/gates/postfix/p5-test.log
+    | ℹ pass 1464
+    | ℹ fail 0
+    | ℹ cancelled 0
+    | ℹ skipped 0
+    | ℹ todo 0
+    | ℹ duration_ms 49684.3257
+GATE knip EXIT=1 SECONDS=5.7 RAW=docs/audit/live-2026-12-24/gates/postfix/p5-knip.log
+    | Unused exports (1)
+    | ANONYMOUS_SESSION  src/lib/build/session.ts:36:14
+NOTE docs/build/BUILD_CONTROL_INVENTORY.json unchanged by audit:controls (sha B13A34656C4A).
+RUN [p5] COMPLETE 2026-12-24 23:05:41 +04:00
+
+================================================================
+RUN [resume-2026-12-25] | branch=main | HEAD chain: P8 stage1=79d06a2d, P5=31987b90, P6=8de52c63, P7=9cf686e0 (local main, no push)
+Scope: P8 stage 1 (/store overflow + footer tap targets), P5 verification + commit, P6 verification + commit, P7 verification + commit.
+
+GATE typecheck EXIT=0 (npm run typecheck, .next-verify tree with P8+P5 changes)
+GATE lint EXIT=0 (npm run lint)
+GATE test EXIT=0 | tests 1464 | pass 1464 | fail 0 (61.5s)
+GATE build EXIT=0 (npm run build, NEXT_DIST_DIR=.next-verify, ran twice: store-bleed fix and store-bleed+footer fix)
+GATE knip EXIT=0 (re-measured 2026-12-25 at HEAD 9cf686e0 chain; the ANONYMOUS_SESSION unused-export note from the 2026-12-24 23:03 p5 run was already cleaned before the P5 commit - current session.ts has no ANONYMOUS_SESSION)
+
+P5 LIVE VERIFICATION (production server next start -p 3457 on .next-verify with the fix):
+  node docs/audit/live-2026-12-24/scripts/postfix-probe.mjs --mode p5-verify --viewports desktop
+  /build/ai/usage consoleErrors 8->0 | /build/engineering 7->0 | /build 6->0 | /build/hub 5->0 | /build/ai/arena 6->0
+  axe violations also 0 on all five. Evidence: docs/audit/live-2026-12-24/evidence/postfix/p5-verify.json
+  Committed as 31987b90.
+
+P6 VERIFICATION: scanner regexes re-run with context capture (scripts/rls-verify.mjs, untracked per scripts/ gitignore):
+  all 6 flags are false positives; knoux_growth_private.secret_owners HAS row level security enabled
+  (durable_oauth.sql line 22) plus revoke all from public/anon/authenticated; scanner cannot see schema-qualified tables.
+  Evidence: docs/audit/live-2026-12-24/evidence/postfix/P6-RLS-VERIFIED.md. Committed as 8de52c63.
+
+P7 VERIFICATION: knoux-api service (external repo E:/KNOUX/06_ASSISTANT/Backend) live-probed with the audit API key:
+  GET /v1/marketplace/items 200 (control) | GET /v1/plans 404 | GET /v1/workspace/artifacts 404.
+  Source inspection: POST /v1/plans + GET/PUT /v1/plans/:id + approve only (no list handler);
+  workspace artifacts defined per-id only. 404 is correct-by-design REST behavior; no code change.
+  Evidence: docs/audit/live-2026-12-24/evidence/postfix/P7-API-404-VERIFIED.md. Committed as 9cf686e0.
+
+P8 STAGE 1 PROBES (mobile 390x844, isMobile):
+  before: docs/audit/live-2026-12-24/evidence/postfix/p8-before.json -> /store scrollW 406 clientW 390 overflow 16
+  after:  docs/audit/live-2026-12-24/evidence/postfix/p8-after.json  -> /store scrollW 390 clientW 390 overflow 0
+  footer links 48px tall measured (store-after.mjs output in P8-EVIDENCE.md)
+  clean content screenshot: p8-after-shots/mobile_store_content.png (captured after intro film state film->home)
+  Root causes documented in P8-EVIDENCE.md. Committed as 79d06a2d.
+RUN [resume-2026-12-25] COMPLETE
