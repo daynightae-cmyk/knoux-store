@@ -34,6 +34,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { useBuildSession } from '../workspace/BuildSession';
 import s from './build-hub.module.css';
 
 export type HubTemplate = {
@@ -104,10 +105,13 @@ function usePaged<T>(items: readonly T[], perPage: number) {
 
 /** Provider readiness from the real environment endpoint, with abort-safe cleanup. */
 function useProvidersView() {
-  const [view, setView] = useState<ProvidersView>({ status: 'loading' });
+  const session = useBuildSession();
+  const canRead = session.authenticated || session.canRead;
+  const [viewState, setView] = useState<ProvidersView>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (!canRead) return;
     let active = true;
     (async () => {
       try {
@@ -148,13 +152,16 @@ function useProvidersView() {
     return () => {
       active = false;
     };
-  }, [attempt]);
+  }, [attempt, canRead]);
 
   const retry = useCallback(() => {
     setView({ status: 'loading' });
     setAttempt((value) => value + 1);
   }, []);
 
+  /* The server-proven session said the guard refuses anonymous reads: show the
+     same honest error state the failed read produced, without the request. */
+  const view: ProvidersView = canRead ? viewState : { status: 'error' };
   return { view, retry };
 }
 

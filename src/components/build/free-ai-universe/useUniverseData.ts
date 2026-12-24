@@ -72,10 +72,16 @@ export function useUniverseCatalogue(reloadKey: number): UniverseState {
         return;
       }
 
+      /* The catalogue read is public; the model rows and Provider OS snapshot
+         are guarded enrichment. On a hosted deployment an anonymous reader is
+         refused by the guard (401), so both enrichments wait for a session
+         that can read them — the server-proven session says so up front and
+         the catalogue stays complete without them. */
+      const canEnrich = session.authenticated || session.canRead;
       const [modelsResult, osResult] = await Promise.allSettled([
-        fetch('/api/build/ai/models', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null)),
-        /* Provider OS is an account surface: for an anonymous reader the guard
-           answers 401. The catalogue stays complete without it. */
+        canEnrich
+          ? fetch('/api/build/ai/models', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null))
+          : Promise.resolve(null),
         session.authenticated
           ? fetch('/api/build/provider-os', { cache: 'no-store' }).then((response) => (response.ok ? response.json() : null))
           : Promise.resolve(null),
@@ -94,7 +100,7 @@ export function useUniverseCatalogue(reloadKey: number): UniverseState {
 
     void readCatalogue();
     return () => { cancelled = true; };
-  }, [reloadKey, session.authenticated]);
+  }, [reloadKey, session.authenticated, session.canRead]);
 
   return state;
 }

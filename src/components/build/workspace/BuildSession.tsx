@@ -3,7 +3,11 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type { BuildSessionState } from '@/lib/build/session';
 
-const ANONYMOUS: BuildSessionState = { authenticated: false, operator: false };
+/* Mirrors ANONYMOUS_SESSION in session.ts without importing that server module:
+   session.ts reads next/headers, which a client component cannot depend on.
+   The value is the closed default (no session, no read); the layout always
+   supplies the server-proven state over it. */
+const ANONYMOUS: BuildSessionState = { authenticated: false, operator: false, canRead: false };
 
 const BuildSessionContext = createContext<BuildSessionState>(ANONYMOUS);
 

@@ -1783,7 +1783,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 357,
+    "line": 359,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.projectLauncher} onClick={() => setLauncherOpen(true)}>Open / Import project</button>",
     "status": "enabled",
@@ -1801,7 +1801,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 379,
+    "line": 381,
     "tag": "button",
     "label": "<button key={tab} type=\"button\" role=\"tab\" aria-selected={primaryTab === tab} onClick={() => setPrimaryTab(tab)}> {tab === 'preview' ? <StageIcon kind=\"runtime\" /> : null}{PRIMARY_",
     "status": "enabled",
@@ -1819,7 +1819,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 387,
+    "line": 389,
     "tag": "button",
     "label": "<button key={tab} type=\"button\" role=\"tab\" aria-selected={leftTab === tab} onClick={() => setLeftTab(tab)}> {tab === 'preview' ? <StageIcon kind=\"runtime\" /> : null}{LEFT_LABELS[ta",
     "status": "enabled",
@@ -1837,7 +1837,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 396,
+    "line": 398,
     "tag": "button",
     "label": "\"Reload preview\"",
     "status": "enabled",
@@ -1855,7 +1855,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 397,
+    "line": 399,
     "tag": "button",
     "label": "\"Fullscreen preview\"",
     "status": "enabled",
@@ -1873,7 +1873,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 419,
+    "line": 426,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>",
     "status": "enabled",
@@ -1891,7 +1891,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 420,
+    "line": 427,
     "tag": "button",
     "label": "<button type=\"button\" onClick={() => setLauncherOpen(true)}>Open / Import project</button>",
     "status": "enabled",
@@ -1909,7 +1909,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 444,
+    "line": 451,
     "tag": "button",
     "label": "{previewUrl ? 'Open the preview in a new browser tab' : 'No runtime URL measured yet'}",
     "status": "conditional",
@@ -1927,9 +1927,9 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 451,
+    "line": 458,
     "tag": "button",
-    "label": "<button type=\"button\" onClick={() => dispatch({ type: 'preview/refresh' })}><strong>Reload Preview</strong><small>Refresh the preview</small></button>",
+    "label": "<button type=\"button\" onClick={() => dispatch({ type: 'preview/refresh' })}><span className={styles.actionIcon} aria-hidden=\"true\"><StageIcon kind=\"refresh\" /></span><span classNam",
     "status": "enabled",
     "enabled": true,
     "blocked": false,
@@ -1945,7 +1945,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 452,
+    "line": 459,
     "tag": "button",
     "label": "{previewReady ? 'Arm the DOM inspector over the loaded document' : 'Inspection needs a loaded same-origin document'}",
     "status": "conditional",
@@ -1963,7 +1963,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 453,
+    "line": 460,
     "tag": "button",
     "label": "{previewUrl ? 'Copy the measured preview URL' : 'No runtime URL measured yet'}",
     "status": "conditional",
@@ -1981,7 +1981,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 499,
+    "line": 506,
     "tag": "button",
     "label": "<button key={tab} type=\"button\" role=\"tab\" aria-selected={consoleTab === tab} onClick={() => setConsoleTab(tab)}>{tab === 'activity' ? 'Activity' : tab === 'result' ? 'Result' : ta",
     "status": "enabled",
@@ -1999,7 +1999,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 543,
+    "line": 550,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.run} disabled={!prompt.trim() || planning} onClick={() => composerRef.current?.requestSubmit()}>Run</button>",
     "status": "conditional",
@@ -2017,7 +2017,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 544,
+    "line": 551,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!planning} onClick={cancel}>Stop Generation</button>",
     "status": "conditional",
@@ -2035,7 +2035,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 545,
+    "line": 552,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!plan} onClick={() => { setPrimaryTab('generate'); setConsoleTab('output'); }}>Review</button>",
     "status": "conditional",
@@ -2053,7 +2053,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 546,
+    "line": 553,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('test')}>{running === 'test' ? 'Testing…' : 'Test'}</button>",
     "status": "conditional",
@@ -2071,7 +2071,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 547,
+    "line": 554,
     "tag": "button",
     "label": "<button type=\"button\" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('build')}>{running === 'build' ? 'Building…' : 'Build'}</button>",
     "status": "conditional",
@@ -2089,7 +2089,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 609,
+    "line": 616,
     "tag": "textarea",
     "label": "<form ref={composerRef} className={styles.composer} onSubmit={(event) => void submit(event)}> <label className={styles.visuallyHidden} htmlFor=\"engineering-requirement\">Describe wh",
     "status": "enabled",
@@ -2107,7 +2107,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 618,
+    "line": 625,
     "tag": "button",
     "label": "{activeRunner.enabled ? 'Run the allowlisted test task' : activeRunner.message ?? 'Verification runner unavailable'}",
     "status": "conditional",
@@ -2125,7 +2125,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 619,
+    "line": 626,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.run} onClick={cancel}>Stop Generation</button>",
     "status": "enabled",
@@ -2143,7 +2143,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 619,
+    "line": 626,
     "tag": "button",
     "label": "<button type=\"submit\" className={styles.run} disabled={!prompt.trim()}><StageIcon kind=\"plan\" />{plan ? 'Continue / Refine' : 'Generate Plan'}</button>",
     "status": "conditional",
@@ -2161,7 +2161,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 645,
+    "line": 652,
     "tag": "Link",
     "label": "<Link className={styles.viewDetails} href=\"/build/pipeline\">View Details →</Link>",
     "status": "enabled",
@@ -2179,7 +2179,7 @@
   },
   {
     "file": "src/components/build/dev/EngineeringWorkspace.tsx",
-    "line": 646,
+    "line": 653,
     "tag": "button",
     "label": "<button type=\"button\" className={styles.refresh} disabled={busy} onClick={onRefresh}>{busy ? 'Measuring…' : 'Refresh host facts'}</button>",
     "status": "conditional",

@@ -7,6 +7,7 @@ import { searchModels } from "@/lib/build/model-search";
 import { cueAtmosphere } from "../dev/living-atmosphere";
 import { LivingSigil } from "../dev/LivingSigil";
 import { useBuildWorkspace } from "../workspace/KnouxBuildWorkspace";
+import { useBuildSession } from "../workspace/BuildSession";
 import { AiCenterNav } from "./AiCenterLayout";
 import styles from "./model-discovery.module.css";
 
@@ -76,6 +77,8 @@ function useGridCapacity(node: HTMLDivElement | null) {
 
 export function AiModelsPage() {
   const { state, dispatch } = useBuildWorkspace();
+  const session = useBuildSession();
+  const canRead = session.authenticated || session.canRead;
   const [data, setData] = useState<ModelEntry[]>([]);
   const [pending, setPending] = useState(true);
   const [attempt, setAttempt] = useState(0);
@@ -95,6 +98,7 @@ export function AiModelsPage() {
   const pageSize = useGridCapacity(gridNode);
 
   useEffect(() => {
+    if (!canRead) return;
     const controller = new AbortController();
     const timeout = AbortSignal.timeout(30_000);
     const signal = AbortSignal.any([controller.signal, timeout]);
@@ -137,9 +141,10 @@ export function AiModelsPage() {
 
     void readCatalog();
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, canRead]);
 
   function refreshCatalog() {
+    if (!canRead) return;
     cueAtmosphere("confirm");
     setError(undefined);
     setPending(true);
@@ -190,9 +195,11 @@ export function AiModelsPage() {
     cueAtmosphere("confirm");
   };
 
-  const statLine = pending && !models.length
+  const shownError = error ?? (canRead ? undefined : "Sign in with Build access to view the model catalog.");
+  const shownPending = canRead && pending;
+  const statLine = shownPending && !models.length
     ? "Reading model catalog…"
-    : error && !models.length
+    : shownError && !models.length
       ? "Catalog unavailable"
       : null;
 
@@ -251,7 +258,7 @@ export function AiModelsPage() {
           </button>
         </div>
 
-        {error ? <p className={styles.error} role="status">{error}{models.length ? " Previously loaded results remain visible." : ""}</p> : null}
+        {shownError ? <p className={styles.error} role="status">{shownError}{models.length ? " Previously loaded results remain visible." : ""}</p> : null}
 
         {refusals.length ? (
           <details className={styles.refusals} open={refusalsOpen ?? !narrow} onToggle={(event) => setRefusalsOpen((event.currentTarget as HTMLDetailsElement).open)}>
@@ -272,7 +279,7 @@ export function AiModelsPage() {
           </details>
         ) : null}
 
-        <section className={styles.results} aria-labelledby="model-results-heading" aria-busy={pending}>
+        <section className={styles.results} aria-labelledby="model-results-heading" aria-busy={shownPending}>
           <div className={styles.resultsHead}>
             <h2 id="model-results-heading">Models <span>({filtered.length.toLocaleString()})</span></h2>
             <div className={styles.pager} role="group" aria-label="Model pages">

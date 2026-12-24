@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { cueAtmosphere } from "../dev/living-atmosphere";
 import { providerMark } from "../providers/provider-marks";
 import { useBuildWorkspace } from "../workspace/KnouxBuildWorkspace";
+import { useBuildSession } from "../workspace/BuildSession";
 import { AiCenterPage } from "./AiCenterLayout";
 import {
   buildOrbitalProviders,
@@ -325,6 +326,8 @@ export function AiRouterPage({
   initialProviders?: readonly OrbitalRegistryEntry[];
 }> = {}) {
   const { state } = useBuildWorkspace();
+  const session = useBuildSession();
+  const canReadProviders = session.authenticated || session.canRead;
   const [prompt, setPrompt] = useState("");
   const [taskClass, setTaskClass] = useState("general");
   const [mode, setMode] = useState<"auto" | "manual">("auto");
@@ -338,7 +341,7 @@ export function AiRouterPage({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [liveHealth, setLiveHealth] = useState<OrbitalHealthInput[]>([]);
-  const [authRequired, setAuthRequired] = useState(false);
+  const [authRequired, setAuthRequired] = useState(!canReadProviders);
   const [providerReadError, setProviderReadError] = useState<string | null>(null);
   const [inspectedId, setInspectedId] = useState<string>("");
   /* The mobile decision sheet is opt-in: the compact brief summary stays in
@@ -352,6 +355,13 @@ export function AiRouterPage({
   const [orbit, setOrbit] = useState<{ points: OrbitPoint[]; width: number; height: number } | null>(null);
 
   const loadProviders = useCallback(async (signal?: AbortSignal) => {
+    if (!canReadProviders) {
+      // The session already proved the guard refuses anonymous reads.
+      setAuthRequired(true);
+      setProviderReadError(null);
+      setLiveHealth([]);
+      return;
+    }
     try {
       const response = await fetch("/api/build/ai/providers", { cache: "no-store", signal });
       if (response.status === 401 || response.status === 403) {
@@ -376,7 +386,7 @@ export function AiRouterPage({
       if (cause instanceof Error && cause.name === "AbortError") return;
       setProviderReadError("Live provider health is temporarily unreachable.");
     }
-  }, []);
+  }, [canReadProviders]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -390,6 +400,8 @@ export function AiRouterPage({
      * but the lint rule cannot see through the await and reads the call as a
      * synchronous setState. Starting it from its own async frame states the
      * actual shape, and matches how the other workspace fetchers mount.
+     * loadProviders itself skips the request when the session says the guard
+     * would refuse anonymous reads.
      */
     void (async () => {
       await loadProviders(controller.signal);
@@ -399,7 +411,7 @@ export function AiRouterPage({
       controller.abort();
       window.removeEventListener("knoux-provider-profiles-changed", refresh);
     };
-  }, [loadProviders]);
+  }, [loadProviders, canReadProviders]);
 
   const orbitalProviders = useMemo(
     () => buildOrbitalProviders(initialProviders, liveHealth, state.ai.providers),

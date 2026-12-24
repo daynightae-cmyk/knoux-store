@@ -31,6 +31,7 @@ import {
   type BuildWorkspaceState,
 } from '@/lib/build/workspace-state';
 import { resolveExecutionMode, resolveAgentSelection } from '@/lib/build/execution-mode';
+import { useBuildSession } from './BuildSession';
 import { useSetStarfieldVisual } from '@/components/identity/StoreStarfieldProvider';
 import { stageToSkyPhase } from '@/lib/build/generator-state';
 import { deriveTopology } from '@/lib/build/topology/derive';
@@ -165,10 +166,25 @@ export async function readWorkspaceFacts(
   dispatch: (action: BuildAction) => void,
   isCancelled: () => boolean,
   projectRef: string | null = null,
+  allowed = true,
 ): Promise<void> {
   let refused = false;
 
   const suffix = projectRef ? `?project=${encodeURIComponent(projectRef)}` : '';
+
+  /* The server already proved the deployment policy: when the guard would
+     refuse an anonymous read, there is nothing to fetch. The same refusal
+     state is produced without a request, so the page shows the sign-in note
+     and the console stays clean. */
+  if (!allowed) {
+    dispatch({ type: 'facts/unavailable' });
+    dispatch({ type: 'access/set', access: 'refused' });
+    dispatch({
+      type: 'status/error',
+      error: 'This deployment is read behind a KNOUX account. Sign in to inspect the project, its Git state and its environment.',
+    });
+    return;
+  }
 
   const applyEnvironment = (value: EnvironmentResponse) => {
     if (value.host) dispatch({ type: 'engineering/update', patch: { host: value.host } });
@@ -352,6 +368,7 @@ export function KnouxBuildWorkspace() {
 export type { BuildWorkspaceState };
 export function BuildStateProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(buildReducer, initialBuildState);
+  const session = useBuildSession();
   const pathname = usePathname();
   const setSky = useSetStarfieldVisual();
   const formation = useMemo(() => {
@@ -368,11 +385,14 @@ export function BuildStateProvider({ children }: { children: ReactNode }) {
     if (pathname === '/build/proof-lab') return;
     const current = ++generation.current;
     dispatch({ type: 'status/loading' });
+    const allowed = session.authenticated || session.canRead;
     await Promise.all([
-      readWorkspaceFacts(dispatch, () => current !== generation.current, state.projectRef),
-      getJson<import('@/lib/build/integration-types').IntegrationSnapshot>('/api/build/integrations').then((result) => { if (current === generation.current && result.ok) dispatch({ type: 'integrations/resolved', snapshot: result.value }); }),
+      readWorkspaceFacts(dispatch, () => current !== generation.current, state.projectRef, allowed),
+      allowed
+        ? getJson<import('@/lib/build/integration-types').IntegrationSnapshot>('/api/build/integrations').then((result) => { if (current === generation.current && result.ok) dispatch({ type: 'integrations/resolved', snapshot: result.value }); })
+        : Promise.resolve(),
     ]);
-  }, [pathname, state.projectRef]);
+  }, [pathname, state.projectRef, session.authenticated, session.canRead]);
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem('knoux-build-active-project');

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { useBuildSession } from '../workspace/BuildSession';
 import { DevEmpty, DevPanel } from './DevUI';
 import { EngineeringWorkspace } from './EngineeringWorkspace';
 import styles from './operational-v3.module.css';
@@ -14,6 +15,8 @@ export type EngineeringArea = (typeof AREAS)[number];
 export function EngineeringConsole({ area }: { area: string }) {
   const active: EngineeringArea = AREAS.includes(area as EngineeringArea) ? area as EngineeringArea : 'console';
   const { state } = useBuildWorkspace();
+  const session = useBuildSession();
+  const canReadContext = session.authenticated || session.canRead;
   const [inspectedAgent, setInspectedAgent] = useState<(typeof AGENT_PROFILES)[number]>('Architect');
   const planningAgent = inspectedAgent === 'Architect';
   const [context, setContext] = useState<EngineeringContext | null>(null);
@@ -21,6 +24,7 @@ export function EngineeringConsole({ area }: { area: string }) {
   const [busy, setBusy] = useState(true);
   const [request, retry] = useState(0);
   useEffect(() => {
+    if (!canReadContext) return;
     const controller = new AbortController();
     const timeout = AbortSignal.timeout(15_000);
     const signal = AbortSignal.any([controller.signal, timeout]);
@@ -42,16 +46,18 @@ export function EngineeringConsole({ area }: { area: string }) {
 
     void measureHost();
     return () => controller.abort();
-  }, [request]);
+  }, [request, canReadContext]);
   const host = context?.host;
+  const shownError = error ?? (canReadContext ? null : 'AUTH_REQUIRED · Sign in to inspect the active host.');
+  const shownBusy = canReadContext ? busy : false;
   /* The shared R3 header is the only page header: the old BuildStage banner
      above the workspace stacked a second identity band on the same page. */
   return <div className="dev-route dev-engineering-console">
     <EngineeringWorkspace
       area={active}
       context={context}
-      busy={busy}
-      error={error}
+      busy={shownBusy}
+      error={shownError}
       onRefresh={() => { setBusy(true); setError(null); retry((current) => current + 1); }}
       tabs={
         <nav className="dev-engineering-tabs" aria-label="Engineering areas">{AREAS.map((item) => <Link key={item} aria-current={active === item ? 'page' : undefined} href={`/build/engineering?area=${item}`}>{item}</Link>)}</nav>
