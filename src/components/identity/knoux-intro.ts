@@ -2,12 +2,16 @@
  * Shared contract between the V3 intro host (`KnouxIntroV3`) and the shell's
  * replay affordance (`ReplayFilmButton`).
  *
- * The intro runtime is the single prebuilt bundle under
- * `public/vendor/knoux-identity/knoux-identity.iife.js` (built from the
- * repository copy in `vendor/knoux-identity-src`). Nothing here imports the
- * runtime: the host loads the script on the client and exposes the live API on
- * `window.__knouxIntro` so the shell can trigger a replay without a second
- * mount or a React-controlled intro.
+ * The intro runtime is the prebuilt, code-split build under
+ * `public/vendor/knoux-identity/` (built from the repository copy in
+ * `vendor/knoux-identity-src`). `knoux-identity.iife.js` is a small classic
+ * bootstrap that publishes `window.KNOuXIdentity` and lazily imports
+ * `knoux-runtime.js` + `chunks/*.js` on the first `mount()`; the split keeps
+ * every shipped file under the 500 KB public-asset budget while `?splash=off`
+ * and returning visitors still fetch nothing from `chunks/`. Nothing here
+ * imports the runtime: the host loads the script on the client and exposes the
+ * live API on `window.__knouxIntro` so the shell can trigger a replay without
+ * a second mount or a React-controlled intro.
  */
 
 export const KNOUX_INTRO_SRC = '/vendor/knoux-identity/knoux-identity.iife.js';
