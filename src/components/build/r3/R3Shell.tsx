@@ -244,7 +244,12 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         </div>
       </aside>
       <main id="main-content" tabIndex={-1} className="r3-main" data-region="content">
-        <div className="r3-warp" data-warp="enter" key={`${pathname}:${view}`}>
+        {/* data-scroll='page' marks the legacy destinations: their content was
+            authored for the scrolling `.dev-shell__content` of the old shell.
+            The hub keeps the fixed one-viewport stage (VISUAL_R3 C1); every
+            other route scrolls inside the content region instead of being
+            silently clipped by the fixed frame. */}
+        <div className="r3-warp" data-warp="enter" data-scroll={hub ? 'stage' : 'page'} key={`${pathname}:${view}`}>
           <span className="r3-warp__beam" aria-hidden="true" />
           {displayed}
         </div>

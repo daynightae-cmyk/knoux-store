@@ -445,3 +445,65 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
   .sigil-warp { display: none !important; }
   .r3-main .r3-warp.is-warping { transform: none; opacity: 1; transition: none; }
 }
+
+/* ==========================================================================
+   VISUAL_R4 — legacy destination frame.
+   The non-hub destinations were authored for the scrolling
+   `.dev-shell__content` of the retired shell. Inside the fixed R3 frame they
+   must scroll INSIDE the content region (honest scroll, never silent
+   clipping — C1) while the hub keeps its one-viewport stage.
+   ========================================================================== */
+
+/* --- The two content modes ---------------------------------------------- */
+.r3-main .r3-warp[data-scroll='stage'] { overflow: hidden; }
+.r3-main .r3-warp[data-scroll='page'] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 45%, transparent) transparent;
+  scroll-behavior: smooth;
+  padding-inline-end: 2px;
+}
+/* Thin, quiet scrollbar that only appears while the region actually scrolls. */
+.r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar { width: 8px; }
+.r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar-thumb { border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; background-color: color-mix(in srgb, var(--brand) 46%, transparent); }
+.r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar-track { background: transparent; }
+
+/* Free AI Universe sizes itself against the frame (height:100% in its own
+   module). `min-height:100%` + auto means the section can grow instead of
+   ever painting outside the region. */
+.r3-main .r3-warp[data-scroll='page'] > section[class*='universe'] {
+  height: auto;
+  min-height: 100%;
+}
+
+/* --- AI Arena inputs: the retired `.dev-cinematic` scope dropped their
+   surface, leaving raw white browser controls. Restore the dark field. --- */
+.r3-main .r3-warp textarea.dev-field,
+.r3-main .r3-warp input.dev-field,
+.r3-main .r3-warp .dev-field textarea,
+.r3-main .r3-warp .dev-field input {
+  background: color-mix(in srgb, var(--bg-0) 88%, var(--brand));
+  color: var(--text-1);
+  border: 1px solid color-mix(in srgb, var(--brand) 42%, transparent);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.r3-main .r3-warp textarea.dev-field::placeholder,
+.r3-main .r3-warp .dev-field textarea::placeholder { color: var(--text-3); }
+.r3-main .r3-warp textarea.dev-field:focus-visible,
+.r3-main .r3-warp input.dev-field:focus-visible,
+.r3-main .r3-warp .dev-field textarea:focus-visible,
+.r3-main .r3-warp .dev-field input:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 22%, transparent), 0 0 22px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.r3-main .r3-warp[data-scroll='page'] :focus-visible { outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r3-main .r3-warp[data-scroll='page'] { scroll-behavior: auto; }
+}
