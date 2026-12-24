@@ -670,6 +670,7 @@ export type ProjectFileSaveResult =
 export type ProjectAdapter = {
   id: string;
   label: string;
+  root: string;
   environment: EnvironmentName;
   capabilities(): Record<BuildCapability, CapabilityStatus>;
   snapshot(): Promise<ProjectSnapshot>;

@@ -821,8 +821,11 @@
 }
 
 @media (max-width: 1000px) {
-  :global(.dev-cinematic) :global(.dev-route):has(.workspace) { flex: 1 1 auto; height: auto; min-height: 0; }
+  :global(.dev-cinematic) :global(.dev-route):has(.workspace) { flex: 1 1 auto; height: 100%; min-height: 0; }
   :global(.dev-cinematic) :global(.dev-shell__content):has(.workspace) { display: flex; overflow: hidden; }
+  /* A definite height is what keeps the minmax(0,1fr) canvas row alive:
+     `height: auto` here collapsed it to min-content (~3px) and let the tab
+     bar paint over the fact strip even when the rows together fit. */
   .workspace { height: 100%; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
   .grid { display: block; min-height: 0; height: 100%; }
   .preview, .console { width: 100%; height: 100%; min-height: 0; }
@@ -831,12 +834,29 @@
   .splitDivider { display: none; }
   .mobileZoneTabs { display: inline-flex; }
   .intelligence[data-visible='true'] { width: 100%; min-width: 0; }
-  .pipeline { display: flex; flex-wrap: wrap; overflow: visible; padding: 7px 10px; }
-  .pipeline li { flex: 1 1 132px; }
-  .timeline { gap: 10px; padding: 8px 10px; overflow: visible; flex-wrap: wrap; }
+  /* One row each: the pipeline and timeline wrap to five stacked rows on a
+     390px viewport (236px + ~250px), which starves the minmax(0,1fr) canvas
+     row down to ~2px and lets the tab bar paint over the fact strip. Forced
+     to a single row they cost ~48px/~80px and the canvas breathes again. */
+  .workspace { display: flex; flex-direction: column; height: 100%; min-height: 0; gap: 4px; }
+  .masthead, .pipeline, .timeline, .composer { flex: 0 0 auto; }
+  .mainBlock { flex: 1 1 0; display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+  .tabBar { flex: 0 0 auto; }
+  .viewBody { flex: 1 1 0; min-height: 0; }
+  .factStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+
+  /* Pipeline and Timeline: Optimized for 390px. */
+  .pipeline { display: flex; flex-wrap: nowrap; overflow: hidden; padding: 4px 6px; gap: 2px; }
+  .pipeline li { flex: 1 1 0; min-width: 0; padding: 0; }
+  .pipelineText { gap: 2px; text-align: center; }
+  .pipelineText small { display: none; }
+  .pipelineText strong { font-size: 9px; letter-spacing: 0; }
+  .pipelineNode { width: 18px; height: 18px; margin: 0 auto; }
+  .pipelineLink { display: none; }
+  .timeline { gap: 10px; padding: 8px 10px; overflow: hidden; flex-wrap: nowrap; }
   .timeline header, .timeline .viewDetails, .timeline .refresh { display: none; }
-  .timeline ol { display: flex; flex-wrap: wrap; min-width: 0; }
-  .timeline li { flex: 1 1 112px; }
+  .timeline ol { display: flex; flex-wrap: nowrap; min-width: 0; }
+  .timeline li { flex: 1 1 0; min-width: 0; }
 }
 
 @media (max-width: 640px) {
@@ -1163,9 +1183,12 @@
   min-width: 0;
   gap: 8px;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 .previewSplit > .previewBody { min-height: 0; min-width: 0; }
+.canvasHead { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; color: var(--gold-soft); }
+.canvasHead strong { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--text-1); }
+.canvasHead small { color: var(--text-2); font-size: 12px; }
 
 .previewSide { display: grid; grid-template-rows: auto auto; gap: 8px; align-content: start; min-height: 0; min-width: 0; }
 .overviewCard, .actionsCard {
@@ -1203,7 +1226,9 @@
 .openTab:disabled { opacity: .5; cursor: not-allowed; }
 .actionsCard button {
   display: grid;
-  gap: 2px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
   text-align: start;
   padding: 8px 10px;
   border: 1px solid var(--line);
@@ -1211,6 +1236,9 @@
   background: color-mix(in srgb, var(--bg-2) 45%, transparent);
   cursor: pointer;
 }
+.actionIcon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent); background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--text-1); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent); }
+.actionIcon svg { width: 14px; height: 14px; }
+.actionText { display: grid; gap: 2px; text-align: start; min-width: 0; }
 .actionsCard button:hover:not(:disabled) { border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
 .actionsCard button:disabled { opacity: .55; cursor: not-allowed; }
 .actionsCard strong { font-size: 12px; font-weight: 600; color: var(--text-1); }
@@ -1235,14 +1263,22 @@
 @media (max-width: 1000px) {
   .factStrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 0; }
   .factStrip > div:nth-child(odd) { padding-inline-start: 2px; }
+  /* The two side cards stack to ~300px on a 390px viewport and starve the
+     canvas row. Side by side, with the secondary lines hidden (the header
+     badge and the primary labels keep the state honest), they cost ~130px
+     and the live canvas keeps a real band of the viewport. */
+  .previewSide { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .overviewCard, .actionsCard { padding: 8px 10px; gap: 6px; }
+  .overviewBody small, .actionsCard button small { display: none; }
+  .overviewBody { gap: 6px; }
+  .overviewGlyph svg { width: 26px; height: 26px; }
+  .openTab { padding: 6px 8px; }
 }
 @media (min-width: 1001px) {
-  .previewSplit { grid-template-columns: minmax(0, 1fr) clamp(248px, 19vw, 304px); grid-template-rows: minmax(0, 1fr); }
-  .previewSplit > .previewBody { grid-column: 1; }
-  .previewSide { grid-column: 2; }
-  /* The side column sits adjacent to the workspace rail in both directions:
-     physically right in LTR, physically left in RTL — the mirrored reference
-     composition, expressed with column placement rather than reordered DOM. */
-  :global([dir='rtl']) .previewSplit > .previewBody { grid-column: 2; }
-  :global([dir='rtl']) .previewSide { grid-column: 1; }
+  .previewSplit { grid-template-columns: minmax(0, 1fr) clamp(248px, 19vw, 304px); grid-template-rows: auto minmax(0, 1fr); }
+  .previewSplit > .previewBody { grid-row: 2; grid-column: 1; }
+  .previewSide { grid-row: 2; grid-column: 2; }
+  /* The workspace surface is forced dir="ltr" (the reference composition), so
+     column 1 is always the wide canvas and column 2 the narrow side column —
+     no directional column swap is needed or correct here. */
 }
