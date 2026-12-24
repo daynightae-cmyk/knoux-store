@@ -1,12 +1,21 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import styles from '../free-ai-universe.module.css';
-import { UniverseLiveMap, type LivePin } from '../UniverseLiveMap';
+import type { LivePin } from '../UniverseLiveMap';
 import { ProviderGlyph } from '../ProviderGlyph';
 import { ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
 import { weakestVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
+
+/* The map carries the world-atlas geometry (~700 KB). It streams in after the
+   page paints so the first view never waits on it — and a skeleton keeps the
+   panel's real space, never a jump. */
+const UniverseLiveMap = dynamic(() => import('../UniverseLiveMap').then((mod) => mod.UniverseLiveMap), {
+  ssr: false,
+  loading: () => <div className={styles.mapStage} aria-hidden="true" />,
+});
 
 export type OverviewFilters = {
   query: string;
@@ -40,17 +49,17 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
         <div className={styles.heroCopy}>
           <p className={styles.heroEyebrow}>KNOUX <span>FREE AI UNIVERSE</span></p>
           <h1>Discover · Connect · <em>Explore the world of free AI</em></h1>
-          <p className={styles.heroSub}>Free providers, hosted models, trials, credits and self-hosted runtimes — every claim cites an official source, and its verification state is shown rather than assumed.</p>
+          <p className={styles.heroSub}>Every claim cites an official source.</p>
         </div>
         <div className={styles.heroMark} aria-hidden="true"><OrbitMark size={78} /></div>
       </header>
       <div className={styles.statRow}>
-        <StatTile label="Providers" value={snapshot.metrics.providers} hint="in the source-backed catalogue" accent />
-        <StatTile label="Free" value={snapshot.metrics.knownFreeProviders} hint="weakest evidence VERIFIED" />
-        <StatTile label="Offers" value={snapshot.metrics.offers} hint="free-access records" />
-        <StatTile label="Review" value={snapshot.metrics.reviewRequired} hint="curated or stale, not confirmed" />
-        <StatTile label="Check" value={latestCheck ? latestCheck.slice(5) : '—'} hint={latestCheck ? `latest source date ${latestCheck}` : 'latest captured source date'} />
-        <StatTile label="Regions" value={snapshot.metrics.regions} hint="headquarters facts only" />
+        <StatTile label="Providers" value={snapshot.metrics.providers} hint="source-backed" accent />
+        <StatTile label="Free" value={snapshot.metrics.knownFreeProviders} hint="verified evidence" />
+        <StatTile label="Offers" value={snapshot.metrics.offers} hint="free-access" />
+        <StatTile label="Review" value={snapshot.metrics.reviewRequired} hint="needs review" />
+        <StatTile label="Check" value={latestCheck ? latestCheck.slice(5) : '—'} hint={latestCheck ? 'source date' : 'not captured'} />
+        <StatTile label="Regions" value={snapshot.metrics.regions} hint="HQ facts" />
       </div>
     </div>
 
@@ -79,7 +88,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
           <header className={styles.cardHead}><div><p>Managed runtime</p><h2 id="runtime-heading">KNOUX Runtime</h2></div></header>
           <div className={styles.runtimeBody}>
             <span className={styles.runtimeDot} aria-hidden="true" />
-            <div><strong>Integration not verified</strong><small>The managed runtime identity was not found in this deployment. No shared credential or “24h” access is claimed until a real provider route is proven.</small></div>
+            <div><strong>Integration not verified</strong><small>No managed runtime found in this deployment.</small></div>
           </div>
         </section>
       </div>
@@ -102,7 +111,7 @@ export function OverviewView({ snapshot, markers, selected, onSelect, recentEvid
               <div><span>Verification</span><strong>{verificationLabel(regionFact)}</strong></div>
               
             </div>
-            <p className={styles.detailNote}>A headquarters marker is not an inference location. Only facts with a source are shown, and a fact that still needs review says so.</p>
+            <p className={styles.detailNote}>HQ marker ≠ inference location.</p>
             <Link className={styles.primaryAction} href={`/build/free-ai-universe?provider=${selected.id}`}>Explore provider →</Link>
           </> : <div className={styles.empty}>Select a marker or region to inspect its evidenced facts.</div>}
         </section>

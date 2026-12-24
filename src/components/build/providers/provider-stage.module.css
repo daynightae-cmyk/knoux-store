@@ -72,10 +72,10 @@
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 14px;
+  gap: 12px;
   height: 100%;
   min-height: 0;
-  padding: 18px 22px 14px;
+  padding: 14px 22px 12px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -581,6 +581,9 @@
   align-items: center;
   gap: 18px;
   padding: 10px 16px;
+  /* The mascot dock rests in the inline-end corner above the footer; this row
+     keeps its last item clear of it instead of sliding underneath. */
+  padding-inline-end: 148px;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: color-mix(in srgb, var(--bg-0) 74%, transparent);

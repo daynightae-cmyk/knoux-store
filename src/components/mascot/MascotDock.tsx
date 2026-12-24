@@ -24,7 +24,8 @@ import { KnouxMascot } from './KnouxMascot';
 import { Bubble } from './MascotBubble';
 import type { Model } from './mascot-state';
 
-const SIZE = 160;
+/* 136px: present but never a cover for buttons, cards or bottom status rows. */
+const SIZE = 136;
 
 type LineBox = { right: number; top: number; height: number };
 
@@ -49,12 +50,15 @@ function locateActiveLine(): LineBox | null {
   return { right: rect.right, top, height: lineHeight };
 }
 
-export function MascotDock({ model, log, onPat, onTease, onHello }: Readonly<{
+export function MascotDock({ model, log, onPat, onTease, onHello, shy }: Readonly<{
   model: Model;
   log: readonly MascotLogEntry[];
   onPat?: () => void;
   onTease?: () => void;
   onHello?: () => void;
+  /* Owner rule: the mascot never covers buttons or cards. While the pointer is
+     over any interactive element it shrinks aside and its bubbles yield. */
+  shy?: boolean;
 }>) {
   const nodeRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
@@ -172,7 +176,7 @@ export function MascotDock({ model, log, onPat, onTease, onHello }: Readonly<{
   }, [onHello]);
 
   return (
-    <div className={styles.dock} data-kx-mascot data-pose={model.pose} data-reaction={model.reaction ?? undefined} ref={nodeRef}>
+    <div className={styles.dock} data-kx-mascot data-shy={shy ? 'true' : undefined} data-pose={model.pose} data-reaction={model.reaction ?? undefined} ref={nodeRef}>
       <div className={styles.dockRow}>
         {model.suggestion ? <Bubble c={model.suggestion} /> : null}
         <Bubble c={model.caption} />

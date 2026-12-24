@@ -190,7 +190,7 @@ export function ConnectionView({ snapshot, selected, onSelect, connectionByProvi
       <div className={styles.connectGrid}>
         <section className={styles.card} aria-labelledby="provider-stats">
           <header className={styles.cardHead}><div><p>Measured</p><h2 id="provider-stats">Provider statistics</h2></div></header>
-          <p className={styles.detailNote}>Response measurements are shown only when the canonical runtime recorded them; nothing is invented.</p>
+          <p className={styles.detailNote}>Only runtime-recorded measurements.</p>
           <Sparkline points={[]} label="Provider latency" />
         </section>
         <ProviderSources provider={provider} />

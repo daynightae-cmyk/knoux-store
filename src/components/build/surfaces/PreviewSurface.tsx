@@ -59,8 +59,10 @@ export function PreviewSurface({ cinematic = false, workspace = false, compactFi
   const viewport = state.preview.viewport;
   // Fit to the canvas, not just to its width: the contained workspace gives the
   // stage a real height, and a document measured only by width would be cropped.
-  // The 620px cap stays as the fallback until the observer reports a height.
-  const heightBudget = workspace && availableHeight > 0 ? Math.max(40, availableHeight - 4) : 620;
+  // The 160px floor keeps the preview legible if the stage height is measured
+  // during a transient layout collapse, without forcing an overflow of the
+  // real measured canvas.
+  const heightBudget = workspace && availableHeight > 0 ? Math.max(160, availableHeight - 4) : 620;
   const scale = fit ? Math.min(1, (availableWidth || viewport.width) / viewport.width, heightBudget / viewport.height) : zoom;
   /* VISUAL_R3: in the fixed Studio frame the iframe is laid out at its fitted
      size instead of being transform-scaled inside a full-size box. Nothing is

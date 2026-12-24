@@ -22,8 +22,17 @@ export const DEV_DESTINATIONS = [
   { label: 'Model Routing', ar: 'توجيه النماذج', href: BUILD_ROUTES.modelRouting, code: '13', icon: '⧉' },
   { label: 'Proof Lab', ar: 'مختبر الإثبات', href: BUILD_ROUTES.proofLab, code: '14', icon: '⚗' },
   { label: 'Settings', ar: 'الإعدادات', href: BUILD_ROUTES.settings, code: '15', icon: '⚙' },
-  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '16', icon: '⚙' },
-  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '17', icon: '⚙' },
+  { label: 'Market', ar: 'السوق', href: BUILD_ROUTES.market, code: '16', icon: '⬢' },
+  { label: 'Agents', ar: 'الوكلاء', href: BUILD_ROUTES.agents, code: '17', icon: '⟁' },
+] as const;
+
+/** The 17 destinations read as four collapsible groups, so the rail stays calm
+    and the PROJECTS corner never gets overlapped by an overflowing flat list. */
+export const DEV_NAV_GROUPS = [
+  { label: 'Workspace', ar: 'مساحة العمل', items: DEV_DESTINATIONS.slice(0, 4) },
+  { label: 'Ship & Run', ar: 'التشغيل', items: DEV_DESTINATIONS.slice(4, 9) },
+  { label: 'AI Universe', ar: 'كون الذكاء', items: DEV_DESTINATIONS.slice(9, 14) },
+  { label: 'Platform', ar: 'المنصة', items: DEV_DESTINATIONS.slice(14) },
 ] as const;
 
 /** A destination stays active for its real nested workspace routes. */

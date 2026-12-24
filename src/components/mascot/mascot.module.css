@@ -265,6 +265,10 @@
 /* Reaction glow: one warm ring while the reaction is live. */
 .dock[data-reaction] .dockTouch { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--knoux-9) 45%, transparent)); }
 
+.dock[data-shy='true'] { transform: scale(.7); opacity: .82; translate: 0 10px; }
+.dock[data-shy='true'] :is(.bubble, .dockActions, .details) { opacity: 0; pointer-events: none !important; transition: opacity .16s ease; }
+.dock { transition: transform .18s cubic-bezier(.22, .61, .36, 1), opacity .18s ease, translate .18s cubic-bezier(.22, .61, .36, 1); }
+
 /* Thinking puffs: during writing, bubbles rise from the head — the mascot
    "thinks out loud". Puffs are pure CSS on a ::before layer of the dock row. */
 .dock[data-pose='writing'] .dockMascot { position: relative; }

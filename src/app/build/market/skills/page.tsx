@@ -31,9 +31,7 @@ export default function MarketSkillsPage() {
         <div>
           <h1><MgIcon name="gem" size={18} /> KNOuX Skills</h1>
           <p>
-            {skills.length} حزمة مهارات حصرية من ورشة KNOuX — كل حزمة بختم KNOuX الأصلي، خطواتها المدخلات والمخرجات
-            والوكلاء المرافقون مكتوبة في السجل المعتمد. لا يوجد هنا سعر ولا تقييم ولا زر تثبيت مزيف: الإجراء الحقيقي
-            هو فتح الوكيل المرافق القادر على تنفيذ المهارة.
+            {skills.length} exclusive packs — every step in the approved registry.
           </p>
         </div>
         <Link href="/build/market">Back to overview <MgIcon name="arrow" size={12} /></Link>
@@ -57,19 +55,11 @@ export default function MarketSkillsPage() {
             </span>
             <h2 className={styles.skillTitle}>{skill.displayName}</h2>
             <p className={styles.skillSummary}>{skill.summary}</p>
-            <ol className={styles.skillSteps}>
-              {skill.steps.map((step) => (
-                <li key={step.n}>
-                  <span className={styles.skillStepN}>{step.n}</span>
-                  <span><b>{step.title}</b> — {step.text}</span>
-                </li>
-              ))}
-            </ol>
             <div className={styles.skillMeta}>
               <span className={styles.skillTag}>{skill.kind}</span>
-              <span className={styles.skillTag}>v{skill.version}</span>
+              <span className={styles.skillTag}>{skill.steps.length} steps</span>
               <span className={styles.permission}>{skill.permissionLevel}</span>
-              {skill.approvalPolicy?.required ? <span className={styles.skillTag}>موافقة مطلوبة</span> : null}
+              {skill.approvalPolicy?.required ? <span className={styles.skillTag}>approval</span> : null}
             </div>
             <div className={styles.skillAgents}>
               <MgIcon name="bot" size={13} />

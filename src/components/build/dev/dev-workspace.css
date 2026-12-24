@@ -127,7 +127,7 @@
 .dev-dashboard .bo-pane__header{display:none}
 .dev-dashboard .bo-preview{min-height:0;padding:0}
 .dev-dashboard .bo-preview .bo-kv,.dev-dashboard .bo-preview .bo-splitbar:nth-of-type(2){display:none}
-.dev-dashboard .bo-preview__stage{max-height:240px}
+.dev-dashboard .bo-preview__stage{max-height:min(46vh,520px)}
 .dev-machine{background:radial-gradient(circle at 48% 45%,var(--surface-2),var(--bg) 62%);border-top:1px solid var(--line);margin:0 -18px;padding:70px 24px 80px}
 .dev-machine__title{text-align:center}
 .dev-machine__title h2{letter-spacing:-.06em;margin:12px 0 4px;font-size:clamp(27px,3vw,47px)}

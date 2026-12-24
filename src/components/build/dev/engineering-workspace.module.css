@@ -115,7 +115,7 @@
   --panel: linear-gradient(158deg, color-mix(in srgb, var(--bg-2) 66%, transparent), color-mix(in srgb, var(--bg-0) 76%, transparent) 74%);
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-  gap: clamp(12px, 1.25vh, 16px);
+  gap: clamp(8px, .9vh, 11px);
   min-height: 0;
   height: 100%;
   color: var(--ink);
@@ -255,7 +255,7 @@
 .primaryTabs {
   display: flex;
   gap: 2px;
-  padding: 6px 10px 0;
+  padding: 4px 10px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--text-2) 18%, transparent);
   background: color-mix(in srgb, var(--bg-2) 50%, transparent);
   min-width: 0;
@@ -312,7 +312,7 @@
   display: flex;
   gap: 2px;
   flex-wrap: wrap;
-  padding: 6px 10px 0;
+  padding: 4px 10px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--text-2) 18%, transparent);
   background: color-mix(in srgb, var(--bg-2) 50%, transparent);
 }
@@ -357,7 +357,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 4px 10px;
   border-bottom: 1px solid color-mix(in srgb, var(--text-2) 14%, transparent);
   background: color-mix(in srgb, var(--bg-0) 72%, transparent);
 }
@@ -454,7 +454,21 @@
 .previewBody :global(.runtimeToolbar) { display: flex; align-items: end; gap: 6px; padding: 0; min-width: 0; }
 .previewBody :global(.runtimeToolbar label) { display: grid; gap: 2px; flex: 1; min-width: 0; color: var(--text-2); font-size: 12px; }
 .previewBody :global(.runtimeToolbar select) { width: 100%; min-width: 0; min-height: 28px; font-size: 12px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent); background: var(--bg-1); color: var(--text-1); padding-inline: 7px; }
-.previewBody :global(.bo-preview) { flex: 1 1 auto; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 0; border: 0; background: transparent; overflow: hidden; }
+/* The height chain must be definite end-to-end: previewBody → kflux-frame →
+   kflux-content → Pane → Pane body → bo-preview → stage. If any link sizes
+   from content, the fit-to-stage scale feeds back on itself and the preview
+   collapses to a thumbnail. */
+.previewBody :global(.kflux-frame),
+.previewBody :global(.kflux-content),
+.previewBody :global(.bo-pane) { height: 100%; min-height: 0; }
+.previewBody :global(.bo-pane) { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.previewBody :global(.bo-pane__body) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+/* Beats the generic `.bo-pane__body > * { flex: 0 0 auto }` filler rule and the
+   indefinite-percentage chain: absolute positioning resolves against the pane
+   body's real box, so the fit-to-stage scale always measures a true canvas. */
+.previewBody :global(.bo-pane__body) { position: relative; }
+.previewBody :global(.bo-pane__body > .bo-preview) { position: absolute; inset: 0; flex: none; height: auto; min-height: 0; }
+.previewBody :global(.bo-preview) { height: 100%; flex: 1 1 auto; min-height: 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr); padding: 0; border: 0; background: transparent; overflow: hidden; }
 .previewBody :global(.bo-preview__stage) { min-height: 0; height: 100%; width: 100%; display: grid; place-items: center; padding: 0; overflow: hidden; }
 .previewBody :global(.bo-preview__scaled) { display: block; }
 .previewBody :global(.bo-preview__frame) { border: 0; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 26%, transparent); overflow: hidden; }
