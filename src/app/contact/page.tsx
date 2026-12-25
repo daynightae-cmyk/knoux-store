@@ -28,7 +28,7 @@ export default function ContactPage() {
           <aside className="contact-aside">
             <span className="label label--signal">DIRECT</span>
             <p className="contact-aside__line">
-              <a href={`mailto:${CONTACT_EMAIL}`} className="mono">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="mono" dir="ltr" lang="en">
                 {CONTACT_EMAIL}
               </a>
             </p>

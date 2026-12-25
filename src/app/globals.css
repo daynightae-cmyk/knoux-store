@@ -1278,7 +1278,7 @@
 }
 .field textarea { resize: vertical; line-height: 1.6; min-height: 90px; }
 .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--violet); }
-.field input::placeholder, .field textarea::placeholder { color: var(--bg-2); }
+.field input::placeholder, .field textarea::placeholder { color: var(--text-2); opacity: 1; }
 .field__hint { font-size: 11px; color: var(--dim); line-height: 1.5; }
 .checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 .checkbox {
