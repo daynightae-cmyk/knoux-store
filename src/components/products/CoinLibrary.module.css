@@ -1,0 +1,429 @@
+/* CoinLibrary — the audited systems register as a physical coin shelf (v2 §Software).
+   One light source (top edge), metal-and-glass materials, 600ms
+   cubic-bezier(.2,.8,.2,1) motion. Logical properties only; colors come from
+   the canonical tokens through color-mix. */
+
+.library {
+  position: relative;
+  z-index: 1; /* rides above the KSU stage's -100vh sticky bleed, which ends one viewport past its section */
+  padding-block: clamp(64px, 8vw, 120px) clamp(72px, 8vw, 130px);
+  --coin: clamp(88px, 8.6vw, 138px);
+  --shelf-gap: clamp(10px, 1.1vw, 16px);
+}
+
+/* ── Head: two separate columns (title | note), never over the coins ────── */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 44px);
+  align-items: end;
+}
+.title {
+  margin: 10px 0 0;
+  font-size: clamp(34px, 4.6vw, 62px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+.title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--violet-soft);
+}
+.headNote {
+  margin: 0;
+  justify-self: end;
+  max-width: 46ch;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.75;
+  text-align: end;
+}
+
+/* ── Family filter: the shelf rail ──────────────────────────────────────── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block: clamp(22px, 3vw, 34px) 14px;
+}
+.families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.familyBtn {
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--bg-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+  color: var(--text-2);
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.45s cubic-bezier(.2, .8, .2, 1), color 0.45s, background 0.45s;
+}
+.familyBtn:hover { border-color: color-mix(in srgb, var(--violet-soft) 55%, transparent); color: var(--text-1); }
+.familyBtn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--violet-soft) 70%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 14%, var(--bg-1));
+  color: var(--text-1);
+}
+.familyBtn:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+.count {
+  margin: 0;
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.18em;
+  color: var(--text-3);
+}
+
+/* ── The shelf ──────────────────────────────────────────────────────────── */
+.shelfWrap {
+  padding: clamp(24px, 3.4vw, 46px) clamp(14px, 2vw, 30px) 0;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 20%, var(--bg-2));
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 58% 46% at 78% 0%, color-mix(in srgb, var(--violet-soft) 11%, transparent), transparent 70%),
+    color-mix(in srgb, var(--bg-1) 62%, transparent);
+}
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--shelf-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+  flex: 0 0 var(--coin);
+  height: var(--coin);
+  perspective: 1400px;
+  transition:
+    flex-basis 0.6s cubic-bezier(.2, .8, .2, 1),
+    height 0.6s cubic-bezier(.2, .8, .2, 1),
+    opacity 0.45s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Family filter: other families slide off the shelf */
+.slot[data-dim] {
+  flex-basis: 0;
+  opacity: 0;
+  pointer-events: none;
+  margin-inline: calc(var(--shelf-gap) / -2);
+}
+.slot[data-dim] .coin {
+  opacity: 0;
+  transform: translateY(30px) rotateZ(-6deg);
+}
+
+.coin {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.5s cubic-bezier(.2, .8, .2, 1), opacity 0.45s;
+}
+
+/* Coin face: the real badge on polished violet metal */
+.face {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: var(--coin);
+  height: var(--coin);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 48%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--violet-soft) 30%, transparent), transparent 46%),
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--bg-1) 90%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--bg-0) 88%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--violet-soft) 34%, transparent),
+    0 24px 44px color-mix(in srgb, var(--bg-0) 72%, transparent),
+    inset 0 2px 8px color-mix(in srgb, var(--text-1) 10%, transparent);
+  cursor: pointer;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.6s cubic-bezier(.2, .8, .2, 1), box-shadow 0.45s;
+}
+.face:hover {
+  transform: translateY(-7px);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--bg-0) 88%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--violet-soft) 60%, transparent),
+    0 30px 54px color-mix(in srgb, var(--bg-0) 78%, transparent),
+    inset 0 2px 8px color-mix(in srgb, var(--text-1) 12%, transparent);
+}
+.face:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 5px; }
+.badge {
+  width: 66%;
+  height: auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.badgeFallback {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 45%, transparent);
+}
+.faceTag {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 9px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.faceCode {
+  font: 9px/1 var(--mono);
+  letter-spacing: 0.2em;
+  color: var(--violet-soft);
+}
+.faceName {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: 0.01em;
+}
+
+/* The flipped record: the coin's back, opening as a case */
+.back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 15px 17px 13px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 44%, transparent);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 90% 58% at 82% 0%, color-mix(in srgb, var(--violet-soft) 15%, transparent), transparent 60%),
+    linear-gradient(165deg, color-mix(in srgb, var(--bg-1) 90%, transparent), color-mix(in srgb, var(--bg-0) 88%, transparent));
+  box-shadow:
+    0 26px 50px color-mix(in srgb, var(--bg-0) 74%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  color: var(--text-1);
+  text-align: start;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+.backHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.backCode {
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.18em;
+  color: var(--violet-soft);
+}
+.backName {
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.backMeta {
+  font: 10.5px/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.backStatement {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+.slot[data-open] .backStatement { max-width: 88ch; }
+.backStack {
+  font: 10.5px/1.55 var(--mono);
+  color: var(--text-3);
+}
+.stackIcons {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.stackIcon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-1);
+  fill: currentColor;
+}
+.backLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 2px;
+}
+.backLinks a {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--violet-soft) 55%, transparent);
+  padding-block-end: 2px;
+}
+.backLinks a:hover, .backLinks a:focus-visible { color: var(--violet-soft); }
+.backLinks a:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+
+/* Desktop + motion allowed: the real rotateY flip */
+@media (min-width: 861px) {
+  .coin { transform-style: preserve-3d; }
+  .slot[data-open] { flex-basis: clamp(300px, 24vw, 360px); height: 320px; z-index: 3; }
+  .slot[data-open] .coin { transform: rotateY(180deg); }
+}
+
+/* Narrow viewports and reduced motion: the flip becomes an in-flow swap.
+   Same facts, same DOM; the record shows in place of the face when opened. */
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .shelf { flex-wrap: wrap; row-gap: 20px; }
+  .slot, .slot[data-open] { height: auto; }
+  .coin { position: static; display: grid; justify-items: center; }
+  .face { position: relative; inset: auto; }
+  .back { display: none; }
+  .slot[data-open] { flex-basis: 100%; }
+  .slot[data-open] .coin { transform: none; }
+  .slot[data-open] .face { display: none; }
+  .slot[data-open] .back {
+    display: grid;
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: 100%;
+  }
+}
+
+/* The shelf lip: engraved family plate */
+.shelfLip {
+  margin-block-start: -2px;
+  height: clamp(22px, 2.6vw, 30px);
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 28%, transparent);
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--violet-soft) 22%, var(--bg-1)) 0%,
+    color-mix(in srgb, var(--bg-1) 78%, var(--bg-0)) 46%,
+    var(--bg-0) 100%
+  );
+  box-shadow:
+    0 26px 46px color-mix(in srgb, var(--bg-0) 66%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent);
+}
+.engraving {
+  font: 10px/1 var(--mono);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--violet-soft) 72%, var(--text-1));
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--bg-0) 92%, transparent),
+    0 -1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 92%;
+}
+
+/* ── What was audited: the drawer under the shelf ───────────────────────── */
+.drawer {
+  margin-block-start: clamp(18px, 2.4vw, 30px);
+  border: 1px solid var(--bg-2);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-0) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.drawerFace {
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+.drawerHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(14px, 2.4vw, 34px);
+  align-items: center;
+}
+.drawerTitle {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.drawerNote {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.drawerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--bg-2);
+}
+.drawerDate {
+  font: 10.5px/1 var(--mono);
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+.drawerHandle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--violet-soft) 10%, var(--bg-1));
+  color: var(--text-1);
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.45s, background 0.45s;
+}
+.drawerHandle:hover { border-color: color-mix(in srgb, var(--violet-soft) 75%, transparent); }
+.drawerHandle:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+.drawerArrow { transition: transform 0.6s cubic-bezier(.2, .8, .2, 1); }
+.drawerHandle[aria-expanded='true'] .drawerArrow { transform: rotate(180deg); }
+
+/* The pull: grid-rows 0fr → 1fr so the drawer slides from under the shelf */
+.drawerSlot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+.drawerSlot[data-open] { grid-template-rows: 1fr; }
+.drawerBody { overflow: hidden; }
+.drawerBody > div { padding: 0 clamp(18px, 2.4vw, 28px) clamp(20px, 2.6vw, 30px); }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .head { grid-template-columns: 1fr; align-items: start; }
+  .headNote { justify-self: start; text-align: start; }
+  .drawerHead { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .library { --coin: clamp(72px, 20vw, 96px); }
+  .controls { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot, .coin, .face, .drawerSlot, .drawerArrow { transition: none !important; }
+  .face:hover { transform: none; }
+}

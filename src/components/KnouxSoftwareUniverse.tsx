@@ -40,7 +40,7 @@ export function KnouxSoftwareUniverse() {
   }, [router]);
 
   return (
-    <section className="ksu ksu--static" id="knoux-software-universe" data-ksu data-task03-universe ref={rootRef}>
+    <section className="ksu ksu--static" id="knoux-software-universe" data-ksu data-task03-universe ref={rootRef} dir="ltr" lang="en">
       <div className="ksu-stage" tabIndex={0} aria-label="Interactive KNOuX software universe">
         <canvas className="ksu-canvas" aria-hidden="true" />
         <div className="ksu-progress" aria-hidden="true" />
