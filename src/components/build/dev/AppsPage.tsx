@@ -315,7 +315,7 @@ export function AppsPage() {
                     <h2>Product registry</h2>
                     <p>The verified KNOuX application registry, read from source.</p>
                   </span>
-                  <span className={styles.registryCount}>{visible.length} OF {facts.total} · RUNTIME STATE NOT MEASURED</span>
+                  <span className={styles.registryCount} dir="ltr">{visible.length} OF {facts.total} · RUNTIME STATE NOT MEASURED</span>
                   <button
                     type="button"
                     className={styles.inspectorToggle}
