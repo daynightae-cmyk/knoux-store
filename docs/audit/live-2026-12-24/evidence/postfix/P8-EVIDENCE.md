@@ -146,6 +146,22 @@ Live inspection (`scripts/alt-diag.mjs`):
 view; verified the reveal fires on `scrollIntoView` (opacity 0 → 1) —
 intended reveal-on-scroll, not missing content.
 
+**SignalField (/growth "A signal becomes a system"):** evaluated at real
+viewport scale (`growth_signalfield_real.png`) and judged excellent — RTL
+readout with display title, INPUT/OUTPUT facts, channel rail with gold
+active state. Hover interactivity verified: hovering GR-03 swaps the
+readout instantly (`growth_signalfield_hover.png`). Left intact.
+
+**/build/providers + /build/ai:** `/build/ai` is a deliberate 307 redirect
+stub to `/build/ai/providers` (verified in the RSC payload:
+NEXT_REDIRECT;replace;/build/ai/providers;307). The Providers page is a
+full-viewport app shell (no page scroll) — KNOUX MODEL ROUTER stage,
+provider rail with honest NEEDS KEY chips, OpenAI detail card with
+NOT_CONFIGURED / NOT MEASURED facts and a real status bar. Matches the
+owner's data-truth law; left intact. Evidence: `eval_build_providers_top.png`,
+`eval_build_ai_top.png` (identical view = correct redirect), `..._mid.png`
+(app shell does not scroll).
+
 ---
 
 ## Stage 2b/2d (2026-12-25) - global text floor + shell hit boxes
