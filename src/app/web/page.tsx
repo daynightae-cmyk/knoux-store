@@ -70,7 +70,7 @@ export default async function WebPage({ searchParams }: WebPageProps) {
                 what it does.
               </h2>
             </div>
-            <p className="block-head__aside">
+            <p className="block-head__aside" dir="auto">
               Six system types cover most of what KNOuX builds — and every one of them runs through the same four
               engineering stages, stacked here in the order a visitor meets them.
             </p>
