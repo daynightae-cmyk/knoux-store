@@ -385,6 +385,8 @@ export const SITE_COPY: Record<string, readonly [string, string]> = {
   'Holding': ['الانتظار', 'روکا ہوا'],
   'Breaching': ['الاختراق', 'داخلہ'],
   'Open dossier': ['افتح الملف', 'فائل کھولیں'],
+  'Close the stack': ['لمّ الطبقات', 'تہوں کو بند کریں'],
+  'Separate the layers': ['افصل الطبقات', 'تہوں کو الگ کریں'],
   'Seven systems.': ['سبعة أنظمة.', 'سات نظام۔'],
   'One shelf.': ['رف واحد.', 'ایک شیلف۔'],
   'Each system is a coin from the audited register. Flip one to read its record: status, stack and the repository the claim rests on.': ['كل نظام عملة من السجل المُدقّق. اقلبها لتقرأ سجلها: الحالة، الـstack، والمستودع الذي يستند إليه الادعاء.', 'ہر نظام آڈٹ شدہ رجسٹر کا ایک سکہ ہے۔ اسے پلٹ کر اس کا ریکارڈ پڑھیں: حیثیت، اسٹیک، اور وہ ریپوزٹری جس پر دعویٰ قائم ہے۔'],

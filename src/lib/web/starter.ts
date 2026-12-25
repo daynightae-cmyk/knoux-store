@@ -13,6 +13,18 @@ function escape(value: string) {
   return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 }
 
+/**
+ * The wireframe under the design: the same first-party starter with its
+ * surface stripped back to structure — dashed geometry, no fills, muted
+ * type. Same DOM, same copy, so the skeleton and the design are provably
+ * the same document. Appended as a style override (still script-free).
+ */
+export function starterWireframe(system: StarterSystem, input: StarterIdentity, direction: 'ltr' | 'rtl' = 'ltr', language: 'en' | 'ar' | 'ur' = direction === 'rtl' ? 'ar' : 'en') {
+  const base = starterDocument(system, input, direction, language);
+  const override = `<style id="kx-wireframe">html,body{background:transparent!important}body{color:transparent!important;text-shadow:none}*{background:transparent!important;box-shadow:none!important;color:transparent!important;border-color:rgba(160,120,255,.75)!important;border-style:dashed!important;border-width:1px!important;border-radius:0!important}.action{border:1px solid rgba(160,120,255,.9)!important}header,main,footer{outline:1px dashed rgba(160,120,255,.5);outline-offset:10px}.hero,.grid,.note{padding-top:40px!important;padding-bottom:40px!important}.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media(max-width:650px){.grid{grid-template-columns:1fr!important}}body::before{content:'WIREFRAME / STRUCTURE ONLY';position:fixed;top:10px;right:12px;z-index:9;font:10px/1 monospace;letter-spacing:.2em;color:rgba(160,120,255,.9)}</style>`;
+  return base.replace('</head>', `${override}</head>`);
+}
+
 /** A first-party standalone starter, built from the published system registry. */
 export function starterDocument(system: StarterSystem, input: StarterIdentity, direction: 'ltr' | 'rtl' = 'ltr', language: 'en' | 'ar' | 'ur' = direction === 'rtl' ? 'ar' : 'en') {
   const identity = starterIdentity(system, input);

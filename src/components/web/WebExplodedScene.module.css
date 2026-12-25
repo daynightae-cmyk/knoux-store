@@ -1,0 +1,182 @@
+/* WebExplodedScene — the four engineering stages as one stacked object (v2
+   §Web). The separation is the 600ms cubic-bezier(.2,.8,.2,1) move; the
+   type switches only swap the readout. Logical properties only; canonical
+   color tokens throughout. */
+
+.scene {
+  display: grid;
+  gap: clamp(14px, 1.8vw, 22px);
+  padding: clamp(16px, 2.2vw, 26px);
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 26%, var(--bg-2));
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 85% 70% at 78% 0%, color-mix(in srgb, var(--violet-soft) 11%, transparent), transparent 62%),
+    color-mix(in srgb, var(--bg-1) 72%, transparent);
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 1fr);
+  gap: clamp(18px, 2.6vw, 36px);
+  align-items: start;
+}
+
+/* ── The layer stack ────────────────────────────────────────────────────── */
+.stackWrap {
+  position: relative;
+  min-height: clamp(470px, 56vh, 620px);
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+  overflow: clip;
+  border-radius: 16px;
+  background: radial-gradient(ellipse 70% 60% at 50% 22%, color-mix(in srgb, var(--violet-soft) 8%, transparent), transparent 72%);
+}
+.stack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.layer {
+  position: absolute;
+  inline-size: min(88%, 400px);
+  display: grid;
+  gap: 6px;
+  padding: 16px 19px 14px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 42%, transparent);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 90% 60% at 80% 0%, color-mix(in srgb, var(--violet-soft) 14%, transparent), transparent 60%),
+    color-mix(in srgb, var(--bg-1) 84%, transparent);
+  box-shadow:
+    0 22px 42px color-mix(in srgb, var(--bg-0) 72%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Assembled: the four layers sit in a tight pile. */
+.layer { transform: translateZ(calc(var(--depth) * -20px)) translateY(calc(var(--depth) * 12px)); }
+/* Separated: a centred cascade — Interface at the top, Delivery at the bottom. */
+.stack[data-separated] .layer {
+  transform: translateZ(calc((3 - var(--depth)) * 34px)) translateY(calc((var(--depth) - 1.5) * 118px));
+}
+
+.layerIndex { font: 10px/1 var(--mono); letter-spacing: 0.24em; color: var(--violet-soft); }
+.layerName { font-size: clamp(15px, 1.6vw, 19px); letter-spacing: -0.01em; color: var(--text-1); }
+.layerDetail { font-size: 12px; line-height: 1.55; color: var(--text-2); }
+
+/* ── Readout: the six real system types ─────────────────────────────────── */
+.record { display: grid; gap: 10px; align-content: start; min-width: 0; padding-block-start: 6px; }
+.switches { display: flex; flex-wrap: wrap; gap: 7px; }
+.switchBtn {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-height: 46px;
+  padding: 7px 12px;
+  border: 1px solid var(--bg-2);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+  color: var(--text-2);
+  font: 600 12px/1.2 var(--sans, inherit);
+  cursor: pointer;
+  transition: border-color 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.45s, background 0.45s;
+}
+.switchBtn small { font: 9.5px/1 var(--mono); letter-spacing: 0.18em; color: var(--text-3); }
+.switchBtn:hover { border-color: color-mix(in srgb, var(--violet-soft) 55%, transparent); color: var(--text-1); }
+.switchBtn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--violet-soft) 70%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 14%, var(--bg-1));
+  color: var(--text-1);
+}
+.switchBtn:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+
+.record { display: grid; gap: 10px; }
+.recordCode { font: 11px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--violet-soft); }
+.recordName { font-size: clamp(20px, 2.2vw, 28px); letter-spacing: -0.02em; color: var(--text-1); }
+.recordStatement { margin: 0; font-size: 13px; line-height: 1.65; color: var(--text-2); }
+
+.recordCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px 18px;
+}
+.colLabel { font: 10px/1 var(--mono); letter-spacing: 0.2em; color: var(--text-3); }
+.colList {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+}
+.colList li {
+  position: relative;
+  padding-inline-start: 13px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-1);
+}
+.colList li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+}
+
+.explore {
+  justify-self: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-1);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--violet-soft) 55%, transparent);
+  padding-block-end: 3px;
+}
+.explore:hover, .explore:focus-visible { color: var(--violet-soft); }
+.explore:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+
+.stackBtn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 34%, var(--bg-2));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--violet-soft) 8%, var(--bg-1));
+  color: var(--text-2);
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.45s, background 0.45s;
+}
+.stackBtn:hover { border-color: color-mix(in srgb, var(--violet-soft) 65%, transparent); color: var(--text-1); }
+.stackBtn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--violet-soft) 60%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 16%, var(--bg-1));
+  color: var(--text-1);
+}
+.stackBtn:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+
+/* ── Reduced motion / narrow: a plain stacked list ──────────────────────── */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .body { grid-template-columns: 1fr; }
+  .stackWrap { perspective: none; min-height: 0; overflow: visible; }
+  .stack { position: relative; inset: auto; display: grid; gap: 10px; }
+  .layer {
+    position: relative;
+    inline-size: 100%;
+    transform: none !important;
+  }
+  .recordCols { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer { transition: none !important; }
+}
