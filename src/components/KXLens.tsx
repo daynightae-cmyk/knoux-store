@@ -19,7 +19,7 @@ const LABEL = {
   ur: { desktop: "کمپیوٹر", tablet: "ٹیبلٹ", mobile: "موبائل", zoom: "بڑا کریں", close: "بند کریں", request: "پیش منظر کی درخواست" },
 } as const;
 
-export function KXLens({ kind, title, children }: { kind: Kind; title: string; children?: ReactNode }) {
+export function KXLens({ kind, title, children, bare }: { kind: Kind; title: string; children?: ReactNode; bare?: boolean }) {
   const language = useSiteLanguage();
   const copy = LABEL[language];
   const [device, setDevice] = useState<keyof typeof W>("desktop");
@@ -32,7 +32,7 @@ export function KXLens({ kind, title, children }: { kind: Kind; title: string; c
   );
 
   return (
-    <figure className="kx-lens" data-kx-zone>
+    <figure className={bare ? "kx-lens kx-lens--bare" : "kx-lens"} data-kx-zone>
       <figcaption><strong dir="auto">{title}</strong> <span className="kx-lens-badge">{BADGE[language][kind]}</span></figcaption>
       {kind === "live" && (Object.keys(W) as (keyof typeof W)[]).map((item) => (
         <button key={item} type="button" aria-pressed={device === item} onClick={() => setDevice(item)}>{copy[item]}</button>

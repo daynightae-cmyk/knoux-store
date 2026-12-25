@@ -12,6 +12,7 @@ import { sentinelRegistry } from '@/components/identity/sentinel-registry';
 import { SiteLanguageDocument } from '@/components/i18n/SiteLanguage';
 import { StoreStarfield } from '@/components/identity/StoreStarfield';
 import { StoreStarfieldProvider } from '@/components/identity/StoreStarfieldProvider';
+import { TheThread } from '@/components/layout/TheThread';
 import { UnifiedKOSmos } from '@/components/cosmic/UnifiedKOSmos';
 import { AmbientDirector } from '@/components/identity/AmbientDirector';
 import { KNOUXSignatureTransition } from '@/components/navigation/KNOUXSignatureTransition';
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             body:has(.dev-cosmic-field) rule); Build and WordPress keep their own
             shells and are excluded inside the component. */}
         <UnifiedKOSmos />
+        <TheThread />
         <AmbientDirector />
         <RevealObserver />
         {/* Reconciles <html lang>/<html dir> with the stored preference and

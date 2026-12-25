@@ -6542,6 +6542,8 @@ body:has(.origin-room) .knoux-sentinel{display:none}
 .kx-card__action { align-self:end; min-block-size:48px; }
 .kx-card:hover,.kx-card:focus-within { border-color:var(--kx-violet); }
 .kx-lens { margin:0; border:1px solid var(--kx-line); border-radius:var(--kx-r2); background:var(--kx-surface); padding:var(--kx-s2); }
+.kx-lens--bare { border:0; border-radius:0; background:transparent; padding:0; }
+.kx-lens--bare figcaption { min-height:0; margin-bottom:10px; }
 .kx-lens figcaption { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; }
 .kx-lens figcaption strong { font-size:15px; }
 .kx-lens-badge { font-size:12px; color:var(--kx-text2); }
