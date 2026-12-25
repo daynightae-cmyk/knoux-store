@@ -1,7 +1,7 @@
 .knoux-sentinel {
   position: fixed;
-  left: 0;
-  right: auto;
+  inset-inline-start: 0;
+  direction: ltr;
   top: 0;
   width: 52px;
   height: 64px;
