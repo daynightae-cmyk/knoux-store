@@ -6530,9 +6530,9 @@ body:has(.origin-room) .knoux-sentinel{display:none}
 
 /* Unified KX visual tokens (aliases into the existing KNOUX variables). */
 [data-kx-zone] {
-  --kx-bg: var(--bg-0, #090711); --kx-surface: var(--bg-1, #100d1d); --kx-raised: var(--bg-2, #181430); --kx-line: var(--line, #2c2650);
-  --kx-text: var(--text, #f1eefb); --kx-text2: var(--muted, #bdb6da); --kx-muted: var(--dim, #938cb3);
-  --kx-violet: var(--violet, #8b5cf6); --kx-gold: var(--warm-ink, #e9b949); --kx-ok: #34d399; --kx-warn: #fbbf24; --kx-err: #fb7185;
+  --kx-bg: var(--bg-0); --kx-surface: var(--bg-1); --kx-raised: var(--bg-2); --kx-line: var(--line);
+  --kx-text: var(--text); --kx-text2: var(--muted); --kx-muted: var(--dim);
+  --kx-violet: var(--violet); --kx-gold: var(--warm-ink); --kx-ok: var(--ok); --kx-warn: var(--warm-ink); --kx-err: var(--err);
   --kx-s1: 8px; --kx-s2: 16px; --kx-s3: 24px; --kx-s4: 40px; --kx-s5: 72px;
   --kx-r1: 8px; --kx-r2: 14px; --kx-r3: 22px; --kx-fs-meta: 12px; --kx-fs-body: 15px; --kx-fs-card: 18px; --kx-fs-h2: clamp(26px, 3.2vw, 44px);
 }
@@ -6559,7 +6559,7 @@ body:has(.origin-room) .knoux-sentinel{display:none}
 .kx-serp-fields small { font-size:12px; color:var(--kx-text2); }
 .kx-serp { display:grid; gap:8px; max-inline-size:760px; margin-inline:auto; padding:24px; }
 .kx-serp small { font-size:12px; color:var(--kx-text2); }
-.kx-serp h3 { margin:0; font-size:clamp(18px,2vw,24px); color:#8ab4f8; }
+.kx-serp h3 { margin:0; font-size:clamp(18px,2vw,24px); color:var(--kx-violet); }
 .kx-serp p { margin:0; font-size:15px; color:var(--kx-text); }
 @media(max-width:760px){.kx-serp-fields{grid-template-columns:1fr}}
 /* Contact-only accessibility improvements; locked homepage and WordPress surfaces are untouched. */
