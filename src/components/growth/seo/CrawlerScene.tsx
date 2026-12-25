@@ -55,7 +55,7 @@ export function CrawlerScene({ bare = false }: { bare?: boolean }) {
     route: division.route,
   })), []);
 
-  const reduced = useRef(false);
+  const [reduced, setReduced] = useState(false);
   const [step, setStep] = useState(0);
   const [running, setRunning] = useState(true);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -65,17 +65,24 @@ export function CrawlerScene({ bare = false }: { bare?: boolean }) {
   const visitedCount = Math.min(step + 1, wings.length);
 
   useEffect(() => {
-    reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced.current) {
-      setStep(wings.length - 1);
-      setRunning(false);
-    }
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      setReduced(media.matches);
+      if (media.matches) {
+        // Reduced motion: every wing shown visited, walk stopped.
+        setStep(wings.length - 1);
+        setRunning(false);
+      }
+    };
+    sync();
+    media.addEventListener('change', sync);
+    return () => media.removeEventListener('change', sync);
   }, [wings.length]);
 
   // The walk: one wing every 1.7s, the result beat last, then a pause and
   // the walk resumes. Stops offscreen, when paused, or under reduced motion.
   useEffect(() => {
-    if (!running || reduced.current) return;
+    if (!running || reduced) return;
     const interval = window.setInterval(() => {
       setStep((current) => (current >= wings.length + 1 ? 0 : current + 1));
     }, 1700);
@@ -92,7 +99,7 @@ export function CrawlerScene({ bare = false }: { bare?: boolean }) {
 
   return (
     <KXLens kind="demo" title={t('Crawl map: the real KNOuX site.')}>
-      <div className={styles.scene} data-spatial ref={stageRef} data-paused={!running || reduced.current} data-bare={bare || undefined}>
+      <div className={styles.scene} data-spatial ref={stageRef} data-paused={!running || reduced} data-bare={bare || undefined}>
         <div className={styles.board} aria-hidden="true">
           <div className={styles.grid} />
           <svg className={styles.edges} viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -132,7 +139,7 @@ export function CrawlerScene({ bare = false }: { bare?: boolean }) {
             <span className={styles.dot} aria-hidden="true" />
             {isResultStep
               ? t('Final stop: the search result.')
-              : running && !reduced.current
+              : running && !reduced
                 ? t('Crawler walking the published route map — demonstration, not a crawl of your site.')
                 : t('All eight wings reachable from the home document.')}
           </span>
@@ -140,7 +147,7 @@ export function CrawlerScene({ bare = false }: { bare?: boolean }) {
             <span className={styles.num} dir="ltr">{String(visitedCount).padStart(2, '0')} / 08</span>
             <code className={styles.route} dir="ltr">{active.route}</code>
           </div>
-          <div className={`${styles.result} ${isResultStep || reduced.current ? styles.resultIn : ''}`} aria-hidden={!isResultStep && !reduced.current}>
+          <div className={`${styles.result} ${isResultStep || reduced ? styles.resultIn : ''}`} aria-hidden={!isResultStep && !reduced}>
             <span className={styles.resultSite} dir="ltr">knoux.store</span>
             <strong className={styles.resultTitle} dir="ltr">{SERP_TITLE}</strong>
             <p className={styles.resultDesc} dir="ltr">Engineering digital systems. Discover the products and practice of KNOuX.</p>

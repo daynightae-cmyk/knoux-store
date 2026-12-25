@@ -5,6 +5,10 @@ import { useState } from 'react';
 import type { GrowthChannelSlug, GrowthModule } from '@/data/growth';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
 import { CrawlerScene } from '@/components/growth/seo/CrawlerScene';
+import { GoogleAdsScene } from '@/components/growth/google-ads/GoogleAdsScene';
+import { MetaAdsScene } from '@/components/growth/meta-ads/MetaAdsScene';
+import { SocialScene } from '@/components/growth/social/SocialScene';
+import { ContentScene } from '@/components/growth/content/ContentScene';
 import styles from './channel-workbench.module.css';
 
 const text = {
@@ -41,7 +45,12 @@ export function ChannelWorkbench({ channel, modules }: { channel: GrowthChannelS
           ))}
         </div>
         <div className={styles.preview} id="channel-module-preview">
-          {channel === 'seo' ? <CrawlerScene bare /> : <div className={styles.halo} aria-hidden="true" />}
+          {channel === 'seo' ? <CrawlerScene bare />
+            : channel === 'google-ads' ? <GoogleAdsScene bare />
+              : channel === 'meta-ads' ? <MetaAdsScene bare />
+                : channel === 'social' ? <SocialScene bare />
+                  : channel === 'content' ? <ContentScene bare />
+                    : <div className={styles.halo} aria-hidden="true" />}
           <div className={styles.record} aria-live="polite" aria-atomic="true">
             <span className={styles.kind}>{current.setup ? copy.setup : copy.ongoing}</span>
             <h3>{current.name}</h3>
