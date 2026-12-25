@@ -167,7 +167,7 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-nav-group > summary::-webkit-details-marker { display: none; }
 .r3-nav-group > summary::after { content: '▸'; margin-inline-start: auto; color: var(--warm-3); transition: transform .18s ease; }
 .r3-nav-group[open] > summary::after { transform: rotate(90deg); }
-.r3-nav-group > summary small { margin-inline-start: auto; color: var(--warm-3); font-size: 11px; }
+.r3-nav-group > summary small { margin-inline-start: auto; color: var(--warm-3); font-size: 12px; }
 .r3-nav-group > summary::after { margin-inline-start: 0; }
 .r3-nav-group > summary small + ::after { margin-inline-start: 6px; }
 .r3-nav-group > div { display: grid; gap: 2px; padding: 2px 4px 4px; }

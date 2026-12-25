@@ -12,10 +12,19 @@ const text = {
   ur: { title: 'چینل ماڈیولز', setup: 'ابتدائی ترتیب', ongoing: 'مسلسل کام', activities: 'شامل سرگرمیاں', action: 'ترقی کا بریف شروع کریں' },
 };
 
+const FEATURED_MODULE: Record<GrowthChannelSlug, string> = {
+  'google-ads': 'growth-search-campaign',
+  'meta-ads': 'growth-social-campaign',
+  social: 'growth-content-production',
+  content: 'growth-content-production',
+  seo: 'growth-technical-seo',
+};
+
 export function ChannelWorkbench({ channel, modules }: { channel: GrowthChannelSlug; modules: readonly GrowthModule[] }) {
   const copy = text[useSiteLanguage()];
-  const [selectedId, select] = useState(modules[0]?.id);
-  const current = modules.find((module) => module.id === selectedId) ?? modules[0];
+  const featuredId = FEATURED_MODULE[channel];
+  const [selectedId, select] = useState(featuredId);
+  const current = modules.find((module) => module.id === selectedId) ?? modules.find((module) => module.id === featuredId) ?? modules[0];
   if (!current) return null;
 
   return (

@@ -8,6 +8,7 @@ import { entityById } from '@/data/composer-rules';
 import { TrackOnView } from '@/components/TrackOnView';
 import { ChannelWorkbench } from '@/components/growth/ChannelWorkbench';
 import styles from '@/components/growth/channel-workbench.module.css';
+import { SerpPreview } from '@/components/growth/SerpPreview';
 
 export function generateStaticParams() {
   return growthChannelsDetail.map((channel) => ({ slug: channel.slug }));
@@ -35,7 +36,12 @@ export default async function GrowthChannelPage({ params }: { params: Promise<{ 
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <TrackOnView event={{ type: 'division_opened', division: 'growth', route: `/growth/${channel.slug}` }} />
       <PageIntro index={channel.code} label="Growth" title={channel.name.replace(/ \([^)]*\)/, '')} italic="channel." description={channel.tagline} />
-      <ChannelWorkbench channel={channel.slug} modules={modules} />
+      <ChannelWorkbench key={channel.slug} channel={channel.slug} modules={modules} />
+      {channel.slug === 'seo' ? (
+        <section className="shell" style={{ paddingBlock: 'clamp(40px, 6vw, 88px)' }}>
+          <SerpPreview />
+        </section>
+      ) : null}
       <SignalRail division="growth" path={`/growth/${channel.slug}`} />
 
       <section className="shell" style={{ paddingTop: 'clamp(56px, 7vw, 110px)', paddingBottom: 'clamp(70px, 8vw, 130px)' }}>

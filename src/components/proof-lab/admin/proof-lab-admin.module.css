@@ -25,7 +25,7 @@
   gap: 6px;
   margin: 0 0 9px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -55,7 +55,7 @@
 .headText > p {
   margin: 0;
   color: var(--text-2);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -76,7 +76,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--bg-1) 36%, transparent);
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -120,7 +120,7 @@
 .asidePanel > p {
   margin: 0 0 13px;
   color: var(--text-3);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -142,7 +142,7 @@
 
 .asideFacts dt {
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -151,7 +151,7 @@
 .asideFacts dd {
   margin: 0;
   color: var(--text-1);
-  font-size: 10px;
+  font-size: 12px;
   text-align: end;
 }
 
@@ -169,7 +169,7 @@
   position: relative;
   padding-inline-start: 26px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
   counter-increment: brief;
 }
@@ -186,7 +186,7 @@
   border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent);
   border-radius: 50%;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -217,7 +217,7 @@
 
 .field > span {
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -251,7 +251,7 @@
 
 .field small {
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -265,7 +265,7 @@
   margin: 0;
   padding: 10px 12px;
   border-radius: 8px;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -301,7 +301,7 @@
   background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 94%, transparent), color-mix(in srgb, var(--brand) 94%, transparent));
   box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 30%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 14%, transparent);
   color: var(--text-1);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 650;
   transition: transform 160ms ease, filter 160ms ease;
 }
@@ -317,7 +317,7 @@
 
 .cancelLink {
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -329,7 +329,7 @@
 .connectionNote {
   margin-inline-start: auto;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -350,7 +350,7 @@
   width: 100%;
   min-width: 760px;
   border-collapse: collapse;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .table th {
@@ -358,7 +358,7 @@
   border-bottom: 1px solid color-mix(in srgb, var(--brand) 18%, transparent);
   background: color-mix(in srgb, var(--bg-0) 60%, transparent);
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-align: start;
@@ -398,7 +398,7 @@
 
 .table .mono {
   font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.01em;
 }
 
@@ -406,7 +406,7 @@
   display: block;
   margin-top: 2px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.3;
 }
@@ -419,7 +419,7 @@
   border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
   border-radius: 999px;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -468,7 +468,7 @@
 .ledgerHead p {
   margin: 2px 0 0;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .ledgerBody {
@@ -482,7 +482,7 @@
   padding: 10px 18px 14px;
   border-top: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -525,7 +525,7 @@
 .sectionHead p {
   margin: 2px 0 0;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .detailTitle {
@@ -547,7 +547,7 @@
 .detailTitle p {
   margin: 0;
   color: var(--text-3);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -561,7 +561,7 @@
 
 .statusTime {
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -574,7 +574,7 @@
 
 .facts dt {
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -583,7 +583,7 @@
 .facts dd {
   margin: 3px 0 0;
   color: var(--text-1);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -607,7 +607,7 @@
 .hashLabel {
   margin: 11px 0 4px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
@@ -627,14 +627,14 @@
 .failureNote > strong {
   display: block;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
 .failureNote > p {
   margin: 3px 0 0;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -648,7 +648,7 @@
 .checks summary {
   cursor: pointer;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -658,7 +658,7 @@
   gap: 8px;
   margin: 0 0 10px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -677,7 +677,7 @@
   background: color-mix(in srgb, var(--bg-0) 50%, transparent);
   color: var(--text-2);
   font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.55;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -702,7 +702,7 @@
   border-radius: 6px;
   background: color-mix(in srgb, var(--bg-0) 35%, transparent);
   font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  font-size: 10px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -710,7 +710,7 @@
   flex: none;
   color: var(--text-3);
   font-family: inherit;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -758,13 +758,13 @@
 .verifyBanner strong {
   display: block;
   color: var(--text-1);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .verifyBanner p {
   margin: 2px 0 0;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -812,7 +812,7 @@
   display: block;
   color: var(--text-2);
   font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
-  font-size: 10px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -820,7 +820,7 @@
   display: block;
   margin-top: 2px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -863,7 +863,7 @@
   border-radius: 50%;
   background: var(--bg-1);
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -874,7 +874,7 @@
 .stepCopy p {
   margin: 0;
   color: var(--text-2);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -882,7 +882,7 @@
   display: block;
   margin-top: 2px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
@@ -895,7 +895,7 @@
   border: 1px dashed color-mix(in srgb, var(--brand) 20%, transparent);
   border-radius: 9px;
   color: var(--text-3);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.55;
   text-align: center;
 }
@@ -904,7 +904,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--text-2);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -924,7 +924,7 @@
 .errorPanel p {
   margin: 0 0 14px;
   color: var(--text-2);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -938,7 +938,7 @@
 
 .executeStatus {
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
 }
 

@@ -154,7 +154,7 @@
 
 .field > span,
 .fieldLabel {
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-2);
@@ -184,7 +184,7 @@
   outline-offset: 1px;
 }
 
-.field small { font-size: 11px; color: var(--text-3); line-height: 1.5; }
+.field small { font-size: 12px; color: var(--text-3); line-height: 1.5; }
 
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .triple { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -241,7 +241,7 @@
 
 .clientMeta { display: grid; gap: 2px; min-width: 0; }
 .clientMeta strong { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
-.clientMeta small { font-size: 11px; color: var(--text-3); overflow-wrap: anywhere; }
+.clientMeta small { font-size: 12px; color: var(--text-3); overflow-wrap: anywhere; }
 
 .clientBadge {
   padding: 3px 7px;
@@ -318,12 +318,12 @@
   flex: none;
 }
 
-.channelMark > span { width: 26px; height: 26px; font-size: 11px; border-radius: 8px; }
+.channelMark > span { width: 26px; height: 26px; font-size: 12px; border-radius: 8px; }
 
 .channel strong { font-size: 13px; color: var(--ink); }
 
-.channelState { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); }
-.channelNote { grid-column: 2 / -1; font-size: 11px; color: var(--text-3); line-height: 1.5; }
+.channelState { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.channelNote { grid-column: 2 / -1; font-size: 12px; color: var(--text-3); line-height: 1.5; }
 
 .stateDot {
   display: inline-flex;
@@ -376,7 +376,7 @@
 
 .assetFormat { font: 10px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--text-3); }
 .asset strong { font-size: 12px; font-weight: 600; color: var(--text-1); line-height: 1.4; overflow-wrap: anywhere; }
-.asset small { font-size: 10px; color: var(--text-3); }
+.asset small { font-size: 12px; color: var(--text-3); }
 
 .assetVisual {
   position: relative;
@@ -456,7 +456,7 @@
 }
 
 .statusItem strong { font-size: 12.5px; color: var(--ink); }
-.statusItem small { grid-column: 2; font-size: 11px; color: var(--text-3); line-height: 1.55; }
+.statusItem small { grid-column: 2; font-size: 12px; color: var(--text-3); line-height: 1.55; }
 
 .readiness {
   display: flex;
@@ -492,7 +492,7 @@
 
 .readinessText { min-width: 0; }
 .readinessText strong { display: block; font-size: 12.5px; color: var(--ink); }
-.readinessText span { display: block; margin-top: 4px; font-size: 11px; color: var(--text-3); line-height: 1.55; }
+.readinessText span { display: block; margin-top: 4px; font-size: 12px; color: var(--text-3); line-height: 1.55; }
 
 /* ---------------------------------------------------------------- workflow */
 
@@ -553,7 +553,7 @@
 
 .stepName { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--text-1); }
 .stepIndex { font: 10px/1 var(--mono); color: var(--text-3); }
-.step small { font-size: 10.5px; color: var(--text-3); line-height: 1.5; }
+.step small { font-size: 12px; color: var(--text-3); line-height: 1.5; }
 
 .stepArrow {
   display: none;
@@ -570,14 +570,14 @@
   margin: 0;
   padding: 10px 14px;
   border-top: 1px solid color-mix(in srgb, var(--text-2) 12.16%, transparent);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--text-3);
 }
 
 .note {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--text-3);
 }

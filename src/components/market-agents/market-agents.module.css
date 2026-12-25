@@ -1322,14 +1322,14 @@
 .skillCard:hover { transform: translateY(-2px); border-color: rgba(var(--mg-accent), .9); }
 .skillSeal { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding-block: 4px; padding-inline: 7px 11px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--gold) 62%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 26%, transparent); }
 .skillSealMark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; border: 1px solid color-mix(in srgb, var(--gold) 78%, transparent); background: linear-gradient(150deg, color-mix(in srgb, var(--gold) 30%, transparent), color-mix(in srgb, var(--brand) 26%, transparent)); color: var(--gold); font: 800 12px/1 var(--mono); text-shadow: 0 0 8px color-mix(in srgb, var(--gold) 60%, transparent); }
-.skillSealLabel { color: var(--gold); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; }
+.skillSealLabel { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
 .skillTitle { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-1); }
 .skillSummary { margin: 0; color: var(--mg-dim); font-size: 12px; line-height: 1.65; }
 .skillSteps { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
-.skillSteps li { display: flex; gap: 8px; align-items: baseline; color: var(--text-2); font-size: 11.5px; line-height: 1.55; }
+.skillSteps li { display: flex; gap: 8px; align-items: baseline; color: var(--text-2); font-size: 12px; line-height: 1.55; }
 .skillStepN { color: var(--gold); font: 700 10px var(--mono); letter-spacing: .04em; min-width: 18px; }
 .skillMeta { display: flex; flex-wrap: wrap; gap: 7px; margin-block-start: auto; padding-block-start: 8px; }
-.skillTag { padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand) 46%, transparent); color: var(--text-2); font-size: 10.5px; }
-.skillAgents { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--mg-dim); font-size: 11px; }
+.skillTag { padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--brand) 46%, transparent); color: var(--text-2); font-size: 12px; }
+.skillAgents { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--mg-dim); font-size: 12px; }
 .skillAgents b { color: var(--knoux-8); font-weight: 600; }
 .permission { color: var(--gold); font: 600 10.5px var(--mono); letter-spacing: .04em; border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-radius: 6px; padding: 2px 7px; }
