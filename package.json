@@ -27,6 +27,8 @@
     "verify": "npm run lint && npm run typecheck && npm run audit:colors && npm run audit:logical-css && npm run build && npm run audit:css-integrity && npm test"
   },
   "dependencies": {
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@supabase/ssr": "^0.12.7",

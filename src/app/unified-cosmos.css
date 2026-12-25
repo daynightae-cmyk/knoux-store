@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Unified cosmos (owner directive 2026-12-25): one living sky for the whole
+   KNOuX Store. The CosmicSky canvas mounts on every public route through
+   UnifiedKOSmos (root layout); Build and WordPress keep their own shells and
+   the component renders nothing there, so the canvas — and every rule keyed
+   to it below — exists only on public routes. This is an allowlist, not a
+   denylist: no WordPress surface, no Build surface, no auth page is touched.
+
+   The sky is a fixed z-index:-1 canvas, the same layer contract the WordPress
+   cosmos uses (wordpress-cosmos.css): the body base becomes deep space, the
+   canvas paints nebula banks, two star depths, ringed worlds, meteors and the
+   real-clock palette over it, and the public section surfaces become
+   translucent glass so the one sky reads through. Build already mounted this
+   exact renderer inside its R3 shell; the platform now reads as one universe.
+
+   The locked Home header (SiteHeader, z-80) and the Splash/Intro overlay
+   render above the sky and are untouched. The Home hero (arrival-sticky)
+   keeps its protected composition; the sky is the canvas behind it.
+   ========================================================================== */
+
+/* The unified sky canvas: fixed, full-viewport, behind all content. */
+.kx-unified-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .92;
+}
+
+/* The root StoreStarfield is replaced by the one sky on public routes.
+   (On Build and WordPress routes .kx-unified-sky does not exist, so the
+   root canvas keeps its shipped behavior there, untouched.) */
+body:has(.kx-unified-sky) > .store-starfield { display: none; }
+
+/* The page base becomes the sky's deep space. The body gradient is the tone
+   the canvas paints over; sections below are glass. */
+body:has(.kx-unified-sky) {
+  background:
+    radial-gradient(ellipse 70% 46% at 78% -6%, color-mix(in srgb, var(--brand) 11%, transparent), transparent 72%),
+    radial-gradient(ellipse 56% 40% at 8% 108%, color-mix(in srgb, var(--brand) 8%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 46%, var(--bg-0) 100%);
+}
+
+/* Public section surfaces: opaque -> glass, so the one sky reads through.
+   The same technique the WordPress cosmos applies to its own surfaces. */
+body:has(.kx-unified-sky) :is(
+  .universe-section,
+  .featured-section,
+  .text-band,
+  .page-outro,
+  .manifesto-section,
+  .site-footer
+) {
+  background: color-mix(in srgb, var(--bg-1) 62%, transparent);
+}
+
+/* The page intro keeps its nebula wash but lets the sky show through the
+   lower half instead of ending in an opaque floor. */
+body:has(.kx-unified-sky) .page-intro {
+  background:
+    radial-gradient(ellipse 44% 36% at 10% -6%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 94% 2%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 70%, transparent) 0%, color-mix(in srgb, var(--bg-0) 42%, transparent) 58%, transparent 100%);
+}
+
+/* The detail hero keeps its wash but no opaque floor. */
+body:has(.kx-unified-sky) .detail-hero {
+  background:
+    radial-gradient(ellipse 46% 40% at 88% -4%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 34% at 6% 8%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-1) 62%, transparent) 0%, transparent 92%);
+}
+
+/* The home arrival rail is transparent; the sticky hero stage inside keeps
+   its own protected composition (locked hero, untouched). */
+body:has(.kx-unified-sky) .arrival-rail {
+  background: transparent;
+}
+
+/* Reduced motion: CosmicSky paints one stable frame (its own contract);
+   the glass surfaces are static, so nothing else is needed here. */
