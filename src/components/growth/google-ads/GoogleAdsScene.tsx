@@ -137,7 +137,7 @@ export function GoogleAdsScene({ bare = false }: { bare?: boolean }) {
             ))}
           </div>
           <p className={styles.note}>
-            {t('A demonstration of structure, not a campaign: the typed query stays in this browser and the facts listed are the channel\'s published practice.')}
+            {t("A demonstration of structure, not a campaign: the typed query stays in this browser and the facts listed are the channel's published practice.")}
           </p>
         </div>
       </div>

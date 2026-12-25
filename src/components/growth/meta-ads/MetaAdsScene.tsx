@@ -131,7 +131,7 @@ export function MetaAdsScene({ bare = false }: { bare?: boolean }) {
             ))}
           </ul>
           <p className={styles.note}>
-            {t('Structure from the channel\'s published practice — no audience size, metric or result is implied.')}
+            {t("Structure from the channel's published practice — no audience size, metric or result is implied.")}
           </p>
         </div>
       </div>

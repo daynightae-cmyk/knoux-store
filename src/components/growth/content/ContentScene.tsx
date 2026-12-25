@@ -137,7 +137,7 @@ export function ContentScene({ bare = false }: { bare?: boolean }) {
             {grownOn ? t('Fold the tree') : t('Grow the tree')}
           </button>
           <p className={styles.note}>
-            {t('Outputs and activities are the channel\'s published practice — no volume, calendar count or performance claim is implied.')}
+            {t("Outputs and activities are the channel's published practice — no volume, calendar count or performance claim is implied.")}
           </p>
         </div>
       </div>

@@ -94,3 +94,15 @@ export const CHANNEL_BRAND_ICONS: Record<string, readonly string[]> = {
   content: ['google-search-console', 'google-analytics'],
   seo: ['google-search-console', 'google-analytics', 'google-icon'],
 };
+
+/** The real tools each creative discipline works in (v3 §4). */
+export const BRAND_ICONS_BY_DISCIPLINE: Record<string, readonly string[]> = {
+  'creative-brand-identity': ['figma', 'adobe-illustrator'],
+  'creative-ui-ux': ['figma'],
+  'creative-editorial': ['figma'],
+  'creative-campaign': ['adobe-photoshop', 'adobe-illustrator'],
+  'creative-social-content': ['adobe-photoshop'],
+  'creative-motion': ['adobe-after-effects'],
+  'creative-product-visuals': ['adobe-photoshop', 'adobe-after-effects'],
+  'creative-presentation': ['figma'],
+};

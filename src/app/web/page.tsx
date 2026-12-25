@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageIntro } from '@/components/PageIntro';
 import { SignalRail } from '@/components/DivisionShell';
 import { DivisionBridge, NextLink, RevealGroup } from '@/components/blocks';
@@ -64,7 +65,7 @@ export default async function WebPage({ searchParams }: WebPageProps) {
           <div className="block-head">
             <div>
               <span className="label label--signal">SYSTEM TYPES</span>
-              <h2 className="block-head__title" id="web-types-title">
+              <h2 className="block-head__title" id="web-types-title" dir="ltr">
                 Indexed by
                 <br />
                 what it does.
@@ -76,6 +77,15 @@ export default async function WebPage({ searchParams }: WebPageProps) {
             </p>
           </div>
           <WebExplodedScene systems={webSystems} stages={engineeringStages} />
+          {/* Canonical detail links stay in the page HTML for crawlers and
+              assistive tech without repeating the type list on screen. */}
+          <nav className="visually-hidden" aria-label="Web system dossiers">
+            {webSystems.map((system) => (
+              <Link key={system.id} href={`/web/${system.slug}`}>
+                {system.title}
+              </Link>
+            ))}
+          </nav>
         </section>
       </RevealGroup>
 

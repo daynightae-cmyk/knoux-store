@@ -285,7 +285,7 @@ test('each spatial surface reads only the registry it draws', () => {
   // one of them downloaded all four registries.
   assert.equal(existsSync(join(root, 'src/components/SpatialExperiences.tsx')), false);
   const surfaces = {
-    'src/components/spatial/ArchitecturalMap.tsx': ['@/lib/entities'],
+    'src/components/spatial/DivisionGalaxy.tsx': ['@/lib/entities'],
     'src/components/spatial/MissionPath.tsx': [],
     'src/components/spatial/ProjectRail.tsx': ['@/data/software'],
     'src/components/spatial/SignalField.tsx': ['@/data/growth'],
@@ -301,7 +301,7 @@ test('each spatial surface reads only the registry it draws', () => {
     }
   }
   // The home route only draws the two surfaces that need no catalogue.
-  assert.match(read('src/components/HomeExperience.tsx'), /@\/components\/spatial\/ArchitecturalMap/);
+  assert.match(read('src/components/HomeExperience.tsx'), /@\/components\/spatial\/DivisionGalaxy/);
   assert.match(read('src/components/HomeExperience.tsx'), /@\/components\/spatial\/MissionPath/);
   assert.doesNotMatch(read('src/components/HomeExperience.tsx'), /@\/components\/spatial\/ProjectRail/);
 });

@@ -107,7 +107,7 @@ export function SocialScene({ bare = false }: { bare?: boolean }) {
             {spread ? t('Close the fan') : t('Fan the blades')}
           </button>
           <p className={styles.note}>
-            {t('Platforms and notes are the site\'s own published reach data — no cadence number, follower count or result is implied.')}
+            {t("Platforms and notes are the site's own published reach data — no cadence number, follower count or result is implied.")}
           </p>
         </div>
       </div>
