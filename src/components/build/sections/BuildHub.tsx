@@ -113,7 +113,7 @@ function useProvidersView() {
   useEffect(() => {
     if (!canRead) return;
     let active = true;
-    (async () => {
+    void (async () => {
       try {
         const response = await fetch('/api/build/environment', {
           cache: 'no-store',
