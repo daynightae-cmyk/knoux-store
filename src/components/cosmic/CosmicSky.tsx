@@ -334,6 +334,8 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       wakeStarted = -Infinity;
       sky.pendingWake = false; sky.storm = -100; sky.trail = -100;
       window.clearTimeout(decay); delete stage!.dataset.cosmicEnergy; delete stage!.dataset.cosmicPhase;
+      const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+      if (shell) { delete shell.dataset.cosmicEnergy; delete shell.dataset.cosmicPhase; }
     }
     function draw(now: number) {
       frame = 0;
@@ -366,8 +368,16 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
         const order: ActivationPhase[] = ['prepare', 'gather', 'discharge', 'settle'];
         const last = stage!.dataset.cosmicPhase as ActivationPhase | undefined;
         const from = last && order.includes(last) ? order.indexOf(last) + 1 : order.indexOf(phase);
-        for (let i = from; i <= order.indexOf(phase); i++) stage!.dataset.cosmicPhase = order[i];
-      } else delete stage!.dataset.cosmicPhase;
+        for (let i = from; i <= order.indexOf(phase); i++) {
+          stage!.dataset.cosmicPhase = order[i];
+          const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+          if (shell) shell.dataset.cosmicPhase = order[i];
+        }
+      } else {
+        delete stage!.dataset.cosmicPhase;
+        const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+        if (shell) delete shell.dataset.cosmicPhase;
+      }
       const energy = phase ? Math.pow(1 - wakeElapsed / ACTIVATION_DURATION_MS, 1.5) : 0;
       const renderStarted = performance.now();
       ctx!.clearRect(0, 0, sky.width, sky.height);
@@ -470,8 +480,17 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
         if (sky.pulses.length > 4) sky.pulses.shift();
       }
       if (cue !== 'wake') return;
+      const shell = document.querySelector('.r3-shell') as HTMLElement | null;
+      // A wake is one bounded activation. Repeated user triggers during its
+      // active phase sequence are coalesced instead of restarting at prepare.
+      if (stage.dataset.cosmicEnergy === 'active' || shell?.dataset.cosmicEnergy === 'active') return;
       wakeStarted = performance.now(); sky.pendingWake = true;
       stage.dataset.cosmicEnergy = 'active'; stage.dataset.cosmicPhase = 'prepare';
+      // BuildAtmosphere is a sibling (not a child) of .r3-shell on /build, so
+      // canvas.parentElement is not the shell root. Decorate .r3-shell too so
+      // the R3 shell's activation attribute is visible to consumers (tests,
+      // CSS, etc.) that query the shell element directly.
+      if (shell) { shell.dataset.cosmicEnergy = 'active'; shell.dataset.cosmicPhase = 'prepare'; }
       window.clearTimeout(decay); decay = window.setTimeout(clearActivation, ACTIVATION_DURATION_MS);
     });
     // The sky follows the real clock without polling every frame. A static

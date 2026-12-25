@@ -68,7 +68,7 @@ export function WordPressWelcome({ active, themesLoaded, pluginsLoaded, director
   function enterStudio(event: MouseEvent<HTMLAnchorElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    cueAtmosphere('wake');
+    cueAtmosphere('wake', true);
     onEnter();
   }
 
