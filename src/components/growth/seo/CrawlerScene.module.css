@@ -1,0 +1,215 @@
+/* CrawlerScene — isometric crawl map of the real KNOuX site (v2 brief §Growth).
+   The board is a CSS-perspective tilt of a 100×100 percentage field, so the
+   percentage-placed wings, edges and crawler share one coordinate space.
+   One animated hero (the crawler dot); everything else moves in the 600ms
+   cubic-bezier(.2,.8,.2,1) rhythm. Fully still under prefers-reduced-motion. */
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: stretch;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 26%, var(--bg-2));
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 90% 70% at 22% 0%, color-mix(in srgb, var(--violet-soft) 10%, transparent), transparent 60%),
+    color-mix(in srgb, var(--bg-1) 72%, transparent);
+}
+/* When the scene fills the workbench preview panel, the panel already
+   frames it — drop the second skin. */
+.scene[data-bare] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── The tilted board ───────────────────────────────────────────────────── */
+.board {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(360px, 44vh, 480px);
+  perspective: 950px;
+  perspective-origin: 50% 12%;
+}
+.board::before {
+  content: '';
+  position: absolute;
+  inset: 7% 9%;
+  transform: rotateX(52deg);
+  transform-origin: 50% 50%;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 30%, transparent);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in srgb, var(--violet-soft) 12%, transparent), transparent 70%),
+    color-mix(in srgb, var(--bg-0) 58%, transparent);
+  box-shadow: 0 34px 60px color-mix(in srgb, var(--bg-0) 62%, transparent);
+}
+.grid {
+  position: absolute;
+  inset: 7% 9%;
+  transform: rotateX(52deg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text-3) 16%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text-3) 16%, transparent) 1px, transparent 1px);
+  background-size: 11% 16.6%;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, black 55%, transparent 78%);
+}
+
+/* Edges: the field itself (tilted with the board), percentage coordinates
+   shared with the wings. */
+.edges {
+  position: absolute;
+  inset: 7% 9%;
+  transform: rotateX(52deg);
+  width: 100%;
+  height: 100%;
+}
+.edges line {
+  stroke: color-mix(in srgb, var(--text-3) 34%, transparent);
+  stroke-width: 0.5;
+  transition: stroke 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+.edges line.edgeLit {
+  stroke: color-mix(in srgb, var(--violet-soft) 85%, transparent);
+  stroke-width: 0.9;
+  filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--violet-soft) 70%, transparent));
+}
+
+/* Hub: the home document at the board center. */
+.hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(84px, 11vw, 118px);
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 60%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--violet-soft) 24%, transparent), color-mix(in srgb, var(--bg-1) 88%, transparent));
+  box-shadow: 0 0 34px color-mix(in srgb, var(--violet-soft) 30%, transparent), inset 0 0 18px color-mix(in srgb, var(--violet-soft) 16%, transparent);
+}
+.hub small { font: 10px/1.5 var(--mono); letter-spacing: .18em; color: var(--text-1); }
+
+/* Wing tiles: one per division, real label + real index. */
+.wing {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 74px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 10px 8px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--text-3) 40%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 82%, transparent);
+  transition:
+    border-color 0.6s cubic-bezier(.2, .8, .2, 1),
+    box-shadow 0.6s cubic-bezier(.2, .8, .2, 1),
+    background 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+.wingLabel { font-size: 12.5px; font-weight: 600; color: var(--text-1); white-space: nowrap; }
+.wingIndex { font: 9px/1 var(--mono); letter-spacing: .22em; color: var(--violet-soft); }
+.wingVisited {
+  border-color: color-mix(in srgb, var(--violet-soft) 55%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 12%, var(--bg-1));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--violet-soft) 22%, transparent);
+}
+.wingActive {
+  border-color: color-mix(in srgb, var(--violet-soft) 90%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--violet-soft) 30%, transparent), 0 0 26px color-mix(in srgb, var(--violet-soft) 40%, transparent);
+}
+
+/* The crawler: the one animated hero. */
+.crawler {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--violet-soft);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--violet-soft) 90%, transparent), 0 0 30px color-mix(in srgb, var(--violet-soft) 45%, transparent);
+  transition: left 1.4s cubic-bezier(.2, .8, .2, 1), top 1.4s cubic-bezier(.2, .8, .2, 1);
+}
+.crawlerPulse {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 65%, transparent);
+  animation: crawlerPulse 1.7s cubic-bezier(.2, .8, .2, 1) infinite;
+}
+@keyframes crawlerPulse {
+  0% { transform: scale(.6); opacity: .9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+[data-paused] .crawlerPulse { animation-play-state: paused; }
+
+/* ── Readout: honest progress, real routes, real result card ────────────── */
+.readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--bg-2);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg-0) 52%, transparent);
+}
+.status { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-1); }
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--violet-soft) 80%, transparent);
+}
+.readoutRow { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.num { font: 15px/1 var(--mono); letter-spacing: .14em; color: var(--violet-soft); }
+.route {
+  font: 12.5px/1.5 var(--mono);
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* The search result card — this site's own real published metadata. */
+.result {
+  display: grid;
+  gap: 3px;
+  min-height: 104px;
+  padding: 13px 15px;
+  border: 1px solid var(--bg-2);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-1) 78%, transparent);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s cubic-bezier(.2, .8, .2, 1), transform 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+.resultIn { opacity: 1; transform: translateY(0); }
+.resultSite { font: 11px/1.5 var(--mono); letter-spacing: .08em; color: var(--text-2); }
+.resultTitle { font-size: 15px; line-height: 1.4; color: var(--text-1); }
+.resultDesc { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
+.note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-3); max-width: 52ch; }
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 880px) {
+  .scene { grid-template-columns: 1fr; }
+  .board { min-height: 320px; }
+}
+@media (max-width: 520px) {
+  .board { min-height: 280px; }
+  .wing { min-width: 62px; padding: 5px 8px 6px; }
+  .wingLabel { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crawler, .result, .wing, .edges line { transition: none !important; }
+  .crawlerPulse { animation: none !important; opacity: 0; }
+}

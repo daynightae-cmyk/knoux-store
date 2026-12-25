@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { GrowthChannelSlug, GrowthModule } from '@/data/growth';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { CrawlerScene } from '@/components/growth/seo/CrawlerScene';
 import styles from './channel-workbench.module.css';
 
 const text = {
@@ -40,7 +41,7 @@ export function ChannelWorkbench({ channel, modules }: { channel: GrowthChannelS
           ))}
         </div>
         <div className={styles.preview} id="channel-module-preview">
-          <div className={styles.halo} aria-hidden="true" />
+          {channel === 'seo' ? <CrawlerScene bare /> : <div className={styles.halo} aria-hidden="true" />}
           <div className={styles.record} aria-live="polite" aria-atomic="true">
             <span className={styles.kind}>{current.setup ? copy.setup : copy.ongoing}</span>
             <h3>{current.name}</h3>
