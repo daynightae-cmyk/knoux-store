@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import type { NormalizedError, NormalizedModel, ProviderHealth } from '@/lib/ai/types';
+import { useBuildSession } from '../workspace/BuildSession';
 
 /**
  * A provider that answered — and refused.
@@ -34,13 +35,23 @@ const EMPTY: CanonicalIntelligence = {
   error: null,
 };
 
-/** One cancellable pass over existing server projections; no client catalog fallback. */
+/**
+ * One cancellable pass over existing server projections; no client catalog fallback.
+ *
+ * Anonymous reads are refused by the workspace guard on a hosted deployment.
+ * The server-proven session says so before the request would be sent, so the
+ * hook skips the two projections and reports the same sign-in condition the
+ * 401 path produced - no console noise, no API opened.
+ */
 export function useCanonicalModels() {
+  const session = useBuildSession();
+  const enabled = session.authenticated || session.canRead;
   const [revision, setRevision] = useState(0);
   const refresh = useCallback(() => setRevision((value) => value + 1), []);
   const [data, setData] = useState<CanonicalIntelligence>(EMPTY);
   useEffect(()=>{window.addEventListener('knoux-provider-profiles-changed',refresh);return()=>window.removeEventListener('knoux-provider-profiles-changed',refresh);},[refresh]);
   useEffect(() => {
+    if (!enabled) return;
     const controller = new AbortController();
     async function load() {
       const results = await Promise.allSettled(['/api/build/ai/models', '/api/build/ai/providers'].map(async (url) => {
@@ -71,6 +82,14 @@ export function useCanonicalModels() {
     }
     void load();
     return () => controller.abort();
-  }, [revision]);
-  return { ...data, refresh };
+  }, [revision, enabled]);
+  /* No request when the server-proven session says the guard would refuse
+     anonymous reads; the hook reports the same sign-in condition the 401
+     path produced, derived here instead of written from an effect. */
+  const unsigned: CanonicalIntelligence = {
+    ...EMPTY,
+    loading: false,
+    error: 'AUTH REQUIRED · Sign in to inspect server intelligence.',
+  };
+  return { ...(enabled ? data : unsigned), refresh };
 }

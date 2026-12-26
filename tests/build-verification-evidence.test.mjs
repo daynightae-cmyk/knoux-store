@@ -34,18 +34,31 @@ function environment(t, values) {
   });
 }
 
-function routeHarness(t, { user = null, lookupThrows = false, env = {} } = {}) {
+function routeHarness(t, { user = null, lookupThrows = false, cookie, env = {} } = {}) {
   environment(t, {
     KNOUX_BUILD_ENVIRONMENT: 'production', KNOUX_BUILD_PUBLIC: '0',
     KNOUX_BUILD_ALLOW_VERIFY: '1', KNOUX_BUILD_OPERATOR_IDS: 'operator', ...env,
   });
+  // `defaultSessionLookup()` (cookie-gated since a3c9bd87) reads `cookies()`
+  // from next/headers and returns null without an `sb-*-auth-token` cookie,
+  // never calling Supabase. A real signed-in browser sends that cookie, so the
+  // harness must send it too; otherwise every authenticated scenario would hit
+  // the anonymous 401 before the identity mock is reached. `cookie: false`
+  // exercises the gate itself, and `cookie: true` models a cookie whose
+  // Supabase lookup returns no user (user = null).
+  const authCookies = (cookie ?? (user !== null || lookupThrows))
+    ? [{ name: 'sb-knoux-auth-token', value: 'test-session' }]
+    : [];
+  let identityCalls = 0;
   const rateLimit = load('src/lib/http/rate-limit.ts');
   const guard = load('src/lib/build/api-guard.ts', {
     'next/server': nextServer,
+    'next/headers': { cookies: async () => ({ getAll: () => authCookies }) },
     '../ai/provider-os/runtime-context': { providerRuntimeContext: () => undefined },
     './deployment': load('src/lib/build/deployment.ts'),
     '../http/rate-limit': rateLimit,
     '../supabase/server': { createClient: async () => {
+      identityCalls++;
       if (lookupThrows) throw new Error('Identity provider unavailable');
       return { auth: { getUser: async () => ({ data: { user: user ? { id: user } : null }, error: null }) } };
     } },
@@ -68,7 +81,7 @@ function routeHarness(t, { user = null, lookupThrows = false, env = {} } = {}) {
   const request = (method, origin = 'https://knoux.store', body = '{"task":"typecheck"}') => new nextServer.NextRequest('https://knoux.store/api/build/verify', {
     method, headers: origin === null ? {} : { origin }, ...(method === 'POST' ? { body } : {}),
   });
-  return { route, request, tasks, adapterCount: () => adapters };
+  return { route, request, tasks, adapterCount: () => adapters, identityCalls: () => identityCalls, authCookies };
 }
 
 for (const scenario of [
@@ -96,6 +109,27 @@ for (const scenario of [
     assert.deepEqual(h.tasks, []);
   });
 }
+
+test('no session cookie is anonymous even with an operator id: the Supabase round-trip is skipped (a3c9bd87)', async t => {
+  const h = routeHarness(t, { user: 'operator', cookie: false });
+  for (const method of ['POST', 'GET']) {
+    const response = await h.route[method](h.request(method));
+    assert.equal(response.status, 401);
+    const body = await response.json();
+    assert.equal(body.error, 'build-workspace-authentication-required');
+    assert.equal(body.authenticated, false);
+  }
+  assert.equal(h.identityCalls(), 0, 'no auth cookie means no identity provider call');
+  assert.equal(h.adapterCount(), 0);
+});
+
+test('a session cookie whose identity lookup returns no user is still refused 401', async t => {
+  const h = routeHarness(t, { user: null, cookie: true });
+  const response = await h.route.POST(h.request('POST'));
+  assert.equal(response.status, 401);
+  assert.equal(h.identityCalls(), 1, 'the guard consulted the mocked provider; the route stopped at the refusal');
+  assert.equal(h.adapterCount(), 0);
+});
 
 test('authenticated same-origin allowlisted operator is the positive execution control', async t => {
   const h = routeHarness(t, { user: 'operator', env: { KNOUX_BUILD_OPERATOR_IDS: 'other, operator ' } });

@@ -45,7 +45,7 @@
     { "id": "tables", "label": "Tables", "type": "component", "description": "Table column definitions with sorting, filtering, formatting", "defaultValue": "[]" },
     { "id": "date_presets", "label": "Date Presets", "type": "config", "description": "Custom date range presets", "defaultValue": "{}" },
     { "id": "export_formats", "label": "Export Formats", "type": "config", "description": "Enabled export formats (CSV, PDF, JSON)", "defaultValue": "['csv', 'json']" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" }
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },
   "integritySha256": "package_integrity_hash_e5f6a7b8c9d0...",

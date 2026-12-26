@@ -47,7 +47,7 @@
     { "id": "permissions", "label": "Permissions", "type": "config", "description": "Permission matrix (resource -> action -> roles)", "defaultValue": "{}" },
     { "id": "audit_fields", "label": "Audit Fields", "type": "config", "description": "Fields to log for each resource action", "defaultValue": "[]" },
     { "id": "health_checks", "label": "Health Checks", "type": "component", "description": "Monitoring endpoints with thresholds", "defaultValue": "[]" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" }
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },
   "integritySha256": "package_integrity_hash_f6a7b8c9d0e1...",

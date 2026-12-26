@@ -50,7 +50,7 @@ export function StudioWorkbench({ templates, mode }: Readonly<{ templates: Studi
       <section className={styles.editorPane}>
         <div className={styles.panelHead}>
           <MgIcon name="layout" size={15} />
-          <h3>Templates</h3>
+          <h2>Templates</h2>
           <small>{templates.length}</small>
         </div>
         <div className={styles.editorList} role="listbox" aria-label="Registry templates">
@@ -79,7 +79,7 @@ export function StudioWorkbench({ templates, mode }: Readonly<{ templates: Studi
             <MgIcon name="download" size={12} /> Export
           </button>
         </div>
-        <div className={styles.editorCanvas}>
+        <div className={styles.editorCanvas} role="region" aria-label={mode === 'studio' ? 'Design canvas' : 'Remix canvas'} tabIndex={0}>
           {selected.art ? (
             <Image src={selected.art.path} alt={selected.art.alt} width={selected.art.width ?? 1200} height={selected.art.height ?? 750} sizes="(max-width: 980px) 90vw, 55vw" />
           ) : (
@@ -97,10 +97,10 @@ export function StudioWorkbench({ templates, mode }: Readonly<{ templates: Studi
         </div>
       </section>
 
-      <aside className={styles.editorPane}>
+      <aside className={styles.editorPane} aria-label={mode === 'studio' ? 'Design properties' : 'Remix plan'}>
         <div className={styles.panelHead}>
           <MgIcon name="sliders" size={15} />
-          <h3>{mode === 'studio' ? 'Properties' : 'Remix plan'}</h3>
+          <h2>{mode === 'studio' ? 'Properties' : 'Remix plan'}</h2>
         </div>
         <div className={styles.editorList}>
           <div className={styles.field}><span>Package</span><strong>{selected.name}</strong></div>

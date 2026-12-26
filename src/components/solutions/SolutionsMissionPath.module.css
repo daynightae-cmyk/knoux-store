@@ -90,7 +90,7 @@
   border-block: 1px solid var(--bg-2);
 }
 .diagram[data-mission-group="build"] { --mission-light: var(--text-2); }
-.diagram[data-mission-group="operate"] { --mission-light: var(--cyan); }
+.diagram[data-mission-group="operate"] { --mission-light: var(--violet-soft); }
 .diagram[data-mission-group="reach"] { --mission-light: var(--text-2); }
 .diagram::before, .diagram::after {
   content: "";
@@ -145,7 +145,7 @@
 .layerRail button strong { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
 
 .layerDetail { padding: 15px; border: 1px solid var(--bg-2); border-radius: 12px; background: var(--bg-2); }
-.layerDetail h4, .optional h4 { font-size: 17px; font-weight: 500; margin: 0 0 7px; }
+.layerDetail h3, .optional h4 { font-size: 17px; font-weight: 500; margin: 0 0 7px; }
 .layerDetail > p, .optional p, .next p { color: var(--text-2); font-size: 14px; line-height: 1.55; margin: 0; }
 .layerDetail nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .layerDetail a, .optional a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; color: var(--text-1); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }

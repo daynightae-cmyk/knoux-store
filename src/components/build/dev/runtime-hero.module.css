@@ -14,7 +14,7 @@
   border-radius: 14px;
   background:
     radial-gradient(ellipse 46% 160% at 4% 50%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%),
-    radial-gradient(ellipse 38% 130% at 96% 40%, color-mix(in srgb, var(--cyan) 7%, transparent), transparent 72%),
+    radial-gradient(ellipse 38% 130% at 96% 40%, color-mix(in srgb, var(--violet-soft) 7%, transparent), transparent 72%),
     linear-gradient(135deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent));
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 8%, transparent), 0 12px 36px color-mix(in srgb, var(--bg-0) 24%, transparent), 0 0 34px color-mix(in srgb, var(--brand) 12%, transparent);
 }
@@ -26,7 +26,7 @@
   inset-inline: 18px;
   inset-block-end: 0;
   block-size: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 45%, transparent), color-mix(in srgb, var(--cyan) 18%, transparent), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 45%, transparent), color-mix(in srgb, var(--violet-soft) 18%, transparent), transparent);
 }
 
 .identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -34,7 +34,7 @@
 .brand span { margin-inline-start: 5px; color: var(--text-2); font: 12px var(--font-mono, monospace); letter-spacing: .2em; }
 .signal { display: flex; align-items: center; gap: 7px; margin-block-start: 7px; color: var(--text-2); font: 12px/1.4 var(--font-mono, monospace); letter-spacing: .12em; white-space: nowrap; }
 .signal i { inline-size: 5px; block-size: 5px; flex: none; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px currentColor; }
-.signal[data-tone='ok'] { color: var(--cyan); }
+.signal[data-tone='ok'] { color: var(--ok); }
 .signal[data-tone='warn'] { color: var(--text-2); }
 .signal[data-tone='comment'] { color: var(--text-2); }
 
@@ -42,7 +42,7 @@
 .copy h1 { margin: 0; color: var(--text-1); font-size: clamp(17px, 1.6vw, 22px); font-weight: 480; letter-spacing: -.025em; line-height: 1.2; }
 .copy h1 span { color: var(--brand); padding-inline: 4px; }
 .copy p { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; margin: 8px 0 0; color: var(--text-2); font-size: 12px; line-height: 1.45; }
-.copy .ok { color: var(--cyan); }
+.copy .ok { color: var(--ok); }
 .copy .warn { color: var(--text-2); }
 .copy .comment { color: var(--text-2); }
 .separator { color: var(--text-3); }

@@ -6,23 +6,28 @@
  * Visual redesign only: every value, handler and state source below is the
  * existing Engineering engine (workspace state, host context probe, canonical
  * model catalogue, prepare→stream→plan pipeline, allowlisted verification
- * runner). Gold (#fbbf24, the approved Providers accent) marks active execution,
- * selection and focus; violet remains the KNOUX atmosphere.
+ * runner). Canonical signal amber (var(--knoux-9)) marks active execution,
+ * selection and focus; canonical violet remains the KNOUX atmosphere.
  */
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import type { EngineeringSession } from '@/lib/build/engineering-plan';
 import { planPrompt } from '@/lib/build/engineering-plan';
 import { resolveExecutionMode } from '@/lib/build/execution-mode';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { OPERATOR_REQUIRED, useBuildSession } from '../workspace/BuildSession';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { useCanonicalModels } from '../generator/useCanonicalModels';
 import { createGenerationRequestLock, generateEngineeringProposal } from './DevWorkspaceHome';
 import { currentWorkspaceVerificationChecks } from './verification-results';
+import { MARK_PATHS, MARK_VIEW_BOX } from '@/lib/knouxMark';
 import { IntelligenceStrip } from '../generator/IntelligenceStrip';
 import { KFluxFrame } from '../surfaces/KFluxFrame';
+import { LivingSigil } from './LivingSigil';
 import { ProjectLauncher } from './ProjectLauncher';
 import styles from './engineering-workspace.module.css';
 
@@ -30,15 +35,31 @@ const PreviewSurface = dynamic(() => import('../surfaces/PreviewSurface').then((
 const CodeSurface = dynamic(() => import('../surfaces/CodeSurface').then((module) => module.CodeSurface));
 const TerminalSurface = dynamic(() => import('../surfaces/CoreSurfaces').then((module) => module.TerminalSurface));
 
-const DEVICES = [
-  { id: 'desktop', label: 'Desktop', viewport: { id: 'desktop', label: 'DESKTOP', width: 1600, height: 1000 } },
-  { id: 'tablet', label: 'Tablet', viewport: { id: 'tablet', label: 'TABLET', width: 768, height: 1024 } },
-  { id: 'mobile', label: 'Mobile', viewport: { id: 'phone', label: 'PHONE', width: 390, height: 844 } },
-] as const;
-
 const LEFT_TABS = ['preview', 'editor', 'terminal', 'logs', 'output'] as const;
 type LeftTab = (typeof LEFT_TABS)[number];
 const LEFT_LABELS: Record<LeftTab, string> = { preview: 'Live Preview', editor: 'Editor', terminal: 'Terminal', logs: 'Logs', output: 'Output' };
+
+/**
+ * The one main-block tab set. It replaces the two competing rows that used to
+ * sit above each other (panel views + engineering areas): every old tab is
+ * still reachable here or as a secondary row inside its view, and each view
+ * gets the full frame instead of shrinking inside a split panel.
+ */
+const PRIMARY_TABS = ['preview', 'generate', 'areas', 'context'] as const;
+type PrimaryTab = (typeof PRIMARY_TABS)[number];
+const PRIMARY_LABELS: Record<PrimaryTab, string> = { preview: 'Preview', generate: 'Generation', areas: 'Areas', context: 'Context' };
+
+type ConsoleTab = 'activity' | 'result' | 'diff' | 'output';
+const CONSOLE_TABS: readonly ConsoleTab[] = ['activity', 'result', 'diff', 'output'];
+
+const PAGE_ROWS = 8;
+function Pager({ page, pages, onChange, label }: Readonly<{ page: number; pages: number; onChange: (next: number) => void; label: string }>) {
+  return <div className={styles.pager} role="group" aria-label={label}>
+    <button type="button" onClick={() => onChange(page - 1)} disabled={page <= 0} aria-label="Previous page">‹</button>
+    <span aria-live="polite">{page + 1} / {pages}</span>
+    <button type="button" onClick={() => onChange(page + 1)} disabled={page >= pages - 1} aria-label="Next page">›</button>
+  </div>;
+}
 
 const IN_FLIGHT_STAGES = new Set(['RESOLVING', 'ROUTING', 'GENERATING']);
 
@@ -56,6 +77,8 @@ function StageIcon({ kind }: { kind: string }) {
     typecheck: 'M4 6h16M4 12h10M4 18h7M17 15l3 3-3 3',
     lint: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4zM9 12l2 2 4-4',
     runtime: 'M4 5h16v11H4zM9 20h6M12 16v4M8 9l3 3-3 3M13 12h4',
+    refresh: 'M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5',
+    link: 'M9 15l6-6M10.5 6.5l2-2a4 4 0 0 1 5.66 5.66l-2 2M13.5 17.5l-2 2a4 4 0 0 1-5.66-5.66l2-2',
   };
   return (
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -106,37 +129,45 @@ export function EngineeringWorkspace({
   children: React.ReactNode;
 }) {
   const { state, dispatch } = useBuildWorkspace();
+  const session = useBuildSession();
+  const language = useSiteLanguage();
+  const copy = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const intelligence = useCanonicalModels();
   const requests = useRef(createGenerationRequestLock());
   const [prompt, setPrompt] = useState('');
   const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [runner, setRunner] = useState<Runner>({ enabled: false, allowedTasks: [], message: null, loading: true });
+  const [runnerState, setRunner] = useState<Runner>({ enabled: false, allowedTasks: [], message: null, loading: true });
   const [running, setRunning] = useState<string | null>(null);
   const [runnerNote, setRunnerNote] = useState<string | null>(null);
   const [leftTab, setLeftTab] = useState<LeftTab>('preview');
-  const [resultTab, setResultTab] = useState<'result' | 'diff' | 'output'>('result');
-  const [showContext, setShowContext] = useState(false);
+  const [primaryTab, setPrimaryTab] = useState<PrimaryTab>('preview');
+  const [consoleTab, setConsoleTab] = useState<ConsoleTab>('activity');
   const [launcherOpen, setLauncherOpen] = useState(false);
-  const [previewShare, setPreviewShare] = useState(50);
-  const [mobileZone, setMobileZone] = useState<'preview' | 'engine'>('preview');
+  const [logPage, setLogPage] = useState(0);
+  const [streamPage, setStreamPage] = useState(0);
+  const [filePage, setFilePage] = useState(0);
   const previewBody = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLFormElement>(null);
-  const activityRef = useRef<HTMLDivElement>(null);
-  const followOutput = useRef(true);
-  const [followLatest, setFollowLatest] = useState(true);
 
   const stage = state.engineering.stage;
   const planning = IN_FLIGHT_STAGES.has(stage);
   const plan = state.engineering.plan;
-  useEffect(() => {
-    const node = activityRef.current;
-    if (node && followOutput.current) node.scrollTop = node.scrollHeight;
-  }, [state.engineering.streamText, planning]);
   const host = context?.host ?? null;
 
+  /* The guard answers 403 outside KNOUX_BUILD_OPERATOR_IDS and a disabled
+     deployment cannot run anything. Both facts are known from the session
+     and environment facts before any request is made, so the blocked runner
+     is derived here instead of written from an effect. */
+  const blockedRunnerMessage = state.access !== 'granted'
+    ? null
+    : !session.operator
+      ? copy(OPERATOR_REQUIRED.en, OPERATOR_REQUIRED.ar)
+      : state.verificationRunner?.enabled === false
+        ? state.verificationRunner.reason
+        : null;
+
   useEffect(() => {
-    if (state.access !== 'granted') return;
+    if (state.access !== 'granted' || blockedRunnerMessage !== null) return;
     const controller = new AbortController();
     async function read() {
       try {
@@ -150,7 +181,11 @@ export function EngineeringWorkspace({
     }
     void read();
     return () => controller.abort();
-  }, [state.access]);
+  }, [state.access, blockedRunnerMessage]);
+
+  const runner: Runner = blockedRunnerMessage === null
+    ? runnerState
+    : { enabled: false, allowedTasks: [], message: blockedRunnerMessage, loading: false };
 
   const activeRunner: Runner = state.access === 'granted'
     ? runner
@@ -200,20 +235,9 @@ export function EngineeringWorkspace({
 
   const cancel = useCallback(() => { requests.current.cancel(); setStartedAt(null); }, []);
 
-  const resizeFromPointer = useCallback((clientX: number) => {
-    const bounds = gridRef.current?.getBoundingClientRect();
-    if (!bounds || bounds.width < 1) return;
-    const next = ((clientX - bounds.left) / bounds.width) * 100;
-    setPreviewShare(Math.min(68, Math.max(32, next)));
-  }, []);
-
-  function beginResize(event: ReactPointerEvent<HTMLButtonElement>) {
-    event.preventDefault();
-    event.currentTarget.setPointerCapture(event.pointerId);
-  }
-
   async function runTask(task: 'lint' | 'typecheck' | 'test' | 'build') {
     if (!activeRunner.enabled || running) return;
+    if (!session.operator) { setRunnerNote(copy(OPERATOR_REQUIRED.en, OPERATOR_REQUIRED.ar)); return; }
     setRunning(task);
     setRunnerNote(null);
     try {
@@ -231,6 +255,7 @@ export function EngineeringWorkspace({
   }
 
   const checks = currentWorkspaceVerificationChecks(state);
+  const buildCheck = checks.find((entry) => entry.id === 'build');
   const check = (id: string) => checks.find((entry) => entry.id === id);
   const checkState = (id: string, task: string): StageState => {
     const receipt = check(id);
@@ -245,6 +270,20 @@ export function EngineeringWorkspace({
   const stream = state.activity.slice(0, 40);
   const reactVersion = state.snapshot?.dependencies.find((dependency) => dependency.name === 'react')?.version ?? null;
   const synced = state.git?.available && state.git.ahead === 0 && state.git.behind === 0;
+
+  /* Every long list is a fixed window with explicit page controls. Nothing is
+     hidden and no region needs a scrollbar: the page count is derived from the
+     real list length, and the controls are the only way the window moves. */
+  const logPages = Math.max(1, Math.ceil(stream.length / PAGE_ROWS));
+  const logPageSafe = Math.min(logPage, logPages - 1);
+  const logSlice = stream.slice(logPageSafe * PAGE_ROWS, (logPageSafe + 1) * PAGE_ROWS);
+  const streamText = state.engineering.streamText;
+  const streamPages = Math.max(1, Math.ceil(streamText.length / 1400));
+  const streamPageSafe = Math.min(streamPage, streamPages - 1);
+  const streamSlice = streamText.slice(streamPageSafe * 1400, (streamPageSafe + 1) * 1400);
+  const filePages = Math.max(1, Math.ceil(gitFiles.length / PAGE_ROWS));
+  const filePageSafe = Math.min(filePage, filePages - 1);
+  const fileSlice = gitFiles.slice(filePageSafe * PAGE_ROWS, (filePageSafe + 1) * PAGE_ROWS);
 
   const pipeline: { id: string; label: string; description: string; state: StageState }[] = [
     { id: 'plan', label: 'PLAN', description: 'Analyze & Plan', state: plan ? 'done' : stage === 'RESOLVING' || stage === 'ROUTING' ? 'active' : 'pending' },
@@ -262,6 +301,33 @@ export function EngineeringWorkspace({
   ];
 
   const previewUrl = state.runtime.url && !state.projectRef ? `${state.runtime.url}${state.workspace.selectedRoute ?? '/'}` : null;
+  /* The preview is ready only when the real iframe document reported it for
+     this exact URL. A runtime URL alone is not readiness. */
+  const previewReady = state.preview.readiness === 'ready' && state.preview.readyUrl === previewUrl;
+
+  /* Reference side column: every action is a real bridge to the measured
+     preview. Reload dispatches the reducer event, the inspector arms
+     PreviewSurface's same-origin DOM reader through one window event, and the
+     copy action writes the measured runtime URL — nothing here invents a
+     result; each outcome is reported back as a status note. */
+  const [sideNote, setSideNote] = useState<string | null>(null);
+  const copyPreviewLink = useCallback(async () => {
+    if (!previewUrl) return;
+    try {
+      await navigator.clipboard.writeText(previewUrl);
+      setSideNote('Preview link copied to the clipboard.');
+    } catch {
+      setSideNote('Clipboard access was refused by the browser.');
+    }
+  }, [previewUrl]);
+  const armInspector = useCallback(() => {
+    if (!previewReady) {
+      setSideNote('Inspection needs a loaded same-origin document.');
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('knoux:preview-inspect'));
+    setSideNote('DOM inspector armed — click an element in the canvas.');
+  }, [previewReady]);
 
   const activitySteps = [
     { label: 'Preparing', state: planning ? 'done' : 'pending' },
@@ -272,7 +338,7 @@ export function EngineeringWorkspace({
   ] as const;
 
   return (
-    <div className={styles.workspace} data-area={area}>
+    <div className={styles.workspace} data-area={area} dir="ltr">
       <header className={styles.masthead}>
         <span className={styles.statusPill} data-state={planning ? 'active' : plan ? 'done' : 'idle'}>
           <i aria-hidden="true" />
@@ -292,10 +358,6 @@ export function EngineeringWorkspace({
         </div>
         <button type="button" className={styles.projectLauncher} onClick={() => setLauncherOpen(true)}>Open / Import project</button>
         <RuntimeClock startedAt={startedAt} />
-        <div className={styles.mobileZoneTabs} role="group" aria-label="Workspace panel">
-          <button type="button" aria-pressed={mobileZone === 'preview'} onClick={() => setMobileZone('preview')}>Preview</button>
-          <button type="button" aria-pressed={mobileZone === 'engine'} onClick={() => setMobileZone('engine')}>Generation</button>
-        </div>
       </header>
 
       <ol className={styles.pipeline} aria-label="Engineering pipeline" tabIndex={0}>
@@ -308,65 +370,110 @@ export function EngineeringWorkspace({
         ))}
       </ol>
 
-      <div
-        className={styles.grid}
-        ref={gridRef}
-        data-mobile-zone={mobileZone}
-        style={{ '--preview-share': `${previewShare}fr`, '--engine-share': `${100 - previewShare}fr` } as CSSProperties}
-      >
-        <section className={styles.preview} aria-label="Live preview">
-          <div className={styles.panelTabs} role="tablist" aria-label="Preview workspace views">
-            {LEFT_TABS.map((tab) => (
-              <button key={tab} type="button" role="tab" aria-selected={leftTab === tab} onClick={() => setLeftTab(tab)}>
-                {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{LEFT_LABELS[tab]}
+      <section className={styles.mainBlock} aria-label="Engineering workspace">
+        {/* One tab strip: the workspace tabs, and — while the preview is the
+            active view — the preview's own views plus its address/reload
+            controls ride the same 36px row. Three stacked header rows used to
+            stand between the pipeline and the canvas. */}
+        <div className={styles.tabBar}>
+          <div className={styles.primaryTabs} role="tablist" aria-label="Engineering workspace views">
+            {PRIMARY_TABS.map((tab) => (
+              <button key={tab} type="button" role="tab" aria-selected={primaryTab === tab} onClick={() => setPrimaryTab(tab)}>
+                {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{PRIMARY_LABELS[tab]}
               </button>
             ))}
           </div>
+          {primaryTab === 'preview' ? (
+            <div className={styles.panelTabs} role="tablist" aria-label="Preview workspace views">
+              {LEFT_TABS.map((tab) => (
+                <button key={tab} type="button" role="tab" aria-selected={leftTab === tab} onClick={() => setLeftTab(tab)}>
+                  {tab === 'preview' ? <StageIcon kind="runtime" /> : null}{LEFT_LABELS[tab]}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {primaryTab === 'preview' && leftTab === 'preview' ? (
+            <div className={styles.browserBar}>
+              <span className={styles.browserControls}>
+                <button type="button" aria-label="Reload preview" onClick={() => dispatch({ type: 'preview/refresh' })}>⟳</button>
+                <button type="button" aria-label="Fullscreen preview" onClick={() => { void previewBody.current?.requestFullscreen?.(); }}>⛶</button>
+              </span>
+              <span className={styles.address} title={previewUrl ?? undefined}>
+                {previewUrl ? <><i data-secure={previewUrl.startsWith('https://')} aria-hidden="true" /><span className={styles.addressText}>{previewUrl}</span>{previewReady ? <em data-ready="true">Ready</em> : <em data-pending="true">Awaiting document…</em>}</> : <span className={styles.addressText}>no runtime measured · preview unavailable</span>}
+              </span>
+            </div>
+          ) : null}
+        </div>
+        <div className={styles.viewBody}>
+        <section className={styles.preview} data-active={primaryTab === 'preview'} aria-label="Live preview">
           {leftTab === 'preview' ? (
-            <>
-              <div className={styles.browserBar}>
-                <span className={styles.browserControls}>
-                  <button type="button" aria-label="Reload preview" onClick={() => dispatch({ type: 'preview/refresh' })}>⟳</button>
-                  <button type="button" aria-label="Fullscreen preview" onClick={() => { void previewBody.current?.requestFullscreen?.(); }}>⛶</button>
-                </span>
-                <span className={styles.address}>
-                  {previewUrl ? <><i data-secure={previewUrl.startsWith('https://')} aria-hidden="true" />{previewUrl}{previewUrl.startsWith('https://') ? <em>Secure</em> : null}</> : 'no runtime measured · preview unavailable'}
-                </span>
-                <span className={styles.devices} role="group" aria-label="Preview device">
-                  {DEVICES.map((device) => (
-                    <button key={device.id} type="button" aria-pressed={state.preview.viewport.id === device.viewport.id} aria-label={device.label} onClick={() => dispatch({ type: 'preview/viewport', viewport: device.viewport })}>
-                      {device.id === 'desktop' ? '🖥' : device.id === 'tablet' ? '▭' : '▯'}
-                    </button>
-                  ))}
-                </span>
-              </div>
-              <div className={styles.previewBody} ref={previewBody}>
-                <KFluxFrame state={planning ? 'generating' : previewUrl ? 'connected' : 'idle'}>
-                  {previewUrl ? (
-                    <PreviewSurface />
-                  ) : (
-                    <div className={styles.noRuntime}>
-                      <div className={styles.sigil} aria-hidden="true"><i /><i /><b /></div>
-                      <strong>No preview runtime measured</strong>
-                      <p>{state.runtime.blocker ?? 'This deployment reports no runtime URL for the preview field.'}</p>
-                      <div className={styles.noRuntimeActions}>
-                        <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>
-                        <button type="button" onClick={() => setLauncherOpen(true)}>Open / Import project</button>
-                      </div>
+            <div className={styles.previewSplit}>
+            <header className={styles.canvasHead}>
+              <StageIcon kind="runtime" />
+              <strong>Live Preview</strong>
+              <small>Real-time preview of your application</small>
+            </header>
+            <div className={styles.previewBody} ref={previewBody} data-preview-ready={previewReady ? '' : undefined}>
+              <KFluxFrame state={planning ? 'generating' : previewReady ? 'connected' : previewUrl ? 'validating' : 'idle'}>
+                {previewUrl ? (
+                  <PreviewSurface compactFit workspace />
+                ) : (
+                  <div className={styles.noRuntime}>
+                    <LivingSigil context="preview" state={planning ? 'processing' : state.preview.readiness === 'error' ? 'error' : 'waiting'} label="Preview runtime waiting for a real document" />
+                    <strong>No preview runtime measured</strong>
+                    <p>{state.runtime.blocker ?? 'This deployment reports no runtime URL for the preview field.'}</p>
+                    <div className={styles.noRuntimeActions}>
+                      <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}>Re-measure</button>
+                      <button type="button" onClick={() => setLauncherOpen(true)}>Open / Import project</button>
                     </div>
-                  )}
-                </KFluxFrame>
-              </div>
-            </>
+                  </div>
+                )}
+              </KFluxFrame>
+            </div>
+            <aside className={styles.previewSide} aria-label="Preview overview and quick actions">
+              <section className={styles.overviewCard}>
+                <header>
+                  <StageIcon kind="runtime" />
+                  <h2>Preview Overview</h2>
+                  <span className={styles.liveBadge} data-state={previewReady ? 'live' : previewUrl ? 'pending' : 'idle'}>{previewReady ? 'Live' : previewUrl ? 'Loading' : 'Offline'}</span>
+                </header>
+                <div className={styles.overviewBody}>
+                  <span className={styles.overviewGlyph} aria-hidden="true">
+                    <svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`} focusable="false">
+                      {MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="none" stroke="var(--gold-soft)" strokeWidth="10" strokeLinejoin="round" />)}
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>{previewReady ? 'Application Ready' : previewUrl ? 'Awaiting document' : 'No preview runtime'}</strong>
+                    <small>{previewReady ? 'The same-origin document is loaded and serving.' : previewUrl ? 'The preview reports live only after the real document loads.' : 'Open or import a project that reports a runtime URL.'}</small>
+                  </div>
+                </div>
+                <button type="button" className={styles.openTab} disabled={!previewUrl} title={previewUrl ? 'Open the preview in a new browser tab' : 'No runtime URL measured yet'} onClick={() => { if (previewUrl) window.open(previewUrl, '_blank', 'noopener'); }}>Open in New Tab ↗</button>
+              </section>
+              <section className={styles.actionsCard}>
+                <header>
+                  <StageIcon kind="check" />
+                  <h2>Quick Actions</h2>
+                </header>
+                <button type="button" onClick={() => dispatch({ type: 'preview/refresh' })}><span className={styles.actionIcon} aria-hidden="true"><StageIcon kind="refresh" /></span><span className={styles.actionText}><strong>Reload Preview</strong><small>Refresh the preview</small></span></button>
+                <button type="button" disabled={!previewReady} title={previewReady ? 'Arm the DOM inspector over the loaded document' : 'Inspection needs a loaded same-origin document'} onClick={armInspector}><span className={styles.actionIcon} aria-hidden="true"><StageIcon kind="code" /></span><span className={styles.actionText}><strong>Inspect DOM</strong><small>Inspect and debug</small></span></button>
+                <button type="button" disabled={!previewUrl} title={previewUrl ? 'Copy the measured preview URL' : 'No runtime URL measured yet'} onClick={() => void copyPreviewLink()}><span className={styles.actionIcon} aria-hidden="true"><StageIcon kind="link" /></span><span className={styles.actionText}><strong>Copy Preview Link</strong><small>Share the preview URL</small></span></button>
+                {sideNote ? <p className={styles.sideNote} role="status">{sideNote}</p> : null}
+              </section>
+            </aside>
+            </div>
           ) : (
             <div className={styles.previewBody}>
               {leftTab === 'editor' ? <CodeSurface /> : null}
               {leftTab === 'terminal' ? <TerminalSurface /> : null}
               {leftTab === 'logs' ? (
-                <ol className={styles.logList}>
-                  {stream.map((event) => <li key={event.id}><time dateTime={event.at}>{event.at.slice(11, 19)}</time><span>{event.message}</span></li>)}
-                  {!stream.length ? <li><span>No operation has been recorded in this browser session.</span></li> : null}
-                </ol>
+                <div className={styles.windowStack}>
+                  <ol className={styles.logList}>
+                    {logSlice.map((event) => <li key={event.id}><time dateTime={event.at}>{event.at.slice(11, 19)}</time><span>{event.message}</span></li>)}
+                    {!stream.length ? <li><span>No operation has been recorded in this browser session.</span></li> : null}
+                  </ol>
+                  {stream.length > PAGE_ROWS ? <Pager page={logPageSafe} pages={logPages} onChange={setLogPage} label="Activity log pages" /> : null}
+                </div>
               ) : null}
               {leftTab === 'output' ? (
                 <div className={styles.outputPane}>
@@ -378,26 +485,7 @@ export function EngineeringWorkspace({
           )}
         </section>
 
-        <button
-          type="button"
-          className={styles.splitDivider}
-          aria-label="Resize Preview and Generation Engine"
-          onPointerDown={beginResize}
-          onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) resizeFromPointer(event.clientX); }}
-          onPointerUp={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); }}
-          onKeyDown={(event) => {
-            if (event.key === 'ArrowLeft') { event.preventDefault(); setPreviewShare((value) => Math.max(32, value - 5)); }
-            if (event.key === 'ArrowRight') { event.preventDefault(); setPreviewShare((value) => Math.min(68, value + 5)); }
-          }}
-        ><span aria-hidden="true" /></button>
-
-        <section className={styles.console} aria-label="AI engineering console">
-          <div className={styles.panelTabs} role="tablist" aria-label="Console views">
-            <Link role="tab" aria-selected={!showContext && area === 'console'} href="/build/engineering?area=console" onClick={() => setShowContext(false)}><StageIcon kind="code" />Generation Engine</Link>
-            <Link role="tab" aria-selected={!showContext && area === 'workspace'} href="/build/engineering?area=workspace" onClick={() => setShowContext(false)}>Code Assistant</Link>
-            <Link role="tab" aria-selected={!showContext && area === 'agents'} href="/build/engineering?area=agents" onClick={() => setShowContext(false)}>Agent Builder</Link>
-            <button type="button" role="tab" aria-selected={showContext} onClick={() => setShowContext((value) => !value)}>Project Context</button>
-          </div>
+        <section className={styles.console} data-active={primaryTab === 'generate'} aria-label="AI engineering console">
           <div className={styles.consoleControls}>
             <IntelligenceStrip
               models={intelligence.models}
@@ -413,66 +501,55 @@ export function EngineeringWorkspace({
             <p className={styles.resolveNote} role="status">{resolved ? resolved.reason : 'AUTO delegates to the canonical RouterV2. Agent selection remains separate from the inference model.'}</p>
           </div>
 
-          {!showContext && area === 'console' ? (
-            <>
-              <div
-                className={styles.activity}
-                role="log"
-                aria-label="Execution activity"
-                tabIndex={0}
-                data-live={planning}
-                ref={activityRef}
-                onScroll={(event) => {
-                  const node = event.currentTarget;
-                  const following = node.scrollHeight - node.scrollTop - node.clientHeight < 48;
-                  followOutput.current = following;
-                  setFollowLatest(following);
-                }}
-              >
-                <header><i aria-hidden="true" /><strong>{planning ? 'Agent is working…' : 'Execution idle'}</strong><small>{state.engineering.characters} characters streamed</small></header>
-                <ol>
-                  {activitySteps.map((step) => (
-                    <li key={step.label} data-state={step.state}><span>{step.label}</span>{step.state === 'done' ? <em>✓</em> : step.state === 'active' ? <em data-spin>⟳</em> : <em>○</em>}</li>
-                  ))}
-                </ol>
-                {state.engineering.streamText ? <pre className={styles.conversationOutput}>{state.engineering.streamText}</pre> : null}
-                {state.engineering.error ? <p role="alert">{state.engineering.error}</p> : null}
-                {!followLatest ? <button type="button" className={styles.jumpLatest} onClick={() => { const node = activityRef.current; if (node) node.scrollTop = node.scrollHeight; followOutput.current = true; setFollowLatest(true); }}>Jump to latest</button> : null}
-              </div>
+          <div className={styles.resultTabs} role="tablist" aria-label="Generation views">
+            {CONSOLE_TABS.map((tab) => (
+              <button key={tab} type="button" role="tab" aria-selected={consoleTab === tab} onClick={() => setConsoleTab(tab)}>{tab === 'activity' ? 'Activity' : tab === 'result' ? 'Result' : tab === 'diff' ? 'Diff' : 'Output'}</button>
+            ))}
+            <span className={styles.resultState} data-state={plan ? 'done' : 'pending'}>{plan ? '✓ Ready' : 'Waiting'}</span>
+          </div>
 
-              <div className={styles.result}>
-                <div className={styles.resultTabs} role="tablist" aria-label="Result views">
-                  {(['result', 'diff', 'output'] as const).map((tab) => (
-                    <button key={tab} type="button" role="tab" aria-selected={resultTab === tab} onClick={() => setResultTab(tab)}>{tab === 'result' ? 'Result' : tab === 'diff' ? 'Diff' : 'Output'}</button>
-                  ))}
-                  <span className={styles.resultState} data-state={plan ? 'done' : 'pending'}>{plan ? '✓ Ready' : 'Waiting'}</span>
-                </div>
-                <div className={styles.resultBody}>
-                  {resultTab === 'result' ? <CodeSurface /> : null}
-                  {resultTab === 'diff' ? (
-                    <ul className={styles.logList}>
-                      {gitFiles.map((file) => <li key={file.path}><time>{file.state}</time><span>{file.path}</span></li>)}
-                      {!gitFiles.length ? <li><span>{state.git?.available ? 'Working tree clean · 0 changes' : 'Git state unread on this deployment.'}</span></li> : null}
-                    </ul>
-                  ) : null}
-                  {resultTab === 'output' ? (
-                    <div className={styles.outputPane}>
-                      {plan ? <ul>{Object.entries(plan).filter(([, value]) => Array.isArray(value)).slice(0, 6).map(([section, value]) => <li key={section}><strong>{section}</strong><span>{(value as string[]).slice(0, 2).join(' · ')}</span></li>)}</ul> : <p>No proposal output yet.</p>}
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className={styles.consoleBody}>{children}</div>
-          )}
+          {consoleTab === 'activity' ? (
+            <div className={styles.activity} role="log" aria-label="Execution activity" data-live={planning}>
+              <header><i aria-hidden="true" /><strong>{planning ? 'Agent is working…' : 'Execution idle'}</strong><small>{state.engineering.characters} characters streamed</small></header>
+              <ol>
+                {activitySteps.map((step) => (
+                  <li key={step.label} data-state={step.state}><span>{step.label}</span>{step.state === 'done' ? <em>✓</em> : step.state === 'active' ? <em data-spin>⟳</em> : <em>○</em>}</li>
+                ))}
+              </ol>
+              {state.engineering.error ? <p role="alert">{state.engineering.error}</p> : null}
+            </div>
+          ) : null}
 
-          {tabs}
+          {consoleTab === 'result' ? <div className={styles.resultBody}><CodeSurface /></div> : null}
+          {consoleTab === 'diff' ? (
+            <div className={styles.resultBody}>
+              <ul className={styles.logList}>
+                {fileSlice.map((file) => <li key={file.path}><time>{file.state}</time><span>{file.path}</span></li>)}
+                {!gitFiles.length ? <li><span>{state.git?.available ? 'Working tree clean · 0 changes' : 'Git state unread on this deployment.'}</span></li> : null}
+              </ul>
+              {gitFiles.length > PAGE_ROWS ? <Pager page={filePageSafe} pages={filePages} onChange={setFilePage} label="Changed files pages" /> : null}
+            </div>
+          ) : null}
+          {consoleTab === 'output' ? (
+            <div className={styles.resultBody}>
+              <div className={styles.outputPane}>
+                {plan ? <ul>{Object.entries(plan).filter(([, value]) => Array.isArray(value)).slice(0, 8).map(([section, value]) => <li key={section}><strong>{section}</strong><span>{(value as string[]).slice(0, 2).join(' · ')}</span></li>)}</ul> : <p>No proposal output yet. Submit a requirement to generate a real plan.</p>}
+                {state.diagnostics.length ? <ul>{state.diagnostics.slice(0, 8).map((item) => <li key={item.id}><span>{item.message}</span></li>)}</ul> : null}
+              </div>
+            </div>
+          ) : null}
+
+          {streamText ? (
+            <div className={styles.windowStack}>
+              <pre className={styles.conversationOutput}>{streamSlice}</pre>
+              {streamPages > 1 ? <Pager page={streamPageSafe} pages={streamPages} onChange={setStreamPage} label="Stream output pages" /> : null}
+            </div>
+          ) : null}
 
           <div className={styles.actions}>
             <button type="button" className={styles.run} disabled={!prompt.trim() || planning} onClick={() => composerRef.current?.requestSubmit()}>Run</button>
             <button type="button" disabled={!planning} onClick={cancel}>Stop Generation</button>
-            <button type="button" disabled={!plan} onClick={() => setLeftTab('output')}>Review</button>
+            <button type="button" disabled={!plan} onClick={() => { setPrimaryTab('generate'); setConsoleTab('output'); }}>Review</button>
             <button type="button" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('test')}>{running === 'test' ? 'Testing…' : 'Test'}</button>
             <button type="button" disabled={!activeRunner.enabled || running !== null} onClick={() => void runTask('build')}>{running === 'build' ? 'Building…' : 'Build'}</button>
             <span className={styles.runnerNote}>
@@ -483,7 +560,12 @@ export function EngineeringWorkspace({
           {error ? <p className={styles.runnerAlert} role="alert">{error}</p> : null}
         </section>
 
-        <aside className={styles.intelligence} aria-label="Project intelligence" data-visible={showContext}>
+        <section className={styles.areas} data-active={primaryTab === 'areas'} aria-label="Engineering areas">
+          {tabs}
+          <div className={styles.areaBody}>{children}</div>
+        </section>
+
+        <aside className={styles.intelligence} aria-label="Project intelligence" data-active={primaryTab === 'context'}>
           <section>
             <h2><StageIcon kind="build" />Project Information</h2>
             <dl>
@@ -515,7 +597,24 @@ export function EngineeringWorkspace({
             <small>{activeRunner.enabled ? 'Allowlisted runner available' : activeRunner.message ?? 'Runner disabled on this deployment'}</small>
           </section>
         </aside>
-      </div>
+        </div>
+      </section>
+
+      {/* Reference fact strip: the five facts the operator checks first, read
+          from the real state — adapter environment, measured project, branch,
+          the build receipt at this exact HEAD, and the runtime status. */}
+      {/* A <dl> allows only dt/dd groups, script, template or a single <div>
+          per group; the icon wrapper around dt/dd is a nested <div>, which is
+          what axe reported as definition-list/dlitem on every engine load. A
+          labelled list of the same five facts keeps the visual grid and gives
+          each fact a valid structure. */}
+      <ul className={styles.factStrip} aria-label="Workspace facts">
+        <li><StageIcon kind="runtime" /><span className={styles.factPair}><span className={styles.factLabel}>Environment</span><span className={styles.factValue}>{state.adapter.environment}</span></span></li>
+        <li><StageIcon kind="build" /><span className={styles.factPair}><span className={styles.factLabel}>Project</span><span className={styles.factValue}>{state.project?.name ?? 'UNREAD'}</span></span></li>
+        <li><StageIcon kind="code" /><span className={styles.factPair}><span className={styles.factLabel}>Branch</span><span className={styles.factValue}>{state.git?.branch ?? 'NO BRANCH'}</span></span></li>
+        <li><StageIcon kind="test" /><span className={styles.factPair}><span className={styles.factLabel}>Last Build</span><span className={styles.factValue}>{buildCheck ? `${buildCheck.status.toUpperCase()}${state.verification?.capturedAt ? ` · ${state.verification.capturedAt.slice(11, 19)}` : ''}` : 'NOT RUN AT THIS HEAD'}</span></span></li>
+        <li><StageIcon kind="check" /><span className={styles.factPair}><span className={styles.factLabel}>Status</span><span className={styles.factValue} data-state={state.runtime.status === 'running' ? 'ok' : undefined}>{state.runtime.url ? state.runtime.status.toUpperCase() : 'NO RUNTIME REPORTED'}</span></span></li>
+      </ul>
 
       <form ref={composerRef} className={styles.composer} onSubmit={(event) => void submit(event)}>
         <label className={styles.visuallyHidden} htmlFor="engineering-requirement">Describe what KNOUX should build or refine</label>

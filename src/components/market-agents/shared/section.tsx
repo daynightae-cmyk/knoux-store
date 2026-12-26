@@ -3,17 +3,18 @@ import styles from '../market-agents.module.css';
 import { MgIcon, type MgIconName } from './icons';
 
 const MARKET_TABS: { href: string; label: string; icon: MgIconName; key: string }[] = [
-  { key: 'home', href: '/build/market', label: 'Overview', icon: 'store' },
-  { key: 'catalog', href: '/build/market/catalog', label: 'Catalogue', icon: 'compass' },
-  { key: 'library', href: '/build/market/library', label: 'My Library', icon: 'layers' },
-  { key: 'studio', href: '/build/market/studio', label: 'Creator Studio', icon: 'palette' },
-  { key: 'remix', href: '/build/market/remix', label: 'Remix Lab', icon: 'move' },
+  { key: 'home', href: '/build/market', label: 'نظرة عامة', icon: 'store' },
+  { key: 'catalog', href: '/build/market/catalog', label: 'الكتالوج', icon: 'compass' },
+  { key: 'library', href: '/build/market/library', label: 'مكتبتي', icon: 'layers' },
+  { key: 'studio', href: '/build/market/studio', label: 'استوديو الإبداع', icon: 'palette' },
+  { key: 'skills', href: '/build/market/skills', label: 'KNOuX Skills', icon: 'gem' },
+  { key: 'remix', href: '/build/market/remix', label: 'مختبر الدمج', icon: 'move' },
 ];
 
 const AGENT_TABS: { href: string; label: string; icon: MgIconName; key: string }[] = [
-  { key: 'directory', href: '/build/agents', label: 'Directory', icon: 'bot' },
-  { key: 'studio', href: '/build/agents/studio', label: 'Agent Studio', icon: 'network' },
-  { key: 'workflows', href: '/build/agents/workflows', label: 'Workflows', icon: 'workflow' },
+  { key: 'directory', href: '/build/agents', label: 'الدليل', icon: 'bot' },
+  { key: 'studio', href: '/build/agents/studio', label: 'الاستوديو', icon: 'network' },
+  { key: 'workflows', href: '/build/agents/workflows', label: 'سير العمل', icon: 'workflow' },
 ];
 
 /**
@@ -34,17 +35,17 @@ export function SectionMasthead({
           <MgIcon name={area === 'market' ? 'store' : 'bot'} size={19} />
         </span>
         <span className={styles.mastheadCopy}>
-          <b>{area === 'market' ? 'KNOUX Market' : 'KNOUX Agents'}</b>
-          <span>{area === 'market' ? 'First-party registry' : 'Autonomous agent system'}</span>
+          <b>{area === 'market' ? 'متجر KNOuX' : 'وكلاء KNOuX'}</b>
+          <span>{area === 'market' ? 'سجل الطرف الأول' : 'منظومة وكلاء مستقلة'}</span>
         </span>
       </div>
       {searchAction ? (
         <form className={styles.mastheadSearch} action={searchAction} role="search">
           <MgIcon name="compass" size={14} />
-          <input type="search" name="q" placeholder={`Search in KNOUX ${area === 'market' ? 'Market' : 'Agents'}...`} aria-label={`Search in KNOUX ${area === 'market' ? 'Market' : 'Agents'}`} />
+          <input type="search" name="q" placeholder={`ابحث في ${area === 'market' ? 'متجر KNOuX' : 'وكلاء KNOuX'}…`} aria-label={`ابحث في ${area === 'market' ? 'متجر KNOuX' : 'وكلاء KNOuX'}`} />
         </form>
       ) : null}
-      <nav className={styles.sectionTabs} aria-label={area === 'market' ? 'Market surfaces' : 'Agents surfaces'}>
+      <nav className={styles.sectionTabs} aria-label={area === 'market' ? 'أقسام المتجر' : 'أقسام الوكلاء'}>
         {tabs.map((tab) => (
           <Link key={tab.key} href={tab.href} aria-current={active === tab.key ? 'page' : undefined}>
             <MgIcon name={tab.icon} size={14} />

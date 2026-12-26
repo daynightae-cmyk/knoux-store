@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PageIntro } from '@/components/PageIntro';
 import { SignalRail } from '@/components/DivisionShell';
-import { DivisionBridge, NextLink, RevealGroup } from '@/components/blocks';
+import { DivisionBridge, NextLink } from '@/components/blocks';
 import { DevState } from '@/components/DivisionShell';
 import { pageMetadata } from '@/lib/metadata';
 import { creativeDisciplines } from '@/data/services';
@@ -10,6 +10,9 @@ import { capabilityById } from '@/data/capabilities';
 import { entityById } from '@/data/composer-rules';
 import { TrackOnView } from '@/components/TrackOnView';
 import { MaterialLab } from '@/components/spatial/MaterialLab';
+import { CreativeCutaway } from '@/components/creative/CreativeCutaway';
+import { brandIcons } from '@/lib/brand-icons';
+import { BRAND_ICONS_BY_DISCIPLINE } from '@/lib/brand-icons';
 
 export const metadata = pageMetadata(
   'Creative',
@@ -47,26 +50,56 @@ export default function CreativePage() {
         </nav>
       </section>
 
-      <RevealGroup>
-        <section className="shell" style={{ paddingBottom: 'clamp(70px, 8vw, 130px)' }}>
-          <div className="discipline-list">
-            {creativeDisciplines.map((discipline, index) => (
-              <article key={discipline.id} className="discipline" id={discipline.slug}>
-                <span className="discipline__index">
-                  {String(index + 1).padStart(2, '0')} / {discipline.code}
-                </span>
-                <div>
-                  <h2>{discipline.title}</h2>
-                  <p className="discipline__sub">{discipline.subtitle}</p>
-                  <p className="discipline__statement">{discipline.statement}</p>
-                  <Link href={`/creative/${discipline.slug}`} className="action" style={{ marginTop: 18 }}>EXPLORE DISCIPLINE <span className="action-arrow" aria-hidden="true">↗</span></Link>
-                  <div className="discipline__list">
+      <section className="shell" id="rooms" style={{ paddingBottom: 'clamp(70px, 8vw, 130px)' }}>
+        <div className="block-head">
+          <div>
+            <span className="label label--signal">THE BUILDING</span>
+            <h2 className="block-head__title" dir="ltr">
+              Eight rooms.
+              <br />
+              One cut.
+            </h2>
+          </div>
+          <p className="block-head__aside" dir="auto">
+            Every creative discipline is a room in one building. Step into a room and its walls carry the real
+            deliverables, the principles and the tools — no gallery of work that is not documented is shown.
+          </p>
+        </div>
+        <CreativeCutaway
+          disciplines={creativeDisciplines}
+          tools={Object.fromEntries(
+            creativeDisciplines.map((discipline) => [
+              discipline.id,
+              brandIcons(BRAND_ICONS_BY_DISCIPLINE[discipline.id] ?? []),
+            ]),
+          )}
+        />
+      </section>
+
+      {/* Flat text of the eight disciplines for assistive tech and crawlers — the
+          same facts the cutaway walls carry, visually hidden as a duplicate form. */}
+      <div className="visually-hidden" aria-label="Creative disciplines in text">
+        <div className="discipline-list">
+          {creativeDisciplines.map((discipline, index) => (
+            <article key={discipline.id} className="discipline" id={discipline.slug}>
+              <span className="discipline__index">
+                {String(index + 1).padStart(2, '0')} / {discipline.code}
+              </span>
+              <div>
+                <h2>{discipline.title}</h2>
+                <p className="discipline__sub">{discipline.subtitle}</p>
+                <p className="discipline__statement">{discipline.statement}</p>
+                <Link href={`/creative/${discipline.slug}`} className="action" style={{ marginTop: 18 }}>EXPLORE DISCIPLINE <span className="action-arrow" aria-hidden="true">↗</span></Link>
+                <div className="discipline__list">
+                  <div className="discipline__block">
                     <h3>DELIVERABLES</h3>
                     <ul>
                       {discipline.deliverables.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                  </div>
+                  <div className="discipline__block">
                     <h3>PRINCIPLES</h3>
                     <ul>
                       {discipline.principles.map((item) => (
@@ -75,43 +108,43 @@ export default function CreativePage() {
                     </ul>
                   </div>
                 </div>
-                <div>
-                  <span className="dossier-card__label">PAIRS WITH</span>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    {discipline.pairsWith.map((pairId) => {
-                      const entity = entityById.get(pairId);
-                      const capability = capabilityById.get(pairId);
-                      const href = entity?.route ?? (capability?.providedBy.includes('web') ? '/web#matrix' : capability?.providedBy.includes('wordpress') ? '/wordpress' : capability?.providedBy.includes('growth') ? '/growth' : capability?.providedBy.includes('creative') ? '/creative' : capability?.providedBy.includes('software') ? '/products' : null);
-                      if (!href) return null;
-                      return (
-                        <Link key={pairId} href={href} className="action" style={{ padding: '11px 14px', fontSize: 12 }}>
-                          {entity?.name ?? capability?.label ?? pairId}
-                          <span className="action-arrow" aria-hidden="true">
-                            ↗
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                  <span className="dossier-card__label" style={{ marginTop: 24 }}>
-                    ENQUIRY
-                  </span>
-                  <Link
-                    href={`/contact?requestType=creative&discipline=${discipline.slug}`}
-                    className="action"
-                    style={{ padding: '11px 14px', fontSize: 12 }}
-                  >
-                    Request this
-                    <span className="action-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </Link>
+              </div>
+              <div>
+                <span className="dossier-card__label">PAIRS WITH</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {discipline.pairsWith.map((pairId) => {
+                    const entity = entityById.get(pairId);
+                    const capability = capabilityById.get(pairId);
+                    const href = entity?.route ?? (capability?.providedBy.includes('web') ? '/web#matrix' : capability?.providedBy.includes('wordpress') ? '/wordpress' : capability?.providedBy.includes('growth') ? '/growth' : capability?.providedBy.includes('creative') ? '/creative' : capability?.providedBy.includes('software') ? '/products' : null);
+                    if (!href) return null;
+                    return (
+                      <Link key={pairId} href={href} className="action" style={{ padding: '11px 14px', fontSize: 12 }}>
+                        {entity?.name ?? capability?.label ?? pairId}
+                        <span className="action-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      </RevealGroup>
+                <span className="dossier-card__label" style={{ marginTop: 24 }}>
+                  ENQUIRY
+                </span>
+                <Link
+                  href={`/contact?requestType=creative&discipline=${discipline.slug}`}
+                  className="action"
+                  style={{ padding: '11px 14px', fontSize: 12 }}
+                >
+                  Request this
+                  <span className="action-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
 
       <section className="shell" style={{ paddingBottom: 'clamp(70px, 8vw, 130px)' }}>
         <DevState

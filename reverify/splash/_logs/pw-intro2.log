@@ -1,0 +1,47 @@
+
+Running 9 tests using 1 worker
+
+  ok 1 [intro] ΓÇ║ e2e\splash-pace.spec.ts:62:1 ΓÇ║ first visit: the film starts by itself, no gate, no skip control, Esc does not end it (34.0s)
+  x  2 [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay (5.9s)
+  ok 3 [intro] ΓÇ║ e2e\splash-pace.spec.ts:151:3 ΓÇ║ fallbacks ΓÇ║ bundle blocked: the site opens normally and warns `[KNOuX] intro disabled` (3.2s)
+  ok 4 [intro] ΓÇ║ e2e\splash-pace.spec.ts:176:3 ΓÇ║ fallbacks ΓÇ║ WebGL unavailable: the site opens normally through the fallback path (2.4s)
+  ok 5 [intro] ΓÇ║ e2e\splash-pace.spec.ts:204:3 ΓÇ║ reduced motion ΓÇ║ still tableau with a "╪»╪«┘ê┘ä" button; no film, no skip; Enter reaches Home without writing knoux_seen (5.7s)
+  ok 6 [intro] ΓÇ║ e2e\splash-pace.spec.ts:232:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on / (1.7s)
+  ok 7 [intro] ΓÇ║ e2e\splash-pace.spec.ts:232:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on /build (1.8s)
+  ok 8 [intro] ΓÇ║ e2e\splash-pace.spec.ts:232:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on /build/providers (2.0s)
+  ok 9 [intro] ΓÇ║ e2e\splash-pace.spec.ts:246:3 ΓÇ║ integration ΓÇ║ world/storm canvases are display:none once the intro reaches Home (5.2s)
+
+
+  1) [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 294.5
+    Received:    314
+
+      119 |     .locator('[data-knoux-key="hero"]')
+      120 |     .evaluate((el) => el.getBoundingClientRect().toJSON());
+    > 121 |   expect(cv.bottom).toBeLessThanOrEqual(key.top + 1);
+          |                     ^
+      122 |
+      123 |   // The header replay button replays the film twice in a row.
+      124 |   const replay = page.locator('.header-replay');
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\splash-pace.spec.ts:121:21
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-17704\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: e2e\.artifacts-17704\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-17704\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-17704\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  1 failed
+    [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay 
+  8 passed (1.1m)

@@ -98,7 +98,7 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-mark { width: 26px; height: 26px; flex: none; display: block; filter: drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 60%, transparent)); }
 .r3-mark svg { width: 100%; height: 100%; }
 .r3-header__titles { display: grid; gap: 1px; min-width: 0; }
-.r3-header__titles strong { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.r3-header__title { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .r3-header__titles small { font-size: 12px; color: var(--text-2); white-space: nowrap; }
 
 .r3-views { display: flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--bg-0) 72%, transparent); }
@@ -107,9 +107,9 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-views__tab.is-active { color: var(--bg-0); background: linear-gradient(120deg, var(--warm-5), color-mix(in srgb, var(--warm-5) 60%, var(--gold))); box-shadow: 0 0 16px color-mix(in srgb, var(--warm-5) 60%, transparent); font-weight: 700; }
 
 .r3-header__pills { display: flex; align-items: center; gap: 6px; justify-content: flex-start; min-width: 0; }
-.r3-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid color-mix(in srgb, var(--warm-2) 34%, transparent); border-radius: 14px; padding: 4px 9px; background: color-mix(in srgb, var(--bg-0) 55%, transparent); white-space: nowrap; font-size: 12px; }
-.r3-pill__k { color: var(--text-2); font-size: 12px; }
-.r3-pill__v { color: var(--text-1); font-size: 12px; max-width: 15ch; }
+.r3-pill { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; border: 1px solid color-mix(in srgb, var(--warm-2) 34%, transparent); border-radius: 14px; padding: 4px 9px; background: color-mix(in srgb, var(--bg-0) 55%, transparent); white-space: nowrap; font-size: 12px; }
+.r3-pill__k { flex: none; color: var(--text-2); font-size: 12px; white-space: nowrap; }
+.r3-pill__v { display: block; min-width: 0; color: var(--text-1); font-size: 12px; white-space: nowrap; }
 .r3-pill[data-tone='ok'] { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
 .r3-pill[data-tone='dim'] .r3-pill__v { color: var(--text-2); }
 
@@ -149,34 +149,38 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   background: linear-gradient(170deg, color-mix(in srgb, var(--brand) 12%, var(--bg-1)), color-mix(in srgb, var(--bg-0) 92%, transparent) 62%);
   box-shadow: inset -18px 0 40px -30px color-mix(in srgb, var(--brand) 70%, transparent);
 }
-.r3-sidebar__brand { display: flex; align-items: center; gap: 8px; font-size: 17px; letter-spacing: -.04em; padding-block-end: 10px; border-block-end: 1px solid color-mix(in srgb, var(--warm-2) 30%, transparent); }
+.r3-sidebar__brand { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 17px; letter-spacing: -.04em; padding-block-end: 10px; border-block-end: 1px solid color-mix(in srgb, var(--warm-2) 30%, transparent); }
+.r3-sidebar__loading { white-space: normal; overflow-wrap: anywhere; }
 .r3-sidebar__brand small { font-size: 12px; color: var(--warm-2); letter-spacing: .1em; }
 .r3-sidebar__sigil { color: var(--warm-3); text-shadow: 0 0 14px color-mix(in srgb, var(--warm-3) 70%, transparent); font-size: 20px; }
+/* Sentinel companion — the living mascot that replaced the static brand glyph.
+   It is the same real-state reading as the Living Sigil, so its mood is never
+   invented. The filter only carries the brand glow; the mascot draws itself. */
+.r3-sentinel { display: inline-flex; align-items: center; justify-content: center; flex: none; line-height: 0; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--knoux-9) 32%, transparent)); transition: filter 220ms ease; }
+.r3-sentinel:hover { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--knoux-9) 55%, transparent)); }
+.r3-sentinel[data-sentinel-state='error'] { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--knoux-9) 72%, transparent)); }
+.r3-sidebar__brand .r3-sentinel { margin-inline-start: -2px; }
 .r3-sidebar__new { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; padding: 9px 12px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 20%, transparent), color-mix(in srgb, var(--brand) 18%, transparent)); }
-/* The destinations are 17 real 44px blocks (owner visual rule + the
-   build-visual-power contract). A 900px-tall shell cannot hold 17 × 44px
-   beside the brand, New build, projects and dock rows, so under pressure the
-   list itself distributes: C1's own recipe is a rail/list that scrolls inside
-   its reserved row — never a clipped or shrunken target. flex-start (not
-   space-evenly) keeps the leading destinations reachable once the list
-   overflows; the thin scrollbar is the designed affordance. */
-.r3-sidebar__nav {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--brand) 45%, transparent) transparent;
-}
-.r3-sidebar__nav::-webkit-scrollbar { width: 6px; }
-.r3-sidebar__nav::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--brand) 45%, transparent); border-radius: 3px; }
-.r3-sidebar__nav::-webkit-scrollbar-track { background: transparent; }
-.r3-nav-link { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 12px; color: var(--text-2); padding: 6px 8px; border-radius: 7px; border: 1px solid transparent; white-space: nowrap; }
+.r3-sidebar__nav { display: flex; flex-direction: column; gap: 3px; min-height: 0; justify-content: flex-start; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
+.r3-nav-group { font-size: 12px; min-height: 0; }
+.r3-nav-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 7px; color: var(--text-2); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.r3-nav-group > summary::-webkit-details-marker { display: none; }
+.r3-nav-group > summary::after { content: '▸'; margin-inline-start: auto; color: var(--warm-3); transition: transform .18s ease; }
+.r3-nav-group[open] > summary::after { transform: rotate(90deg); }
+.r3-nav-group > summary small { margin-inline-start: auto; color: var(--warm-3); font-size: 12px; }
+.r3-nav-group > summary::after { margin-inline-start: 0; }
+.r3-nav-group > summary small + ::after { margin-inline-start: 6px; }
+.r3-nav-group > div { display: grid; gap: 2px; padding: 2px 4px 4px; }
+.r3-nav-group[open] > div { overflow-y: auto; scrollbar-width: thin; }
+.r3-nav-link { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); padding: 6px 9px; border-radius: 7px; border: 1px solid transparent; white-space: nowrap; }
 .r3-nav-link:hover, .r3-nav-link.is-active { color: var(--text-1); background: color-mix(in srgb, var(--warm-5) 18%, transparent); border-color: color-mix(in srgb, var(--warm-5) 40%, transparent); }
-.r3-nav-link__code { font-size: 12px; color: var(--warm-3); width: 20px; flex: none; }
-.r3-nav-more { font-size: 12px; color: var(--text-2); letter-spacing: .06em; padding: 5px 8px 1px; }
+.r3-nav-link__code { font-size: 12px; color: var(--warm-3); width: 22px; flex: none; }
+.r3-nav-more { font-size: 12px; }
+.r3-nav-more > summary { list-style: none; cursor: pointer; padding: 6px 9px; color: var(--text-2); }
+.r3-nav-more > summary::-webkit-details-marker { display: none; }
+.r3-nav-more > div { display: grid; gap: 3px; padding: 4px; }
+.r3-nav-more a { font-size: 12px; padding: 5px 8px; border-radius: 6px; color: var(--text-2); }
+.r3-nav-more a:hover { background: color-mix(in srgb, var(--warm-4) 18%, transparent); color: var(--text-1); }
 .r3-sidebar__projects { display: grid; gap: 4px; padding-block-start: 9px; border-block-start: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }
 .r3-sidebar__caption { font-size: 12px; color: var(--text-2); letter-spacing: .1em; }
 .r3-sidebar__projects a, .r3-sidebar__empty { font-size: 12px; color: var(--text-2); }
@@ -185,6 +189,11 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-backdrop { display: none; }
 
 .r3-main { min-height: 0; min-width: 0; padding: var(--r3-pad); position: relative; }
+/* Inline workspace loading: the Sigil, not a full-region skeleton. It sits in
+   the main padding band at the top edge, centered, so it never covers a panel
+   label while the real fact read is still running. */
+.r3-main-loading { position: absolute; inset-block-start: 0; left: 50%; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 5px; block-size: 18px; pointer-events: none; font-size: 12px; line-height: 16px; color: var(--text-2); background: color-mix(in srgb, var(--bg-0) 88%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent); border-radius: 999px; padding-block: 0; padding-inline: 5px 10px; white-space: nowrap; box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 22%, transparent); }
+.r3-main-loading [data-living-sigil] { inline-size: 13px !important; block-size: 17px !important; }
 
 /* --- Footer (28px) ----------------------------------------------------- */
 .r3-footer { display: flex; align-items: center; gap: 12px; padding-inline: var(--r3-pad); font-size: 12px; color: var(--text-2); border-block-start: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); background: color-mix(in srgb, var(--bg-0) 92%, transparent); min-height: 0; }
@@ -202,7 +211,11 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 }
 @media (max-width: 1366px) {
   .r3-shell { --r3-sidebar: 200px; }
-  .r3-header { grid-template-columns: minmax(120px, 1fr) auto auto; }
+  /* Four visible header children remain at this width (identity, surface
+     slot, pills, actions): the dev-server chip is the only hidden one. A
+     three-column template here used to wrap the actions into an implicit
+     second row below the 56px header. */
+  .r3-header { grid-template-columns: minmax(120px, 1fr) auto minmax(0, 1fr) auto; }
   .r3-header__pills .r3-pill:nth-child(3) { display: none; }
 }
 @media (max-width: 1024px) {
@@ -211,78 +224,33 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-sidebar__brand, .r3-sidebar__new, .r3-sidebar__projects, .r3-sidebar__dock, .r3-nav-more, .r3-nav-link__code { display: none; }
   .r3-sidebar { grid-template-rows: minmax(0, 1fr); }
   .r3-sidebar__nav { gap: 2px; }
-  /* The closed rail is the compact representation (owner visual rule): icons
-     only, and short enough that all 17 destinations fit the 768px-tall shell
-     without scrolling. The open drawer restores the full 44px blocks. */
-  .r3-nav-link { justify-content: center; font-size: 16px; min-height: 36px; padding: 8px 2px; }
+  .r3-nav-link { justify-content: center; font-size: 16px; padding: 8px 2px; }
   .r3-nav-link > span:nth-child(2) { font-size: 16px; }
-  /* The label is visually hidden but stays accessible: the rail link's name
-     from content remains the exact destination label (link-name contract),
-     and with no explicit aria-label the label-content-name-mismatch rule
-     never compares it against the decorative code/glyph. display:none would
-     empty the accessible name instead. */
-  .r3-sidebar:not(.is-open) .r3-nav-link > .r3-nav-link__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
+  .r3-nav-link > :last-child { display: none; }
   .r3-header__pills { display: none; }
   .r3-header { grid-template-columns: minmax(0, 1fr) auto auto; }
   .r3-menu { display: inline-flex; }
-  .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; z-index: 30; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
-  /* The open drawer is the full sidebar again: every reserved row and every
-     destination part comes back with its real display, so the code badge and
-     the label share the block exactly as on desktop. */
-  .r3-sidebar.is-open > .r3-sidebar__brand { display: flex; }
-  .r3-sidebar.is-open > .r3-sidebar__new { display: flex; }
-  .r3-sidebar.is-open > .r3-sidebar__projects { display: grid; }
-  .r3-sidebar.is-open > .r3-sidebar__dock { display: flex; }
+  .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; z-index: 30; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; overflow-y: auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
+  /* Touch targets: the drawer is the only navigation surface at this width,
+     so every destination row it presents is at least 44px tall. */
+  .r3-sidebar.is-open .r3-nav-link { min-height: 44px; }
+  .r3-sidebar.is-open > * { display: revert; }
+  /* The drawer is the only place the overflow destinations exist at this
+     width; hiding them here made eight real routes unreachable. */
   .r3-sidebar.is-open .r3-nav-more { display: block; }
-  .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; min-height: 44px; }
-  .r3-sidebar.is-open .r3-nav-link__code { display: block; }
-  .r3-sidebar.is-open .r3-nav-link > :last-child { display: inline; }
-  /* The backdrop never covers the drawer: its clickable area starts where the
-     220px drawer ends, so a centre click at 360–430px lands on the backdrop
-     ("Close navigation") instead of a destination link. */
-  .r3-backdrop { display: block; position: absolute; inset-block: 0; inset-inline-start: 220px; inset-inline-end: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
+  .r3-sidebar.is-open .r3-nav-link__code { display: inline; }
+  .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; }
+  .r3-sidebar.is-open .r3-nav-link > :last-child { display: revert; }
+  .r3-backdrop { display: block; position: absolute; inset: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
 }
 @media (max-width: 600px) {
   .r3-shell { --r3-sidebar: 0px; --r3-gap: 10px; --r3-pad: 10px; --r3-header: 56px; --r3-footer: 28px; }
   .r3-body { grid-template-columns: minmax(0, 1fr); }
-  /* The mobile navigation is a real drawer that stays mounted off-canvas: its
-     destinations keep their measured 44px blocks at every viewport (owner
-     visual rule + build-living-signature contract), and it slides in over the
-     content when open. The off-canvas box sits on the unreachable overflow
-     edge in both directions — left in LTR, right in RTL — so the root
-     scrollWidth never grows. visibility:hidden keeps the closed drawer out of
-     the tab order and the accessibility tree until it is opened. */
-  .r3-sidebar {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: 220px;
-    padding: 12px;
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
-    background: color-mix(in srgb, var(--bg-1) 97%, var(--brand));
-    border-inline-end: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
-    box-shadow: var(--r3-glow-near), var(--r3-glow-far);
-    transform: translateX(-104%);
-    visibility: hidden;
-  }
-  [dir='rtl'] .r3-sidebar { transform: translateX(104%); }
-  .r3-sidebar.is-open { transform: translateX(0); visibility: visible; }
-  [dir='rtl'] .r3-sidebar.is-open { transform: translateX(0); }
-  .r3-sidebar .r3-nav-link { min-height: 44px; }
+  .r3-sidebar { display: none; }
+  .r3-sidebar.is-open { display: grid; }
   .r3-header { gap: 6px; padding-inline: 8px; grid-template-columns: minmax(0, 1fr) auto; }
   .r3-header__identity .r3-mark { width: 22px; height: 22px; }
-  .r3-header__titles strong { font-size: 13px; }
+  .r3-header__title { font-size: 13px; }
   .r3-header__titles small { display: none; }
   .r3-views { gap: 2px; padding: 2px; }
   .r3-views__tab { font-size: 12px; padding: 5px 6px; }
@@ -317,9 +285,9 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-main .dev-plan-error { color: var(--err); }
 
 /* Native <details> children are hidden by a UA rule that an author display
-   rule can outrank. State it explicitly so the header Details popover never
-   paints while closed. ("More destinations" is a plain caption now: every
-   destination is a real link, nothing hides behind a disclosure.) */
+   rule can outrank. State it explicitly so the "More destinations" list and
+   the header Details popover never paint while closed. */
+.r3-nav-more:not([open]) > div,
 .r3-details:not([open]) > .r3-details__pop { display: none; }
 /* The sidebar has exactly five reserved rows; nothing may spill over the dock. */
 .r3-sidebar__projects { max-height: 100%; }
@@ -378,3 +346,164 @@ html:has(.r3-shell) { height: 100dvh !important; }
    phantom 17px line-box the fixed chrome contributes; no live content sits
    outside the frame. */
 html:has(.r3-shell) { height: 100dvh !important; overflow: hidden !important; }
+
+/* Shared AI-Center tab base inside the R3 workspace. The legacy `.dev-tabs`
+   had no base rule outside `.dev-cinematic`, so on R3 routes the links fell
+   back to inline layout and overlapped. One pill row, wrapping safely. */
+.r3-main .dev-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; margin: 0; }
+.r3-main .dev-tab {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 11px;
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-0) 45%, transparent); color: var(--text-2);
+  font-size: 12px; line-height: 1.2; white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+.r3-main .dev-tab:hover { color: var(--text-1); border-color: color-mix(in srgb, var(--knoux-8) 45%, transparent); }
+.r3-main .dev-tab--active,
+.r3-main .dev-tab[aria-selected='true'] {
+  color: var(--text-1); border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 24%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+/* --- Living Sigil Warp (replaces the old centred loading card) ----------
+   One emblem + one state machine. No veil, no box: the compact Sigil charges
+   at the top of the content region while a thin violet→amber trail sweeps
+   once in the reading direction; outgoing content eases to 98% and the
+   incoming content resolves from 102%→100% (`.r3-warp[data-warp='enter']`).
+   The warp ends the instant the destination commits. */
+.sigil-warp {
+  position: absolute;
+  inset-block: var(--r3-header) var(--r3-footer);
+  inset-inline-start: var(--r3-sidebar);
+  inset-inline-end: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease, visibility 0s linear 120ms;
+}
+.sigil-warp.is-active { opacity: 1; visibility: visible; transition: opacity 120ms ease; }
+.sigil-warp__trail {
+  position: absolute;
+  inset-inline: 0;
+  top: 44%;
+  height: 2px;
+  border-radius: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--knoux-7) 70%, transparent) 30%,
+    color-mix(in srgb, var(--knoux-8) 85%, transparent) 58%,
+    var(--knoux-9) 86%,
+    transparent 100%);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--knoux-7) 55%, transparent);
+}
+.sigil-warp.is-active .sigil-warp__trail { animation: sigil-warp-sweep-rtl 540ms cubic-bezier(.3,.1,.2,1) both; }
+html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil-warp-sweep-ltr; }
+@keyframes sigil-warp-sweep-rtl {
+  0% { transform: translate3d(100%, 0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translate3d(-100%, 0, 0); opacity: 0; }
+}
+@keyframes sigil-warp-sweep-ltr {
+  0% { transform: translate3d(-100%, 0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translate3d(100%, 0, 0); opacity: 0; }
+}
+.sigil-warp__anchor {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  display: inline-flex;
+  transform: translateX(-50%) scale(.8);
+  opacity: 0;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--knoux-7) 70%, transparent));
+  transition: transform 240ms cubic-bezier(.2,.8,.2,1), opacity 160ms ease;
+}
+.sigil-warp.is-active .sigil-warp__anchor {
+  opacity: 1;
+  transform: translateX(-50%) scale(.78);
+  animation: sigil-warp-charge 460ms cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes sigil-warp-charge {
+  0% { transform: translateX(-50%) scale(.98) rotate(-8deg); }
+  55% { transform: translateX(-50%) scale(.72) rotate(3deg); }
+  100% { transform: translateX(-50%) scale(.78) rotate(0deg); }
+}
+/* Outgoing content eases into the trail. The incoming content is animated by
+   `.r3-warp[data-warp='enter']` (102% → 100%). */
+.r3-main .r3-warp.is-warping {
+  transform: scale(.98);
+  opacity: .58;
+  transition: transform 190ms ease-in, opacity 190ms ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sigil-warp { display: none !important; }
+  .r3-main .r3-warp.is-warping { transform: none; opacity: 1; transition: none; }
+}
+
+/* ==========================================================================
+   VISUAL_R4 — legacy destination frame.
+   The non-hub destinations were authored for the scrolling
+   `.dev-shell__content` of the retired shell. Inside the fixed R3 frame they
+   must scroll INSIDE the content region (honest scroll, never silent
+   clipping — C1) while the hub keeps its one-viewport stage.
+   ========================================================================== */
+
+/* --- The two content modes ---------------------------------------------- */
+.r3-main .r3-warp[data-scroll='stage'] { overflow: hidden; }
+.r3-main .r3-warp[data-scroll='page'] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 45%, transparent) transparent;
+  scroll-behavior: smooth;
+  padding-inline-end: 2px;
+}
+/* Thin, quiet scrollbar that only appears while the region actually scrolls. */
+.r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar { width: 8px; }
+.r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar-thumb { border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; background-color: color-mix(in srgb, var(--brand) 46%, transparent); }
+.r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar-track { background: transparent; }
+
+/* Free AI Universe sizes itself against the frame (height:100% in its own
+   module). `min-height:100%` + auto means the section can grow instead of
+   ever painting outside the region. */
+.r3-main .r3-warp[data-scroll='page'] > section[class*='universe'] {
+  height: auto;
+  min-height: 100%;
+}
+
+/* --- AI Arena inputs: the retired `.dev-cinematic` scope dropped their
+   surface, leaving raw white browser controls. Restore the dark field. --- */
+.r3-main .r3-warp textarea.dev-field,
+.r3-main .r3-warp input.dev-field,
+.r3-main .r3-warp .dev-field textarea,
+.r3-main .r3-warp .dev-field input {
+  background: color-mix(in srgb, var(--bg-0) 88%, var(--brand));
+  color: var(--text-1);
+  border: 1px solid color-mix(in srgb, var(--brand) 42%, transparent);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.r3-main .r3-warp textarea.dev-field::placeholder,
+.r3-main .r3-warp .dev-field textarea::placeholder { color: var(--text-3); }
+.r3-main .r3-warp textarea.dev-field:focus-visible,
+.r3-main .r3-warp input.dev-field:focus-visible,
+.r3-main .r3-warp .dev-field textarea:focus-visible,
+.r3-main .r3-warp .dev-field input:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--gold) 65%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 22%, transparent), 0 0 22px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.r3-main .r3-warp[data-scroll='page'] :focus-visible { outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .r3-main .r3-warp[data-scroll='page'] { scroll-behavior: auto; }
+}

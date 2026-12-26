@@ -53,24 +53,26 @@ test("landing places the canonical signature in an orbital composition and freez
   await expect(page.locator("[data-limb]")).toBeVisible();
 });
 
-test("Engineering uses the wide left-title banner and a static held signature", async ({
+test("Engineering keeps one shared header, one h1 and a stable Living Sigil indicator", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const banner = page.locator(".dev-engineering-banner");
-  const title = page.getByRole("heading", {
-    name: "Engineering Workspace",
-    level: 1,
-  });
-  const signature = banner.locator("[data-living-signature]");
 
-  // `held` is a state signal, so the unmeasured environment stays muted with or
-  // without reduced motion, and neither state may own an animation frame.
+  // Owner defect: the old BuildStage banner stacked a second identity band and
+  // a second h1 above the workspace. The shared R3 header is now the only page
+  // header, and it owns the single h1 and the Living Sigil indicator.
   for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await page.emulateMedia({ reducedMotion });
     await page.goto("/build/engineering");
+    await expect(page.locator("header.r3-header")).toHaveCount(1);
+    await expect(page.locator(".dev-engineering-banner")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    const indicator = page.locator(
+      'header.r3-header [data-living-sigil][data-context="indicator"]',
+    );
+    await expect(indicator).toBeVisible();
+    const signature = indicator.locator("[data-living-signature]");
     await expect(signature).toHaveAttribute("data-paints", /^[1-9]\d*$/);
-    await expect(signature).toHaveAttribute("data-state", "held");
     await expect(signature).toHaveAttribute("data-motion", "stable");
     await expect(signature).toHaveAttribute("data-loop", "stable");
     await expect
@@ -85,21 +87,17 @@ test("Engineering uses the wide left-title banner and a static held signature", 
       .toBe(0);
   }
 
-  const bannerBox = await banner.boundingBox();
-  const titleBox = await title.boundingBox();
-  const contentBox = await page.locator(".dev-shell__content").boundingBox();
-  expect(bannerBox).not.toBeNull();
-  expect(titleBox).not.toBeNull();
-  expect(contentBox).not.toBeNull();
-  // The reference IS the section: the engineering areas live inside the banner,
-  // which fills the shell's content column (the shell clips anything taller,
-  // so a viewport-sized demand would require clipped live content).
-  expect(bannerBox!.height).toBeGreaterThanOrEqual(contentBox!.height * 0.97);
-  expect(titleBox!.x).toBeLessThan(bannerBox!.x + 100);
-  const tabs = await page.locator(".dev-engineering-tabs").boundingBox();
-  expect(tabs!.y).toBeGreaterThanOrEqual(bannerBox!.y);
+  // One viewport, one main block: the engineering areas live inside the single
+  // content region under the shared header and never spill out of it.
+  const content = await page.locator('[data-region="content"]').boundingBox();
+  const tabs = await page
+    .getByRole("tablist", { name: "Engineering workspace views" })
+    .boundingBox();
+  expect(content).not.toBeNull();
+  expect(tabs).not.toBeNull();
+  expect(tabs!.y).toBeGreaterThanOrEqual(content!.y);
   expect(tabs!.y + tabs!.height).toBeLessThanOrEqual(
-    bannerBox!.y + bannerBox!.height,
+    content!.y + content!.height + 1,
   );
 });
 
@@ -129,9 +127,14 @@ test("Terminal and PowerShell keep their real session panel near the compact run
         .getByRole("link"),
     ).toHaveCount(3);
     await expect(runtime.locator('[aria-current="page"]')).toHaveCount(1);
+    // One unified Sigil: the indicator context carries the Living Sigil state
+    // machine vocabulary, and its canvas stays a static frame when held.
+    const sigil = runtime.locator("[data-living-sigil]");
+    await expect(sigil).toHaveAttribute("data-context", "indicator");
+    await expect(sigil).toHaveAttribute("data-state", "error");
     const signature = runtime.locator("[data-living-signature]");
     await expect(signature).toHaveAttribute("data-paints", /^[1-9]\d*$/);
-    await expect(signature).toHaveAttribute("data-state", "held");
+    await expect(signature).toHaveAttribute("data-state", "still");
     await expect(signature).toHaveAttribute("data-motion", "stable");
     await expect(signature).toHaveAttribute("data-loop", "stable");
     await expect
@@ -194,15 +197,27 @@ test("mobile status and runtime controls remain bounded in LTR and RTL", async (
     expect(geometry.rows).toBeLessThanOrEqual(2);
     expect(geometry.height).toBeLessThanOrEqual(60); // R3 footer is 28px + content
     expect(geometry.contained).toBe(true);
-    // R3 Hub: nav links are in the sidebar, not a bottom rail
-    const targets = await page.locator(".r3-nav-link").evaluateAll((links) =>
-      links.map((link) => {
-        const rect = link.getBoundingClientRect();
-        return { width: rect.width, height: rect.height };
-      }),
+    // R3: at 390px the sidebar is a drawer, so the destinations exist only
+    // once the real menu button opens it. Measure the targets the drawer
+    // actually presents, then close it again.
+    await page.locator("button.r3-menu").click();
+    const drawer = page.locator(".r3-sidebar.is-open");
+    await expect(drawer).toBeVisible();
+    const targets = await drawer.locator(".r3-nav-link").evaluateAll((links) =>
+      links
+        .map((link) => {
+          const rect = link.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        })
+        // Links inside the closed "More destinations" disclosure have no box
+        // until it is opened; measure the rows the drawer actually presents.
+        .filter((rect) => rect.height > 0),
     );
+    expect(targets.length).toBeGreaterThan(0);
     for (const target of targets)
       expect(target.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press("Escape");
+    await expect(drawer).toHaveCount(0);
   }
 
   await page.goto("/build/terminal");
@@ -251,12 +266,11 @@ test("fast navigation stays clean while slow intent reveals one compact contextu
   );
   await page.goto("/build");
 
-  // R3 Hub: platform transition is in BuildRouteTransition which IS mounted in legacy shell
-  // but R3 /build does NOT mount BuildRouteTransition. Use legacy shell route to test this.
+  // The shared R3 shell mounts BuildRouteTransition on every /build destination.
   await page.goto("/build/engineering");
   const overlay = page.locator("[data-route-transition]");
   await expect(overlay).toHaveAttribute("data-route-count", "0");
-  await page.locator('.dev-nav-link[href="/build/apps"]').click();
+  await page.locator('.r3-nav-link[href="/build/apps"]').click();
   await expect(page).toHaveURL(/\/build\/apps$/);
   await expect(overlay).toHaveAttribute("data-route-count", "1");
   await expect(overlay).not.toHaveClass(/is-active/);
@@ -265,7 +279,7 @@ test("fast navigation stays clean while slow intent reveals one compact contextu
     await new Promise((resolve) => setTimeout(resolve, 650));
     await route.continue();
   });
-  await page.locator('.dev-nav-link[href="/build/services"]').click();
+  await page.locator('.r3-nav-link[href="/build/services"]').click();
   await expect(overlay).toHaveClass(/is-active/, { timeout: 2500 });
   await expect(overlay).toHaveCSS("pointer-events", "none");
   await expect(page).toHaveURL(/\/build\/services$/);
@@ -278,8 +292,10 @@ test("arrival gateway completes once and never depends on a terminal session", a
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  // Boot sequence only runs on legacy shell, not R3 Hub
-  await page.goto("/build/terminal?boot=1");
+  // The arrival plays on the /build entry (the shell renders BuildBootSequence
+  // on every Build destination; the inline arm script in build/layout.tsx only
+  // arms it for /build itself, or for any Build URL with ?boot=1).
+  await page.goto("/build?boot=1");
   const signature = page.locator(
     '[data-living-signature][data-variant="boot"]',
   );
@@ -356,10 +372,16 @@ test("held runtime surfaces carry no sparks and no pointer contract", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/build/terminal");
-  const signature = page.locator(
-    'header[data-surface="terminal"] [data-living-signature]',
+  // Unified Sigil: the runtime header carries the indicator context; the
+  // unauthenticated bridge is a real error state, which renders as a static
+  // frame with no pointer contract, no sparks and no reflection.
+  const sigil = page.locator(
+    'header[data-surface="terminal"] [data-living-sigil]',
   );
-  await expect(signature).toHaveAttribute("data-state", "held");
+  await expect(sigil).toHaveAttribute("data-context", "indicator");
+  await expect(sigil).toHaveAttribute("data-state", "error");
+  const signature = sigil.locator("[data-living-signature]");
+  await expect(signature).toHaveAttribute("data-state", "still");
   await expect(signature).toHaveAttribute("data-pointer", "off");
   await expect(signature).toHaveAttribute("data-embers", "0");
   await expect(signature.locator("[data-signature-reflection]")).toHaveCount(0);

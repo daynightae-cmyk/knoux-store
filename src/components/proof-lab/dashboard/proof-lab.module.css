@@ -58,7 +58,7 @@
   align-items: center;
   gap: 6px;
   color: var(--text-3);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -107,7 +107,7 @@
 
 .liveLabel {
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -118,7 +118,7 @@
   padding: 0;
   background: none;
   color: var(--text-2);
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.11em;
   text-transform: uppercase;
   text-decoration: underline;
@@ -237,7 +237,7 @@
 
 .counter span {
   color: var(--text-2);
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -253,7 +253,7 @@
 }
 
 .counter[data-tone='cyan'] strong {
-  color: var(--cyan);
+  color: var(--violet);
 }
 
 /* ------------------------------------------------------------------ banner */
@@ -453,7 +453,7 @@
 .panelTitle p {
   margin: 2px 0 0;
   color: var(--text-3);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -469,7 +469,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--bg-1) 40%, transparent);
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
@@ -529,7 +529,7 @@
   border-radius: 50%;
   background: var(--bg-1);
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
@@ -538,7 +538,7 @@
 .stageLabel {
   max-width: 96px;
   color: var(--text-3);
-  font-size: 9.5px;
+  font-size: 12px;
   line-height: 1.18;
   text-align: center;
 }
@@ -623,13 +623,13 @@
   max-width: 440px;
   margin: 0 0 18px;
   color: var(--text-3);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
 .emptyState p.emptyHint {
   margin: 0;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-3);
 }
 
@@ -642,7 +642,7 @@
   min-height: 34px;
   padding: 8px 18px;
   border-radius: 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 650;
   line-height: 1;
   transition: transform 160ms ease, box-shadow 180ms ease, filter 160ms ease;
@@ -697,7 +697,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--bg-2) 22%, transparent);
   color: var(--text-2);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -723,7 +723,7 @@
 
 .currentWhen {
   color: var(--text-3);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
@@ -739,7 +739,7 @@
 .currentMeta {
   margin: 0;
   color: var(--text-3);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .currentFailure {
@@ -748,7 +748,7 @@
   border-inline-start: 2px solid var(--err);
   background: color-mix(in srgb, var(--bg-2) 16%, transparent);
   color: var(--text-2);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -769,7 +769,7 @@
 
 .runFacts dt {
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
 }
@@ -777,7 +777,7 @@
 .runFacts dd {
   margin: 3px 0 0;
   color: var(--text-1);
-  font-size: 11.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -795,7 +795,7 @@
   gap: 5px;
   margin-inline-start: auto;
   color: var(--kpl-gold);
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -930,7 +930,7 @@
 .evidenceState {
   margin: 0 0 5px;
   color: var(--kpl-gold);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-align: center;
@@ -952,7 +952,7 @@
   margin: 0;
   padding: 0 18px;
   color: var(--text-3);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   text-align: center;
 }
@@ -969,7 +969,7 @@
 
 .evidenceFacts dt {
   color: var(--text-3);
-  font-size: 7px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
@@ -977,7 +977,7 @@
 .evidenceFacts dd {
   margin: 2px 0 0;
   color: var(--text-1);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -987,7 +987,7 @@
   gap: 5px;
   margin: 7px 14px 0;
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -1004,7 +1004,7 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--bg-1) 36%, transparent);
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
 }
@@ -1043,7 +1043,7 @@
   justify-content: space-between;
   gap: 10px;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .compareTop span {
@@ -1054,7 +1054,7 @@
 
 .compareTop strong {
   color: var(--text-1);
-  font-size: 10.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1081,7 +1081,7 @@
 .compareList p {
   margin: 0;
   color: var(--text-3);
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
@@ -1140,7 +1140,7 @@
   display: block;
   overflow: hidden;
   color: var(--text-2);
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1155,7 +1155,7 @@
   margin: 1px 0 0;
   overflow: hidden;
   color: var(--text-3);
-  font-size: 8.5px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1168,7 +1168,7 @@
   border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
   border-radius: 999px;
   color: var(--text-2);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-overflow: ellipsis;
@@ -1214,13 +1214,13 @@
 .smallEmpty p {
   margin: 0 0 3px;
   color: var(--text-2);
-  font-size: 10.5px;
+  font-size: 12px;
 }
 
 .smallEmpty small {
   max-width: 260px;
   color: var(--text-3);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -1276,7 +1276,7 @@
 
 .passportBrand {
   color: var(--text-1);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -1285,7 +1285,7 @@
 .passportKind {
   margin-top: 2px;
   color: var(--text-2);
-  font-size: 5.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.13em;
 }
@@ -1294,7 +1294,7 @@
   margin-top: 6px;
   overflow: hidden;
   color: var(--text-1);
-  font-size: 8px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1303,7 +1303,7 @@
   margin-top: auto;
   padding-top: 5px;
   color: var(--text-3);
-  font-size: 5.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
 }
 
@@ -1318,7 +1318,7 @@
 .passportCopy p {
   margin: 0;
   color: var(--text-3);
-  font-size: 9.5px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -1332,14 +1332,14 @@
   align-items: center;
   gap: 4px;
   color: var(--text-3) !important;
-  font-size: 8.5px !important;
+  font-size: 12px !important;
 }
 
 .passportCopy .solidCta {
   min-height: 28px;
   padding: 6px 10px;
   margin-top: 2px;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 
 /* ---------------------------------------------------------------- states */
@@ -1373,7 +1373,7 @@
 .offline p {
   margin: 2px 0 0;
   color: var(--text-2);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -1390,7 +1390,7 @@
   padding-top: 11px;
   border-top: 1px solid color-mix(in srgb, var(--brand) 12%, transparent);
   color: var(--text-3);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.13em;
 }
@@ -1438,7 +1438,7 @@
   }
 
   .stageLabel {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -1521,7 +1521,7 @@
   }
 
   .identity p {
-    font-size: 10.5px;
+    font-size: 12px;
     line-height: 1.45;
   }
 
@@ -1547,7 +1547,7 @@
   }
 
   .bannerText p {
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .panelHead {
@@ -1575,7 +1575,7 @@
 
   .stageLabel {
     max-width: 100px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .workbench {
@@ -1632,7 +1632,7 @@
 
   .provenance {
     gap: 6px 12px;
-    font-size: 7px;
+    font-size: 12px;
   }
 }
 
@@ -1642,7 +1642,7 @@
   }
 
   .identity p {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .counter {
@@ -1654,7 +1654,7 @@
   }
 
   .counter span {
-    font-size: 7.5px;
+    font-size: 12px;
     letter-spacing: 0.1em;
   }
 

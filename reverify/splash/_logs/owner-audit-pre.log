@@ -1,0 +1,148 @@
+KNOuX colour audit ΓÇö K:\Knoux Projects\KNOuX Store\Base
+palette: 9 anchors + 98 ramp stops from owner files
+scanned: 1006 files ┬╖ 131 raw hex occurrences
+hex categories (raw literal occurrences): anchor=8 ramp=0 exception=17 brand-mark=41 off-palette=65
+retired var(--cyan) references: 60 ΓÇö src/components/awakening/knoux-awakening-dialogue.css (1), src/components/build/dev/dev-cinematic.css (2), src/components/build/dev/dev-workspace.css (3), src/components/build/dev/engineering-workspace.module.css (1), src/components/build/dev/runtime-hero.module.css (4), src/components/build/free-ai-universe/free-ai-universe.module.css (2), src/components/build/generator/preview-workspace.module.css (1), src/components/build/providers/provider-stage.module.css (11), src/components/command/studio/studio.module.css (3), src/components/growth/channel-workbench.module.css (1), src/components/identity/SentinelGuide.module.css (1), src/components/identity/SentinelSpotlight.module.css (3), src/components/market-agents/market-agents.module.css (4), src/components/proof-lab/dashboard/proof-lab.module.css (1), src/components/solutions/SolutionsMissionPath.module.css (1), src/components/wordpress/WordPressStudio.module.css (21)
+off-palette files:
+  src/data/product-anatomy-layout.ts ΓÇö 7├ù (#a18acb, #c2b5d8, #b8b5b4, #51455b, #e6e2da, #f1eee8, #9a9899)
+  src/lib/market-agents/registry.generated.ts ΓÇö 12├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_3d_artist_portfolio.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_admin_console.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_agency_website.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_analytics_dashboard.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_creative_studio_portfolio.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_crm_workspace.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_dev_portfolio.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_documentation_studio.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_ecommerce_starter.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_interactive_hero.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_product_launch.json ΓÇö 1├ù (#9c6bff)
+  src/lib/market-agents/registry/templates/tpl_saas_launch.json ΓÇö 1├ù (#9c6bff)
+  src/lib/systemsField.ts ΓÇö 13├ù (#3a3a41, #2c2b32, #5b5a64, #6d6a78, #4c4b55, #514f5a, #5c5b66, #4f4e59, #4a4952, #5a5866, #bea8e0, #e2e0e7, #33333a)
+  src/lib/universePalette.ts ΓÇö 6├ù (#9685bc, #f4f0ff, #1c1a24)
+  src/lib/web/starter.ts ΓÇö 15├ù (#ffffff, #d5c2f4, #9c6bff, #000000, #0c0916, #f5f1ff, #cfc5e3, #b088ff, #241436, #120d20, #b9a9d0)
+token values:
+  --knoux-1 = #080611
+  --knoux-2 = #0d0a1b
+  --knoux-3 = #100c23
+  --knoux-4 = #201438
+  --knoux-5 = #190e2c
+  --knoux-6 = #281b49
+  --knoux-7 = #8a5cf3
+  --knoux-8 = #ceb3fa
+  --knoux-9 = #e5a63b
+  --bg-0 = #080611
+  --bg-1 = #0d0a1b
+  --bg-2 = #201438
+  --brand = #8a5cf3
+  --gold = #e5a63b
+  --surface-0 = MISSING
+  --surface-1 = MISSING
+  --surface-2 = #201438
+  --surface-3 = #100c23
+  --surface-4 = MISSING
+  --surface-5 = MISSING
+  --text-1 = #f4f0ff
+  --text-2 = #ceb3fa
+  --text-3 = #9685bc
+  --text-4 = MISSING
+  --text = #f4f0ff
+  --text-dim = #ceb3fa
+  --muted = #ceb3fa
+  --dim = #9685bc
+  --violet-soft = #ceb3fa
+  --violet = #ceb3fa
+  --violet-dim = #9685bc
+  --ok = #34d399
+  --warn = #e5a63b
+  --cyan = #22d3ee
+  --err = #f87171
+  --signal-red = #f87171
+  --error-main = #f87171
+
+FAIL ΓÇö 85 violation(s):
+  src/data/product-anatomy-layout.ts:305: off-palette #a18acb
+  src/data/product-anatomy-layout.ts:311: off-palette #c2b5d8
+  src/data/product-anatomy-layout.ts:317: off-palette #b8b5b4
+  src/data/product-anatomy-layout.ts:323: off-palette #51455b
+  src/data/product-anatomy-layout.ts:329: off-palette #e6e2da
+  src/data/product-anatomy-layout.ts:335: off-palette #f1eee8
+  src/data/product-anatomy-layout.ts:341: off-palette #9a9899
+  src/lib/market-agents/registry/templates/tpl_3d_artist_portfolio.json:45: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_admin_console.json:50: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_agency_website.json:47: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_analytics_dashboard.json:48: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_creative_studio_portfolio.json:44: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_crm_workspace.json:49: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_dev_portfolio.json:41: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_documentation_studio.json:49: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_ecommerce_starter.json:52: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_interactive_hero.json:36: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_product_launch.json:48: off-palette #9c6bff
+  src/lib/market-agents/registry/templates/tpl_saas_launch.json:47: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:5: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:6: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:7: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:8: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:10: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:11: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:12: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:13: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:14: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:16: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:19: off-palette #9c6bff
+  src/lib/market-agents/registry.generated.ts:22: off-palette #9c6bff
+  src/lib/systemsField.ts:53: off-palette #3a3a41
+  src/lib/systemsField.ts:55: off-palette #2c2b32
+  src/lib/systemsField.ts:59: off-palette #5b5a64
+  src/lib/systemsField.ts:119: off-palette #6d6a78
+  src/lib/systemsField.ts:157: off-palette #4c4b55
+  src/lib/systemsField.ts:278: off-palette #514f5a
+  src/lib/systemsField.ts:297: off-palette #5c5b66
+  src/lib/systemsField.ts:357: off-palette #4f4e59
+  src/lib/systemsField.ts:368: off-palette #4a4952
+  src/lib/systemsField.ts:438: off-palette #5a5866
+  src/lib/systemsField.ts:531: off-palette #bea8e0
+  src/lib/systemsField.ts:531: off-palette #e2e0e7
+  src/lib/systemsField.ts:543: off-palette #33333a
+  src/lib/universePalette.ts:20: off-palette #f4f0ff
+  src/lib/universePalette.ts:21: off-palette #f4f0ff
+  src/lib/universePalette.ts:25: off-palette #9685bc
+  src/lib/universePalette.ts:27: off-palette #1c1a24
+  src/lib/universePalette.ts:28: off-palette #9685bc
+  src/lib/universePalette.ts:31: off-palette #9685bc
+  src/lib/web/starter.ts:8: off-palette #9c6bff
+  src/lib/web/starter.ts:22: off-palette #000000
+  src/lib/web/starter.ts:22: off-palette #ffffff
+  src/lib/web/starter.ts:24: off-palette #0c0916
+  src/lib/web/starter.ts:24: off-palette #f5f1ff
+  src/lib/web/starter.ts:24: off-palette #ffffff20
+  src/lib/web/starter.ts:24: off-palette #d5c2f4
+  src/lib/web/starter.ts:24: off-palette #cfc5e3
+  src/lib/web/starter.ts:24: off-palette #b088ff45
+  src/lib/web/starter.ts:24: off-palette #241436
+  src/lib/web/starter.ts:24: off-palette #120d20
+  src/lib/web/starter.ts:24: off-palette #d5c2f4
+  src/lib/web/starter.ts:24: off-palette #ffffff20
+  src/lib/web/starter.ts:24: off-palette #ffffff20
+  src/lib/web/starter.ts:24: off-palette #b9a9d0
+  token --bg-2: got #201438, expected #100c23 (owner palette anchor)
+  token --surface-0: got MISSING, expected #080611 (owner palette anchor)
+  token --surface-1: got MISSING, expected #0d0a1b (owner palette anchor)
+  token --surface-2: got #201438, expected #100c23 (owner palette anchor)
+  token --surface-3: got #100c23, expected #190e2c (owner palette anchor)
+  token --surface-4: got MISSING, expected #201438 (owner palette anchor)
+  token --surface-5: got MISSING, expected #281b49 (owner palette anchor)
+  token --text-1: got #f4f0ff, expected #f5f4f7 (owner palette anchor)
+  token --text-2: got #ceb3fa, expected #d6d5dd (owner palette anchor)
+  token --text-3: got #9685bc, expected #b6b4c2 (owner palette anchor)
+  token --text-4: got MISSING, expected #908da1 (owner palette anchor)
+  token --text: got #f4f0ff, expected #f5f4f7 (owner palette anchor)
+  token --text-dim: got #ceb3fa, expected #d6d5dd (owner palette anchor)
+  token --muted: got #ceb3fa, expected #d6d5dd (owner palette anchor)
+  token --dim: got #9685bc, expected #b6b4c2 (owner palette anchor)
+  token --violet-dim: got #9685bc, expected #c3b5fc (owner palette anchor)
+  token --ok: got #34d399, expected #ceb3fa (owner palette anchor)
+  token --cyan: still declared (#22d3ee) ΓÇö retire the fourth pigment and delete its definition
+  retired var(--cyan) still referenced 60├ù in: src/components/awakening/knoux-awakening-dialogue.css (1), src/components/build/dev/dev-cinematic.css (2), src/components/build/dev/dev-workspace.css (3), src/components/build/dev/engineering-workspace.module.css (1), src/components/build/dev/runtime-hero.module.css (4), src/components/build/free-ai-universe/free-ai-universe.module.css (2), src/components/build/generator/preview-workspace.module.css (1), src/components/build/providers/provider-stage.module.css (11), src/components/command/studio/studio.module.css (3), src/components/growth/channel-workbench.module.css (1), src/components/identity/SentinelGuide.module.css (1), src/components/identity/SentinelSpotlight.module.css (3), src/components/market-agents/market-agents.module.css (4), src/components/proof-lab/dashboard/proof-lab.module.css (1), src/components/solutions/SolutionsMissionPath.module.css (1), src/components/wordpress/WordPressStudio.module.css (21)
+  surface ramp not monotonic: --surface-1 (#100c23) is not lighter than --surface-0 (#201438)

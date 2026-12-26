@@ -52,10 +52,6 @@ for (const [width, height] of viewports) {
       "data-build-constellation",
       "",
     );
-    // The workspace content mounts through a client-only dynamic chunk; its
-    // presence proves the SSR shell is hydrated, so the MENU toggle below is
-    // live (a click that lands before hydration is simply lost).
-    await expect(page.locator("#build-workspace")).toBeVisible();
 
     // R3 Hub sidebar: open it on mobile/tablet
     if (width <= 1024)
@@ -63,30 +59,22 @@ for (const [width, height] of viewports) {
         .getByRole("button", { name: "Open workspace navigation" })
         .click();
     await expect(page.locator(".r3-sidebar")).toBeVisible();
-    // The click only dispatches a React update: the compact rail is already
-    // visible, so wait for the OPEN drawer before measuring. The closed rail
-    // is deliberately 36px icons (visual-r3.css), and measuring it would
-    // report a target size the design never claimed.
-    if (width <= 1024)
-      await expect(
-        page.getByRole("dialog", { name: "Workspace navigation" }),
-      ).toBeVisible();
 
-    const links = page.locator(".r3-nav-link[href]");
+    const links = page.locator(".r3-sidebar__nav .r3-nav-link[href]");
     await expect(links).toHaveCount(17);
-    // The drawer state is committed by React after the click; the closed rail
-    // is deliberately 36px icons (visual-r3.css) and the open drawer is the
-    // 44px block. Poll for the settled size instead of racing the commit - the
-    // contract stays exactly 44px, never less.
-    await expect
-      .poll(async () =>
-        Math.min(
-          ...(await links.evaluateAll((elements) =>
-            elements.map((element) => element.getBoundingClientRect().height),
-          )),
-        ),
-      )
-      .toBeGreaterThanOrEqual(44);
+    // R3 contract: every rendered destination row is a real row, never inline
+    // text. The drawer (the only navigation surface at ≤1024) guarantees 44px
+    // touch targets; the desktop rail uses the compact 32px density so all
+    // destinations fit one viewport without a scrollbar. Links inside the
+    // closed "More destinations" disclosure have no box until it is opened.
+    const minimum = width <= 1024 ? 44 : 32;
+    const heights = await links.evaluateAll((elements) =>
+      elements
+        .map((element) => element.getBoundingClientRect().height)
+        .filter((height) => height > 0),
+    );
+    expect(heights.length).toBeGreaterThanOrEqual(9);
+    for (const value of heights) expect(value).toBeGreaterThanOrEqual(minimum);
 
     // The code badge and the label share the block; the active item still owns
     // the aria-current contract the rest of the suite navigates by.
@@ -126,21 +114,26 @@ test("providers keeps the same block geometry at 1366x768", async ({
     "Explicit viewport is supplied here.",
   );
   await page.setViewportSize({ width: 1366, height: 768 });
-  // /build/providers uses legacy shell with .dev-sidebar
+  // Every /build destination renders inside the shared R3 shell now: there is
+  // no legacy .dev-sidebar left to drift from the hub's navigation.
   await page.goto("/build/providers");
-  await expect(page.locator(".dev-sidebar")).toBeVisible();
+  await expect(page.locator(".dev-sidebar")).toHaveCount(0);
+  await expect(page.locator(".r3-sidebar")).toBeVisible();
 
   // The provider surface carries its own density overrides; the numbered
-  // destinations must still be full-size blocks there, not shrunk chrome.
-  const links = page.locator(".dev-nav-link[href]");
+  // destinations must still be real rows there, not shrunk chrome.
+  const links = page.locator(".r3-sidebar__nav .r3-nav-link[href]");
   await expect(links).toHaveCount(17);
   const heights = await links.evaluateAll((elements) =>
-    elements.map((element) => element.getBoundingClientRect().height),
+    elements
+      .map((element) => element.getBoundingClientRect().height)
+      .filter((height) => height > 0),
   );
-  for (const value of heights) expect(value).toBeGreaterThanOrEqual(44);
+  expect(heights.length).toBeGreaterThanOrEqual(9);
+  for (const value of heights) expect(value).toBeGreaterThanOrEqual(32);
   expect(
     await page
-      .locator(".dev-sidebar nav")
+      .locator(".r3-sidebar__nav")
       .evaluate((element) => element.scrollWidth - element.clientWidth),
   ).toBeLessThanOrEqual(1);
 });
@@ -154,7 +147,8 @@ test("client navigation runs the KNOUX platform transition once", async ({
   );
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 900 });
-  // Platform transition (BuildRouteTransition) only exists on legacy shell routes
+  // The platform transition (BuildRouteTransition) is mounted by the shared
+  // R3 shell on every /build destination.
   await page.goto("/build/engineering");
 
   const overlay = page.locator("[data-route-transition]");
@@ -163,12 +157,12 @@ test("client navigation runs the KNOUX platform transition once", async ({
   await expect(overlay).toHaveCSS("pointer-events", "none");
   await expect(overlay).not.toHaveClass(/is-active/);
 
-  await page.locator('.dev-nav-link[href="/build/apps"]').click();
+  await page.locator('.r3-nav-link[href="/build/apps"]').click();
   await expect(page).toHaveURL(/\/build\/apps$/);
   await expect(overlay).toHaveAttribute("data-route-count", "1");
   await expect(overlay).not.toHaveClass(/is-active/, { timeout: 5000 });
   await expect(
-    page.locator('.dev-nav-link[href="/build/apps"]'),
+    page.locator('.r3-nav-link[href="/build/apps"]'),
   ).toHaveAttribute("aria-current", "page");
 
   // The overlay never becomes a tab stop or a screen-reader surface.
@@ -184,7 +178,7 @@ test("reduced motion never mounts the platform transition", async ({
   await page.goto("/build/engineering");
 
   const overlay = page.locator("[data-route-transition]");
-  await page.locator('.dev-nav-link[href="/build/services"]').click();
+  await page.locator('.r3-nav-link[href="/build/services"]').click();
   await expect(page).toHaveURL(/\/build\/services$/);
   await expect(overlay).toHaveAttribute("data-route-count", "0");
   await expect(overlay).not.toHaveClass(/is-active/);

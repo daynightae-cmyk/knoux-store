@@ -1,0 +1,168 @@
+/* MetaAdsScene — the turning phone and the audience architecture (v2 §Growth).
+   One 600ms turn per selection; the circles never animate on their own.
+   Logical properties only; colors from canonical tokens. */
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: stretch;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 26%, var(--bg-2));
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 90% 70% at 76% 0%, color-mix(in srgb, var(--violet-soft) 10%, transparent), transparent 60%),
+    color-mix(in srgb, var(--bg-1) 72%, transparent);
+}
+.scene[data-bare] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── Stage: overlapping audience circles behind the phone ───────────────── */
+.stageWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(380px, 48vh, 500px);
+  overflow: clip;
+  border-radius: 16px;
+  background: radial-gradient(ellipse 70% 60% at 50% 30%, color-mix(in srgb, var(--violet-soft) 9%, transparent), transparent 70%);
+}
+.audience { position: absolute; inset: 0; }
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 46%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 8%, transparent);
+}
+.circle[data-tone='one'] { inline-size: 54%; aspect-ratio: 1; inset-inline-start: 4%; inset-block-start: 12%; }
+.circle[data-tone='two'] { inline-size: 44%; aspect-ratio: 1; inset-inline-end: 6%; inset-block-start: 34%; border-style: dashed; }
+.circle[data-tone='three'] { inline-size: 30%; aspect-ratio: 1; inset-inline-start: 26%; inset-block-end: 6%; border-color: color-mix(in srgb, var(--violet-soft) 68%, transparent); background: color-mix(in srgb, var(--violet-soft) 14%, transparent); }
+
+/* ── The phone ──────────────────────────────────────────────────────────── */
+.phone {
+  position: relative;
+  z-index: 2;
+  perspective: 900px;
+}
+@keyframes metaads-turn {
+  from { transform: rotateY(-16deg) translateZ(14px); }
+  to { transform: rotateY(0) translateZ(0); }
+}
+.phoneBody {
+  inline-size: clamp(150px, 16vw, 196px);
+  aspect-ratio: 9 / 18;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 52%, transparent);
+  border-radius: 22px;
+  background:
+    linear-gradient(165deg, color-mix(in srgb, var(--bg-1) 92%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--bg-0) 88%, transparent),
+    0 30px 54px color-mix(in srgb, var(--bg-0) 76%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 14%, transparent);
+  display: grid;
+  padding: 13px;
+  animation: metaads-turn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.phoneBody[data-ratio='45'] { aspect-ratio: 9 / 15; align-self: center; }
+.phoneNotch {
+  position: absolute;
+  inset-block-start: 7px;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: 30%;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-1) 22%, transparent);
+}
+.frame {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  justify-items: center;
+  padding: 12px;
+  border: 1px dashed color-mix(in srgb, var(--violet-soft) 40%, transparent);
+  border-radius: 12px;
+  text-align: center;
+}
+.frame[data-placement='feed'] { border-style: solid; }
+.framePlacement { font: 11px/1 var(--mono); letter-spacing: 0.2em; color: var(--violet-soft); text-transform: uppercase; }
+.frameRatio { font: 13px/1 var(--mono); color: var(--text-1); }
+.frameDevice { font-size: 11.5px; color: var(--text-2); }
+.frameEmpty { font-size: 11.5px; line-height: 1.5; color: var(--text-3); max-inline-size: 24ch; }
+
+/* ── Readout ────────────────────────────────────────────────────────────── */
+.readout { display: grid; gap: 14px; align-content: center; min-width: 0; }
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-1);
+}
+.dot { flex: none; margin-block-start: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--signal-green); box-shadow: 0 0 9px var(--signal-green); }
+.controls { display: flex; flex-wrap: wrap; gap: 7px; }
+.placementBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--bg-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-1) 72%, transparent);
+  color: var(--text-2);
+  font: 11.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.45s, background 0.45s;
+}
+.btnRatio { color: var(--text-3); font-size: 10px; }
+.placementBtn:hover { border-color: color-mix(in srgb, var(--violet-soft) 55%, transparent); color: var(--text-1); }
+.placementBtn[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--violet-soft) 70%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 14%, var(--bg-1));
+  color: var(--text-1);
+}
+.placementBtn:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+.circlesList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.circlesList li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.circlesList li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 60%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 12%, transparent);
+}
+.note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-3); }
+
+/* ── Reduced motion / narrow: placements as a plain list, no turn ───────── */
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .scene { grid-template-columns: 1fr; }
+  .stageWrap { min-height: 0; padding: 18px; }
+  .phoneBody { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phoneBody, .circle { animation: none !important; transition: none !important; }
+}

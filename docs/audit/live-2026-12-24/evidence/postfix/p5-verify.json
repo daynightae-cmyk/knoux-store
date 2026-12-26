@@ -1,0 +1,1186 @@
+{
+ "startedAt": "2026-12-24T20:24:21.537Z",
+ "base": "http://127.0.0.1:3457",
+ "mode": "p5-verify",
+ "rows": [
+  {
+   "route": "/build/ai/usage",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 10618,
+   "finalUrl": "/build/ai/usage",
+   "metrics": {
+    "url": "/build/ai/usage",
+    "title": "KNOuX — Engineering Digital Systems",
+    "h1": [
+     "نظام KNOuX للبناء",
+     "AI Command Center"
+    ],
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "text": "4",
+     "el": "small \"4\""
+    },
+    "tinyTop": [
+     {
+      "fs": 11,
+      "text": "4",
+      "el": "small \"4\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "3",
+      "el": "small \"3\""
+     }
+    ],
+    "tapSmall": 43,
+    "tapTop": [
+     {
+      "w": 27,
+      "h": 20,
+      "el": "button \"الأوامر\""
+     },
+     {
+      "w": 34,
+      "h": 20,
+      "el": "button \"Sound\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"⌕\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"♢\""
+     },
+     {
+      "w": 47,
+      "h": 20,
+      "el": "button \"الوصول ↺\""
+     },
+     {
+      "w": 49,
+      "h": 20,
+      "el": "button \"النشاط · 0\""
+     },
+     {
+      "w": 54,
+      "h": 32,
+      "el": "summary \"تفاصيل\""
+     },
+     {
+      "w": 68,
+      "h": 29,
+      "el": "button.djhP_a_dockButton \"التفاصيل\""
+     },
+     {
+      "w": 78,
+      "h": 30,
+      "el": "a.dev-tab.dev-tab--active \"▣ Usage\""
+     },
+     {
+      "w": 79,
+      "h": 30,
+      "el": "a.dev-tab \"⊗ Arena\""
+     },
+     {
+      "w": 81,
+      "h": 30,
+      "el": "a.dev-tab \"⇄ Router\""
+     },
+     {
+      "w": 84,
+      "h": 30,
+      "el": "a.dev-tab \"◇ Models\""
+     },
+     {
+      "w": 85,
+      "h": 30,
+      "el": "a.dev-tab \"⚙ Control\""
+     },
+     {
+      "w": 91,
+      "h": 30,
+      "el": "a.dev-tab \"◈ Senshial\""
+     },
+     {
+      "w": 97,
+      "h": 30,
+      "el": "a.dev-tab \"✣ Providers\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الوثائق ▤\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الشعار ◈\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOUX ONE\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Forge\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Repair\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX SmartOrganizer\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"▣ مساحة العمل 4\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"⌘ التشغيل 5\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"✣ كون الذكاء 5\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"⚙ المنصة 3\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"01 ▣ البداية\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"02 ◈ الهندسة\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"03 ⌁ البايبلاين\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"04 ⬡ التطبيقات\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"05⌘الخدمات\""
+     }
+    ],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 0,
+    "canvases": 8
+   },
+   "axe": {
+    "violations": 0,
+    "list": []
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p5-verify-shots\\desktop_build_ai_usage.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  },
+  {
+   "route": "/build/engineering",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 7028,
+   "finalUrl": "/build/engineering",
+   "metrics": {
+    "url": "/build/engineering",
+    "title": "KNOuX — Engineering Digital Systems",
+    "h1": [
+     "الهندسة"
+    ],
+    "tiny": 31,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "text": "4",
+     "el": "small \"4\""
+    },
+    "tinyTop": [
+     {
+      "fs": 11,
+      "text": "4",
+      "el": "small \"4\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "3",
+      "el": "small \"3\""
+     },
+     {
+      "fs": 11,
+      "text": "PLAN",
+      "el": "strong \"PLAN\""
+     },
+     {
+      "fs": 11,
+      "text": "Analyze & Plan",
+      "el": "small \"Analyze & Plan\""
+     },
+     {
+      "fs": 11,
+      "text": "CODE",
+      "el": "strong \"CODE\""
+     },
+     {
+      "fs": 11,
+      "text": "Implement Features",
+      "el": "small \"Implement Features\""
+     },
+     {
+      "fs": 11,
+      "text": "TEST",
+      "el": "strong \"TEST\""
+     },
+     {
+      "fs": 11,
+      "text": "Run Tests",
+      "el": "small \"Run Tests\""
+     },
+     {
+      "fs": 11,
+      "text": "BUILD",
+      "el": "strong \"BUILD\""
+     },
+     {
+      "fs": 11,
+      "text": "Create Package",
+      "el": "small \"Create Package\""
+     },
+     {
+      "fs": 11,
+      "text": "DEPLOY",
+      "el": "strong \"DEPLOY\""
+     },
+     {
+      "fs": 11,
+      "text": "Release to Users",
+      "el": "small \"Release to Users\""
+     },
+     {
+      "fs": 11,
+      "text": "no runtime measured · preview unavailabl",
+      "el": "span.OlaD0q_addressText \"no runtime measured · preview unavailable\""
+     },
+     {
+      "fs": 11,
+      "text": "Offline",
+      "el": "span.OlaD0q_liveBadge \"Offline\""
+     },
+     {
+      "fs": 11,
+      "text": "Environment",
+      "el": "span.OlaD0q_factLabel \"Environment\""
+     },
+     {
+      "fs": 11,
+      "text": "Project",
+      "el": "span.OlaD0q_factLabel \"Project\""
+     },
+     {
+      "fs": 11,
+      "text": "Branch",
+      "el": "span.OlaD0q_factLabel \"Branch\""
+     },
+     {
+      "fs": 11,
+      "text": "Last Build",
+      "el": "span.OlaD0q_factLabel \"Last Build\""
+     },
+     {
+      "fs": 11,
+      "text": "Status",
+      "el": "span.OlaD0q_factLabel \"Status\""
+     },
+     {
+      "fs": 11,
+      "text": "Typecheck",
+      "el": "strong \"Typecheck\""
+     },
+     {
+      "fs": 11,
+      "text": "Waiting…",
+      "el": "small \"Waiting…\""
+     },
+     {
+      "fs": 11,
+      "text": "Lint",
+      "el": "strong \"Lint\""
+     },
+     {
+      "fs": 11,
+      "text": "Waiting…",
+      "el": "small \"Waiting…\""
+     }
+    ],
+    "tapSmall": 55,
+    "tapTop": [
+     {
+      "w": 27,
+      "h": 20,
+      "el": "button \"الأوامر\""
+     },
+     {
+      "w": 26,
+      "h": 26,
+      "el": "button \"⟳\""
+     },
+     {
+      "w": 26,
+      "h": 26,
+      "el": "button \"⛶\""
+     },
+     {
+      "w": 34,
+      "h": 20,
+      "el": "button \"Sound\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"⌕\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"♢\""
+     },
+     {
+      "w": 47,
+      "h": 20,
+      "el": "button \"الوصول ↺\""
+     },
+     {
+      "w": 49,
+      "h": 20,
+      "el": "button \"النشاط · 0\""
+     },
+     {
+      "w": 54,
+      "h": 32,
+      "el": "summary \"تفاصيل\""
+     },
+     {
+      "w": 68,
+      "h": 29,
+      "el": "button.djhP_a_dockButton \"التفاصيل\""
+     },
+     {
+      "w": 53,
+      "h": 38,
+      "el": "button \"Logs\""
+     },
+     {
+      "w": 59,
+      "h": 38,
+      "el": "button \"Areas\""
+     },
+     {
+      "w": 61,
+      "h": 38,
+      "el": "button \"Editor\""
+     },
+     {
+      "w": 66,
+      "h": 38,
+      "el": "button \"Output\""
+     },
+     {
+      "w": 71,
+      "h": 38,
+      "el": "button \"Context\""
+     },
+     {
+      "w": 103,
+      "h": 28,
+      "el": "a.OlaD0q_viewDetails \"View Details →\""
+     },
+     {
+      "w": 77,
+      "h": 38,
+      "el": "button \"Terminal\""
+     },
+     {
+      "w": 91,
+      "h": 38,
+      "el": "button \"Generation\""
+     },
+     {
+      "w": 92,
+      "h": 38,
+      "el": "button \"Preview\""
+     },
+     {
+      "w": 92,
+      "h": 38,
+      "el": "button \"Re-measure\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الوثائق ▤\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الشعار ◈\""
+     },
+     {
+      "w": 99,
+      "h": 38,
+      "el": "button \"Run Tests\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOUX ONE\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Forge\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Repair\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX SmartOrganizer\""
+     },
+     {
+      "w": 119,
+      "h": 38,
+      "el": "button \"Live Preview\""
+     },
+     {
+      "w": 123,
+      "h": 38,
+      "el": "button.OlaD0q_refresh \"Refresh host facts\""
+     },
+     {
+      "w": 126,
+      "h": 38,
+      "el": "button.OlaD0q_run \"Generate Plan\""
+     }
+    ],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 0,
+    "canvases": 9
+   },
+   "axe": {
+    "violations": 0,
+    "list": []
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p5-verify-shots\\desktop_build_engineering.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  },
+  {
+   "route": "/build",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 7294,
+   "finalUrl": "/build",
+   "metrics": {
+    "url": "/build",
+    "title": "Welcome to KNOUX STORE — KNOuX",
+    "h1": [
+     "مركز المشاريع",
+     "مركز المشاريع"
+    ],
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "text": "4",
+     "el": "small \"4\""
+    },
+    "tinyTop": [
+     {
+      "fs": 11,
+      "text": "4",
+      "el": "small \"4\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "3",
+      "el": "small \"3\""
+     }
+    ],
+    "tapSmall": 51,
+    "tapTop": [
+     {
+      "w": 27,
+      "h": 20,
+      "el": "button \"الأوامر\""
+     },
+     {
+      "w": 34,
+      "h": 20,
+      "el": "button \"Sound\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"⌕\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"♢\""
+     },
+     {
+      "w": 47,
+      "h": 20,
+      "el": "button \"الوصول ↺\""
+     },
+     {
+      "w": 49,
+      "h": 20,
+      "el": "button \"النشاط · 0\""
+     },
+     {
+      "w": 62,
+      "h": 16,
+      "el": "a.DXsGuq_moreLink \"عرض الكل ←\""
+     },
+     {
+      "w": 62,
+      "h": 16,
+      "el": "a.DXsGuq_moreLink \"عرض الكل ←\""
+     },
+     {
+      "w": 62,
+      "h": 16,
+      "el": "a.DXsGuq_moreLink \"عرض الكل ←\""
+     },
+     {
+      "w": 71,
+      "h": 16,
+      "el": "a.DXsGuq_moreLink \"كل الإجراءات ←\""
+     },
+     {
+      "w": 40,
+      "h": 31,
+      "el": "button.r3-views__tab.is-active \"بناء\""
+     },
+     {
+      "w": 47,
+      "h": 31,
+      "el": "button.r3-views__tab \"شفرة\""
+     },
+     {
+      "w": 52,
+      "h": 31,
+      "el": "button.r3-views__tab \"معاينة\""
+     },
+     {
+      "w": 54,
+      "h": 32,
+      "el": "summary \"تفاصيل\""
+     },
+     {
+      "w": 57,
+      "h": 31,
+      "el": "button.r3-views__tab \"السجل\""
+     },
+     {
+      "w": 61,
+      "h": 30,
+      "el": "button \"الكل (0)\""
+     },
+     {
+      "w": 68,
+      "h": 29,
+      "el": "button.djhP_a_dockButton \"التفاصيل\""
+     },
+     {
+      "w": 68,
+      "h": 30,
+      "el": "button \"الحالي (0)\""
+     },
+     {
+      "w": 142,
+      "h": 16,
+      "el": "a \"SIGN IN TO INSPECT ↗\""
+     },
+     {
+      "w": 76,
+      "h": 30,
+      "el": "button \"الجلسة (0)\""
+     },
+     {
+      "w": 91,
+      "h": 30,
+      "el": "button \"أنشئ أو استورد\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الوثائق ▤\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الشعار ◈\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOUX ONE\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Forge\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Repair\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX SmartOrganizer\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"▣ مساحة العمل 4\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"⌘ التشغيل 5\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"✣ كون الذكاء 5\""
+     }
+    ],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 4,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 4,
+    "canvases": 8
+   },
+   "axe": {
+    "violations": 0,
+    "list": []
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p5-verify-shots\\desktop_build.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  },
+  {
+   "route": "/build/hub",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4310,
+   "finalUrl": "/build/hub",
+   "metrics": {
+    "url": "/build/hub",
+    "title": "غرفة القيادة — KNOuX",
+    "h1": [
+     "نظام KNOuX للبناء"
+    ],
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "text": "4",
+     "el": "small \"4\""
+    },
+    "tinyTop": [
+     {
+      "fs": 11,
+      "text": "4",
+      "el": "small \"4\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "3",
+      "el": "small \"3\""
+     }
+    ],
+    "tapSmall": 56,
+    "tapTop": [
+     {
+      "w": 27,
+      "h": 20,
+      "el": "button \"الأوامر\""
+     },
+     {
+      "w": 34,
+      "h": 20,
+      "el": "button \"Sound\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"⌕\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"♢\""
+     },
+     {
+      "w": 47,
+      "h": 20,
+      "el": "button \"الوصول ↺\""
+     },
+     {
+      "w": 49,
+      "h": 20,
+      "el": "button \"النشاط · 0\""
+     },
+     {
+      "w": 68,
+      "h": 17,
+      "el": "a.PuisRW_pcardLink \"افتح الوكلاء ↗\""
+     },
+     {
+      "w": 69,
+      "h": 17,
+      "el": "a.PuisRW_pcardLink \"افتح السوق ↗\""
+     },
+     {
+      "w": 44,
+      "h": 28,
+      "el": "button.PuisRW_pagerBtn \"التالي\""
+     },
+     {
+      "w": 80,
+      "h": 17,
+      "el": "a.PuisRW_pcardLink \"افتح المزوّدين ↗\""
+     },
+     {
+      "w": 85,
+      "h": 17,
+      "el": "a.PuisRW_pcardLink \"افتح التطبيقات ↗\""
+     },
+     {
+      "w": 54,
+      "h": 28,
+      "el": "button.PuisRW_pagerBtn \"السابق\""
+     },
+     {
+      "w": 54,
+      "h": 32,
+      "el": "summary \"تفاصيل\""
+     },
+     {
+      "w": 102,
+      "h": 17,
+      "el": "a.PuisRW_tileLink \"افتح مساحة العمل ↗\""
+     },
+     {
+      "w": 68,
+      "h": 29,
+      "el": "button.djhP_a_dockButton \"التفاصيل\""
+     },
+     {
+      "w": 88,
+      "h": 26,
+      "el": "button.PuisRW_pcardBtn \"إعادة المحاولة\""
+     },
+     {
+      "w": 154,
+      "h": 17,
+      "el": "a.PuisRW_tileLink \"افتح الإعدادات لربط runtime ↗\""
+     },
+     {
+      "w": 90,
+      "h": 37,
+      "el": "a.PuisRW_tcardHit \"KNOUX Admin Console\""
+     },
+     {
+      "w": 95,
+      "h": 37,
+      "el": "a.PuisRW_tcardHit \"KNOUX Agency Website\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الوثائق ▤\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الشعار ◈\""
+     },
+     {
+      "w": 102,
+      "h": 37,
+      "el": "a.PuisRW_tcardHit \"KNOUX Creative Studio Portfolio\""
+     },
+     {
+      "w": 105,
+      "h": 37,
+      "el": "a.PuisRW_tcardHit \"KNOUX 3D Artist Portfolio\""
+     },
+     {
+      "w": 108,
+      "h": 37,
+      "el": "a.PuisRW_tcardHit \"KNOUX Analytics Dashboard\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOUX ONE\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Forge\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Repair\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX SmartOrganizer\""
+     },
+     {
+      "w": 111,
+      "h": 37,
+      "el": "a.PuisRW_tcardHit \"KNOUX Character Showcase\""
+     },
+     {
+      "w": 135,
+      "h": 33,
+      "el": "a.PuisRW_ctaGhost \"تصفّح السوق ↗\""
+     }
+    ],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 7,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 1,
+    "canvases": 8
+   },
+   "axe": {
+    "violations": 0,
+    "list": []
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p5-verify-shots\\desktop_build_hub.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  },
+  {
+   "route": "/build/ai/arena",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5128,
+   "finalUrl": "/build/ai/arena",
+   "metrics": {
+    "url": "/build/ai/arena",
+    "title": "KNOuX — Engineering Digital Systems",
+    "h1": [
+     "نظام KNOuX للبناء",
+     "AI Command Center"
+    ],
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "text": "4",
+     "el": "small \"4\""
+    },
+    "tinyTop": [
+     {
+      "fs": 11,
+      "text": "4",
+      "el": "small \"4\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "5",
+      "el": "small \"5\""
+     },
+     {
+      "fs": 11,
+      "text": "3",
+      "el": "small \"3\""
+     }
+    ],
+    "tapSmall": 45,
+    "tapTop": [
+     {
+      "w": 27,
+      "h": 20,
+      "el": "button \"الأوامر\""
+     },
+     {
+      "w": 34,
+      "h": 20,
+      "el": "button \"Sound\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"⌕\""
+     },
+     {
+      "w": 30,
+      "h": 30,
+      "el": "button.r3-icon \"♢\""
+     },
+     {
+      "w": 47,
+      "h": 20,
+      "el": "button \"الوصول ↺\""
+     },
+     {
+      "w": 49,
+      "h": 20,
+      "el": "button \"النشاط · 0\""
+     },
+     {
+      "w": 54,
+      "h": 32,
+      "el": "summary \"تفاصيل\""
+     },
+     {
+      "w": 68,
+      "h": 29,
+      "el": "button.djhP_a_dockButton \"التفاصيل\""
+     },
+     {
+      "w": 78,
+      "h": 30,
+      "el": "a.dev-tab \"▣ Usage\""
+     },
+     {
+      "w": 79,
+      "h": 30,
+      "el": "a.dev-tab.dev-tab--active \"⊗ Arena\""
+     },
+     {
+      "w": 81,
+      "h": 30,
+      "el": "a.dev-tab \"⇄ Router\""
+     },
+     {
+      "w": 84,
+      "h": 30,
+      "el": "a.dev-tab \"◇ Models\""
+     },
+     {
+      "w": 85,
+      "h": 30,
+      "el": "a.dev-tab \"⚙ Control\""
+     },
+     {
+      "w": 91,
+      "h": 30,
+      "el": "a.dev-tab \"◈ Senshial\""
+     },
+     {
+      "w": 97,
+      "h": 30,
+      "el": "a.dev-tab \"✣ Providers\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الوثائق ▤\""
+     },
+     {
+      "w": 109,
+      "h": 34,
+      "el": "button \"الشعار ◈\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOUX ONE\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Forge\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX Repair\""
+     },
+     {
+      "w": 223,
+      "h": 18,
+      "el": "a \"KNOuX SmartOrganizer\""
+     },
+     {
+      "w": 107,
+      "h": 38,
+      "el": "button.bo-action.bo-action--primary \"RUN ARENA\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"▣ مساحة العمل 4\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"⌘ التشغيل 5\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"✣ كون الذكاء 5\""
+     },
+     {
+      "w": 223,
+      "h": 30,
+      "el": "summary \"⚙ المنصة 3\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"01 ▣ البداية\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"02 ◈ الهندسة\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"03 ⌁ البايبلاين\""
+     },
+     {
+      "w": 215,
+      "h": 32,
+      "el": "a.r3-nav-link \"04 ⬡ التطبيقات\""
+     }
+    ],
+    "scrollW": 1440,
+    "clientW": 1440,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 0,
+    "canvases": 8
+   },
+   "axe": {
+    "violations": 0,
+    "list": []
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p5-verify-shots\\desktop_build_ai_arena.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  }
+ ],
+ "finishedAt": "2026-12-24T20:25:39.285Z"
+}

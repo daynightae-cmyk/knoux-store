@@ -46,8 +46,8 @@ export function contrast(foreground, background) {
 
 const globals = readFileSync(join(root, 'src', 'app', 'globals.css'), 'utf8');
 
-/** Every surface a text token is ever painted on. */
-const SURFACES = ['#08090a', '#0a0714', '#100a20', '#171030'];
+/** Every surface a text token is ever painted on (canonical --knoux-1..6). */
+const SURFACES = ['#080611', '#0d0a1b', '#100c23', '#190e2c', '#201438', '#281b49'];
 
 function token(name, seen = new Set()) {
   if (seen.has(name)) throw new Error(`Circular colour token alias: ${name}`);

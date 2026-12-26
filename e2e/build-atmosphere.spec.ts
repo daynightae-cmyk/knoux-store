@@ -51,9 +51,6 @@ test('shared atmosphere is bounded, click-through, static in reduced motion and 
 
 test('real launcher activation coalesces repeated triggers and follows all four phases before settling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto('/build');
-  // The projector listener lives in the dynamically imported workspace; wait
-  // for its landmark before dispatching the New build gesture.
-  await expect(page.locator('#build-workspace')).toBeVisible();
   // /build is the R3 shell. CosmicSky decorates its own parent element
   // (`stage = surface.parentElement`, CosmicSky.tsx:291); on this route that is
   // the `.r3-shell` root — the R3 counterpart of the legacy `.dev-shell__stage`
@@ -95,13 +92,13 @@ test('real launcher activation coalesces repeated triggers and follows all four 
       }
     }).observe(host, { attributes: true, attributeFilter: ['data-cosmic-phase'], attributeOldValue: true });
   });
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: /Open workspace navigation/ }).click();
+  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Project launcher' })).toBeVisible();
   await expect(stage).toHaveAttribute('data-cosmic-energy', 'active');
   await page.keyboard.press('Escape');
   // Getting Started is another real activation entry, but cannot stack with New build.
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: /Open workspace navigation/ }).click();
+  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   // R3 names its destination links `.r3-nav-link` (R3Shell.tsx:143); the legacy
   // `.dev-nav-link` class exists only on the non-/build routes. Same Getting
   // Started link, same href="/build" — the real R3 element, not a retarget.

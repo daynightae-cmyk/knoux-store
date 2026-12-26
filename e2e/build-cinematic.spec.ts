@@ -100,9 +100,6 @@ test('Refused access stays honest in the cinematic preview', async ({ page }) =>
 test('Drawer traps focus, closes on Escape and returns focus', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/build');
-  // The workspace landmark mounts after hydration; wait for it so the toggle
-  // is live before it is clicked.
-  await expect(page.locator('#build-workspace')).toBeVisible();
   const toggle = page.getByRole('button', { name: 'Open workspace navigation' });
   await toggle.click();
   // VISUAL_R3: the mobile drawer is the R3 sidebar, promoted to a dialog while
@@ -173,9 +170,6 @@ test('Reduced motion paints a stable, nonempty KNOuX particle subject', async ({
 
 test('Real local preview loads, resizes, refreshes and inspects DOM facts', async ({ page, request }, info) => {
   test.setTimeout(180_000);
-  // The R3 header hides the route selector at <=600px by design (space
-  // distribution), so the route-selection step only exists where it renders.
-  test.skip(info.project.name === 'mobile', 'The route selector is hidden on the mobile layout.');
   const port = Number(process.env.KNOUX_E2E_PORT ?? 3311) + 1;
   const origin = `http://127.0.0.1:${port}`;
   // The existing local access policy authorizes this developer-owned checkout.
@@ -183,13 +177,10 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
   const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], { cwd: process.cwd(), env: { ...process.env, KNOUX_BUILD_ENVIRONMENT: 'local' }, stdio: 'ignore' });
   try {
     await expect.poll(async () => { try { return (await request.get(`${origin}/build`)).status(); } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
-    // This server uses a different origin (port) from the shared Playwright
-    // storage state. Establish the same English visitor preference before
-    // application code runs so this English-contract test is deterministic.
-    await page.addInitScript(() => {
-      localStorage.setItem('knoux.sentinel.language', 'en');
-      window.dispatchEvent(new Event('knoux:sentinel-preferences'));
-    });
+    // This test owns a second production server on `origin = baseURL + 2`.
+    // The suite's English preference is scoped to the baseURL origin, so seed
+    // it for the owned origin too before asserting English accessible names.
+    await page.addInitScript(() => localStorage.setItem('knoux.sentinel.language', 'en'));
     await page.goto(`${origin}/build`);
     // On /build (R3 shell), environment facts are in the footer, not the legacy sidebar.
     await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
@@ -210,9 +201,8 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
     await expect(iframe).toHaveAttribute('src', `${origin}/products`);
     await expect(page.frameLocator('iframe[title^="Live preview"]').locator('h1')).toBeVisible();
     const refresh = page.waitForResponse((response) => response.url() === `${origin}/products` && response.request().resourceType() === 'document');
-    // The R3 preview header has a "Refresh" button (the canvas controls also
-    // carry a "REFRESH" chip, so the header control is matched exactly).
-    await page.locator('[data-region="project-preview"]').getByRole('button', { name: 'Refresh', exact: true }).click();
+    // The R3 preview header has a "Refresh" button.
+    await page.locator('[data-region="project-preview"] button:has-text("Refresh")').click();
     expect((await refresh).status()).toBe(200);
     // INSPECT is a toggle button in the R3 Studio's PreviewSurface (pane action).
     await page.getByRole('button', { name: 'INSPECT', exact: true }).click();

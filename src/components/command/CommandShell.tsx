@@ -174,7 +174,7 @@ export function CommandShell({ area, children, dock, facts = [], production }: C
       </header>
 
       <div className={styles.commandBody ?? ''}>
-        <button className={styles.commandNavigationToggle} type="button" aria-label={t(`Workspace navigation for ${activeClient.name}`, `تنقل مساحة العمل لـ ${activeClient.name}`)} aria-haspopup="dialog" aria-controls="command-navigation" aria-expanded={navigationOpen} onClick={() => setNavigationOpen(true)}>{activeClient.name}<span>{t('Workspace navigation +', 'تنقل مساحة العمل +')}</span></button>
+        <button className={styles.commandNavigationToggle} type="button" aria-label={t(`${activeClient.name} — Workspace navigation +`, `${activeClient.name} — تنقل مساحة العمل +`)} aria-haspopup="dialog" aria-controls="command-navigation" aria-expanded={navigationOpen} onClick={() => setNavigationOpen(true)}>{activeClient.name}{' '}<span>{t('Workspace navigation +', 'تنقل مساحة العمل +')}</span></button>
         {!fullWidth && <nav className={styles.commandRail} aria-label={t('Command Center sections', 'أقسام مركز القيادة')}>{navigationContent}</nav>}
         <dialog ref={navigation} id="command-navigation" className={styles.navigationDialog} aria-label={t('Workspace navigation', 'تنقل مساحة العمل')} onKeyDown={trapDialogFocus} onCancel={event => { event.preventDefault(); setNavigationOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) setNavigationOpen(false); }}><button type="button" className={styles.closeNavigation} onClick={() => setNavigationOpen(false)}>{t('Close navigation ×', 'إغلاق التنقل ×')}</button><nav aria-label={t('Mobile Command Center sections', 'أقسام مركز القيادة للجوال')}>{navigationContent}</nav></dialog>
 

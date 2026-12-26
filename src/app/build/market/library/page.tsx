@@ -14,7 +14,7 @@ export default function MarketLibraryPage() {
   const collections = catalog.categories;
 
   return (
-    <div className={styles.route}>
+    <div className={`${styles.route} ${styles.libraryFit}`}>
       <SectionMasthead area="market" active="library" />
 
       <section className={styles.hero} style={{ minHeight: 0, paddingBlock: 'clamp(18px, 2.2vw, 30px)' }}>
@@ -22,8 +22,7 @@ export default function MarketLibraryPage() {
           <span className={styles.heroKicker}><i aria-hidden="true" />MY LIBRARY</span>
           <h1 className={styles.heroTitle}>Everything you own,<br /><em>in one place.</em></h1>
           <p className={styles.heroLede}>
-            A library can only list what an account actually owns. This deployment has no marketplace account service
-            connected, so ownership is zero — and the page shows zero instead of a furnished shelf.
+            No marketplace account service is connected here, so ownership reads zero.
           </p>
           <div className={styles.heroActions}>
             <Link className={styles.button} href="/build/market/catalog"><MgIcon name="compass" size={16} /> Browse the catalogue</Link>
@@ -68,15 +67,11 @@ export default function MarketLibraryPage() {
           <div className={styles.empty}>
             <MgIcon name="lock" size={26} />
             <strong>No owned assets to show</strong>
-            <p>
-              The library reads ownership from the marketplace account service. That service is not configured on this
-              deployment, so there is no window to list. Nothing here is a placeholder for a purchase.
-            </p>
+            <p>Ownership comes from the marketplace account service - not configured on this deployment.</p>
             <Link className={`${styles.button} ${styles.buttonGhost} ${styles.smallButton}`} href="/build/market/catalog">Open the catalogue</Link>
           </div>
           <p className={styles.note}>
-            A recovery path exists: once a marketplace service issues an ownership window, this table will list it through the
-            same catalogue contract used above — no schema change is required.
+            When that service issues an ownership window, this table lists it through the same catalogue contract.
           </p>
         </section>
 
@@ -85,7 +80,7 @@ export default function MarketLibraryPage() {
           <div className={styles.empty} style={{ padding: '22px 14px' }}>
             <MgIcon name="history" size={22} />
             <strong>No recent activity</strong>
-            <p>Recency is measured by the same account service. Nothing has been opened through it here.</p>
+            <p>Recency comes from the same account service.</p>
           </div>
         </aside>
       </div>

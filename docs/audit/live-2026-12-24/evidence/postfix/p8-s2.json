@@ -1,0 +1,588 @@
+{
+ "startedAt": "2026-12-24T20:41:49.956Z",
+ "base": "http://127.0.0.1:3457",
+ "mode": "p8-s2",
+ "rows": [
+  {
+   "route": "/store",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 6451,
+   "finalUrl": "/store",
+   "metrics": {
+    "url": "/store",
+    "title": "Store — KNOuX",
+    "h1": [
+     "Systems made to be owned."
+    ],
+    "tiny": 15,
+    "ultra": 12,
+    "smallest": {
+     "fs": 8,
+     "text": "r",
+     "el": "span.brand-end \"r\""
+    },
+    "tinyTop": [
+     {
+      "fs": 8,
+      "text": "r",
+      "el": "span.brand-end \"r\""
+     },
+     {
+      "fs": 8,
+      "text": "®",
+      "el": "span \"®\""
+     },
+     {
+      "fs": 9,
+      "text": "سيجنال",
+      "el": "a \"سيجنال\""
+     },
+     {
+      "fs": 9,
+      "text": "البرمجيات",
+      "el": "a \"البرمجيات\""
+     },
+     {
+      "fs": 9,
+      "text": "ووردپرس",
+      "el": "a \"ووردپرس\""
+     },
+     {
+      "fs": 9,
+      "text": "الويب",
+      "el": "a \"الويب\""
+     },
+     {
+      "fs": 9,
+      "text": "النمو",
+      "el": "a \"النمو\""
+     },
+     {
+      "fs": 9,
+      "text": "الإبداع",
+      "el": "a \"الإبداع\""
+     },
+     {
+      "fs": 9,
+      "text": "الحلول",
+      "el": "a \"الحلول\""
+     },
+     {
+      "fs": 9,
+      "text": "البناء",
+      "el": "a \"البناء\""
+     },
+     {
+      "fs": 9,
+      "text": "هندسة الأنظمة الرقمية",
+      "el": "span \"هندسة الأنظمة الرقمية\""
+     },
+     {
+      "fs": 9.5,
+      "text": "القائمة",
+      "el": "button.mobile-toggle \"القائمة + فتح القائمة\""
+     },
+     {
+      "fs": 10,
+      "text": "CATALOGUE",
+      "el": "span.ji0kVG_storeSignalLabel \"CATALOGUE\""
+     },
+     {
+      "fs": 10,
+      "text": "CATALOGUE / EMPTY",
+      "el": "span.ji0kVG_stateCode \"CATALOGUE / EMPTY\""
+     },
+     {
+      "fs": 11,
+      "text": "THE KNOUX STORE",
+      "el": "p.ji0kVG_kicker \"THE KNOUX STORE\""
+     }
+    ],
+    "tapSmall": 39,
+    "tapTop": [
+     {
+      "w": 36,
+      "h": 48,
+      "el": "a \"النمو\""
+     },
+     {
+      "w": 36,
+      "h": 48,
+      "el": "a \"البناء\""
+     },
+     {
+      "w": 39,
+      "h": 48,
+      "el": "a \"الويب\""
+     },
+     {
+      "w": 41,
+      "h": 48,
+      "el": "a \"الإبداع\""
+     },
+     {
+      "w": 43,
+      "h": 48,
+      "el": "a \"الحلول\""
+     },
+     {
+      "w": 47,
+      "h": 48,
+      "el": "a \"سيجنال\""
+     },
+     {
+      "w": 67,
+      "h": 34,
+      "el": "select \"English العربية اردو\""
+     },
+     {
+      "w": 60,
+      "h": 42,
+      "el": "button.ji0kVG_tab \"Cart\""
+     },
+     {
+      "w": 91,
+      "h": 30,
+      "el": "a.brand \"KNOuX r الرئيسية في KNOuX\""
+     },
+     {
+      "w": 63,
+      "h": 46,
+      "el": "button.mobile-toggle \"القائمة + فتح القائمة\""
+     },
+     {
+      "w": 81,
+      "h": 39,
+      "el": "a.footer-logo \"KNOuX®\""
+     },
+     {
+      "w": 84,
+      "h": 42,
+      "el": "button.ji0kVG_tab \"Catalog\""
+     },
+     {
+      "w": 102,
+      "h": 40,
+      "el": "button.ji0kVG_button \"Check again\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"01 البرمجيات\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"02 ووردپرس\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"03 الويب\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"04 النمو\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"05 الإبداع\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"06 الحلول\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"07 المختبرات\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"08 المؤسسة\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"إعلانات Google\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"إعلانات Meta\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"وسائل التواصل الاجتماعي\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"أنظمة المحتوى\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"SEO وقابلية الاكتشاف\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"نظرة عامة على النمو\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"نظرة عامة على المنظومة\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"القوالب\""
+     },
+     {
+      "w": 139,
+      "h": 44,
+      "el": "a \"الإضافات\""
+     }
+    ],
+    "scrollW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 0,
+    "canvases": 3
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p8-s2-shots\\mobile_store.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  },
+  {
+   "route": "/products",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 8056,
+   "finalUrl": "/products",
+   "metrics": {
+    "url": "/products",
+    "title": "Software Universe — KNOuX",
+    "h1": [
+     "المنتج\nالكون."
+    ],
+    "tiny": 286,
+    "ultra": 193,
+    "smallest": {
+     "fs": 8,
+     "text": "r",
+     "el": "span.brand-end \"r\""
+    },
+    "tinyTop": [
+     {
+      "fs": 8,
+      "text": "r",
+      "el": "span.brand-end \"r\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-01",
+      "el": "span.mono \"SW-01\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-02",
+      "el": "span.mono \"SW-02\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-03",
+      "el": "span.mono \"SW-03\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-04",
+      "el": "span.mono \"SW-04\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-05",
+      "el": "span.mono \"SW-05\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-06",
+      "el": "span.mono \"SW-06\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-07",
+      "el": "span.mono \"SW-07\""
+     },
+     {
+      "fs": 8,
+      "text": "SW-01",
+      "el": "span.mono \"SW-01\""
+     },
+     {
+      "fs": 8,
+      "text": "system-nucleus",
+      "el": "span.mono \"SYSTEM-NUCLEUS\""
+     },
+     {
+      "fs": 8,
+      "text": "في العرض",
+      "el": "span.mono \"في العرض\""
+     },
+     {
+      "fs": 8,
+      "text": "إظهار",
+      "el": "span.mono \"إظهار\""
+     },
+     {
+      "fs": 8,
+      "text": "إظهار",
+      "el": "span.mono \"إظهار\""
+     },
+     {
+      "fs": 8,
+      "text": "إظهار",
+      "el": "span.mono \"إظهار\""
+     },
+     {
+      "fs": 8,
+      "text": "إظهار",
+      "el": "span.mono \"إظهار\""
+     },
+     {
+      "fs": 8,
+      "text": "إظهار",
+      "el": "span.mono \"إظهار\""
+     },
+     {
+      "fs": 8,
+      "text": "إظهار",
+      "el": "span.mono \"إظهار\""
+     },
+     {
+      "fs": 8,
+      "text": "®",
+      "el": "span \"®\""
+     },
+     {
+      "fs": 8.5,
+      "text": "SW-01",
+      "el": "span \"SW-01\""
+     },
+     {
+      "fs": 8.5,
+      "text": "active",
+      "el": "span.mark.mark--active \"ACTIVE\""
+     },
+     {
+      "fs": 8.5,
+      "text": "SW",
+      "el": "em \"SW\""
+     },
+     {
+      "fs": 8.5,
+      "text": "STORE",
+      "el": "em \"STORE\""
+     },
+     {
+      "fs": 8.5,
+      "text": "LDG",
+      "el": "em \"LDG\""
+     },
+     {
+      "fs": 8.5,
+      "text": "LAB",
+      "el": "em \"LAB\""
+     },
+     {
+      "fs": 8.5,
+      "text": "CMP",
+      "el": "em \"CMP\""
+     }
+    ],
+    "tapSmall": 81,
+    "tapTop": [
+     {
+      "w": 13,
+      "h": 3,
+      "el": "button \"[aria:Show KNOuX Forge]\""
+     },
+     {
+      "w": 13,
+      "h": 3,
+      "el": "button \"[aria:Show KNOuX Repair]\""
+     },
+     {
+      "w": 13,
+      "h": 3,
+      "el": "button \"[aria:Show KNOuX SmartOrganizer]\""
+     },
+     {
+      "w": 13,
+      "h": 3,
+      "el": "button \"[aria:Show KNOuX REC]\""
+     },
+     {
+      "w": 13,
+      "h": 3,
+      "el": "button \"[aria:Show KNOuX Player X]\""
+     },
+     {
+      "w": 13,
+      "h": 3,
+      "el": "button \"[aria:Show KNOuX Clipboard AI]\""
+     },
+     {
+      "w": 13,
+      "h": 5,
+      "el": "button.is-current \"[aria:Show KNOUX ONE]\""
+     },
+     {
+      "w": 58,
+      "h": 13,
+      "el": "a \"KNOUX-ONE\""
+     },
+     {
+      "w": 48,
+      "h": 18,
+      "el": "a \"KNOUX\""
+     },
+     {
+      "w": 44,
+      "h": 25,
+      "el": "button \"REC\""
+     },
+     {
+      "w": 62,
+      "h": 18,
+      "el": "a \"LAB LABS\""
+     },
+     {
+      "w": 55,
+      "h": 25,
+      "el": "button \"QUILL\""
+     },
+     {
+      "w": 80,
+      "h": 18,
+      "el": "a \"LDG LEDGER (SECTION)\""
+     },
+     {
+      "w": 58,
+      "h": 25,
+      "el": "button \"CRYPT\""
+     },
+     {
+      "w": 59,
+      "h": 25,
+      "el": "button \"FORGE\""
+     },
+     {
+      "w": 84,
+      "h": 18,
+      "el": "a \"STORE STORE\""
+     },
+     {
+      "w": 61,
+      "h": 25,
+      "el": "button \"REPAIR\""
+     },
+     {
+      "w": 63,
+      "h": 25,
+      "el": "button \"SIGNAL\""
+     },
+     {
+      "w": 90,
+      "h": 18,
+      "el": "a \"SW UNIVERSE\""
+     },
+     {
+      "w": 36,
+      "h": 48,
+      "el": "a \"النمو\""
+     },
+     {
+      "w": 36,
+      "h": 48,
+      "el": "a \"البناء\""
+     },
+     {
+      "w": 59,
+      "h": 30,
+      "el": "button \"NEXT →\""
+     },
+     {
+      "w": 102,
+      "h": 18,
+      "el": "a \"CMP COMPOSER\""
+     },
+     {
+      "w": 39,
+      "h": 48,
+      "el": "a \"الويب\""
+     },
+     {
+      "w": 75,
+      "h": 25,
+      "el": "button \"PLAYER X\""
+     },
+     {
+      "w": 41,
+      "h": 48,
+      "el": "a \"الإبداع\""
+     },
+     {
+      "w": 43,
+      "h": 48,
+      "el": "a \"الحلول\""
+     },
+     {
+      "w": 91,
+      "h": 24,
+      "el": "button.tag.tag--button.is-active \"كل العائلات\""
+     },
+     {
+      "w": 88,
+      "h": 25,
+      "el": "button \"KNOUX ONE\""
+     },
+     {
+      "w": 47,
+      "h": 48,
+      "el": "a \"سيجنال\""
+     }
+    ],
+    "scrollW": 390,
+    "clientW": 390,
+    "overflow": 0,
+    "overflowEls": [],
+    "imgs": 19,
+    "imgsBroken": 0,
+    "imgsNoAltAttr": 0,
+    "imgsNoAltTop": [],
+    "imgsEmptyAlt": 19,
+    "canvases": 5
+   },
+   "screenshot": "K:\\Knoux Projects\\KNOuX Store\\Base\\docs\\audit\\live-2026-12-24\\evidence\\postfix\\p8-s2-shots\\mobile_products.png",
+   "consoleErrors": [],
+   "consoleErrorCount": 0,
+   "failedRequests": []
+  }
+ ],
+ "finishedAt": "2026-12-24T20:42:07.854Z"
+}

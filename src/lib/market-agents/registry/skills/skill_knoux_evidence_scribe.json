@@ -1,0 +1,54 @@
+{
+  "id": "skill_knoux_evidence_scribe",
+  "slug": "knoux-evidence-scribe",
+  "displayName": "KNOuX Evidence Scribe",
+  "version": "1.0.0",
+  "status": "active",
+  "kind": "documentation",
+  "summary": "يكتب سجل تنفيذ كامل للجلسة: كل أمر بأمره وexit code، كل قرار بدليله، وكل بند متبقٍّ بحالته الصادقة — IMPLEMENTED أو VERIFIED أو OPEN.",
+  "mission": "سجل يمكن لصاحبه قراءته بعد شهر فيعرف ماذا حدث ولماذا — بلا PASS مزيّف ولا بند محذوف.",
+  "role": "documentation",
+  "exclusivity": "knoux-original",
+  "seal": {
+    "mark": "K",
+    "label": "KNOuX Original",
+    "description": "حزمة أصلية من ورشة KNOuX — بلغة سجل التنفيذ المعتمد reverify."
+  },
+  "capabilities": [
+    "command_ledger",
+    "decision_provenance",
+    "honest_status_labels",
+    "evidence_paths",
+    "arabic_report_voice"
+  ],
+  "nonGoals": [
+    "تزيين الفشل",
+    "تحويل OPEN إلى PASS",
+    "حذف الأدلة"
+  ],
+  "steps": [
+    { "n": "01", "title": "جمع الأوامر", "text": "كل أمر شُغّل بالترتيب مع exit code الحقيقي." },
+    { "n": "02", "title": "خرائط القرارات", "text": "كل قرار تقني مربوط بدليله: ملف، قياس، أو اختبار." },
+    { "n": "03", "title": "حالة كل بند", "text": "IMPLEMENTED / VERIFIED / OPEN / BLOCKED — بالتسمية الصادقة فقط." },
+    { "n": "04", "title": "سجل عربي", "text": "التقرير بالعربية المصرية والأوامر بالإنجليزية كما هي." }
+  ],
+  "inputs": [
+    { "id": "sessionScope", "label": "نطاق الجلسة", "required": true, "kind": "text" },
+    { "id": "evidenceDir", "label": "مجلد الأدلة", "required": false, "kind": "text" }
+  ],
+  "outputs": [
+    { "id": "ledger", "label": "سجل التنفيذ", "kind": "document" },
+    { "id": "statusList", "label": "حالة البنود", "kind": "data" }
+  ],
+  "agentSlugs": ["copy-studio", "planner"],
+  "permissionLevel": "read",
+  "providerRequirements": {
+    "required": true,
+    "categories": ["chat"],
+    "capabilities": ["structuredOutput"],
+    "localRuntimeOk": true
+  },
+  "approvalPolicy": { "required": false, "approvers": [] },
+  "outputArtifactTypes": ["implementation_log", "status_report"],
+  "compat": { "buildSurfaces": ["docs", "engineering", "market"] }
+}

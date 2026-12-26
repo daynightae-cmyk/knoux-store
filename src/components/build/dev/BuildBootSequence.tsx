@@ -25,7 +25,7 @@
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { KnouxLivingSignature } from './KnouxLivingSignature';
+import { LivingSigil } from './LivingSigil';
 
 const SESSION_KEY = 'knoux-build-boot';
 const HOLD_MS = 1650;
@@ -152,7 +152,7 @@ export function BuildBootSequence({ replay = false }: { replay?: boolean }) {
         <div className="dev-boot__orbit">
           <span className="dev-boot__satellite"><i /></span>
           <span className="dev-boot__mark">
-            <KnouxLivingSignature variant="boot" state={gate ? 'gate' : 'forming'} onGateEnd={() => finishGate.current?.()} />
+            <LivingSigil context="full-page" state={gate ? 'success' : 'awakening'} label={gate ? 'KNOuX arrival complete' : 'KNOuX workspace awakening'} onGateEnd={() => finishGate.current?.()} />
           </span>
         </div>
         <span className="dev-boot__word">KNOuX</span>

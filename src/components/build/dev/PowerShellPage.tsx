@@ -6,6 +6,7 @@ import { DevEmpty, DevPanel } from './DevUI';
 import { BuildStage } from './BuildStage';
 import { RuntimeHero } from './RuntimeHero';
 import { bridgeStatus as readBridgeStatus } from './bridge-status';
+import { useBuildSession } from '../workspace/BuildSession';
 import {
   TerminalTransport,
   type TerminalExit,
@@ -62,8 +63,13 @@ type BridgeState =
 const SIGN_IN_REQUIRED = 'Sign in to use PowerShell. This workspace needs an identified account.';
 const SIGN_IN_HREF = '/login?next=%2Fbuild%2Fpowershell';
 
+/** Shown to an anonymous reader without asking the status route (401). */
+const SIGNED_OUT_BRIDGE: BridgeState = { kind: 'unavailable', blocker: SIGN_IN_REQUIRED, authRequired: true };
+
 export function PowerShellPage() {
-  const [bridge, setBridge] = useState<BridgeState>({ kind: 'checking' });
+  const buildSession = useBuildSession();
+  const [bridgeState, setBridge] = useState<BridgeState>({ kind: 'checking' });
+  const bridge: BridgeState = buildSession.authenticated ? bridgeState : SIGNED_OUT_BRIDGE;
   const [profiles, setProfiles] = useState<BridgeProfile[]>([]);
   const [profile, setProfile] = useState<ShellProfile | ''>('');
   const [cwd, setCwd] = useState<string>('');
@@ -97,6 +103,10 @@ export function PowerShellPage() {
   const statsTimer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
+    /* An anonymous reader has no bridge: the status route would answer 401.
+       The status is derived from the server-proven session instead of firing
+       that request. */
+    if (!buildSession.authenticated) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -141,7 +151,7 @@ export function PowerShellPage() {
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [buildSession.authenticated]);
 
   const refreshStats = useCallback(() => {
     if (transportRef.current) {

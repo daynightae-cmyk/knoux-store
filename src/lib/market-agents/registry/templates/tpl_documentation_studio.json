@@ -46,7 +46,7 @@
     { "id": "custom_components", "label": "Custom Components", "type": "component", "description": "MDX component registry for custom elements", "defaultValue": "{}" },
     { "id": "theme_colors", "label": "Theme Colors", "type": "config", "description": "Light/dark code theme colors", "defaultValue": "{}" },
     { "id": "analytics_id", "label": "Analytics ID", "type": "config", "description": "GA4 or Plausible ID for search/page tracking", "defaultValue": "" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" }
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved"], "attributionRequired": true, "licenseInheritance": "full" },
   "integritySha256": "package_integrity_hash_c9d0e1f2a3b4...",

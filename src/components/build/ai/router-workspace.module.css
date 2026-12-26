@@ -1,578 +1,682 @@
-:global(.dev-shell__stage):has(.router) {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--bg-0) 72.16%, transparent), color-mix(in srgb, var(--bg-0) 25.88%, transparent) 65%, color-mix(in srgb, var(--bg-0) 37.65%, transparent));
-}
-
 /*
- * The Router screen speaks the same visual grammar as the Build dashboard
- * (Screen 01): the same contained panels, the same hairline luminous edge,
- * the same gold primary action, the same spacing rhythm. The cosmic canvas
- * belongs to the shared shell and stays visible between and around these
- * panels. The violet/gold perimeter is painted by the router root's own
- * pseudo-elements, behind content — never as a page background.
+ * AI Router workspace (Screen 02, /build/ai/router).
+ *
+ * Height is owned by the locked R3 shell: `.router` is a size container that
+ * fills its warp row, so every block below distributes a fixed budget with
+ * flex/grid instead of scrolling. Vertical tiers key on the viewport height
+ * (base >= 1000px, medium 860-999px, compact <= 859px); horizontal tiers key
+ * on this container's own width. The orbital solver in AiRouterPage reads
+ * `--nucleus-size` from the stage's computed style, so the token must live
+ * on (or above) `.orbitalStage` and the rendered nucleus must match it in
+ * orbit mode. All colours are KNOuX tokens via var()/color-mix only.
  */
+
 .router {
+  container-type: size;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
   position: relative;
+  --nucleus-size: 150px;
+  --prompt-h: 56px;
+  --pill-pad-y: 9px;
+  --pill-pad-x: 9px;
+  --pill-gap: 5px;
+  --mark-size: 18px;
+  --hero-h2: 23px;
+  --panel-pad-y: 14px;
+  --panel-pad-x: 20px;
+  --wave-h: 76px;
+  --ring-count: 22px;
+  --spacer-h: 10px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Shared chrome: the legacy `.dev-route` frame is rebuilt as a
+ * full-height flex column so the launch budget is exact at every size.
+ * Specificity (0,2,0)+ beats the dev-workspace base rules; button rules
+ * sit at (0,3,0) to beat `.dev-route button:not(.dev-list button)`.
+ * ------------------------------------------------------------------ */
+
+.router :global(.dev-route) {
+  min-block-size: 0;
+  block-size: 100%;
+  inline-size: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  --operational-glow: color-mix(in srgb, var(--brand) 39.61%, transparent);
 }
 
-/* Violet/gold perimeter: a contained nebula wash behind content, never a page background. */
-.router::before {
-  content: '';
-  position: absolute;
-  inset: -20px -16px -24px;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 34px;
-  background:
-    radial-gradient(60% 44% at 0% 4%, color-mix(in srgb, var(--brand) 38%, transparent), transparent 68%),
-    radial-gradient(52% 40% at 100% 6%, color-mix(in srgb, var(--bg-2) 46%, transparent), transparent 70%),
-    radial-gradient(46% 36% at 50% 108%, color-mix(in srgb, var(--err) 18%, transparent), transparent 72%),
-    radial-gradient(38% 30% at 98% 92%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 74%);
-}
-
-.router::after {
-  content: '';
-  position: absolute;
-  inset: -8px -6px;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: 30px;
-  background-image:
-    radial-gradient(3px 3px at 2% 96%, color-mix(in srgb, var(--gold) 92%, transparent), transparent 62%),
-    radial-gradient(2px 2px at 9% 104%, color-mix(in srgb, var(--gold) 80%, transparent), transparent 62%),
-    radial-gradient(2.6px 2.6px at 97% 2%, color-mix(in srgb, var(--text-2) 90%, transparent), transparent 62%),
-    radial-gradient(2px 2px at 88% 0%, color-mix(in srgb, var(--text-2) 72%, transparent), transparent 62%),
-    radial-gradient(50% 40% at 0% 4%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 66%),
-    radial-gradient(42% 32% at 100% 6%, color-mix(in srgb, var(--bg-2) 34%, transparent), transparent 68%),
-    radial-gradient(34% 26% at 50% 108%, color-mix(in srgb, var(--err) 14%, transparent), transparent 70%),
-    radial-gradient(28% 22% at 98% 92%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 72%);
-  opacity: .85;
-}
-
-.router :global(.dev-route) { position: relative; z-index: 1; padding-top: 4px; }
-.router :global(.dev-page-heading) > p { max-width: 68ch; }
-.router :global(.dev-tabs) { margin: 8px 0 12px; }
-.router :global(.dev-tab--active) { border-color: var(--warm-5); box-shadow: 0 9px 18px -10px var(--warm-5); }
-
-/* ---------------------------------------------------------------- panel base */
-.panel {
-  position: relative;
-  min-width: 0;
-  padding: clamp(14px, 1vw, 20px);
-  border: 1px solid color-mix(in srgb, var(--text-2) 38%, transparent);
-  border-radius: 18px;
-  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 68%);
-  box-shadow:
-    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent);
-}
-.panel::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: .55;
-  transition: opacity .22s ease;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 34%, transparent), transparent 22%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent 26%);
-}
-.panel:hover::after,
-.panel:focus-within::after {
-  opacity: 1;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 42%, transparent), transparent 20%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 18%, transparent), transparent 24%);
-}
-.panel:hover {
-  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
-  box-shadow:
-    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--warm-4) 26%, transparent),
-    0 0 28px color-mix(in srgb, var(--gold) 12%, transparent);
-}
-
-/* -------------------------------------------------------------------- hero */
-.title {
-  position: relative;
-  min-height: 0;
-  margin-bottom: 14px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(14px, 2vw, 26px);
-  padding: 12px clamp(16px, 2.4vw, 28px);
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--text-2) 38%, transparent);
-  border-radius: 18px;
-  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 68%);
-  box-shadow:
-    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent);
-}
-.titleCopy { min-width: 0; display: grid; gap: 6px; }
-.titleCopy h2 {
-  margin: 0;
-  font-size: clamp(24px, 2.4vw, 36px);
-  font-weight: 600;
-  letter-spacing: -.045em;
-  line-height: 1.04;
-  color: var(--text-1);
-  text-shadow: 0 0 34px color-mix(in srgb, var(--text-2) 35%, transparent);
-}
-.titleCopy p { margin: 0; max-width: 66ch; font-size: 12.5px; line-height: 1.45; color: var(--text-2); }
-.titleIcon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
+.router :global(.dev-page-heading) {
   flex: none;
-  border-radius: 13px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 55%, transparent);
-  background: radial-gradient(circle at 36% 28%, color-mix(in srgb, var(--text-2) 60%, transparent), color-mix(in srgb, var(--bg-1) 96%, transparent));
-  box-shadow: 0 0 26px color-mix(in srgb, var(--brand) 50%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-2) 30%, transparent);
+  padding-block: 4px 2px;
+  padding-inline: 2px;
+}
+
+.router :global(.dev-page-heading .dev-mini-label) {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+}
+
+.router :global(.dev-page-heading) h1 {
+  font-size: clamp(24px, 2vw, 31px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-block: 2px 3px;
   color: var(--text-1);
 }
-.titleIcon svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.titleState { display: grid; gap: 6px; justify-items: end; min-width: 0; }
-.statePill {
+
+/* The AI Center boilerplate paragraph is suppressed on this screen: the
+   approved reference composition has no such line, the hero copy below
+   carries the description, and the ring needs the height at every size. */
+.router :global(.dev-page-heading) p {
+  display: none;
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 76ch;
+  color: var(--text-2);
+}
+
+/* AiCenterPage's fixed 20px spacer becomes a budgeted token. */
+.router :global(.dev-route) > div[style] {
+  block-size: var(--spacer-h) !important;
+  flex: none;
+}
+
+.router :global(.dev-tabs) {
+  flex: none;
+  margin-block: 2px 4px;
+  padding-inline: 2px;
+}
+
+.router :global(.dev-tab) {
+  min-block-size: 28px;
+  padding-block: 4px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Hero: measured availability, never an assumed "online" state.
+ * ------------------------------------------------------------------ */
+
+.hero {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: 14px;
+  padding-block: 10px;
+  padding-inline: 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg-1) 66%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 7%, transparent),
+    0 16px 36px -18px color-mix(in srgb, var(--brand) 45%, transparent);
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 28px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 75%, transparent), color-mix(in srgb, var(--gold) 75%, transparent), transparent);
+  pointer-events: none;
+}
+
+.heroIcon {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--text-3) 60%, transparent);
-  background: color-mix(in srgb, var(--bg-1) 90%, transparent);
-  font: 600 12px/1 var(--font-mono, monospace);
-  letter-spacing: .05em;
-  color: var(--text-2);
-  white-space: nowrap;
-}
-.statePill[data-tone='ok'] { border-color: color-mix(in srgb, var(--ok) 60%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-1); box-shadow: 0 0 14px color-mix(in srgb, var(--ok) 28%, transparent); }
-.statePill[data-tone='warn'] { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: color-mix(in srgb, var(--bg-2) 78%, transparent); color: var(--gold); }
-.statePill[data-tone='bad'] { border-color: color-mix(in srgb, var(--err) 55%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-2); }
-.ekg { width: 148px; height: 24px; stroke: var(--ok); fill: none; stroke-width: 1.6; stroke-linecap: round; opacity: .85; }
-.statePill[data-tone='warn'] ~ .ekg { stroke: var(--gold); }
-.statePill[data-tone='bad'] ~ .ekg { stroke: var(--err); }
-.stateNote { max-width: 240px; text-align: end; font: 500 12px/1.35 var(--font-mono, monospace); color: var(--text-2); }
-
-/* The nebula is this panel's own backdrop, clipped to the panel — the same
-   treatment the Build hero uses. */
-.title::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  background:
-    linear-gradient(100deg, color-mix(in srgb, var(--bg-1) 92%, transparent), color-mix(in srgb, var(--bg-1) 55%, transparent) 58%, transparent),
-    url('/creative/build-v3-nebula.webp') center 56% / cover;
-  pointer-events: none;
-}
-.title::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .7;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 30%, transparent), transparent 24%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent 26%);
+  justify-content: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--knoux-8);
+  box-shadow: 0 0 22px -6px color-mix(in srgb, var(--brand) 55%, transparent);
+  flex: none;
 }
 
-/* ----------------------------------------------------- provider orbital ring */
-.orbitalSection {
-  position: relative;
-  margin-bottom: 20px;
-  padding: 14px clamp(14px, 1vw, 20px) 16px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
-  border-radius: 20px;
-  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent) 68%);
-  box-shadow:
-    0 18px 42px color-mix(in srgb, var(--bg-0) 56%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--text-2) 30%, transparent);
-  overflow: hidden;
-}
-.orbitalSection::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: .65;
-  background:
-    radial-gradient(60% 44% at 50% 44%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 72%),
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 30%, transparent), transparent 20%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent 26%);
+.heroIcon svg {
+  inline-size: 22px;
+  block-size: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.orbitalHeader {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 8px 18px;
-  margin-bottom: 10px;
+.heroCopy {
+  min-width: 0;
 }
 
-.orbitalHeading {
-  margin: 3px 0 0;
-  font-size: clamp(17px, 1.6vw, 21px);
-  font-weight: 560;
-  letter-spacing: -.02em;
+.heroCopy h2 {
+  margin: 0;
+  font-size: var(--hero-h2);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   color: var(--text-1);
 }
 
-.orbitalSummary {
-  max-width: 58ch;
+.heroCopy p {
+  margin-block-start: 4px;
+  margin-inline: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+  max-width: 64ch;
+}
+
+.heroState {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+  min-width: 0;
+}
+
+.heroPillRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statePill {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  padding-block: 5px;
+  padding-inline: 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  color: var(--text-2);
+}
+
+.statePill[data-tone="ok"] {
+  border-color: color-mix(in srgb, var(--ok) 60%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+  box-shadow: 0 0 16px -4px color-mix(in srgb, var(--ok) 45%, transparent);
+}
+
+.statePill[data-tone="warn"] {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold);
+}
+
+.statePill[data-tone="bad"] {
+  border-color: color-mix(in srgb, var(--err) 60%, transparent);
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+  color: var(--err);
+}
+
+.ekg {
+  inline-size: 132px;
+  block-size: 22px;
+  stroke: var(--ok);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  flex: none;
+}
+
+.statePill[data-tone="warn"] ~ .ekg {
+  stroke: var(--gold);
+}
+
+.statePill[data-tone="bad"] ~ .ekg {
+  stroke: var(--err);
+}
+
+.stateNote {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-2);
+  text-align: end;
+}
+
+/* ------------------------------------------------------------------ *
+ * Body distribution: ring flexes, the input/outcome row is budgeted.
+ * ------------------------------------------------------------------ */
+
+.body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block-start: 2px;
+}
+
+.ringPanel,
+.inputPanel,
+.outcomePanel {
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-1) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 7%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--brand) 45%, transparent);
+  position: relative;
+  min-width: 0;
+}
+
+.ringPanel::before,
+.inputPanel::before,
+.outcomePanel::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 28px;
+  block-size: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 70%, transparent), color-mix(in srgb, var(--gold) 70%, transparent), transparent);
+  pointer-events: none;
+}
+
+.ringPanel:hover,
+.inputPanel:hover,
+.outcomePanel:hover,
+.ringPanel:focus-within,
+.inputPanel:focus-within,
+.outcomePanel:focus-within {
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.ringPanel {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: var(--panel-pad-y);
+  padding-inline: var(--panel-pad-x);
+}
+
+.ringHead {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-width: 0;
+}
+
+.ringTitle {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ringTitle :global(.dev-mini-label) {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-3);
+}
+
+.ringCount {
+  margin: 0;
+  font-size: var(--ring-count);
+  font-weight: 750;
+  line-height: 1.15;
+  color: var(--text-1);
+}
+
+.ringCount bdi {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+}
+
+.ringSummary {
+  margin: 0;
   font-size: 12px;
   line-height: 1.45;
   color: var(--text-2);
+  max-width: 46ch;
+  text-align: end;
 }
+
+/* ------------------------------------------------------------------ *
+ * Orbital stage. Grid mode is the constellation fallback (nucleus in
+ * flow, pills wrapping); orbit mode is the solver's measured layout.
+ * The nucleus token is read by the solver from the stage, so orbit
+ * mode renders the nucleus at exactly var(--nucleus-size).
+ * ------------------------------------------------------------------ */
 
 .orbitalStage {
+  flex: 1 1 auto;
+  min-block-size: 0;
   position: relative;
-  z-index: 2;
-  min-height: 320px;
-  isolation: isolate;
+  min-width: 0;
 }
 
-/* The same light grammar as One Platform: a column of light falls onto the
-   nucleus and lands on a raised dais. Both are gradients on pseudo-elements,
-   so the ring keeps its real buttons as the topmost pointer targets. */
-.orbitalStage::before {
-  content: '';
+.orbitalStage::before,
+.orbitalStage::after {
+  content: "";
   position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: -2%;
-  width: 240px;
-  height: 56%;
-  transform: translateX(-50%);
-  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--text-1) 22%, transparent), color-mix(in srgb, var(--brand) 10%, transparent) 46%, transparent);
-  filter: blur(7px);
+  border: 1px dashed color-mix(in srgb, var(--brand) 24%, transparent);
+  border-radius: 50%;
   pointer-events: none;
+  z-index: 0;
+}
+
+.orbitalStage::before {
+  inset-block: 5%;
+  inset-inline: 3%;
 }
 
 .orbitalStage::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 62%;
-  width: min(600px, 88%);
-  height: 152px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  border-top: 1px solid color-mix(in srgb, var(--text-1) 34%, transparent);
-  background: radial-gradient(ellipse 50% 50% at 50% 0%, color-mix(in srgb, var(--brand) 40%, transparent), color-mix(in srgb, var(--brand) 16%, transparent) 46%, transparent 72%);
-  pointer-events: none;
+  inset-block: 19%;
+  inset-inline: 15%;
+  border-color: color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.orbitalStage[data-mode="grid"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* The grid nucleus is a summary, not the decision surface: the eyebrow and
+   the long selected-model line belong to the orbit composition and to the
+   decision panel, so they are not forced into a small circle. */
+.orbitalStage[data-mode="grid"] .nucleusEyebrow {
+  display: none;
+}
+
+.orbitalStage[data-mode="grid"] .nucleusDetail {
+  max-width: 100%;
 }
 
 .orbitalSvg {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset-block: 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  block-size: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .orbitRingOuter {
   fill: none;
-  stroke: color-mix(in srgb, var(--text-2) 25.1%, transparent);
+  stroke: color-mix(in srgb, var(--brand) 30%, transparent);
   stroke-width: 1.2;
+  stroke-dasharray: 3 8;
+  vector-effect: non-scaling-stroke;
 }
 
 .orbitRingInner {
   fill: none;
-  stroke: color-mix(in srgb, var(--text-2) 20%, transparent);
+  stroke: color-mix(in srgb, var(--brand) 18%, transparent);
   stroke-width: 1;
-  stroke-dasharray: 4 6;
+  stroke-dasharray: 2 7;
+  vector-effect: non-scaling-stroke;
 }
 
 .orbitPulse {
   fill: none;
-  stroke: color-mix(in srgb, var(--text-1) 53.33%, transparent);
-  stroke-width: 1.6;
-  stroke-dasharray: 18 982;
-  stroke-linecap: round;
-  animation: orbitSweep 14s linear infinite;
+  stroke: color-mix(in srgb, var(--knoux-8) 45%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 11;
+  vector-effect: non-scaling-stroke;
 }
 
 .spoke {
-  stroke: color-mix(in srgb, var(--text-3) 27.84%, transparent);
-  stroke-width: 1;
-  stroke-dasharray: 3 5;
-  transition: stroke .22s ease, stroke-opacity .22s ease, stroke-width .22s ease;
+  stroke: color-mix(in srgb, var(--brand) 22%, transparent);
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
 }
 
-.spoke[data-configured='true'] {
-  stroke-opacity: .72;
-  stroke-width: 1.4;
-  stroke-dasharray: none;
-}
-
-.spoke[data-selected='true'] {
-  stroke-opacity: .98;
-  stroke-width: 2;
-  stroke-dasharray: none;
+.spoke[data-configured="true"] {
+  stroke-opacity: 0.75;
 }
 
 .nucleus {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(96px, 9.5vw, 118px);
-  aspect-ratio: 1;
+  inline-size: calc(var(--nucleus-size) * 0.62);
+  block-size: calc(var(--nucleus-size) * 0.62);
+  flex: none;
   border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--text-1) 90%, transparent);
-  background:
-    radial-gradient(circle at 32% 20%, color-mix(in srgb, var(--text-1) 28%, transparent), transparent 28%),
-    radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--brand) 62%, transparent), color-mix(in srgb, var(--bg-1) 96%, transparent) 66%),
-    radial-gradient(circle at 50% 108%, color-mix(in srgb, var(--brand) 50%, transparent), transparent 56%);
+  border: 1px solid color-mix(in srgb, var(--knoux-8) 65%, transparent);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--knoux-8) 38%, transparent), color-mix(in srgb, var(--bg-2) 78%, transparent) 74%);
   box-shadow:
-    inset 0 0 26px color-mix(in srgb, var(--text-1) 45%, transparent),
-    inset 0 -24px 48px color-mix(in srgb, var(--brand) 40%, transparent),
-    0 0 44px color-mix(in srgb, var(--text-2) 72%, transparent),
-    0 0 110px color-mix(in srgb, var(--brand) 50%, transparent);
-  display: grid;
-  align-content: center;
-  justify-items: center;
+    0 0 44px -6px color-mix(in srgb, var(--brand) 72%, transparent),
+    0 0 18px -2px color-mix(in srgb, var(--knoux-8) 45%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent),
+    inset 0 -16px 26px -14px color-mix(in srgb, var(--gold) 45%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 2px;
-  padding: 10px;
   text-align: center;
-}
-
-/* The horizon rim along the nucleus's lower arc, lit by the dais below. */
-.nucleus::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 13%;
-  inset-inline-end: 13%;
-  bottom: -1px;
-  height: 28%;
-  border-radius: 50%;
-  border-bottom: 2px solid color-mix(in srgb, var(--text-1) 85%, transparent);
-  filter: blur(.6px);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--text-2) 85%, transparent);
-  pointer-events: none;
-}
-
-/* A gradient bloom outside the sphere — cheaper than a huge blur shadow. */
-.nucleus::after {
-  content: '';
-  position: absolute;
-  inset: -32%;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--brand) 30%, transparent), color-mix(in srgb, var(--brand) 13%, transparent) 44%, transparent 68%);
+  padding: 10px;
 }
 
 .nucleusEyebrow {
-  font: 600 12px var(--font-mono, monospace);
-  letter-spacing: .16em;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  letter-spacing: 0.2em;
   color: var(--text-2);
 }
 
 .nucleusMode {
-  font-size: clamp(15px, 1.5vw, 19px);
-  letter-spacing: .04em;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
   color: var(--text-1);
 }
 
 .nucleusDetail {
-  font: 500 12px var(--font-mono, monospace);
-  color: var(--text-1);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--gold);
+  max-width: 84%;
+  overflow-wrap: anywhere;
+}
+
+
+.orbitalStage[data-mode="orbit"] .nucleus {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  inline-size: var(--nucleus-size);
+  block-size: var(--nucleus-size);
 }
 
 .orbitNodes {
   position: relative;
-  z-index: 4;
-  width: 100%;
-  height: 320px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: var(--pill-gap);
+  inline-size: 100%;
+  min-width: 0;
 }
 
-.orbitNode {
+.orbitalStage[data-mode="orbit"] .orbitNodes {
   position: absolute;
-  left: var(--orbit-x, 50%);
-  top: var(--orbit-y, 50%);
-  transform: translate(-50%, -50%);
+  inset-block: 0;
+  inset-inline: 0;
+  block-size: 100%;
+}
+
+.router .orbitNodes .orbitNode {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  max-width: 166px;
-  padding-block: 5px 5px;
-  padding-inline: 11px 6px;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--node-accent, var(--text-2)) 38%, color-mix(in srgb, var(--text-3) 33.33%, transparent));
-  background: linear-gradient(155deg, color-mix(in srgb, var(--bg-2) 82%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent), 0 8px 20px color-mix(in srgb, var(--bg-0) 42%, transparent);
-  backdrop-filter: blur(6px);
+  gap: var(--pill-gap);
+  inline-size: max-content;
+  max-inline-size: 100%;
+  padding-block: var(--pill-pad-y);
+  padding-inline: var(--pill-pad-x);
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 80%, transparent);
   color: var(--text-1);
-  cursor: pointer;
-  opacity: .74;
-  transition: transform .24s cubic-bezier(.16, .84, .34, 1), opacity .2s ease, border-color .2s ease, box-shadow .24s ease;
-}
-
-/* Glass specular: a single soft highlight across the upper half of the pill. */
-.orbitNode::before {
-  content: '';
-  position: absolute;
-  inset: 1px 1px auto;
-  height: 50%;
-  border-radius: 12px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--text-1) 10%, transparent), transparent);
-  pointer-events: none;
-}
-
-.orbitNode[data-configured='true'] {
-  opacity: 1;
-  border-color: color-mix(in srgb, var(--node-accent, var(--text-2)) 76%, color-mix(in srgb, var(--text-1) 25.1%, transparent));
-  box-shadow:
-    0 0 18px color-mix(in srgb, var(--node-accent, var(--text-2)) 44%, transparent),
-    inset 0 0 12px color-mix(in srgb, var(--node-accent, var(--text-2)) 18%, transparent);
-}
-
-.orbitNode[data-selected='true'],
-.orbitNode:hover,
-.orbitNode:focus-visible {
-  opacity: 1;
-  border-color: var(--node-accent, var(--warm-5));
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent),
-    0 0 26px color-mix(in srgb, var(--node-accent, var(--warm-5)) 60%, transparent),
-    inset 0 0 16px color-mix(in srgb, var(--node-accent, var(--warm-5)) 26%, transparent),
-    0 12px 26px color-mix(in srgb, var(--bg-0) 50%, transparent);
-}
-
-.orbitNode:hover,
-.orbitNode:focus-visible {
-  transform: translate(-50%, -50%) translateY(-2px);
-}
-
-.orbitNode:focus-visible {
-  outline: 2px solid var(--text-1);
-  outline-offset: 3px;
-}
-
-/* Text that must reach a screen reader without appearing on the ring. */
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
   white-space: nowrap;
-  border: 0;
+  cursor: pointer;
+  min-block-size: 0;
+  text-align: start;
+}
+
+.orbitalStage[data-mode="orbit"] .orbitNode {
+  position: absolute;
+  left: var(--orbit-x);
+  top: var(--orbit-y);
+  transform: translate(-50%, -50%);
+}
+
+.router .orbitNodes .orbitNode[data-configured="true"] {
+  border-color: color-mix(in srgb, var(--node-accent, var(--brand)) 62%, transparent);
+  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--node-accent, var(--brand)) 55%, transparent);
+}
+
+.router .orbitNodes .orbitNode[data-selected="true"] {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 16%, var(--bg-1));
+  box-shadow:
+    0 0 22px -6px color-mix(in srgb, var(--gold) 65%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 18%, transparent);
+}
+
+.router .orbitNodes .orbitNode:hover,
+.router .orbitNodes .orbitNode:focus-visible {
+  border-color: var(--knoux-8);
+  box-shadow: 0 0 20px -6px color-mix(in srgb, var(--knoux-8) 60%, transparent);
+}
+
+.orbitalStage[data-mode="grid"] .orbitNode:hover {
+  transform: translateY(-1px);
 }
 
 .nodeMark {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mark-size);
+  block-size: var(--mark-size);
   flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--node-accent, var(--text-2)) 22%, var(--bg-1));
-  border: 1px solid color-mix(in srgb, var(--node-accent, var(--text-2)) 55%, transparent);
-  font: 700 12px var(--font-mono, monospace);
-  color: var(--text-1);
+  color: var(--node-accent, var(--knoux-8));
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
 }
-.nodeMark img { width: 15px; height: 15px; }
 
-.nodeMark[data-mark='openai'] img,
-.nodeMark[data-mark='ollama'] img,
-.nodeMark[data-mark='qwen'] img {
-  filter: invert(1);
+.nodeMark[data-mark] {
+  border-radius: 6px;
+}
+
+.nodeMark img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+/* Text fallback marks (providers without a brand asset) keep a true
+   12px size; the box grows to the code instead of shrinking the type. */
+.nodeMark:not([data-mark]) {
+  inline-size: auto;
+  block-size: auto;
+  padding-inline: 1px;
 }
 
 .nodeText {
-  display: grid;
-  text-align: start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   min-width: 0;
-  line-height: 1.2;
 }
 
 .nodeName {
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.nodeState {
-  font: 500 12px var(--font-mono, monospace);
-  color: var(--text-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.orbitNode[data-configured='true'] .nodeState {
+  font-weight: 650;
   color: var(--text-1);
 }
 
-.nodeBeacon {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex: none;
-  background: var(--text-3);
+.nodeState {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  white-space: nowrap;
 }
 
-.orbitNode[data-configured='true'] .nodeBeacon {
-  background: var(--node-accent, var(--ok));
-  box-shadow: 0 0 10px var(--node-accent, var(--ok));
+.orbitNode[data-configured="true"] .nodeState {
+  color: var(--ok);
 }
+
+.nodeBeacon {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+  flex: none;
+  margin-inline-start: 2px;
+}
+
+.orbitNode[data-configured="true"] .nodeBeacon {
+  background: var(--node-accent, var(--ok));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--node-accent, var(--ok)) 70%, transparent);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ *
+ * Inspector strip.
+ * ------------------------------------------------------------------ */
 
 .orbitalInspector {
-  position: relative;
-  z-index: 2;
+  flex: none;
   display: grid;
-  grid-template-columns: minmax(150px, 1.1fr) minmax(0, 2.4fr) auto;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px 20px;
-  margin-top: 14px;
-  padding: 12px 16px;
+  gap: 6px 16px;
+  padding-block: 10px;
+  padding-inline: 14px;
   border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 36%, transparent);
-  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent) 68%);
-  box-shadow:
-    0 14px 34px color-mix(in srgb, var(--bg-0) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--text-2) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line-strong) 70%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 52%, transparent);
+  min-width: 0;
 }
-.orbitalInspector::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: .55;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 30%, transparent), transparent 22%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, transparent), transparent 26%);
-}
-.orbitalInspector:hover::after,
-.orbitalInspector:focus-within::after { opacity: .8; }
 
 .inspectorIdentity {
   display: flex;
@@ -581,529 +685,1281 @@
   min-width: 0;
 }
 
-.inspectorIdentity strong {
-  display: block;
-  font-size: 14px;
-  color: var(--text-1);
-}
-
-.inspectorIdentity span {
-  display: block;
-  font: 12px var(--font-mono, monospace);
-  color: var(--text-2);
-}
-
 .inspectorSwatch {
-  width: 10px;
-  height: 30px;
-  border-radius: 999px;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
   flex: none;
+  box-shadow: 0 0 10px -2px currentColor;
 }
 
-.inspectorFacts {
+.inspectorWho {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 18px;
+  gap: 1px;
+  min-width: 0;
+}
+
+.inspectorWho strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+}
+
+.inspectorWho span {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+/* One row, always: the facts shrink and wrap inside their own cells rather
+   than pushing the strip onto a second line, so the ring's height budget is
+   identical in idle, routed and manual states. */
+.inspectorFacts {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  gap: 8px 14px;
   margin: 0;
+  min-width: 0;
 }
 
 .inspectorFacts > div {
   display: grid;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
+  flex: 0 1 auto;
+}
+
+.inspectorFacts > div:not(:first-child) {
+  border-inline-start: 1px solid color-mix(in srgb, var(--line) 130%, transparent);
+  padding-inline-start: 14px;
 }
 
 .inspectorFacts dt {
-  font: 600 12px var(--font-mono, monospace);
-  letter-spacing: .08em;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-2);
+  color: var(--text-3);
 }
 
 .inspectorFacts dd {
   margin: 0;
   font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.35;
   color: var(--text-1);
   overflow-wrap: anywhere;
+}
+
+.inspectorFacts .factSelected dd {
+  max-inline-size: 190px;
 }
 
 .inspectorActions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 12px;
+  justify-self: end;
+  flex: none;
+}
+
+.router .inspectorActions .bindButton {
+  padding-block: 7px;
+  padding-inline: 12px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  background: color-mix(in srgb, var(--brand) 15%, transparent);
+  color: var(--knoux-8);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.router .inspectorActions .bindButton:hover,
+.router .inspectorActions .bindButton:focus-visible {
+  border-color: var(--knoux-8);
+  color: var(--text-1);
 }
 
 .providerLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 50%, transparent);
-  background: color-mix(in srgb, var(--bg-1) 80%, transparent);
-  font: 600 12px var(--font-mono, monospace);
-  color: var(--text-1);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  padding-block: 4px;
 }
+
 .providerLink:hover,
 .providerLink:focus-visible {
-  border-color: var(--warm-4);
-  box-shadow: 0 0 18px color-mix(in srgb, var(--warm-4) 40%, transparent);
+  color: var(--warm-4);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .router:not([data-reduced]) .orbitPulse { animation: orbitSweep 14s linear infinite; }
-  /* The bloom breathes instead of the sphere's box-shadow: opacity on a small
-     gradient layer costs a composited frame, not a full shadow repaint. */
-  .router:not([data-reduced]) .nucleus::after { animation: nucleus-bloom 4.6s ease-in-out infinite; }
-  .router:not([data-reduced])[data-routing='true'] .spoke[data-configured='true'] {
-    stroke-dasharray: 6 6;
-    animation: route-signal 1.2s linear infinite;
-  }
-  .router:not([data-reduced])[data-routing='true'] .nucleus {
-    animation: route-halo 1.4s ease-in-out infinite alternate;
-  }
-}
+/* ------------------------------------------------------------------ *
+ * Input + outcome row. The outcome panel never grows the row: its
+ * scroll region is bounded and marked data-audit-allow-clip in the TSX.
+ * ------------------------------------------------------------------ */
 
-@media (prefers-reduced-motion: reduce) {
-  .orbitPulse,
-  .spoke,
-  .nucleus,
-  .nucleus::after,
-  .orbitNode {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-.router[data-reduced] .orbitPulse,
-.router[data-reduced] .spoke,
-.router[data-reduced] .nucleus,
-.router[data-reduced] .nucleus::after,
-.router[data-reduced] .orbitNode {
-  animation: none !important;
-  transition: none !important;
-}
-
-@keyframes nucleus-bloom { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
-@keyframes orbitSweep { to { stroke-dashoffset: -1000; } }
-@keyframes route-signal { to { stroke-dashoffset: -24; } }
-@keyframes route-halo { to { box-shadow: 0 0 46px var(--brand), inset 0 0 24px color-mix(in srgb, var(--text-2) 53.33%, transparent); } }
-
-/* ----------------------------------------------------------- router input/output */
-.routingStage {
-  position: relative;
-  z-index: 1;
+/* The dock is bounded, not content-sized: a resolved decision adds reasons,
+   a candidates table and a fallback chain, and if those were allowed to grow
+   the row they would shrink the ring until the orbital solver could no longer
+   place a single pill. The decision scroll region absorbs the excess. */
+.bottomRow {
+  flex: 0 1 auto;
+  max-block-size: 55%;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: clamp(16px, 1.6vw, 24px);
+  gap: 16px;
   align-items: stretch;
-}
-
-/* Both panels are the same contained surface the Build dashboard uses. */
-.routingStage .prompt:global(.dev-panel),
-.outcome > :global(.dev-panel) {
-  position: relative;
+  min-block-size: 0;
   min-width: 0;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--text-2) 38%, transparent);
-  border-radius: 18px;
-  background: linear-gradient(152deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent) 68%);
+}
+
+.inputPanel,
+.outcomePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: var(--panel-pad-y);
+  padding-inline: var(--panel-pad-x);
+  min-block-size: 0;
+  max-block-size: 100%;
+}
+
+.outcomePanel > * {
+  flex: none;
+}
+
+.router[data-outcome="active"] .outcomePanel {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
   box-shadow:
-    0 16px 38px color-mix(in srgb, var(--bg-0) 52%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--text-2) 26%, transparent);
-  overflow: hidden;
-}
-.routingStage .prompt:global(.dev-panel)::after,
-.outcome > :global(.dev-panel)::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: .6;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 26%, transparent), transparent 22%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 10%, transparent), transparent 24%);
-}
-.routingStage .prompt:global(.dev-panel):hover::after,
-.outcome > :global(.dev-panel):hover::after {
-  opacity: .8;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 34%, transparent), transparent 20%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 16%, transparent), transparent 24%);
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 7%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--gold) 50%, transparent);
 }
 
-.router :global(.dev-panel__head) {
-  position: relative;
-  z-index: 1;
-  padding: 9px 14px;
-  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
-  background: color-mix(in srgb, var(--bg-2) 62%, transparent);
+.panelHead,
+.outcomeHead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
-.router :global(.dev-panel__body) { position: relative; z-index: 1; padding: 12px 14px 13px; }
 
-.router .prompt textarea {
-  width: 100%;
-  min-height: 58px;
-  max-height: 120px;
-  resize: vertical;
-  padding: 10px 11px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 60%, transparent);
-  border-radius: 12px;
-  background: linear-gradient(140deg, color-mix(in srgb, var(--bg-2) 92%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
-  color: var(--text-1);
-  font-weight: 400;
+.panelHead {
   font-size: 12.5px;
-  line-height: 1.5;
-  font-family: inherit;
-  box-shadow: inset 0 0 18px color-mix(in srgb, var(--text-3) 20%, transparent);
-  outline: none;
-}
-.router .prompt textarea:focus-visible {
-  border-color: var(--text-1);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--warm-4) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 28%, transparent);
-}
-.router .prompt textarea::placeholder { color: var(--text-3); }
-
-.router .prompt :global(.dev-field) {
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
-  background: color-mix(in srgb, var(--bg-1) 82%, transparent);
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--text-1);
 }
-.router .prompt :global(.dev-field:focus-visible) {
-  border-color: var(--text-1);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--warm-4) 32%, transparent);
+
+.outcomeHead {
+  justify-content: space-between;
 }
 
-/* The primary action is the Build dashboard's gold, not a violet outline. */
-.goldAction {
+.outcomeTitle {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--gold) 80%, transparent);
-  background: linear-gradient(150deg, var(--gold), var(--gold));
-  color: var(--bg-2);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: 0 0 20px color-mix(in srgb, var(--gold) 36%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 80%, transparent);
-  transition: transform .18s ease, box-shadow .18s ease;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-1);
 }
-.goldAction:hover:not(:disabled),
-.goldAction:focus-visible:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--gold) 55%, transparent);
-}
-.goldAction:disabled {
-  cursor: not-allowed;
-  opacity: .48;
-  transform: none;
-  box-shadow: none;
-}
-.goldAction svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.inputGrid {
-  display: grid;
-  gap: 10px;
+.panelHead svg,
+.outcomeTitle svg {
+  inline-size: 16px;
+  block-size: 16px;
+  stroke: var(--brand);
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.promptInput {
+  inline-size: 100%;
+  block-size: var(--prompt-h);
+  resize: none;
+  padding-block: 10px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 55%, transparent);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.promptInput::placeholder {
+  color: var(--text-3);
+}
+
+.promptInput:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 28%, transparent);
 }
 
 .controlRow {
   display: grid;
-  grid-template-columns: minmax(140px, 1fr) auto;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   gap: 12px;
-}
-.controlField,
-.modeGroup {
-  display: grid;
-  gap: 5px;
   min-width: 0;
 }
+
 .controlLabel {
-  font: 600 12px/1 var(--font-mono, monospace);
-  letter-spacing: .07em;
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-2);
-}
-.controlField select { width: 100%; min-width: 0; padding: 8px; }
-.modeGroup :global(.dev-tabs) { margin: 0; }
-
-.sendNote {
-  font: 500 12px/1.35 var(--font-mono, monospace);
-  color: var(--text-2);
-  max-width: 34ch;
+  color: var(--text-3);
+  margin-block-end: 5px;
+  white-space: nowrap;
 }
 
-.manualFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.manualField { display: grid; gap: 4px; min-width: 0; }
-.manualField > span { font: 600 12px/1 var(--font-mono, monospace); letter-spacing: .07em; text-transform: uppercase; color: var(--text-2); }
-.manualField select,
-.manualField input { width: 100%; min-width: 0; padding: 8px; }
+.selectField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.selectField .controlLabel {
+  margin-block-end: 0;
+  flex: none;
+}
+
+.modeGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.modeGroup .controlLabel {
+  margin-block-end: 0;
+}
+
+.modeTabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 55%, transparent);
+  flex: none;
+}
+
+.router .modeTabs .modeTab {
+  padding-block: 6px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  min-block-size: 0;
+}
+
+.router .modeTabs .modeTab[data-active="true"] {
+  background: color-mix(in srgb, var(--brand) 38%, var(--bg-1));
+  border-color: color-mix(in srgb, var(--brand) 65%, transparent);
+  color: var(--text-1);
+  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--brand) 60%, transparent);
+}
+
+.router .modeTabs .modeTab:hover,
+.router .modeTabs .modeTab:focus-visible {
+  color: var(--text-1);
+  border-color: color-mix(in srgb, var(--knoux-8) 55%, transparent);
+}
+
+.selectInput,
+.textInput {
+  inline-size: 100%;
+  min-width: 0;
+  block-size: 34px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 80%, transparent);
+  background: color-mix(in srgb, var(--bg-0) 55%, transparent);
+  color: var(--text-1);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.selectInput:focus-visible,
+.textInput:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+
+.selectField .selectInput {
+  flex: 1 1 auto;
+}
+
+.manualFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.manualField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.manualField .controlLabel {
+  margin-block-end: 0;
+  inline-size: 86px;
+  flex: none;
+}
 
 .inputFoot {
   display: grid;
-  gap: 9px;
-  margin-top: 9px;
+  gap: 10px;
+  min-width: 0;
+}
+
+.checkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  min-width: 0;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--text-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.check input {
+  inline-size: 15px;
+  block-size: 15px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--brand);
+  cursor: pointer;
 }
 
 .actionRow {
   display: flex;
-  align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
-}
-
-.checkRow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-}
-.check {
-  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px 14px;
   min-width: 0;
-  padding: 5px 8px;
-  border-radius: 9px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 30%, transparent);
-  background: color-mix(in srgb, var(--bg-1) 60%, transparent);
-  font-size: 12px;
-  color: var(--text-1);
-  cursor: pointer;
-  transition: border-color .18s ease, background .18s ease;
 }
-.check:hover { border-color: color-mix(in srgb, var(--warm-4) 60%, transparent); }
-.check:has(:checked) {
-  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
-  background: color-mix(in srgb, var(--bg-2) 50%, transparent);
-  color: var(--text-1);
-}
-.check input { accent-color: var(--gold); flex: none; margin: 0; }
-.check span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.tableScroll {
-  max-height: 300px;
-  overflow: auto;
-  border-radius: 0 0 18px 18px;
-}
-.tableScroll:focus-visible { outline: 2px solid var(--text-1); outline-offset: -2px; }
-
-.router :global(.dev-panel) {
-  min-width: 0;
-  padding: 0;
-  border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent);
-  border-radius: 14px;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 86.67%, transparent), color-mix(in srgb, var(--bg-0) 96.08%, transparent) 68%);
-  box-shadow: 0 12px 35px color-mix(in srgb, var(--bg-0) 47.45%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 11.37%, transparent);
-  transition: border-color .22s ease, box-shadow .22s ease;
-}
-.router :global(.dev-panel):hover {
-  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
-  box-shadow: 0 12px 35px color-mix(in srgb, var(--bg-0) 47.45%, transparent), inset 0 0 18px color-mix(in srgb, var(--text-3) 11.37%, transparent), 0 0 26px color-mix(in srgb, var(--gold) 14%, transparent);
-}
-.router :global(.dev-panel__head) {
-  padding: 14px 18px;
-  border-radius: 14px 14px 0 0;
-  background: color-mix(in srgb, var(--bg-2) 61.18%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 20.39%, transparent);
-}
-.router :global(.dev-panel__body) { padding: 18px 18px 16px; }
-.router :global(.dev-kv-table) { width: 100%; border-collapse: collapse; }
-.router :global(.dev-kv-table) th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 9px 12px;
-  text-align: start;
-  font: 600 12px var(--font-mono, monospace);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--text-2);
-  border-bottom: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
-  background: color-mix(in srgb, var(--bg-2) 94.9%, transparent);
-}
-.router :global(.dev-kv-table) td {
-  padding: 9px 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--text-3) 12%, transparent);
-  color: var(--text-1);
-  font-size: 12.5px;
-}
-.router :global(.dev-kv-table) tbody tr:hover { background: color-mix(in srgb, var(--text-3) 17%, transparent); }
-.router :global(.dev-tag) {
+.router .actionRow .goldAction {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
+  gap: 8px;
+  padding-block: 10px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  background: linear-gradient(135deg, var(--gold), var(--warm-2));
+  color: var(--knoux-1);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 35%, transparent),
+    0 10px 26px -10px color-mix(in srgb, var(--gold) 60%, transparent);
+  flex: none;
+}
+
+.router .actionRow .goldAction svg {
+  inline-size: 15px;
+  block-size: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.router .actionRow .goldAction:hover:not(:disabled),
+.router .actionRow .goldAction:focus-visible:not(:disabled) {
+  border-color: var(--knoux-8);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 40%, transparent),
+    0 12px 30px -10px color-mix(in srgb, var(--gold) 75%, transparent);
+}
+
+.router .actionRow .goldAction:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sendNote {
+  flex: 1 1 200px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Decision content.
+ * ------------------------------------------------------------------ */
+
+/* A decision adds reasons, a candidates table and a fallback chain. The
+   region is bounded by design and scrolls inside the panel, so resolving a
+   route never grows the dock and never steals the ring's measured height. */
+.outcomeScroll {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-width: 0;
+  max-block-size: var(--outcome-h, 190px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-inline-end: 6px;
+}
+
+.outcomeScroll::-webkit-scrollbar {
+  inline-size: 8px;
+}
+
+.outcomeScroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--brand) 45%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-2) 55%, transparent);
-  font: 600 12px var(--font-mono, monospace);
-  letter-spacing: .05em;
-  color: var(--text-1);
 }
-.router :global(.dev-tag)[data-tone='ok'] { border-color: color-mix(in srgb, var(--gold) 70%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--gold); box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 26%, transparent); }
-.router :global(.dev-tag)[data-tone='bad'] { border-color: color-mix(in srgb, var(--err) 50%, transparent); background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-2); box-shadow: 0 0 10px color-mix(in srgb, var(--err) 20%, transparent); }
 
-.router :global(.dev-route) > :global(.dev-page-heading):first-child { margin-block-end: 0; padding-bottom: 4px; }
-.router :global(.dev-route) > :global(.dev-page-heading):first-child > :global(.dev-mini-label) { display: none; }
-.router :global(.dev-route) > :global(.dev-page-heading):first-child h1 { font-size: clamp(19px, 1.9vw, 25px); margin-block: 0; }
-.router :global(.dev-route) > :global(.dev-page-heading):first-child p { display: none; }
-.router :global(.dev-tabs) { margin: 6px 0 10px; }
-
-/* The decision panel keeps the reference's quiet signal curve in its own
-   lower region, behind the real result text. Pure SVG, no animation. */
-.decisionBody { position: relative; isolation: isolate; }
-.decisionBody::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-  opacity: .6;
-  background:
-    radial-gradient(60% 44% at 50% 0%, color-mix(in srgb, var(--brand) 24%, transparent), transparent 70%),
-    linear-gradient(180deg, color-mix(in srgb, var(--text-2) 28%, transparent), transparent 20%),
-    linear-gradient(0deg, color-mix(in srgb, var(--gold) 14%, transparent), transparent 24%);
+.router :global(.dev-tag) {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  padding-block: 4px;
+  padding-inline: 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brand) 42%, transparent);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--knoux-8);
 }
-.decisionBody > * { position: relative; z-index: 1; }
-.decisionWave {
-  position: absolute;
-  inset-inline-start: 0;
-  inset-inline-end: 0;
-  bottom: 0;
-  height: 108px;
-  width: 100%;
-  pointer-events: none;
-  opacity: .5;
-}
-.outcome { min-width: 0; overflow-wrap: anywhere; }
-.outcome > p { padding: 16px; }
 
-.reasonList { margin: 7px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; }
-.reasonList li { font-size: 12px; line-height: 1.45; color: var(--text-1); }
+.router :global(.dev-tag[data-tone="ok"]) {
+  border-color: color-mix(in srgb, var(--ok) 60%, transparent);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+}
+
+.router :global(.dev-tag[data-tone="bad"]) {
+  border-color: color-mix(in srgb, var(--err) 60%, transparent);
+  background: color-mix(in srgb, var(--err) 14%, transparent);
+  color: var(--err);
+}
+
+.router :global(.dev-tag[data-tone="warn"]) {
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold);
+}
 
 .selectedStrip {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
 }
 
-.decisionMeta { display: grid; gap: 5px; }
-.decisionMeta strong {
-  font: 600 12px var(--font-mono, monospace);
-  letter-spacing: .09em;
-  text-transform: uppercase;
+.selectedModel {
+  font-family: var(--font-mono, monospace);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.decisionLabel {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-3);
+  margin-block-start: 12px;
+  margin-inline: 0;
+  margin-block-end: 5px;
+}
+
+.reasonList {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 3px;
+}
+
+.reasonList li {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.reasonList li::marker {
+  color: var(--brand);
+}
+
+.decisionNote {
+  margin-block-start: 10px;
+  margin-inline: 0;
+  margin-block-end: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.fallbackRow {
+  min-width: 0;
+}
+
+.fallbackChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 2px;
+}
+
+.fallbackChips :global(.dev-tag) {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.outcomeError p {
+  margin-block-start: 8px;
+  margin-inline: 0;
+  margin-block-end: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--err);
+  overflow-wrap: anywhere;
+}
+
+.decisionIdle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.decisionIdle p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--text-2);
 }
 
-.blocker {
-  padding: 12px;
-  border-radius: 11px;
-  border: 1px solid color-mix(in srgb, var(--err) 50%, transparent);
-  background: color-mix(in srgb, var(--bg-2) 50%, transparent);
-}
-.blocker strong { color: var(--text-2); font-size: 12.5px; }
-.blocker p { margin: 6px 0 0; }
-
-.candidatePanel { margin-top: 16px; }
-
-.routingStage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
-  gap: clamp(12px, 2vw, 28px);
-  align-items: start;
+.decisionWaveWrap {
+  min-width: 0;
 }
 
-.routingStage .prompt:global(.dev-panel),
-.outcome > :global(.dev-panel) {
-  padding: 0;
-  border-radius: 26px;
-  background: linear-gradient(148deg, color-mix(in srgb, var(--bg-2) 92.55%, transparent), color-mix(in srgb, var(--bg-1) 93.33%, transparent) 62%);
-  box-shadow: 0 18px 44px color-mix(in srgb, var(--bg-0) 63.53%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-2) 38.82%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--brand) 40%, transparent);
+.decisionWave {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--wave-h);
 }
 
-.routingStage :global(.dev-panel__head) { border-radius: 25px 25px 0 0; }
-.outcome { min-width: 0; overflow-wrap: anywhere; }
-.outcome > p { padding: 16px; }
-
-@media (max-width: 1180px) {
-  .orbitalInspector { grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr); }
-  .inspectorActions { grid-column: 1 / -1; justify-content: flex-end; }
+.candidates {
+  margin-block-start: 4px;
+  min-width: 0;
 }
 
-@media (max-width: 1024px) {
-  .title { min-height: 0; grid-template-columns: auto minmax(0, 1fr); padding-block: 14px; }
-  .titleState { grid-column: 1 / -1; justify-items: start; }
-  .stateNote { text-align: start; max-width: none; }
-  .orbitalStage { min-height: 0; display: grid; gap: 14px; }
-  .orbitalSvg { display: none; }
-  .nucleus {
-    position: static;
-    transform: none;
-    justify-self: center;
-    width: auto;
-    min-width: 220px;
-    aspect-ratio: auto;
-    border-radius: 999px;
-    padding: 12px 22px;
+.candidateScroll {
+  overflow: auto;
+  max-block-size: 190px;
+  border: 1px solid color-mix(in srgb, var(--line-strong) 70%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-0) 45%, transparent);
+}
+
+.candidateTable {
+  inline-size: 100%;
+  min-inline-size: 520px;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.candidateTable th,
+.candidateTable td {
+  padding-block: 6px;
+  padding-inline: 9px;
+  border-block-end: 1px solid color-mix(in srgb, var(--line) 120%, transparent);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.candidateTable th {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  position: sticky;
+  top: 0;
+  background: var(--bg-1);
+}
+
+.candidateTable td {
+  color: var(--text-2);
+}
+
+.candidateTable td:nth-child(2) {
+  font-family: var(--font-mono, monospace);
+  color: var(--text-1);
+}
+
+/* Mobile brief + sheet controls stay visually unavailable outside the
+   phone tier; the scroll region carries the full decision there. */
+.router .outcomeHead .sheetClose {
+  display: none;
+  padding-block: 6px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}
+
+.outcomeBrief {
+  display: none;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid color-mix(in srgb, var(--line) 120%, transparent);
+  margin-block-start: 2px;
+  min-width: 0;
+}
+
+.briefText {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.router .outcomeBrief .briefOpen {
+  padding-block: 6px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}
+
+.router .outcomeBrief .briefOpen:hover,
+.router .outcomeBrief .briefOpen:focus-visible,
+.router .outcomeHead .sheetClose:hover,
+.router .outcomeHead .sheetClose:focus-visible {
+  border-color: var(--gold);
+  color: var(--warm-4);
+}
+
+/* ------------------------------------------------------------------ *
+ * Height tiers (viewport). Base above is the medium tier.
+ * ------------------------------------------------------------------ */
+
+@media (min-height: 1000px) {
+  .router {
+    --nucleus-size: 164px;
+    --prompt-h: 68px;
+    --pill-pad-y: 11px;
+    --pill-pad-x: 10px;
+    --pill-gap: 5px;
+    --mark-size: 20px;
+    --hero-h2: 26px;
+    --panel-pad-y: 16px;
+    --panel-pad-x: 24px;
+    --wave-h: 92px;
+    --ring-count: 25px;
+    --spacer-h: 12px;
   }
-  .orbitNodes {
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+}
+
+@media (max-height: 859px) {
+  .router {
+    --nucleus-size: 136px;
+    --prompt-h: 38px;
+    --outcome-h: 120px;
+    --pill-pad-y: 8px;
+    --pill-pad-x: 7px;
+    --pill-gap: 4px;
+    --mark-size: 16px;
+    --hero-h2: 20px;
+    --panel-pad-y: 12px;
+    --panel-pad-x: 14px;
+    --wave-h: 60px;
+    --ring-count: 19px;
+    --spacer-h: 6px;
+  }
+
+  .router :global(.dev-page-heading) p {
+    display: none;
+  }
+
+  .heroCopy p {
+    display: none;
+  }
+
+  .stateNote {
+    display: none;
+  }
+
+  .ekg {
+    display: none;
+  }
+
+  .inspectorFacts > div {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  .inputPanel,
+  .outcomePanel {
     gap: 8px;
   }
-  .orbitNode {
-    position: static;
-    transform: none;
-    max-width: none;
-    width: 100%;
-    border-radius: 14px;
+
+  .ringPanel,
+  .inputPanel {
+    --panel-pad-y: 10px;
   }
-  .orbitNode[data-selected='true'] { transform: none; }
-  .orbitalInspector { grid-template-columns: minmax(0, 1fr); }
-  .inspectorFacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .inspectorActions { grid-column: auto; justify-content: flex-start; }
+
+  .router :global(.dev-page-heading) h1 {
+    font-size: 24px;
+    margin-block: 1px 2px;
+  }
+
+  .router .actionRow .goldAction {
+    padding-block: 7px;
+  }
+
+  .promptInput {
+    padding-block: 6px;
+  }
 }
 
-@media (max-width: 900px) {
-  .checkRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Short viewports at desktop width: if the solver ever falls back to
+   the grid there, the nucleus overlays the constellation centre
+   instead of pushing pills out of the stage. */
+@media (min-height: 860px) and (max-height: 999px) {
+  .router {
+    --outcome-h: 160px;
+  }
 }
 
-@media (max-width: 820px) {
-  .routingStage { grid-template-columns: minmax(0, 1fr); }
+@media (max-height: 999px) {
+  /* The AI Center boilerplate paragraph is the first pressure release:
+     the hero copy below it carries the same description, and the ring
+     needs the height far more at 900/941px viewports. */
+  .router :global(.dev-page-heading) p {
+    display: none;
+  }
+
+  .inspectorWho {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .inspectorFacts > div {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  .heroCopy p,
+  .stateNote,
+  .ekg,
+  .heroIcon,
+  .ringSummary {
+    display: none;
+  }
+
+  .router :global(.dev-page-heading .dev-mini-label) {
+    display: none;
+  }
+
+  .ringTitle {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .router .actionRow .goldAction {
+    padding-block: 8px;
+  }
+
+  .orbitalStage[data-mode="grid"] .nucleus {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: calc(var(--nucleus-size) * 0.62);
+    block-size: calc(var(--nucleus-size) * 0.62);
+  }
+
+  .orbitalStage[data-mode="grid"] .orbitNodes {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    block-size: 100%;
+    align-content: center;
+  }
 }
 
-@media (max-width: 620px) {
-  .title { grid-template-columns: minmax(0, 1fr); }
-  .titleIcon { display: none; }
-  .manualFields { grid-template-columns: minmax(0, 1fr); }
-  .orbitNodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .inspectorFacts { grid-template-columns: minmax(0, 1fr); }
+/* ------------------------------------------------------------------ *
+ * Width tiers (container = .router itself).
+ * ------------------------------------------------------------------ */
+
+@container (max-width: 1024px) {
+  /* Inspector density release: the Auth fact and the transport line fold
+     away below desktop width so identity, state, models and the selected
+     model always share one row. All four facts remain at full width. */
+  .inspectorFacts .factAuth {
+    display: none;
+  }
+
+  .inspectorWho span {
+    display: none;
+  }
+
+  .orbitalInspector {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  }
+
+  .ringPanel {
+    --panel-pad-y: 10px;
+    gap: 6px;
+  }
+
+  .orbitalStage {
+    --pill-pad-x: 6px;
+  }
 }
 
-@media (max-width: 440px) {
-  .checkRow { grid-template-columns: minmax(0, 1fr); }
+/* Constipation of the constellation fallback on the small-desktop range:
+   when the solver cannot place the ring (short viewport, tall manual form),
+   the grid must still fit its stage. Phones keep their own measured design. */
+@container (min-width: 560px) and (max-width: 1024px) {
+  .orbitalStage[data-mode="grid"] {
+    --pill-pad-y: 3px;
+    --pill-gap: 3px;
+    --mark-size: 14px;
+  }
+}
+
+@container (max-width: 859px) {
+  .orbitalStage {
+    --nucleus-size: 124px;
+    --pill-pad-y: 8px;
+    --pill-pad-x: 7px;
+    --pill-gap: 4px;
+    --mark-size: 16px;
+  }
+
+  .router :global(.dev-route) {
+    --spacer-h: 6px;
+  }
+
+  .heroCopy p,
+  .stateNote,
+  .ekg {
+    display: none;
+  }
+
+  .ringSummary {
+    display: none;
+  }
+
+  .ringTitle {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nodeState {
+    display: none;
+  }
+
+  .bottomRow {
+    --prompt-h: 54px;
+    --panel-pad-y: 12px;
+  }
+
+  .modeGroup .controlLabel {
+    display: none;
+  }
+
+  .inspectorWho {
+    display: grid;
+  }
+
+  .inspectorFacts dd {
+    font-size: 12px;
+  }
+
+  .inspectorFacts .factSelected dd {
+    max-inline-size: 150px;
+  }
+}
+
+@container (max-width: 559px) {
+  .router :global(.dev-page-heading) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    padding-block: 4px 2px;
+  }
+
+  .router :global(.dev-page-heading) h1 {
+    font-size: 22px;
+    margin: 0;
+  }
+
+  .router :global(.dev-page-heading) p {
+    display: none;
+  }
+
+  .router :global(.dev-page-heading .dev-mini-label) {
+    display: none;
+  }
+
+  .router :global(.dev-tab) {
+    min-block-size: 25px;
+    padding-inline: 8px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding-block: 8px;
+    padding-inline: 12px;
+  }
+
+  .heroIcon {
+    display: none;
+  }
+
+  .heroState {
+    display: none;
+  }
+
+  .ringTitle :global(.dev-mini-label) {
+    display: none;
+  }
+
+  .ringCount {
+    font-size: 17px;
+  }
+
+  .orbitalStage {
+    --pill-pad-y: 4px;
+    --pill-pad-x: 5px;
+  }
+
+  .nodeBeacon {
+    display: none;
+  }
+
+  .inputPanel {
+    --prompt-h: 38px;
+    --panel-pad-y: 10px;
+    gap: 8px;
+  }
+
+  .promptInput {
+    padding-block: 6px;
+  }
+
+  .ringPanel {
+    --panel-pad-y: 8px;
+    gap: 6px;
+  }
+
+  .nodeMark {
+    display: none;
+  }
+
+  .nodeName {
+    line-height: 1.25;
+  }
+
+  .check {
+    font-size: 12px;
+  }
+
+  .checkRow {
+    gap: 4px 10px;
+  }
+
+  .router .actionRow .goldAction {
+    padding-block: 8px;
+    padding-inline: 16px;
+  }
+
+  .sendNote {
+    flex: 1 1 150px;
+  }
+
+  .heroCopy h2 {
+    font-size: 18px;
+  }
+
+  .heroCopy p {
+    display: none;
+  }
+
+  .stateNote {
+    display: none;
+  }
+
+  .ekg {
+    display: none;
+  }
+
+  .bottomRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ringSummary {
+    display: none;
+  }
+
+  .ringTitle {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Phone constellation: three equal columns, the state word drops
+     (the inspector still reports it), and the nucleus floats over the
+     centre of the grid — exactly how the desktop ring composes. */
+  .orbitalStage[data-mode="grid"] .nucleus {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    inline-size: calc(var(--nucleus-size) * 0.58);
+    block-size: calc(var(--nucleus-size) * 0.58);
+  }
+
+  .orbitalStage[data-mode="grid"] .orbitNodes {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    block-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: center;
+    gap: 6px;
+  }
+
+  .orbitalStage[data-mode="grid"] .orbitNode {
+    inline-size: 100%;
+    white-space: normal;
+  }
+
+  .nodeState {
+    display: none;
+  }
+
+  .nodeName {
+    overflow-wrap: anywhere;
+  }
+
+  .controlRow .controlLabel {
+    display: none;
+  }
+
+  .manualField .controlLabel {
+    display: none;
+  }
+
+  .orbitalInspector {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  .inspectorWho {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .inspectorFacts .factAuth,
+  .inspectorFacts .factModels,
+  .inspectorFacts > div:not(.factSelected) {
+    display: none;
+  }
+
+  .inspectorFacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px 14px;
+  }
+
+  .inspectorFacts > div:not(:first-child) {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  .inspectorFacts .factSelected dd {
+    max-inline-size: none;
+  }
+
+  .inspectorActions {
+    justify-self: start;
+  }
+
+  .providerLink {
+    padding-block: 2px;
+  }
+
+  /* Phone decision surface: idle hides the panel entirely; an active
+     decision collapses to a brief bar whose Details button opens the
+     bounded sheet. Close returns to the bar. No control is decorative. */
+  .router[data-outcome="idle"] .outcomePanel {
+    display: none;
+  }
+
+  .router[data-outcome="active"] .outcomeHead,
+  .router[data-outcome="active"] .outcomeScroll {
+    display: none;
+  }
+
+  .router[data-outcome="active"] .outcomeBrief {
+    display: flex;
+    border-block-start: 0;
+    padding-block-start: 0;
+    margin-block-start: 0;
+  }
+
+  .router[data-sheet="open"] .outcomePanel {
+    position: fixed;
+    inset-block: 10px;
+    inset-inline: 10px;
+    z-index: 90;
+    display: flex;
+  }
+
+  .router[data-sheet="open"] .outcomeHead {
+    display: flex;
+  }
+
+  .router[data-sheet="open"] .outcomeScroll {
+    display: block;
+  }
+
+  .router[data-sheet="open"] .outcomeBrief {
+    display: none;
+  }
+
+  .router[data-sheet="open"] .outcomeHead .sheetClose {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion: one travelling pulse on the outer ring, nothing else moves
+ * layout. Reduced motion stops every animation and transition here.
+ * ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbitPulse {
+    animation: router-ring-drift 26s linear infinite;
+  }
+
+  .router .orbitNodes .orbitNode {
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, transform 180ms ease;
+  }
+
+  .ringPanel,
+  .inputPanel,
+  .outcomePanel,
+  .hero {
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  @keyframes router-ring-drift {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -1000;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel::after,
-  .orbitalSection::after,
-  .goldAction,
-  .providerLink,
-  .check {
+  .router *,
+  .router *::before,
+  .router *::after {
+    animation: none !important;
     transition: none !important;
   }
 }

@@ -7,7 +7,7 @@ import { ambientLevel, onAmbientLevel, type AmbientLevel } from '@/lib/motion/am
 import { readKnouxColor } from '@/lib/knoux-runtime-colors';
 
 /** Persistent canonical identity; routes change the scatter impulse, never the pool. */
-export function BuildLivingMarkBackdrop({ constellation }: { constellation: boolean }) {
+export function BuildLivingMarkBackdrop({ constellation = false }: { constellation?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const transition = useRef(0);
   const pathname = usePathname();

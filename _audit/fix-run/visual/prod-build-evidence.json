@@ -1,0 +1,84 @@
+{
+  "base": "http://127.0.0.1:3347",
+  "dist": ".next-verify",
+  "viewports": {
+    "desktop": {
+      "hook": "undefined",
+      "pose": "dormant",
+      "anger": "0",
+      "texts": [
+        "K",
+        "استجابة"
+      ],
+      "nodes": 128,
+      "images": 0,
+      "dock": {
+        "left": 16,
+        "top": 663,
+        "right": 176,
+        "bottom": 901
+      },
+      "svg": {
+        "width": 160,
+        "height": 203
+      },
+      "scrollHeight": 941,
+      "innerHeight": 941,
+      "innerWidth": 1670,
+      "animations": 0,
+      "file": "K:\\Knoux Projects\\KNOuX Store\\Base\\_audit\\fix-run\\visual\\prod-build-desktop-1670x941.png"
+    },
+    "tablet": {
+      "hook": "undefined",
+      "pose": "dormant",
+      "anger": "0",
+      "texts": [
+        "K",
+        "استجابة"
+      ],
+      "nodes": 128,
+      "images": 0,
+      "dock": {
+        "left": 16,
+        "top": 902,
+        "right": 176,
+        "bottom": 1140
+      },
+      "svg": {
+        "width": 160,
+        "height": 203
+      },
+      "scrollHeight": 1180,
+      "innerHeight": 1180,
+      "innerWidth": 820,
+      "animations": 0,
+      "file": "K:\\Knoux Projects\\KNOuX Store\\Base\\_audit\\fix-run\\visual\\prod-build-tablet-820x1180.png"
+    },
+    "mobile": {
+      "hook": "undefined",
+      "pose": "dormant",
+      "anger": "0",
+      "texts": [
+        "K",
+        "استجابة"
+      ],
+      "nodes": 128,
+      "images": 0,
+      "dock": {
+        "left": 8,
+        "top": 682,
+        "right": 80,
+        "bottom": 808
+      },
+      "svg": {
+        "width": 72,
+        "height": 91
+      },
+      "scrollHeight": 844,
+      "innerHeight": 844,
+      "innerWidth": 390,
+      "animations": 0,
+      "file": "K:\\Knoux Projects\\KNOuX Store\\Base\\_audit\\fix-run\\visual\\prod-build-mobile-390x844.png"
+    }
+  }
+}

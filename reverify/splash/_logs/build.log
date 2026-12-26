@@ -1,0 +1,247 @@
+
+> knoux-digital-headquarters@0.1.0 build
+> node scripts/build.mjs
+
+Γû▓ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local
+Γ£ô Running next.config.mjs took 129ms
+- Experiments (use with caution):
+  Γ¿» serverSourceMaps
+  Γ¿» turbopackSourceMaps
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 18.0s
+  Running TypeScript ...
+  Finished TypeScript in 42s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/143) ...
+  Generating static pages using 3 workers (35/143) 
+  Generating static pages using 3 workers (71/143) 
+  Generating static pages using 3 workers (107/143) 
+Γ£ô Generating static pages using 3 workers (143/143) in 5.4s
+  Finalizing page optimization ...
+
+Route (app)                                             Revalidate  Expire
+Γöî Γùï /
+Γö£ Γùï /_not-found
+Γö£ Γùï /about
+Γö£ ╞Æ /account
+Γö£ ╞Æ /api/build/agents
+Γö£ ╞Æ /api/build/agents/[slug]
+Γö£ ╞Æ /api/build/ai/arena
+Γö£ ╞Æ /api/build/ai/generate
+Γö£ ╞Æ /api/build/ai/models
+Γö£ ╞Æ /api/build/ai/models/refresh
+Γö£ ╞Æ /api/build/ai/prepare
+Γö£ ╞Æ /api/build/ai/providers
+Γö£ ╞Æ /api/build/ai/providers/probe
+Γö£ ╞Æ /api/build/ai/router
+Γö£ ╞Æ /api/build/ai/senshial
+Γö£ ╞Æ /api/build/ai/stream
+Γö£ ╞Æ /api/build/ai/usage
+Γö£ ╞Æ /api/build/bridge/control/enroll
+Γö£ ╞Æ /api/build/bridge/control/heartbeat
+Γö£ ╞Æ /api/build/bridge/control/jobs
+Γö£ ╞Æ /api/build/bridge/control/jobs/[id]
+Γö£ ╞Æ /api/build/bridge/control/poll
+Γö£ ╞Æ /api/build/bridge/control/register
+Γö£ ╞Æ /api/build/bridge/control/result
+Γö£ ╞Æ /api/build/bridge/control/status
+Γö£ ╞Æ /api/build/bridge/pair
+Γö£ ╞Æ /api/build/bridge/status
+Γö£ ╞Æ /api/build/bridge/ticket
+Γö£ ╞Æ /api/build/bridge/tools
+Γö£ ╞Æ /api/build/context
+Γö£ ╞Æ /api/build/environment
+Γö£ ╞Æ /api/build/exec
+Γö£ ╞Æ /api/build/file
+Γö£ ╞Æ /api/build/free-ai-universe
+Γö£ ╞Æ /api/build/free-ai-universe/notifications
+Γö£ ╞Æ /api/build/free-ai-universe/providers/[providerId]
+Γö£ ╞Æ /api/build/free-ai-universe/refresh
+Γö£ ╞Æ /api/build/free-ai-universe/trials
+Γö£ ╞Æ /api/build/generated-projects
+Γö£ ╞Æ /api/build/generated-projects/[operationId]
+Γö£ ╞Æ /api/build/generated-projects/[operationId]/bundle
+Γö£ ╞Æ /api/build/generated-projects/[operationId]/deploy
+Γö£ ╞Æ /api/build/git
+Γö£ ╞Æ /api/build/github
+Γö£ ╞Æ /api/build/integrations
+Γö£ ╞Æ /api/build/market/templates
+Γö£ ╞Æ /api/build/market/templates/[slug]
+Γö£ ╞Æ /api/build/project
+Γö£ ╞Æ /api/build/project/import
+Γö£ ╞Æ /api/build/proof-lab/state
+Γö£ ╞Æ /api/build/provider-os
+Γö£ ╞Æ /api/build/provider-os/credentials/validate
+Γö£ ╞Æ /api/build/providers
+Γö£ ╞Æ /api/build/providers/probe
+Γö£ ╞Æ /api/build/verify
+Γö£ ╞Æ /api/build/workflows
+Γö£ ╞Æ /api/commerce/orders
+Γö£ ╞Æ /api/commerce/orders/[id]
+Γö£ ╞Æ /api/commerce/products
+Γö£ ╞Æ /api/commerce/products/[id]
+Γö£ ╞Æ /api/contact
+Γö£ ╞Æ /api/domain/registration
+Γö£ ╞Æ /api/domain/search
+Γö£ ╞Æ /api/domain/status
+Γö£ ╞Æ /api/growth/campaigns
+Γö£ ╞Æ /api/growth/campaigns/review
+Γö£ ╞Æ /api/growth/capabilities
+Γö£ ╞Æ /api/growth/clients
+Γö£ ╞Æ /api/growth/connections/[platform]
+Γö£ ╞Æ /api/growth/creatives
+Γö£ ╞Æ /api/growth/intelligence/probe
+Γö£ ╞Æ /api/growth/media
+Γö£ ╞Æ /api/growth/oauth/[provider]/callback
+Γö£ ╞Æ /api/growth/oauth/[provider]/start
+Γö£ ╞Æ /api/health
+Γö£ ╞Æ /api/intelligence
+Γö£ ╞Æ /api/sentinel/catalog
+Γö£ ╞Æ /api/sentinel/reply
+Γö£ ╞Æ /api/sentinel/session
+Γö£ ╞Æ /api/signal/activity
+Γö£ ╞Æ /api/signal/claim
+Γö£ ╞Æ /api/signal/contribute
+Γö£ ╞Æ /api/signal/lookup
+Γö£ ╞Æ /api/signal/profile-preferences
+Γö£ ╞Æ /api/signal/report
+Γö£ ╞Æ /api/signal/sources
+Γö£ ╞Æ /api/signal/view
+Γö£ ╞Æ /api/signal/viewer-preference
+Γö£ ╞Æ /api/store/catalog
+Γö£ ╞Æ /api/store/checkout
+Γö£ ╞Æ /api/store/checkout/reconcile
+Γö£ ╞Æ /api/store/orders/[reference]
+Γö£ ╞Æ /api/store/quote
+Γö£ ╞Æ /api/store/webhooks/stripe
+Γö£ ╞Æ /api/version
+Γö£ ╞Æ /api/wordpress/catalog
+Γö£ ╞Æ /api/wordpress/drafts
+Γö£ ╞Æ /api/wordpress/operations
+Γö£ ╞Æ /api/wp-image
+Γö£ ╞Æ /auth/callback
+Γö£ ╞Æ /build
+Γö£ ╞Æ /build/agents
+Γö£ ╞Æ /build/agents/[slug]
+Γö£ ╞Æ /build/agents/studio
+Γö£ ╞Æ /build/agents/workflows
+Γö£ ╞Æ /build/ai
+Γö£ ╞Æ /build/ai/arena
+Γö£ ╞Æ /build/ai/control
+Γö£ ╞Æ /build/ai/models
+Γö£ ╞Æ /build/ai/providers
+Γö£ ╞Æ /build/ai/router
+Γö£ ╞Æ /build/ai/senshial
+Γö£ ╞Æ /build/ai/usage
+Γö£ ╞Æ /build/apps
+Γö£ ╞Æ /build/deployments
+Γö£ ╞Æ /build/docs
+Γö£ ╞Æ /build/engineering
+Γö£ ╞Æ /build/free-ai-universe
+Γö£ ╞Æ /build/market
+Γö£ ╞Æ /build/market/catalog
+Γö£ ╞Æ /build/market/library
+Γö£ ╞Æ /build/market/remix
+Γö£ ╞Æ /build/market/studio
+Γö£ ╞Æ /build/market/templates/[slug]
+Γö£ ╞Æ /build/pipeline
+Γö£ ╞Æ /build/platform
+Γö£ ╞Æ /build/powershell
+Γö£ ╞Æ /build/proof-lab
+Γö£ ╞Æ /build/proof-lab/new
+Γö£ ╞Æ /build/proof-lab/runs
+Γö£ ╞Æ /build/proof-lab/runs/[id]
+Γö£ ╞Æ /build/providers
+Γö£ ╞Æ /build/services
+Γö£ ╞Æ /build/settings
+Γö£ ╞Æ /build/terminal
+Γö£ ╞Æ /command
+Γö£ ╞Æ /command/analytics
+Γö£ ╞Æ /command/automations
+Γö£ ╞Æ /command/campaigns
+Γö£ ╞Æ /command/clients
+Γö£ ╞Æ /command/communities
+Γö£ ╞Æ /command/connections
+Γö£ ╞Æ /command/creative
+Γö£ ╞Æ /command/google
+Γö£ ╞Æ /command/intelligence
+Γö£ ╞Æ /command/leads
+Γö£ ╞Æ /command/reports
+Γö£ ╞Æ /command/settings
+Γö£ ╞Æ /command/social
+Γö£ Γùï /contact
+Γö£ Γùï /creative
+Γö£   /creative/[slug]
+Γöé Γö£ ΓùÅ /creative/brand-identity
+Γöé Γö£ ΓùÅ /creative/ui-ux
+Γöé Γö£ ΓùÅ /creative/art-direction
+Γöé Γöö ΓùÅ [+5 more paths]
+Γö£ Γùï /docs/kx-private-vpn
+Γö£ Γùï /engineering
+Γö£ Γùï /forgot-password
+Γö£ Γùï /growth
+Γö£   /growth/[slug]
+Γöé Γö£ ΓùÅ /growth/google-ads
+Γöé Γö£ ΓùÅ /growth/meta-ads
+Γöé Γö£ ΓùÅ /growth/social
+Γöé Γöö ΓùÅ [+2 more paths]
+Γö£ Γùï /icon.svg
+Γö£ Γùï /labs
+Γö£ Γùï /legal/kx-private-vpn/privacy
+Γö£ ╞Æ /login
+Γö£ Γùï /products
+Γö£   /products/[slug]
+Γöé Γö£ ΓùÅ /products/knoux-one
+Γöé Γö£ ΓùÅ /products/kforge
+Γöé Γö£ ΓùÅ /products/knoux-repair
+Γöé Γöö ΓùÅ [+4 more paths]
+Γö£ ╞Æ /proof-lab
+Γö£ ╞Æ /register
+Γö£ Γùï /robots.txt
+Γö£ Γùï /signal
+Γö£ Γùï /signal/business
+Γö£ Γùï /signal/claim
+Γö£ Γùï /signal/lookup
+Γö£ Γùï /signal/my-number
+Γö£ Γùï /signal/my-number/activity
+Γö£ Γùï /signal/my-number/labels
+Γö£ Γùï /signal/my-number/privacy
+Γö£ Γùï /signal/my-number/reputation
+Γö£ Γùï /signal/settings
+Γö£ Γùï /signal/watchlist
+Γö£ Γùï /sitemap.xml
+Γö£ Γùï /software/kx-private-vpn
+Γö£ Γùï /software/kx-private-vpn/releases
+Γö£ Γùï /solutions
+Γö£   /solutions/[slug]
+Γöé Γö£ ΓùÅ /solutions/start-a-business
+Γöé Γö£ ΓùÅ /solutions/launch-a-new-product
+Γöé Γö£ ΓùÅ /solutions/build-an-online-store
+Γöé Γöö ΓùÅ [+5 more paths]
+Γö£ Γùï /store
+Γö£ Γùï /store/admin
+Γö£ ╞Æ /store/order/[reference]
+Γö£ Γùï /support/kx-private-vpn
+Γö£ ╞Æ /update-password
+Γö£ ╞Æ /web
+Γö£   /web/[slug]
+Γöé Γö£ ΓùÅ /web/corporate-site
+Γöé Γö£ ΓùÅ /web/ecommerce
+Γöé Γö£ ΓùÅ /web/web-application
+Γöé Γöö ΓùÅ [+3 more paths]
+Γö£ Γùï /wordpress                                                 15m      1y
+Γö£ ╞Æ /wordpress/blocks
+Γö£ ╞Æ /wordpress/patterns
+Γö£ ╞Æ /wordpress/plugins
+Γö£ Γùï /wordpress/solutions
+Γö£ Γùï /wordpress/starter-sites
+Γö£ ╞Æ /wordpress/themes
+Γöö Γùï /work
+
+
+Γùï  (Static)   prerendered as static content
+ΓùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+╞Æ  (Dynamic)  server-rendered on demand
+

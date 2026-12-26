@@ -1,7 +1,9 @@
 'use client';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { EdgeSmoke } from '@/components/build/r3/EdgeSmoke';
+import { UniverseCinema } from './UniverseCinema';
 import styles from './free-ai-universe.module.css';
 import { OverviewView } from './views/OverviewView';
 import { ProviderDiscoveryView } from './views/ProviderDiscoveryView';
@@ -43,7 +45,7 @@ function UniverseHeader({ brandContext, unread, notificationsOpen, onToggleNotif
   return <header className={styles.topBar}>
     <div className={styles.topBarLeft}><span className={styles.brandMark} aria-hidden="true" />KNOUX <b>FREE AI UNIVERSE</b></div>
     <div className={styles.topBarStatus}>
-      <span>{brandContext}</span>
+      <span dir="ltr">{brandContext}</span>
       <button type="button" className={styles.syncButton} aria-expanded={notificationsOpen} aria-controls="universe-notifications" onClick={onToggleNotifications}>
         Notifications{unread > 0 ? <span aria-label={`${unread} unread`}> {unread}</span> : null}
       </button>
@@ -53,6 +55,7 @@ function UniverseHeader({ brandContext, unread, notificationsOpen, onToggleNotif
 }
 
 export function FreeAiUniverse() {
+  const stageRef = useRef<HTMLElement>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [tab, setTab] = useState<Tab>('overview');
   const [selectedProvider, setSelectedProvider] = useState<string | null>(null);
@@ -164,15 +167,17 @@ export function FreeAiUniverse() {
   // One element per tab, built only when the catalogue is renderable. React
   // mounts just the selected entry, so no hidden view runs its own effects.
   const views = snapshot && !loading && !error ? {
-    overview: <OverviewView snapshot={snapshot} markers={markers} selected={selected} onSelect={selectProvider} recentEvidence={recentEvidence} filters={{ query, setQuery, classes, toggleClass, resetFilters }} latestCheck={latestCheck} />,
+    overview: <OverviewView snapshot={snapshot} markers={markers} selected={selected} onSelect={selectProvider} recentEvidence={recentEvidence} filters={{ query, setQuery, classes, toggleClass, resetFilters }} latestCheck={latestCheck} onOpenProviders={() => setTab('providers')} />,
     providers: <ProviderDiscoveryView snapshot={snapshot} providers={discoveryProviders} query={query} setQuery={setQuery} offerClass={offerClass} setOfferClass={setOfferClass} apiOnly={apiOnly} setApiOnly={setApiOnly} noCard={noCard} setNoCard={setNoCard} selected={selected} onSelect={selectProvider} detailTab={detailTab} setDetailTab={setDetailTab} />,
     models: <ModelExplorerView models={filteredModels} total={canonicalModels.length} freeByProvider={freeByProvider} query={query} setQuery={setQuery} modelFilter={modelFilter} setModelFilter={setModelFilter} capability={capability} setCapability={setCapability} selectedModel={selectedModel} onSelectModel={setSelectedModel} />,
     connect: <ConnectionView snapshot={snapshot} selected={selected} onSelect={selectProvider} connectionByProvider={connections} persistence={providerOs?.persistence ?? 'BLOCKED'} blocker={providerOs?.blocker} />,
-    agents: <AgentsView providerOs={providerOs} />,
+    agents: <AgentsView providerOs={providerOs} onOpenConnection={() => setTab('connect')} />,
     create: <CreateView snapshot={snapshot} trialActivations={trialActivations} onActivateTrial={activateTrial} persistence={providerOs?.persistence ?? 'BLOCKED'} blocker={providerOs?.blocker} />,
   } satisfies Record<Tab, ReactNode> : null;
 
-  return <section className={styles.universe} aria-labelledby="free-ai-heading">
+  return <section ref={stageRef} className={styles.universe} data-view={tab} aria-labelledby="free-ai-heading">
+    <EdgeSmoke />
+    <UniverseCinema stageRef={stageRef} />
     <UniverseHeader
       brandContext={brandContext}
       unread={unread}

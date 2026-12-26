@@ -1,0 +1,169 @@
+HOME: {
+ "inputs": [
+  {
+   "tag": "SELECT",
+   "cls": "",
+   "text": "English╪º┘ä╪╣╪▒╪¿┘è╪⌐╪º╪▒╪»┘ê",
+   "href": null,
+   "aria": "╪º┘ä┘ä╪║╪⌐"
+  },
+  {
+   "tag": "SELECT",
+   "cls": "",
+   "text": "AUTOHIGHBALANCEDLOW",
+   "href": null,
+   "aria": "Particle quality"
+  }
+ ],
+ "buildLinks": [
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "╪º┘ä╪¿┘å╪º╪í",
+   "href": "/build",
+   "aria": null
+  },
+  {
+   "tag": "A",
+   "cls": "button-text",
+   "text": "╪ú╪«╪¿╪▒┘å╪º ╪¿┘à╪º ╪¬╪¡╪¬╪º╪¼ Γåù",
+   "href": "/build",
+   "aria": null
+  },
+  {
+   "tag": "A",
+   "cls": "HomeCinema-module__lkOjIG__control",
+   "text": "╪º╪│╪¬┘â╪┤┘ü Build Γåù",
+   "href": "/build",
+   "aria": null
+  },
+  {
+   "tag": "A",
+   "cls": "button-primary",
+   "text": "┘ü╪¬╪¡ Composer Γåù",
+   "href": "/build",
+   "aria": null
+  },
+  {
+   "tag": "A",
+   "cls": "",
+   "text": "╪º┘ä╪¿┘å╪º╪í",
+   "href": "/build",
+   "aria": null
+  }
+ ],
+ "dialogs": [],
+ "brandHtml": "<a class=\"brand\" data-k-key=\"knoux-home\" href=\"/\"><span class=\"brand-dot\" aria-hidden=\"true\"></span>KNOuX<span class=\"brand-end\">r</span> <span class=\"visually-hidden\">╪º┘ä╪▒╪ª┘è╪│┘è╪⌐ ┘ü┘è KNOuX</span></a>",
+ "replayHtml": "<button type=\"button\" class=\"header-replay\" aria-label=\"╪ú╪╣╪» ╪º┘ä┘ü┘è┘ä┘à\" title=\"╪ú╪╣╪» ╪º┘ä┘ü┘è┘ä┘à\"><span class=\"header-replay__icon\" aria-hidden=\"true\">Γå╗</span><span class=\"header-replay__label\" aria-hidden=\"true\">╪ú╪╣╪» ╪º┘ä┘ü┘è┘ä┘à</span></button>"
+}
+STILL 390x844: {
+ "state": {
+  "state": "still",
+  "paused": false,
+  "muted": false,
+  "reducedMotion": true,
+  "quiet": true,
+  "time": 0,
+  "presence": "full",
+  "quality": "medium",
+  "pausedByHidden": false
+ },
+ "mark": {
+  "rect": {
+   "x": 159,
+   "y": 16,
+   "w": 72,
+   "h": 72,
+   "bottom": 88,
+   "right": 231
+  },
+  "style": {
+   "display": "grid",
+   "visibility": "visible",
+   "opacity": "1",
+   "animation": "none",
+   "minH": "0px",
+   "minW": "0px",
+   "color": "rgb(206, 179, 250)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "rgba(229, 166, 59, 0.67)"
+  },
+  "svg": true,
+  "paths": 4,
+  "label": "KNOuX"
+ },
+ "enter": {
+  "rect": {
+   "x": 158,
+   "y": 724,
+   "w": 74,
+   "h": 44,
+   "bottom": 768,
+   "right": 232
+  },
+  "style": {
+   "display": "block",
+   "visibility": "visible",
+   "opacity": "1",
+   "animation": "none",
+   "minH": "44px",
+   "minW": "44px",
+   "color": "rgb(229, 166, 59)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "border": "rgb(138, 92, 243)"
+  },
+  "text": "╪»╪«┘ê┘ä"
+ },
+ "skip": {
+  "hidden": true,
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "bottom": 0,
+   "right": 0
+  }
+ },
+ "quiet": {
+  "hidden": true
+ },
+ "note": {
+  "hidden": true
+ },
+ "hint": {
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "bottom": 0,
+   "right": 0
+  },
+  "display": "none"
+ },
+ "controls": {
+  "x": 0,
+  "y": 834,
+  "w": 390,
+  "h": 0,
+  "bottom": 834,
+  "right": 390
+ },
+ "rain": "none",
+ "grain": "none",
+ "active": "kx-btn kx-primary kx-enter",
+ "seen": null,
+ "complete": null
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 90000ms exceeded.
+    at K:\Knoux Projects\KNOuX Store\Base\reverify\splash\_probe3.mjs:32:14 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0

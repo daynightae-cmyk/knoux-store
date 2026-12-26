@@ -147,6 +147,50 @@ export type WorkflowRecord = z.infer<typeof workflowRecordSchema>;
 export type SeedManifest = z.infer<typeof seedManifestSchema>;
 export type MarketCategory = SeedManifest['categories'][number];
 
+/**
+ * KNOuX Skill packs — exclusive, owner-authored procedures the marketplace
+ * presents as records. A skill never claims to execute: it states its steps,
+ * inputs and outputs, and which registered agents can run it.
+ */
+export const skillRecordSchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  displayName: z.string(),
+  version: z.string(),
+  status: z.string(),
+  kind: z.string(),
+  summary: z.string(),
+  mission: z.string(),
+  role: z.string(),
+  exclusivity: z.string(),
+  seal: z.object({ mark: z.string(), label: z.string(), description: z.string() }),
+  capabilities: z.array(z.string()).default([]),
+  nonGoals: z.array(z.string()).default([]),
+  steps: z.array(z.object({ n: z.string(), title: z.string(), text: z.string() })).default([]),
+  inputs: z.array(z.object({ id: z.string(), label: z.string(), required: z.boolean().default(false), kind: z.string().default('text') })).default([]),
+  outputs: z.array(z.object({ id: z.string(), label: z.string(), kind: z.string().default('document') })).default([]),
+  agentSlugs: z.array(z.string()).default([]),
+  permissionLevel: z.string(),
+  providerRequirements: z
+    .object({
+      required: z.boolean(),
+      categories: z.array(z.string()).default([]),
+      capabilities: z.array(z.string()).default([]),
+      localRuntimeOk: z.boolean().default(false),
+    })
+    .optional(),
+  approvalPolicy: z.object({ required: z.boolean(), approvers: z.array(z.string()).default([]), timeoutMs: z.number().optional() }).optional(),
+  outputArtifactTypes: z.array(z.string()).default([]),
+  compat: z.object({ buildSurfaces: z.array(z.string()).default([]) }).optional(),
+});
+
+export type SkillRecord = z.infer<typeof skillRecordSchema>;
+
+export type SkillView = SkillRecord & {
+  /** Registry-resolved agent names, so the card shows real companions only. */
+  agents: Array<{ slug: string; name: string }>;
+};
+
 /** A parsed view of a template, with an honest category id resolved from the seed. */
 export type TemplateView = TemplateRecord & {
   categoryId: string;

@@ -17,6 +17,9 @@ import { VERIFICATION_CHECKS } from '@/lib/build/verification';
 import { BUILD_ROUTES } from '@/lib/build/routes';
 import type { VerificationCheck } from '@/lib/build/types';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { OPERATOR_REQUIRED, useBuildSession } from '../workspace/BuildSession';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { resolveRouteCopy } from '@/lib/i18n/route-copy';
 import { DevEmpty, DevPanel } from './DevUI';
 import { useWorkspaceVerification } from './useWorkspaceVerification';
 import { workspaceFacts } from './workspace-facts';
@@ -65,13 +68,21 @@ const stationDestinations: Record<string, { href: string; label: string }> = {
 
 export function BuildPipelinePage() {
   const { state } = useBuildWorkspace();
+  const session = useBuildSession();
+  const language = useSiteLanguage();
+  const copy = (en: string, ar: string) => resolveRouteCopy(language, en, ar);
   const verification = useWorkspaceVerification();
-  const [runner, setRunner] = useState<RunnerState | null>(null);
+  const [runnerState, setRunner] = useState<RunnerState | null>(null);
   const [inspected, setInspected] = useState(0);
   const [deploymentPath, setDeploymentPath] = useState('development');
   const { running, run } = verification;
-  const [error, setError] = useState<string | null>(null);
+  const [errorState, setError] = useState<string | null>(null);
+  /* The guard answers 403 outside KNOUX_BUILD_OPERATOR_IDS, and a deployment
+     with KNOUX_BUILD_ALLOW_VERIFY unset cannot run anything. Both facts are
+     known before any request: derive the blocked state instead of fetching. */
+  const verificationBlocked = !session.operator || state.verificationRunner?.enabled === false;
   useEffect(() => {
+    if (verificationBlocked) return;
     let cancelled = false;
     void fetch('/api/build/verify', { cache: 'no-store' })
       .then(async (response) => ({ ok: response.ok, payload: await response.json() }))
@@ -95,7 +106,9 @@ export function BuildPipelinePage() {
         if (!cancelled) setError('Runner state could not be read.');
       });
     return () => { cancelled = true; };
-  }, []);
+  }, [verificationBlocked]);
+  const runner = verificationBlocked ? null : runnerState;
+  const error = verificationBlocked ? null : errorState;
 
   const facts = workspaceFacts(state);
   const engineering = state.engineering;
@@ -276,7 +289,7 @@ export function BuildPipelinePage() {
               })}
             </div>
             {error || verification.error ? <p role="alert" className="dev-error">{error ?? verification.error}</p> : null}
-            <p className="dev-note">{runner?.status.evidence ?? error ?? 'Reading runner configuration…'}</p>
+            <p className="dev-note">{runner?.status.evidence ?? error ?? (session.operator ? state.verificationRunner?.reason ?? 'Reading runner configuration…' : copy(OPERATOR_REQUIRED.en, OPERATOR_REQUIRED.ar))}</p>
           </DevPanel>
 
           <DevPanel title="Build Details">

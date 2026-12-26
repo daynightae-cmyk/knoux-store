@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import { BuildStateProvider } from '@/components/build/workspace/KnouxBuildWorkspace';
+import { BuildSessionProvider } from '@/components/build/workspace/BuildSession';
 import { DevWorkspaceShell } from '@/components/build/dev/DevWorkspaceShell';
 import { softwareProducts } from '@/data/software';
+import { readBuildSession } from '@/lib/build/session';
 import '@/components/build/workspace/build-os.css';
 import '@/components/build/dev/dev-workspace.css';
 import '@/components/build/dev/dev-cinematic.css';
@@ -27,7 +29,10 @@ export const dynamic = 'force-dynamic';
 const shellProjects = softwareProducts.slice(0, 4).map((product) => ({ id: product.id, slug: product.slug, name: product.name }));
 const registryCount = softwareProducts.length;
 
-export default function BuildLayout({ children }: { children: ReactNode }) {
+export default async function BuildLayout({ children }: { children: ReactNode }) {
+  /* One identity read per request. It only tells the client which guarded
+     reads are worth attempting; all enforcement remains in the API guards. */
+  const session = await readBuildSession();
   return <BuildStateProvider>
     {/*
       Arms the KNOUX arrival before the first paint. This has to be an inline
@@ -50,6 +55,8 @@ if(!isHub&&!force)return;
 if(!force&&window.sessionStorage.getItem('knoux-build-boot'))return;
 document.documentElement.dataset.buildBoot='armed';
 }catch(e){}})();` }} />
-    <DevWorkspaceShell projects={shellProjects} registryCount={registryCount}>{children}</DevWorkspaceShell>
+    <BuildSessionProvider session={session}>
+      <DevWorkspaceShell projects={shellProjects} registryCount={registryCount}>{children}</DevWorkspaceShell>
+    </BuildSessionProvider>
   </BuildStateProvider>;
 }

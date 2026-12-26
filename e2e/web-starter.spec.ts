@@ -85,13 +85,9 @@ test('Web starter remains editable and downloadable when browser storage is unav
   // cannot be read back, so the page honestly falls back to Arabic-first.
   // The real header picker keeps its choice in memory even when persistence
   // throws; switching through it both restores English and proves the
-  // session-only path works without storage. The picker is a client
-  // component, so repeat the gesture until hydration has attached its
-  // handler - a selection made earlier is simply overwritten by hydration.
-  await expect(async () => {
-    await page.locator('header select').selectOption('en');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en', { timeout: 3000 });
-  }).toPass({ timeout: 20000 });
+  // session-only path works without storage.
+  await page.locator('header select').selectOption('en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   const workbench = page.locator('#systems section').filter({ has: page.locator('iframe[srcdoc]') });
   await workbench.getByLabel('Site name', { exact: true }).fill('Unsaved browser preview');
   await expect(workbench.getByRole('status')).toHaveText('Storage unavailable; your edits remain in this preview');

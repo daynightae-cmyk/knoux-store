@@ -1,0 +1,33 @@
+
+=== reduced ===
+  [lap 0.0s] goto
+  [lap 0.7s] domcontentloaded
+  [lap 14.7s] still
+PASS  reduced motion: lands in still gate (state still, reducedMotion true)  :: {"state":"still","paused":false,"muted":false,"reducedMotion":true,"quiet":true,"time":0,"presence":"full","quality":"medium","pausedByHidden":false}
+PASS  reduced motion: skip hidden, quiet/note/hint hidden  :: {"skip":true,"skipVisible":false,"quiet":true,"note":true,"hint":false}
+PASS  reduced motion: enter button says "╪»╪«┘ê┘ä" and holds focus  :: {"text":"╪»╪«┘ê┘ä","active":{"cls":"kx-btn kx-primary kx-enter","text":"╪»╪«┘ê┘ä","tag":"BUTTON"}}
+PASS  reduced motion: official KNOuX mark (svg, 4 paths, role img, label KNOuX) visible, animation none  :: {"visible":true,"rect":{"x":682,"y":16,"w":77,"h":77,"top":16,"bottom":93,"left":682,"right":758},"display":"grid","animation":"none","svg":true,"label":"KNOuX","role":"img","paths":4,"viewBox":"0 0 312 532","hasSpanK":false}
+PASS  reduced motion: rain/grain disabled  :: {"rain":"none","grain":"none"}
+PASS  reduced motion: no render loop in still (frame counter frozen)  :: {"f1":1,"f2":1}
+PASS  reduced motion: knoux_seen not written, no onComplete yet  :: {"seen":null,"complete":null}
+  [lap 28.1s] shot still
+  [lap 28.6s] clicked enter
+  [lap 28.8s] home
+PASS  reduced motion: real click on "╪»╪«┘ê┘ä" opens Home (complete reduced)  :: {"state":"home","complete":"reduced"}
+PASS  reduced motion: knoux_seen still not written after reduced exit  :: null
+PASS  reduced motion: site usable after exit (h1 visible, replay visible)  :: {"h1":true,"replay":true}
+  [lap 76.6s] home shot
+  [lap 77.4s] replay clicked
+  [lap 77.4s] still again
+PASS  reduced motion: Replay film returns to the still gate (no film)  :: {"state":"still","enter":"╪»╪«┘ê┘ä","skipHidden":true}
+PASS  reduced motion: still enter works again; knoux_seen remains unset  :: {"state":"home","seen":null}
+PASS  reduced motion: no console errors  :: []
+--- reduced: 13/13 passed (78s)
+
+=== fail-bundle ===
+PASS  bundle blocked: site opens normally (h1 present, no #knoux-intro host)  :: {"h1":true,"hasHost":false,"hostCount":0}
+PASS  bundle blocked: runtime state is failed and host complete is fallback  :: {"state":{"state":"failed"},"complete":"fallback"}
+PASS  bundle blocked: console warning "[KNOuX] intro disabled, continuing without it:"  :: ["[KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js"]
+PASS  bundle blocked: runtime script tag cleaned up, global not defined  :: {"scriptTag":false,"identityGlobal":"undefined"}
+PASS  bundle blocked: only the vendor bundle request failed  :: ["http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js"]
+PASS  bundle blocked: no unexpected console/page errors  :: []

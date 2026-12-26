@@ -1,7 +1,7 @@
-import type { MapMarker } from './UniverseWorldMap';
+import type { LivePin } from './UniverseLiveMap';
 import type { ModelRow } from './useUniverseData';
 import { isPositiveFree } from '@/lib/free-ai-universe/service';
-import type { CatalogProvider, FreeOffer, FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
+import type { FreeOfferClass, UniverseSnapshot, VerificationState } from '@/lib/free-ai-universe/types';
 
 /**
  * Pure derivations over one catalogue snapshot.
@@ -31,25 +31,18 @@ export type EvidenceRow = {
   sourceUrl: string;
 };
 
-export function freeOffersOf(provider: CatalogProvider): FreeOffer[] {
-  return provider.offers.filter((offer) => isPositiveFree(offer));
-}
-
-/** Headquarters facts with real coordinates become map markers; nothing is projected without them. */
-export function markersOf(snapshot: UniverseSnapshot | null): MapMarker[] {
+/** Headquarters facts with real coordinates become map pins; nothing is projected without them. */
+export function markersOf(snapshot: UniverseSnapshot | null): LivePin[] {
   if (!snapshot) return [];
   return snapshot.providers.flatMap((provider) => provider.geo
     .filter((fact) => fact.type === 'HEADQUARTERS' && fact.latitude != null && fact.longitude != null)
     .map((fact) => ({
-      providerId: provider.id,
-      providerName: provider.name,
+      id: provider.id,
+      name: provider.name,
       label: fact.label,
-      type: fact.type,
-      latitude: fact.latitude as number,
-      longitude: fact.longitude as number,
-      region: fact.region,
-      freeOffers: freeOffersOf(provider).length,
-      verification: fact.verification,
+      region: fact.region ?? 'Not recorded',
+      lat: fact.latitude as number,
+      lon: fact.longitude as number,
     })));
 }
 

@@ -46,7 +46,7 @@ test('Solutions handoff: responsive geometry, real missions, keyboard and access
     await expect(layers).toHaveCount(solution.core.length);
     for (const [layerIndex, layer] of solution.core.entries()) {
       await layers.nth(layerIndex).click();
-      await expect(page.locator('#solution-layer-detail h4')).toHaveText(layer.label);
+      await expect(page.locator('#solution-layer-detail h3')).toHaveText(layer.label);
       await expect(page.locator('#solution-layer-detail > p')).toHaveText(layer.because);
     }
     // Inspecting layers must not change which mission is selected. Selection

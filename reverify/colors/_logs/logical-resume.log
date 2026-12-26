@@ -1,0 +1,6 @@
+
+> knoux-digital-headquarters@0.1.0 audit:logical-css
+> node scripts/logical-css.mjs
+
+Logical CSS audit: PASS (104 stylesheets).
+Documented physical-coordinate exceptions: {"centred-coordinate":113,"runtime-coordinate":5,"named-physical-side":10,"explicit-bidi-override":8,"keyframe-coordinate":7,"safe-area":7}

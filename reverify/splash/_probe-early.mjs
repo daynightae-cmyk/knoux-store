@@ -1,0 +1,18 @@
+import { chromium } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+const browser = await chromium.launch({ headless: true });
+const ctx = await browser.newContext({ viewport: { width: 1672, height: 941 }, reducedMotion: 'no-preference', storageState: { cookies: [], origins: [] } });
+const page = await ctx.newPage();
+const t0 = Date.now();
+await page.goto('http://127.0.0.1:3342/', { waitUntil: 'commit', timeout: 120000 });
+await page.waitForSelector('[data-splash]', { state: 'visible', timeout: 15000 });
+console.log('visible at ms', Date.now() - t0, await page.evaluate(() => ({ attr: document.documentElement.getAttribute('data-site-splash'), ready: document.readyState })));
+const cdp = await ctx.newCDPSession(page);
+await cdp.send('Emulation.setScriptExecutionDisabled', { value: true });
+await page.waitForTimeout(800);
+const t = Date.now();
+const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true });
+await writeFile('reverify/splash/baseline/01-old-splash.png', Buffer.from(data, 'base64'));
+console.log('shot ms', Date.now() - t);
+await cdp.send('Emulation.setScriptExecutionDisabled', { value: false });
+await browser.close();

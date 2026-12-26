@@ -1,0 +1,49 @@
+
+  /* --- Owner ramp stops (families 1, 7, 8, 9) -----------------------
+     Verbatim from palette-tailwind.css (owner 2026-12-22). Families 2-6
+     are surface anchors only: tint with color-mix over --knoux-N or use
+     --surface-0..5 instead of inventing new values.                  */
+  --knoux-1-50: rgb(245 244 247);
+  --knoux-1-100: rgb(234 233 237);
+  --knoux-1-200: rgb(214 213 221);
+  --knoux-1-300: rgb(182 180 194);
+  --knoux-1-400: rgb(144 141 161);
+  --knoux-1-500: rgb(107 103 129);
+  --knoux-1-600: rgb(85 80 108);
+  --knoux-1-700: rgb(68 63 90);
+  --knoux-1-800: rgb(50 46 68);
+  --knoux-1-900: rgb(34 31 49);
+  --knoux-1-950: rgb(8 6 17);
+  --knoux-7-50: rgb(245 243 255);
+  --knoux-7-100: rgb(236 233 254);
+  --knoux-7-200: rgb(220 214 253);
+  --knoux-7-300: rgb(195 181 252);
+  --knoux-7-400: rgb(165 139 248);
+  --knoux-7-500: rgb(138 92 243);
+  --knoux-7-600: rgb(122 59 234);
+  --knoux-7-700: rgb(108 42 214);
+  --knoux-7-800: rgb(90 34 180);
+  --knoux-7-900: rgb(74 31 148);
+  --knoux-7-950: rgb(47 16 99);
+  --knoux-8-50: rgb(248 245 255);
+  --knoux-8-100: rgb(240 232 254);
+  --knoux-8-200: rgb(227 213 253);
+  --knoux-8-300: rgb(206 179 250);
+  --knoux-8-400: rgb(181 134 247);
+  --knoux-8-500: rgb(159 88 240);
+  --knoux-8-600: rgb(142 56 227);
+  --knoux-8-700: rgb(123 40 201);
+  --knoux-8-800: rgb(102 37 166);
+  --knoux-8-900: rgb(83 32 135);
+  --knoux-8-950: rgb(57 13 97);
+  --knoux-9-50: rgb(255 250 243);
+  --knoux-9-100: rgb(255 242 223);
+  --knoux-9-200: rgb(255 227 187);
+  --knoux-9-300: rgb(255 208 139);
+  --knoux-9-400: rgb(254 188 81);
+  --knoux-9-500: rgb(229 166 59);
+  --knoux-9-600: rgb(191 135 32);
+  --knoux-9-700: rgb(150 102 0);
+  --knoux-9-800: rgb(121 82 0);
+  --knoux-9-900: rgb(101 68 4);
+  --knoux-9-950: rgb(58 37 0);

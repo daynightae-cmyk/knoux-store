@@ -45,7 +45,7 @@
     { "id": "roadmap", "label": "Roadmap", "type": "component", "description": "Timeline milestones with dates, descriptions, status", "defaultValue": "[]" },
     { "id": "launch_date", "label": "Launch Date", "type": "date", "description": "Countdown target date (ISO 8601)", "defaultValue": "2026-12-31T00:00:00Z" },
     { "id": "press_kit_url", "label": "Press Kit URL", "type": "url", "description": "Download link for press kit assets", "defaultValue": "" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" },
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" },
     { "id": "social_links", "label": "Social Links", "type": "config", "description": "Twitter, LinkedIn, Instagram, YouTube", "defaultValue": "{}" }
   ],
   "remixPermissions": { "allowed": true, "conditions": ["Attribution required", "License notice must be preserved", "3D model retains original license"], "attributionRequired": true, "licenseInheritance": "full" },

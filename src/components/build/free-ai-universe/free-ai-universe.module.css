@@ -87,6 +87,7 @@
 .statTileAccent{border-color:var(--brand);box-shadow:inset 0 0 26px color-mix(in srgb, var(--brand) 18%, transparent)}
 .statTile span,.statTileAccent span{font-size:12px;color:var(--text-2)}
 .statTile strong,.statTileAccent strong{font-size:26px;line-height:1;letter-spacing:-.02em}
+.statTileAccent strong{background:linear-gradient(120deg,var(--text-1) 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 .statTile small,.statTileAccent small{color:var(--text-3);font-size:12px}
 
 /* Overview -------------------------------------------------------------- */
@@ -110,13 +111,8 @@
 .dotOn{background:var(--ok);box-shadow:0 0 10px var(--ok)}
 .dotOff{background:var(--text-3)}
 .mapCard{overflow:hidden}
-.mapWrap{padding:8px}
-.map{width:100%;height:auto;display:block}
 .mapLegend{font:12px var(--mono);color:var(--text-3);padding:0 14px 14px;margin:0}
 .mapEmpty{min-height:240px;display:grid;place-items:center;color:var(--text-3);font-size:12px;padding:24px;text-align:center}
-.marker{cursor:pointer;outline-offset:4px}.marker:focus-visible{outline:2px solid var(--warm-4);outline-offset:3px;border-radius:4px}.marker:focus-visible .markerDot{filter:drop-shadow(0 0 10px var(--text-2))}
-.markerDot{filter:drop-shadow(0 0 8px color-mix(in srgb, var(--brand) 95%, transparent))}
-.markerLabel{fill:var(--text-1);font-size:12px;font-family:var(--sans);pointer-events:none}
 .regionDetail{padding:16px;display:grid;gap:8px;align-content:start}
 .regionDetail h2{margin:0;font-size:20px}
 .regionStats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
@@ -293,7 +289,7 @@
   isolation:isolate;
   background:
     radial-gradient(ellipse 62% 46% at 82% -8%,color-mix(in srgb, var(--brand) 55%, transparent),transparent 62%),
-    radial-gradient(ellipse 50% 40% at 4% 2%,color-mix(in srgb, var(--cyan) 22%, transparent),transparent 66%),
+    radial-gradient(ellipse 50% 40% at 4% 2%,color-mix(in srgb, var(--violet-soft) 22%, transparent),transparent 66%),
     radial-gradient(ellipse 70% 50% at 50% 120%,color-mix(in srgb, var(--brand) 42%, transparent),transparent 64%),
     linear-gradient(180deg,var(--bg-0),var(--bg-0) 60%,var(--bg-0));
   color:var(--text-1);
@@ -337,7 +333,7 @@
   border-radius:16px;
   background:
     radial-gradient(ellipse 60% 130% at 88% 0%,color-mix(in srgb, var(--brand) 45%, transparent),transparent 60%),
-    radial-gradient(ellipse 44% 100% at 8% 100%,color-mix(in srgb, var(--cyan) 18%, transparent),transparent 64%),
+    radial-gradient(ellipse 44% 100% at 8% 100%,color-mix(in srgb, var(--violet-soft) 18%, transparent),transparent 64%),
     linear-gradient(150deg,color-mix(in srgb, var(--bg-2) 90%, transparent),color-mix(in srgb, var(--bg-0) 96%, transparent));
   box-shadow:0 0 46px color-mix(in srgb, var(--brand) 28%, transparent),0 22px 56px color-mix(in srgb, var(--bg-0) 60%, transparent),0 0 0 1px color-mix(in srgb, var(--text-2) 8%, transparent) inset;
 }
@@ -366,7 +362,7 @@
 .statTileAccent{border-color:color-mix(in srgb, var(--brand) 85%, transparent);box-shadow:0 0 30px color-mix(in srgb, var(--brand) 40%, transparent),0 0 0 1px color-mix(in srgb, var(--text-2) 10%, transparent) inset}
 .statTile span,.statTileAccent span{color:var(--text-2);font-size:12px}
 .statTile strong,.statTileAccent strong{color:var(--text-1);font-size:21px;text-shadow:0 0 20px color-mix(in srgb, var(--brand) 55%, transparent)}
-.statTile small,.statTileAccent small{color:var(--text-2);font-size:12px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.statTile small,.statTileAccent small{color:var(--text-2);font-size:12px;line-height:1.25;overflow-wrap:anywhere;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;max-width:100%}
 
 /* Tabs / pills: vivid active state with a travelling glow. */
 .tab,.tabActive,.sectionTab,.sectionTabActive,.filterPill,.filterPillActive{
@@ -404,17 +400,9 @@
 
 /* Map panel: brighter stage, room to breathe, internal fit. */
 .mapCard{display:flex;flex-direction:column;min-height:0}
-.mapWrap{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 8px 4px}
-.map{flex:1;min-height:0;width:100%;height:100%;filter:drop-shadow(0 0 24px color-mix(in srgb, var(--brand) 35%, transparent))}
 .mapLegend{padding:2px 10px 8px;color:var(--text-2)}
 .mapEmpty{min-height:0;height:100%}
 
-/* Star dots: three phase groups so the field breathes instead of strobing. */
-.starA,.starB,.starC{animation:fau-twinkle 4.6s ease-in-out infinite}
-.starB{animation-duration:6.2s;animation-delay:1.4s}
-.starC{animation-duration:7.8s;animation-delay:2.9s}
-.markerHalo{transform-box:fill-box;transform-origin:center;animation:fau-halo 3.4s ease-in-out infinite}
-.markerHalo[data-active='true']{animation-duration:1.9s}
 
 /* Rails fit and scroll internally, never the page. */
 .overviewGrid{min-height:0;align-items:stretch}
@@ -429,11 +417,1896 @@
 .universe > div[class*='Grid'],.universe > .stack > div[class*='Grid']{min-height:0}
 
 @keyframes fau-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes fau-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-14px,-26px,0)}}
-@keyframes fau-twinkle{0%,100%{opacity:.16}50%{opacity:.95}}
+@keyframes fau-drift{from{background-position:0 0}to{background-position:-14px -26px}}
 @keyframes fau-halo{0%,100%{opacity:.18}50%{opacity:.75}}
 
 @media (prefers-reduced-motion: reduce){
-  .universe::before,.starA,.starB,.starC,.markerHalo,.universe > .stack{animation:none!important}
+  .universe::before,.universe > .stack{animation:none!important}
   .tab,.providerCard,.modelCard,.modelPick,.primaryAction,.cardAction,.syncButton{transition:none!important}
+}
+
+/* =====================================================================
+   FAU REFERENCE PARITY V2 — owner directive 2026-12-21
+   "قسم البحث عن المزودين والنماذج كالمرجعيات تمامًا، بالألوان الحالية
+   ومعها الأصفر". Composition follows the five approved references:
+   one wide workspace, a map-dominant overview, a provider shelf at the
+   bottom and the detail rail beside the content. Amber (--gold) becomes
+   the second identity pigment on the section faces: face numbers, the
+   primary metric, active pills, hairline rules and hover rims. Violet
+   stays the structure and primary-action color. Tokens only, no hex.
+   ===================================================================== */
+
+/* The drifting star veil paints inside the section only: paint
+   containment clips it at the padding box so its animation can never
+   widen the workspace (measure: root sw == cw afterwards). */
+.universe{height:100%;min-height:0;padding:10px 14px 8px;gap:8px;contain:paint}
+
+/* Slim single-row top bar; the brand carries a gold core. */
+.topBar{margin-bottom:0;min-height:30px;gap:10px}
+.topBarLeft{letter-spacing:.14em}
+.brandMark{background:radial-gradient(circle at 34% 30%,var(--gold) 0 26%,var(--brand) 60%);box-shadow:0 0 14px color-mix(in srgb,var(--brand) 70%, transparent),0 0 6px color-mix(in srgb,var(--gold) 60%, transparent)}
+.topBarStatus{font-size:12px}
+.syncButton{border-color:color-mix(in srgb,var(--brand) 55%, transparent);padding:6px 10px;border-radius:8px;transition:border-color .16s ease,box-shadow .16s ease,color .16s ease}
+.syncButton:hover:not(:disabled){border-color:var(--gold);color:var(--text-1);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 30%, transparent)}
+
+/* The six section faces: gold number, active face in violet with a
+   gold rim and a gold underline. */
+.tabs{gap:6px;margin-bottom:2px}
+.tab,.tabActive{padding:7px 12px;border-radius:10px;background:color-mix(in srgb,var(--bg-0) 66%, transparent);border-color:color-mix(in srgb,var(--brand) 22%, transparent)}
+.tab span,.tabActive span{color:var(--gold);font-weight:700}
+.tab:hover{border-color:color-mix(in srgb,var(--gold) 55%, transparent);color:var(--text-1)}
+.tabActive{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 34%, transparent),color-mix(in srgb,var(--bg-2) 70%, transparent));border-color:color-mix(in srgb,var(--gold) 70%, transparent);box-shadow:0 0 20px color-mix(in srgb,var(--brand) 38%, transparent),inset 0 -2px 0 var(--gold)}
+
+/* Overview: title band on one line, the map owns the middle, the
+   provider shelf is the bottom row (reference 01). */
+.universe[data-view='overview'] > .stack{
+  grid-template-rows:auto minmax(0,1fr) minmax(0,222px);
+  gap:8px;
+}
+.heroBand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:10px;align-items:stretch;min-width:0}
+.hero{padding:8px 16px;border-radius:14px;align-items:center;gap:12px}
+.heroCopy{max-width:none;min-width:0}
+.heroEyebrow{margin:0 0 3px;font-size:12px}
+.heroEyebrow span{color:var(--gold)}
+.hero h1{font-size:clamp(16px,1.4vw,21px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero h1 em{display:inline;margin-inline-start:4px}
+.heroSub{margin-top:3px;font-size:12px;line-height:1.3;max-width:none;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.heroMark{display:none}
+.statRow{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0}
+.statTile,.statTileAccent{padding:6px 10px;border-radius:10px;gap:0}
+.statTile span,.statTileAccent span{font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statTile strong,.statTileAccent strong{font-size:16px}
+.statTile small,.statTileAccent small{font-size:12px;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statTileAccent{border-color:color-mix(in srgb,var(--gold) 80%, transparent);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 26%, transparent),inset 0 0 18px color-mix(in srgb,var(--gold) 10%, transparent)}
+.statTileAccent strong{color:var(--gold)}
+
+/* Rails hold real content with a thin visible scrollbar, never cut. */
+.overviewGrid{grid-template-columns:minmax(216px,238px) minmax(0,1fr) minmax(236px,266px);gap:8px;min-height:0}
+.overviewGrid > *{min-height:0}
+.railColumn{gap:8px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
+.mapCard{min-height:0;height:100%}
+.regionList{padding:4px 8px 8px;gap:2px;max-height:150px;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
+.regionList button{padding:6px 8px}
+.regionDetail{padding:12px;gap:6px}
+.regionDetail h2{font-size:16px}
+.regionStats div{padding:7px}
+.regionStats strong{font-size:16px;color:var(--gold)}
+.activityList{padding:4px 10px 10px;gap:6px}
+.activityList li{padding-bottom:6px}
+.cardHead{padding:10px 12px}
+.sectionLabel{margin:8px 12px 4px}
+.toggleList{padding:4px 10px 8px}
+.checkRow{padding:4px 6px}
+.runtimePanel .runtimeBody{padding:10px 12px}
+
+/* Bottom shelf: one visible row of cards, the rest scrolls inside. */
+.providerSection{min-height:0}
+.sectionBar{padding:8px 10px;gap:8px}
+.sectionTab,.sectionTabActive{padding:5px 10px}
+.sectionTabActive{border-color:color-mix(in srgb,var(--gold) 60%, transparent);box-shadow:inset 0 -1px 0 var(--gold)}
+.providerCards{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:8px;padding:8px;align-content:start}
+.providerCard,.providerCardSelected{padding:8px 10px;gap:3px;border-radius:12px}
+.providerCardTop h3,.providerCard h3,.providerCardSelected h3{font-size:13px}
+.providerCardTop p,.providerCard p,.providerCardSelected p{font-size:12px}
+.cardTagline{font-size:12px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.miniFacts{gap:2px}
+.miniFacts li{font-size:12px}
+.providerCardFoot{margin-top:2px}
+
+/* The other five faces scroll inside their own pane, never the page. */
+.universe:not([data-view='overview']) > .stack{overflow:auto;align-content:start;gap:10px;padding-inline-end:4px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--brand) 55%, transparent) transparent}
+
+/* Shared view header: gold hairline under the title block. */
+.viewHeader{padding:0 2px 6px;border-bottom:1px solid color-mix(in srgb,var(--gold) 24%, transparent)}
+.viewTitle{font-size:clamp(22px,2.4vw,32px)}
+.viewSubtitle{margin-top:6px}
+.statRowCompact{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+
+/* Provider identity glyphs and compact card atoms ---------------------- */
+.providerGlyph{display:inline-grid;place-items:center;flex:none;border-radius:14px;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--brand) 24%, transparent),transparent 68%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 18%, transparent)}
+.glyphFrame{fill:color-mix(in srgb,var(--bg-2) 55%, transparent);stroke:color-mix(in srgb,var(--brand) 34%, transparent);stroke-width:1}
+.glyphRing{fill:none;stroke-width:1.1;opacity:.8}
+.glyphShape{fill:none;stroke-width:1.4;opacity:.92;stroke-linecap:round;stroke-linejoin:round}
+.glyphInitials{fill:var(--text-1);font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.08em}
+.cardIdentity{min-width:0;flex:1 1 auto}
+.cardIdentity h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardCount{flex:none;min-width:24px;height:24px;padding:0 7px;display:inline-grid;place-items:center;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 55%, transparent);background:color-mix(in srgb,var(--gold) 12%, transparent);color:var(--gold);font:700 12px var(--mono)}
+.factPill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 34%, transparent);background:color-mix(in srgb,var(--bg-2) 42%, transparent);color:var(--text-2);font:600 12px var(--mono);letter-spacing:.04em;white-space:nowrap;direction:ltr}
+.factPill[data-tone='ok']{border-color:color-mix(in srgb,var(--ok) 60%, transparent);color:color-mix(in srgb,var(--ok) 80%, var(--text-1))}
+.factPill[data-tone='warn']{border-color:color-mix(in srgb,var(--gold) 60%, transparent);color:var(--gold)}
+.factPill[data-tone='dim']{border-color:color-mix(in srgb,var(--text-3) 40%, transparent);color:var(--text-3)}
+
+/* More solid surfaces: translucent cards on a busy sky read as one
+   merged mass; 94-99% keeps the glass depth while each panel stays a
+   distinct object. */
+.card,.regionDetail,.detailAside,.chatPanel,.runtimePanel,.providerSection,.providerCard,.providerCardSelected,.modelCard,.modelCardSelected,.mapCard{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--bg-2) 94%, transparent),color-mix(in srgb,var(--bg-0) 99%, transparent))
+}
+.connectGrid{gap:10px}
+
+/* Dense rails breathe less so more real rows fit without clipping. */
+.detailAside{padding:12px;gap:8px}
+.offerBlock{padding:9px;gap:4px}
+.factList{gap:3px 10px}
+.filterBar{padding:7px 10px;gap:6px}
+.filterPill,.filterPillActive{padding:5px 10px}
+
+/* Horizontal containment: containers may shrink, text atoms may not. */
+.stack,.overviewGrid > *,.heroBand > *,.statRow > *,.providerCards > *,.discoveryGrid > *,.modelsGrid > *,.agentsGrid > *,.sectionBar > *,.filterBar > *{min-width:0}
+.universe{overflow-x:clip}
+.chip,.chipQuiet{flex:none;max-width:100%}
+.providerCard .chip,.providerCardSelected .chip,.modelCard .chip,.modelCardSelected .chip,.detailAside .chip,.connectHero .chip{justify-self:start}
+.overviewGrid,.heroBand,.statRow,.providerCards,.sectionBar,.filterBar,.discoveryGrid,.modelsGrid,.agentsGrid{max-width:100%}
+
+@media(max-width:1180px){
+  .heroBand{grid-template-columns:1fr}
+  .statRow{min-width:0}
+  .universe[data-view='overview'] > .stack{overflow:auto;align-content:start}
+  .universe[data-view='overview'] > .stack > *{max-height:none}
+  .overviewGrid{grid-template-columns:1fr}
+  .mapCard{min-height:320px}
+  .heroSub{white-space:normal}
+}
+@media(max-width:760px){
+  .statRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  .syncButton,.tab,.sectionTab,.filterPill{transition:none!important}
+}
+
+/* =====================================================================
+   FAU CINEMATIC IDENTITY V3 — owner directive 2026-12-24
+   «انطلق بكل قوتك الإبداعية: أجمل قسم في المنصة». Composition keeps the
+   contained one-screen shell (no page scroll, no hidden clipping) while
+   the section reads as one illuminated KNOuX instrument: nebula depth,
+   gold/violet edge smoke, oversized display numerals, glowing map stage
+   and glass provider cards. Tokens only — no raw hex, no physical
+   direction properties, no new fonts, animations respect reduced motion.
+   ===================================================================== */
+
+/* —— 0. EdgeSmoke mounts inside the section: lift it above the section's
+   own background layers (universe::before stars sit at z-index 0) while
+   staying under every control (all real children are z-index 1+). ———— */
+.universe > .r3-smoke{z-index:0;border-radius:inherit}
+.universe::before{z-index:1}
+.universe > *{position:relative;z-index:2}
+
+/* —— 0b. UniverseCinema: the constellation canvas sits behind controls,
+   the toggle is a tiny instrument in the corner. Pointer coordinates
+   (--mx/--my/--tx/--ty) drive hover-light and map tilt with zero
+   per-frame JS style writes. ———— */
+.cinemaCanvas{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen}
+.cinemaToggle,.cinemaToggleActive{position:absolute;inset-block-end:8px;inset-inline-start:10px;z-index:3;
+  padding:3px 9px;border-radius:8px;font:600 12px var(--mono);cursor:pointer;
+  border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background:color-mix(in srgb, var(--bg-2) 88%, transparent);color:var(--gold);
+  transition:box-shadow .16s ease,border-color .16s ease}
+.cinemaToggleActive{border-color:color-mix(in srgb, var(--gold) 80%, transparent);
+  box-shadow:0 0 14px color-mix(in srgb, var(--gold) 30%, transparent)}
+.cinemaToggle:hover,.cinemaToggleActive:hover{border-color:var(--gold)}
+
+/* Pointer-aimed card light: every card surface reads the section pointer. */
+.cinemaOn .providerCard,.cinemaOn .modelCard,.cinemaOn .modelPick,.cinemaOn .mapCard,.cinemaOn .regionDetail,.cinemaOn .detailAside,.cinemaOn .chatPanel,.cinemaOn .hero{
+  background-image:radial-gradient(240px circle at var(--mx,-9999px) var(--my,-9999px),color-mix(in srgb,var(--knoux-8) 14%,transparent),color-mix(in srgb,var(--gold) 6%,transparent) 45%,transparent 72%);
+  background-repeat:no-repeat}
+/* Card beam: a slow conic gold/violet rim, one per card, stopped for RM. */
+@property --fau-beam{syntax:'<angle>';inherits:false;initial-value:0deg}
+.cinemaOn .providerCard::after,.cinemaOn .modelCardSelected::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--fau-beam),transparent 0 68%,color-mix(in srgb,var(--brand) 80%,transparent) 80%,color-mix(in srgb,var(--gold) 55%,var(--text-1)) 88%,transparent 96%);
+  -webkit-mask:linear-gradient(var(--bg-0) 0 0) content-box,linear-gradient(var(--bg-0) 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:fau-beam 5.5s linear infinite}
+.providerCard,.modelCardSelected{position:relative}
+@keyframes fau-beam{to{--fau-beam:360deg}}
+/* The map tilts a whisper toward the pointer; the SVG keeps its stage. */
+
+/* —— 1. The stage: deeper nebula, gold horizon, luminous frame ———— */
+.universe{
+  background:
+    radial-gradient(ellipse 72% 52% at 84% -12%, color-mix(in srgb, var(--brand) 62%, transparent), transparent 64%),
+    radial-gradient(ellipse 44% 34% at 96% 30%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 58% 44% at 0% 108%, color-mix(in srgb, color-mix(in srgb, var(--brand) 70%, var(--gold)) 40%, transparent), transparent 68%),
+    radial-gradient(ellipse 90% 30% at 50% 118%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 72%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-0));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 26%, transparent);
+  border-radius: 18px;
+}
+/* Gold ember ring along the bottom edge — the reference "warm horizon". */
+.universe::after{
+  content:'';
+  position:absolute; inset-inline:6%; inset-block-end:0; height:1px; z-index:2; pointer-events:none;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 65%, transparent) 30%, color-mix(in srgb, var(--text-1) 55%, transparent) 50%, color-mix(in srgb, var(--gold) 65%, transparent) 70%, transparent);
+  filter:drop-shadow(0 0 12px color-mix(in srgb, var(--gold) 55%, transparent));
+}
+
+/* —— 2. Header: gold-cored brand + hairline with light ————————— */
+.topBar{border-bottom:1px solid color-mix(in srgb, var(--brand) 24%, transparent); padding-bottom:8px}
+.brandMark{width:18px;height:18px;border-radius:6px;
+  background:radial-gradient(circle at 32% 28%, var(--gold) 0 30%, var(--brand) 62%, var(--bg-2) 100%);
+  box-shadow:0 0 18px color-mix(in srgb, var(--brand) 80%, transparent), 0 0 8px color-mix(in srgb, var(--gold) 70%, transparent)}
+.topBarLeft{letter-spacing:.22em}
+.topBarLeft b{background:linear-gradient(92deg, var(--text-1) 20%, var(--gold) 58%, var(--text-1) 92%); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+/* —— 3. Section faces: instrument-style tabs with gold numerals ———— */
+.tabs{gap:7px}
+.tab,.tabActive{padding:8px 13px;border-radius:11px;
+  background:color-mix(in srgb, var(--bg-0) 62%, transparent);
+  border-color:color-mix(in srgb, var(--brand) 30%, transparent);
+  font-weight:600}
+.tab span,.tabActive span{color:var(--gold);font-weight:700;text-shadow:0 0 12px color-mix(in srgb, var(--gold) 55%, transparent)}
+.tabActive{background:linear-gradient(140deg, color-mix(in srgb, var(--brand) 42%, transparent), color-mix(in srgb, var(--bg-2) 78%, transparent));
+  border-color:color-mix(in srgb, var(--gold) 78%, transparent);
+  box-shadow:0 0 26px color-mix(in srgb, var(--brand) 45%, transparent), inset 0 -2px 0 var(--gold), inset 0 0 18px color-mix(in srgb, var(--gold) 12%, transparent)}
+
+/* —— 4. Hero: display headline with gold em + constellation mark ———— */
+.hero{border-radius:18px; padding:14px 20px;
+  background:
+    radial-gradient(ellipse 62% 140% at 90% 0%, color-mix(in srgb, var(--brand) 52%, transparent), transparent 58%),
+    radial-gradient(ellipse 40% 90% at 6% 100%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 66%),
+    linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 92%, transparent), color-mix(in srgb, var(--bg-0) 97%, transparent));
+  box-shadow:0 0 52px color-mix(in srgb, var(--brand) 30%, transparent), 0 24px 60px color-mix(in srgb, var(--bg-0) 62%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--text-2) 9%, transparent)}
+.heroEyebrow{letter-spacing:.3em}
+.heroEyebrow span{color:var(--gold);text-shadow:0 0 16px color-mix(in srgb, var(--gold) 50%, transparent)}
+.hero h1 em{color:var(--gold);font-style:normal;text-shadow:0 0 34px color-mix(in srgb, var(--gold) 42%, transparent)}
+
+/* —— 5. Stats: oversized luminous figures, gold primary tile ———— */
+.statTile,.statTileAccent{border-radius:14px;padding:10px 13px;position:relative;overflow:hidden}
+.statTile::after,.statTileAccent::after{content:'';position:absolute;inset-block-start:0;inset-inline:12%;height:1px;
+  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 55%, transparent), transparent)}
+.statTileAccent::after{background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 75%, transparent), transparent)}
+.statTile strong,.statTileAccent strong{font-size:24px;letter-spacing:-.03em;text-shadow:0 0 26px color-mix(in srgb, var(--brand) 65%, transparent)}
+.statTileAccent strong{color:var(--gold);text-shadow:0 0 30px color-mix(in srgb, var(--gold) 60%, transparent)}
+.statTileAccent{background:linear-gradient(155deg, color-mix(in srgb, var(--brand) 22%, var(--bg-2)), color-mix(in srgb, var(--bg-0) 92%, transparent))}
+
+/* —— 6. The map: glowing observatory stage ——————————————————— */
+.mapCard{border-radius:18px;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 66%),
+    linear-gradient(170deg, color-mix(in srgb, var(--bg-2) 88%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent));
+  box-shadow:0 0 44px color-mix(in srgb, var(--brand) 24%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent)}
+
+/* —— 6b. UniverseLiveMap: the reference observatory — real geometry,
+   drag/zoom camera, scan sweep, glowing pins. Tokens only. ————— */
+.mapStage{position:relative;overflow:hidden;border-radius:12px;flex:1;min-height:0;
+  background:radial-gradient(70% 90% at 50% 42%, color-mix(in srgb,var(--knoux-5) 92%,transparent) 0%, var(--bg-0) 74%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--knoux-8) 30%,transparent), inset 0 0 90px color-mix(in srgb,var(--brand) 30%,transparent), inset 0 0 30px color-mix(in srgb,var(--gold) 8%,transparent)}
+.mapStage svg{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.mapStage svg:active{cursor:grabbing}
+.mapOcean{fill:transparent}
+.mapGrat{fill:none;stroke:color-mix(in srgb,var(--knoux-8) 34%,transparent);stroke-width:.55;opacity:.7}
+.mapLand{fill:color-mix(in srgb,var(--brand) 46%,var(--bg-2));stroke:color-mix(in srgb,var(--gold) 75%,transparent);stroke-width:1.1;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--brand) 55%,transparent))}
+.mapBorders{fill:none;stroke:color-mix(in srgb,var(--knoux-8) 45%,transparent);stroke-width:.45;opacity:.7}
+.mapScan{fill:url(#fauScanGrad);opacity:.5;animation:fau-scan 7.5s linear infinite}
+.mapPin{cursor:pointer;outline-offset:4px}
+.mapPin:focus-visible{outline:2px solid var(--gold);border-radius:6px}
+.pinCore{fill:var(--gold);stroke:var(--bg-0);stroke-width:1.3}
+.pinRing{fill:none;stroke:var(--knoux-8);stroke-width:1.4}
+.pinGlow{fill:var(--knoux-8);opacity:.4}
+.pinHalo{fill:none;stroke:var(--knoux-8);stroke-width:1.2;transform-box:fill-box;transform-origin:center;animation:fau-halo 2.8s ease-out infinite}
+.pinLabel{fill:var(--text-1);stroke:color-mix(in srgb,var(--bg-0) 88%,transparent);stroke-width:4px;paint-order:stroke;font-family:var(--sans);font-size:14px;font-weight:800;letter-spacing:.02em;direction:ltr;pointer-events:none}
+.pinCountDot{fill:var(--gold)}
+.pinCount{fill:var(--bg-0);font-family:var(--mono);font-size:12px;font-weight:700;pointer-events:none}
+.mapFanLine{stroke:color-mix(in srgb,var(--gold) 70%,transparent);stroke-width:.6}
+.mapTools{position:absolute;inset-block-end:8px;inset-inline-end:10px;display:flex;gap:6px}
+.mapTool{min-width:34px;min-height:30px;padding:0 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  background:color-mix(in srgb,var(--bg-0) 78%,transparent);color:var(--gold);font:600 13px var(--mono);cursor:pointer;
+  box-shadow:0 0 14px color-mix(in srgb,var(--gold) 22%,transparent);transition:box-shadow .16s ease,border-color .16s ease}
+.mapTool:hover{border-color:var(--gold);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 36%,transparent)}
+@keyframes fau-scan{from{transform:translateX(-30%)}to{transform:translateX(330%)}}
+
+/* —— 7. Provider cards: glass slabs with identity light ——————————— */
+.providerSection{border-radius:18px;border-color:color-mix(in srgb, var(--brand) 34%, transparent);
+  background:linear-gradient(165deg, color-mix(in srgb, var(--bg-2) 84%, transparent), color-mix(in srgb, var(--bg-0) 94%, transparent))}
+.sectionBar{border-bottom:1px solid color-mix(in srgb, var(--brand) 22%, transparent)}
+.sectionTabActive{background:linear-gradient(140deg, color-mix(in srgb, var(--brand) 38%, transparent), color-mix(in srgb, var(--bg-2) 80%, transparent));
+  border-color:color-mix(in srgb, var(--gold) 66%, transparent);
+  box-shadow:inset 0 -1px 0 var(--gold), 0 0 18px color-mix(in srgb, var(--brand) 30%, transparent)}
+.providerCard,.providerCardSelected{border-radius:15px;
+  background:linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 90%, transparent), color-mix(in srgb, var(--bg-0) 96%, transparent))}
+.providerCard:hover{transform:translateY(-3px);border-color:color-mix(in srgb, var(--gold) 72%, transparent);
+  box-shadow:0 24px 54px color-mix(in srgb, var(--bg-0) 62%, transparent), 0 0 34px color-mix(in srgb, var(--gold) 30%, transparent)}
+.providerCardSelected{border-color:color-mix(in srgb, var(--gold) 82%, transparent);
+  box-shadow:0 0 32px color-mix(in srgb, var(--gold) 32%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent)}
+.providerGlyph{border-radius:15px;
+  background:radial-gradient(circle at 30% 24%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 70%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--brand) 30%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 22%, transparent)}
+.cardCount{border-color:color-mix(in srgb, var(--gold) 62%, transparent);background:color-mix(in srgb, var(--gold) 14%, transparent);
+  color:var(--gold);text-shadow:0 0 12px color-mix(in srgb, var(--gold) 45%, transparent)}
+
+/* —— 8. Region detail + evidence: the reading rail lights up ——————— */
+.regionDetail{border-radius:16px;border-color:color-mix(in srgb, var(--brand) 34%, transparent)}
+.regionDetail h2{color:var(--gold);text-shadow:0 0 24px color-mix(in srgb, var(--gold) 40%, transparent)}
+.regionStats strong{text-shadow:0 0 20px color-mix(in srgb, var(--gold) 40%, transparent)}
+.runtimePanel{border-color:color-mix(in srgb, var(--gold) 34%, transparent);border-radius:16px}
+.runtimeDot{box-shadow:0 0 16px color-mix(in srgb, var(--gold) 80%, transparent)}
+.primaryAction{border-radius:12px;font-weight:600}
+
+/* —— 9. Secondary views keep the identity: view titles + pills ————— */
+.viewTitle{text-shadow:0 0 34px color-mix(in srgb, var(--brand) 42%, transparent)}
+.viewTitle span{color:var(--gold)}
+.viewHeader{border-bottom:1px solid color-mix(in srgb, var(--gold) 26%, transparent)}
+.modelCardSelected{border-color:color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow:0 0 30px color-mix(in srgb, var(--gold) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 36%, transparent)}
+.connectHero{border-radius:18px;border-color:color-mix(in srgb, var(--brand) 36%, transparent)}
+.verifiedBadge{color:var(--ok);border-color:color-mix(in srgb, var(--ok) 60%, transparent);box-shadow:0 0 16px color-mix(in srgb, var(--ok) 22%, transparent)}
+
+/* —— 10. Motion: one warm light path on entry, stopped for RM ————— */
+.universe > .stack{animation:fau-rise .5s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){
+  .universe > .stack{animation:none!important}
+  .providerCard:hover{transform:none}
+  .statTile::after,.statTileAccent::after{display:none}
+  .cinemaOn .providerCard::after,.cinemaOn .modelCardSelected::after{display:none}
+  .cinemaToggle,.cinemaToggleActive{transition:none}
+  .pinHalo,.mapScan{animation:none!important;opacity:.45}
+  .mapTool{transition:none}
+}
+
+
+/* —— 11. Connection desk: provider rail + fact grid + honest readouts ——— */
+.connectLayout{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:16px;align-items:start}
+.connectRail{display:flex;flex-direction:column;gap:6px;position:sticky;inset-block-start:0;max-height:100%;overflow-y:auto;padding-inline-end:2px;scrollbar-width:thin}
+.connectRow,.connectRowActive{display:flex;align-items:center;gap:9px;width:100%;text-align:start;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--knoux-7) 20%,transparent);background:color-mix(in srgb,var(--bg-2) 60%,transparent);color:var(--text-2);font-size:12px;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,color .15s ease}
+.connectRow:hover{border-color:color-mix(in srgb,var(--knoux-8) 55%,transparent);color:var(--text-1)}
+.connectRowActive{border-color:color-mix(in srgb,var(--gold) 65%,transparent);color:var(--text-1);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 22%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--gold) 18%,transparent)}
+.connectRow[data-tone='gold'],.connectRowActive[data-tone='gold']{border-inline-start:2px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+.connectRow[data-tone='violet'],.connectRowActive[data-tone='violet']{border-inline-start:2px solid color-mix(in srgb,var(--brand) 70%,transparent)}
+.connectRow[data-tone='amber'],.connectRowActive[data-tone='amber']{border-inline-start:2px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.monoMark{display:grid;place-items:center;min-width:26px;height:26px;border-radius:7px;border:1px solid color-mix(in srgb,var(--knoux-8) 50%,transparent);background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--knoux-8);font:700 12px var(--mono);letter-spacing:.04em}
+.connectRowActive .monoMark{border-color:color-mix(in srgb,var(--gold) 60%,transparent);color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.readoutRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.readout{display:grid;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--knoux-7) 25%,transparent);background:color-mix(in srgb,var(--bg-2) 55%,transparent)}
+.readout[data-tone='mute']{border-style:dashed}
+.readout span{color:var(--text-3);font-size:12px;letter-spacing:.05em}
+.readout strong{color:var(--text-1);font:700 20px var(--sans)}
+.readout em{color:var(--text-3);font-style:normal;font-size:12px}
+@media (max-width: 980px){.connectLayout{grid-template-columns:1fr}.connectRail{position:static;flex-direction:row;flex-wrap:wrap}.readoutRow{grid-template-columns:1fr}}
+
+
+/* =====================================================================
+   FAU OVERVIEW ATLAS V4 — owner directive 2026-12-24
+   «خليك زي ما هو، بس ضع البروفايدرز بمكان أفضل بالجانب، المهم ما يكونوا
+   مختفيين بالسكرول، وباقي الفروع ظبطها بصريًا».
+   The section keeps its V3 identity (cosmic stage, gold/violet light, glass
+   cards, EdgeSmoke, UniverseCinema). Only the overview composition changes:
+   the provider directory becomes a persistent side rail (inline-start,
+   beside the shell sidebar) where all 16 providers are visible without any
+   scroll; the hero band spans the remaining columns; the detail/evidence
+   rail and the map share the second row. Every number, name and status is
+   read from the catalogue snapshot. Tokens only, logical properties, and
+   no text below 12px.
+   ===================================================================== */
+
+/* —— 1. Overview grid: directory | hero+detail | map ——————————————— */
+.universe[data-view='overview'] > .stack{
+  display:grid;
+  grid-template-columns:clamp(252px,18.2vw,276px) clamp(248px,18.4vw,286px) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:"directory hero hero" "directory detail map";
+  gap:16px;
+  min-height:0;
+  overflow:hidden;
+  align-content:stretch;
+  padding:0;
+}
+
+/* —— 2. Hero band: title + subtitle on one top line, headline, then the
+   six source-backed tiles in a single row ——————————————————————— */
+.universe[data-view='overview'] > .stack .heroBand{
+  grid-area:hero;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto;
+  gap:8px;
+  align-items:stretch;
+  align-content:start;
+  min-width:0;
+  min-height:0;
+}
+.universe[data-view='overview'] > .stack .heroBand > .hero{
+  display:flex;
+  align-items:center;
+  min-height:0;
+  padding:8px 16px;
+  border-radius:14px;
+  gap:0;
+}
+.universe[data-view='overview'] > .stack .heroBand .heroCopy{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-areas:"eyebrow sub" "title title";
+  align-items:center;
+  column-gap:12px;
+  row-gap:1px;
+  max-width:none;
+  min-width:0;
+  flex:1 1 auto;
+}
+.universe[data-view='overview'] > .stack .heroBand .heroEyebrow{
+  grid-area:eyebrow;
+  margin:0;
+  color:var(--text-1);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:.22em;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .heroBand .hero h1{
+  grid-area:title;
+  margin:0;
+  font-size:clamp(17px,1.42vw,21px);
+  line-height:1.16;
+  letter-spacing:-.03em;
+  display:block;
+  -webkit-line-clamp:unset;
+  overflow:visible;
+  white-space:normal;
+  text-wrap:balance;
+}
+.universe[data-view='overview'] > .stack .heroBand .hero h1 em{display:inline;margin-inline-start:4px}
+.universe[data-view='overview'] > .stack .heroBand .heroSub{
+  grid-area:sub;
+  justify-self:end;
+  margin:0;
+  max-width:none;
+  color:var(--text-2);
+  font-size:12px;
+  line-height:1.3;
+  white-space:nowrap;
+  display:block;
+  -webkit-line-clamp:unset;
+  overflow:visible;
+}
+.universe[data-view='overview'] > .stack .heroBand .statRow{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:8px;
+  min-width:0;
+  min-height:0;
+}
+.universe[data-view='overview'] > .stack .heroBand .statTile,
+.universe[data-view='overview'] > .stack .heroBand .statTileAccent{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  grid-template-areas:"label label" "value hint";
+  align-items:baseline;
+  align-content:center;
+  column-gap:5px;
+  row-gap:1px;
+  padding:6px 10px;
+  border-radius:11px;
+  min-width:0;
+  min-height:0;
+}
+.universe[data-view='overview'] > .stack .heroBand .statTile > span,
+.universe[data-view='overview'] > .stack .heroBand .statTileAccent > span{
+  grid-area:label;
+  font-size:12px;
+  line-height:1.25;
+  color:var(--text-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.universe[data-view='overview'] > .stack .heroBand .statTile > strong,
+.universe[data-view='overview'] > .stack .heroBand .statTileAccent > strong{
+  grid-area:value;
+  font-size:18px;
+  line-height:1.05;
+  letter-spacing:-.02em;
+  color:var(--text-1);
+  text-shadow:0 0 18px color-mix(in srgb,var(--brand) 50%,transparent);
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .heroBand .statTileAccent > strong{
+  color:var(--gold);
+  text-shadow:0 0 20px color-mix(in srgb,var(--gold) 55%,transparent);
+}
+.universe[data-view='overview'] > .stack .heroBand .statTile > small,
+.universe[data-view='overview'] > .stack .heroBand .statTileAccent > small{
+  grid-area:hint;
+  min-width:0;
+  font-size:12px;
+  line-height:1.2;
+  color:var(--text-2);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-align:start;
+}
+
+/* —— 3. Provider directory rail ——————————————————————————————— */
+.universe[data-view='overview'] > .stack .directoryRail{
+  grid-area:directory;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  min-width:0;
+  min-inline-size:0;
+  padding:9px 10px 8px;
+  border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--brand) 42%,transparent);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 92%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 22px 54px color-mix(in srgb,var(--bg-0) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--text-2) 6%,transparent) inset,0 0 36px color-mix(in srgb,var(--brand) 20%,transparent);
+}
+.universe[data-view='overview'] > .stack .directoryHead{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:22px;
+  min-width:0;
+}
+.universe[data-view='overview'] > .stack .directoryHead h2{
+  margin:0;
+  font-size:13px;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.01em;
+  color:var(--text-1);
+  white-space:nowrap;
+  text-shadow:0 0 18px color-mix(in srgb,var(--brand) 36%,transparent);
+}
+.directoryCount,.directoryCountActive{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  direction:ltr;
+  unicode-bidi:isolate;
+  height:22px;
+  padding:0 8px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--gold) 52%,transparent);
+  background:color-mix(in srgb,var(--gold) 10%,transparent);
+  color:var(--gold);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  white-space:nowrap;
+}
+.directoryCountActive{
+  cursor:pointer;
+  border-color:var(--gold);
+  background:color-mix(in srgb,var(--gold) 22%,transparent);
+  box-shadow:0 0 14px color-mix(in srgb,var(--gold) 34%,transparent);
+  transition:box-shadow .16s ease,border-color .16s ease,background .16s ease;
+}
+.directoryCountActive:hover{
+  border-color:var(--text-1);
+  background:color-mix(in srgb,var(--gold) 30%,transparent);
+  box-shadow:0 0 20px color-mix(in srgb,var(--gold) 48%,transparent);
+}
+.directoryCountActive b{font-weight:700;margin-inline-start:3px;color:var(--text-1)}
+.universe[data-view='overview'] > .stack .directoryRail .searchField{
+  flex:none;
+  width:100%;
+  min-width:0;
+  height:28px;
+  margin-top:6px;
+  padding:0 8px;
+  gap:6px;
+  border-radius:9px;
+  border-color:color-mix(in srgb,var(--brand) 28%,transparent);
+  background:color-mix(in srgb,var(--bg-0) 82%,transparent);
+}
+.universe[data-view='overview'] > .stack .directoryRail .searchField:focus-within{
+  border-color:color-mix(in srgb,var(--gold) 70%,transparent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 22%,transparent);
+}
+.universe[data-view='overview'] > .stack .directoryRail .searchGlyph{flex:none;font-size:13px;line-height:1;color:var(--gold)}
+.universe[data-view='overview'] > .stack .directoryRail .searchField input{
+  min-width:0;
+  font-size:12px;
+  line-height:1.2;
+  color:var(--text-1);
+  background:transparent;
+}
+.universe[data-view='overview'] > .stack .directoryRail .searchField input::placeholder{color:var(--text-3);opacity:1}
+.universe[data-view='overview'] > .stack .directoryChips{
+  flex:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:4px 5px;
+  margin-top:6px;
+  min-width:0;
+}
+.universe[data-view='overview'] > .stack .directoryChip,
+.universe[data-view='overview'] > .stack .directoryChipActive{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  height:22px;
+  min-width:0;
+  padding:0 6px;
+  border-radius:7px;
+  border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);
+  background:color-mix(in srgb,var(--bg-0) 58%,transparent);
+  color:var(--text-2);
+  font-family:inherit;
+  font-size:12px;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.universe[data-view='overview'] > .stack .directoryChip > i,
+.universe[data-view='overview'] > .stack .directoryChipActive > i{width:5px;height:5px;border-radius:50%;flex:none;background:var(--text-3)}
+.universe[data-view='overview'] > .stack .directoryChip[data-tone='green'] > i,
+.universe[data-view='overview'] > .stack .directoryChipActive[data-tone='green'] > i{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.universe[data-view='overview'] > .stack .directoryChip[data-tone='amber'] > i,
+.universe[data-view='overview'] > .stack .directoryChipActive[data-tone='amber'] > i{background:var(--gold);box-shadow:0 0 6px color-mix(in srgb,var(--gold) 80%,transparent)}
+.universe[data-view='overview'] > .stack .directoryChip[data-tone='violet'] > i,
+.universe[data-view='overview'] > .stack .directoryChipActive[data-tone='violet'] > i{background:var(--brand);box-shadow:0 0 6px color-mix(in srgb,var(--brand) 80%,transparent)}
+.universe[data-view='overview'] > .stack .directoryChip > span,
+.universe[data-view='overview'] > .stack .directoryChipActive > span{
+  margin-inline-start:auto;
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  color:var(--text-3);
+}
+.universe[data-view='overview'] > .stack .directoryChip:hover{
+  border-color:color-mix(in srgb,var(--gold) 55%,transparent);
+  color:var(--text-1);
+}
+.universe[data-view='overview'] > .stack .directoryChipActive{
+  border-color:color-mix(in srgb,var(--gold) 76%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 36%,transparent),color-mix(in srgb,var(--bg-2) 62%,transparent));
+  color:var(--text-1);
+  box-shadow:0 0 14px color-mix(in srgb,var(--brand) 28%,transparent),inset 0 -1px 0 var(--gold);
+}
+.universe[data-view='overview'] > .stack .directoryChipActive > span{color:var(--gold)}
+.universe[data-view='overview'] > .stack .directoryList{
+  flex:1 1 auto;
+  min-height:0;
+  min-width:0;
+  list-style:none;
+  margin:6px 0 0;
+  padding:0;
+  display:grid;
+  grid-auto-rows:minmax(0,1fr);
+  gap:0;
+  align-content:stretch;
+}
+.universe[data-view='overview'] > .stack .directoryList > li{display:flex;min-height:0;min-width:0}
+.universe[data-view='overview'] > .stack .directoryRow,
+.universe[data-view='overview'] > .stack .directoryRowActive{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  padding:0 5px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:var(--text-2);
+  font-family:inherit;
+  font-size:12px;
+  line-height:1.1;
+  text-align:start;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.universe[data-view='overview'] > .stack .directoryRow:hover{
+  background:color-mix(in srgb,var(--brand) 18%,transparent);
+  color:var(--text-1);
+}
+.universe[data-view='overview'] > .stack .directoryRowActive{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 38%,transparent),color-mix(in srgb,var(--bg-2) 64%,transparent));
+  border-color:color-mix(in srgb,var(--gold) 68%,transparent);
+  color:var(--text-1);
+  box-shadow:0 0 16px color-mix(in srgb,var(--brand) 30%,transparent),inset 0 -1px 0 var(--gold);
+}
+.universe[data-view='overview'] > .stack .directoryRail .glyphInitials{display:none}
+.directoryName{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:500}
+.directoryTone{width:5px;height:5px;border-radius:50%;flex:none;background:var(--text-3)}
+.universe[data-view='overview'] > .stack .directoryRow[data-tone='green'] .directoryTone,
+.universe[data-view='overview'] > .stack .directoryRowActive[data-tone='green'] .directoryTone{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.universe[data-view='overview'] > .stack .directoryRow[data-tone='amber'] .directoryTone,
+.universe[data-view='overview'] > .stack .directoryRowActive[data-tone='amber'] .directoryTone{background:var(--gold)}
+.universe[data-view='overview'] > .stack .directoryRow[data-tone='violet'] .directoryTone,
+.universe[data-view='overview'] > .stack .directoryRowActive[data-tone='violet'] .directoryTone{background:var(--brand);box-shadow:0 0 6px var(--brand)}
+.universe[data-view='overview'] > .stack .directoryRow[data-tone='neutral'] .directoryTone,
+.universe[data-view='overview'] > .stack .directoryRowActive[data-tone='neutral'] .directoryTone{background:var(--text-2)}
+.directoryOffers{
+  flex:none;
+  min-width:10px;
+  text-align:end;
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  color:var(--text-3);
+}
+.universe[data-view='overview'] > .stack .directoryRowActive .directoryOffers{color:var(--gold)}
+.directoryEmpty{padding:14px 8px;color:var(--text-3);font-size:12px;line-height:1.5}
+.universe[data-view='overview'] > .stack .directoryFoot{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  margin-top:6px;
+  min-height:16px;
+}
+.universe[data-view='overview'] > .stack .railRuntime{
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--text-2);
+  font-family:inherit;
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.railRuntime > i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  flex:none;
+  background:var(--gold);
+  box-shadow:0 0 8px color-mix(in srgb,var(--gold) 80%,transparent);
+}
+.railRuntime > span{color:var(--gold);font-size:12px;font-weight:600}
+
+/* —— 4. Reading rail: selected headquarters + measured evidence ——————— */
+.universe[data-view='overview'] > .stack .detailRail{
+  grid-area:detail;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height:0;
+  min-width:0;
+  min-inline-size:0;
+}
+.universe[data-view='overview'] > .stack .regionDetail{
+  flex:none;
+  display:grid;
+  gap:6px;
+  align-content:start;
+  min-height:0;
+  min-width:0;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--brand) 36%,transparent);
+  overflow:visible;
+}
+.universe[data-view='overview'] > .stack .regionDetail > .empty{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  padding:0;
+  color:var(--text-2);
+  font-size:12px;
+  line-height:1.5;
+}
+.universe[data-view='overview'] > .stack .regionTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+}
+.universe[data-view='overview'] > .stack .regionTop .sectionLabel{
+  margin:0;
+  color:var(--text-2);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:400;
+  line-height:1.2;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.verifyChip{
+  display:inline-flex;
+  align-items:center;
+  flex:none;
+  height:20px;
+  padding:0 8px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--text-3) 55%,transparent);
+  background:color-mix(in srgb,var(--bg-2) 55%,transparent);
+  color:var(--text-2);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  white-space:nowrap;
+}
+.verifyChip[data-verification='VERIFIED']{border-color:color-mix(in srgb,var(--ok) 62%,transparent);color:var(--ok)}
+.verifyChip[data-verification='CURATED_REVIEW_REQUIRED']{border-color:color-mix(in srgb,var(--gold) 62%,transparent);color:var(--gold)}
+.verifyChip[data-verification='STALE']{border-color:color-mix(in srgb,var(--gold) 45%,transparent);color:var(--gold)}
+.verifyChip[data-verification='UNVERIFIED']{border-color:color-mix(in srgb,var(--err) 58%,transparent);color:var(--text-1)}
+.universe[data-view='overview'] > .stack .regionDetail h2{
+  margin:0;
+  color:var(--gold);
+  font-size:18px;
+  line-height:1.16;
+  letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+  text-shadow:0 0 22px color-mix(in srgb,var(--gold) 40%,transparent);
+}
+.universe[data-view='overview'] > .stack .regionSub{
+  margin:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px 7px;
+  min-width:0;
+  color:var(--text-2);
+  font-size:12px;
+  line-height:1.4;
+}
+.regionSub > span{min-width:0;overflow-wrap:anywhere}
+.regionSub > em{
+  font-style:normal;
+  flex:none;
+  padding:1px 7px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--gold) 46%,transparent);
+  background:color-mix(in srgb,var(--gold) 10%,transparent);
+  color:var(--gold);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.35;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .regionDetail .chipRow{gap:4px}
+.universe[data-view='overview'] > .stack .regionDetail .chip{font-size:12px;line-height:1.25;padding:3px 8px}
+.universe[data-view='overview'] > .stack .regionStats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:4px;
+  margin:0;
+}
+.universe[data-view='overview'] > .stack .regionStats > div{
+  min-width:0;
+  padding:5px 6px;
+  border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);
+  border-radius:9px;
+  background:color-mix(in srgb,var(--bg-0) 45%,transparent);
+}
+.universe[data-view='overview'] > .stack .regionStats span{
+  display:block;
+  color:var(--text-3);
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.universe[data-view='overview'] > .stack .regionStats strong{
+  display:block;
+  margin-top:1px;
+  color:var(--gold);
+  font-size:17px;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .regionFoot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+}
+.regionType{
+  min-width:0;
+  color:var(--text-3);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  line-height:1.2;
+  letter-spacing:.04em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  text-transform:capitalize;
+}
+.universe[data-view='overview'] > .stack .regionFoot .primaryAction{
+  flex:none;
+  justify-self:auto;
+  padding:6px 10px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.2;
+  white-space:nowrap;
+}
+
+/* Evidence panel: header, measured list, compact status + full-evidence link */
+.universe[data-view='overview'] > .stack .evidenceSection{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  border:1px solid color-mix(in srgb,var(--brand) 36%,transparent);
+  border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--bg-2) 92%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 16px 40px color-mix(in srgb,var(--bg-0) 50%,transparent),0 0 26px color-mix(in srgb,var(--brand) 16%,transparent);
+}
+.universe[data-view='overview'] > .stack .evidenceHead{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:34px;
+  padding:7px 12px 6px;
+  border-bottom:1px solid color-mix(in srgb,var(--brand) 22%,transparent);
+}
+.universe[data-view='overview'] > .stack .evidenceHead h2{
+  margin:0;
+  color:var(--text-1);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  text-shadow:0 0 18px color-mix(in srgb,var(--brand) 34%,transparent);
+}
+.evidenceCount{
+  flex:none;
+  direction:ltr;
+  unicode-bidi:isolate;
+  color:var(--gold);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  line-height:1;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .activityList{
+  flex:1 1 auto;
+  min-height:0;
+  min-width:0;
+  list-style:none;
+  margin:0;
+  padding:6px 12px 4px;
+  display:grid;
+  gap:6px;
+  align-content:start;
+  overflow:visible;
+}
+.universe[data-view='overview'] > .stack .activityList > li{
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+  min-width:0;
+  padding-bottom:6px;
+  border-bottom:1px solid color-mix(in srgb,var(--brand) 16%,transparent);
+}
+.activityDot{
+  width:6px;
+  height:6px;
+  margin-top:5px;
+  border-radius:50%;
+  flex:none;
+  background:var(--brand);
+  box-shadow:0 0 8px color-mix(in srgb,var(--brand) 80%,transparent);
+}
+.activityDot[data-verification='VERIFIED']{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.activityDot[data-verification='CURATED_REVIEW_REQUIRED']{background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 80%,transparent)}
+.activityDot[data-verification='STALE']{background:var(--gold);opacity:.55;box-shadow:none}
+.activityDot[data-verification='UNVERIFIED']{background:var(--err);box-shadow:none}
+.activityBody{flex:1 1 auto;min-width:0;display:grid;gap:2px}
+.activityMeta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+.universe[data-view='overview'] > .stack .activityMeta strong{
+  display:block;
+  min-width:0;
+  color:var(--text-1);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.3;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.universe[data-view='overview'] > .stack .activityMeta a{
+  flex:none;
+  color:var(--text-3);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  line-height:1.3;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .activityMeta a:hover{color:var(--gold);text-decoration:underline}
+.universe[data-view='overview'] > .stack .claim{
+  display:block;
+  color:var(--text-2);
+  font-size:12px;
+  line-height:1.42;
+  overflow-wrap:anywhere;
+}
+.universe[data-view='overview'] > .stack .evidenceFoot{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:32px;
+  padding:4px 12px 7px;
+  border-top:1px solid color-mix(in srgb,var(--brand) 18%,transparent);
+}
+.evidenceStatus{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  color:var(--text-2);
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.evidenceStatus > i{width:6px;height:6px;border-radius:50%;flex:none;background:var(--gold)}
+.evidenceStatus[data-verification='VERIFIED'] > i{background:var(--ok)}
+.evidenceStatus[data-verification='CURATED_REVIEW_REQUIRED'] > i{background:var(--gold);box-shadow:0 0 6px color-mix(in srgb,var(--gold) 80%,transparent)}
+.evidenceStatus[data-verification='STALE'] > i{background:var(--gold);opacity:.55}
+.evidenceStatus[data-verification='UNVERIFIED'] > i{background:var(--err)}
+.evidenceFootNote{min-width:0;color:var(--text-3);font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.universe[data-view='overview'] > .stack .evidenceFoot .textButton{
+  flex:none;
+  margin-inline-end:-6px;
+  padding:4px 6px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--gold);
+  font-family:inherit;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.universe[data-view='overview'] > .stack .evidenceFoot .textButton:hover{
+  background:color-mix(in srgb,var(--gold) 12%,transparent);
+  color:var(--text-1);
+}
+/* Zero-height probe: lays every candidate record out at the real list width
+   so the fitted count is measured, never guessed. Invisible, inert, uncounted. */
+.evidenceProbe{
+  position:absolute;
+  inset-inline:0;
+  inset-block-start:0;
+  width:100%;
+  height:0;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:-1;
+}
+.universe[data-view='overview'] > .stack .evidenceProbe .activityList.activityProbe{
+  flex:none;
+  min-height:0;
+  height:auto;
+  padding:0 12px;
+  gap:6px;
+  overflow:visible;
+}
+
+/* —— 5. Map panel: header, luminous stage, region chips + legend ————— */
+.universe[data-view='overview'] > .stack .mapCard{
+  grid-area:map;
+  display:flex;
+  flex-direction:column;
+  align-self:stretch;
+  height:auto;
+  min-height:0;
+  min-width:0;
+  min-inline-size:0;
+  border-radius:16px;
+  overflow:hidden;
+}
+.universe[data-view='overview'] > .stack .mapCard .cardHead{
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  min-height:0;
+  padding:7px 12px;
+  border-bottom:1px solid color-mix(in srgb,var(--brand) 22%,transparent);
+}
+.universe[data-view='overview'] > .stack .mapCard .cardHead > div:first-child{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:2px 8px;
+  min-width:0;
+}
+.universe[data-view='overview'] > .stack .mapCard .cardHead p{
+  margin:0;
+  color:var(--text-2);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  line-height:1.2;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .mapCard .cardHead h2{
+  margin:0;
+  color:var(--text-1);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  text-shadow:0 0 20px color-mix(in srgb,var(--brand) 38%,transparent);
+}
+.mapMeta{flex:none;display:inline-flex;align-items:center;min-width:0;direction:ltr;unicode-bidi:isolate}
+.mapMeta > span{
+  color:var(--text-2);
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.universe[data-view='overview'] > .stack .mapCard .mapStage{flex:1 1 auto;min-height:0;margin:0 10px;border-radius:12px}
+.universe[data-view='overview'] > .stack .mapCard .mapTools{
+  inset-inline-start:10px;
+  inset-inline-end:auto;
+  inset-block-end:10px;
+  gap:5px;
+}
+.universe[data-view='overview'] > .stack .mapCard .mapTool{
+  min-width:32px;
+  min-height:26px;
+  padding:0 9px;
+  border-radius:8px;
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:13px;
+  font-weight:600;
+  line-height:1;
+}
+.universe[data-view='overview'] > .stack .mapFoot{
+  flex:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:5px 8px;
+  min-width:0;
+  padding:7px 12px 9px;
+}
+.regionChips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.regionChip,.regionChipActive{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  height:24px;
+  padding:0 8px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  background:color-mix(in srgb,var(--bg-0) 55%,transparent);
+  color:var(--text-2);
+  font-family:inherit;
+  font-size:12px;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:border-color .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.regionChip > i,.regionChipActive > i{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  flex:none;
+  background:var(--brand);
+  box-shadow:0 0 6px color-mix(in srgb,var(--brand) 80%,transparent);
+}
+.regionChip > b,.regionChipActive > b{
+  font-family:var(--mono,ui-monospace,monospace);
+  font-size:12px;
+  font-weight:600;
+  color:var(--gold);
+}
+.regionChip:hover{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--text-1)}
+.regionChipActive{
+  border-color:color-mix(in srgb,var(--gold) 78%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 38%,transparent),color-mix(in srgb,var(--bg-2) 68%,transparent));
+  color:var(--text-1);
+  box-shadow:0 0 14px color-mix(in srgb,var(--brand) 34%,transparent),inset 0 -1px 0 var(--gold);
+}
+/* The legend sits on its own line, right-aligned (RTL start), so it never
+   drifts into the bottom-left corner where the fixed mascot lives. */
+.universe[data-view='overview'] > .stack .mapLegend{
+  flex:1 1 100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  text-align:start;
+  color:var(--text-3);
+  font-family:inherit;
+  font-size:12px;
+  line-height:1.3;
+  white-space:nowrap;
+}
+
+/* —— 6. Responsive: one scrolling column under 1180px ——————————————— */
+@media (min-width:1181px) and (max-width:1400px){
+  /* Slightly tighter tiles so every hint stays whole on 1366-class screens. */
+  .universe[data-view='overview'] > .stack .heroBand .statTile,
+  .universe[data-view='overview'] > .stack .heroBand .statTileAccent{padding:6px 8px;column-gap:4px}
+  .universe[data-view='overview'] > .stack .heroBand .statTile > span,
+  .universe[data-view='overview'] > .stack .heroBand .statTileAccent > span{font-size:12px;letter-spacing:-.01em}
+}
+@media (min-width:1181px) and (max-width:1345px){
+  /* Transitional desktop widths: six tiles would squeeze hints, so 3×2. */
+  .universe[data-view='overview'] > .stack .heroBand .statRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1180px){
+  /* Explicit max-content rows: implicit `auto` rows inside the fixed-height
+     clipped stack collapsed to padding height in Chromium. */
+  .universe[data-view='overview'] > .stack{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:max-content max-content max-content auto;
+    grid-template-areas:"hero" "directory" "detail" "map";
+    gap:12px;
+    overflow:auto;
+    align-content:start;
+    padding-inline-end:2px;
+    scrollbar-width:thin;
+    scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+  }
+  /* The cinema toggle joins the column flow under the scrolling stack so it
+     never sits on top of directory rows on narrow screens. */
+  .cinemaToggle,.cinemaToggleActive{
+    position:static;
+    order:10;
+    align-self:flex-start;
+    flex:none;
+  }
+  .universe[data-view='overview'] > .stack .heroBand .statRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .universe[data-view='overview'] > .stack .directoryChips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .universe[data-view='overview'] > .stack .directoryRail{height:auto}
+  .universe[data-view='overview'] > .stack .directoryList{flex:none;grid-auto-rows:minmax(34px,auto);gap:2px}
+  .universe[data-view='overview'] > .stack .directoryFoot{justify-content:flex-start}
+  .universe[data-view='overview'] > .stack .evidenceSection{flex:none}
+  .universe[data-view='overview'] > .stack .activityList{flex:none}
+  .universe[data-view='overview'] > .stack .mapCard{height:380px}
+  .universe[data-view='overview'] > .stack .mapCard .mapStage{margin:0 12px}
+}
+@media (min-width:521px) and (max-width:1180px){
+  .universe[data-view='overview'] > .stack .directoryChips{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:761px) and (max-width:1180px){
+  .universe[data-view='overview'] > .stack .directoryList{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;grid-auto-rows:minmax(36px,auto)}
+}
+@media (max-width:760px){
+  .universe[data-view='overview'] > .stack .heroBand .hero{padding:8px 12px}
+  .universe[data-view='overview'] > .stack .heroBand .heroCopy{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"eyebrow" "title" "sub";
+    row-gap:2px;
+  }
+  .universe[data-view='overview'] > .stack .heroBand .heroEyebrow{white-space:normal;letter-spacing:.18em}
+  .universe[data-view='overview'] > .stack .heroBand .hero h1{font-size:20px;text-wrap:pretty}
+  .universe[data-view='overview'] > .stack .heroBand .heroSub{justify-self:start;white-space:normal}
+  .universe[data-view='overview'] > .stack .mapCard{height:380px}
+  .universe[data-view='overview'] > .stack .mapCard .cardHead p{letter-spacing:.06em}
+}
+@media (max-width:520px){
+  .universe[data-view='overview'] > .stack .heroBand .statRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:400px){
+  .universe[data-view='overview'] > .stack .mapCard{height:360px}
+  .universe[data-view='overview'] > .stack .mapFoot{padding:6px 10px 8px}
+}
+@media (prefers-reduced-motion: reduce){
+  .directoryCountActive,.directoryChip,.directoryRow,.regionChip,.evidenceFoot .textButton,.mapTool{transition:none!important}
+}
+
+
+/* =====================================================================
+   FAU TAB POLISH V5 — owner directive 2026-12-24
+   «باقي فروع القسم ده اظبطهم بصريا برده»
+   Faces 02–06 inherit the atlas language without touching the overview:
+   glass view bands, pane-contained lists (no page scroll), compact card
+   islands, LTR-correct English prose inside the RTL document, a wider
+   connection desk and an honest owner gate for Coding Agents.
+   Tokens only, no raw hex, logical properties, reduced-motion safe.
+   ===================================================================== */
+
+/* —— 0. Prose direction: English sentences keep their own base direction —— */
+.universe p,
+.universe li,
+.universe small,
+.universe dt,
+.universe dd,
+.universe em,
+.universe .empty,
+.universe .state,
+.universe .cardTagline{unicode-bidi:plaintext}
+
+/* —— 1. Shared view band + filter strip for faces 02–06 ——————————— */
+.universe:not([data-view='overview']) > .stack .viewHeader{
+  align-items:center;
+  gap:16px 20px;
+  padding:14px 18px;
+  border:1px solid color-mix(in srgb,var(--brand) 42%,transparent);
+  border-radius:16px;
+  background:
+    radial-gradient(ellipse 54% 130% at 92% 0%,color-mix(in srgb,var(--brand) 34%,transparent),transparent 62%),
+    radial-gradient(ellipse 40% 100% at 4% 100%,color-mix(in srgb,var(--gold) 11%,transparent),transparent 60%),
+    linear-gradient(160deg,color-mix(in srgb,var(--bg-2) 84%,transparent),color-mix(in srgb,var(--bg-0) 95%,transparent));
+  box-shadow:0 18px 46px color-mix(in srgb,var(--bg-0) 55%,transparent),0 10px 36px color-mix(in srgb,var(--brand) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 8%,transparent);
+}
+.universe:not([data-view='overview']) > .stack .viewHeader > div:first-child{flex:1 1 300px;min-width:0}
+.universe:not([data-view='overview']) > .stack .viewHeader .viewTitle{margin-top:5px;font-size:clamp(22px,2.05vw,30px);line-height:1.1}
+.universe:not([data-view='overview']) > .stack .viewHeader .viewSubtitle{margin-top:6px;max-width:660px;line-height:1.55}
+.universe:not([data-view='overview']) > .stack .viewHeader .statRowCompact{flex:0 1 372px;gap:8px}
+.universe:not([data-view='overview']) > .stack .viewHeader .statTile,
+.universe:not([data-view='overview']) > .stack .viewHeader .statTileAccent{padding:8px 11px;border-radius:12px}
+.universe:not([data-view='overview']) > .stack .viewHeader .statTile > span,
+.universe:not([data-view='overview']) > .stack .viewHeader .statTileAccent > span{font-size:12px;line-height:1.25}
+.universe:not([data-view='overview']) > .stack .viewHeader .statTile > strong,
+.universe:not([data-view='overview']) > .stack .viewHeader .statTileAccent > strong{font-size:21px;line-height:1.15}
+.universe:not([data-view='overview']) > .stack > .filterBar{
+  gap:8px;
+  padding:8px 10px;
+  border-color:color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:14px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--bg-2) 76%,transparent),color-mix(in srgb,var(--bg-0) 90%,transparent));
+  box-shadow:0 10px 26px color-mix(in srgb,var(--bg-0) 40%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 6%,transparent);
+}
+.universe:not([data-view='overview']) > .stack > .filterBar .searchField{
+  flex:1 1 200px;
+  max-width:330px;
+  margin-inline-start:auto;
+  min-width:180px;
+  padding:7px 11px;
+  border-radius:10px;
+  border-color:color-mix(in srgb,var(--brand) 30%,transparent);
+  background:color-mix(in srgb,var(--bg-0) 72%,transparent);
+}
+.universe:not([data-view='overview']) > .stack > .filterBar .searchField:focus-within{border-color:color-mix(in srgb,var(--gold) 62%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 26%,transparent)}
+.universe:not([data-view='overview']) > .stack > .filterBar .searchGlyph{flex:none;color:var(--gold);font-size:13px;line-height:1}
+.universe:not([data-view='overview']) > .stack > .filterBar .searchField input{min-width:0;font-size:12px}
+.universe:not([data-view='overview']) > .stack > .filterBar .segmented{border-color:color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-0) 60%,transparent);border-radius:10px}
+.universe:not([data-view='overview']) > .stack > .filterBar .segment,
+.universe:not([data-view='overview']) > .stack > .filterBar .segmentActive{padding:6px 11px}
+.universe:not([data-view='overview']) > .stack > .filterBar .segmentActive{background:linear-gradient(140deg,color-mix(in srgb,var(--brand) 42%,transparent),color-mix(in srgb,var(--bg-2) 78%,transparent));color:var(--text-1);box-shadow:inset 0 -1px 0 var(--gold)}
+
+/* —— 2. Fixed three-row shells: band, filter strip, work surface —— */
+.universe[data-view='providers'] > .stack,
+.universe[data-view='models'] > .stack,
+.universe[data-view='create'] > .stack{
+  grid-template-rows:max-content max-content minmax(0,1fr);
+  gap:16px;
+  height:100%;
+  min-height:0;
+  overflow:hidden;
+  align-content:stretch;
+  padding-inline-end:0;
+}
+
+/* —— 3. Provider discovery (02): results pane + detail workspace ——— */
+.universe[data-view='providers'] > .stack > .discoveryGrid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(262px,304px);
+  gap:16px;
+  align-items:stretch;
+  min-height:0;
+  height:100%;
+  overflow:hidden;
+}
+.universe[data-view='providers'] .discoveryGrid > .providerCards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(238px,1fr));
+  gap:12px;
+  align-content:start;
+  min-height:0;
+  height:100%;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:12px;
+  border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);
+  border-radius:16px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 50%,transparent),color-mix(in srgb,var(--bg-0) 78%,transparent));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text-2) 6%,transparent);
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+}
+.universe[data-view='providers'] .discoveryGrid .providerCard,
+.universe[data-view='providers'] .discoveryGrid .providerCardSelected{
+  gap:6px;
+  min-width:0;
+  padding:10px 12px;
+  border-radius:14px;
+  border-color:color-mix(in srgb,var(--brand) 26%,transparent);
+  background:linear-gradient(158deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 10px 26px color-mix(in srgb,var(--bg-0) 42%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 6%,transparent);
+}
+.universe[data-view='providers'] .discoveryGrid .providerCard:hover{border-color:color-mix(in srgb,var(--gold) 72%,transparent);box-shadow:0 18px 40px color-mix(in srgb,var(--bg-0) 55%,transparent),0 0 28px color-mix(in srgb,var(--gold) 26%,transparent)}
+.universe[data-view='providers'] .discoveryGrid .providerCardSelected{
+  border-color:color-mix(in srgb,var(--gold) 78%,transparent);
+  box-shadow:0 0 24px color-mix(in srgb,var(--gold) 24%,transparent),inset 0 -1px 0 var(--gold);
+}
+.universe[data-view='providers'] .discoveryGrid .providerCardTop{gap:10px;min-width:0}
+.universe[data-view='providers'] .discoveryGrid .providerCard .chipRow,
+.universe[data-view='providers'] .discoveryGrid .providerCardSelected .chipRow{gap:5px;min-width:0}
+.universe[data-view='providers'] .discoveryGrid .cardTagline{
+  display:-webkit-box;
+  -webkit-line-clamp:1;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:17px;
+  font-size:12px;
+  line-height:1.42;
+  color:var(--text-2);
+}
+.universe[data-view='providers'] .discoveryGrid .providerCardFoot{margin-top:2px;gap:6px;min-width:0}
+.universe[data-view='providers'] .discoveryGrid .providerCardFoot .cardAction{padding:5px 10px;border-radius:8px;font-size:12px;white-space:nowrap}
+.universe[data-view='providers'] .discoveryGrid > .detailAside{
+  position:static;
+  inset-block-start:auto;
+  align-self:stretch;
+  height:100%;
+  max-height:100%;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:14px 14px 186px;
+  gap:10px;
+  align-content:start;
+  border-color:color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:16px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 18px 46px color-mix(in srgb,var(--bg-0) 48%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 7%,transparent);
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+}
+.universe[data-view='providers'] .discoveryGrid > .detailAside > .empty{
+  display:grid;
+  place-items:center;
+  min-height:160px;
+  margin:0;
+  padding:22px 16px;
+  border-radius:14px;
+  border-color:color-mix(in srgb,var(--brand) 34%,transparent);
+  background:radial-gradient(ellipse 80% 70% at 50% 0%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 70%),color-mix(in srgb,var(--bg-0) 46%,transparent);
+  text-align:center;
+  line-height:1.6;
+}
+.universe[data-view='providers'] .detailAside .detailHero{gap:12px;min-width:0}
+.universe[data-view='providers'] .detailAside .detailHero h2{font-size:20px;line-height:1.15;color:var(--text-1)}
+.universe[data-view='providers'] .detailAside .detailHero p{margin-top:3px;color:var(--text-2);font-size:12px}
+.universe[data-view='providers'] .detailAside .detailTabs{gap:4px;padding-bottom:8px;border-bottom-color:color-mix(in srgb,var(--brand) 26%,transparent);flex-wrap:wrap}
+.universe[data-view='providers'] .detailAside .detailTab,
+.universe[data-view='providers'] .detailAside .detailTabActive{padding:5px 9px;font-size:12px;border-radius:8px;border:1px solid transparent}
+.universe[data-view='providers'] .detailAside .detailTabActive{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--brand) 30%,transparent);box-shadow:inset 0 -1px 0 var(--gold)}
+.universe[data-view='providers'] .detailAside .offerBlock{padding:10px;border-radius:12px;border-color:color-mix(in srgb,var(--brand) 24%,transparent);background:color-mix(in srgb,var(--bg-0) 42%,transparent)}
+.universe[data-view='providers'] .detailAside .offerBlock p{line-height:1.55}
+.universe[data-view='providers'] .detailAside .factList{margin-top:8px;padding:9px 10px;border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-0) 40%,transparent)}
+.universe[data-view='providers'] .detailAside .quickConnect{padding:10px 11px;border-radius:12px;border-color:color-mix(in srgb,var(--brand) 26%,transparent);background:color-mix(in srgb,var(--bg-0) 42%,transparent);flex-wrap:wrap}
+.universe[data-view='providers'] .detailAside .quickConnect .primaryAction{padding:7px 12px;font-size:12px}
+
+/* —— 4. Model explorer (03): filters | model cards | runtime preview —— */
+.universe[data-view='models'] > .stack > .modelsGrid{
+  display:grid;
+  grid-template-columns:minmax(204px,224px) minmax(0,1fr) minmax(286px,336px);
+  gap:16px;
+  align-items:stretch;
+  min-height:0;
+  height:100%;
+  overflow:hidden;
+}
+.universe[data-view='models'] .modelsGrid > aside.card:first-child{
+  align-self:stretch;
+  height:100%;
+  max-height:100%;
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding-bottom:12px;
+  border-color:color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:16px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 18px 46px color-mix(in srgb,var(--bg-0) 48%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 7%,transparent);
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+}
+.universe[data-view='models'] .modelsGrid > aside.card:first-child > .detailNote{margin:4px 14px 0;line-height:1.55}
+.universe[data-view='models'] .modelsGrid > aside.card:first-child .miniLegend{padding:0 14px 4px}
+.universe[data-view='models'] .modelsGrid > .modelList{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(246px,1fr));
+  gap:12px;
+  align-content:start;
+  min-height:0;
+  height:100%;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:12px;
+  border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);
+  border-radius:16px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 50%,transparent),color-mix(in srgb,var(--bg-0) 78%,transparent));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text-2) 6%,transparent);
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+}
+.universe[data-view='models'] .modelList > .empty{grid-column:1/-1;padding:22px 16px}
+.universe[data-view='models'] .modelList .modelCard,
+.universe[data-view='models'] .modelList .modelCardSelected{
+  gap:8px;
+  align-content:start;
+  min-width:0;
+  padding:12px;
+  border-radius:14px;
+  border-color:color-mix(in srgb,var(--brand) 26%,transparent);
+  background:linear-gradient(158deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 10px 26px color-mix(in srgb,var(--bg-0) 42%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 6%,transparent);
+}
+.universe[data-view='models'] .modelList .modelCard:hover{border-color:color-mix(in srgb,var(--gold) 68%,transparent);box-shadow:0 16px 36px color-mix(in srgb,var(--bg-0) 52%,transparent),0 0 24px color-mix(in srgb,var(--gold) 22%,transparent)}
+.universe[data-view='models'] .modelList .modelCardSelected{
+  border-color:color-mix(in srgb,var(--gold) 76%,transparent);
+  box-shadow:0 0 26px color-mix(in srgb,var(--gold) 26%,transparent),inset 0 -1px 0 var(--gold);
+}
+.universe[data-view='models'] .modelList .modelCardHead{gap:10px;min-width:0}
+.universe[data-view='models'] .modelList .modelCardHead p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.universe[data-view='models'] .modelList .chipRow{gap:5px;min-width:0}
+.universe[data-view='models'] .modelList .modelCardFoot{gap:6px;flex-wrap:wrap;margin-top:2px}
+.universe[data-view='models'] .modelList .modelCardFoot .cardAction{padding:5px 10px;border-radius:8px;font-size:12px;white-space:nowrap}
+.universe[data-view='models'] .modelList .modelCardFoot .detailNote{font-size:12px;white-space:nowrap}
+.universe[data-view='models'] .modelsGrid > .chatPanel{
+  position:static;
+  inset-block-start:auto;
+  align-self:stretch;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  height:100%;
+  max-height:100%;
+  min-height:0;
+  overflow:hidden;
+  padding-block-end:186px;
+  border-color:color-mix(in srgb,var(--brand) 32%,transparent);
+  border-radius:16px;
+  background:
+    radial-gradient(ellipse 74% 44% at 50% 0%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 66%),
+    linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 18px 46px color-mix(in srgb,var(--bg-0) 48%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 7%,transparent);
+}
+.universe[data-view='models'] .chatTabs{justify-content:center;gap:4px;flex-wrap:nowrap;overflow:hidden;padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--brand) 24%,transparent)}
+.universe[data-view='models'] .chatTabs button{padding:5px 9px;font-size:12px;border-radius:8px;border:1px solid transparent;white-space:nowrap}
+.universe[data-view='models'] .chatTabs button[aria-selected='true']{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--brand) 28%,transparent);box-shadow:inset 0 -1px 0 var(--gold)}
+.universe[data-view='models'] .chatBody{gap:6px;min-height:0;overflow:auto;padding:10px 14px;align-content:center;scrollbar-width:thin}
+.universe[data-view='models'] .chatBody h2{font-size:17px;line-height:1.2}
+.universe[data-view='models'] .chatBody p{font-size:12px;line-height:1.5;max-width:310px}
+.universe[data-view='models'] .chatHints{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 7px;margin-top:4px;font-size:12px;color:var(--text-2)}
+.universe[data-view='models'] .chatHints li{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);background:color-mix(in srgb,var(--bg-0) 52%,transparent);white-space:nowrap}
+.universe[data-view='models'] .chatHints li::before{content:'';width:5px;height:5px;border-radius:50%;flex:none;background:var(--gold);box-shadow:0 0 6px color-mix(in srgb,var(--gold) 70%,transparent)}
+.universe[data-view='models'] .chatComposer{align-items:center;gap:6px;padding:9px 10px;border-top:1px solid color-mix(in srgb,var(--brand) 24%,transparent)}
+.universe[data-view='models'] .chatComposer input{min-width:0;width:100%;padding:8px 10px;border-radius:9px;border-color:color-mix(in srgb,var(--brand) 26%,transparent)}
+.universe[data-view='models'] .chatComposer button{flex:none;height:34px;padding:0 12px;font-size:12px;border-radius:9px;border-color:color-mix(in srgb,var(--brand) 36%,transparent);background:color-mix(in srgb,var(--bg-2) 82%,transparent);color:var(--text-2)}
+
+/* —— 5. Connection desk (04): rail panel + two-column desk ——————— */
+.universe[data-view='connect'] > .stack{gap:16px;padding-block-end:196px}
+.universe[data-view='connect'] .connectLayout{
+  display:grid;
+  grid-template-columns:minmax(208px,236px) minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+  min-height:0;
+}
+.universe[data-view='connect'] .connectRail{
+  position:static;
+  inset-block-start:auto;
+  display:grid;
+  gap:4px;
+  max-height:none;
+  overflow:visible;
+  padding:8px;
+  border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  border-radius:16px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg-2) 90%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 18px 46px color-mix(in srgb,var(--bg-0) 48%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 7%,transparent);
+}
+.universe[data-view='connect'] .connectRow,
+.universe[data-view='connect'] .connectRowActive{gap:8px;padding:6px 8px;border-radius:10px;min-width:0}
+.universe[data-view='connect'] .connectRow > span:last-child,
+.universe[data-view='connect'] .connectRowActive > span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.universe[data-view='connect'] .connectLayout > .stack{
+  display:grid;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  grid-template-rows:auto auto;
+  gap:16px;
+  align-content:start;
+  min-height:0;
+  overflow:visible;
+  padding-inline-end:0;
+}
+.universe[data-view='connect'] .connectLayout > .stack > .card{min-width:0;border-radius:16px}
+.universe[data-view='connect'] .connectLayout > .stack > .card:nth-child(1){grid-column:1;grid-row:1}
+.universe[data-view='connect'] .connectLayout > .stack > .card:nth-child(2){grid-column:1;grid-row:2}
+.universe[data-view='connect'] .connectLayout > .stack > .card:nth-child(3){grid-column:2;grid-row:1 / span 2}
+.universe[data-view='connect'] .connectLayout .card > .detailNote{margin:10px 14px 0;line-height:1.55}
+.universe[data-view='connect'] .connectLayout .card > .chipRow{margin:10px 14px 0;gap:5px}
+.universe[data-view='connect'] .connectLayout .card > .factList{
+  grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);
+  column-gap:10px;
+  row-gap:8px;
+  margin:12px 14px 14px;
+  padding:10px 12px;
+  border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--bg-0) 42%,transparent);
+}
+.universe[data-view='connect'] .connectLayout .card > .factList dt{font-size:12px;color:var(--text-3);white-space:nowrap}
+.universe[data-view='connect'] .connectLayout .card > .factList dd{font-size:12px;color:var(--text-1);text-align:start;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.universe[data-view='connect'] .connectLayout .card > .osState{margin:12px 14px 14px;padding:12px;border-radius:12px;border-color:color-mix(in srgb,var(--gold) 34%,transparent);background:color-mix(in srgb,var(--bg-0) 44%,transparent)}
+.universe[data-view='connect'] .connectLayout .card > .osState strong{display:block;color:var(--gold);font:700 12px var(--mono);letter-spacing:.08em}
+.universe[data-view='connect'] .connectLayout .card > .osState p{color:var(--text-2);line-height:1.55;margin-top:5px}
+.universe[data-view='connect'] .connectLayout .card .stepsNumbered{margin:12px 16px 0;gap:10px}
+.universe[data-view='connect'] .connectLayout .card .stepsNumbered strong{font-size:12px;color:var(--text-1)}
+.universe[data-view='connect'] .connectLayout .card .stepsNumbered small{display:block;margin-top:2px;line-height:1.5;color:var(--text-3)}
+.universe[data-view='connect'] .connectLayout .card > .pillList{margin:2px 4px 0;align-items:center;gap:7px}
+.universe[data-view='connect'] .connectLayout .card > .pillList .cardAction{padding:5px 10px;border-radius:8px;font-size:12px}
+.universe[data-view='connect'] .readoutRow{gap:16px}
+.universe[data-view='connect'] .readout{padding:11px 13px;border-radius:12px;min-width:0;border-color:color-mix(in srgb,var(--brand) 24%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--bg-2) 74%,transparent),color-mix(in srgb,var(--bg-0) 92%,transparent))}
+.universe[data-view='connect'] .connectGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.universe[data-view='connect'] .connectGrid .card{border-radius:16px}
+
+/* —— 6. Create (06): real hero + compose | rail workspace ————————— */
+.universe[data-view='create'] > .stack > .hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(316px,430px);
+  align-items:center;
+  gap:20px;
+  padding:16px 20px;
+  border-radius:16px;
+}
+.universe[data-view='create'] > .stack > .hero .heroCopy{display:block;max-width:none;min-width:0}
+.universe[data-view='create'] > .stack > .hero .heroEyebrow{margin:0 0 4px;font-size:12px;letter-spacing:.24em}
+.universe[data-view='create'] > .stack > .hero h1{display:block;overflow:visible;margin:0;font-size:clamp(22px,2.2vw,32px);line-height:1.12;letter-spacing:-.03em}
+.universe[data-view='create'] > .stack > .hero .heroSub{display:block;overflow:visible;max-width:640px;margin-top:8px;font-size:12px;line-height:1.55;color:var(--text-2);white-space:normal}
+.universe[data-view='create'] > .stack > .hero .statRowCompact{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.universe[data-view='create'] > .stack > .hero .statTile,
+.universe[data-view='create'] > .stack > .hero .statTileAccent{padding:9px 11px;border-radius:12px}
+.universe[data-view='create'] > .stack > .hero .statTile > span,
+.universe[data-view='create'] > .stack > .hero .statTileAccent > span{font-size:12px}
+.universe[data-view='create'] > .stack > .hero .statTile > strong,
+.universe[data-view='create'] > .stack > .hero .statTileAccent > strong{font-size:22px}
+.universe[data-view='create'] > .stack > .overviewGrid{
+  display:grid;
+  grid-template-columns:minmax(0,1.32fr) minmax(318px,.82fr);
+  gap:16px;
+  align-items:stretch;
+  min-height:0;
+  height:100%;
+  max-height:100%;
+  overflow:hidden;
+}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card{
+  display:block;
+  min-height:0;
+  min-width:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding-bottom:4px;
+  border-radius:16px;
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card .formField{padding:12px 16px 4px;min-width:0}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card .formField textarea{min-height:74px;line-height:1.5}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card .formField .toggleList{padding:0;gap:0}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card .formField .checkRow{padding:5px 2px}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card > .primaryAction{margin:12px 16px 8px;justify-self:start}
+.universe[data-view='create'] > .stack > .overviewGrid > form.card > .syncNote{margin:8px 16px 6px}
+.universe[data-view='create'] > .stack > .overviewGrid > .railColumn{
+  min-height:0;
+  height:100%;
+  max-height:100%;
+  overflow:auto;
+  overscroll-behavior:contain;
+  align-content:start;
+  gap:16px;
+  padding-inline-end:2px;
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,var(--brand) 55%,transparent) transparent;
+}
+.universe[data-view='create'] .railColumn > .card{border-radius:16px;min-width:0}
+.universe[data-view='create'] .railColumn .card > .detailNote{margin:10px 14px 0;line-height:1.55}
+.universe[data-view='create'] .railColumn .card > .chipRow{margin:10px 14px 0;gap:5px}
+.universe[data-view='create'] .railColumn .card > .factList{margin:10px 14px 0;padding:9px 11px;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:12px;background:color-mix(in srgb,var(--bg-0) 42%,transparent)}
+.universe[data-view='create'] .railColumn .card > .osState{margin:10px 14px 0;border-radius:12px;border-color:color-mix(in srgb,var(--gold) 32%,transparent);background:color-mix(in srgb,var(--bg-0) 42%,transparent)}
+.universe[data-view='create'] .railColumn .card > .osState strong{display:block;color:var(--gold);font:700 12px var(--mono);letter-spacing:.08em}
+.universe[data-view='create'] .railColumn .card > .primaryAction{margin:10px 14px 12px;justify-self:start;padding:7px 12px;font-size:12px}
+.universe[data-view='create'] .railColumn .card > .empty{margin:10px 14px 14px}
+.universe[data-view='create'] .railColumn .pillList{padding:10px 14px 12px;gap:6px}
+.universe[data-view='create'] .railColumn .pillList .filterPill,
+.universe[data-view='create'] .railColumn .pillList .filterPillActive{padding:5px 11px;font-size:12px}
+
+/* —— 7. Coding agents (05): honest owner gate ————————————————— */
+.universe[data-view='agents'] .agentGateFacts{display:grid;gap:6px;flex:0 1 250px;min-width:210px}
+.universe[data-view='agents'] .agentGateFacts span{display:flex;justify-content:space-between;gap:10px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-0) 52%,transparent);color:var(--text-2);font-size:12px;white-space:nowrap}
+.universe[data-view='agents'] .agentGateFacts b{color:var(--gold);font-weight:700;font-size:12px}
+.universe[data-view='agents'] .agentGate{
+  display:grid;
+  grid-template-columns:minmax(170px,236px) minmax(0,1fr);
+  align-items:center;
+  gap:24px;
+  padding:22px 24px;
+  min-width:0;
+  border:1px solid color-mix(in srgb,var(--gold) 32%,transparent);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse 48% 120% at 90% 0%,color-mix(in srgb,var(--brand) 36%,transparent),transparent 62%),
+    radial-gradient(ellipse 36% 90% at 4% 100%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 60%),
+    linear-gradient(155deg,color-mix(in srgb,var(--bg-2) 92%,transparent),color-mix(in srgb,var(--bg-0) 97%,transparent));
+  box-shadow:0 24px 60px color-mix(in srgb,var(--bg-0) 56%,transparent),0 14px 44px color-mix(in srgb,var(--brand) 18%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-2) 8%,transparent);
+}
+.universe[data-view='agents'] .agentGateMark{
+  display:grid;
+  place-items:center;
+  min-height:206px;
+  border-radius:16px;
+  border:1px dashed color-mix(in srgb,var(--brand) 44%,transparent);
+  background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--brand) 24%,transparent),transparent 70%),color-mix(in srgb,var(--bg-0) 40%,transparent);
+}
+.universe[data-view='agents'] .agentGateBody{display:grid;gap:8px;min-width:0}
+.universe[data-view='agents'] .agentGateBody .sectionLabel{margin:0;color:var(--gold);letter-spacing:.16em}
+.universe[data-view='agents'] .agentGateBody h2{margin:0;font-size:clamp(20px,1.8vw,26px);line-height:1.15;letter-spacing:-.02em;color:var(--text-1);text-shadow:0 0 26px color-mix(in srgb,var(--brand) 38%,transparent)}
+.universe[data-view='agents'] .agentGateBody .detailNote{margin:0;max-width:660px;line-height:1.6}
+.universe[data-view='agents'] .agentGateList{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.universe[data-view='agents'] .agentGateList li{display:grid;gap:3px;align-content:start;padding:9px 10px;border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-0) 46%,transparent);min-width:0}
+.universe[data-view='agents'] .agentGateList strong{font-size:12px;color:var(--text-1)}
+.universe[data-view='agents'] .agentGateList span{font-size:12px;line-height:1.48;color:var(--text-3)}
+.universe[data-view='agents'] .agentGateActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.universe[data-view='agents'] .agentGateActions .primaryAction{padding:8px 14px;border-radius:10px;font-size:12px}
+.universe[data-view='agents'] .agentGateActions .cardAction{padding:8px 12px;border-radius:10px}
+
+/* —— 8. Responsive: faces 02–06 return to one scrolling column —— */
+@media (min-width:1181px) and (max-height:920px){
+  .universe[data-view='models'] .chatHints{display:none}
+}
+@media (max-width:1180px){
+  .universe[data-view='providers'] > .stack,
+  .universe[data-view='models'] > .stack,
+  .universe[data-view='create'] > .stack{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    height:auto;
+    overflow:auto;
+    align-content:start;
+    gap:12px;
+    padding-inline-end:2px;
+  }
+  .universe:not([data-view='overview']) > .stack .viewHeader .statRowCompact{flex:1 1 100%}
+  .universe[data-view='providers'] > .stack > .discoveryGrid{grid-template-columns:minmax(0,1fr);height:auto;overflow:visible;gap:12px}
+  .universe[data-view='providers'] .discoveryGrid > .providerCards{height:auto;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(228px,1fr))}
+  .universe[data-view='providers'] .discoveryGrid > .detailAside{height:auto;max-height:none;overflow:visible;padding-block-end:16px}
+  .universe[data-view='models'] > .stack > .modelsGrid{grid-template-columns:minmax(0,1fr);height:auto;overflow:visible;gap:12px}
+  .universe[data-view='models'] .modelsGrid > aside.card:first-child{height:auto;max-height:none;overflow:visible}
+  .universe[data-view='models'] .modelsGrid > .modelList{height:auto;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+  .universe[data-view='models'] .modelsGrid > .chatPanel{height:auto;max-height:none;padding-block-end:0;overflow:visible}
+  .universe[data-view='models'] .chatBody{overflow:visible}
+  .universe[data-view='create'] > .stack > .hero{grid-template-columns:minmax(0,1fr);gap:12px}
+  .universe[data-view='create'] > .stack > .overviewGrid{grid-template-columns:minmax(0,1fr);height:auto;overflow:visible;gap:12px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card{overflow:visible}
+  .universe[data-view='create'] > .stack > .overviewGrid > .railColumn{height:auto;max-height:none;overflow:visible}
+  .universe[data-view='connect'] > .stack{padding-block-end:24px;gap:12px}
+  .universe[data-view='connect'] .connectLayout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .universe[data-view='connect'] .connectRail{display:flex;flex-direction:row;flex-wrap:wrap;overflow:visible;gap:6px;padding:8px}
+  .universe[data-view='connect'] .connectRail > *{flex:0 1 auto}
+  .universe[data-view='connect'] .connectLayout > .stack{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:12px;overflow:visible}
+  .universe[data-view='connect'] .connectLayout > .stack > .card{grid-column:auto;grid-row:auto}
+  .universe[data-view='connect'] .readoutRow{gap:12px}
+  .universe[data-view='connect'] .connectGrid{gap:12px}
+  .universe[data-view='agents'] .agentGate{grid-template-columns:minmax(0,1fr);gap:16px}
+  .universe[data-view='agents'] .agentGateMark{min-height:140px}
+  .universe[data-view='agents'] .agentGateList{grid-template-columns:minmax(0,1fr)}
+  .universe:not([data-view='overview']) > .stack .viewHeader{padding:12px 14px}
+}
+@media (max-width:760px){
+  .universe:not([data-view='overview']) > .stack .viewHeader{flex-direction:column;align-items:stretch;gap:12px}
+  .universe:not([data-view='overview']) > .stack .viewHeader .statRowCompact{flex:none}
+  .universe:not([data-view='overview']) > .stack > .filterBar{padding:8px}
+  .universe:not([data-view='overview']) > .stack > .filterBar .searchField{flex-basis:100%;max-width:none;min-width:0;order:3}
+  .universe[data-view='providers'] .discoveryGrid > .providerCards,
+  .universe[data-view='models'] .modelsGrid > .modelList{grid-template-columns:minmax(0,1fr);padding:10px}
+  .universe[data-view='models'] .chatBody p{max-width:none}
+  .universe[data-view='connect'] .connectLayout .card > .factList{grid-template-columns:auto minmax(0,1fr);row-gap:6px;padding:9px 10px}
+  .universe[data-view='connect'] .connectLayout .card > .factList dd{padding-bottom:4px}
+  .universe[data-view='connect'] .readoutRow{grid-template-columns:minmax(0,1fr)}
+  .universe[data-view='create'] > .stack > .hero{padding:12px 14px}
+  .universe[data-view='agents'] .agentGate{padding:16px 14px;gap:14px}
+  .universe[data-view='agents'] .agentGateMark{min-height:120px}
+  .universe[data-view='agents'] .agentGateFacts{min-width:0;flex:none}
+}
+@media (max-width:520px){
+  .universe[data-view='create'] > .stack > .hero .statRowCompact{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  .universe[data-view='connect'] .connectRow,
+  .universe[data-view='connect'] .connectRowActive,
+  .universe[data-view='models'] .chatTabs button,
+  .universe[data-view='agents'] .agentGateActions .primaryAction{transition:none!important}
+}
+
+/* FAU TAB POLISH V5b — compact-height desktop repair
+   Keeps every primary Create control visible at 1366×768 and 1440×900:
+   two-column family/constraint choices, shorter textarea, and no dead
+   explanatory height. Other faces keep the compact atlas layout. */
+@media (min-width:1181px) and (max-height:920px){
+  .universe[data-view='create'] > .stack{gap:10px}
+  .universe[data-view='create'] > .stack > .hero{padding:10px 14px;gap:12px}
+  .universe[data-view='create'] > .stack > .hero .heroSub{margin-top:5px;line-height:1.4}
+  .universe[data-view='create'] > .stack > .hero .statTile,
+  .universe[data-view='create'] > .stack > .hero .statTileAccent{padding:7px 9px}
+  .universe[data-view='create'] > .stack > .overviewGrid{gap:12px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:start;
+  }
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .cardHead{flex:none;padding:8px 12px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .cardHead h2{font-size:15px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .formField{gap:4px;padding:7px 12px 2px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .formField textarea{min-height:58px;height:58px;padding:7px 9px;line-height:1.4}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .formField small.detailNote{display:none}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .formField:nth-of-type(2) .toggleList,
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .formField:nth-of-type(3) .toggleList{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card .formField .checkRow{padding:4px 2px;min-height:24px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card > .primaryAction{margin:7px 12px 6px;padding:7px 11px}
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card > .syncNote{margin:5px 12px 4px}
+  .universe[data-view='create'] .railColumn{gap:10px}
+  .universe[data-view='create'] .railColumn .pillList{max-height:124px;overflow:auto;padding:8px 12px}
+
+  .universe[data-view='models'] .modelsGrid > aside.card:first-child > .detailNote{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .universe[data-view='models'] .chatBody{padding:8px 12px}
+}
+
+/* Compact Create fieldsets: 1366-class desktop keeps all family choices and
+   constraints visible, so the button cannot be stranded below a pane edge. */
+@media (min-width:1181px) and (max-height:920px){
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card fieldset.formField .toggleList{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:8px;
+  }
+  .universe[data-view='create'] > .stack > .overviewGrid > form.card fieldset.formField .checkRow{min-height:22px;padding:3px 2px}
 }

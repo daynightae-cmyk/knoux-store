@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ok 1 [intro] ΓÇ║ e2e\splash-pace.spec.ts:62:1 ΓÇ║ first visit: the film starts by itself, no gate, no skip control, Esc does not end it (34.5s)
+  ok 2 [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay (8.2s)
+  ok 3 [intro] ΓÇ║ e2e\splash-pace.spec.ts:155:3 ΓÇ║ fallbacks ΓÇ║ bundle blocked: the site opens normally and warns `[KNOuX] intro disabled` (3.2s)
+  ok 4 [intro] ΓÇ║ e2e\splash-pace.spec.ts:180:3 ΓÇ║ fallbacks ΓÇ║ WebGL unavailable: the site opens normally through the fallback path (2.0s)
+  ok 5 [intro] ΓÇ║ e2e\splash-pace.spec.ts:208:3 ΓÇ║ reduced motion ΓÇ║ still tableau with a "╪»╪«┘ê┘ä" button; no film, no skip; Enter reaches Home without writing knoux_seen (5.0s)
+  ok 6 [intro] ΓÇ║ e2e\splash-pace.spec.ts:236:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on / (1.7s)
+  ok 7 [intro] ΓÇ║ e2e\splash-pace.spec.ts:236:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on /build (2.3s)
+  ok 8 [intro] ΓÇ║ e2e\splash-pace.spec.ts:236:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on /build/providers (2.0s)
+  ok 9 [intro] ΓÇ║ e2e\splash-pace.spec.ts:250:3 ΓÇ║ integration ΓÇ║ world/storm canvases are display:none once the intro reaches Home (5.0s)
+
+  9 passed (1.1m)

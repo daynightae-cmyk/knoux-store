@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { useBuildSession } from '../workspace/BuildSession';
 import { Blocked, Empty, Pane, Section, StatusBadge } from '../workspace/Primitives';
 import { changedLineRange } from '@/lib/build/source-diff';
 import { tokenize } from '@/lib/build/tokenizer';
@@ -33,6 +34,8 @@ export function CodeSurface() {
   const [review, setReview] = useState<{project: string; path: string; hash: string; content: string} | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
 
+  const session = useBuildSession();
+  const canReadFiles = session.authenticated || session.canRead;
   const capabilities = state.adapter.capabilities;
   const currentChecks = currentWorkspaceVerificationChecks(state);
   const files = state.snapshot?.files ?? EMPTY_FILES;
@@ -60,6 +63,10 @@ export function CodeSurface() {
   const open = useCallback(
     async (entry: SourceFileEntry) => {
       if (saveRequest.current) return;
+      if (!canReadFiles) {
+        setFileError('The KNOuX DEV workspace reads this deployment. Sign in to inspect it. This endpoint is not a public API.');
+        return;
+      }
       fileRequest.current?.abort();
       const controller = new AbortController();
       fileRequest.current = controller;
@@ -100,7 +107,7 @@ export function CodeSurface() {
         if (!controller.signal.aborted) setFileError(error instanceof Error ? error.message : 'The file could not be read.');
       }
     },
-    [dispatch, state.projectRef],
+    [dispatch, state.projectRef, canReadFiles],
   );
 
   const selected = state.workspace.openFiles.find(

@@ -27,8 +27,6 @@ const Workspace = dynamic(
   { ssr: false, loading: () => null },
 );
 
-let hasEverMounted = false;
-
 export function BuildEntry({ registryCount, templates, introduction = false }: { registryCount?: number; templates?: readonly DashboardTemplate[]; introduction?: boolean }) {
   const { dispatch } = useBuildWorkspace();
   const [previewMode, setPreviewMode] = useState(false);
@@ -38,13 +36,7 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
     const sync = () => {
       const atWorkspace = window.location.hash === '#workspace';
       setPreviewMode(atWorkspace);
-      // Only set the surface on the very first mount; R3Shell's key={view}
-      // warp transition remounts BuildEntry on every surface change, and sync
-      // must not override the surface that setView() just dispatched.
-      if (!hasEverMounted) {
-        dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
-        hasEverMounted = true;
-      }
+      dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
       if (atWorkspace) focusWorkspace.current = true;
     };
     sync();
@@ -81,7 +73,7 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
   }, [showWorkspace]);
 
   const enterWorkspace = useCallback(() => {
-    cueAtmosphere('wake', true);
+    cueAtmosphere('wake');
     const destination = new URL(window.location.href);
     // `?gate=1` is a one-shot replay switch. Carrying it into the workspace
     // can reopen the gate if the route segment remounts after the hash change.

@@ -1,0 +1,55 @@
+{
+  "id": "skill_knoux_visual_auditor",
+  "slug": "knoux-visual-auditor",
+  "displayName": "KNOuX Visual Auditor",
+  "version": "1.0.0",
+  "status": "active",
+  "kind": "audit",
+  "summary": "يمسح أي سطح في المعاينة الحية: قصّ صامت، تمرير أفقي، تباين، RTL، وتباعد الألواح — بأدوات قياس حقيقية على العناصر لا بالانطباع.",
+  "mission": "قائمة عيوب بصرية مرتبة بالأولوية، كل بند فيها بإحداثيات ومقياس، جاهزة للإصلاح بلا جدال.",
+  "role": "visual_qa",
+  "exclusivity": "knoux-original",
+  "seal": {
+    "mark": "K",
+    "label": "KNOuX Original",
+    "description": "حزمة أصلية من ورشة KNOuX — على قوانين VISUAL_R3 السبعة."
+  },
+  "capabilities": [
+    "clipping_scan",
+    "overflow_scan",
+    "rtl_direction_audit",
+    "contrast_check",
+    "panel_spacing_audit",
+    "viewport_matrix"
+  ],
+  "nonGoals": [
+    "تغيير التصميم",
+    "إعادة بناء السطح",
+    "الحكم بلا قياس"
+  ],
+  "steps": [
+    { "n": "01", "title": "مصفوفة المقاسات", "text": "مسح السطح على 1672/1280/768/390 بكسل بمعاينة حية حقيقية." },
+    { "n": "02", "title": "هندسة العناصر", "text": "قياس getBoundingClientRect لكل عنصر حي: قصّ، فيض، تراكب." },
+    { "n": "03", "title": "الاتجاه والتباعد", "text": "فحص RTL، فجوات الألواح (قانون 16px)، وتباين النصوص." },
+    { "n": "04", "title": "تقرير مرتب", "text": "عيوب بترتيب الخطورة مع الإحداثيات والمقاس — جاهزة للإصلاح." }
+  ],
+  "inputs": [
+    { "id": "route", "label": "مسار السطح", "required": true, "kind": "text" },
+    { "id": "viewports", "label": "مقاسات الفحص", "required": false, "kind": "list" }
+  ],
+  "outputs": [
+    { "id": "defects", "label": "قائمة العيوب", "kind": "document" },
+    { "id": "measurements", "label": "القياسات الخام", "kind": "data" }
+  ],
+  "agentSlugs": ["visual-qa", "ui-designer"],
+  "permissionLevel": "read",
+  "providerRequirements": {
+    "required": false,
+    "categories": [],
+    "capabilities": [],
+    "localRuntimeOk": true
+  },
+  "approvalPolicy": { "required": false, "approvers": [] },
+  "outputArtifactTypes": ["defect_report", "measurements"],
+  "compat": { "buildSurfaces": ["market", "apps", "docs"] }
+}

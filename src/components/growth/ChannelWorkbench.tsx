@@ -4,6 +4,11 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { GrowthChannelSlug, GrowthModule } from '@/data/growth';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { CrawlerScene } from '@/components/growth/seo/CrawlerScene';
+import { GoogleAdsScene } from '@/components/growth/google-ads/GoogleAdsScene';
+import { MetaAdsScene } from '@/components/growth/meta-ads/MetaAdsScene';
+import { SocialScene } from '@/components/growth/social/SocialScene';
+import { ContentScene } from '@/components/growth/content/ContentScene';
 import styles from './channel-workbench.module.css';
 
 const text = {
@@ -12,10 +17,19 @@ const text = {
   ur: { title: 'چینل ماڈیولز', setup: 'ابتدائی ترتیب', ongoing: 'مسلسل کام', activities: 'شامل سرگرمیاں', action: 'ترقی کا بریف شروع کریں' },
 };
 
+const FEATURED_MODULE: Record<GrowthChannelSlug, string> = {
+  'google-ads': 'growth-search-campaign',
+  'meta-ads': 'growth-social-campaign',
+  social: 'growth-content-production',
+  content: 'growth-content-production',
+  seo: 'growth-technical-seo',
+};
+
 export function ChannelWorkbench({ channel, modules }: { channel: GrowthChannelSlug; modules: readonly GrowthModule[] }) {
   const copy = text[useSiteLanguage()];
-  const [selectedId, select] = useState(modules[0]?.id);
-  const current = modules.find((module) => module.id === selectedId) ?? modules[0];
+  const featuredId = FEATURED_MODULE[channel];
+  const [selectedId, select] = useState(featuredId);
+  const current = modules.find((module) => module.id === selectedId) ?? modules.find((module) => module.id === featuredId) ?? modules[0];
   if (!current) return null;
 
   return (
@@ -31,7 +45,12 @@ export function ChannelWorkbench({ channel, modules }: { channel: GrowthChannelS
           ))}
         </div>
         <div className={styles.preview} id="channel-module-preview">
-          <div className={styles.halo} aria-hidden="true" />
+          {channel === 'seo' ? <CrawlerScene bare />
+            : channel === 'google-ads' ? <GoogleAdsScene bare />
+              : channel === 'meta-ads' ? <MetaAdsScene bare />
+                : channel === 'social' ? <SocialScene bare />
+                  : channel === 'content' ? <ContentScene bare />
+                    : <div className={styles.halo} aria-hidden="true" />}
           <div className={styles.record} aria-live="polite" aria-atomic="true">
             <span className={styles.kind}>{current.setup ? copy.setup : copy.ongoing}</span>
             <h3>{current.name}</h3>

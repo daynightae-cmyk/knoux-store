@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { PageIntro } from '@/components/PageIntro';
 import { SignalRail } from '@/components/DivisionShell';
-import { DivisionBridge, NextLink, RevealGroup, SystemIndex, IndexRow } from '@/components/blocks';
+import { DivisionBridge, NextLink, RevealGroup } from '@/components/blocks';
 import { CapabilityMatrix, SystemsStudio } from '@/components/WebSystems';
 import { pageMetadata } from '@/lib/metadata';
-import { engineeringStages, webSystemCategories, webSystems } from '@/data/services';
+import { engineeringStages, webSystems } from '@/data/services';
 import { webSystemBlueprints } from '@/data/services-field';
 import { TrackOnView } from '@/components/TrackOnView';
 import { SystemBlueprint } from '@/components/spatial/SystemBlueprint';
+import { WebExplodedScene } from '@/components/web/WebExplodedScene';
 import styles from './web.module.css';
 
 export const metadata = pageMetadata(
@@ -22,7 +23,7 @@ export default async function WebPage({ searchParams }: WebPageProps) {
   const { system } = await searchParams;
   const initialSystem = Array.isArray(system) ? system[0] : system;
   return (
-    <main id="main-content" className={styles.page} tabIndex={-1}>
+    <main id="main-content" className={styles.page} tabIndex={-1} aria-label="Web systems studio">
       <TrackOnView event={{ type: 'division_opened', division: 'web', route: '/web' }} />
       <PageIntro
         index="03"
@@ -60,74 +61,33 @@ export default async function WebPage({ searchParams }: WebPageProps) {
       </section>
 
       <RevealGroup>
-        <SystemIndex
-          eyebrow="SYSTEM TYPES"
-          title={<>Indexed by<br />what it does.</>}
-          statement="Six system types cover most of what KNOuX builds. The index is the same set the selector above uses."
-        >
-          <div className="index-rows">
-            {webSystems.map((system) => (
-              <IndexRow
-                key={system.id}
-                index={system.code}
-                name={system.title}
-                meta={system.tagline}
-                metaSecondary={`${system.disciplines.length} DISCIPLINES / ${system.artefacts.length} ARTEFACTS`}
-                href={`/web/${system.slug}`}
-              />
-            ))}
-          </div>
-        </SystemIndex>
-      </RevealGroup>
-
-      <section className="shell" style={{ paddingBottom: 'clamp(80px, 9vw, 150px)' }}>
-        <div className="block-head">
-          <div>
-            <span className="label label--signal">CATEGORIES</span>
-            <h2 className="block-head__title">The short form.</h2>
-          </div>
-          <p className="block-head__aside">One sentence on what each system type is for.</p>
-        </div>
-        <div className="index-rows" style={{ marginTop: 34 }}>
-          {webSystemCategories.map((category, index) => (
-            <div key={category.id} className="index-row">
-              <span className="index-row__index">{String(index + 1).padStart(2, '0')}</span>
-              <span className="index-row__name">{category.label}</span>
-              <span className="index-row__meta">
-                <span>{category.question}</span>
-              </span>
-              <span className="index-row__arrow" aria-hidden="true">
-                ·
-              </span>
+        <section className="shell" id="types" style={{ paddingBlock: 'clamp(42px, 6vw, 92px)' }} aria-labelledby="web-types-title">
+          <div className="block-head">
+            <div>
+              <span className="label label--signal">SYSTEM TYPES</span>
+              <h2 className="block-head__title" id="web-types-title" dir="ltr">
+                Indexed by
+                <br />
+                what it does.
+              </h2>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="shell" style={{ paddingBottom: 'clamp(80px, 9vw, 150px)' }}>
-        <div className="block-head">
-          <div>
-            <span className="label label--signal">PRACTICE</span>
-            <h2 className="block-head__title">
-              The same four
-              <br />
-              stages.
-            </h2>
+            <p className="block-head__aside" dir="auto">
+              Six system types cover most of what KNOuX builds — and every one of them runs through the same four
+              engineering stages, stacked here in the order a visitor meets them.
+            </p>
           </div>
-          <p className="block-head__aside">
-            Whatever the system type, the work runs through the same engineering stages. The{' '}
-            <Link href="/engineering" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
-              engineering page
-            </Link>{' '}
-            sets out what each one covers.
-          </p>
-        </div>
-        <div className="index-rows" style={{ marginTop: 34 }}>
-          {engineeringStages.map((stage) => (
-            <IndexRow key={stage.id} index={stage.index} name={stage.title} meta={stage.detail} />
-          ))}
-        </div>
-      </section>
+          <WebExplodedScene systems={webSystems} stages={engineeringStages} />
+          {/* Canonical detail links stay in the page HTML for crawlers and
+              assistive tech without repeating the type list on screen. */}
+          <nav className="visually-hidden" aria-label="Web system dossiers">
+            {webSystems.map((system) => (
+              <Link key={system.id} href={`/web/${system.slug}`}>
+                {system.title}
+              </Link>
+            ))}
+          </nav>
+        </section>
+      </RevealGroup>
 
       <section className="shell" style={{ paddingBottom: 'clamp(80px, 9vw, 150px)' }}>
         <DivisionBridge

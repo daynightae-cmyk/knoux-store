@@ -10,6 +10,8 @@ import type { SiteLanguage } from '@/lib/i18n/languages';
  * the shipped Urdu is real rather than an English fallback.
  */
 export const ROUTE_COPY: Record<string, readonly [string, string]> = {
+  "Preview document failed · last healthy state kept": ["فشل تحميل مستند المعاينة · تم الاحتفاظ بآخر حالة سليمة", "پیش نظارہ دستاویز لوڈ نہ ہو سکی · آخری صحت مند حالت برقرار ہے"],
+  "Awaiting the real preview document…": ["بانتظار مستند المعاينة الحقيقي…", "اصل پیش نظارہ دستاویز کا انتظار…"],
   "Account drafts": ["مسودات الحساب", "اکاؤنٹ کے مسودے"],
   "Save or restore this site’s identity, layout and selections in your signed-in account. Saving does not publish a WordPress site.": ["احفظ أو استرجع هوية الموقع وتخطيطه واختياراته في حسابك المسجّل. الحفظ لا ينشر موقع ووردبريس.", "اپنے سائن ان کردہ اکاؤنٹ میں اس سائٹ کی شناخت، ترتیب اور انتخاب محفوظ یا بحال کریں۔ محفوظ کرنے سے ورڈپریس سائٹ شائع نہیں ہوتی۔"],
   "Turn attention into": ["حوّل الاهتمام إلى", "توجہ توجہ کو"],

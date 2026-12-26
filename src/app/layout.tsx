@@ -7,10 +7,13 @@ import { CommandPalette } from '@/components/CommandPalette';
 import { DocumentCenter } from '@/components/documents/DocumentCenter';
 import { RevealObserver } from '@/components/blocks';
 import { SentinelGuideLauncher } from '@/components/identity/SentinelGuideLauncher';
+import { KnouxIntroV3 } from '@/components/identity/KnouxIntroV3';
 import { sentinelRegistry } from '@/components/identity/sentinel-registry';
 import { SiteLanguageDocument } from '@/components/i18n/SiteLanguage';
 import { StoreStarfield } from '@/components/identity/StoreStarfield';
 import { StoreStarfieldProvider } from '@/components/identity/StoreStarfieldProvider';
+import { TheThread } from '@/components/layout/TheThread';
+import { UnifiedKOSmos } from '@/components/cosmic/UnifiedKOSmos';
 import { AmbientDirector } from '@/components/identity/AmbientDirector';
 import { KNOUXSignatureTransition } from '@/components/navigation/KNOUXSignatureTransition';
 import { motionTokens } from '@/lib/motion';
@@ -18,6 +21,7 @@ import './globals.css';
 import './visual-system-v2.css';
 import './visual-system-v3.css';
 import './ambient.css';
+import './unified-cosmos.css';
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
@@ -71,7 +75,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ar" dir="rtl" className={arabic.variable} data-ambient="calm" suppressHydrationWarning>
       <body style={motionTokens() as React.CSSProperties}>
         <StoreStarfieldProvider>
+        {/* KNOuX Living Identity (V3) — the single prebuilt runtime bundle is
+            loaded on the client and mounted once into a plain #knoux-intro child
+            of <body>. First visit plays the full film; returning visitors go
+            straight Home and the header offers "Replay film"; ?splash=off
+            bypasses it entirely. */}
+        <KnouxIntroV3 />
         <StoreStarfield />
+        {/* One living sky for every public route (owner directive 2026-12-25).
+            The root StoreStarfield hides itself where this mounts (the existing
+            body:has(.dev-cosmic-field) rule); Build and WordPress keep their own
+            shells and are excluded inside the component. */}
+        <UnifiedKOSmos />
+        <TheThread />
         <AmbientDirector />
         <RevealObserver />
         {/* Reconciles <html lang>/<html dir> with the stored preference and
