@@ -92,6 +92,17 @@ export function BuildStudio({ draft, onDraft, onSubmit, onCancel, planning, plan
           {DEVICES.map((device) => <option key={device.id} value={device.id}>{device.label}</option>)}
         </select>
         <button type="button" className={styles.headButton} onClick={() => dispatch({ type: 'preview/refresh' })}>{t('Refresh', 'تحديث')}</button>
+        {/* The R3 frame hides the legacy Pane head, which owned the INSPECT
+            toggle. PreviewSurface exposes the same single toggle state through
+            `knoux:preview-inspect`, so the feature lives in the R3 header
+            instead of disappearing with the old chrome. */}
+        <button
+          type="button"
+          className={styles.headButton}
+          disabled={!binding.previewReady}
+          title={binding.previewReady ? t('Arm DOM inspection', 'تفعيل فحص DOM') : t('Inspection requires a loaded same-origin document.', 'الفحص يتطلب مستندًا محمّلًا من نفس الأصل.')}
+          onClick={() => window.dispatchEvent(new CustomEvent('knoux:preview-inspect'))}
+        >{t('INSPECT', 'فحص')}</button>
       </header>
       <div className={styles.previewBody} data-has-runtime={liveUrl ? '' : undefined} data-preview-ready={binding.previewReady ? '' : undefined}>
         <LumenRing binding={binding} />

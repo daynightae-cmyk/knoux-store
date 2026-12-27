@@ -144,6 +144,9 @@ test('catalog states, adapter-less providers and accessibility stay truthful', a
 for (const width of [1440, 390])
     test(`provider refusal and navigation visual states at ${width}`, async ({ page }, info) => {
         test.skip(info.project.name !== 'desktop', 'Exact viewport is supplied here.');
+        // Anonymous refusal, fixture search, four connection states and the
+        // model/usage captures: the same envelope as the visual contract test.
+        test.setTimeout(120_000);
         await page.setViewportSize({ width, height: 900 });
         const directory = path.resolve('references/provider-os/qa', `states-${width}`);
         await mkdir(directory, { recursive: true });
@@ -159,6 +162,13 @@ for (const width of [1440, 390])
         await expect(page.getByRole('button', { name: /^Select Model/ })).toBeDisabled();
         await capture('real-anonymous-auth-required');
         const fixture = await providerFixture(page);
+        // The real page was served to an anonymous guest, whose server-proven
+        // session carries canRead:false. The fixture grants the Playwright
+        // operator seam cookie, so reload once: the next request proves the
+        // session server-side and the page issues its guarded reads (which the
+        // fixture intercepts) instead of staying in the guest-no-fetch state.
+        await page.reload();
+        await expect(page.locator('[data-provider-view="stage"]')).toBeVisible();
         await page.getByRole('button', { name: 'Refresh Status', exact: true }).click();
         await page.getByRole('navigation', { name: 'OpenAI router sections' }).getByRole('button', { name: 'Configuration', exact: true }).click();
         await expect(page.getByRole('region', { name: 'Configuration', exact: true })).toContainText('CONTRACT FIXTURE');
@@ -330,12 +340,19 @@ test('default model selection and custom model entry issue truthful routing comm
     await catalog.getByRole('button', { name: /^Open Groq/ }).click();
     await page.getByRole('navigation', { name: 'Groq profile sections' }).getByRole('button', { name: 'Models', exact: true }).click();
     await page.getByRole('button', { name: 'Set as default' }).first().click();
+    // The route handler records the command over an IPC round trip; poll for
+    // the recorded command instead of racing the very next microtask.
+    await expect.poll(() => (fixture.requests.at(-1) as { action?: string } | undefined)?.action, { timeout: 10_000 }).toBe('PROFILE_UPDATE');
     const defaultRequest = fixture.requests.at(-1) as { action?: string; patch?: { routing?: { defaultModel?: string } } };
     expect(defaultRequest.action).toBe('PROFILE_UPDATE');
     expect(defaultRequest.patch?.routing?.defaultModel).toBe('fixture-text');
     await expect(page.getByRole('button', { name: 'Clear default model' })).toBeVisible();
     await page.getByLabel('Model id').fill('fixture-custom');
     await page.getByRole('button', { name: 'Add custom model' }).click();
+    await expect.poll(() => {
+        const last = fixture.requests.at(-1) as { patch?: { routing?: { manualModels?: string[] } } } | undefined;
+        return last?.patch?.routing?.manualModels?.includes('fixture-custom') ?? false;
+    }, { timeout: 10_000 }).toBe(true);
     const customRequest = fixture.requests.at(-1) as { action?: string; patch?: { routing?: { manualModels?: string[] } } };
     expect(customRequest.action).toBe('PROFILE_UPDATE');
     expect(customRequest.patch?.routing?.manualModels).toContain('fixture-custom');

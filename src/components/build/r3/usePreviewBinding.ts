@@ -80,8 +80,14 @@ export function usePreviewBinding(): PreviewBinding {
   const planned = useMemo(() => plan?.generatedProject?.files.map((f) => ({ path: f.path })) ?? [], [plan]);
   const written = useMemo<WrittenFile[]>(() => (execution?.source.files ?? []).map((f) => ({ ...f, status: 'written' })), [execution]);
   const runtimeUrl = execution?.preview?.url ?? state.runtime.url;
-  const previewTarget = plan?.generatedProject ? 'generated-artifact' : runtimeUrl;
-  const previewReady = state.preview.readiness === 'ready' && state.preview.readyUrl === previewTarget;
+  /* PreviewSurface requests `${runtimeUrl}${selectedRoute}` (default '/'), so
+     the readiness comparison has to name the same document. Comparing only
+     the bare origin never matched — the Studio stayed "waiting" and every
+     ready-gated control (INSPECT, the LumenRing ignition) stayed disabled
+     even after the iframe reported a real same-origin load. */
+  const previewRoute = state.workspace.selectedRoute ?? '/';
+  const previewTarget = plan?.generatedProject ? 'generated-artifact' : runtimeUrl ? `${runtimeUrl}${previewRoute}` : null;
+  const previewReady = state.preview.readiness === 'ready' && previewTarget !== null && state.preview.readyUrl === previewTarget;
 
   const events = useMemo<BindingEvent[]>(() => {
     const list: BindingEvent[] = [];

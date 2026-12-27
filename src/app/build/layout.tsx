@@ -33,19 +33,25 @@ export default async function BuildLayout({ children }: { children: ReactNode })
   /* One identity read per request. It only tells the client which guarded
      reads are worth attempting; all enforcement remains in the API guards. */
   const session = await readBuildSession();
-  return <BuildStateProvider>
-    {/*
-      Arms the KNOUX arrival before the first paint. This has to be an inline
-      script: if the boot waited for hydration, the platform would paint, then
-      get covered, which is the exact flash a boot exists to prevent.
-      It arms a fresh `/build` arrival, and an explicit `?boot=1` replay on any
-      `/build` route — never a plain deep link into an operational surface,
-      never a reduced-motion host, and never twice in a tab. A remembered
-      intent also counts as a return visit: the visitor has already entered
-      this workspace here. The overlay itself is rendered by BuildBootSequence
-      and stays display:none without this attribute.
-    */}
-    <script dangerouslySetInnerHTML={{ __html: `(function(){try{
+  /* BuildSessionProvider must wrap BuildStateProvider: the workspace reducer
+     provider reads the server-proven session policy (`canRead`) to decide
+     whether its fact reads are worth issuing. When it sat outside the session
+     provider it only ever saw the closed client default and refused every
+     read, including a local checkout the guard allows. */
+  return <BuildSessionProvider session={session}>
+    <BuildStateProvider>
+      {/*
+        Arms the KNOUX arrival before the first paint. This has to be an inline
+        script: if the boot waited for hydration, the platform would paint, then
+        get covered, which is the exact flash a boot exists to prevent.
+        It arms a fresh `/build` arrival, and an explicit `?boot=1` replay on any
+        `/build` route — never a plain deep link into an operational surface,
+        never a reduced-motion host, and never twice in a tab. A remembered
+        intent also counts as a return visit: the visitor has already entered
+        this workspace here. The overlay itself is rendered by BuildBootSequence
+        and stays display:none without this attribute.
+      */}
+      <script dangerouslySetInnerHTML={{ __html: `(function(){try{
 var path=window.location.pathname.replace(/\\/+$/,'');
 var isHub=path==='/build';
 if(!isHub&&path.indexOf('/build/')!==0)return;
@@ -55,8 +61,7 @@ if(!isHub&&!force)return;
 if(!force&&window.sessionStorage.getItem('knoux-build-boot'))return;
 document.documentElement.dataset.buildBoot='armed';
 }catch(e){}})();` }} />
-    <BuildSessionProvider session={session}>
       <DevWorkspaceShell projects={shellProjects} registryCount={registryCount}>{children}</DevWorkspaceShell>
-    </BuildSessionProvider>
-  </BuildStateProvider>;
+    </BuildStateProvider>
+  </BuildSessionProvider>;
 }

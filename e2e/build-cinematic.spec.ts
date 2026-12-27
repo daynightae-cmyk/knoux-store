@@ -73,8 +73,12 @@ test('R3 assistant drawer accepts real intent starters and the product registry 
   // launcher strip is hidden (containers <= 1200px). At desktop width the
   // launcher is already in the rail, so the Assistant tab does not exist.
   const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+  const assistantTab = page.getByRole('tab', { name: 'Assistant', exact: true });
+  // The workspace loads into the shell asynchronously; wait for one of the
+  // two real entry points instead of racing the first hydration frame.
+  await expect(launcher.or(assistantTab).first()).toBeVisible();
   if (!(await launcher.isVisible())) {
-    await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+    await assistantTab.click();
   }
   await launcher.click();
   const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
@@ -190,9 +194,13 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
   try {
     await expect.poll(async () => { try { return (await request.get(`${origin}/build`)).status(); } catch { return 0; } }, { timeout: 30_000 }).toBe(200);
     // This test owns a second production server on `origin = baseURL + 2`.
-    // The suite's English preference is scoped to the baseURL origin, so seed
-    // it for the owned origin too before asserting English accessible names.
-    await page.addInitScript(() => localStorage.setItem('knoux.sentinel.language', 'en'));
+    // The suite's returning-visitor storage (English preference + seen intro)
+    // is scoped to the baseURL origin, so seed both for the owned origin too:
+    // an unseeded origin replays the first-visit film, which covers the page.
+    await page.addInitScript(() => {
+      localStorage.setItem('knoux.sentinel.language', 'en');
+      localStorage.setItem('knoux_seen', '1');
+    });
     await page.goto(`${origin}/build`);
     // On /build (R3 shell), environment facts are in the footer, not the legacy sidebar.
     await expect(page.locator('.r3-footer__facts')).toContainText('LOCAL');
@@ -202,19 +210,24 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
     const iframe = page.locator('iframe[title^="Live preview"]');
     await expect(iframe).toHaveCount(1);
     // In the R3 Studio, viewport selection is a <select> in the preview header.
+    // The fixed Studio frame fits the iframe to its pane (a proportionally
+    // smaller layout box), so the device's declared width is asserted from the
+    // iframe's own data-device-width/-height contract rather than the fitted
+    // pixel width of the box.
     await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('phone');
-    await expect(iframe).toHaveAttribute('width', '390');
+    await expect(iframe).toHaveAttribute('data-device-width', '390');
     await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('tablet');
-    await expect(iframe).toHaveAttribute('width', '768');
+    await expect(iframe).toHaveAttribute('data-device-width', '768');
     await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('desktop');
-    await expect(iframe).toHaveAttribute('width', '1600');
+    await expect(iframe).toHaveAttribute('data-device-width', '1600');
     // Route selection is also a <select> in the R3 preview header.
     await page.locator('[data-region="project-preview"] select[aria-label="Preview route"]').selectOption('/products');
     await expect(iframe).toHaveAttribute('src', `${origin}/products`);
     await expect(page.frameLocator('iframe[title^="Live preview"]').locator('h1')).toBeVisible();
     const refresh = page.waitForResponse((response) => response.url() === `${origin}/products` && response.request().resourceType() === 'document');
-    // The R3 preview header has a "Refresh" button.
-    await page.locator('[data-region="project-preview"] button:has-text("Refresh")').click();
+    // The R3 preview header has a "Refresh" button; the pane also carries a
+    // "REFRESH" action chip, so match the header button by its exact casing.
+    await page.locator('[data-region="project-preview"]').getByRole('button', { name: 'Refresh', exact: true }).click();
     expect((await refresh).status()).toBe(200);
     // INSPECT is a toggle button in the R3 Studio's PreviewSurface (pane action).
     await page.getByRole('button', { name: 'INSPECT', exact: true }).click();
