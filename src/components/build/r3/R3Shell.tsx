@@ -62,11 +62,13 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const surface = state.workspace.activeSurface;
   const view: R3View = surface === 'preview' || surface === 'code' ? surface : surface === 'data' ? 'registry' : 'build';
   const setView = (next: R3View) => {
-    /* `/build` and `/build#workspace` are the two real destinations. Keep the
-       URL in step with the surface so BuildEntry's history sync cannot restore
-       a stale surface a frame later. */
+    /* Keep the URL hash in step with the surface. BuildEntry re-derives the
+       surface from the hash whenever the keyed content region remounts (the
+       Sigil Warp key includes the view), so CODE and REGISTRY need their own
+       hashes: an empty hash meant "composer", and a switch to CODE/REGISTRY
+       was immediately reset to BUILD by that remount. */
     const url = new URL(window.location.href);
-    url.hash = next === 'preview' ? 'workspace' : '';
+    url.hash = next === 'preview' ? 'workspace' : next === 'code' ? 'code' : next === 'registry' ? 'registry' : '';
     window.history.pushState(window.history.state, '', url);
     /* Do not synthesise a `hashchange` here. BuildEntry listens for that event
        and derives the surface from the URL; firing it from inside the click
@@ -159,7 +161,11 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
     <header className="r3-header" data-region="header">
       <div className="r3-header__identity">
         <span className="r3-mark" aria-hidden="true"><svg viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`}><defs><linearGradient id="r3-mark-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--text-1)" /><stop offset="1" stopColor="var(--brand)" /></linearGradient></defs>{MARK_PATHS.map((path) => <path key={path.id} d={path.d} fill="url(#r3-mark-grad)" />)}</svg></span>
-        <span className="r3-header__titles"><h1 className="r3-header__title">{title}</h1><small>{subtitle}</small></span>
+        {/* A compact title label, not a heading: every Build destination owns
+            its single page h1 inside the content region (the route rendering
+            contract counts exactly one h1 per page). The /build/engineering
+            workspace carries its own hidden h1 for the same reason. */}
+        <span className="r3-header__titles"><p className="r3-header__title">{title}</p><small>{subtitle}</small></span>
       </div>
 
       {/* The ONE source of Build surface tabs in the visible DOM (0.2 #1).

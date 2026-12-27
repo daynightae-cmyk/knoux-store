@@ -94,13 +94,33 @@ test.describe('One Platform reference fidelity', () => {
           const rect = document.querySelector(selector)!.getBoundingClientRect();
           return { top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, height: rect.height };
         };
+        const scrollHost = (() => {
+          let node: HTMLElement | null = document.querySelector('[data-scene="one-platform"]') as HTMLElement | null;
+          while (node && node !== document.body) {
+            const { overflowY } = getComputedStyle(node);
+            if (overflowY === 'auto' || overflowY === 'scroll') return node;
+            node = node.parentElement;
+          }
+          return null;
+        })();
         return {
           scene: get('[data-scene="one-platform"]'),
           create: { top: createRect.y + window.scrollY, bottom: createRect.y + createRect.height + window.scrollY, height: createRect.height },
           status: get('[data-build-status-bar]'),
-          scrollHeight: document.documentElement.scrollHeight,
+          // In the R3 shell the scene scrolls inside the content region, so the
+          // honest reachability measure is that region's own scroll extent, not
+          // the document's fixed viewport height.
+          scrollHeight: scrollHost
+            ? Math.max(
+                scrollHost.scrollHeight,
+                scrollHost.getBoundingClientRect().height,
+                document.querySelector('[data-scene="one-platform"]')?.getBoundingClientRect().bottom ?? 0,
+              ) + window.scrollY
+            : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
           viewportHeight: window.innerHeight,
-          horizontalOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          horizontalOverflow: scrollHost
+            ? Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth, scrollHost.scrollWidth - scrollHost.clientWidth)
+            : Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth, document.body.scrollWidth - document.body.clientWidth),
         };
       }, createBounds);
       expect(geometry.create.height).toBeGreaterThan(0);

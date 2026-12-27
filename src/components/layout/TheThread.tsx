@@ -11,7 +11,13 @@ import styles from './TheThread.module.css';
  * and movement between wings is a seamless transition of the glow.
  */
 export function TheThread() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '/';
+
+  // v2 brief: the thread is for the public pages outside Build. Build mounts
+  // its own R3 shell and WordPress is locked, so neither gets the rail.
+  const isBuild = pathname === '/build' || pathname.startsWith('/build/');
+  const isWordPress = pathname === '/wordpress' || pathname.startsWith('/wordpress/');
+  if (isBuild || isWordPress) return null;
 
   // Find which wing the current path belongs to.
   const activeWingIndex = divisions.findIndex((wing) => {
@@ -25,25 +31,25 @@ export function TheThread() {
   const currentIndex = activeWingIndex === -1 ? -1 : activeWingIndex;
 
   return (
-    <nav className={styles.threadContainer} aria-label="Institutional location">
+    <div className={styles.threadContainer} aria-hidden="true">
       <div className={styles.track}>
         {divisions.map((wing, index) => (
-          <div 
-            key={wing.id} 
+          <div
+            key={wing.id}
             className={`${styles.node} ${currentIndex === index ? styles.nodeActive : ''}`}
             title={wing.label}
             data-index={index + 1}
           />
         ))}
-        <div 
-          className={styles.glow} 
-          style={{ 
-            transform: currentIndex === -1 
-              ? 'translateY(-50%) scale(0)' 
-              : `translateY(${((currentIndex + 0.5) / divisions.length) * 100}%) scale(1)` 
-          }} 
+        <div
+          className={styles.glow}
+          style={{
+            transform: currentIndex === -1
+              ? 'translateY(-50%) scale(0)'
+              : `translateY(${((currentIndex + 0.5) / divisions.length) * 100}%) scale(1)`,
+          }}
         />
       </div>
-    </nav>
+    </div>
   );
 }

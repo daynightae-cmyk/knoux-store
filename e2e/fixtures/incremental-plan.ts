@@ -1,6 +1,7 @@
 import { createServer, type ServerResponse } from 'node:http';
 import type { Page } from '@playwright/test';
 import { contractPlan } from './build-generator';
+import { operatorSession } from './operator';
 
 /**
  * A real incremental HTTP response carrying explicitly labelled contract data.
@@ -12,6 +13,7 @@ import { contractPlan } from './build-generator';
  * and a terminal receipt so the chain can finish.
  */
 export async function incrementalPlanFixture(page: Page, product = 'delivery platform') {
+  await operatorSession(page);
   let response: ServerResponse | null = null;
   let connected!: () => void;
   const ready = new Promise<void>((resolve) => { connected = resolve; });

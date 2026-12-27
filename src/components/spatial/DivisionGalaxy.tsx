@@ -93,6 +93,7 @@ export function DivisionGalaxy() {
                 type="button"
                 className={`${styles.planet} ${active === index ? styles.planetActive : ''}`}
                 aria-pressed={active === index}
+                data-galaxy-planet={wing.id}
                 aria-label={`${wing.label} — ${wing.statement}`}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
@@ -108,10 +109,10 @@ export function DivisionGalaxy() {
         </ul>
       </div>
 
-      <aside className={styles.world} aria-live="polite">
+      <aside className={styles.world} aria-live="polite" data-galaxy-world={current.id}>
         <span className={styles.worldIndex}>{current.index} / 08</span>
         <h3 className={styles.worldName}>{current.label}</h3>
-        <p className={styles.worldStatement} dir="auto">{current.statement}</p>
+        <p className={styles.worldStatement} dir="auto" data-galaxy-statement>{current.statement}</p>
         <span className={styles.worldShotBadge}>{t('Real first view of the page.')}</span>
         <Link href={current.route} className={`action ${styles.worldEnter}`}>
           {t('Enter the wing')} <span aria-hidden="true">↗</span>

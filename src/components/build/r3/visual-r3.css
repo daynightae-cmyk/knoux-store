@@ -464,6 +464,14 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
   scrollbar-color: color-mix(in srgb, var(--brand) 45%, transparent) transparent;
   scroll-behavior: smooth;
   padding-inline-end: 2px;
+  /* A legacy destination owns its own height inside the region: the region
+     scrolls the content, it never stretches a full-viewport page into a
+     min-height:100% box that clips the Create action and the status bar.
+     The page itself must not clip either: the full-page One Platform scene
+     grows past the region (its own flow is the honest document) and the
+     region is what scrolls it. */
+  grid-template-rows: minmax(100%, auto);
+  --r3-destination-clip: visible;
 }
 /* Thin, quiet scrollbar that only appears while the region actually scrolls. */
 .r3-main .r3-warp[data-scroll='page']::-webkit-scrollbar { width: 8px; }

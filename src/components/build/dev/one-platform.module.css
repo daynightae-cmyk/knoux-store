@@ -3,18 +3,28 @@
    canonical particle sphere, raised glass destinations, and the Earth
    horizon. Every value is code; no reference image is placed anywhere in
    this scene. */
-.page { min-height: 100%; display: flex; }
+.page { display: flex; flex-direction: column; min-height: 100%; flex: 1; min-width: 0; overflow: visible; }
 .scene {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  flex: 1;
+  contain: paint;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100dvh;
-  height: 100dvh;
-  margin-inline: calc(-1 * var(--dev-content-pad, 32px));
+  /* Inside the R3 shell the page already sits in a scrolling content region
+     with its own padding. The old 100dvh / -32px-bleed recipe was authored for
+     the retired shell: it made the scene taller than the region and clipped the
+     Create link and the status bar at the bottom of a 1280x720 window. The
+     scene now owns its region and the shell scrolls it (data-scroll="page"). */
+  margin-inline: 0;
+  /* The R3 content region is the honest viewport for this scene: a 100dvh card
+     here would overflow the region and clip the Create link and the status bar
+     at the bottom of a short desktop window. The scene grows by its own content
+     and the region scrolls it instead. */
+  min-height: 0;
+  height: auto;
   /* The field ends above the horizon like the reference: the Control card
      rests over the limb, never on the viewport edge. */
   padding: 30px 24px clamp(110px, 13vh, 150px);
@@ -24,10 +34,11 @@
     radial-gradient(ellipse 46% 30% at 50% 104%, color-mix(in srgb, var(--bg-2) 24%, transparent), transparent 72%),
     var(--bg-0);
 }
-/* Below the wide constellation breakpoint the shell keeps its compact
-   header, so the scene gives it that height. */
+/* Below the wide constellation breakpoint the scene flows like the other
+   legacy destinations: it fills its region and scrolls with the shell instead
+   of pinning a 100dvh card inside the R3 content region. */
 @media (max-width: 1120px) {
-  .scene { height: auto; min-height: calc(100dvh - 60px); min-width: 0; overflow-x: clip; overflow-y: visible; }
+  .scene { height: auto; min-height: 0; min-width: 0; overflow-x: clip; overflow-y: visible; }
   /* html/body/shell sizing lives in dev-companion-overrides.css (global). */
   .scene > :global(footer[data-build-status-bar]) { position: static; inset-inline-start: auto; bottom: auto; transform: none; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; margin-top: 18px; }
 }
@@ -224,6 +235,11 @@
 /* The constellation occupies the remaining scene height; card coordinates
    below are percentages measured against reference 82227. */
 .field { position: relative; z-index: 1; width: min(1560px, 100%); flex: 1; min-height: 520px; margin-top: 16px; }
+/* The field only has a real height inside the R3 frame: a flex child of the
+   auto-height scene would otherwise collapse to its absolutely-positioned
+   cards, and the Create action (anchored below the ring) left the scene and
+   got cut by the shell. */
+.knoux-platform-stage .scene > .field { min-height: clamp(420px, calc(100dvh - 300px), 600px); flex: none; }
 .sidePanel { position: relative; z-index: 4; display: grid; gap: 9px; width: clamp(205px, 17vw, 250px); padding: 15px; border: 1px solid color-mix(in srgb, var(--text-2) 43.92%, transparent); border-radius: 19px; background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 92.94%, transparent), color-mix(in srgb, var(--bg-0) 94.9%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent), 0 12px 32px color-mix(in srgb, var(--bg-0) 53.33%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 20%, transparent); text-align: start; color: var(--text-1); }
 .platformStatus { inset-inline-start: 0; }
 .runtimeStatus { inset-inline-end: 0; }
@@ -832,7 +848,7 @@
 
 /* Phone: the same lit nodes in two columns under the core. */
 @media (max-width: 760px) {
-  .scene { min-height: 0; padding: 20px 16px 22px; margin-inline: calc(-1 * var(--dev-content-pad, 20px)); }
+  .scene { min-height: 0; padding: 20px 16px 22px; margin-inline: 0; }
   /* The foot strip joins the flow on phones instead of pinning over the
      destination grid, so every card can be read by scrolling. */
   .scene > :global(footer[data-build-status-bar]) {
@@ -880,16 +896,32 @@
    height-aware field, the CTA stands on the dais below it, and the status
    rail follows in flow so the two never overlap. */
 @media (min-width: 1121px) and (max-height: 960px) {
-  /* The header, 64px of dais clearance, the status bar and the foot padding
-     are fixed costs here. The field receives what is left; the scene then
-     keeps a designed planet foot below the strip, so the limb bleeds past the
-     fold exactly as it does in the reference instead of stopping at it. */
-  .scene { height: auto; min-height: 100dvh; overflow-x: clip; overflow-y: visible; padding-bottom: clamp(56px, 8vh, 88px); }
+  /* The R3 region owns the height: the scene fills it, and the short laptop
+     budget (header, 64px of dais clearance, the status bar and the foot
+     padding) sizes the field instead of a full viewport card. */
+  .scene { height: auto; min-height: 0; overflow-x: clip; overflow-y: visible; padding-bottom: clamp(56px, 8vh, 88px); }
   .field { flex: none; height: clamp(380px, calc(100dvh - 370px), 600px); min-height: 380px; }
+  /* The R3 scene is an auto-height flex column: without an explicit basis the
+     field cannot carry the absolute Create action and the status rail falls
+     outside it. The same height clamp the reference used here now also gives
+     the field a flex basis so the ring, the dais and the foot stay in flow. */
+  .knoux-platform-stage .scene > .field { flex: 0 0 auto; height: clamp(380px, calc(100dvh - 370px), 600px); }
   /* The entry action hangs below the ring so it never lands on a door. */
   .dais { bottom: -56px; }
   .createCta { bottom: -56px; }
+  /* The status rail joins the scene flow on wide viewports. Its own list is a
+     wrapping flex line; one unwrapped line keeps the whole strip at its 64px
+     floor instead of a 110px two-line band that pushes the Create action out
+     of the short laptop window. */
   .scene > :global(footer[data-build-status-bar]) { position: static; inset-inline-start: auto; bottom: auto; transform: none; width: 100%; margin-top: 64px; }
+  .scene > :global(footer[data-build-status-bar]) > :global(ul) { flex-wrap: nowrap; }
+}
+/* The scene grows by its own content on any wide viewport (tall or short):
+   the shell's scrolling content region owns the height, so the ring, the dais,
+   the Create action and the status rail all stay in flow and nothing is cut.
+   This is the last block on purpose — it must win over the base 100dvh card. */
+@media (min-width: 1121px) {
+  .scene { height: auto; min-height: 0; overflow: visible; }
 }
 /* Short laptops still keep five vertical ring levels. The cards lose their
    padding and icon size instead of colliding; nothing is clipped or hidden. */

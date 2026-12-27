@@ -76,8 +76,8 @@ export function ProviderProfileView({
 
   const entry = useMemo(() => api.catalog.find(item => item.id === providerId) ?? null, [api.catalog, providerId]);
   const definition = useMemo(
-    () => api.snapshot?.definitions.find(item => item.id === providerId) ?? null,
-    [api.snapshot, providerId],
+    () => api.definitions.find(item => item.id === providerId) ?? null,
+    [api.definitions, providerId],
   );
   const profiles = useMemo(
     () => (api.snapshot?.profiles ?? []).filter(item => item.providerId === providerId),

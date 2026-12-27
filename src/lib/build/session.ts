@@ -33,6 +33,22 @@ export function buildSessionState(
   return { authenticated, operator, canRead: allowed || authenticated };
 }
 
+/**
+ * Playwright-only operator seam.
+ *
+ * The Browser job serves a production-like deployment (`VERCEL_ENV=production`),
+ * where a visitor without a Supabase session gets `canRead: false` so the guest
+ * page never fires a guarded request. Fixture-driven UI specs intercept the
+ * guarded `/api/build/*` requests inside the browser and need the page to issue
+ * them. `playwright.config.ts` starts the test server with
+ * `KNOUX_E2E_OPERATOR=1`; only when the *server process itself* carries that
+ * flag does this cookie grant the client session. A deployed host never sets
+ * it, and no API guard reads it: the guard still answers 401 to every request
+ * the browser does not intercept, and the anonymous-refusal specs never set
+ * the cookie.
+ */
+const E2E_OPERATOR_COOKIE = 'knoux-e2e-operator';
+
 export async function readBuildSession(env: Record<string, string | undefined> = process.env): Promise<BuildSessionState> {
   const anonymous = buildSessionState(false, false, env);
   try {
@@ -41,6 +57,9 @@ export async function readBuildSession(env: Record<string, string | undefined> =
     // round-trip and still reports the deployment's read policy.
     const { cookies } = await import('next/headers');
     const store = await cookies();
+    if (env.KNOUX_E2E_OPERATOR === '1' && store.get(E2E_OPERATOR_COOKIE)?.value === '1') {
+      return { authenticated: true, operator: false, canRead: true };
+    }
     const hasSessionCookie = store.getAll().some(
       (cookie) => /^sb-.+-auth-token(?:\.\d+)?$/.test(cookie.name) && cookie.value.length > 0,
     );

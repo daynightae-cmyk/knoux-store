@@ -196,6 +196,12 @@ export default defineConfig({
       // A normal production build never sets it, inlines '0', and contains no
       // `__kxMascot` reference at all (verified by the release gate).
       NEXT_PUBLIC_KX_TEST_HOOKS: '1',
+      // Fixture-driven specs intercept the guarded `/api/build/*` requests in
+      // the browser and need the server-computed Build session to let the page
+      // issue them (`e2e/fixtures/operator.ts`). `readBuildSession` honours the
+      // operator cookie only while the server process carries this flag; API
+      // guards never consult it, so the anonymous 401 boundary is unchanged.
+      KNOUX_E2E_OPERATOR: '1',
     },
   },
 });

@@ -46,6 +46,10 @@ import s from './provider-stage.module.css';
 
 export type StageApi = {
   snapshot: ProviderWorkspaceSnapshot | null;
+  /** The canonical definitions the stage renders: the snapshot's when a read
+   *  was permitted, otherwise the server-supplied registry. A guest page that
+   *  never issued the guarded read still knows which adapters exist. */
+  definitions: readonly ProviderDefinition[];
   catalog: readonly CatalogEntry[];
   busy: boolean;
   writable: boolean;
@@ -68,12 +72,17 @@ export function ProviderStage({
   initialDefinitions?: readonly ProviderDefinition[];
 }>) {
   const session = useBuildSession();
+  /* The read policy is the guard's own (session.canRead): a local checkout or
+     an explicitly public deployment allows anonymous reads, and authenticated
+     visitors always read. The pilot-mode verifier from P5 uses the same rule
+     (session.authenticated || session.canRead) so a guest page never fires a
+     request the guard is certain to refuse, and never hides data the guard
+     would serve. */
+  const canRead = session.authenticated || session.canRead;
   const [snapshotState, setSnapshot] = useState<ProviderWorkspaceSnapshot | null>(null);
   const [messageState, setMessage] = useState('');
-  /* Anonymous visitors have no provider-os session; the account layer is
-     derived as empty until the server-proven session is authenticated. */
-  const snapshot = session.authenticated ? snapshotState : null;
-  const message = session.authenticated ? messageState : '';
+  const snapshot = canRead ? snapshotState : null;
+  const message = canRead ? messageState : '';
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<StageView>('stage');
   const [selectedId, setSelectedId] = useState('');
@@ -109,7 +118,7 @@ export function ProviderStage({
   const profile = selected ? activeProfileOf(selected.id) : undefined;
 
   const load = useCallback(async (signal?: AbortSignal) => {
-    if (!session.authenticated) return;
+    if (!canRead) return;
     try {
       const response = await fetch('/api/build/provider-os', { cache: 'no-store', signal });
       const result = await response.json();
@@ -119,13 +128,14 @@ export function ProviderStage({
       if ((error as Error)?.name !== 'AbortError')
         setMessage('Cannot reach provider persistence. No connection is claimed.');
     }
-  }, [session.authenticated]);
+  }, [canRead]);
 
   useEffect(() => {
-    /* Anonymous visitors have no provider-os session, and the guard answers
-       401. The definitions already came from the server; the account layer
-       waits for sign-in instead of firing a request that cannot succeed. */
-    if (!session.authenticated) return;
+    /* Guest pages read only when the deployment policy allows it (session.canRead
+       - local checkout or explicitly public); hosted anonymous visitors still
+       skip the request the guard is certain to answer 401, and the definitions
+       already came from the server. */
+    if (!canRead) return;
     const controller = new AbortController();
     async function initialize() {
       try {
@@ -140,12 +150,12 @@ export function ProviderStage({
     }
     void initialize();
     return () => controller.abort();
-  }, [session.authenticated]);
+  }, [canRead]);
 
   const command = useCallback(
     async (input: Record<string, unknown>): Promise<boolean> => {
       if (inFlight.current) return false;
-      if (!session.authenticated) {
+      if (!canRead) {
         setMessage('تسجيل الدخول مطلوب لإدارة المزوّدين والمفاتيح.');
         return false;
       }
@@ -180,7 +190,7 @@ export function ProviderStage({
         setBusy(false);
       }
     },
-    [profile, session.authenticated],
+    [profile, canRead],
   );
 
   const syncModels = useCallback(async (providerId: string) => {
@@ -214,6 +224,7 @@ export function ProviderStage({
 
   const api: StageApi = {
     snapshot,
+    definitions,
     catalog,
     busy,
     writable,
@@ -235,7 +246,7 @@ export function ProviderStage({
   const notices = (
     <>
       {message ? <p className={s.message} role="status">{message}</p> : null}
-      {!session.authenticated || snapshot?.persistence === 'AUTH_REQUIRED' ? (
+      {!canRead || snapshot?.persistence === 'AUTH_REQUIRED' ? (
         <p className={s.authNotice} role="status">
           {session.authenticated
             ? snapshot?.blocker ?? 'سجّل الدخول لإدارة ملفات المزوّدين.'

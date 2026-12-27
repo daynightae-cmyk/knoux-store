@@ -254,7 +254,6 @@ export function AppsPage() {
                 <div className={styles.core} data-core="">
                   <ParticleMark patternId="application-hub-mark" className={styles.coreMark} dense />
                   <strong>KNOUX APPS</strong>
-                  <small>BUILD · RUN · DEPLOY</small>
                 </div>
                 {HUB_TOOLS.map((tool, index) => (
                   <Link
@@ -281,41 +280,33 @@ export function AppsPage() {
 
             <div className={styles.registryPane}>
               <div className={styles.toolbar}>
-                <div className={styles.tabs} role="group" aria-label="Product families">
-                  <button type="button" aria-pressed={family === 'all'} onClick={() => setFamily('all')}>
-                    <span aria-hidden="true">▦</span>All apps
-                  </button>
-                  {families.map((item) => (
-                    <button key={item} type="button" aria-pressed={family === item} onClick={() => setFamily(item)}>
-                      <span aria-hidden="true">{FAMILY_ICONS[item] ?? '◇'}</span>{item}
-                    </button>
-                  ))}
+                <div className={styles.search}>
+                  <span aria-hidden="true">⌕</span>
+                  <label className="dev-visually-hidden" htmlFor="dev-app-search">Search apps, capabilities, or keywords</label>
+                  <input id="dev-app-search" className={styles.searchInput} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search apps, capabilities, or keywords…" />
                 </div>
-                <div className={styles.toolbarRight}>
-                  <div className={styles.search}>
-                    <span aria-hidden="true">⌕</span>
-                    <label className="dev-visually-hidden" htmlFor="dev-app-search">Search apps, capabilities, or keywords</label>
-                    <input id="dev-app-search" className={styles.searchInput} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search apps, capabilities, or keywords…" />
-                  </div>
-                  <div className={styles.viewToggle} role="group" aria-label="Registry layout">
-                    <button type="button" aria-pressed={layout === 'grid'} aria-label="Grid view" onClick={() => setLayout('grid')}>
-                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1" /><rect x="9" y="1" width="6" height="6" rx="1" /><rect x="1" y="9" width="6" height="6" rx="1" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>
-                    </button>
-                    <button type="button" aria-pressed={layout === 'list'} aria-label="List view" onClick={() => setLayout('list')}>
-                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
-                    </button>
-                  </div>
+                <div className={styles.viewToggle} role="group" aria-label="Registry layout">
+                  <button type="button" aria-pressed={layout === 'grid'} aria-label="Grid view" onClick={() => setLayout('grid')}>
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1" /><rect x="9" y="1" width="6" height="6" rx="1" /><rect x="1" y="9" width="6" height="6" rx="1" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>
+                  </button>
+                  <button type="button" aria-pressed={layout === 'list'} aria-label="List view" onClick={() => setLayout('list')}>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+                  </button>
+                </div>
+                <div className={styles.familyFilter}>
+                  <label className="dev-visually-hidden" htmlFor="dev-app-family">Filter by product family</label>
+                  <select id="dev-app-family" className={styles.familySelect} value={family} onChange={(event) => setFamily(event.target.value)}>
+                    <option value="all">All apps</option>
+                    {families.map((item) => (
+                      <option key={item} value={item}>{item}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
               <div className={styles.registryCard} data-inspector={inspectorOpen ? 'open' : 'closed'}>
                 <div className={styles.registryHead}>
-                  <span className={styles.registryStar} aria-hidden="true">✦</span>
-                  <span className={styles.registryHeading}>
-                    <h2>Product registry</h2>
-                    <p>The verified KNOuX application registry, read from source.</p>
-                  </span>
-                  <span className={styles.registryCount} dir="ltr">{visible.length} OF {facts.total} · RUNTIME STATE NOT MEASURED</span>
+                  <h2>Product registry</h2>
                   <button
                     type="button"
                     className={styles.inspectorToggle}
@@ -324,6 +315,7 @@ export function AppsPage() {
                   >
                     {inspectorOpen ? 'Hide inspector' : 'Show inspector'}
                   </button>
+                  <span className={styles.registryCount} dir="ltr">{visible.length} OF {facts.total} · RUNTIME STATE NOT MEASURED</span>
                 </div>
 
                 <div ref={registryScroll} className={styles.registryScroll} data-layout={layout}>
@@ -368,15 +360,12 @@ export function AppsPage() {
           <section className={styles.rail} aria-label="Registry summary and workspace action">
             <p className={styles.railLead}>
               <span className={styles.railIcon} aria-hidden="true">ⓘ</span>
-              <span>
-                <strong>{facts.total} registry applications across {facts.families} families</strong>
-                <small>Discover, inspect, and launch from the verified KNOuX registry.</small>
-              </span>
+              <strong>{facts.total} applications across {facts.families} families</strong>
             </p>
             <ul className={styles.railFacts}>
-              <li><span aria-hidden="true">✦</span><strong>{facts.evidenced} evidence-linked</strong><small>Entries cite repository sources</small></li>
-              <li><span aria-hidden="true">◈</span><strong>{facts.versioned} declared versions</strong><small>Others state no version</small></li>
-              <li><span aria-hidden="true">◉</span><strong>{facts.declaredPreviews} declared previews</strong><small>Published by the repository</small></li>
+              <li title="Entries cite repository sources"><span aria-hidden="true">✦</span><strong>{facts.evidenced} evidence-linked</strong><small>Entries cite repository sources</small></li>
+              <li title="Others state no version"><span aria-hidden="true">◈</span><strong>{facts.versioned} declared versions</strong><small>Others state no version</small></li>
+              <li title="Published by the repository"><span aria-hidden="true">◉</span><strong>{facts.declaredPreviews} declared previews</strong><small>Published by the repository</small></li>
             </ul>
             <Link className={styles.railCta} href={BUILD_ROUTES.workspacePreview}>
               <span aria-hidden="true">▸</span>Open Build workspace

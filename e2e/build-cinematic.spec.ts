@@ -7,6 +7,19 @@ import { spawn } from 'node:child_process';
 const evidence = join(process.cwd(), 'references/build-cinematic/qa');
 const routes = ['/build', '/build/apps', '/build/services', '/build/pipeline', '/build/deployments', '/build/docs', '/build/terminal', '/build/powershell', '/build/providers', '/build/settings'];
 const widths = [1440, 1280, 1024, 768, 390];
+/** The destination label the shared R3 header prints for each real route. */
+const headerTitles: Record<string, string> = {
+  '/build': 'Project Hub',
+  '/build/apps': 'Apps',
+  '/build/services': 'Services',
+  '/build/pipeline': 'Pipeline',
+  '/build/deployments': 'Deployments',
+  '/build/docs': 'Docs & Knowledge',
+  '/build/terminal': 'Terminal',
+  '/build/powershell': 'PowerShell',
+  '/build/providers': 'Providers',
+  '/build/settings': 'Settings',
+};
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Build a web app with React'));
@@ -24,33 +37,24 @@ for (const width of widths) {
       const response = await page.goto(route, { waitUntil: 'load' });
       expect(response?.status()).toBe(200);
       await expect(page.locator('#main-content h1')).toHaveCount(1);
+      // VISUAL_R3/R4: the shared R3 shell owns every Build destination. The
+      // header carries the instrument bar (identity + real fact pills), the
+      // destination's own name, and — on /build only — the single "Build
+      // surfaces" view switcher. The legacy `.dev-crumb`, `.dev-shell__trail`
+      // and `.dev-nav-link` elements no longer exist on any Build route.
+      await expect(page.locator('.r3-header')).toBeVisible();
+      await expect(page.locator('.r3-header__title')).toHaveText(headerTitles[route]);
       if (route === '/build') {
-        // VISUAL_R3: /build is the fixed R3 shell. `.r3-header` is the single
-        // instrument bar (identity + surface tabs + real fact pills) and the
-        // "Build surfaces" navigation is the one source of the view switcher.
-        // The legacy `.bo-head` / `.bo-head__strip` / "Workspace view" group no
-        // longer exist on this route (probe-confirmed absent).
-        await expect(page.locator('.r3-header')).toBeVisible();
         await expect(page.getByRole('navigation', { name: 'Build surfaces' })).toBeVisible();
-      } else if (route === '/build/providers') {
-        // The Providers stage fills the shell content area, so the shared crumb
-        // is intentionally hidden via CSS on that route.
-        await expect(page.locator('.dev-crumb')).toBeHidden();
-      } else if (route === '/build/apps') {
-        // The Application Hub carries its breadcrumb inline in the shell's top
-        // bar (KNOUX / ENGINEERING ENVIRONMENT / Apps / Application Hub), so the
-        // shared standalone crumb is intentionally hidden via CSS on that route
-        // to keep one location line instead of two.
-        await expect(page.locator('.dev-crumb')).toBeHidden();
-        if (width > 1100) await expect(page.locator('.dev-shell__trail')).toBeVisible();
-        else await expect(page.locator('.dev-shell__trail')).toBeHidden();
       } else {
-        await expect(page.locator('.dev-crumb')).toBeVisible();
+        // Every other destination is its own page and must not inherit a
+        // second tab row; it names itself in the header and the rail.
+        await expect(page.getByRole('navigation', { name: 'Build surfaces' })).toHaveCount(0);
       }
-      // R3 /build renders its destination rail as `.r3-nav-link`; every other
-      // Build route keeps the legacy shell's `.dev-nav-link` rail.
-      const navLink = route === '/build' ? '.r3-nav-link' : '.dev-nav-link';
-      await expect(page.locator(`${navLink}[href="${route}"]`)).toHaveAttribute('aria-current', 'page');
+      // One rail for every destination: the active route is marked in the
+      // sidebar (the active group auto-expands, so the link is in the DOM at
+      // every width).
+      await expect(page.locator(`a.r3-nav-link[href="${route}"]`)).toHaveAttribute('aria-current', 'page');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
       expect(await page.locator('#main-content').evaluate((element) => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
       if (info.project.name === 'desktop' && (route === '/build' || width === 1440 && ['/build/terminal', '/build/powershell', '/build/apps'].includes(route))) {
@@ -65,8 +69,14 @@ for (const width of widths) {
 
 test('R3 assistant drawer accepts real intent starters and the product registry remains interactive', async ({ page }) => {
   await page.goto('/build');
-  await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
-  await page.getByRole('button', { name: /KNOuX Assistant/ }).click();
+  // R3 keeps the rail panels behind the `Rail panels` tablist only when the
+  // launcher strip is hidden (containers <= 1200px). At desktop width the
+  // launcher is already in the rail, so the Assistant tab does not exist.
+  const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+  if (!(await launcher.isVisible())) {
+    await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+  }
+  await launcher.click();
   const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
   await expect(assistant).toBeVisible();
   const draft = assistant.getByLabel('Describe what you want to build', { exact: true });
@@ -127,12 +137,14 @@ test('Entry gate compiles intent, contains keyboard focus and launches projects'
   await expect(gate).toHaveCount(0);
   // The one-shot replay parameter is consumed and the real R3 workspace opens.
   await expect(page).toHaveURL(/\/build#workspace$/);
-  await expect(page.locator('.r3-header__titles small')).toHaveText('Intent compiled');
+  // `#workspace` selects the Studio surface, so the shared R3 header names it.
+  // The compiled intent itself is the live draft in the composer below.
+  await expect(page.locator('.r3-header__title')).toHaveText('Knoux Build Studio');
   await expect(page.getByLabel('Describe what you want to build', { exact: true })).toHaveValue('Build a web app');
   // On /build (R3 shell), the surface switcher is the header navigation
   // "Build surfaces" — the legacy "Workspace view" button group no longer exists.
   await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'BUILD' }).click();
-  await expect(page.locator('.r3-header__titles small')).toHaveText('Intent compiled');
+  await expect(page.locator('.r3-header__title')).toHaveText('Project Hub');
   if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   // The "New build" button lives in the R3 sidebar (desktop) or mobile drawer.
   await page.getByRole('button', { name: 'New build', exact: true }).click();

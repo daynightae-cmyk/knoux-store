@@ -274,7 +274,7 @@
 
 /* One Platform: decorative vapor wisps extend past the frame; clip them so the
    section owns the viewport exactly like every other stage. */
-.knoux-platform-stage { overflow: hidden; }
+.knoux-platform-stage { overflow: visible; }
 
 /* ---- the stage owns exactly one screen ------------------------------------ */
 /* The reference IS the section, so at desktop widths the stage fills the

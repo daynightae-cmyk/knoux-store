@@ -339,6 +339,9 @@ export function EngineeringWorkspace({
 
   return (
     <div className={styles.workspace} data-area={area} dir="ltr">
+      {/* The page's one h1. The shared R3 header title is a label, so the
+          Engineering destination names itself inside its own content region. */}
+      <h1 className={styles.visuallyHidden}>{copy('Engineering', 'الهندسة')}</h1>
       <header className={styles.masthead}>
         <span className={styles.statusPill} data-state={planning ? 'active' : plan ? 'done' : 'idle'}>
           <i aria-hidden="true" />

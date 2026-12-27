@@ -124,17 +124,27 @@ async function gotoRoute(
 }
 
 test('Home wing descriptions remain fully readable with keyboard focus at narrow widths', async ({ page }) => {
+  // Home's wing block is DivisionGalaxy: eight focusable planets, and the
+  // world panel beside the constellation describes whichever planet holds
+  // focus. Every wing's statement must be fully readable when its planet is
+  // focused, at every narrow width.
   for (const width of [1440, 820, 768, 390, 360]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
-    const descriptions = page.locator('.architecture-map__detail');
-    await expect(descriptions).toHaveCount(8);
-    for (const description of await descriptions.all()) {
-      await expect(description).toBeVisible();
-      expect(await description.evaluate(element => element.scrollHeight - element.clientHeight), `Unfocused description at ${width}px`).toBeLessThanOrEqual(1);
-      await description.locator('..').focus();
-      expect(await description.evaluate(element => element.scrollHeight - element.clientHeight), `Focused description at ${width}px`).toBeLessThanOrEqual(1);
+    const planets = page.locator('[data-galaxy-planet]');
+    await expect(planets).toHaveCount(8);
+    const statement = page.locator('[data-galaxy-statement]');
+    for (let index = 0; index < 8; index += 1) {
+      await planets.nth(index).focus();
+      await expect(planets.nth(index)).toHaveAttribute('aria-pressed', 'true');
+      await expect(statement).toBeVisible();
+      const text = (await statement.innerText()).trim();
+      expect(text.length, `Wing ${index + 1} shows no statement at ${width}px`).toBeGreaterThan(0);
+      expect(
+        await statement.evaluate((element) => element.scrollHeight - element.clientHeight),
+        `Wing ${index + 1} statement clipped at ${width}px`,
+      ).toBeLessThanOrEqual(1);
     }
   }
 });

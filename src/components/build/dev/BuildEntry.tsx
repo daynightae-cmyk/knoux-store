@@ -34,10 +34,15 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
 
   useEffect(() => {
     const sync = () => {
-      const atWorkspace = window.location.hash === '#workspace';
-      setPreviewMode(atWorkspace);
-      dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
-      if (atWorkspace) focusWorkspace.current = true;
+      const hash = window.location.hash;
+      /* Each R3 build surface owns a real hash so a remount, a reload or a
+         Back/Forward restores the same surface: #workspace → Studio preview,
+         #code → Code workspace, #registry → product registry, empty → the
+         composer / Project Hub. */
+      const surface = hash === '#workspace' ? 'preview' : hash === '#code' ? 'code' : hash === '#registry' ? 'data' : 'genesis';
+      setPreviewMode(surface !== 'genesis');
+      dispatch({ type: 'surface/active', surface });
+      if (hash === '#workspace') focusWorkspace.current = true;
     };
     sync();
     window.addEventListener('hashchange', sync);
