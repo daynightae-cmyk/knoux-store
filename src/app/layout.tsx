@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { IBM_Plex_Sans_Arabic, Alexandria, Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -22,6 +22,7 @@ import './visual-system-v2.css';
 import './visual-system-v3.css';
 import './ambient.css';
 import './unified-cosmos.css';
+import './typography-v3.css';
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
@@ -29,6 +30,37 @@ const arabic = IBM_Plex_Sans_Arabic({
   variable: '--font-arabic',
   display: 'swap',
   preload: true,
+});
+
+/**
+ * Display pairing (owner brief 2026-12-27): body copy stays on IBM Plex Sans
+ * Arabic for long Arabic reading; headlines take Space Grotesk for Latin and
+ * Alexandria for Arabic, both geometric and modern, and technical readouts
+ * move to JetBrains Mono so status lines and telemetry read like instrument
+ * type instead of falling back to the OS mono face.
+ */
+const displayLatin = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-grotesk',
+  display: 'swap',
+  preload: true,
+});
+
+const displayArabic = Alexandria({
+  subsets: ['arabic', 'latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-alexandria',
+  display: 'swap',
+  preload: false,
+});
+
+const codeMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -72,7 +104,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // `data-ambient="calm"` ships in the markup on purpose: the opening is
     // never held hostage by an effect the host has not paid for yet. The
     // governor promotes it once the frame rate has been measured.
-    <html lang="ar" dir="rtl" className={arabic.variable} data-ambient="calm" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" className={`${arabic.variable} ${displayLatin.variable} ${displayArabic.variable} ${codeMono.variable}`} data-ambient="calm" suppressHydrationWarning>
       <body style={motionTokens() as React.CSSProperties}>
         <StoreStarfieldProvider>
         {/* KNOuX Living Identity (V3) — the single prebuilt runtime bundle is

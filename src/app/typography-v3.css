@@ -1,0 +1,35 @@
+/* ==========================================================================
+   KNOUX typography layer (owner brief 2026-12-27) — loaded last from
+   src/app/layout.tsx after the visual systems.
+
+   Body copy: IBM Plex Sans Arabic (long Arabic reading).
+   Display:   Space Grotesk for Latin + Alexandria for Arabic headlines.
+   Technical: JetBrains Mono for every readout that asks for --mono.
+   Arabic keeps its natural letter-spacing: tracking is never forced globally
+   because it breaks Arabic joining.
+   ========================================================================== */
+
+:root {
+  --font-display: var(--font-grotesk), var(--font-alexandria), var(--font-arabic), Arial, Helvetica, sans-serif;
+  --mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  --font-mono: var(--mono);
+}
+
+body {
+  font-family: var(--font-arabic), Arial, Helvetica, sans-serif;
+  font-feature-settings: "kern" 1, "calt" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4,
+.display,
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "kern" 1, "calt" 1, "liga" 1, "ss01" 1;
+}
+
+/* Static English headings carry `dir="ltr"`: they take the Latin display face
+   first so capitals and digits never fall back to the Arabic UI face. */
+h1[dir='ltr'], h2[dir='ltr'], h3[dir='ltr'], h4[dir='ltr'] {
+  font-family: var(--font-grotesk), var(--font-alexandria), var(--font-arabic), Arial, sans-serif;
+}
