@@ -1599,7 +1599,11 @@
    when the solver cannot place the ring (short viewport, tall manual form),
    the grid must still fit its stage. Phones keep their own measured design. */
 @container (min-width: 560px) and (max-width: 1024px) {
-  .orbitalStage[data-mode="grid"] {
+  /* Both modes share one pill metric in this range: the orbital solver
+     measures pills in grid mode and then renders them in orbit mode, so a
+     grid-only compaction made the measured boxes smaller than the rendered
+     ones and the ring overlapped at 1024px. */
+  .orbitalStage {
     --pill-pad-y: 3px;
     --pill-gap: 3px;
     --mark-size: 14px;
