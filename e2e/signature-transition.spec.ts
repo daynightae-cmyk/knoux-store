@@ -56,18 +56,26 @@ test.beforeEach(() => mkdirSync(evidence, { recursive: true }));
 
 test('cinematic sequence follows destination readiness and leaves visual evidence', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'capture the desktop sequence once');
+  // Two full-viewport screenshots on a loaded host can take several seconds
+  // each; the default 60s budget covers the choreography, not the readback.
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 900 });
+  // Install the RSC gate before the page loads: Next prefetches in-viewport
+  // links after hydration, and a prefetch that finished before the gate was
+  // installed would let the click commit immediately — racing the hold beat.
+  const release = await stallRsc(page, '/products');
   await page.goto('/about');
   await recordPhases(page);
-  const release = await stallRsc(page, '/products');
   await clickWithoutIntent(page, '/products');
 
   await expect(overlay(page)).toBeVisible();
 
-  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 6_000 });
+  // The wordmark paints reveal → assembly → hold one beat per animation
+  // frame, so a heavily loaded host needs headroom for three painted frames.
+  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 20_000 });
   expect(Number(await particles(page).getAttribute('data-particle-count'))).toBeGreaterThan(500);
   // One still of the assembled identity. The reveal/assembly/dissolution beats
   // are asserted through the frame observer and evidenced by the compositor
@@ -75,29 +83,39 @@ test('cinematic sequence follows destination readiness and leaves visual evidenc
   // a slow capture must not be confused with a slow transition.
   await page.screenshot({ path: join(evidence, '03-complete-wordmark-desktop.png') });
   release();
-  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'dissolution', { timeout: 20_000 });
-
-  await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
+  // The dissolve beat is recorded by the frame observer below. Waiting on the
+  // live locator for `dissolution` races the dissolve timer: if the main thread
+  // is busy committing the destination for longer than the 420ms dissolve, the
+  // overlay unmounts before a poll can read the attribute. Wait for the
+  // overlay to leave, then assert the beats the browser recorded — including
+  // that dissolution was the final beat.
+  await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
   await expect(page).toHaveURL(/\/products$/);
   await expect(page.locator('main#main-content h1')).toBeVisible();
   await page.screenshot({ path: join(evidence, '05-destination-desktop.png') });
   const phases = await page.evaluate(() => (window as Window & { __knouxSignaturePhases?: string[] }).__knouxSignaturePhases ?? []);
   expect(phases).toEqual(expect.arrayContaining(['reveal', 'assembly', 'hold', 'dissolution']));
+  expect(phases[phases.length - 1]).toBe('dissolution');
   expect(errors).toEqual([]);
 });
 
 test('mobile preserves the horizontal wordmark and reveals the destination without overflow', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'capture the mobile sequence once');
+  // Two high-DPI full-viewport screenshots plus the gated transition exceed
+  // the default budget on a loaded host.
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/about');
+  // Install the gate before navigation so a Next prefetch cannot complete the
+  // destination before the hold beat is captured.
   const release = await stallRsc(page, '/products');
+  await page.goto('/about');
   await clickWithoutIntent(page, '/products');
-  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 7_000 });
+  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 20_000 });
   expect(Number(await particles(page).getAttribute('data-particle-count'))).toBeLessThanOrEqual(720);
   await page.screenshot({ path: join(evidence, '06-complete-wordmark-mobile.png') });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   release();
-  await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
+  await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
   await expect(page.locator('main#main-content h1')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   await page.screenshot({ path: join(evidence, '07-destination-mobile.png') });
@@ -105,6 +123,7 @@ test('mobile preserves the horizontal wordmark and reveals the destination witho
 
 test('reduced motion is a static identity with no particle animation loop', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'capture reduced motion once');
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/about');
   const release = await stallRsc(page, '/products');
@@ -116,8 +135,8 @@ test('reduced motion is a static identity with no particle animation loop', asyn
   await expect(particles(page)).toHaveAttribute('data-frame-count', '0');
   await page.screenshot({ path: join(evidence, '08-reduced-motion.png') });
   release();
-  await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
-  await expect(page).toHaveURL(/\/products$/);
+  await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
+  await expect(page).toHaveURL(/\/products$/, { timeout: 30_000 });
 });
 
 test('Back and Forward complete without destroying the shared shell or stranding a veil', async ({ page }, info) => {
@@ -150,9 +169,9 @@ test('rapid successive navigation lets the latest destination win', async ({ pag
   await clickWithoutIntent(page, '/wordpress');
   releaseWordpress();
   releaseProducts();
-  await expect(page).toHaveURL(/\/wordpress$/, { timeout: 20_000 });
+  await expect(page).toHaveURL(/\/wordpress$/, { timeout: 30_000 });
   await expect(page.locator('main#main-content')).toBeVisible();
-  await expect(overlay(page)).toHaveCount(0, { timeout: 10_000 });
+  await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
 });
 
 test('query-only and hash-only updates never start a page transition', async ({ page }, info) => {
@@ -206,50 +225,55 @@ test('converted internal links keep the application shell instead of full-page r
 
 test('Arabic RTL keeps the wordmark horizontal and the composition intact', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'capture the RTL sequence once');
+  // Hydration, the gated RSC request and a full-viewport screenshot on a
+  // loaded host can take longer than the default 60s budget together.
+  test.setTimeout(120_000);
   await page.addInitScript(() => window.localStorage.setItem('knoux.sentinel.language', 'ar'));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/about');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   const release = await stallRsc(page, '/products');
   await clickWithoutIntent(page, '/products');
-  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 7_000 });
+  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 20_000 });
   expect(await particles(page).evaluate((element) => getComputedStyle(element).direction)).toBe('ltr');
   await page.screenshot({ path: join(evidence, '09-rtl-arabic-hold.png') });
   release();
-  await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
-  await expect(page).toHaveURL(/\/products$/);
+  await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
+  await expect(page).toHaveURL(/\/products$/, { timeout: 30_000 });
 });
 
 test('tablet portrait and landscape contain the artwork without sideways scroll', async ({ page }, info) => {
   test.skip(info.project.name !== 'tablet', 'capture tablet geometry once');
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
 
   for (const [width, height, shot] of [[820, 1180, '10-tablet-portrait'], [1180, 820, '11-tablet-landscape']] as const) {
     await page.setViewportSize({ width, height });
-    await page.goto('/about');
     const release = await stallRsc(page, '/products');
+    await page.goto('/about');
     await clickWithoutIntent(page, '/products');
-    await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 7_000 });
+    await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 20_000 });
     await page.screenshot({ path: join(evidence, `${shot}-hold.png`) });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     release();
-    await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
-    await expect(page).toHaveURL(/\/products$/);
+    await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
+    await expect(page).toHaveURL(/\/products$/, { timeout: 30_000 });
   }
 });
 
 test('landscape phone keeps the horizontal wordmark above the fold', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'capture landscape phone once');
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 915, height: 412 });
-  await page.goto('/about');
   const release = await stallRsc(page, '/products');
+  await page.goto('/about');
   await clickWithoutIntent(page, '/products');
-  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 7_000 });
+  await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 20_000 });
   await page.screenshot({ path: join(evidence, '12-mobile-landscape-hold.png') });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   release();
-  await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
+  await expect(overlay(page)).toHaveCount(0, { timeout: 20_000 });
 });
 
 test('WordPress Studio loads on first entry and remains functional', async ({ page }, info) => {

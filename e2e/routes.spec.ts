@@ -197,10 +197,25 @@ test.describe('route rendering', () => {
         const toggles = Array.from(
           document.querySelectorAll('.mobile-toggle, [aria-controls][aria-expanded]'),
         );
+        // A visible toggle only counts when the region it controls actually
+        // carries a navigation landmark. The R3 shell also renders unrelated
+        // disclosure controls (for example the Sentinel dock) that match the
+        // attribute selector but open a companion panel, not navigation.
+        const navigationToggle = toggles.find((toggle) => {
+          if (!visible(toggle)) return false;
+          if (toggle.matches('.mobile-toggle')) return true;
+          const controls = toggle.getAttribute('aria-controls');
+          const target = controls ? document.getElementById(controls) : null;
+          return !!target && (target.tagName === 'NAV' || !!target.querySelector('nav'));
+        });
         return {
           navLandmarks: navs.length,
           anyNavVisible: navs.some(visible),
-          toggle: toggles.find(visible)?.getAttribute('aria-label') ?? null,
+          toggle: navigationToggle
+            ? navigationToggle.getAttribute('aria-label') ||
+              navigationToggle.textContent?.trim() ||
+              'navigation'
+            : null,
         };
       });
 

@@ -184,8 +184,18 @@ test('the header key on another route hands off to the homepage and cleans the q
   test.skip(testInfo.project.name !== 'desktop', 'the header control is a desktop affordance');
 
   await page.goto('/products');
-  await page.locator('.awakening-header').click();
-  await expect(page).toHaveURL(/\/$/);
+  const headerKey = page.locator('.awakening-header');
+  await expect(headerKey).toBeVisible();
+  // The header key is a client component: like the hero dock and the K
+  // shortcut above, a click that lands before React has hydrated is lost.
+  // Repeat the real press until the handoff navigates rather than failing on
+  // a hydration race. Once the route changes the key re-renders on the
+  // homepage, so only click while the visitor is still on /products.
+  await expect(async () => {
+    if (new URL(page.url()).pathname === '/') return;
+    await headerKey.click({ timeout: 3000 });
+    await expect(page).toHaveURL(/\/$/, { timeout: 3000 });
+  }).toPass({ timeout: 20000 });
   const stage = page.locator('.awakening-stage');
   await expect(stage).toHaveAttribute('data-state', 'explore');
   await expect(stage).toHaveAttribute('data-revealed', 'true');

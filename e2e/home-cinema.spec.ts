@@ -33,8 +33,15 @@ test.describe('KNOuX Store film', () => {
   });
 
   test('keeps the authentic still over the player until the embed loads', async ({ page }) => {
+    // Hold the embed request open until the still's pre-load state has been
+    // asserted. A fixed 750ms delay raced slower runners: the iframe could
+    // finish loading before the first assertion observed data-ready="false".
+    let releaseEmbed!: () => void;
+    const embedGate = new Promise<void>((resolve) => {
+      releaseEmbed = resolve;
+    });
     await page.route(`https://www.youtube-nocookie.com/embed/${FILM_ID}?*`, async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, 750));
+      await embedGate;
       await route.fulfill({
         contentType: 'text/html',
         body: '<!doctype html><html lang="en"><title>Still fixture</title></html>',
@@ -49,6 +56,7 @@ test.describe('KNOuX Store film', () => {
     await expect(still).toHaveCSS('opacity', '1');
     await expect(still).toHaveCSS('background-image', /knoux-store-film-NOhO02YeGg4\.jpg/);
 
+    releaseEmbed();
     await expect(still).toHaveAttribute('data-ready', 'true');
     await expect(still).toHaveCSS('opacity', '0');
     await expect(still).toHaveCSS('visibility', 'hidden');

@@ -3,16 +3,19 @@ import { intelligenceFixture, planFixture, generateContract } from './fixtures/b
 
 /**
  * VISUAL_R3 §1.3: on the Project Hub the assistant composer lives in a drawer
- * launched from the rail, and at every viewport this suite measures the rail
- * shows one panel at a time (`@container project-hub` ≤1200px), so the real
- * visitor path to the prompt is: Assistant rail tab → launcher strip →
- * drawer. This opens that real surface — no legacy shell, no duplicated
- * controls — and the shared contract fixture then drives the real composer
- * inside it.
+ * launched from the rail. Wide containers keep the launcher strip visible;
+ * containers at or below 900px (`@container project-hub`) move the three rail
+ * panels behind the `Rail panels` tablist, so the real visitor path there is:
+ * Assistant rail tab → launcher strip → drawer. Select the tab only when the
+ * launcher itself is hidden, then open the drawer from the launcher — the
+ * same entry points `build-model-control.spec.ts` and `routes.spec.ts` use.
  */
 async function openAssistantComposer(page: Page) {
-  await page.getByRole('tab', { name: 'Assistant' }).click();
-  await page.locator('[data-region="hub-assistant-launcher"] button').click();
+  const launcher = page.locator('[data-region="hub-assistant-launcher"] button');
+  const assistantTab = page.getByRole('tab', { name: 'Assistant', exact: true });
+  await expect(launcher.or(assistantTab).first()).toBeVisible();
+  if (!(await launcher.isVisible())) await assistantTab.click();
+  await launcher.click();
   await expect(page.getByRole('dialog', { name: 'KNOuX Assistant' })).toBeVisible();
 }
 
