@@ -371,7 +371,10 @@ export function ProviderStage({
                     ))}
                   </nav>
 
-                  <section className={s.routerBody} aria-label={routerTab}>
+                  {/* The router body scrolls its own tab content; a scroll
+                      container must be reachable by keyboard (axe
+                      scrollable-region-focusable), so it is a named tab stop. */}
+                  <section className={s.routerBody} aria-label={routerTab} tabIndex={0}>
                     {routerTab === 'Overview' ? (
                       <div className={s.split}>
                         <div className={s.column}>

@@ -232,6 +232,7 @@ export function UniverseLiveMap({ pins, activeId, onSelect }: Readonly<{
               className={styles.mapPin}
               tabIndex={0}
               role="button"
+              aria-pressed={activeId === pin.id}
               aria-label={pinName}
               onMouseEnter={() => setHover(pin.id)}
               onMouseLeave={() => setHover((value) => (value === pin.id ? null : value))}

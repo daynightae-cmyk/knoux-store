@@ -234,9 +234,9 @@ function HubHero({ chips }: { chips: readonly HeroChip[] }) {
           <span className={s.kickerDot} aria-hidden="true">◆</span>
           <span>غرفة القيادة</span>
         </p>
-        <h2 id="hub-hero-title" className={s.heroTitle}>
+        <h1 id="hub-hero-title" className={s.heroTitle}>
           غرفة قيادة <span className={s.heroTitleAccent}>KNOuX</span>
-        </h2>
+        </h1>
         <p className={s.heroDesc}>
           حالة المشروع والتشغيل والمزوّدين وسلامة السجل وقوالب المكتبة — كل رقم مقروء من مصدره.
         </p>

@@ -20,8 +20,12 @@ test.beforeEach(async ({ page }) => { await intelligenceFixture(page); });
  */
 async function openAssistant(page: Page) {
   const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+  const assistantTab = page.getByRole('tab', { name: 'Assistant', exact: true });
+  // The workspace mounts into the shell asynchronously; wait for either entry
+  // point instead of racing the first hydration frame.
+  await expect(launcher.or(assistantTab).first()).toBeVisible();
   if (!(await launcher.isVisible())) {
-    await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+    await assistantTab.click();
   }
   await launcher.click();
   await expect(page.getByRole('dialog', { name: 'KNOuX Assistant' })).toBeVisible();

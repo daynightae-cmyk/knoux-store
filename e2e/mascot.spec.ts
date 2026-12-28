@@ -18,7 +18,10 @@ declare global {
 }
 
 const rig = (page: Page) => page.locator('[data-kx-mascot] svg').first();
-const bubble = (page: Page) => page.locator('[data-kx-mascot] [data-part="bubble"]');
+// A rig renders two bubbles: the proactive suggestion (when one exists) and
+// the mood caption that reports the live state. The mood caption is the last
+// bubble in document order, so that is the contract surface here.
+const bubble = (page: Page) => page.locator('[data-kx-mascot] [data-part="bubble"]').last();
 
 async function openBuild(page: Page) {
   await page.goto('/build', { waitUntil: 'domcontentloaded' });
