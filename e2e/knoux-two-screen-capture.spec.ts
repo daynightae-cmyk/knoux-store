@@ -213,6 +213,9 @@ test.describe("KNOUX two-screen visual evidence", () => {
       info.project.name !== "desktop",
       "This capture supplies its own exact viewport matrix.",
     );
+    // Several viewport captures plus the real routed decision: the envelope
+    // has to cover the slow-host case (the assertions are unchanged).
+    test.setTimeout(180_000);
     await mkdir(path.join(EVIDENCE_ROOT, "router"), { recursive: true });
     const measurements: Record<string, Measurement> = {};
     const notes: Record<string, unknown> = {};

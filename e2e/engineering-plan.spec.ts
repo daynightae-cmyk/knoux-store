@@ -72,7 +72,7 @@ test('main Build prompt calls the canonical stream and renders a reviewable prop
   await engineering.click();
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
-  await page.locator('.dev-nav-link[href="/build"]').click();
+  await page.locator('.r3-nav-link[href="/build"]').click();
   await expect(page.locator('[data-region="plan-ready"]')).toBeVisible();
 
   // ---- Live R3 finished-plan review: Studio → Artifacts → PlanSystemMap. ----

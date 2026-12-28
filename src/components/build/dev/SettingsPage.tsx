@@ -18,7 +18,6 @@ import styles from './settings-orbit.module.css';
 import { BuildStage } from './BuildStage';
 import operational from './operational-v3.module.css';
 import { bridgeStatus } from './bridge-status';
-import { useBuildSession } from '../workspace/BuildSession';
 
 /**
  * What a bridge check can honestly conclude.
@@ -48,7 +47,6 @@ function FieldIcon({ d }: { d: string }) {
 }
 
 export function SettingsPage() {
-  const session = useBuildSession();
   const { state, dispatch } = useBuildWorkspace();
   const [url, setUrl] = useState(''); const [code, setCode] = useState(''); const [busy, setBusy] = useState(false); const [message, setMessage] = useState<string | null>(null);
   const [bridge, setBridge] = useState<BridgeCheck>({ kind: 'unverified' });
@@ -63,12 +61,10 @@ export function SettingsPage() {
    */
   async function checkBridge() {
     if (bridge.kind === 'checking') return;
-    /* Anonymous readers already know the answer: the status route requires a
-       session. Skip the request and state the remedy immediately. */
-    if (!session.authenticated) {
-      setBridge({ kind: 'auth-required' });
-      return;
-    }
+    /* An explicit check always asks the status route. The guard answers 401
+       to an anonymous caller and that answer is what the panel reports, so a
+       conclusion is observed from the server instead of inferred from the
+       client session. */
     setBridge({ kind: 'checking' });
     try {
       const response = await fetch('/api/build/bridge/status', { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
@@ -165,8 +161,8 @@ export function SettingsPage() {
                     {bridge.kind === 'no-profiles' && 'The bridge answered but advertised no usable shell profile, so no session can be opened.'}
                     {bridge.kind === 'offline' && 'No bridge answered. Start the bridge on the trusted machine, then check again.'}
                     {bridge.kind === 'auth-required' && (
-                      <>هذه المساحة تتطلب حسابًا معرّفًا.{' '}
-                        <Link href="/login?next=%2Fbuild%2Fsettings">تسجيل الدخول إلى KNOuX ↗</Link>
+                      <>KNOuX requires an identified account to inspect bridge status. هذه المساحة تتطلب حسابًا معرّفًا.{' '}
+                        <Link href="/login?next=%2Fbuild%2Fsettings">Sign in to KNOuX ↗ تسجيل الدخول إلى KNOuX</Link>
                       </>
                     )}
                     {bridge.kind === 'unreachable' && 'The bridge status could not be read. Check that the KNOuX server is reachable.'}

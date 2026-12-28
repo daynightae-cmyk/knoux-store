@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PRIMARY_ROUTES, EVIDENCE_DIR, RESPONSIVE_MATRIX, LARGEST_BLANK_BAND_SOURCE } from './routes';
+import { operatorSession } from './fixtures/operator';
 import { join } from 'node:path';
 
 /**
@@ -307,8 +308,13 @@ test.describe('composition', () => {
     // live R3 element: the stage is the `.r3-shell` workspace frame (the R3
     // counterpart of the legacy `.dev-shell__stage`), and the composer
     // geometry is measured on the drawer body that actually hosts the prompt.
-    await page.getByRole('tab', { name: 'Assistant' }).click();
+    // The R3 hub keeps the launcher strip visible when the rail has room;
+    // narrower containers move the rail panels behind the `Rail panels`
+    // tablist, so the Assistant tab is only selected when the launcher is hidden.
     const launcher = page.locator('[data-region="hub-assistant-launcher"] button');
+    const assistantTab = page.getByRole('tab', { name: 'Assistant' });
+    await expect(launcher.or(assistantTab).first()).toBeVisible();
+    if (!(await launcher.isVisible())) await assistantTab.click();
     await expect(launcher).toBeVisible();
     await launcher.click();
     const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
@@ -412,7 +418,9 @@ test.describe('composition', () => {
       await page.goto(route, { waitUntil: 'domcontentloaded' });
       const body = await page.locator('body').innerText();
       expect(body, `${route} must not replay the entry gate`).not.toContain('WHAT ARE YOU HERE TO BUILD');
-      await expect(page.locator('.dev-shell--operational, .dev-shell'), { message: route }).toHaveCount(1);
+      // Every Build destination is mounted inside the one R3 shell (the legacy
+      // `.dev-shell` selector remains accepted for any route still using it).
+      await expect(page.locator('.r3-shell, .dev-shell--operational, .dev-shell'), { message: route }).toHaveCount(1);
     }
   });
 
@@ -433,6 +441,10 @@ test.describe('composition', () => {
 
   test('a failed project fetch still settles the workspace read', async ({ page }) => {
     const requested: string[] = [];
+    // A refused (anonymous) workspace intentionally issues no guarded reads, so
+    // this test opts into the Playwright operator session to exercise the read
+    // pass itself. API guards never consult the operator cookie.
+    await operatorSession(page);
     await page.route('**/api/build/**', async (route) => {
       const path = new URL(route.request().url()).pathname;
       requested.push(path);
@@ -457,7 +469,9 @@ test.describe('composition', () => {
         `/api/build${endpoint}`,
       );
     }
-    await expect(page.locator('.dev-sidebar__facts')).toContainText('ADAPTER STATE UNKNOWN');
+    // The R3 footer publishes the settled fact projection: the failed reads
+    // leave the adapter pending (unknown), never a fabricated status.
+    await expect(page.locator('.r3-footer__facts')).toContainText('ADAPTER STATE UNKNOWN');
   });
 });
 

@@ -195,9 +195,9 @@ test('session-only plan survives native navigation and clears on reload', async 
   const banner = page.locator('[data-region="plan-ready"]');
   await expect(banner).toBeVisible();
 
-  // /build wears the R3 shell (`.r3-nav-link`); /build/engineering keeps its
-  // real legacy shell (`.dev-nav-link`). The nav drawer is opened only where
-  // the destination is hidden (mobile/tablet off-canvas sidebar).
+  // Every Build destination wears the shared R3 shell (`.r3-nav-link`). The
+  // nav drawer is opened only where the destination is hidden (mobile/tablet
+  // off-canvas sidebar).
   const engineering = page.locator('.r3-nav-link[href="/build/engineering"]');
   if (!(await engineering.isVisible())) {
     await page.getByRole('button', { name: 'Open workspace navigation' }).click();
@@ -205,7 +205,7 @@ test('session-only plan survives native navigation and clears on reload', async 
   await engineering.click();
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
-  await page.locator('.dev-nav-link[href="/build"]').click();
+  await page.locator('.r3-nav-link[href="/build"]').click();
   await expect(banner).toBeVisible();
 
   await page.reload();
