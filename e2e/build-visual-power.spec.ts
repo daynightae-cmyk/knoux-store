@@ -178,7 +178,14 @@ test("reduced motion never mounts the platform transition", async ({
   await page.goto("/build/engineering");
 
   const overlay = page.locator("[data-route-transition]");
-  await page.locator('.r3-nav-link[href="/build/services"]').click();
+  // R3 groups the destinations in collapsible <details>; open the group that
+  // owns Services before navigating to it.
+  const servicesLink = page.locator('.r3-nav-link[href="/build/services"]');
+  const servicesGroup = page.locator("details.r3-nav-group").filter({ has: servicesLink });
+  if (!(await servicesGroup.evaluate((el) => (el as HTMLDetailsElement).open))) {
+    await servicesGroup.locator("> summary").click();
+  }
+  await servicesLink.click();
   await expect(page).toHaveURL(/\/build\/services$/);
   await expect(overlay).toHaveAttribute("data-route-count", "0");
   await expect(overlay).not.toHaveClass(/is-active/);

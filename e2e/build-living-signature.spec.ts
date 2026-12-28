@@ -279,7 +279,14 @@ test("fast navigation stays clean while slow intent reveals one compact contextu
     await new Promise((resolve) => setTimeout(resolve, 650));
     await route.continue();
   });
-  await page.locator('.r3-nav-link[href="/build/services"]').click();
+  // R3 folds destinations into collapsible groups: open Ship & Run (which owns
+  // Services) before clicking through to it.
+  const servicesLink = page.locator('.r3-nav-link[href="/build/services"]');
+  const servicesGroup = page.locator("details.r3-nav-group").filter({ has: servicesLink });
+  if (!(await servicesGroup.evaluate((el) => (el as HTMLDetailsElement).open))) {
+    await servicesGroup.locator("> summary").click();
+  }
+  await servicesLink.click();
   await expect(overlay).toHaveClass(/is-active/, { timeout: 2500 });
   await expect(overlay).toHaveCSS("pointer-events", "none");
   await expect(page).toHaveURL(/\/build\/services$/);

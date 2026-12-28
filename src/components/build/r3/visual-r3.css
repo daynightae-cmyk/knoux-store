@@ -272,6 +272,10 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-main .r3-plan-banner,
 .r3-main .dev-access-note,
 .r3-main .dev-plan-error {
+  /* The hub stage above this row owns assistant/rail cards that can paint past
+     its own box; the banner must sit above them so its one action ("Open
+     Studio") stays a real pointer target instead of being intercepted. */
+  position: relative; z-index: 6;
   display: flex; align-items: center; gap: 10px;
   padding: 8px 12px; border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);

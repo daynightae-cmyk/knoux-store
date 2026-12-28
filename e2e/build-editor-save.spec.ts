@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { operatorSession } from './fixtures/operator';
 
 /**
  * R3 migration (CI run 50390278266, e2e/build-editor-save.spec.ts:49 timeout):
@@ -10,6 +11,9 @@ import { expect, test } from '@playwright/test';
  * conflict flow) is unchanged real capability and stays asserted as-is.
  */
 test('the existing Build editor reviews saves and retains the draft on a revision conflict', async ({ page }, info) => {
+  // Fixture-driven project/file/bridge reads: the page must be allowed to
+  // issue its guarded Build requests for the intercepted answers to land.
+  await operatorSession(page);
   const path = 'src/example.ts';
   const hashes = ['a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)];
   const original = 'export const example = "original";';

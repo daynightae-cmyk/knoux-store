@@ -15,8 +15,12 @@ const widths = [[1904, 880], [1600, 1000], [1440, 900], [1366, 768], [1280, 800]
  */
 async function openAssistant(page: Page) {
   const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+  const assistantTab = page.getByRole('tab', { name: 'Assistant', exact: true });
+  // The workspace mounts into the shell asynchronously; wait for either entry
+  // point instead of racing the first hydration frame.
+  await expect(launcher.or(assistantTab).first()).toBeVisible();
   if (!(await launcher.isVisible())) {
-    await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+    await assistantTab.click();
   }
   await launcher.click();
   const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });

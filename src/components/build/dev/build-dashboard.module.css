@@ -891,7 +891,9 @@ span.moreLink { color: var(--text-3); }
 .profileControl select {
   flex: 0 1 170px;
   min-width: 0;
-  min-height: 40px;
+  /* 44px is the minimum touch target: the generation profile selector is the
+     one control a phone visitor must hit reliably inside the assistant. */
+  min-height: 44px;
   padding: 8px 10px;
   border: 1px solid color-mix(in srgb, var(--brand) 48%, transparent);
   border-radius: 8px;

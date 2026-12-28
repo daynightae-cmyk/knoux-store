@@ -27,7 +27,10 @@ test.describe('Engineering workspace reference fidelity', () => {
     await page.goto('/build/engineering');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.locator('.dev-operational-sky')).toBeAttached();
-    await expect(page.getByRole('navigation', { name: 'Engineering areas' })).toBeVisible();
+    // The R3 engineering workspace keeps one tabbed main block: the "Engineering
+    // areas" region is its own primary view (tab "Areas"), not a permanent nav.
+    await page.getByRole('tablist', { name: 'Engineering workspace views' }).getByRole('tab', { name: 'Areas', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Engineering areas' })).toBeVisible();
   });
 
   test('workspace is fully static under reduced motion', async ({ page }) => {

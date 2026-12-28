@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { operatorSession } from './fixtures/operator';
 
 const MOCK_HEALTH_PROVIDERS = [
   { providerId: 'openai', displayName: 'OpenAI', transport: 'OpenAI API', configured: true, auth: 'AUTHENTICATED', discovery: 'DISCOVERY_VERIFIED', generation: 'GENERATION_VERIFIED', streaming: 'STREAMING_VERIFIED', modelCount: 14, latencyMs: 210 },
@@ -35,6 +36,9 @@ test('honest default orbital ring displays real unconfigured registry without fa
 });
 
 test('orbital ring orders configured providers first, supports keyboard access, and reflects routed selection', async ({ page }) => {
+  // Fixture-driven: the page must issue its guarded /api/build reads for the
+  // intercepted catalog and router answers to reach the ring.
+  await operatorSession(page);
   await page.route('**/api/build/ai/providers', async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ providers: MOCK_HEALTH_PROVIDERS }) });
   });

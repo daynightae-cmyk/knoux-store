@@ -282,7 +282,18 @@ export function DevWorkspaceHome({ registryCount, templates = [] }: { registryCo
   }, []);
   const surface = state.workspace.activeSurface;
   const view = surface === 'preview' || surface === 'code' ? surface : surface === 'data' ? 'registry' : 'build';
-  const setView = (view: 'build' | 'preview' | 'code' | 'registry') => dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
+  const setView = (view: 'build' | 'preview' | 'code' | 'registry') => {
+    dispatch({ type: 'surface/active', surface: view === 'build' ? 'genesis' : view === 'registry' ? 'data' : view });
+    /* The R3 warp remounts the route subtree on a view change and BuildEntry
+       re-derives the surface from the hash, so the hash must move with the
+       view here too (same mapping as R3Shell.setView): otherwise "Open Studio"
+       / opening a hub project bounced straight back to the hub. */
+    try {
+      const url = new URL(window.location.href);
+      url.hash = view === 'preview' ? 'workspace' : view === 'code' ? 'code' : view === 'registry' ? 'registry' : '';
+      window.history.pushState(window.history.state, '', url);
+    } catch { /* history is optional outside a browser document */ }
+  };
   const input = useRef<HTMLTextAreaElement>(null);
   const draft = draftOverride ?? state.intent?.rawInput ?? '';
 const facts = workspaceFacts(state, { registryCount });

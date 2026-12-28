@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { operatorSession } from './fixtures/operator';
 
 test('the read-only document reader preserves code and follows only safe links', async ({ page }) => {
+  // The reader's file reads are fixture-intercepted guarded routes: the page
+  // only issues them when the server-proven session allows reads.
+  await operatorSession(page);
   const readme = [
     '# Project reader',
     'See [Integration](docs/build/INTEGRATION_SETUP.md) and [Upstream](https://example.com/reference).',
