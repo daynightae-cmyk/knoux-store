@@ -94,12 +94,26 @@ test('orbital ring orders configured providers first, supports keyboard access, 
   await page.keyboard.press('Home');
   await expect(firstNode).toBeFocused();
 
-  // Running Router updates the nucleus, selected orbital node, and decision panel.
+  // Running Router updates the selected orbital node, the inspector and the
+  // decision panel at every width. The nucleus follows the shipped layout: the
+  // orbit's large nucleus carries the provider/model identity, while below the
+  // desktop orbit width the constellation grid keeps its compact ready count
+  // instead of clipping the identity (AiRouterPage.tsx).
   await page.getByRole('button', { name: 'ROUTE', exact: true }).click();
-  await expect(ring.locator('[data-orbital-nucleus]')).toContainText('nvidia / meta/llama-3.3-70b-instruct');
+  const outcome = page.locator('[aria-label="Route outcome"]');
+  await expect(outcome).toContainText('SELECTED');
+  await expect(outcome).toContainText('nvidia / meta/llama-3.3-70b-instruct');
   await expect(ring.locator('[data-provider-node="nvidia"]')).toHaveAttribute('data-selected', 'true');
   await expect(ring.locator('[data-orbital-inspector]')).toContainText('Llama 3.3 70B Instruct');
-  await expect(page.locator('[aria-label="Route outcome"]')).toContainText('SELECTED');
+  const layout = await page.locator('[data-orbit][data-routing]').getAttribute('data-orbit');
+  const nucleus = ring.locator('[data-orbital-nucleus]');
+  if (layout === 'orbit') {
+    await expect(nucleus).toContainText('nvidia / meta/llama-3.3-70b-instruct');
+  } else {
+    await expect(nucleus).toContainText('3/15 ready');
+    const fits = await nucleus.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+    expect(fits, 'the grid nucleus keeps its count summary inside the circle').toBe(true);
+  }
 
   // Switching to MANUAL and clicking a provider node populates Provider ID cleanly.
   await page.getByRole('tab', { name: 'MANUAL' }).click();

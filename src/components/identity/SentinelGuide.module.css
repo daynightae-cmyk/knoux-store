@@ -44,6 +44,16 @@
 .bubble small{font-size:10px;letter-spacing:.08em;color:var(--text-3)}.bubble p{margin:8px 0 12px}.bubble>div{display:flex;gap:16px;align-items:center}.bubble>div button,.bubble a{min-height:44px;display:inline-flex;align-items:center;border:0;border-radius:8px;background:var(--bg-2);color:var(--text-1);padding:8px 12px;cursor:pointer;font:inherit}.bubble a{background:none;color:var(--bg-2);text-decoration:underline;padding-inline:0}
 .dismiss{position:absolute;inset-inline-end:2px;top:0;border:0;background:none;color:var(--bg-2);font-size:22px;min-width:44px;min-height:44px;cursor:pointer}.bubble small{display:block;padding-inline-end:26px}.bubble :focus-visible,.fallback:focus-visible{outline:2px solid var(--text-3);outline-offset:3px}.thought{font-size:28px;letter-spacing:.15em;animation:sentinel-thought .5s ease-in-out alternate infinite}
 [data-bubble-side=right]>.bubble{right:auto;left:0;border-radius:20px 20px 20px 4px}[data-bubble-vertical=down]>.bubble{bottom:auto;top:calc(100% + 10px)}[data-bubble-vertical=down]>.bubble:after{bottom:auto;top:-8px;border-top:0;border-bottom:9px solid var(--text-1)}
+/* The bubble anchors to the sentinel's physical corner (presence writes
+   data-bubble-side/data-bubble-vertical in viewport coordinates), while the
+   thought bubble itself carries dir="rtl" for its Arabic/Urdu copy. Logical
+   insets on the bubble resolve against the bubble's own direction, which put
+   the RTL bubble outside the viewport; pin the box and its tail to the
+   physical edge that faces the sentinel. */
+.aiBubble[dir=rtl]{right:0;left:auto}
+.aiBubble[dir=rtl]:after{left:auto;right:20px}
+[data-bubble-side=right]>.aiBubble[dir=rtl]{right:auto;left:0}
+[data-bubble-side=right]>.aiBubble[dir=rtl]:after{right:auto;left:20px}
 .fallback{position:fixed;bottom:24px;inset-inline-end:24px;z-index:145;background:var(--bg-2);color:var(--text-1);border:1px solid var(--text-3);border-radius:16px;padding:12px;min-height:44px;cursor:pointer}
 @keyframes sentinel-thought{to{opacity:.45}}
 @media(max-width:700px){.panel{inset:12px 12px max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:20px}.header{padding:16px 12px;gap:8px}.header h2{font-size:20px}.header p{font-size:10px}.content{padding:20px 16px}.bubble{font-size:14px}}
