@@ -25,8 +25,8 @@ export default function WorkPage() {
         style={{ paddingTop: 'clamp(64px, 7vw, 118px)', paddingBottom: 'clamp(76px, 8vw, 132px)' }}
       >
         <div className="specialist-intro__head">
-          <span className="label label--signal">CASE FILES / VERIFIED PRODUCTS</span>
-          <p>
+          <span className="label label--signal" dir="ltr">CASE FILES / VERIFIED PRODUCTS</span>
+          <p dir="ltr" lang="en">
             These are product and engineering records, not fictional client case studies. Technology, constraints,
             implementation evidence and repository sources come from the maintained KNOuX product registry.
           </p>
