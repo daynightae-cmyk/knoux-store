@@ -238,6 +238,11 @@ export function KNOUXParticleWordmark({
     let lastPaint = 0;
     let stopped = false;
     let phase = '';
+    let phaseIndex = -1;
+    // The choreography the overlay promises, in paint order. A slow mount or a
+    // stalled frame may run the clock past a beat, but the semantic phase must
+    // still advance one beat per painted frame instead of skipping it.
+    const orderedPhases = ['reveal', 'assembly', 'hold'] as const;
     root.dataset.particleCount = String(scene.particles.length);
     root.dataset.reduced = String(motion.matches);
 
@@ -251,7 +256,7 @@ export function KNOUXParticleWordmark({
         : reduced
           ? 0
           : clamp01((time - revealReference.current) / SIGNATURE_TIMINGS.dissolve);
-      const nextPhase = reduced
+      const targetPhase = reduced
         ? 'reduced'
         : revealReference.current !== null
           ? 'dissolution'
@@ -260,9 +265,20 @@ export function KNOUXParticleWordmark({
             : assembly < 1
               ? 'assembly'
               : 'hold';
+      // Dissolution and reduced motion are terminal and apply immediately.
+      // reveal → assembly → hold advances at most one beat per painted frame,
+      // so a slow mount (first draw after 180ms) or a long frame cannot skip
+      // the reveal or assembly beat the choreography promises.
+      let nextPhase: string = targetPhase;
+      if (!reduced && revealReference.current === null) {
+        const targetIndex = Math.max(0, orderedPhases.indexOf(targetPhase as (typeof orderedPhases)[number]));
+        nextPhase = orderedPhases[Math.min(targetIndex, phaseIndex + 1)];
+      }
       if (phase !== nextPhase) {
         phase = nextPhase;
         root.dataset.motionPhase = phase;
+        const paintedIndex = orderedPhases.indexOf(phase as (typeof orderedPhases)[number]);
+        if (paintedIndex >= 0) phaseIndex = paintedIndex;
       }
 
       context.clearRect(0, 0, scene.width, scene.height);
