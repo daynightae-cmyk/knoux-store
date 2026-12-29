@@ -17,6 +17,7 @@
   ],
   "ignore": [
     "bridge/**",
+    "supabase/**",
     "src/components/ProductDossier.tsx",
     "src/components/UniverseConstellation.tsx",
     "src/lib/knouxField.ts",
