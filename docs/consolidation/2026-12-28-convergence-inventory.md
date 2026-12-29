@@ -284,7 +284,7 @@ batch 4 passed / 1 skipped. Static gates on the merged tree: locks exit 0,
 lint exit 0, `tsc --noEmit` exit 0, unit tests 1464/1464, `audit:colors` PASS,
 `audit:logical-css` PASS, `knip` exit 0, `npm run build` exit 0.
 
-## 7. Storage notes (not yet cleaned)
+**Round 2 addendum (SonarCloud gate).** CI run `52537041373` on `edb9469a`\ncompleted **success**: all eight Verification jobs green (verify, Browser\ndesktop/tablet/mobile, V4, local bridge, MCP gateway, CodeQL). The only\nremaining required check was `SonarCloud Code Analysis`: its Quality Gate\nfailed solely on `new_reliability_rating` (actual 3 = C, required A).\nSonarCloud API for PR #236 showed 377 open issues of which exactly 2 were\nBUG — `css:S4656` duplicate `font-size` / `line-height` in the `.bubble`\nrule of `src/components/mascot/mascot.module.css` (lines 179-180, introduced\nby the Round 2 dock compaction; the later 13px/1.5 declarations always won\nthe cascade). Commit `dde79f8f` removes the dead 12px/1.45 pair\n(rendering-identical) so new code carries 0 bugs; local locks gate,\n`audit:colors` and `audit:logical-css` all exit 0. This record and the fix\nare pushed together to `delivery/unified-2026-12-25` for re-analysis.\n\n## 7. Storage notes (not yet cleaned)
 
 No cleanup was performed at the time of this inventory. Recorded local
 regenerable build directories in `Base`:
