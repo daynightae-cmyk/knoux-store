@@ -204,7 +204,15 @@ for (const [width, height] of widths) test(`generator visual contract ${width}x$
   if (width <= 820) {
     await page.getByRole('button', { name: /Open workspace navigation/ }).click();
     await capture('mobile-navigation');
-    await page.getByRole('button', { name: 'Close navigation', exact: true }).click();
+    // The backdrop covers the full content region and the drawer (220px wide,
+    // inline-start) sits above its centre at phone widths, so Playwright's
+    // default centre click lands on the drawer. Click the visible right edge
+    // of the backdrop, which is where a pointer dismisses the drawer.
+    const backdrop = page.getByRole('button', { name: 'Close navigation', exact: true });
+    const backdropBox = await backdrop.boundingBox();
+    expect(backdropBox, 'the open navigation drawer exposes its backdrop').not.toBeNull();
+    await backdrop.click({ position: { x: Math.max(8, backdropBox!.width - 20), y: 60 } });
+    await expect(page.locator('#r3-sidebar')).not.toHaveClass(/is-open/);
   }
   await writeFile(path.join(directory, 'evidence.json'), JSON.stringify({
     kind: 'EXPLICIT CONTRACT FIXTURE — not live provider proof',

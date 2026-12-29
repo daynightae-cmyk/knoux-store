@@ -196,11 +196,13 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-main-loading [data-living-sigil] { inline-size: 13px !important; block-size: 17px !important; }
 
 /* --- Footer (28px) ----------------------------------------------------- */
-.r3-footer { display: flex; align-items: center; gap: 12px; padding-inline: var(--r3-pad); font-size: 12px; color: var(--text-2); border-block-start: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); background: color-mix(in srgb, var(--bg-0) 92%, transparent); min-height: 0; }
-.r3-footer__status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.r3-footer { display: flex; align-items: center; gap: 12px; padding-inline: var(--r3-pad); font-size: 12px; color: var(--text-2); border-block-start: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); background: color-mix(in srgb, var(--bg-0) 92%, transparent); min-height: 0; min-width: 0; }
+.r3-footer__status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: 0 0 auto; min-width: 0; }
 .r3-footer__status i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
-.r3-footer__facts { white-space: nowrap; }
-.r3-footer__actions { margin-inline-start: auto; display: flex; gap: 10px; }
+/* The middle facts readout is the flexible cell: it ellipsizes before either
+   the status summary or the real action buttons can collide with it. */
+.r3-footer__facts { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r3-footer__actions { margin-inline-start: auto; display: flex; gap: 10px; flex: none; }
 .r3-footer__actions button { font-size: 12px; color: var(--text-2); }
 .r3-footer__actions button:hover { color: var(--text-1); }
 
@@ -257,6 +259,9 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-header__actions .r3-icon, .r3-header__actions .r3-avatar, .r3-details { display: none; }
   .r3-footer__facts { display: none; }
   .r3-footer__actions button:nth-child(1) { display: none; }
+  .r3-footer { gap: 8px; }
+  .r3-footer__actions { gap: 8px; }
+  .r3-footer__status { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
   .r3-pop--search { inset-inline-end: 8px; }
   .r3-pop--notice { inset-inline-end: 8px; }
 }
@@ -287,6 +292,41 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-plan-banner button { margin-inline-start: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; }
 .r3-main .dev-access-note { color: var(--text-2); }
 .r3-main .dev-plan-error { color: var(--err); }
+
+/* In the two-column desktop hub (container > 900px, which maps to these
+   viewport widths through the shell's sidebar/padding), the bottom rows end at
+   the main column's inline-end edge — exactly where the hub's rail column
+   begins. The fixed Living Sentinel dock lives in that rail corner below the
+   stage, so its caption and figure never cover the plan banner's action or
+   the access-note link at any height. */
+/* The threshold maps to the hub's 900px container breakpoint (stage width =
+   viewport minus the shell sidebar, main padding and rail). */
+@media (min-width: 1186px) {
+  .r3-main .r3-plan-banner,
+  .r3-main .dev-access-note,
+  .r3-main .dev-plan-error {
+    margin-inline-end: calc(clamp(276px, 22vw, 348px) + clamp(16px, 1.3vw, 20px));
+  }
+}
+/* Below the two-column hub (and above phone widths) the rail stacks beneath the
+   stage, so the Sentinel dock shares the bottom band with these rows. Keep the
+   dock's caption and figure off their inline-end action/link. */
+@media (max-width: 1185px) and (min-width: 641px) {
+  .r3-main .r3-plan-banner,
+  .r3-main .dev-access-note,
+  .r3-main .dev-plan-error {
+    padding-inline-end: 84px;
+  }
+}
+@media (max-width: 640px) {
+  .r3-main .r3-plan-banner,
+  .r3-main .dev-access-note,
+  .r3-main .dev-plan-error {
+    flex-wrap: wrap;
+    padding-inline-end: 70px;
+  }
+  .r3-main .r3-plan-banner > span { min-width: 0; flex: 1 1 60%; }
+}
 
 /* Native <details> children are hidden by a UA rule that an author display
    rule can outrank. State it explicitly so the "More destinations" list and

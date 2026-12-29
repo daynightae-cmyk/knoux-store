@@ -220,7 +220,8 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
     await expect(iframe).toHaveAttribute('data-device-width', '768');
     await page.locator('[data-region="project-preview"] select[aria-label="Preview device"]').selectOption('desktop');
     await expect(iframe).toHaveAttribute('data-device-width', '1600');
-    // Route selection is also a <select> in the R3 preview header.
+    // Route selection is also a <select> in the R3 preview header (shown at every
+    // width: the phone header stacks it on its own row).
     await page.locator('[data-region="project-preview"] select[aria-label="Preview route"]').selectOption('/products');
     await expect(iframe).toHaveAttribute('src', `${origin}/products`);
     await expect(page.frameLocator('iframe[title^="Live preview"]').locator('h1')).toBeVisible();
@@ -231,7 +232,19 @@ test('Real local preview loads, resizes, refreshes and inspects DOM facts', asyn
     expect((await refresh).status()).toBe(200);
     // INSPECT is a toggle button in the R3 Studio's PreviewSurface (pane action).
     await page.getByRole('button', { name: 'INSPECT', exact: true }).click();
-    await page.frameLocator('iframe[title^="Live preview"]').locator('h1').click({ position: { x: 5, y: 5 } });
+    // The fitted preview iframe is wider than a phone pane (1440px document
+    // scaled to fit), so Playwright's default scroll-into-view centers a point
+    // outside the visible stage where the shell header intercepts the click.
+    // Dispatch the real click on the h1 inside the same-origin document: the
+    // viewer's capture-phase click listener is what arms the DOM inspector.
+    const inspected = await page.evaluate(() => {
+      const frame = document.querySelector('iframe[title^="Live preview"]') as HTMLIFrameElement | null;
+      const h1 = frame?.contentDocument?.querySelector('h1');
+      if (!h1) return null;
+      h1.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: frame?.contentWindow }));
+      return h1.tagName.toLowerCase();
+    });
+    expect(inspected).toBe('h1');
     // The inspection panel renders under .bo-preview in the preview surface.
     await expect(page.locator('.bo-preview')).toContainText('h1');
     await expect(page.locator('.bo-preview')).toContainText('font-size');

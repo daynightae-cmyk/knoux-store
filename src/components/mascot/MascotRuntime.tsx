@@ -64,15 +64,21 @@ export function MascotRuntime() {
   useEffect(() => bridge(source, emit), [source, emit]);
 
   /* Owner rule: the mascot yields to real content. One delegated listener
-     watches the pointer, and while it is over anything interactive the dock
-     shrinks aside and its bubbles hide. State changes only on flips, so
-     ordinary pointer travel costs no re-render. */
+     tracks the pointer: while it is over any interactive element the dock
+     dims its non-interactive layers (shy), and only an interactive element
+     that is NOT the mascot's own button makes the whole dock step aside.
+     State changes only on flips, so ordinary pointer travel costs no
+     re-render, and the mascot never toggles the state from its own hover —
+     a moving target can never dodge a click. */
   const [shy, setShy] = useState(false);
+  const [dodge, setDodge] = useState(false);
   useEffect(() => {
     const onOver = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
       const interactive = !!target?.closest?.('a, button, input, select, textarea, summary, [role="button"], [aria-haspopup]');
+      const own = !!target?.closest?.('[data-kx-mascot]');
       setShy((current) => (current === interactive ? current : interactive));
+      setDodge((current) => (current === (interactive && !own) ? current : interactive && !own));
     };
     document.addEventListener('pointerover', onOver, { passive: true });
     return () => document.removeEventListener('pointerover', onOver);
@@ -192,7 +198,7 @@ export function MascotRuntime() {
 
   return (
     <>
-      <MascotDock model={model} log={log} onPat={onPat} onTease={onTease} onHello={onHello} shy={shy} />
+      <MascotDock model={model} log={log} onPat={onPat} onTease={onTease} onHello={onHello} shy={shy} dodge={dodge} />
       <Announce text={announced} />
     </>
   );

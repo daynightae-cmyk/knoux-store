@@ -93,6 +93,10 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   align-content: stretch;
+  gap: 16px;
+  /* Reserved bottom strip: the fixed Living Sentinel dock sits above the 28px
+     footer and must never cover the rail's last card. */
+  padding-block-end: 30px;
 }
 
 /* ============================================================== panel base */
@@ -354,6 +358,8 @@ span.moreLink { color: var(--text-3); }
 .projectSearch input::placeholder { color: var(--text-3); }
 .projectSearch:focus-within {
   border-color: var(--warm-3);
+  outline: 2px solid var(--warm-4);
+  outline-offset: 1px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--warm-3) 55%, transparent), 0 0 16px color-mix(in srgb, var(--brand) 26%, transparent);
 }
 .projectFilters { display: flex; align-items: center; gap: 5px; flex: none; }
@@ -587,17 +593,17 @@ span.moreLink { color: var(--text-3); }
 .deploymentFace {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-width: 0;
-  padding: 7px 9px;
+  padding: 4px 8px;
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
   background: color-mix(in srgb, var(--brand) 14%, transparent);
 }
 .deploymentMark {
   flex: none;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -605,27 +611,37 @@ span.moreLink { color: var(--text-3); }
   color: var(--gold);
   background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
-.deploymentFace > div { display: grid; gap: 1px; min-width: 0; }
+.deploymentFace > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 8px; min-width: 0; }
 .deploymentFace strong { font-size: 12px; line-height: 1.3; font-weight: 700; color: var(--text-1); white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .deploymentFace span { font-size: 12px; line-height: 1.3; color: var(--text-3); white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-.deploymentFacts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; margin: 0; }
+.deploymentFacts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 0; }
 .deploymentFacts > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; min-width: 0; }
 .deploymentFacts dt { font-size: 12px; line-height: 1.3; color: var(--text-3); white-space: nowrap; }
 .deploymentFacts dd { margin: 0; font-size: 12px; line-height: 1.3; color: var(--text-2); white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-.targetMini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.hubBottom > .hubDeployment {
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+}
+/* One legible row per packaging target (name at the start, real state at the
+   end). Three side-by-side tiles wrapped words letter-by-letter at rail widths
+   and forced an implicit grid row past the panel's bottom edge. */
+.targetMini { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; align-content: start; }
 .targetMini span {
-  display: grid;
-  gap: 1px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
-  padding: 5px 7px;
+  padding: 2px 7px;
   border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--text-2) 24%, transparent);
   background: color-mix(in srgb, var(--bg-0) 54%, transparent);
   color: var(--text-3);
-  text-align: center;
+  text-align: start;
 }
-.targetMini strong { font-size: 12px; font-weight: 700; line-height: 1.25; color: var(--text-1); white-space: normal; overflow-wrap: anywhere; }
-.targetMini small { font-size: 12px; line-height: 1.25; color: var(--text-3); white-space: normal; overflow-wrap: anywhere; }
+.targetMini strong { font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--text-1); white-space: nowrap; }
+.targetMini small { font-size: 12px; line-height: 1.3; color: var(--text-3); white-space: nowrap; text-align: end; min-width: 0; }
 .targetMini span[data-tone='ok'] { border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
 .targetMini span[data-tone='ok'] strong { color: var(--gold); }
 .targetMini span[data-tone='warn'] strong { color: var(--text-2); }
@@ -757,6 +773,8 @@ span.moreLink { color: var(--text-3); }
 /* ============================================================== assistant */
 .rail > [data-region='hub-assistant-launcher'] {
   display: grid;
+  align-self: start;
+  align-content: start;
   min-height: 0;
   padding: 0;
   border: 0;
@@ -766,14 +784,15 @@ span.moreLink { color: var(--text-3); }
 .assistantLaunch {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto;
   align-items: center;
-  gap: 12px;
+  align-self: start;
+  gap: 8px 10px;
   width: 100%;
-  height: 100%;
+  height: auto;
   min-width: 0;
   min-height: 0;
-  padding: 16px;
+  padding: 12px 14px;
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, var(--brand) 50%, transparent);
   background:
@@ -794,8 +813,8 @@ span.moreLink { color: var(--text-3); }
 .assistantOrb {
   grid-column: 1;
   grid-row: 1;
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
   border-radius: 14px;
@@ -810,13 +829,13 @@ span.moreLink { color: var(--text-3); }
 .assistantLaunchText small { font-size: 12px; line-height: 1.45; color: var(--text-2); white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 .assistantLaunchCta {
   grid-column: 1 / -1;
-  grid-row: 3;
+  grid-row: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
-  padding: 9px 12px;
+  padding: 7px 10px;
   border-radius: 11px;
   border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
   background: linear-gradient(140deg, color-mix(in srgb, var(--gold) 22%, transparent), color-mix(in srgb, var(--brand) 18%, transparent));
@@ -980,31 +999,6 @@ span.moreLink { color: var(--text-3); }
 /* C1: live prose wraps, never clips. */
 .dash p { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
 
-/* ======================================================== height ladder */
-@media (max-height: 860px) {
-  .panel { padding: 11px 13px; }
-  .hubHero { padding-block: 8px; }
-  .hubHero p { font-size: 12px; }
-  .hubQuick { padding-block: 9px 10px; }
-  .hubQuick .panelHead { margin-bottom: 6px; }
-  .quick { min-height: 44px; padding-block: 6px; }
-  .metric { padding: 8px 10px; }
-  .hubBottom { height: clamp(136px, 20vh, 188px); }
-  .overviewNote { display: none; }
-  .journeyCompact { margin-top: 6px; }
-  .journeyCompact li { padding-block: 4px; }
-}
-@media (max-height: 720px) {
-  .hubBottom { height: 128px; }
-  .journeyCompact { display: none; }
-  .metricIcon { width: 28px; height: 28px; }
-  .hubHeroOrb { width: 36px; }
-  .hubHero h1 { font-size: clamp(18px, 1.5vw, 23px); }
-  .hubQuick .quick { min-height: 40px; }
-  .quickText small { display: none; }
-  .noteClamp { display: none; }
-}
-
 /* ============================================== container ladder: 2 → 1 */
 @container project-hub (max-width: 900px) {
   .dash {
@@ -1018,12 +1012,21 @@ span.moreLink { color: var(--text-3); }
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     gap: 6px;
+    padding-block-end: 0;
   }
   .railTabs { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .rail > .panel { min-height: 0; grid-row: 2; padding: 10px 12px; }
   .rail > .panel:not([data-rail-active]) { display: none; }
   .rail > [data-region='hub-assistant-launcher'] { padding: 0; align-self: stretch; }
-  .assistantLaunch { height: 100%; padding-block: 8px; }
+  .assistantLaunch { height: 100%; align-content: center; padding-block: 8px; }
+  .assistantLaunchText small { display: none; }
+  .assistantOrb { width: 28px; height: 28px; border-radius: 9px; }
+  .assistantOrb svg { width: 15px; height: 15px; }
+  .assistantLaunch { padding: 6px 9px; gap: 4px 8px; }
+  .assistantLaunchCta { padding-block: 4px; }
+  .rail > section[aria-labelledby='dash-activity'] { padding-block: 8px; gap: 4px; }
+  .rail .railPanelTitle h2 { font-size: 12.5px; }
+  .emptyNote { font-size: 12px; line-height: 1.35; }
   .overviewPanel { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; }
   .overviewPanel .panelHead { margin-bottom: 0; }
   .overviewNote, .journeyCompact { display: none; }
@@ -1041,6 +1044,36 @@ span.moreLink { color: var(--text-3); }
   .rail { height: 136px; }
   .overviewFacts > div:nth-child(n+4) { display: none; }
 }
+
+/* Tabbed registry strip (661–1080 container): below this width the three
+   side-by-side registry panels are each too narrow to hold their real content
+   (the deployment targets row and library tiles clipped). The real Tabs take
+   over and the active panel owns the full strip. */
+@container project-hub (min-width: 661px) and (max-width: 1080px) {
+  .hubBottom {
+    height: clamp(176px, 22vh, 208px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px;
+  }
+  .hubTabs { display: flex; align-items: center; gap: 6px; grid-column: 1; min-width: 0; }
+  .hubBottom > .panel { grid-row: 2; padding: 10px 12px; gap: 6px; }
+  .hubBottom > .panel:not([data-hub-active]) { display: none; }
+  .libraryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .libraryItem { grid-template-columns: 40px minmax(0, 1fr); column-gap: 9px; padding-block: 5px; }
+  .libraryArt { width: 40px; }
+  .targetMini { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tablet rail (661–900): the full-width tabbed rail shares its bottom-right
+   corner with the fixed Sentinel dock, so the active panel keeps that corner
+   clear. */
+@container project-hub (min-width: 661px) and (max-width: 900px) {
+  .rail > .panel { padding-inline-end: 86px; }
+  .rail > [data-region='hub-assistant-launcher'] { padding-inline-end: 0; }
+}
+/* Phone rail: at <=660 the dock sits above the footer, below the rail's
+   bottom edge, so the panel keeps its full width for the real facts. */
 
 @container project-hub (max-width: 660px) {
   .dash { gap: 16px; }
@@ -1149,6 +1182,38 @@ span.moreLink { color: var(--text-3); }
   .deploymentFace { padding: 5px 8px; gap: 7px; }
   .deploymentMark { width: 24px; height: 24px; }
 }
+/* Short phones (<= 520 container): the tabbed rail drops the redundant second
+   fact row first so the panel fits its own box above the access note and the
+   plan-ready banner. Written as a sibling rule because @container cannot nest. */
+@media (max-height: 820px) {
+  @container project-hub (max-width: 520px) {
+    .main { gap: 10px; }
+    .rail { height: clamp(118px, 15vh, 138px); }
+    .overviewFacts > div:nth-child(n+4) { display: none; }
+    .assistantLaunchCta { padding-block: 3px; }
+    .hubBottom { height: clamp(102px, 13vh, 116px); }
+    .projectsPanel { padding: 6px 8px; gap: 4px; }
+    .projectsHead { gap: 5px; }
+    .projectSearch { padding: 3px 6px; }
+    .projectRow { padding: 4px 7px; }
+    .quick { min-height: 32px; }
+    .hubBottom .panelHead { display: none; }
+    .hubHero { padding-block: 6px; }
+    .metric { padding: 5px 7px; }
+    .metric strong { font-size: 14px; }
+  }
+}
+@media (max-height: 760px) {
+  @container project-hub (max-width: 520px) {
+    .main { gap: 8px; }
+    .projectsPanel .projectsHead { display: none; }
+    .hubQuick { padding-block: 4px 5px; }
+    .projectsPanel { padding: 5px 7px; gap: 3px; }
+    .projectFooter { font-size: 12px; }
+    .rail { height: clamp(112px, 14vh, 128px); }
+    .hubBottom { height: clamp(96px, 12vh, 108px); }
+  }
+}
 @container project-hub (max-width: 420px) {
   .hubHeroOrb { display: none; }
   .quickRow { gap: 6px; }
@@ -1158,19 +1223,138 @@ span.moreLink { color: var(--text-3); }
   .factRing strong { font-size: 14px; }
 }
 
-/* ============================================= reduced motion */
-/* Mascot dock safe zone: the fixed Living Sentinel dock occupies the bottom-left
-   corner (RTL: inset-inline-end = left) above the footer. The assistant launcher
-   lives in the rail — also left in RTL — so at intermediate widths the two share
-   the same corner. Lifting the launcher's bottom edge above the dock's vertical
-   footprint (footer 48px + inset 12px + mascot ~90px + button ~30px ≈ 180px)
-   resolves the intersection without hiding either element. */
-@media (min-width: 1024px) and (max-width: 1500px) {
-  .panel[data-region='hub-assistant-launcher'] {
-    padding-block-end: 190px;
+/* =================================== short frames: fold secondary detail */
+/* On short desktop frames the browser chrome eats the height. Tighten the
+   vertical rhythm (hero/quick/projects/strip + rail) instead of dropping
+   content: every panel keeps its real rows and the rail cards + Sentinel strip
+   still fit above the footer. */
+@media (max-height: 860px) {
+  @container project-hub (min-width: 901px) {
+    .main { gap: 12px; }
+    .rail { gap: 12px; padding-block-end: 26px; }
+    .hubHero { padding-block: 7px; }
+    .hubHero p { display: none; }
+    .metric { padding: 6px 9px; gap: 8px; }
+    .metricIcon { width: 28px; height: 28px; border-radius: 9px; }
+    .metricIcon svg { width: 14px; height: 14px; }
+    .metric strong { font-size: 17px; }
+    .metric strong.metricFact { font-size: 13px; }
+    .hubQuick { padding-block: 8px 9px; }
+    .hubQuick .panelHead { margin-bottom: 5px; }
+    .quick { min-height: 36px; padding-block: 5px; }
+    .quickText small { display: none; }
+    .hubBottom { height: clamp(146px, 21vh, 190px); }
+    .hubBottom > .panel { padding: 8px 10px; gap: 4px; }
+    .projectsPanel { padding: 8px 10px; gap: 6px; }
+    .projectsPanel > .projectsHead { gap: 8px; }
+    .projectRow { padding: 6px 9px; }
+    .libraryGrid { gap: 5px; }
+    .libraryItem { padding-block: 3px; }
+    .activityItem { padding: 6px 8px; }
+    .overviewPanel { padding-block: 9px; }
+    .panelHead { margin-bottom: 6px; }
+  }
+}
+@media (max-height: 790px) {
+  @container project-hub (min-width: 901px) {
+    .main { gap: 10px; }
+    .rail { gap: 10px; padding-block-end: 24px; }
+    .hubQuick { padding-block: 6px 7px; }
+    .hubQuick .panelHead { margin-bottom: 4px; }
+    .quick { min-height: 32px; padding-block: 4px; }
+    .hubBottom { height: clamp(140px, 20vh, 176px); }
+    .hubBottom > .panel { padding: 7px 9px; gap: 3px; }
+    .hubBottom > .hubDeployment { gap: 2px; }
+    .targetMini { gap: 1px; }
+    .targetMini span { padding-block: 0; line-height: 1.2; }
+    .projectsPanel { padding: 7px 9px; gap: 4px; }
+    .projectRow { padding: 5px 8px; }
+    .metric { padding: 5px 8px; }
+    .hubHero { padding-block: 6px; }
+    .hubHero p { display: none; }
+    .hubHero h1 { font-size: 19px; }
+    .hubHeroOrb { width: 34px; }
+    .rail > .panel { padding: 8px 10px; }
+    .rail > [data-region='hub-assistant-launcher'] { padding: 0; }
+    .assistantLaunchText small { display: none; }
+    .assistantLaunch { padding: 8px 10px; gap: 5px 8px; }
+    .assistantOrb { width: 30px; height: 30px; border-radius: 9px; }
+    .assistantLaunchCta { padding: 4px 9px; }
+    .overviewFacts > div:nth-child(n+4) { display: none; }
+    .rail .panelHead { margin-bottom: 5px; }
+    .hubQuick { padding-block: 5px 6px; }
+    .quick { min-height: 30px; }
+    .hubBottom { height: clamp(132px, 19vh, 150px); }
+    .hubBottom > .panel { padding-block: 6px; }
+    .hubBottom .panelHead { margin-bottom: 0; }
+    .hubBottom .panelHead h2 { font-size: 12.5px; }
+    .hubBottom .panelIcon { width: 22px; height: 22px; border-radius: 7px; }
+    .projectsPanel .projectFooter { font-size: 12px; }
   }
 }
 
+/* =================================== rail compaction (column layout only) */
+/* The rail owns three stacked cards. At short frames the secondary detail
+   folds away first (note, journey, launcher sub-copy) so the three cards — and
+   the plan-ready banner under the stage — always fit the measured rail box. */
+@media (max-height: 1000px) {
+  @container project-hub (min-width: 901px) {
+    .overviewNote { display: none; }
+    .overviewFacts > div { padding-block: 3px; }
+    .hubDeployment .deploymentFacts { display: none; }
+  }
+}
+@media (max-height: 960px) {
+  @container project-hub (min-width: 901px) {
+    .journeyCompact { display: none; }
+    .activityItem { padding: 6px 8px; }
+    .overviewPanel { padding-block: 10px; }
+    .overviewPanel .panelHead { margin-bottom: 8px; }
+  }
+}
+@media (max-height: 860px) {
+  @container project-hub (min-width: 901px) {
+    .hubBottom > .hubDeployment { gap: 4px; }
+    .targetMini { gap: 2px; }
+    .targetMini span { padding-block: 0; line-height: 1.25; }
+  }
+}
+@media (max-height: 800px) {
+  @container project-hub (min-width: 901px) {
+    .assistantLaunchText small { display: none; }
+    .assistantLaunch { padding: 9px 12px; gap: 6px 8px; }
+    .assistantOrb { width: 32px; height: 32px; border-radius: 10px; }
+    .assistantOrb svg { width: 16px; height: 16px; }
+    .assistantLaunchCta { padding: 5px 9px; }
+    .rail > .panel { padding: 9px 11px; }
+    .rail > [data-region='hub-assistant-launcher'] { padding: 0; }
+    .overviewFacts > div:nth-child(n+4) { display: none; }
+    .rail .panelHead { margin-bottom: 6px; }
+  }
+}
+@media (max-height: 720px) {
+  @container project-hub (min-width: 901px) {
+    .rail { padding-block-end: 28px; }
+    .hubEmpty { padding: 8px 10px; gap: 4px; }
+  }
+}
+
+/* Empty Projects card at short frames: one compact row instead of an icon
+   stack, so the card never paints past the list's own box. */
+@media (max-height: 960px) {
+  .hubEmpty { padding: 8px 10px; gap: 4px; }
+  .hubEmpty p { display: none; }
+  .hubEmptyMark { width: 22px; height: 22px; }
+}
+@media (max-height: 800px) {
+  .hubEmpty { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 6px 8px; gap: 6px 10px; }
+  .hubEmptyMark { display: none; }
+  .hubEmpty strong { font-size: 12px; }
+  .hubEmpty p { display: none; }
+  .hubEmpty button { margin-top: 0; min-height: 28px; padding: 4px 9px; }
+}
+
+/* ============================================= reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .panel,
   .metric,

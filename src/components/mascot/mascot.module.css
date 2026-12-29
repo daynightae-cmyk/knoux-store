@@ -172,9 +172,12 @@
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  max-width: min(340px, 78vw);
-  padding-block: 9px;
-  padding-inline: 12px;
+  max-width: min(210px, 50vw);
+  min-width: 0;
+  padding-block: 6px;
+  padding-inline: 10px;
+  font-size: 12px;
+  line-height: 1.45;
   border: 1px solid var(--knoux-7);
   border-radius: 14px;
   background: var(--knoux-4);
@@ -219,32 +222,39 @@
 
 .dock {
   position: fixed;
-  inset-inline-end: 16px;
-  inset-block-end: calc(var(--footer-h, 48px) + 12px);
+  inset-inline-end: 14px;
+  inset-block-end: calc(var(--footer-h, 28px) + 10px);
   z-index: 60;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
+  max-width: calc(100vw - 20px);
   pointer-events: none;
   view-transition-name: kx-mascot;
   contain: layout style;
 }
 
+/* Build shell dock: the companion and its caption share one low row above the
+   28px footer, so the dock never covers rail cards, controls or the status bar. */
 .dockRow {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 100%;
   pointer-events: none;
 }
 
 .dockMascot {
   display: block;
+  flex: none;
   pointer-events: auto;
   line-height: 0;
   filter: drop-shadow(0 10px 24px color-mix(in srgb, var(--knoux-1) 80%, transparent));
 }
+.dockMascot svg { display: block; width: 64px; height: auto; }
 
 /* The touch layer: a real button so keyboard activation also plays. */
 .dockTouch {
@@ -264,9 +274,17 @@
 /* Reaction glow: one warm ring while the reaction is live. */
 .dock[data-reaction] .dockTouch { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--knoux-9) 45%, transparent)); }
 
-.dock[data-shy='true'] { transform: scale(.7); opacity: .82; translate: 0 10px; }
-.dock[data-shy='true'] :is(.bubble, .dockActions, .details) { opacity: 0; pointer-events: none !important; transition: opacity .16s ease; }
-.dock { transition: transform .18s cubic-bezier(.22, .61, .36, 1), opacity .18s ease, translate .18s cubic-bezier(.22, .61, .36, 1); }
+/* Shy: while the pointer rests over any interactive element the companion
+   steps aside (softens and dims, and its non-interactive layers step out of
+   hit-testing) so the element under the pointer keeps every click. The mascot
+   button itself stays where it is, so the pointer never toggles this on itself. */
+.dock[data-shy='true'] { opacity: .55; }
+.dock[data-shy='true'] :is(.bubble, .dockActions, .details) { opacity: .25; transition: opacity .16s ease; }
+/* Dodge: only when the pointer rests over another control does the whole dock
+   step aside (scaled down, pinned to the corner). The mascot's own hover keeps
+   data-dodge off, so the hit target can never flee the pointer. */
+.dock[data-dodge='true'] { transform: scale(.7); opacity: .82; translate: 0 10px; }
+.dock { transition: opacity .18s ease, transform .18s cubic-bezier(.22, .61, .36, 1), translate .18s cubic-bezier(.22, .61, .36, 1); }
 
 /* Thinking puffs: during writing, bubbles rise from the head — the mascot
    "thinks out loud". Puffs are pure CSS on a ::before layer of the dock row. */
@@ -301,7 +319,7 @@
 }
 
 .dockActions {
-  display: flex;
+  display: none;
   gap: 6px;
   pointer-events: auto;
 }
@@ -321,6 +339,9 @@
 .dockButton:hover { border-color: var(--knoux-9); }
 
 .details {
+  position: absolute;
+  inset-block-end: calc(100% + 8px);
+  inset-inline-end: 0;
   pointer-events: auto;
   max-width: min(360px, 82vw);
   max-height: 240px;
@@ -359,11 +380,11 @@
   border: 0;
 }
 
-/* Mobile: the compact reading (head and briefcase) at 72px. */
+/* Mobile: an even tighter reading of the same companion row. */
 @media (max-width: 640px) {
-  .dock { inset-inline-end: 8px; inset-block-end: calc(var(--footer-h, 48px) + 8px); }
-  .dockMascot svg { width: 72px; }
-  .bubble { max-width: 62vw; font-size: 12px; }
+  .dock { inset-inline-end: 8px; inset-block-end: calc(var(--footer-h, 28px) + 8px); }
+  .dockMascot svg { width: 56px; }
+  .bubble { max-width: min(190px, 46vw); padding-block: 5px; padding-inline: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

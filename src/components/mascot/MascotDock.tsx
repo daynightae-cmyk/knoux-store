@@ -50,15 +50,18 @@ function locateActiveLine(): LineBox | null {
   return { right: rect.right, top, height: lineHeight };
 }
 
-export function MascotDock({ model, log, onPat, onTease, onHello, shy }: Readonly<{
+export function MascotDock({ model, log, onPat, onTease, onHello, shy, dodge }: Readonly<{
   model: Model;
   log: readonly MascotLogEntry[];
   onPat?: () => void;
   onTease?: () => void;
   onHello?: () => void;
   /* Owner rule: the mascot never covers buttons or cards. While the pointer is
-     over any interactive element it shrinks aside and its bubbles yield. */
+     over any interactive element `shy` softens its non-interactive layers;
+     when that element is not the mascot itself `dodge` steps the dock aside
+     without ever moving the hit target out from under the pointer. */
   shy?: boolean;
+  dodge?: boolean;
 }>) {
   const nodeRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef(0);
@@ -176,7 +179,7 @@ export function MascotDock({ model, log, onPat, onTease, onHello, shy }: Readonl
   }, [onHello]);
 
   return (
-    <div className={styles.dock} data-kx-mascot data-shy={shy ? 'true' : undefined} data-pose={model.pose} data-reaction={model.reaction ?? undefined} ref={nodeRef}>
+    <div className={styles.dock} data-kx-mascot data-shy={shy ? 'true' : undefined} data-dodge={dodge ? 'true' : undefined} data-pose={model.pose} data-reaction={model.reaction ?? undefined} ref={nodeRef}>
       <div className={styles.dockRow}>
         {model.suggestion ? <Bubble c={model.suggestion} /> : null}
         <Bubble c={model.caption} />

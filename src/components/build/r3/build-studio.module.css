@@ -237,7 +237,17 @@
 @media (max-width: 600px) {
   .studio { grid-template-rows: minmax(110px, .55fr) minmax(0, 1.5fr) clamp(130px, 17vh, 165px); gap: 16px; }
   .previewPane { padding: 8px; gap: 6px; }
-  .previewHead .url, .previewHead .headSelect:first-of-type { display: none; }
+  /* Phone preview header: the old rule hid the route selector at <=600px, which
+     left a phone visitor unable to switch routes at all. Read the header as two
+     compact rows instead: title + live + actions on row 1, both real selects
+     (route, device) sharing row 2. */
+  .previewHead { flex-wrap: wrap; row-gap: 6px; }
+  .previewHead .url { display: none; }
+  .previewHead strong { order: 1; }
+  .previewHead .live { order: 2; }
+  .previewHead .headButton { order: 3; padding: 4px 7px; }
+  .previewHead .headSelect { order: 4; flex: 1 1 120px; min-width: 0; max-width: none; }
+
   .previewSurface :global(.dev-preview-modes button) { font-size: 12px; padding: 2px 4px; }
   .previewSurface :global(.bo-preview__stage) { min-height: 90px; }
   /* The 412px preview row is ~130px tall. The empty-runtime state keeps its
