@@ -176,8 +176,6 @@
   min-width: 0;
   padding-block: 6px;
   padding-inline: 10px;
-  font-size: 12px;
-  line-height: 1.45;
   border: 1px solid var(--knoux-7);
   border-radius: 14px;
   background: var(--knoux-4);
