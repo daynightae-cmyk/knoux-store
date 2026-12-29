@@ -5,6 +5,8 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { observeReveal } from '@/lib/motion';
 import { mayPrefetch } from '@/data/prefetch';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 
 /**
  * Section reveal.
@@ -155,15 +157,17 @@ export function DivisionBridge({
   href: string;
   action: string;
 }) {
+  const language = useSiteLanguage();
+  const t = (text: string) => translatedSiteCopy(text, language);
   return (
     <aside className="bridge" data-reveal>
       <div>
-        <span className="bridge__label">{label}</span>
-        <h2>{title}</h2>
-        <p>{body}</p>
+        <span className="bridge__label">{t(label)}</span>
+        <h2>{t(title)}</h2>
+        <p>{t(body)}</p>
       </div>
       <Link href={href} className="action" prefetch={mayPrefetch(href)}>
-        {action}
+        {t(action)}
         <span className="action-arrow" aria-hidden="true">
           ↗
         </span>
@@ -174,12 +178,14 @@ export function DivisionBridge({
 
 /** Next-entry navigation. Ends a page with somewhere to go, never a dead end. */
 export function NextLink({ label, name, href }: { label: string; name: string; href: string }) {
+  const language = useSiteLanguage();
+  const t = (text: string) => translatedSiteCopy(text, language);
   return (
     <div className="next-link" data-reveal>
       <div>
-        <span className="next-link__label">{label}</span>
+        <span className="next-link__label">{t(label)}</span>
         <Link href={href} className="next-link__name" prefetch={mayPrefetch(href)}>
-          {name}
+          {t(name)}
         </Link>
       </div>
       <span className="index-row__arrow" aria-hidden="true" style={{ fontSize: 28 }}>

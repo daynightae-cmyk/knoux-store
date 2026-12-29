@@ -55,8 +55,102 @@
   }
 }
 
+/* Shared-element transition: the rail keeps its identity across pages. */
+.threadContainer {
+  view-transition-name: kx-thread;
+}
+
+/* ── Floor plan (footer) — the same eight-node line, laid flat ─────────── */
+.floor {
+  margin-block: 6px clamp(26px, 4vw, 46px);
+}
+.floorHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 18px;
+  font: 10px/1.4 var(--mono);
+  letter-spacing: .2em;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+.floorRail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+.floorLine {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 5px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--violet-soft) 55%, transparent) 12%, color-mix(in srgb, var(--violet-soft) 55%, transparent) 88%, transparent);
+  pointer-events: none;
+}
+.floorNode {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-block-size: 48px;
+  padding-block: 0 6px;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color .6s cubic-bezier(.2,.8,.2,1);
+}
+.floorDot {
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 60%, transparent);
+  background: var(--bg-0);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg-0) 90%, transparent);
+  transition: background .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s cubic-bezier(.2,.8,.2,1), border-color .6s cubic-bezier(.2,.8,.2,1);
+}
+.floorIndex {
+  font: 10px/1.2 var(--mono);
+  letter-spacing: .14em;
+  color: var(--violet-soft);
+}
+.floorName {
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+.floorNode:hover,
+.floorNode:focus-visible,
+.floorNode[data-active] {
+  color: var(--text-1);
+}
+.floorNode:hover .floorDot,
+.floorNode:focus-visible .floorDot {
+  border-color: var(--violet-soft);
+  background: color-mix(in srgb, var(--violet-soft) 45%, var(--bg-0));
+}
+.floorNode[data-active] .floorDot {
+  background: var(--violet-soft);
+  border-color: var(--violet-soft);
+  box-shadow: 0 0 12px var(--violet-soft), 0 0 0 4px color-mix(in srgb, var(--bg-0) 90%, transparent);
+}
+.floorNode:focus-visible {
+  outline: 1px solid var(--text-1);
+  outline-offset: 4px;
+}
+.floor {
+  view-transition-name: kx-thread-floor;
+}
+@media (max-width: 760px) {
+  .floorRail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+  .floorLine {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .glow, .node {
+  .glow, .node, .floorNode, .floorDot {
     transition: none !important;
   }
 }
