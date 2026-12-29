@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+  x  1 [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay (21.0s)
+
+
+  1) [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#knoux-intro canvas').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#knoux-intro canvas').first() with timeout 15000ms
+      - waiting for locator('#knoux-intro canvas').first()
+        31 ├ù locator resolved to <canvas aria-hidden="true"></canvas>
+           - unexpected value "hidden"
+
+
+      113 |   // The mascot canvas is visible and sits above the real hero K.
+      114 |   const canvas = page.locator('#knoux-intro canvas').first();
+    > 115 |   await expect(canvas).toBeVisible();
+          |                        ^
+      116 |   const cv = await canvas.evaluate((el) => el.getBoundingClientRect().toJSON());
+      117 |   const key = await page
+      118 |     .locator('[data-knoux-key="hero"]')
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\splash-pace.spec.ts:115:24
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-12988\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: e2e\.artifacts-12988\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-12988\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-12988\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  1 failed
+    [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay 

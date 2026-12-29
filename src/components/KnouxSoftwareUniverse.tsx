@@ -40,7 +40,7 @@ export function KnouxSoftwareUniverse() {
   }, [router]);
 
   return (
-    <section className="ksu ksu--static" id="knoux-software-universe" data-ksu data-task03-universe ref={rootRef}>
+    <section className="ksu ksu--static" id="knoux-software-universe" data-ksu data-task03-universe ref={rootRef} dir="ltr" lang="en">
       <div className="ksu-stage" tabIndex={0} aria-label="Interactive KNOuX software universe">
         <canvas className="ksu-canvas" aria-hidden="true" />
         <div className="ksu-progress" aria-hidden="true" />
@@ -81,8 +81,8 @@ export function KnouxSoftwareUniverse() {
       <div className="ksu-content">
         <section className="ksu-sec ksu-s1">
           <div className="ksu-eyebrow">KNOuX / SOFTWARE UNIVERSE</div>
-          <h2 className="ksu-h-title" data-ksu-split>Built as one.<br />Shipped as ten.</h2>
-          <p className="ksu-h-sub">Explore the KNOuX constellation. Each identity opens a dedicated product record.</p>
+          <h2 className="ksu-h-title" data-ksu-split dir="ltr" lang="en">Built as one.<br />Shipped as ten.</h2>
+          <p className="ksu-h-sub" dir="auto">Explore the KNOuX constellation. Each identity opens a dedicated product record.</p>
           <button className="ksu-cta" type="button" data-ksu-jump="1"><span>Enter universe</span><span aria-hidden="true">↘</span></button>
           <div className="ksu-scroll" aria-hidden="true"><span>Scroll</span><span className="ksu-s-line" /></div>
         </section>

@@ -1,0 +1,24 @@
+goto contact 2450 ms
+pw jpeg contact 10210 ms
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded
+
+    at K:\Knoux Projects\KNOuX Store\Base\reverify\splash\_probe-shot2.mjs:11:40
+    at t (K:\Knoux Projects\KNOuX Store\Base\reverify\splash\_probe-shot2.mjs:4:72)
+    at K:\Knoux Projects\KNOuX Store\Base\reverify\splash\_probe-shot2.mjs:11:9 {
+  log: [
+    '  - taking page screenshot',
+    '  - waiting for fonts to load...',
+    '  - fonts loaded'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0

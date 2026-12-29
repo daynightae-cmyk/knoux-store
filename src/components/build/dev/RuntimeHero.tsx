@@ -2,7 +2,7 @@
 
 /** Compact, shared identity for the real Terminal and PowerShell runtime. */
 import Link from 'next/link';
-import { KnouxLivingSignature } from './KnouxLivingSignature';
+import { LivingSigil } from './LivingSigil';
 import s from './runtime-hero.module.css';
 
 const DOORS = [
@@ -19,12 +19,12 @@ export function RuntimeHero({ active, bridgeLine, sessionLive, compact = true }:
   compact?: boolean;
 }) {
   const surface = active === 'powershell' ? 'PowerShell' : active === 'terminal' ? 'Terminal' : 'Engineering';
-  const signatureState = bridgeLine.tone === 'warn' ? 'held' : bridgeLine.tone === 'comment' ? 'forming' : 'living';
+  const signatureState = bridgeLine.tone === 'warn' ? 'error' : bridgeLine.tone === 'comment' ? 'initializing' : sessionLive ? 'processing' : 'success';
 
   return (
     <header className={s.scene} data-compact={compact ? '' : undefined} data-surface={active}>
       <div className={s.identity}>
-        <KnouxLivingSignature variant="inline" state={signatureState} />
+        <LivingSigil context="indicator" state={signatureState} label={`${surface}: ${sessionLive ? 'session active' : bridgeLine.text}`} />
         <div>
           <p className={s.brand}>KNOUX <span>RUNTIME</span></p>
           <span className={s.signal} data-tone={bridgeLine.tone}>

@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import styles from '../free-ai-universe.module.css';
-import { Breadcrumb, ChipRow, OfferChip, OrbitMark, SearchInput, StatTile, VerificationChip } from './shared';
+import { ProviderGlyph } from '../ProviderGlyph';
+import { Breadcrumb, ChipRow, OfferChip, SearchInput, StatTile, VerificationChip } from './shared';
 import { OFFER_CLASS_META, strongestConfidence, weakestVerification } from '@/lib/free-ai-universe/classify';
 import type { CatalogProvider, FreeOfferClass, UniverseSnapshot } from '@/lib/free-ai-universe/types';
 
@@ -49,21 +50,21 @@ function ProviderCard({ provider, selected, onSelect }: Readonly<{ provider: Cat
   const apiState = aggregateTriState(provider.offers, 'apiIncluded');
   const apiLabel = apiState === 'Yes' ? 'API available' : apiState === 'No' ? 'No API' : 'API not stated';
   const connectionLabel = provider.registeredAdapter ? 'Registered adapter' : 'Not in the canonical registry';
+  const confidence = strongestConfidence(provider.offers);
   return <article className={selected ? styles.providerCardSelected : styles.providerCard}>
     <div className={styles.providerCardTop}>
-      <OrbitMark size={40} />
-      <div><h3>{provider.name}</h3><p>{humanise(provider.providerType)} · {provider.hosting.toLowerCase()}</p></div>
+      <ProviderGlyph id={provider.id} name={provider.name} size={40} />
+      <div className={styles.cardIdentity}><h3 title={provider.name}>{provider.name}</h3><p>{humanise(provider.providerType)}</p></div>
+      <span className={styles.cardCount} title={offerCount}>{provider.offers.length}</span>
     </div>
-    <p className={styles.cardTagline}>{provider.tagline}</p>
-    {primary ? <OfferChip classification={primary.classification} /> : null}
-    <ul className={styles.miniFacts}>
-      <li>{offerCount}</li>
-      <li>{apiLabel}</li>
-      <li>{connectionLabel}</li>
-      <li>Confidence {strongestConfidence(provider.offers).toLowerCase()}</li>
-    </ul>
+    <div className={styles.chipRow}>
+      {primary ? <OfferChip classification={primary.classification} /> : null}
+      {primary?.evidence.length ? <span title={`${confidence} confidence`}><VerificationChip status={weakestVerification(primary.evidence.map((record) => record.status))} /></span> : null}
+    </div>
+    <p className={styles.cardTagline} title={provider.tagline}>{provider.tagline}</p>
     <div className={styles.providerCardFoot}>
-      {primary?.evidence.length ? <VerificationChip status={weakestVerification(primary.evidence.map((record) => record.status))} /> : null}
+      <span className={styles.factPill} data-tone={apiState === 'Yes' ? 'ok' : apiState === 'No' ? 'dim' : 'warn'} title={apiLabel}>API</span>
+      <span className={styles.factPill} data-tone={provider.registeredAdapter ? 'ok' : 'dim'} title={connectionLabel}>{provider.registeredAdapter ? 'ADAPTER' : 'NO ADAPTER'}</span>
       <button type="button" className={styles.cardAction} aria-pressed={selected} onClick={() => onSelect(provider.id)}>{selected ? 'Selected' : 'Details'} →</button>
     </div>
   </article>;
@@ -123,7 +124,7 @@ function OverviewPanel({ provider }: Readonly<{ provider: CatalogProvider }>) {
 function SelectedProvider({ provider, detailTab, setDetailTab }: Readonly<{ provider: CatalogProvider; detailTab: DetailTab; setDetailTab: (value: DetailTab) => void }>) {
   return <>
     <div className={styles.detailHero}>
-      <OrbitMark size={54} />
+      <ProviderGlyph id={provider.id} name={provider.name} size={54} />
       <div><h2>{provider.name}</h2><p>{humanise(provider.providerType)}</p></div>
     </div>
     <ChipRow>{provider.offers.map((offer) => <OfferChip key={offer.id} classification={offer.classification} />)}</ChipRow>

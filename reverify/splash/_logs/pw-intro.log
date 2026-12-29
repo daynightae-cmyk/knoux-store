@@ -1,0 +1,96 @@
+
+Running 9 tests using 1 worker
+
+  ok 1 [intro] ΓÇ║ e2e\splash-pace.spec.ts:62:1 ΓÇ║ first visit: the film starts by itself, no gate, no skip control, Esc does not end it (36.1s)
+  x  2 [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay (21.8s)
+  ok 3 [intro] ΓÇ║ e2e\splash-pace.spec.ts:150:3 ΓÇ║ fallbacks ΓÇ║ bundle blocked: the site opens normally and warns `[KNOuX] intro disabled` (3.6s)
+  ok 4 [intro] ΓÇ║ e2e\splash-pace.spec.ts:175:3 ΓÇ║ fallbacks ΓÇ║ WebGL unavailable: the site opens normally through the fallback path (2.2s)
+  ok 5 [intro] ΓÇ║ e2e\splash-pace.spec.ts:203:3 ΓÇ║ reduced motion ΓÇ║ still tableau with a "╪»╪«┘ê┘ä" button; no film, no skip; Enter reaches Home without writing knoux_seen (6.1s)
+  ok 6 [intro] ΓÇ║ e2e\splash-pace.spec.ts:231:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on / (1.6s)
+  ok 7 [intro] ΓÇ║ e2e\splash-pace.spec.ts:231:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on /build (2.3s)
+  ok 8 [intro] ΓÇ║ e2e\splash-pace.spec.ts:231:5 ΓÇ║ integration ΓÇ║ ?splash=off is a silent bypass on /build/providers (3.1s)
+  x  9 [intro] ΓÇ║ e2e\splash-pace.spec.ts:245:3 ΓÇ║ integration ΓÇ║ world/storm canvases are display:none once the intro reaches Home (20.5s)
+
+
+  1) [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#knoux-intro canvas').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#knoux-intro canvas').first() with timeout 15000ms
+      - waiting for locator('#knoux-intro canvas').first()
+        30 ├ù locator resolved to <canvas aria-hidden="true"></canvas>
+           - unexpected value "hidden"
+
+
+      113 |   // The mascot canvas is visible and sits above the real hero K.
+      114 |   const canvas = page.locator('#knoux-intro canvas').first();
+    > 115 |   await expect(canvas).toBeVisible();
+          |                        ^
+      116 |   const cv = await canvas.evaluate((el) => el.getBoundingClientRect().toJSON());
+      117 |   const key = await page
+      118 |     .locator('[data-knoux-key="hero"]')
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\splash-pace.spec.ts:115:24
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-13676\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: e2e\.artifacts-13676\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-13676\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-13676\splash-pace-returning-visi-9409d-lay-twice-Esc-ends-a-replay-intro\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  2) [intro] ΓÇ║ e2e\splash-pace.spec.ts:245:3 ΓÇ║ integration ΓÇ║ world/storm canvases are display:none once the intro reaches Home 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('#knoux-intro canvas').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('#knoux-intro canvas').first() with timeout 15000ms
+      - waiting for locator('#knoux-intro canvas').first()
+        30 ├ù locator resolved to <canvas aria-hidden="true"></canvas>
+           - unexpected value "hidden"
+
+
+      263 |     // The mascot canvas itself is visible with pointer-events none.
+      264 |     const mascot = page.locator('#knoux-intro canvas').first();
+    > 265 |     await expect(mascot).toBeVisible();
+          |                          ^
+      266 |     expect(await mascot.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+      267 |   });
+      268 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\splash-pace.spec.ts:265:26
+
+    attachment #1: screenshot (image/png) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-18804\splash-pace-integration-wo-97c99-once-the-intro-reaches-Home-intro\test-failed-1.png
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error Context: e2e\.artifacts-18804\splash-pace-integration-wo-97c99-once-the-intro-reaches-Home-intro\error-context.md
+
+    attachment #3: trace (application/zip) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    e2e\.artifacts-18804\splash-pace-integration-wo-97c99-once-the-intro-reaches-Home-intro\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-18804\splash-pace-integration-wo-97c99-once-the-intro-reaches-Home-intro\trace.zip
+
+    ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+  2 failed
+    [intro] ΓÇ║ e2e\splash-pace.spec.ts:95:1 ΓÇ║ returning visitor: lands in Home at once, replay twice, Esc ends a replay 
+    [intro] ΓÇ║ e2e\splash-pace.spec.ts:245:3 ΓÇ║ integration ΓÇ║ world/storm canvases are display:none once the intro reaches Home 
+  7 passed (1.7m)

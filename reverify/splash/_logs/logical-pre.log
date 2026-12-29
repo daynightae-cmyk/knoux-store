@@ -1,0 +1,2 @@
+Logical CSS audit: PASS (105 stylesheets).
+Documented physical-coordinate exceptions: {"centred-coordinate":113,"runtime-coordinate":5,"named-physical-side":10,"explicit-bidi-override":8,"keyframe-coordinate":7,"safe-area":7}

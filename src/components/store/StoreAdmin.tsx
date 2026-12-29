@@ -70,8 +70,13 @@ function uuid(): string {
   return `id-${Date.now().toString(36)}-${uuidSuffix.toString(36)}`;
 }
 
-export function StoreAdmin() {
-  const [state, setState] = useState<'loading' | 'ready' | 'forbidden' | 'error'>('loading');
+export function StoreAdmin({ allowed = true }: Readonly<{ allowed?: boolean }> = {}) {
+  /* The page proves the operator session on the server (`readBuildSession` ->
+     operator id in KNOUX_BUILD_OPERATOR_IDS). When that proof is absent the
+     component opens in the forbidden state and never fires the guarded
+     /api/commerce reads - the guard would answer 401 and the browser would
+     log it. Direct API calls still hit the real guard. */
+  const [state, setState] = useState<'loading' | 'ready' | 'forbidden' | 'error'>(allowed ? 'loading' : 'forbidden');
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [payment, setPayment] = useState<{ id: string; label: string } | null>(null);
@@ -111,6 +116,7 @@ export function StoreAdmin() {
   }, []);
 
   useEffect(() => {
+    if (!allowed) return;
     let alive = true;
     void Promise.resolve().then(() => {
       if (alive) void load();
@@ -118,7 +124,7 @@ export function StoreAdmin() {
     return () => {
       alive = false;
     };
-  }, [load]);
+  }, [load, allowed]);
 
   function edit(product: CatalogProduct) {
     setDraft({
@@ -228,9 +234,9 @@ export function StoreAdmin() {
     }
   }
 
-  if (state === 'loading') return <p className={styles.muted}>Loading the back office…</p>;
-  if (state === 'forbidden') return <p className={`${styles.notice} ${styles['notice--warn']}`}>The back office requires a signed-in operator listed in <code>KNOUX_BUILD_OPERATOR_IDS</code>. No store data is shown to anyone else.</p>;
-  if (state === 'error') return <p className={`${styles.notice} ${styles['notice--warn']}`}>The back office could not reach the store database.</p>;
+  if (state === 'loading') return <div className={styles.stack}><h1 className={styles.heading}>Store back office</h1><p className={styles.muted}>Loading the back office…</p></div>;
+  if (state === 'forbidden') return <div className={styles.stack}><h1 className={styles.heading}>Store back office</h1><p className={`${styles.notice} ${styles['notice--warn']}`}>The back office requires a signed-in operator listed in <code>KNOUX_BUILD_OPERATOR_IDS</code>. No store data is shown to anyone else.</p></div>;
+  if (state === 'error') return <div className={styles.stack}><h1 className={styles.heading}>Store back office</h1><p className={`${styles.notice} ${styles['notice--warn']}`}>The back office could not reach the store database.</p></div>;
 
   return (
     <div className={styles.stack}>

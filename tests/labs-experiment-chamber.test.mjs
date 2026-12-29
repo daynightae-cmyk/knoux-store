@@ -28,7 +28,7 @@ const softwareSrc = readFileSync(join(root, 'src/data/software.ts'), 'utf8');
 const fieldSrc = readFileSync(join(root, 'src/components/labs/LabMaterialField.tsx'), 'utf8');
 const chamberSrc = readFileSync(join(root, 'src/components/labs/ExperimentChamberV2.tsx'), 'utf8');
 const spatialSrc = [
-  readFileSync(join(root, 'src/components/spatial/ArchitecturalMap.tsx'), 'utf8'),
+  readFileSync(join(root, 'src/components/spatial/DivisionGalaxy.tsx'), 'utf8'),
   readFileSync(join(root, 'src/components/spatial/MissionPath.tsx'), 'utf8'),
   readFileSync(join(root, 'src/components/spatial/ProjectRail.tsx'), 'utf8'),
   readFileSync(join(root, 'src/components/spatial/SignalField.tsx'), 'utf8'),

@@ -58,8 +58,37 @@ const ALL_SCREENS = [
   ['hub', `${BASE}/build`],
   ['studio', `${BASE}/build#workspace`],
 ];
+
+/**
+ * The full Build destination set (src/lib/build/routes.ts). They are audited
+ * with --destinations so the same measured rules apply to every route, not a
+ * hand-picked pair. PASS for the two primary screens keeps its original
+ * definition; a destination run reports its own violations.
+ */
+const ALL_DESTINATIONS = [
+  ['d01-hub', `${BASE}/build`],
+  ['d02-engineering', `${BASE}/build/engineering`],
+  ['d03-pipeline', `${BASE}/build/pipeline`],
+  ['d04-apps', `${BASE}/build/apps`],
+  ['d05-services', `${BASE}/build/services`],
+  ['d06-deployments', `${BASE}/build/deployments`],
+  ['d07-docs', `${BASE}/build/docs`],
+  ['d08-terminal', `${BASE}/build/terminal`],
+  ['d09-powershell', `${BASE}/build/powershell`],
+  ['d10-providers', `${BASE}/build/providers`],
+  ['d11-free-ai-universe', `${BASE}/build/free-ai-universe`],
+  ['d12-models', `${BASE}/build/ai/models`],
+  ['d13-model-routing', `${BASE}/build/ai/router`],
+  ['d14-proof-lab', `${BASE}/build/proof-lab`],
+  ['d15-settings', `${BASE}/build/settings`],
+  ['d16-market', `${BASE}/build/market`],
+  ['d17-agents', `${BASE}/build/agents`],
+];
+const destinations = args.includes('--destinations');
 const screenFilter = new Set(arg('screens', '').split(',').filter(Boolean));
-const SCREENS = screenFilter.size ? ALL_SCREENS.filter(([n]) => screenFilter.has(n)) : ALL_SCREENS;
+const SCREENS = destinations
+  ? (screenFilter.size ? ALL_DESTINATIONS.filter(([n]) => screenFilter.has(n)) : ALL_DESTINATIONS)
+  : screenFilter.size ? ALL_SCREENS.filter(([n]) => screenFilter.has(n)) : ALL_SCREENS;
 
 const SETTLE_MS = Number(arg('settle', '2600'));
 
@@ -245,11 +274,15 @@ function auditPage() {
     if (surfaceWords.filter((w) => labels.includes(w)).length < 2) continue;
     tabSets.push({ host, key, labels });
   }
+  /* A layout wrapper (`div.r3-views-slot`) and the <nav> inside it both match
+     NAV_HOST and carry the same buttons; that is one tab set, not two. Keep
+     only the innermost host for each set so nesting cannot read as a duplicate. */
+  const owned = tabSets.filter((set) => !tabSets.some((other) => other !== set && set.host.contains(other.host)));
   const counts = new Map();
-  for (const set of tabSets) counts.set(set.key, (counts.get(set.key) ?? 0) + 1);
+  for (const set of owned) counts.set(set.key, (counts.get(set.key) ?? 0) + 1);
   for (const [key, count] of counts) {
     if (count > 1) {
-      const hosts = tabSets.filter((s) => s.key === key);
+      const hosts = owned.filter((s) => s.key === key);
       push('duplicate-nav', hosts.map((s) => describe(s.host)).join(' , '), rectOf(hosts[1].host), `${count} visible copies of [${key}]`);
     }
   }
@@ -292,6 +325,14 @@ try {
         page.setDefaultNavigationTimeout(60000);
         page.on('pageerror', (e) => errors.push(`${screen}:${vpName}: ${e.message.slice(0, 200)}`));
         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        /* Wait for the workspace surface and for the real fact read to finish
+           (the inline `.r3-main-loading` pill disappears when status leaves
+           `loading`), so the screenshot and the geometric audit inspect the
+           measured state rather than a placeholder. Routes without the hub
+           still settle normally; the wait is bounded so a blocked adapter can
+           never hang the audit. */
+        await page.waitForSelector('[data-region="project-hub"], #build-workspace, [data-primary-cta]', { state: 'attached', timeout: 20000 }).catch(() => {});
+        await page.waitForFunction(() => !document.querySelector('.r3-main-loading'), { timeout: 25000 }).catch(() => {});
         await page.waitForTimeout(SETTLE_MS);
         await page.waitForSelector('[data-primary-cta]', { state: 'visible', timeout: 12000 }).catch(() => {});
         await page.screenshot({ path: join(outDir, `${screen}-${vpName}.png`), fullPage: false, animations: 'disabled', timeout: 20000 });

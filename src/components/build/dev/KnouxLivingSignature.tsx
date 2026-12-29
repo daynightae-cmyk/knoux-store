@@ -255,7 +255,10 @@ export function KnouxLivingSignature({
       root.dataset.paints = String(++paints);
 
       if (state === 'gate' && gateway >= 1) endGate();
-      if (!staticFrame && gateway < 1) {
+      const animateFormation = state === 'forming' && formation < 1;
+      const animateGate = state === 'gate' && gateway < 1;
+      const animateLiving = state === 'living';
+      if (!staticFrame && (animateFormation || animateGate || animateLiving)) {
         root.dataset.loop = 'running';
         frame = requestAnimationFrame(draw);
       } else {

@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { EngineeringContext } from '@/lib/build/engineering-context';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { useBuildSession } from '../workspace/BuildSession';
 import { DevEmpty, DevPanel } from './DevUI';
-import { BuildStage } from './BuildStage';
-import { KnouxLivingSignature } from './KnouxLivingSignature';
 import { EngineeringWorkspace } from './EngineeringWorkspace';
 import styles from './operational-v3.module.css';
 
@@ -16,6 +15,8 @@ export type EngineeringArea = (typeof AREAS)[number];
 export function EngineeringConsole({ area }: { area: string }) {
   const active: EngineeringArea = AREAS.includes(area as EngineeringArea) ? area as EngineeringArea : 'console';
   const { state } = useBuildWorkspace();
+  const session = useBuildSession();
+  const canReadContext = session.authenticated || session.canRead;
   const [inspectedAgent, setInspectedAgent] = useState<(typeof AGENT_PROFILES)[number]>('Architect');
   const planningAgent = inspectedAgent === 'Architect';
   const [context, setContext] = useState<EngineeringContext | null>(null);
@@ -23,6 +24,7 @@ export function EngineeringConsole({ area }: { area: string }) {
   const [busy, setBusy] = useState(true);
   const [request, retry] = useState(0);
   useEffect(() => {
+    if (!canReadContext) return;
     const controller = new AbortController();
     const timeout = AbortSignal.timeout(15_000);
     const signal = AbortSignal.any([controller.signal, timeout]);
@@ -44,28 +46,18 @@ export function EngineeringConsole({ area }: { area: string }) {
 
     void measureHost();
     return () => controller.abort();
-  }, [request]);
+  }, [request, canReadContext]);
   const host = context?.host;
+  const shownError = error ?? (canReadContext ? null : 'AUTH_REQUIRED · Sign in to inspect the active host.');
+  const shownBusy = canReadContext ? busy : false;
+  /* The shared R3 header is the only page header: the old BuildStage banner
+     above the workspace stacked a second identity band on the same page. */
   return <div className="dev-route dev-engineering-console">
-    <BuildStage
-      variant="engineering"
-      className="dev-engineering-banner"
-      kicker="KNOUX / BUILD / ENGINEERING WORKSPACE"
-      title="Engineering Workspace"
-      lede="Build, test and deploy your AI-powered applications with KNOUX Store."
-      stamp={context ? `Last checked ${context.measuredAt}` : busy ? 'MEASURING HOST' : 'HOST UNMEASURED'}
-      decor={
-        <>
-          <KnouxLivingSignature variant="boot" state="held" className="dev-engineering-banner__signature" />
-          <p className="dev-engineering-banner__brand"><i aria-hidden="true" />KNOuX <span>STORE</span></p>
-        </>
-      }
-    >
     <EngineeringWorkspace
       area={active}
       context={context}
-      busy={busy}
-      error={error}
+      busy={shownBusy}
+      error={shownError}
       onRefresh={() => { setBusy(true); setError(null); retry((current) => current + 1); }}
       tabs={
         <nav className="dev-engineering-tabs" aria-label="Engineering areas">{AREAS.map((item) => <Link key={item} aria-current={active === item ? 'page' : undefined} href={`/build/engineering?area=${item}`}>{item}</Link>)}</nav>
@@ -105,6 +97,5 @@ export function EngineeringConsole({ area }: { area: string }) {
     {active === 'permissions' ? <DevPanel title="Permission boundary"><dl className="dev-kv"><dt>Planning</dt><dd>Read-only proposal and provider generation</dd><dt>File / Git / shell / install / deployment</dt><dd>Trusted executor capability and explicit approval</dd><dt>Recovery deletion / reset / prune / force</dt><dd>No automatic actions; no destructive control exposed</dd><dt>Public deployment source</dt><dd>Never writable through a planning request</dd></dl>{state.permissions.decisions.map((decision) => <p key={decision.actionId}>{decision.at} · {decision.approved ? 'Approved' : 'Refused'} · {decision.reason}</p>)}</DevPanel> : null}
     {active === 'diagnostics' ? <DevPanel title="Measured diagnostics">{state.diagnostics.length ? state.diagnostics.map((item) => <p key={item.id}>{item.message}</p>) : <DevEmpty title="NOT RUN" body="No lint, typecheck or test diagnostics have been collected in this session." />}<Link href="/build/pipeline">Run available verification ↗</Link></DevPanel> : null}
     </EngineeringWorkspace>
-    </BuildStage>
   </div>;
 }

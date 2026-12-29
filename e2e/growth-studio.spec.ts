@@ -50,9 +50,9 @@ test('draft edits, placements and client selection stay synchronized across rout
   await theatre.getByRole('textbox', { name: 'Headline', exact: true }).fill('رسالة واضحة لعميلك');
   await expect(theatre.getByRole('article')).toHaveAttribute('dir', 'rtl');
   await page.screenshot({ path: testInfo.outputPath('creative-ar-search.png'), fullPage: true });
-  const mobile = await page.getByRole('button', { name: /Workspace navigation for/ }).isVisible();
+  const mobile = await page.getByRole('button', { name: /Workspace navigation/ }).isVisible();
   async function navigate(label: string) {
-    const toggle = page.getByRole('button', { name: /Workspace navigation for/ });
+    const toggle = page.getByRole('button', { name: /Workspace navigation/ });
     const drawer = await toggle.isVisible();
     if (drawer) await toggle.click();
     await page.getByRole('navigation', { name: drawer ? 'Mobile Command Center sections' : 'Command Center sections', exact: true }).getByRole('link', { name: label }).click();
@@ -99,7 +99,7 @@ test('draft edits, placements and client selection stay synchronized across rout
   await navigate('Creative Studio');
   await expect(page).toHaveURL(/\/command\/creative$/);
   await expect(theatre.getByRole('textbox', { name: 'Headline', exact: true })).toHaveValue('');
-  if (mobile) await page.getByRole('button', { name: /Workspace navigation for/ }).click();
+  if (mobile) await page.getByRole('button', { name: /Workspace navigation/ }).click();
   const nav = page.getByRole('navigation', { name: mobile ? 'Mobile Command Center sections' : 'Command Center sections', exact: true });
   await nav.getByRole('button', { name: 'North Bay Clinic' }).click();
   if (mobile) await page.getByRole('button', { name: 'Close navigation ×' }).click();
@@ -110,7 +110,7 @@ test('draft edits, placements and client selection stay synchronized across rout
 test('mobile drawer traps focus, dismisses with Escape and restores the trigger', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/command/creative');
-  const trigger = page.getByRole('button', { name: /Workspace navigation for/ });
+  const trigger = page.getByRole('button', { name: /Workspace navigation/ });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Workspace navigation', exact: true });
   await expect(dialog).toBeVisible();

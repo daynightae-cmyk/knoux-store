@@ -27,8 +27,6 @@ const Workspace = dynamic(
   { ssr: false, loading: () => null },
 );
 
-let hasEverMounted = false;
-
 export function BuildEntry({ registryCount, templates, introduction = false }: { registryCount?: number; templates?: readonly DashboardTemplate[]; introduction?: boolean }) {
   const { dispatch } = useBuildWorkspace();
   const [previewMode, setPreviewMode] = useState(false);
@@ -36,16 +34,15 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
 
   useEffect(() => {
     const sync = () => {
-      const atWorkspace = window.location.hash === '#workspace';
-      setPreviewMode(atWorkspace);
-      // Only set the surface on the very first mount; R3Shell's key={view}
-      // warp transition remounts BuildEntry on every surface change, and sync
-      // must not override the surface that setView() just dispatched.
-      if (!hasEverMounted) {
-        dispatch({ type: 'surface/active', surface: atWorkspace ? 'preview' : 'genesis' });
-        hasEverMounted = true;
-      }
-      if (atWorkspace) focusWorkspace.current = true;
+      const hash = window.location.hash;
+      /* Each R3 build surface owns a real hash so a remount, a reload or a
+         Back/Forward restores the same surface: #workspace → Studio preview,
+         #code → Code workspace, #registry → product registry, empty → the
+         composer / Project Hub. */
+      const surface = hash === '#workspace' ? 'preview' : hash === '#code' ? 'code' : hash === '#registry' ? 'data' : 'genesis';
+      setPreviewMode(surface !== 'genesis');
+      dispatch({ type: 'surface/active', surface });
+      if (hash === '#workspace') focusWorkspace.current = true;
     };
     sync();
     window.addEventListener('hashchange', sync);
@@ -81,7 +78,7 @@ export function BuildEntry({ registryCount, templates, introduction = false }: {
   }, [showWorkspace]);
 
   const enterWorkspace = useCallback(() => {
-    cueAtmosphere('wake', true);
+    cueAtmosphere('wake');
     const destination = new URL(window.location.href);
     // `?gate=1` is a one-shot replay switch. Carrying it into the workspace
     // can reopen the gate if the route segment remounts after the hash change.

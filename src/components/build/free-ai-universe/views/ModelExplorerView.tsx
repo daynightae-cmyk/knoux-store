@@ -1,7 +1,8 @@
 'use client';
 
 import styles from '../free-ai-universe.module.css';
-import { Breadcrumb, ChipRow, OfferChip, OrbitMark, SearchInput, StatTile } from './shared';
+import { ProviderGlyph } from '../ProviderGlyph';
+import { Breadcrumb, OfferChip, OrbitMark, SearchInput, StatTile } from './shared';
 import type { FreeOfferClass } from '@/lib/free-ai-universe/types';
 
 type ModelEntry = {
@@ -80,19 +81,16 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
           const key = `${model.providerId}:${model.modelId}`;
           const selected = key === selectedModel;
           return <article key={key} className={selected ? styles.modelCardSelected : styles.modelCard}>
-            <div className={styles.modelCardHead}><OrbitMark size={36} /><div><h3>{model.displayName}</h3><p>{model.providerId} · {model.modelId}</p></div></div>
-            <p className={styles.cardTagline}>{lifecycleLabel(model.lifecycle)} · discovery {model.rowSource}</p>
-            <ChipRow>
-              {/* The card states this MODEL's registry flag. The provider's plan
-                  is shown separately; it is not evidence that every model on the
-                  provider is free (WP-C11). */}
-              <span className={styles.detailNote}>Model eligibility: {freeFlagLabel(model.catalog?.free)}</span>
-              {freeClass ? <span className={styles.detailNote}>Provider plan: <OfferChip classification={freeClass} /></span> : null}
-            </ChipRow>
-            <dl className={styles.factList}>
-              <dt>Context</dt><dd>{model.contextWindow == null ? 'Unknown' : model.contextWindow.toLocaleString()}</dd>
-              <dt>Model free flag</dt><dd>{freeFlagLabel(model.catalog?.free)}</dd>
-            </dl>
+            <div className={styles.modelCardHead}><ProviderGlyph id={model.providerId} name={model.providerId} size={36} /><div className={styles.cardIdentity}><h3 title={model.displayName}>{model.displayName}</h3><p title={`${model.providerId} · ${model.modelId}`}>{model.providerId} · {model.modelId}</p></div></div>
+            <div className={styles.chipRow}>
+              {/* The pills state this MODEL's registry flag, its lifecycle and
+                  its context. The provider's plan is a separate chip; it is
+                  not evidence that every model on the provider is free. */}
+              <span className={styles.factPill} title={`Lifecycle ${lifecycleLabel(model.lifecycle)} · discovery ${model.rowSource}`}>{lifecycleLabel(model.lifecycle)}</span>
+              <span className={styles.factPill} data-tone={model.catalog?.free ? 'ok' : model.catalog?.free === false ? 'dim' : 'warn'} title="This model's registry free flag">{freeFlagLabel(model.catalog?.free)}</span>
+              <span className={styles.factPill} title="Context window">{model.contextWindow == null ? 'CTX ?' : `CTX ${model.contextWindow.toLocaleString()}`}</span>
+              {freeClass ? <span title="The provider's confirmed free plan"><OfferChip classification={freeClass} /></span> : null}
+            </div>
             {model.rowError ? <p className={styles.detailNote}>{model.rowError}</p> : null}
             {/* The card used to be a clickable <article>, which is a div with a
                 mouse handler: invisible to the keyboard and announced as nothing.
@@ -111,7 +109,7 @@ export function ModelExplorerView({ models, total, freeByProvider, query, setQue
           {['Chat', 'Playground', 'Code', 'Studio'].map((label, index) => <button key={label} type="button" role="tab" aria-selected={index === 0} tabIndex={index === 0 ? 0 : -1}>{label}</button>)}
         </div>
         <div className={styles.chatBody}>
-          <OrbitMark size={64} />
+          <OrbitMark size={48} />
           <h2>KNOUX Runtime</h2>
           <p>The managed runtime identity is not verified in this deployment. Run-now stays disabled until a real connected provider supplies a measured model.</p>
           <ul className={styles.chatHints}><li>Select a model</li><li>Connect a provider</li><li>Send a prompt</li></ul>

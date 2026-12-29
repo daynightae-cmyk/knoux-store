@@ -28,7 +28,7 @@
   padding: 8px 4px;
   max-width: 86px;
   font: inherit;
-  font-size: 9.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   cursor: pointer;
@@ -72,7 +72,7 @@
     /* The uppercase label plus .12em tracking overflows a 68px select and the
        native control clips it. Tighten only at the width where the cap bites. */
     padding-inline: 2px;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: .04em;
   }
 }

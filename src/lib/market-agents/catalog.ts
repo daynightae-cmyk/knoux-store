@@ -1,8 +1,9 @@
 import { assetManifest as manifestJson } from './assets.generated';
-import { agentRecords, seedManifest, templateRecords, workflowRecords } from './registry.generated';
+import { agentRecords, seedManifest, skillRecords, templateRecords, workflowRecords } from './registry.generated';
 import {
   agentRecordSchema,
   seedManifestSchema,
+  skillRecordSchema,
   templateRecordSchema,
   workflowRecordSchema,
   type AgentRecord,
@@ -10,6 +11,8 @@ import {
   type MarketAsset,
   type MarketCategory,
   type SeedManifest,
+  type SkillRecord,
+  type SkillView,
   type TemplateView,
   type WorkflowView,
 } from './types';
@@ -39,11 +42,13 @@ function parseAll<T>(schema: { safeParse: (value: unknown) => { success: boolean
 const parsedTemplates = parseAll(templateRecordSchema, templateRecords);
 const parsedAgents = parseAll(agentRecordSchema, agentRecords);
 const parsedWorkflows = parseAll(workflowRecordSchema, workflowRecords);
+const parsedSkills = parseAll(skillRecordSchema, skillRecords);
 
 export const registryIntegrity = {
   templates: { parsed: parsedTemplates.ok.length, total: templateRecords.length, rejected: parsedTemplates.rejected },
   agents: { parsed: parsedAgents.ok.length, total: agentRecords.length, rejected: parsedAgents.rejected },
   workflows: { parsed: parsedWorkflows.ok.length, total: workflowRecords.length, rejected: parsedWorkflows.rejected },
+  skills: { parsed: parsedSkills.ok.length, total: skillRecords.length, rejected: parsedSkills.rejected },
 };
 
 const packageById = new Map(seed.templatePackages.map((entry) => [entry.id, entry]));
@@ -67,17 +72,34 @@ const agents: AgentRecord[] = parsedAgents.ok.map((record) => ({ ...record }));
 
 const agentSlugById = new Map(agents.map((agent) => [agent.id, agent.slug]));
 
+const agentNameBySlug = new Map(agents.map((agent) => [agent.slug, agent.displayName]));
+
 const workflows: WorkflowView[] = parsedWorkflows.ok.map((record) => ({
   ...record,
   nodeCount: record.graph.nodes.length,
   agentSlugs: record.graph.nodes.map((node) => agentSlugById.get(node.agentId) ?? node.agentId),
 }));
 
+/**
+ * Skill views resolve their companion agents against the live registry, so a
+ * skill card shows only agents that actually exist - never an invented team.
+ */
+const skills: SkillView[] = parsedSkills.ok.map((raw) => {
+  const record = raw as SkillRecord;
+  return {
+    ...record,
+    agents: record.agentSlugs
+      .map((slug) => ({ slug, name: agentNameBySlug.get(slug) ?? '' }))
+      .filter((entry) => entry.name !== ''),
+  };
+});
+
 export const catalog = {
   categories,
   templates,
   agents,
   workflows,
+  skills,
   licenses: seed.licenses,
   notes: seed.notes,
   schemaVersion: seed.schemaVersion,

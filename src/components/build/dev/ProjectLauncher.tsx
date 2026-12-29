@@ -5,13 +5,15 @@ import type { BridgeStatus } from '@/lib/build/bridge-config';
 import type { GitHubRepository } from '@/lib/build/integration-types';
 import type { ProjectSnapshot } from '@/lib/build/types';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { useBuildSession } from '../workspace/BuildSession';
 import { WorkspaceDialog } from './WorkspaceDialog';
 
 export function ProjectLauncher({ onClose }: { onClose: () => void }) {
   const { state, dispatch } = useBuildWorkspace();
+  const session = useBuildSession();
   const [mode, setMode] = useState<'local' | 'github' | 'connect'>('local');
-  const [bridge, setBridge] = useState<BridgeStatus | null>(null);
-  const [bridgeError, setBridgeError] = useState('Reading trusted bridge status…');
+  const [bridgeState, setBridge] = useState<BridgeStatus | null>(null);
+  const [bridgeErrorState, setBridgeError] = useState('Reading trusted bridge status…');
   const [root, setRoot] = useState('.');
   const [repository, setRepository] = useState('');
   const [destination, setDestination] = useState('');
@@ -23,7 +25,22 @@ export function ProjectLauncher({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false);
   const [approved, setApproved] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  useEffect(() => { let cancelled = false; void fetch('/api/build/bridge/status', { cache: 'no-store' }).then(async (response) => { const result = await response.json(); if (!cancelled) { if (response.ok) setBridge(result); else setBridgeError(result.message ?? 'Bridge status unavailable.'); } }).catch(() => { if (!cancelled) setBridgeError('Bridge status could not be read.'); }); return () => { cancelled = true; }; }, []);
+  useEffect(() => {
+    /* Anonymous visitors have no bridge session: the route would answer 401,
+       so the signed-out status is derived instead of requested. */
+    if (!session.authenticated) return;
+    let cancelled = false;
+    void fetch('/api/build/bridge/status', { cache: 'no-store' }).then(async (response) => {
+      const result = await response.json();
+      if (!cancelled) {
+        if (response.ok) setBridge(result);
+        else setBridgeError(result.message ?? 'Bridge status unavailable.');
+      }
+    }).catch(() => { if (!cancelled) setBridgeError('Bridge status could not be read.'); });
+    return () => { cancelled = true; };
+  }, [session.authenticated]);
+  const bridge = session.authenticated ? bridgeState : null;
+  const bridgeError = session.authenticated ? bridgeErrorState : 'تسجيل الدخول مطلوب لقراءة حالة الجسر.';
   const local = !!bridge?.handshake && bridge.reachable && !!bridge.capabilities?.filesystem;
   const blocker = bridge?.blocker ?? bridgeError;
   async function action(kind: 'inspect' | 'resolve' | 'list' | 'import') {

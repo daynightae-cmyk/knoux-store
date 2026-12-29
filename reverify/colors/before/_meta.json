@@ -1,0 +1,114 @@
+{
+  "tag": "before",
+  "routes": [
+    {
+      "n": "home",
+      "r": "/?splash=off"
+    },
+    {
+      "n": "build-studio",
+      "r": "/build"
+    },
+    {
+      "n": "build-providers",
+      "r": "/build/providers"
+    },
+    {
+      "n": "build-free-ai",
+      "r": "/build/free-ai-universe"
+    },
+    {
+      "n": "wordpress",
+      "r": "/wordpress"
+    },
+    {
+      "n": "solutions",
+      "r": "/solutions"
+    }
+  ],
+  "viewport": "1672x941",
+  "gpu": true,
+  "takenAt": "2026-12-22T20:03:22.494Z",
+  "consoleIssues": [
+    {
+      "kind": "console",
+      "type": "warning",
+      "text": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/ai/models",
+      "text": "http://127.0.0.1:3342/api/build/ai/models net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/ai/providers",
+      "text": "http://127.0.0.1:3342/api/build/ai/providers net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/project",
+      "text": "http://127.0.0.1:3342/api/build/project net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/project",
+      "text": "http://127.0.0.1:3342/api/build/project net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/provider-os",
+      "text": "http://127.0.0.1:3342/api/build/provider-os net::ERR_ABORTED"
+    },
+    {
+      "kind": "console",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/project",
+      "text": "http://127.0.0.1:3342/api/build/project net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/project",
+      "text": "http://127.0.0.1:3342/api/build/project net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/git",
+      "text": "http://127.0.0.1:3342/api/build/git net::ERR_ABORTED"
+    },
+    {
+      "kind": "console",
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/project",
+      "text": "http://127.0.0.1:3342/api/build/project net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/project",
+      "text": "http://127.0.0.1:3342/api/build/project net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/git",
+      "text": "http://127.0.0.1:3342/api/build/git net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/ai/models",
+      "text": "http://127.0.0.1:3342/api/build/ai/models net::ERR_ABORTED"
+    },
+    {
+      "kind": "requestfailed",
+      "url": "http://127.0.0.1:3342/api/build/provider-os",
+      "text": "http://127.0.0.1:3342/api/build/provider-os net::ERR_ABORTED"
+    }
+  ]
+}

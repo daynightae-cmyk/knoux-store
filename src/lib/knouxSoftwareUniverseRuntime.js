@@ -25,13 +25,18 @@ function splitHero(root) {
   el.dataset.splitDone = 'true';
   const nodes = [...el.childNodes];
   el.textContent = '';
+  /* Word-level split: a per-character split lays the letters out in the
+     document direction, which reverses English words inside the RTL page
+     ("eno sa tliuB"). Each word keeps its own span so the rise animation
+     survives while word order is guaranteed by the enclosing block. */
   nodes.forEach((node) => {
     if (node.nodeName === 'BR') {
       el.appendChild(document.createElement('br'));
       return;
     }
-    [...(node.textContent || '')].forEach((char) => {
-      if (char === ' ') {
+    (node.textContent || '').split(/(\s+)/).forEach((chunk) => {
+      if (!chunk) return;
+      if (/^\s+$/.test(chunk)) {
         el.appendChild(document.createTextNode(' '));
         return;
       }
@@ -39,14 +44,14 @@ function splitHero(root) {
       wrap.className = 'ksu-cw';
       const inner = document.createElement('span');
       inner.className = 'ksu-char';
-      inner.textContent = char;
+      inner.textContent = chunk;
       wrap.appendChild(inner);
       el.appendChild(wrap);
     });
   });
   requestAnimationFrame(() => {
     root.querySelectorAll('.ksu-char').forEach((char, i) => {
-      char.style.transitionDelay = `${Math.min(i * 18, 420)}ms`;
+      char.style.transitionDelay = `${Math.min(i * 55, 420)}ms`;
       char.style.transform = 'translateY(0)';
     });
   });

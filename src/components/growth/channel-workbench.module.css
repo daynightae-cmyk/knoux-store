@@ -6,7 +6,7 @@
 .workbench[data-channel='meta-ads'] { --channel-light: var(--text-2); }
 .workbench[data-channel='social'] { --channel-light: var(--text-2); }
 .workbench[data-channel='content'] { --channel-light: var(--text-2); }
-.workbench[data-channel='seo'] { --channel-light: var(--cyan); }
+.workbench[data-channel='seo'] { --channel-light: var(--violet-soft); }
 .workbench h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 35px); }
 .layout { display: grid; grid-template-columns: minmax(175px,.8fr) minmax(0,2fr); gap: 14px; align-items: start; }
 .modules, .preview { min-width: 0; border: 1px solid var(--text-3); border-radius: 16px; background: var(--bg-2); padding: clamp(11px, 2vw, 23px); }

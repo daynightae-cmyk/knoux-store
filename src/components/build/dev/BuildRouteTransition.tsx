@@ -1,18 +1,26 @@
 'use client';
 
 /**
- * Build-local pending-navigation feedback.
+ * Build-local pending-navigation feedback — the Living Sigil Warp.
  *
- * Link/history events provide intent and `usePathname` confirms the committed
- * destination. Fast commits clear the pending timer before any veil exists;
- * only slow navigation reveals the compact Living K. The counter remains a
- * diagnostic of real Build-to-Build commits, not a claim that a loader painted.
+ * One emblem, one state machine. Link/history events provide intent and
+ * `usePathname` confirms the committed destination. While a navigation is
+ * genuinely pending:
+ *   - the compact Sigil charges at the top of the content region;
+ *   - a thin violet→amber trail sweeps once across the content in the reading
+ *     direction (right-to-left for Arabic, left-to-right for English);
+ *   - the outgoing content eases to 98% behind the trail and the incoming
+ *     content resolves from 102% → 100% (CSS `.r3-warp[data-warp='enter']`).
+ * There is no centred veil, no card, no spinner: the moment the destination
+ * is committed the warp ends. If real data is still loading after arrival the
+ * inline Living Sigil holds its Processing state instead of looping here.
+ * Fast commits clear the pending timer before any warp exists.
  */
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
-import { KnouxLivingSignature } from './KnouxLivingSignature';
+import { useEffect, useRef, useState } from 'react';
+import { LivingSigil } from './LivingSigil';
 
-const REVEAL_AFTER_MS = 220;
+const REVEAL_AFTER_MS = 140;
 const RECOVERY_MS = 8000;
 const ARRIVE_MS = 260;
 
@@ -31,12 +39,17 @@ function intendedAnchor(event: MouseEvent) {
   return destination;
 }
 
+function contentRegion() {
+  return document.querySelector<HTMLElement>('.r3-warp');
+}
+
 export function BuildRouteTransition({ label, code: _code }: Readonly<{ label?: string; code?: string }>) {
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
   const first = useRef(true);
   const count = useRef(0);
   const finishIntent = useRef<() => void>(() => {});
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     const element = overlay.current;
@@ -51,15 +64,19 @@ export function BuildRouteTransition({ label, code: _code }: Readonly<{ label?: 
       revealTimer = 0;
       recoveryTimer = 0;
       element.classList.remove('is-active');
+      contentRegion()?.classList.remove('is-warping');
+      setPending(false);
     };
     finishIntent.current = clear;
 
     const begin = (destination: URL) => {
-      if (motion.matches || !buildPath(destination.pathname)) return;
+      if (!buildPath(destination.pathname)) return;
       clear();
       element.dataset.destination = destination.pathname;
       revealTimer = window.setTimeout(() => {
-        if (!motion.matches) element.classList.add('is-active');
+        element.classList.add('is-active');
+        contentRegion()?.classList.add('is-warping');
+        setPending(true);
       }, REVEAL_AFTER_MS);
       // Failure recovery returns to the still-usable workspace automatically;
       // there is no decorative retry button and no input is ever blocked.
@@ -120,17 +137,15 @@ export function BuildRouteTransition({ label, code: _code }: Readonly<{ label?: 
   }, [pathname]);
 
   return (
-    <div className="dev-route-transition" ref={overlay} data-route-transition aria-hidden="true">
-      <div className="dev-route-transition__veil" />
-      <div className="dev-route-transition__core">
-        <span className="dev-route-transition__mark">
-          <KnouxLivingSignature variant="inline" state="forming" />
-        </span>
-        {/* VISUAL_R3 C5: the "SECTION N / KNOuX" box is removed permanently.
-            The signature mark and progress bar remain the only transition. */}
-        <span className="dev-route-transition__bar"><i /></span>
-        <span className="dev-route-transition__label">{label ? `BUILD · ${label}` : 'BUILD ENGINE'}</span>
-      </div>
+    <div className="sigil-warp" ref={overlay} data-route-transition aria-hidden="true">
+      <span className="sigil-warp__trail" />
+      <span className="sigil-warp__anchor">
+        <LivingSigil
+          context="section-transition"
+          state={pending ? 'awakening' : undefined}
+          label={label ? `Section transition: ${label}` : 'Build section transition'}
+        />
+      </span>
     </div>
   );
 }

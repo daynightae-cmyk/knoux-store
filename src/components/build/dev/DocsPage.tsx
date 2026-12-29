@@ -7,6 +7,7 @@ import { DevEmpty, DevPanel } from './DevUI';
 import { BuildStage } from './BuildStage';
 import { DocsMarkdown } from './DocsMarkdown';
 import { useBuildWorkspace } from '../workspace/KnouxBuildWorkspace';
+import { useBuildSession } from '../workspace/BuildSession';
 import styles from './operational-v3.module.css';
 import reader from './docs-reader.module.css';
 
@@ -29,6 +30,8 @@ function groupsOf(list: readonly { group: string }[]) {
 }
 
 export function DocsPage() {  const { state } = useBuildWorkspace();
+  const session = useBuildSession();
+  const canReadDocs = session.authenticated || session.canRead;
   const docs = state.snapshot ? state.snapshot.files.filter((file) => file.path.endsWith('.md') && /^(README\.md|AGENTS\.md|docs\/|references\/)/.test(file.path)).map((file) => ({ label: file.path, path: file.path, group: 'PROJECT FILE' })) : DOCS;
   const params = useSearchParams();
   const requested = params.get('file');
@@ -38,7 +41,10 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
   const [group, setGroup] = useState<string | null>(null);
   const [mode, setMode] = useState<'reader' | 'source'>('reader');
   const selected = docs.find((doc) => doc.path === selectedPath) ?? docs.find((doc) => doc.path === requested) ?? docs[0] ?? DOCS[0];
-  const document = result?.path === selected.path && result.project === state.projectRef ? result : null;
+  const fetched = result?.path === selected.path && result.project === state.projectRef ? result : null;
+  /* Without a readable session the guard would answer 401. Show the same
+     account-required notice the 401 path showed, without firing the read. */
+  const document = fetched ?? (canReadDocs ? null : { path: selected.path, project: state.projectRef, error: 'Authentication required', status: 401 });
   // The index is a real map of what this surface can open: groups come from
   // the entries themselves, and each pill carries its true count. Selecting a
   // pill narrows the list; it never invents a document or a reading state.
@@ -60,6 +66,7 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
     window.history.replaceState(window.history.state, '', url);
   }
   useEffect(() => {
+    if (!canReadDocs) return;
     const request = new AbortController();
     const timeout = AbortSignal.timeout(25_000);
     void fetch(`/api/build/file?path=${encodeURIComponent(selected.path)}${state.projectRef ? '&project=' + encodeURIComponent(state.projectRef) : ''}`, { cache: 'no-store', signal: AbortSignal.any([request.signal, timeout]) }).then(async (response) => {
@@ -74,7 +81,7 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
       setResult({ path: selected.path, project: state.projectRef, content: file.content });
     }).catch((cause) => { if (!request.signal.aborted) setResult({ path: selected.path, project: state.projectRef, status: (cause as { status?: number }).status, error: timeout.aborted ? 'The document request timed out.' : cause instanceof Error ? cause.message : 'Document unavailable' }); });
     return () => request.abort();
-  }, [selected.path, state.projectRef]);
+  }, [selected.path, state.projectRef, canReadDocs]);
   return (
     <div className={`dev-route dev-docs-route ${styles.page} ${styles.docs} ${reader.page}`} data-reduced={state.preferences.motion === 'reduced' ? '' : undefined}>
       <BuildStage

@@ -2,7 +2,6 @@ import { Suspense } from 'react';
 import { PageIntro } from '@/components/PageIntro';
 import { ProductUniverse } from '@/components/ProductUniverse';
 import { KnouxSoftwareUniverse } from '@/components/KnouxSoftwareUniverse';
-import { RepositoryLedger } from '@/components/RepositoryLedger';
 import { DivisionBridge, NextLink, RevealGroup, SystemIndex, IndexRow } from '@/components/blocks';
 import { SignalRail } from '@/components/DivisionShell';
 import { KxSpotlight } from '@/components/kxvpn/KxSpotlight';
@@ -10,7 +9,8 @@ import { pageMetadata } from '@/lib/metadata';
 import { softwareAuditDate, softwareAuditOwner, softwareProducts } from '@/data/software';
 import { softwareRailProducts } from '@/data/software-field';
 import { divisions } from '@/lib/entities';
-import { SystemsRegister } from '@/components/SystemsRegister';
+import { CoinLibrary } from '@/components/products/CoinLibrary';
+import { stackIconsFor } from '@/lib/tech-icons';
 import { ProjectRail } from '@/components/spatial/ProjectRail';
 import styles from '@/components/ProductUniverse.module.css';
 
@@ -22,6 +22,9 @@ export const metadata = pageMetadata(
 
 export default function ProductsPage() {
   const families = new Set(softwareProducts.map((product) => product.family));
+  const stackIcons = Object.fromEntries(
+    softwareProducts.map((product) => [product.id, stackIconsFor(product.technologies)]),
+  );
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
@@ -41,10 +44,7 @@ export default function ProductsPage() {
 
       <KnouxSoftwareUniverse />
 
-      <section id="register" aria-labelledby="register-heading">
-        <h2 id="register-heading" className="visually-hidden">KNOuX Systems Register</h2>
-        <SystemsRegister />
-      </section>
+      <CoinLibrary stackIcons={stackIcons} />
 
       <section className="shell" style={{ paddingTop: 'clamp(70px, 8vw, 130px)' }}>
         <div className="block-head"><div><span className="label label--signal">FEATURED ARCHIVE</span><h2 className="block-head__title">One system<br />at a time.</h2></div><p className="block-head__aside">Move through the same verified registry as the topology. Each system opens into its evidence backed dossier.</p></div>
@@ -74,24 +74,6 @@ export default function ProductsPage() {
           </div>
         </SystemIndex>
       </RevealGroup>
-
-      <section className="shell" id="ledger" style={{ paddingBottom: 'clamp(72px, 8vw, 130px)', scrollMarginTop: 90 }}>
-        <div className="block-head">
-          <div>
-            <span className="label label--signal">LEDGER</span>
-            <h2 className="block-head__title">
-              What was
-              <br />
-              audited.
-            </h2>
-          </div>
-          <p className="block-head__aside">
-            The full classification of KNOuX-branded repositories, including the ones deliberately not published
-            as products. Repositories that are not KNOuX-branded are outside this catalogue and are not listed.
-          </p>
-        </div>
-        <details className="evidence-disclosure"><summary>VIEW SYSTEM LEDGER</summary><RepositoryLedger /></details>
-      </section>
 
       <section className="shell" style={{ paddingBottom: 'clamp(80px, 9vw, 150px)' }}>
         <div className="shell" style={{ paddingLeft: 0, paddingRight: 0 }}>

@@ -265,7 +265,7 @@
 
 .dialogue-avatar[data-tone='2'],
 .dialogue-echo__author[data-tone='2'] {
-  --tone: var(--cyan);
+  --tone: var(--violet-soft);
 }
 
 .dialogue-avatar[data-tone='3'],

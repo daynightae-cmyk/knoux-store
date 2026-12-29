@@ -32,7 +32,7 @@ export function ProofGate({
 
       <div className={styles.frame}>
         <header className={styles.topbar}>
-          <Link href="/" className={styles.brand} aria-label="KNOuX Store home">
+          <Link href="/" className={styles.brand} aria-label="KNOuX BUILD — Store home">
             <svg
               className={styles.brandMark}
               viewBox={`0 0 ${MARK_VIEW_BOX.width} ${MARK_VIEW_BOX.height}`}
@@ -50,7 +50,7 @@ export function ProofGate({
                 <path key={path.id} d={path.d} fill="url(#proof-gate-mark)" />
               ))}
             </svg>
-            <span className={styles.brandWord}>KNOuX</span>
+            <span className={styles.brandWord}>KNOuX</span>{' '}
             <span className={styles.buildChip}>BUILD</span>
           </Link>
           <span className={styles.crumbRule} aria-hidden="true" />

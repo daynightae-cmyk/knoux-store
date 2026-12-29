@@ -52,7 +52,7 @@
 }
 
 .exhibit h2 { font-size: clamp(21px, 2.4vw, 36px); line-height: 1.16; margin: 0; }
-.exhibit dt, .exhibit dd { font-size: 11px; line-height: 1.45; }
+.exhibit dt, .exhibit dd { font-size: 12px; line-height: 1.45; }
 .exhibit dd { text-align: end; overflow-wrap: anywhere; }
 .exhibit dl > div { gap: 16px; }
 .exhibit summary { min-height: 44px; align-content: center; cursor: pointer; }

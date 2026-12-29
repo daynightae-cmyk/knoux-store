@@ -1,0 +1,9 @@
+{
+  "name": "knoux-living-identity",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/knoux-identity.esm.js",
+  "scripts": { "build": "node build.mjs", "test": "python3 tests/e2e.py" },
+  "devDependencies": { "three": "0.188.0", "esbuild": "0.25.0" }
+}

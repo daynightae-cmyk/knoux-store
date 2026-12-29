@@ -16,5 +16,5 @@ import { siteDirection } from '@/lib/i18n/languages';
 export function PageIntro({ index, label, title, italic, description }: { index: string; label: string; title: string; italic: string; description: string }) {
   const language = useSiteLanguage(), t = (text: string) => translatedSiteCopy(text, language);
   const name = t(label);
-  return <section className="page-intro" lang={language} dir={siteDirection(language)}><div className="page-crumb"><Link href="/">KNOuX</Link><span>/</span><span>{name}</span></div><div className="page-intro-body"><div><p className="eyebrow">{index} / {name.toUpperCase()}</p><h1>{t(title)}<br /><em>{t(italic)}</em></h1></div><p>{t(description)}</p></div><div className="page-rule"><span>{t('SCROLL TO DISCOVER')}</span><span aria-hidden="true">↓</span></div></section>;
+  return <section className="page-intro" lang={language} dir={siteDirection(language)}><div className="page-crumb"><Link href="/">KNOuX</Link><span>/</span><span>{name}</span></div><div className="page-intro-body"><div><p className="eyebrow">{index} / {name.toUpperCase()}</p><h1 dir="auto">{t(title)}<br /><em dir="auto">{t(italic)}</em></h1></div><p dir="auto">{t(description)}</p></div><div className="page-rule"><span>{t('SCROLL TO DISCOVER')}</span><span aria-hidden="true">↓</span></div></section>;
 }

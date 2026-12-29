@@ -1,0 +1,20 @@
+hub     1672x941   violations=   0 exceptions=0
+hub     1440x900   violations=   0 exceptions=0
+hub     1366x768   violations=   0 exceptions=0
+hub     1280x800   violations=   0 exceptions=0
+hub     1024x768   violations=   0 exceptions=0
+hub     768x1024   violations=   0 exceptions=0
+hub     390x844    violations=   0 exceptions=0
+hub     360x800    violations=   0 exceptions=0
+studio  1672x941   violations=   0 exceptions=0
+studio  1440x900   violations=   0 exceptions=0
+studio  1366x768   violations=   0 exceptions=0
+studio  1280x800   violations=   0 exceptions=0
+studio  1024x768   violations=   0 exceptions=0
+studio  768x1024   violations=   0 exceptions=0
+studio  390x844    violations=   0 exceptions=0
+studio  360x800    violations=   0 exceptions=0
+
+TOTAL VIOLATIONS: 0 | DOCUMENTED EXCEPTIONS: 0 | HARNESS ERRORS: 0
+BY RULE: {}
+PASS: true (PASS means an empty violations list on both screens at all eight sizes)

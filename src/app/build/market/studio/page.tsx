@@ -59,7 +59,7 @@ export default function CreatorStudioPage() {
       </div>
 
       <div className={styles.panel}>
-        <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h3>What the studio cannot do here</h3></div>
+        <div className={styles.panelHead}><MgIcon name="shieldCheck" size={16} /><h2>What the studio cannot do here</h2></div>
         <ul className={styles.steps}>
           <li>No design document is stored: the registry holds packages, not in-progress authoring state.</li>
           <li>Export is disabled because no build/export worker is connected to this deployment.</li>

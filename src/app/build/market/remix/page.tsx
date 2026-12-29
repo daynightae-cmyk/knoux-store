@@ -57,7 +57,7 @@ export default function RemixLabPage() {
 
       <div className={styles.columns}>
         <section className={styles.panel}>
-          <div className={styles.panelHead}><MgIcon name="key" size={16} /><h3>Remix conditions recorded by the registry</h3></div>
+          <div className={styles.panelHead}><MgIcon name="key" size={16} /><h2>Remix conditions recorded by the registry</h2></div>
           <div className={styles.slotTable}>
             {remixable.slice(0, 8).map((template) => (
               <div key={template.slug} className={styles.slotRow}>
@@ -74,7 +74,7 @@ export default function RemixLabPage() {
         </section>
 
         <aside className={styles.panel}>
-          <div className={styles.panelHead}><MgIcon name="lock" size={16} /><h3>Execution</h3></div>
+          <div className={styles.panelHead}><MgIcon name="lock" size={16} /><h2>Execution</h2></div>
           <div className={styles.empty} style={{ padding: '20px 14px' }}>
             <MgIcon name="lock" size={22} />
             <strong>Remix execution is not connected</strong>

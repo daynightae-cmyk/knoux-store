@@ -347,7 +347,7 @@ export function RequestForm() {
         </div>
         <div className="field">
           <label htmlFor="email">{t('Email')}</label>
-          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder={t('you@example.com')} />
+          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" dir="ltr" lang="en" placeholder={t('you@example.com')} />
         </div>
       </div>
 

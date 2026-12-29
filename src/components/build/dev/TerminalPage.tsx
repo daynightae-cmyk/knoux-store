@@ -26,6 +26,7 @@ import { DevEmpty, DevPanel } from './DevUI';
 import { BuildStage } from './BuildStage';
 import { RuntimeHero } from './RuntimeHero';
 import { bridgeStatus } from './bridge-status';
+import { useBuildSession } from '../workspace/BuildSession';
 import {
   TerminalTransport,
   type TerminalExit,
@@ -65,6 +66,12 @@ type BridgeState =
  */
 const SIGN_IN_REQUIRED = 'Sign in to use the terminal. This workspace needs an identified account.';
 
+/**
+ * Shown to an anonymous reader without asking the status route: the guard
+ * would answer 401, and the page already knows the caller is unidentified.
+ */
+const SIGNED_OUT_BRIDGE: BridgeState = { kind: 'unavailable', blocker: SIGN_IN_REQUIRED, authRequired: true };
+
 /** A sign-in link carries this page so the visitor returns here afterwards. */
 const SIGN_IN_HREF = '/login?next=%2Fbuild%2Fterminal';
 
@@ -95,7 +102,9 @@ function formatTime(at: number | null): string {
 }
 
 export function TerminalPage() {
-  const [bridge, setBridge] = useState<BridgeState>({ kind: 'checking' });
+  const buildSession = useBuildSession();
+  const [bridgeState, setBridge] = useState<BridgeState>({ kind: 'checking' });
+  const bridge: BridgeState = buildSession.authenticated ? bridgeState : SIGNED_OUT_BRIDGE;
   const [profile, setProfile] = useState<ShellProfile | ''>('');
   const [cwd, setCwd] = useState('');
   const [stage, setStage] = useState<TerminalStage>('idle');
@@ -121,6 +130,10 @@ export function TerminalPage() {
   // Bridge status is measured once on mount. The status route reports only what
   // the bridge answered to this request — never an assumed-online state.
   useEffect(() => {
+    /* An anonymous reader has no bridge: the status route would answer 401.
+       The status is derived from the server-proven session instead of firing
+       that request. */
+    if (!buildSession.authenticated) return;
     let cancelled = false;
     void (async () => {
       try {
@@ -157,7 +170,7 @@ export function TerminalPage() {
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [buildSession.authenticated]);
 
   const refreshStats = useCallback(() => {
     const transport = transportRef.current;

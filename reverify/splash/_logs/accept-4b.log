@@ -1,0 +1,21 @@
+env: {"ranAt":"2026-12-22T17:01:58.656Z","baseUrl":"http://127.0.0.1:3342","launch":{"channel":"chromium","headless":true,"args":["--ignore-gpu-blocklist","--autoplay-policy=no-user-gesture-required"]},"gpu":{"webgl":true,"renderer":"ANGLE (Intel, Intel(R) HD Graphics 4600 (0x00000412) Direct3D11 vs_5_0 ps_5_0, D3D11)","vendor":"Google Inc. (Intel)"}}
+
+=== fail-bundle ===
+PASS  bundle blocked: site opens normally (h1 present, no #knoux-intro host)  :: {"h1":true,"hasHost":false,"hostCount":0}
+PASS  bundle blocked: runtime state is failed and host complete is fallback  :: {"state":{"state":"failed"},"complete":"fallback"}
+PASS  bundle blocked: console warning "[KNOuX] intro disabled, continuing without it:"  :: ["[KNOuX] intro disabled, continuing without it: failed to load /vendor/knoux-identity/knoux-identity.iife.js"]
+PASS  bundle blocked: runtime script tag cleaned up, global not defined  :: {"scriptTag":false,"identityGlobal":"undefined"}
+PASS  bundle blocked: only the vendor bundle request failed  :: ["http://127.0.0.1:3342/vendor/knoux-identity/knoux-identity.iife.js"]
+PASS  bundle blocked: no unexpected console/page errors  :: []
+PASS  bundle blocked: site is interactive (real link click navigates to /build)  :: {"url":"http://127.0.0.1:3342/build"}
+--- fail-bundle: 7/7 passed (7s)
+
+=== fail-webgl ===
+PASS  WebGL unavailable: site opens normally (h1 present, intro host torn down)  :: {"h1":true,"hasHost":false,"hasKxHost":false}
+PASS  WebGL unavailable: runtime state failed, host complete fallback  :: {"state":{"state":"failed","paused":false,"muted":false,"reducedMotion":false,"quiet":false,"time":0,"presence":"full","quality":"medium","pausedByHidden":false},"complete":"fallback"}
+PASS  WebGL unavailable: console warning "[KNOuX] intro disabled, continuing without it:"  :: ["[KNOuX] intro disabled, continuing without it: THREE.WebGLRenderer: Error creating WebGL context."]
+PASS  WebGL unavailable: no uncaught page errors from the intro  :: []
+PASS  WebGL unavailable: page content is rendered and readable  :: {"bodyLen":4740}
+--- fail-webgl: 5/5 passed (5s)
+
+TOTAL failures: 0 (14s)

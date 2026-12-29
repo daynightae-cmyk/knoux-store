@@ -1,0 +1,767 @@
+{
+  "generatedAt": "2026-12-22T23:55:55.184Z",
+  "instrument": "qa/visual-parity/audit-r3.mjs",
+  "base": "http://127.0.0.1:3342",
+  "viewports": [
+    {
+      "name": "1672x941",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "name": "1440x900",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "1366x768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "name": "1280x800",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "1024x768",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "390x844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "360x800",
+      "width": 360,
+      "height": 800
+    }
+  ],
+  "screens": [
+    {
+      "name": "hub",
+      "url": "http://127.0.0.1:3342/build"
+    },
+    {
+      "name": "studio",
+      "url": "http://127.0.0.1:3342/build#workspace"
+    }
+  ],
+  "rules": [
+    "page-scroll",
+    "silent-clip",
+    "out-of-frame",
+    "overlap",
+    "tiny-font",
+    "panel-gap",
+    "duplicate-nav",
+    "cta-hidden"
+  ],
+  "summary": {
+    "screens": 16,
+    "violations": 0,
+    "exceptions": 0,
+    "byRule": {},
+    "pass": true
+  },
+  "violations": [],
+  "exceptions": [],
+  "errors": [],
+  "results": [
+    {
+      "screen": "hub",
+      "vp": "1672x941",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 1672,
+          "h": 941
+        },
+        "document": {
+          "w": 1672,
+          "h": 941
+        },
+        "visibleElements": 546,
+        "importantElements": 70,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 1134.9,
+            "y": 332.2,
+            "w": 233,
+            "h": 51.5
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "document": {
+          "w": 1440,
+          "h": 900
+        },
+        "visibleElements": 544,
+        "importantElements": 70,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 957.1,
+            "y": 336.9,
+            "w": 186.3,
+            "h": 51.5
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 1366,
+          "h": 768
+        },
+        "document": {
+          "w": 1366,
+          "h": 768
+        },
+        "visibleElements": 540,
+        "importantElements": 70,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 934.4,
+            "y": 308.7,
+            "w": 185.2,
+            "h": 47.5
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "1280x800",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 1280,
+          "h": 800
+        },
+        "document": {
+          "w": 1280,
+          "h": 800
+        },
+        "visibleElements": 540,
+        "importantElements": 70,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 865.4,
+            "y": 302.2,
+            "w": 169.3,
+            "h": 47.5
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "document": {
+          "w": 1024,
+          "h": 768
+        },
+        "visibleElements": 434,
+        "importantElements": 63,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 769.4,
+            "y": 309.4,
+            "w": 140.4,
+            "h": 63.1
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 768,
+          "h": 1024
+        },
+        "document": {
+          "w": 768,
+          "h": 1024
+        },
+        "visibleElements": 313,
+        "importantElements": 56,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 344,
+            "y": 297.3,
+            "w": 311,
+            "h": 38
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "document": {
+          "w": 390,
+          "h": 844
+        },
+        "visibleElements": 270,
+        "importantElements": 39,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 198,
+            "y": 232.7,
+            "w": 168,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "hub",
+      "vp": "360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3342/build",
+      "metrics": {
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "document": {
+          "w": 360,
+          "h": 800
+        },
+        "visibleElements": 269,
+        "importantElements": 39,
+        "cta": {
+          "selector": "button.build-dashboard-module__DXsGuq__quick.build-dashboard-module__DXsGuq__quickPrimary",
+          "rect": {
+            "x": 183,
+            "y": 232.7,
+            "w": 153,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "1672x941",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 1672,
+          "h": 941
+        },
+        "document": {
+          "w": 1672,
+          "h": 941
+        },
+        "visibleElements": 462,
+        "importantElements": 61,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 32,
+            "y": 606.4,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "document": {
+          "w": 1440,
+          "h": 900
+        },
+        "visibleElements": 467,
+        "importantElements": 62,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 29.3,
+            "y": 580.7,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 1366,
+          "h": 768
+        },
+        "document": {
+          "w": 1366,
+          "h": 768
+        },
+        "visibleElements": 457,
+        "importantElements": 61,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 28.4,
+            "y": 470.6,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "1280x800",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 1280,
+          "h": 800
+        },
+        "document": {
+          "w": 1280,
+          "h": 800
+        },
+        "visibleElements": 457,
+        "importantElements": 61,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 27.4,
+            "y": 501.6,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "document": {
+          "w": 1024,
+          "h": 768
+        },
+        "visibleElements": 346,
+        "importantElements": 54,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 24.3,
+            "y": 518.5,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 768,
+          "h": 1024
+        },
+        "document": {
+          "w": 768,
+          "h": 1024
+        },
+        "visibleElements": 347,
+        "importantElements": 54,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 24,
+            "y": 701,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "document": {
+          "w": 390,
+          "h": 844
+        },
+        "visibleElements": 315,
+        "importantElements": 40,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 19,
+            "y": 586.5,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "studio",
+      "vp": "360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3342/build#workspace",
+      "metrics": {
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "document": {
+          "w": 360,
+          "h": 800
+        },
+        "visibleElements": 314,
+        "importantElements": 40,
+        "cta": {
+          "selector": "button.build-studio-module__e0I3Qq__generate",
+          "rect": {
+            "x": 19,
+            "y": 550,
+            "w": 109.9,
+            "h": 34
+          }
+        },
+        "tabSets": [
+          {
+            "host": "nav.r3-views",
+            "labels": [
+              "بناء",
+              "معاينة",
+              "شفرة",
+              "السجل"
+            ]
+          }
+        ]
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    }
+  ]
+}

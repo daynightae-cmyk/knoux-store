@@ -78,8 +78,12 @@ function PanelHead({
 }
 
 function GhostLink({ href, children, label }: { href: string; children: React.ReactNode; label?: string }) {
+  /* The visible text is the link's accessible name. The longer phrase used to
+     live in aria-label, which hid the visible words from the accessible name
+     (axe label-content-name-mismatch); the context is already in the section
+     heading the link sits in. */
   return (
-    <Link className={styles.ghostCta} href={href} aria-label={label}>
+    <Link className={styles.ghostCta} href={href} title={label}>
       {children} <ArrowRightIcon size={13} />
     </Link>
   );

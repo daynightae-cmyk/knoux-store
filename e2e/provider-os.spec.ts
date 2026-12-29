@@ -3,9 +3,17 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { openProviderCatalog, providerFixture } from './fixtures/provider-os';
+import { operatorSession } from './fixtures/operator';
 const widths = [[1904, 880], [1600, 1000], [1440, 900], [1366, 768], [1280, 800], [1024, 1366], [820, 1180], [768, 1024], [430, 932], [390, 844], [375, 812], [360, 800]] as const;
 const rails = 'div[data-side] button';
-test.beforeEach(async ({ page }) => { await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Provider operating system')); });
+test.beforeEach(async ({ page }) => {
+    // The refusal-state assertions in this file are measured against the real
+    // 401 the server answers to an anonymous caller: the operator session only
+    // lets the page issue the request so that measured refusal is what renders,
+    // exactly as it did before the P5 guest shortcut.
+    await operatorSession(page);
+    await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Provider operating system'));
+});
 test('Provider OS HTTP boundary refuses anonymous and cross-site credential access without echoes', async ({ request }) => {
     const response = await request.get('/api/build/provider-os');
     expect(response.status()).toBe(401);
@@ -117,8 +125,10 @@ test('catalog states, adapter-less providers and accessibility stay truthful', a
     await page.goto('/build/providers');
     const catalog = await openProviderCatalog(page);
     await expect(catalog.getByRole('button')).toHaveCount(33);
+    // The shared R3 header also carries an icon button labelled "Search"; the
+    // catalog's own filter controls live inside the page content region.
     for (const filter of ['Search', 'Category', 'Provider type', 'Hosting', 'Setup state', 'Integration state', 'Model discovery'])
-        await expect(page.getByLabel(filter)).toBeVisible();
+        await expect(page.locator('#main-content').getByLabel(filter)).toBeVisible();
     // A curated name is never presented as a working connection: an entry with
     // no runtime adapter states that and offers no credential form at all.
     const unregistered = page.locator('nav[aria-label="Provider catalog"] button:not([data-state="REGISTERED"]):not([data-state="DISABLED"])');
@@ -134,6 +144,9 @@ test('catalog states, adapter-less providers and accessibility stay truthful', a
 for (const width of [1440, 390])
     test(`provider refusal and navigation visual states at ${width}`, async ({ page }, info) => {
         test.skip(info.project.name !== 'desktop', 'Exact viewport is supplied here.');
+        // Anonymous refusal, fixture search, four connection states and the
+        // model/usage captures: the same envelope as the visual contract test.
+        test.setTimeout(120_000);
         await page.setViewportSize({ width, height: 900 });
         const directory = path.resolve('references/provider-os/qa', `states-${width}`);
         await mkdir(directory, { recursive: true });
@@ -149,11 +162,18 @@ for (const width of [1440, 390])
         await expect(page.getByRole('button', { name: /^Select Model/ })).toBeDisabled();
         await capture('real-anonymous-auth-required');
         const fixture = await providerFixture(page);
+        // The real page was served to an anonymous guest, whose server-proven
+        // session carries canRead:false. The fixture grants the Playwright
+        // operator seam cookie, so reload once: the next request proves the
+        // session server-side and the page issues its guarded reads (which the
+        // fixture intercepts) instead of staying in the guest-no-fetch state.
+        await page.reload();
+        await expect(page.locator('[data-provider-view="stage"]')).toBeVisible();
         await page.getByRole('button', { name: 'Refresh Status', exact: true }).click();
         await page.getByRole('navigation', { name: 'OpenAI router sections' }).getByRole('button', { name: 'Configuration', exact: true }).click();
         await expect(page.getByRole('region', { name: 'Configuration', exact: true })).toContainText('CONTRACT FIXTURE');
         await openProviderCatalog(page);
-        await page.getByLabel('Search').fill('Groq');
+        await page.getByRole('searchbox', { name: 'Search' }).fill('Groq');
         await expect(page.getByRole('navigation', { name: 'Provider catalog' }).getByRole('button')).toHaveCount(1);
         await capture('fixture-search');
         await page.getByRole('navigation', { name: 'Provider catalog' }).getByRole('button', { name: /^Open Groq/ }).click();
@@ -183,7 +203,7 @@ for (const width of [1440, 390])
         await page.getByRole('region', { name: 'Usage', exact: true }).scrollIntoViewIfNeeded();
         await capture('fixture-unknown-usage');
         await page.getByRole('button', { name: 'Back to catalog', exact: true }).click();
-        await page.getByLabel('Search').fill('');
+        await page.getByRole('searchbox', { name: 'Search' }).fill('');
         // The old class chips are the catalog's own faceted filters: hosting
         // selects the local runtimes, and a category nothing implements is
         // reported as an empty catalog instead of a fabricated provider.
@@ -294,7 +314,9 @@ test('coding agent permissions, environment names and real inventory binding sta
     await tabs.getByRole('button', { name: 'Permissions', exact: true }).click();
     await page.getByLabel(/^PUSH ·/).selectOption('ALLOW');
     await page.getByRole('button', { name: 'Save permission policy' }).click();
-    await expect(page.getByRole('status')).toContainText('server-side ceiling');
+    // R3 adds its own live status nodes (indicator + announcer); the policy
+    // result is the status inside the page content that names the ceiling.
+    await expect(page.locator('#main-content').getByRole('status').filter({ hasText: 'server-side ceiling' })).toBeVisible();
     for (const tab of ['Environment', 'MCP', 'Plugins', 'Skills']) {
         await tabs.getByRole('button', { name: tab, exact: true }).click();
         await expect(page.getByRole('region', { name: tab, exact: true })).toBeVisible();
@@ -318,12 +340,19 @@ test('default model selection and custom model entry issue truthful routing comm
     await catalog.getByRole('button', { name: /^Open Groq/ }).click();
     await page.getByRole('navigation', { name: 'Groq profile sections' }).getByRole('button', { name: 'Models', exact: true }).click();
     await page.getByRole('button', { name: 'Set as default' }).first().click();
+    // The route handler records the command over an IPC round trip; poll for
+    // the recorded command instead of racing the very next microtask.
+    await expect.poll(() => (fixture.requests.at(-1) as { action?: string } | undefined)?.action, { timeout: 10_000 }).toBe('PROFILE_UPDATE');
     const defaultRequest = fixture.requests.at(-1) as { action?: string; patch?: { routing?: { defaultModel?: string } } };
     expect(defaultRequest.action).toBe('PROFILE_UPDATE');
     expect(defaultRequest.patch?.routing?.defaultModel).toBe('fixture-text');
     await expect(page.getByRole('button', { name: 'Clear default model' })).toBeVisible();
     await page.getByLabel('Model id').fill('fixture-custom');
     await page.getByRole('button', { name: 'Add custom model' }).click();
+    await expect.poll(() => {
+        const last = fixture.requests.at(-1) as { patch?: { routing?: { manualModels?: string[] } } } | undefined;
+        return last?.patch?.routing?.manualModels?.includes('fixture-custom') ?? false;
+    }, { timeout: 10_000 }).toBe(true);
     const customRequest = fixture.requests.at(-1) as { action?: string; patch?: { routing?: { manualModels?: string[] } } };
     expect(customRequest.action).toBe('PROFILE_UPDATE');
     expect(customRequest.patch?.routing?.manualModels).toContain('fixture-custom');

@@ -1,0 +1,57 @@
+{
+  "id": "skill_knoux_sprint_planner",
+  "slug": "knoux-sprint-planner",
+  "displayName": "KNOuX Sprint Planner",
+  "version": "1.0.0",
+  "status": "active",
+  "kind": "workflow",
+  "summary": "يحوّل وصف المشروع إلى خطة سبرنت مرحلية ببوابات مراجعة صريحة: أهداف، ترتيب تنفيذ، معايير قبول لكل مرحلة، ومخاطر مكتوبة بأصل موثّق.",
+  "mission": "إنتاج خطة سبرنت قابلة للتنفيذ مباشرة، كل مرحلة فيها معيار قبول قابل للقياس وبوابة مراجعة، بلا وعود مبهمة.",
+  "role": "planning",
+  "exclusivity": "knoux-original",
+  "seal": {
+    "mark": "K",
+    "label": "KNOuX Original",
+    "description": "حزمة أصلية من ورشة KNOuX — مركّبة على هيكل الوكلاء المعتمد."
+  },
+  "capabilities": [
+    "sprint_planning",
+    "milestone_breakdown",
+    "acceptance_criteria",
+    "risk_register",
+    "review_gates"
+  ],
+  "nonGoals": [
+    "تنفيذ الكود",
+    "قرارات الشراء",
+    "الاستعجال بلا مراجعة"
+  ],
+  "steps": [
+    { "n": "01", "title": "قراءة الطلب", "text": "تفكيك الطلب إلى أهداف قابلة للقياس ومصادر الحقيقة في المستودع." },
+    { "n": "02", "title": "مراحل وقصص", "text": "تقسيم العمل إلى مراحل مع قصص مرتبة حسب الأثر والاعتمادية." },
+    { "n": "03", "title": "معايير القبول", "text": "لكل قصة معيار قبول قابل للاختبار — ما لا يُقاس لا يُوعَد به." },
+    { "n": "04", "title": "بوابات المراجعة", "text": "تحديد بوابات المراجعة الإلزامية بين المراحل ومن يوافق عليها." },
+    { "n": "05", "title": "سجل المخاطر", "text": "أعلى ثلاث مخاطر مع خطة تخفيف مكتوبة لأصل حقيقي." }
+  ],
+  "inputs": [
+    { "id": "brief", "label": "وصف المشروع", "required": true, "kind": "text" },
+    { "id": "constraints", "label": "قيود معروفة", "required": false, "kind": "text" },
+    { "id": "durationWeeks", "label": "مدة السبرنت بالأسابيع", "required": false, "kind": "number" }
+  ],
+  "outputs": [
+    { "id": "plan", "label": "خطة السبرنت", "kind": "document" },
+    { "id": "acceptance", "label": "معايير القبول", "kind": "document" },
+    { "id": "risks", "label": "سجل المخاطر", "kind": "document" }
+  ],
+  "agentSlugs": ["planner", "strategist"],
+  "permissionLevel": "plan",
+  "providerRequirements": {
+    "required": true,
+    "categories": ["chat"],
+    "capabilities": ["structuredOutput"],
+    "localRuntimeOk": true
+  },
+  "approvalPolicy": { "required": true, "approvers": ["owner"] },
+  "outputArtifactTypes": ["plan", "acceptance_criteria", "risk_register"],
+  "compat": { "buildSurfaces": ["engineering", "pipeline", "market"] }
+}

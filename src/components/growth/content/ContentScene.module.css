@@ -1,0 +1,157 @@
+/* ContentScene — the topic tree growing from the channel's real outputs (v2).
+   One 600ms growth move, staggered per branch, only when acted on and seen.
+   Logical properties only; colors from canonical tokens. */
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: stretch;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 26%, var(--bg-2));
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 90% 70% at 78% 0%, color-mix(in srgb, var(--violet-soft) 10%, transparent), transparent 60%),
+    color-mix(in srgb, var(--bg-1) 72%, transparent);
+}
+.scene[data-bare] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* ── The grove ──────────────────────────────────────────────────────────── */
+.grove {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  min-height: clamp(380px, 48vh, 500px);
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 16px;
+  background: radial-gradient(ellipse 70% 60% at 50% 20%, color-mix(in srgb, var(--violet-soft) 9%, transparent), transparent 72%);
+}
+
+.trunk {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  inline-size: min(78%, 330px);
+  padding: 15px 18px 13px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 46%, transparent);
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, color-mix(in srgb, var(--violet-soft) 14%, transparent), transparent 62%),
+    color-mix(in srgb, var(--bg-1) 88%, transparent);
+  box-shadow:
+    0 20px 40px color-mix(in srgb, var(--bg-0) 70%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  text-align: center;
+}
+.trunkTag { font: 10px/1 var(--mono); letter-spacing: 0.24em; color: var(--violet-soft); }
+.trunkName { font-size: clamp(15px, 1.7vw, 19px); letter-spacing: -0.01em; }
+.trunkNote { font-size: 11.5px; line-height: 1.5; color: var(--text-2); }
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 14px);
+  inline-size: 100%;
+}
+.branch {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--stagger) * 90ms);
+}
+.branch[data-grown] { opacity: 1; translate: 0 0; }
+
+.leaf { display: grid; gap: 8px; }
+.leafDetail {
+  display: none;
+  gap: 7px;
+}
+.leaf[data-open] .leafDetail { display: grid; }
+.leafFace {
+  inline-size: 100%;
+  min-height: 96px;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 12px 13px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 40%, transparent);
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse 90% 60% at 78% 0%, color-mix(in srgb, var(--violet-soft) 13%, transparent), transparent 62%),
+    color-mix(in srgb, var(--bg-1) 86%, transparent);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--bg-0) 66%, transparent);
+  cursor: pointer;
+  text-align: start;
+  transition: border-color 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.leafFace:hover { border-color: color-mix(in srgb, var(--violet-soft) 72%, transparent); }
+.leafFace:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+.leafOutput { font-size: 12px; line-height: 1.45; font-weight: 600; color: var(--text-1); }
+.leafCode { font: 10px/1 var(--mono); letter-spacing: 0.18em; color: var(--violet-soft); }
+
+.leafStatement { font-size: 11.5px; line-height: 1.55; color: var(--text-2); }
+.leafActs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.leafActs li {
+  position: relative;
+  padding-inline-start: 13px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.leafActs li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+}
+
+/* ── Readout ────────────────────────────────────────────────────────────── */
+.readout { display: grid; gap: 14px; align-content: center; min-width: 0; }
+.status { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--text-1); }
+.dot { flex: none; margin-block-start: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--signal-green); box-shadow: 0 0 9px var(--signal-green); }
+.growBtn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--violet-soft) 10%, var(--bg-1));
+  color: var(--text-1);
+  font: 11px/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.45s, background 0.45s;
+}
+.growBtn:hover { border-color: color-mix(in srgb, var(--violet-soft) 75%, transparent); }
+.growBtn:focus-visible { outline: 2px solid var(--violet-soft); outline-offset: 3px; }
+.growBtn[aria-pressed='true'] { background: color-mix(in srgb, var(--violet-soft) 20%, var(--bg-1)); }
+.note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--text-3); }
+
+/* ── Reduced motion / narrow: the tree sits grown as a stacked list ─────── */
+@media (max-width: 860px), (prefers-reduced-motion: reduce) {
+  .scene { grid-template-columns: 1fr; }
+  .grove { min-height: 0; }
+  .branches { grid-template-columns: 1fr; }
+  .branch { opacity: 1; translate: none; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .branch, .leafFace, .leafDetail { transition: none !important; }
+}

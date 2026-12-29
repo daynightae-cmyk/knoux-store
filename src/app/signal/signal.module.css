@@ -11,7 +11,7 @@
   letter-spacing:.16em;
   text-transform:uppercase;
   color:var(--muted,var(--text-3));
-  font-size:9px;
+  font-size: 12px;
 }
 
 /* Vivid division sky (owner directive 2026-11-20): the signal field sits under
@@ -272,7 +272,7 @@
   text-overflow:ellipsis;
   white-space:nowrap;
   color:var(--text-1);
-  font-size:11px;
+  font-size: 12px;
   font-weight:550;
 }
 
@@ -437,7 +437,7 @@
   outline:none;
 }
 
-.ledgerList code{color:var(--text-3);font-size:9px}
+.ledgerList code{color:var(--text-3);font-size: 12px}
 .ledgerList strong{display:block;font-size:13px;font-weight:550}
 .ledgerList small{
   display:block;
@@ -548,7 +548,7 @@
   .page{padding:70px 15px 86px}
   .experienceIntro{top:17px;inset-inline-start:14px}
   .experienceIntro h1{font-size:20px}
-  .experienceIntro p{font-size:7px}
+  .experienceIntro p{font-size: 12px}
 
   .signalScene{height:74svh;min-height:560px}
   .globeStage{inset:-1% -38%}

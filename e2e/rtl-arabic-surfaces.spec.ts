@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test';
+import { RETURNING_VISITOR_WITHOUT_LANGUAGE } from './fixtures/visitor';
 
-// Exercise the shipped Arabic-first default: no stored language preference.
-test.use({ storageState: { cookies: [], origins: [] } });
+// Exercise the shipped Arabic-first default: no stored language preference,
+// but still a returning visitor, so the V3 first-visit film does not own the
+// pointer surface.
+test.use({ storageState: RETURNING_VISITOR_WITHOUT_LANGUAGE });
 
 const ARABIC_FEATURES = [
   'استكشف المجموعة',

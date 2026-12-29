@@ -72,5 +72,15 @@ export default defineConfig([
     // closure reports; recovered scripts and worktree snapshots kept here are
     // evidence from other checkouts, not application or test inputs.
     'audit/**',
+    // The V3 Living Identity runtime: a built vendor bundle (public/) plus its
+    // preserved build sources (vendor/knoux-identity-src). The dist files are
+    // esbuild output and the src files follow the upstream package's own style
+    // (its `this` aliasing is intentional canvas-rig code). Neither is
+    // application code, and re-linting them fails the whole-project gate on
+    // vendored style; the acceptance harness and probes under reverify/ are
+    // one-investigation instruments, not test or app inputs.
+    'public/vendor/knoux-identity/**',
+    'vendor/knoux-identity-src/**',
+    'reverify/**',
   ]),
 ]);

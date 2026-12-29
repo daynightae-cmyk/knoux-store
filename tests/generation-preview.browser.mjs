@@ -11,18 +11,67 @@ import { loadTypeScript } from './load.mjs';
 // reviewed static application contract lives in the same Artifacts panel.
 const { intelligenceFixture, planFixture, contractPlan, decision } = await loadTypeScript('../e2e/fixtures/build-generator.ts');
 const baseURL = process.env.KNOUX_GENERATION_TEST_URL ?? 'http://127.0.0.1:3000';
-// Same English visitor preference the Playwright config seeds for every spec
-// context: the fresh-visit default is Arabic-first, these contracts assert the
-// English accessible names of the shipped R3 surface.
+// Same returning English visitor state the Playwright config seeds for every
+// spec context: the fresh-visit default is Arabic-first and plays the V3 intro
+// film, which covers the page and legitimately intercepts pointer events. These
+// contracts assert the English accessible names of the shipped R3 surface.
 const storageState = {
-  cookies: [],
-  origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: 'knoux.sentinel.language', value: 'en' }] }],
+  // Playwright-only operator session (honoured by the owned test server only
+  // when it was started with KNOUX_E2E_OPERATOR=1; API guards never consult
+  // it). Without it the production-like surface correctly refuses guarded
+  // reads to an anonymous visitor and the fixture routes are never requested.
+  cookies: [{
+    name: 'knoux-e2e-operator',
+    value: '1',
+    domain: new URL(baseURL).hostname,
+    path: '/',
+    expires: -1,
+    httpOnly: false,
+    secure: false,
+    sameSite: 'Lax',
+  }],
+  origins: [{
+    origin: new URL(baseURL).origin,
+    localStorage: [
+      { name: 'knoux.sentinel.language', value: 'en' },
+      { name: 'knoux_seen', value: '1' },
+    ],
+  }],
 };
 const browser = await chromium.launch({ headless: true, ...(process.env.KNOUX_E2E_BROWSER_CHANNEL === 'chrome' ? { channel: 'chrome' } : {}) });
 
+/**
+ * Workspace-facts contract: a production-like server refuses the real
+ * environment/project/git reads without an account, and a refused project
+ * read parks the workspace in its error state. The R3 Lumen Flow rail and the
+ * plan review are what these contracts measure, so the three shell reads get
+ * the same deterministic fixture answer the deployment itself would give a
+ * local operator. The AI routes stay stubbed per scenario below.
+ */
+async function workspaceFixture(page) {
+  await page.route('**/api/build/environment', (route) => route.fulfill({ json: {
+    environment: 'local',
+    host: { name: 'fixture-host', os: 'fixture', kind: 'Explicit browser contract fixture' },
+    signals: [],
+    providers: [],
+    verificationRunner: { enabled: false, allowedTasks: [], reason: 'Explicit browser contract fixture.' },
+  } }));
+  await page.route(/\/api\/build\/project(?:\?|$)/, (route) => route.fulfill({ json: {
+    adapter: { id: 'contract-fixture', label: 'Browser contract fixture', environment: 'local', capabilities: {}, blockers: {} },
+    snapshot: { name: 'knoux-build', root: '/contract', framework: 'Next.js', packageManager: 'npm', routes: [], apiRoutes: [], files: [], tests: [], scripts: [], dependencies: [], graph: { nodes: [], edges: [], unavailableDomains: [] } },
+  } }));
+  await page.route(/\/api\/build\/git(?:\?|$)/, (route) => route.fulfill({ json: {
+    git: { available: true, dirty: false, branch: 'main', headSha: 'a'.repeat(40), originMainSha: 'a'.repeat(40), ahead: 0, behind: 0, files: [], commits: [], blocker: null },
+  } }));
+}
+
 async function openAssistant(page) {
   const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
-  if (!(await launcher.isVisible())) await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+  const assistantTab = page.getByRole('tab', { name: 'Assistant', exact: true });
+  // The workspace mounts into the shell asynchronously; wait for either entry
+  // point instead of racing the first hydration frame.
+  await expect(launcher.or(assistantTab).first()).toBeVisible({ timeout: 20000 });
+  if (!(await launcher.isVisible())) await assistantTab.click();
   await launcher.click();
   const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
   await expect(assistant).toBeVisible();
@@ -39,6 +88,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce', storageState });
     await intelligenceFixture(page);
     await planFixture(page);
+    await workspaceFixture(page);
     let releasePrepare;
     const prepared = new Promise((resolve) => { releasePrepare = resolve; });
     let sawPrepare;
@@ -109,15 +159,25 @@ try {
     await expect(map).toContainText('Read-only proposal.');
     await expect(map.getByRole('list', { name: 'Plan section nodes' }).getByRole('button')).toHaveCount(14);
     await expect(review.getByRole('region', { name: 'Reviewed static application', exact: true })).toHaveCount(0);
-    // The Neon Tube Rail reports only measured phases: plan complete, build /
-    // test / deploy indeterminate, never an invented success.
-    const signature = page.getByRole('region', { name: 'Generation signature', exact: true });
-    await expect(signature).toBeVisible();
-    await expect(signature.locator('[aria-label="Plan: complete"]')).toBeVisible();
-    await expect(signature.locator('[aria-label="Build: indeterminate"]')).toBeVisible();
-    await expect(signature.locator('[aria-label="Test: indeterminate"]')).toBeVisible();
-    await expect(signature.locator('[aria-label="Deploy: indeterminate"]')).toBeVisible();
-    await expect(signature).toContainText('NOT RUN');
+    // The R3 Lumen Flow rail reports only measured phases from the real
+    // binding events: the plan is complete because plan.created arrived, and
+    // nothing else may claim completion. Test / Verify / Deploy have no
+    // published event in this checkout and stay indeterminate; Files is idle
+    // because no file receipt exists; the preview has not ignited.
+    const lumen = page.getByRole('region', { name: 'Lumen Flow Engine', exact: true });
+    await expect(lumen).toBeVisible();
+    await expect(lumen.locator('[aria-label="Plan: complete"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Files: idle"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Test: indeterminate"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Verify: indeterminate"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Deploy: indeterminate"]')).toBeAttached();
+    assert.deepEqual(
+      await lumen.locator('[data-status="complete"]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label'))),
+      ['Plan: complete'],
+    );
+    await expect(lumen).toContainText('PLANNED');
+    await expect(lumen).toContainText('AWAITING READINESS');
+    await expect(lumen).not.toHaveAttribute('data-ignited', '');
 
     // Second cancellation from the Studio PromptComposer: holding prepare,
     // cancelling, then releasing it must not open a stream or a fallback.
@@ -158,6 +218,7 @@ async function generatedProjectScenario() {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', storageState });
   try {
     await intelligenceFixture(page);
+    await workspaceFixture(page);
     const generatedPlan = {
       ...contractPlan('delivery platform'),
       generatedProject: {
@@ -218,10 +279,18 @@ async function generatedProjectScenario() {
     await expect(apply).toBeEnabled();
     await apply.click();
     await expect(panel).toContainText('PREVIEW LIVE');
-    const signature = page.getByRole('region', { name: 'Generation signature', exact: true });
-    await expect(signature.locator('[data-phase="ready"]')).toHaveText('READY');
-    await expect(signature.locator('[aria-label="Files: complete"]')).toBeVisible();
-    await expect(signature.locator('[aria-label="Build: complete"]')).toBeVisible();
+    // R3 Lumen Flow rail: the real receipt arrived (two file.written events and
+    // build.finished), the sandboxed artifact frame reported its document load
+    // and the rail ignited. Build-stage completion is measured, not invented:
+    // Test / Deploy still have no published receipt.
+    const lumen = page.getByRole('region', { name: 'Lumen Flow Engine', exact: true });
+    await expect(lumen.locator('[aria-label="Plan: complete"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Files: complete"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Build: complete"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Test: indeterminate"]')).toBeAttached();
+    await expect(lumen.locator('[aria-label="Deploy: indeterminate"]')).toBeAttached();
+    await expect(lumen).toHaveAttribute('data-ignited', '');
+    await expect(lumen).toContainText('IGNITED');
     assert.equal(appliedBody.confirmation, 'APPLY STATIC PROJECT');
     assert.equal(appliedBody.artifact.kind, 'static-web');
     assert.equal(appliedBody.artifact.files.length, 2);

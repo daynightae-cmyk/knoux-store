@@ -1,0 +1,21 @@
+
+> knoux-digital-headquarters@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+Γ£ô Types generated successfully
+src/components/identity/KnouxIntroV3.tsx(110,13): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(136,11): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(155,9): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.

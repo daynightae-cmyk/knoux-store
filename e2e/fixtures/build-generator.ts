@@ -1,4 +1,5 @@
 import type { Page, Route } from '@playwright/test';
+import { operatorSession } from './operator';
 
 /** Explicit browser contracts only. None of these records prove live provider execution. */
 export const SECTIONS = ['GOAL', 'PRODUCT TYPE', 'ARCHITECTURE', 'STACK', 'ROUTES', 'DATA MODEL', 'AUTH', 'INTEGRATIONS', 'UI SYSTEM', 'FILES / MODULES', 'TEST PLAN', 'DEPLOYMENT PLAN', 'RISKS', 'EXECUTION PLAN'];
@@ -9,12 +10,14 @@ export function contractPlan(product = 'delivery platform') {
 }
 export const decision = { selected: { providerId: 'gemini', modelId: 'contract-thinking' }, reasons: ['Explicit isolated browser contract fixture; no live generation evidence.'], fallbackChain: [] };
 export async function intelligenceFixture(page: Page) {
+  await operatorSession(page);
   await page.addInitScript(() => sessionStorage.setItem('knoux-dev-entry-intent', 'Build a delivery portal'));
   await page.route('**/api/build/ai/models', (route) => route.fulfill({ json: { providers: [{ providerId: 'gemini', models: [CONTRACT_MODEL] }, { providerId: 'deepseek', models: [{ ...CONTRACT_MODEL, providerId: 'deepseek', modelId: 'contract-fixed', displayName: 'Fixed · CONTRACT FIXTURE', capabilities: { ...CONTRACT_MODEL.capabilities, reasoning: 'UNKNOWN' } }] }] } }));
   const health = { transport: 'CONTRACT FIXTURE', configured: true, auth: 'AUTHENTICATED', discovery: 'DISCOVERY_VERIFIED', generation: 'CONFIGURED_UNTESTED', streaming: 'CONFIGURED_UNTESTED', modelCount: 1, latencyMs: null, lastTestedAt: null, lastError: null };
   await page.route('**/api/build/ai/providers', (route) => route.fulfill({ json: { providers: [{ ...health, providerId: 'gemini', displayName: 'Gemini · CONTRACT FIXTURE' }, { ...health, providerId: 'deepseek', displayName: 'DeepSeek · CONTRACT FIXTURE', generation: 'BLOCKED' }, { ...health, providerId: 'custom-openai', displayName: 'Custom · CONTRACT FIXTURE', configured: false }] } }));
 }
 export async function planFixture(page: Page, product = 'delivery platform') {
+  await operatorSession(page);
   await page.route('**/api/build/ai/prepare', (route) => route.fulfill({ json: { state: 'ROUTING', decision } }));
   await page.route('**/api/build/ai/stream', (route) => completePlan(route, product));
 }

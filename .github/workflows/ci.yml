@@ -168,15 +168,20 @@ jobs:
     # Mobile now lists 1072 tests. Run 49025880649 / job 150798828063 reached
     # 982 of them, every one passing, and was then cancelled at 62m by this very
     # timeout -- not by a runner limit and not by a failing assertion. The suite
-    # needed roughly four more minutes. 90 keeps the whole suite inside one job
-    # with headroom for slower runners and for routes still being added.
+    # needed roughly four more minutes. 90 kept the whole suite inside one job
+    # at the time, but the suite has grown since: desktop and mobile now list
+    # 1128 tests each. On run 52250611512 the mobile job reached 1053/1128 when
+    # the 90-minute limit cancelled it (desktop was cancelled at the same wall
+    # clock), so a cancelled job no longer proves anything either way. 150 keeps
+    # the complete suite inside one job with headroom for slower runners and for
+    # routes still being added.
     #
     # Do not shard or rename these jobs to buy wall clock. The `protect-main`
     # ruleset requires the exact contexts "Browser (desktop)", "Browser (tablet)"
     # and "Browser (mobile)"; a renamed shard never reports, so the required
     # check stays pending and every PR is blocked forever. Widening the timeout
     # preserves both the required context and the complete suite.
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -199,7 +204,14 @@ jobs:
       # Assertions run against a production build. A dev server compiles routes
       # on demand, serves unbundled modules and adds HMR, so it cannot be used
       # to claim anything about what a visitor receives.
+      #
+      # The Playwright dist exposes `window.__kxMascot` for the mascot specs.
+      # `KX_MASCOT_TEST_HOOKS` is inlined at build time (next.config.mjs), so the
+      # browser-test build needs the same flag the webServer receives at runtime.
+      # Only this job sets it; the `verify` production build never does.
       - run: npm run build
+        env:
+          NEXT_PUBLIC_KX_TEST_HOOKS: '1'
 
       - name: Emitted and served stylesheet integrity before browser capture
         run: npm run audit:css-integrity

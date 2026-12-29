@@ -1,0 +1,62 @@
+/* TheThread — the visual connective tissue (v2 brief).
+   A thin violet luminous line on the screen edge. */
+
+.threadContainer {
+  position: fixed;
+  inset-inline-end: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.track {
+  position: relative;
+  width: 2px;
+  height: 240px;
+  background: color-mix(in srgb, var(--violet-soft) 20%, transparent);
+  border-radius: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.node {
+  position: relative;
+  width: 4px;
+  height: 4px;
+  background: color-mix(in srgb, var(--text-3) 40%, transparent);
+  border-radius: 50%;
+  transition: background 0.6s cubic-bezier(.2, .8, .2, 1), box-shadow 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.nodeActive {
+  background: var(--violet-soft);
+  box-shadow: 0 0 8px var(--violet-soft);
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(to bottom, transparent, var(--violet-soft), transparent);
+  filter: blur(2px);
+  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .threadContainer {
+    inset-inline-end: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow, .node {
+    transition: none !important;
+  }
+}

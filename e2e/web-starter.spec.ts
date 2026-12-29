@@ -80,18 +80,22 @@ test('Web starter remains editable and downloadable when browser storage is unav
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('Storage disabled', 'SecurityError'); } });
   });
-  await page.goto('/web?system=corporate-site#systems');
+  // `splash=off` is the documented intro bypass: with browser storage disabled
+  // the runtime cannot read `knoux_seen`, so without it the first-visit film
+  // would own the pointer surface before the workbench can be reached.
+  await page.goto('/web?system=corporate-site&splash=off#systems');
   // With browser storage disabled the stored English visitor preference
   // cannot be read back, so the page honestly falls back to Arabic-first.
   // The real header picker keeps its choice in memory even when persistence
   // throws; switching through it both restores English and proves the
-  // session-only path works without storage. The picker is a client
-  // component, so repeat the gesture until hydration has attached its
-  // handler - a selection made earlier is simply overwritten by hydration.
+  // session-only path works without storage.
+  // The picker is client-hydrated: a selection made before hydration settles
+  // is reset when the header takes over, so retry the real selection until the
+  // document reports the chosen language.
   await expect(async () => {
     await page.locator('header select').selectOption('en');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en', { timeout: 3000 });
-  }).toPass({ timeout: 20000 });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en', { timeout: 2_000 });
+  }).toPass({ timeout: 15_000 });
   const workbench = page.locator('#systems section').filter({ has: page.locator('iframe[srcdoc]') });
   await workbench.getByLabel('Site name', { exact: true }).fill('Unsaved browser preview');
   await expect(workbench.getByRole('status')).toHaveText('Storage unavailable; your edits remain in this preview');

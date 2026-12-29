@@ -9,7 +9,7 @@ import type { RegistryRead } from '@/components/identity/sentinel-registry';
 import type { AwakeningStageProduct } from '@/lib/awakening/stage-products';
 import { QualityControl } from '@/components/QualityControl';
 import { RevealGroup } from '@/components/blocks';
-import { ArchitecturalMap } from '@/components/spatial/ArchitecturalMap';
+import { DivisionGalaxy } from '@/components/spatial/DivisionGalaxy';
 import { MissionPath } from '@/components/spatial/MissionPath';
 import { HomeSoftwareField } from '@/components/HomeSoftwareField';
 import { HomeCinema } from '@/components/HomeCinema';
@@ -144,7 +144,7 @@ export function HomeExperience({
             {t("KNOuX is a headquarters rather than a shop. Every division is a different discipline sharing one data model, one motion grammar, one search and one request architecture.")}
           </p>
         </div>
-        <ArchitecturalMap />
+        <DivisionGalaxy />
       </section>
 
       {/* 02 — Software */}

@@ -1,11 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import { AiCenterPage } from "./AiCenterLayout";
+import { useBuildSession } from "../workspace/BuildSession";
 import { DevPanel, DevEmpty } from "../dev/DevUI";
 import { readRuntimeJson } from './runtime-response';
 import type { UsageRecord, UsageSummary } from '@/lib/ai/types';
 
 export function AiUsagePage() {
+  const session = useBuildSession();
+  const canRead = session.authenticated || session.canRead;
   const [records, setRecords] = useState<UsageRecord[]>([]);
   const [summary, setSummary] = useState<UsageSummary | null>(null);
   const [loading, setLoading] = useState(true);
@@ -19,6 +22,12 @@ export function AiUsagePage() {
     let active = true;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    if (!canRead) {
+      return () => {
+        active = false;
+        controller.abort();
+      };
+    }
     async function load() {
       try {
         const res = await fetch("/api/build/ai/usage", { cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)]) });
@@ -44,7 +53,22 @@ export function AiUsagePage() {
       controller.abort();
       clearTimeout(timer);
     };
-  }, []);
+  }, [canRead]);
+
+  if (!canRead) {
+    return (
+      <AiCenterPage
+        heading={
+          <header className="dev-page-heading" style={{ marginBottom: 16 }}>
+            <span className="dev-mini-label">AI RUNTIME / USAGE</span>
+            <h2>Usage Ledger</h2>
+          </header>
+        }
+      >
+        <p className="dev-note" role="status">AUTH REQUIRED · Sign in with an authorized Build account to read the usage ledger.</p>
+      </AiCenterPage>
+    );
+  }
 
   if (loading)
     return (

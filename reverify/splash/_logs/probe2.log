@@ -1,0 +1,50 @@
+CDP visibility probe: [
+ {
+  "m": "Emulation.setPageVisibility",
+  "p": {
+   "visibility": "hidden"
+  },
+  "ok": false,
+  "err": "cdpSession.send: Protocol error (Emulation.setPageVisibility): 'Emulation.setPageVisibility' wasn't found",
+  "vis": {
+   "hidden": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "m": "Emulation.setPageVisibility",
+  "p": {
+   "visible": false
+  },
+  "ok": false,
+  "err": "cdpSession.send: Protocol error (Emulation.setPageVisibility): 'Emulation.setPageVisibility' wasn't found",
+  "vis": {
+   "hidden": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "m": "Page.setWebLifecycleState",
+  "p": {
+   "state": "hidden"
+  },
+  "ok": false,
+  "err": "cdpSession.send: Protocol error (Page.setWebLifecycleState): Unidentified lifecycle state",
+  "vis": {
+   "hidden": false,
+   "vis": "visible"
+  }
+ },
+ {
+  "m": "Page.setWebLifecycleState",
+  "p": {
+   "state": "frozen"
+  },
+  "ok": true,
+  "r": {},
+  "vis": {
+   "hidden": false,
+   "vis": "visible"
+  }
+ }
+]

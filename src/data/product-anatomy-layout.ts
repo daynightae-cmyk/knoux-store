@@ -302,43 +302,43 @@ function getVisualProperties(
     case 'core':
       return {
         size: baseSize * 2.2,
-        color: '#a18acb', // restrained violet
+        color: '#a58bf8', // restrained violet
         ringStyle: 'double',
       };
     case 'capability':
       return {
         size: baseSize * (emphasis === 'primary' ? 1.5 : 1.2),
-        color: '#c2b5d8', // violet signal
+        color: '#c3b5fc', // violet signal
         ringStyle: 'solid',
       };
     case 'technology':
       return {
         size: baseSize * 1.0,
-        color: '#b8b5b4', // silver
+        color: '#b6b4c2', // silver
         ringStyle: 'dashed',
       };
     case 'boundary':
       return {
         size: baseSize * 1.3,
-        color: '#51455b', // violet-gray
+        color: '#443f5a', // violet-gray
         ringStyle: 'boundary',
       };
     case 'evidence':
       return {
         size: baseSize * 1.1,
-        color: '#e6e2da', // platinum
+        color: '#eae9ed', // platinum
         ringStyle: 'dashed',
       };
     case 'related':
       return {
         size: baseSize * 1.2,
-        color: '#f1eee8', // off-white
+        color: '#f5f4f7', // off-white
         ringStyle: 'solid',
       };
     default:
       return {
         size: baseSize,
-        color: '#9a9899', // muted
+        color: '#908da1', // muted
         ringStyle: 'solid',
       };
   }

@@ -2,26 +2,23 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 /**
- * Regression evidence for the map-marker accessibility fix.
+ * Regression evidence for the headquarters map pin accessibility contract.
  *
- * The world map used to be an `<svg role="img">` containing `role="button"`
- * groups. That is `nested-interactive`: an image role may not contain focusable
- * controls, and axe reports it as a serious violation. The image role is gone and
- * each marker is a native SVG link, so the control and its activation are both
- * real browser behaviour.
- *
- * These tests pin the fix rather than the markup: no interactive descendant of
- * an image role, markers reachable in the tab order, and both Enter and Space
- * selecting a provider.
+ * The map is one `role="group"` SVG whose pins are focusable `role="button"`
+ * groups: no interactive control sits inside an image role, every pin is
+ * reachable in the tab order, carries its selected state in `aria-pressed`,
+ * and both Enter and Space select the pin. The old `[data-universe-marker]`
+ * links belonged to the retired map implementation.
  */
 
 const ROUTE = '/build/free-ai-universe';
-const MARKER = '[data-universe-marker]';
+const MAP = 'svg[role="group"][aria-label^="Headquarters map"]';
+const PIN = `${MAP} [role="button"]`;
 
-test.describe('Free AI Universe marker accessibility', () => {
+test.describe('Free AI Universe map pin accessibility', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(ROUTE, { waitUntil: 'domcontentloaded' });
-    await expect(page.locator(MARKER).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator(PIN).first()).toBeVisible({ timeout: 20_000 });
   });
 
   test('no interactive control is nested inside an image role', async ({ page }) => {
@@ -43,41 +40,53 @@ test.describe('Free AI Universe marker accessibility', () => {
     expect(nested, JSON.stringify(nested, null, 2)).toEqual([]);
   });
 
-  test('markers are keyboard links that respond to Enter and Space', async ({ page }) => {
-    const markers = page.locator(MARKER);
-    expect(await markers.count()).toBeGreaterThan(1);
+  test('pins are keyboard controls that respond to Enter and Space and report their selection', async ({ page }) => {
+    const pins = page.locator(PIN);
+    expect(await pins.count()).toBeGreaterThan(1);
 
-    // Walk the real tab order: programmatic focus would not prove that a
-    // keyboard user can reach the marker, and it does not reliably match
-    // `:focus-visible`.
-    let reached = false;
-    for (let step = 0; step < 200 && !reached; step += 1) {
-      await page.keyboard.press('Tab');
-      reached = await page.evaluate(() => Boolean(document.activeElement?.hasAttribute('data-universe-marker')));
-    }
-    expect(reached, 'a map marker must be reachable with Tab').toBe(true);
+    /**
+     * Walk the real tab order (programmatic focus would not prove keyboard
+     * reachability) until a single-provider pin is focused. Clustered pins
+     * (labels that begin with a count) zoom into their group on activation
+     * before selecting, so the select contract is measured on plain pins.
+     */
+    const tabToPlainPin = async (exclude?: string | null) => {
+      for (let step = 0; step < 160; step += 1) {
+        await page.keyboard.press('Tab');
+        const label = await page.evaluate(() => {
+          const element = document.activeElement;
+          if (!element || element.getAttribute('role') !== 'button') return null;
+          if (!element.closest('svg[role="group"]')) return null;
+          return element.getAttribute('aria-label');
+        });
+        if (label && !/^\d+\s/.test(label) && label !== exclude) return label;
+      }
+      return null;
+    };
 
-    const focused = page.locator(`${MARKER}:focus`);
+    const firstLabel = await tabToPlainPin();
+    expect(firstLabel, 'a plain map pin must be reachable with Tab').not.toBeNull();
+
+    const focused = page.locator(`${PIN}:focus`);
     await expect(focused).toHaveCount(1);
     const indicator = await focused.evaluate((element) => {
       const style = getComputedStyle(element);
       return { style: style.outlineStyle, width: style.outlineWidth };
     });
-    expect(indicator.style, 'a focused marker needs a visible outline').not.toBe('none');
+    expect(indicator.style, 'a focused pin needs a visible outline').not.toBe('none');
     expect(indicator.width).not.toBe('0px');
 
     await page.keyboard.press('Enter');
-    await expect(focused).toHaveAttribute('aria-current', 'true');
+    await expect(focused).toHaveAttribute('aria-pressed', 'true');
 
-    // SVG anchors, unlike buttons, do not activate on Space by default; the
-    // explicit key handler has to do it, and the next marker must take over.
-    const firstId = await focused.getAttribute('data-universe-marker');
-    await page.keyboard.press('Tab');
-    const next = page.locator(`${MARKER}:focus`);
+    // A native button activates on Space too; the pin must do the same, and
+    // the next pin takes the pressed state over.
+    const secondLabel = await tabToPlainPin(firstLabel);
+    expect(secondLabel, 'a second plain pin must be reachable with Tab').not.toBeNull();
+    const next = page.locator(`${PIN}:focus`);
     await expect(next).toHaveCount(1);
-    await expect(next).not.toHaveAttribute('data-universe-marker', firstId ?? '');
     await page.keyboard.press(' ');
-    await expect(next).toHaveAttribute('aria-current', 'true');
-    await expect(page.locator(`${MARKER}[data-universe-marker="${firstId}"]`)).not.toHaveAttribute('aria-current', 'true');
+    await expect(next).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator(`${PIN}[aria-label="${firstLabel}"]`)).toHaveAttribute('aria-pressed', 'false');
   });
 });

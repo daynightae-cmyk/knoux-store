@@ -1,0 +1,6 @@
+t+23s {"intro":{"state":"still","paused":false,"muted":false,"reducedMotion":true,"quiet":true,"time":0,"presence":"full","quality":"medium","pausedByHidden":false},"complete":null,"booted":true,"hasHost":true,"hasKx":true,"id":"yes","t":23157}
+logs: [
+ "warning: [.WebGL-0x291c012d8c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+ "warning: THREE.WARNING: Multiple instances of Three.js being imported."
+]
+rects: {"mark":{"x":796,"y":16,"w":80,"h":80,"bottom":96,"right":876},"enter":{"x":799,"y":812,"w":74,"h":44,"bottom":856,"right":873},"enterText":"╪»╪«┘ê┘ä","skipHidden":true,"active":"kx-btn kx-primary kx-enter","seen":null}

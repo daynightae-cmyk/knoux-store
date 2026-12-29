@@ -80,6 +80,11 @@
 .orbitStage {
   position: relative;
   height: 100%; min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, .8vh, 10px);
+  padding: 2px;
   border-radius: 14px;
   overflow: hidden;
   /* No fill at all: the orbit sits directly on the section's own field, and
@@ -127,10 +132,11 @@
    sheen up top, an equatorial iris, a horizon rim along its lower arc and a
    cheap gradient bloom instead of a heavy shadow. */
 .core {
-  position: absolute; inset-inline-start: 50%; top: 50%;
-  transform: translate(-50%, -50%);
-  display: grid; justify-items: center; align-content: center; gap: 7px;
-  width: clamp(150px, 15vw, 200px); aspect-ratio: 1;
+  position: relative;
+  grid-area: 2 / 2;
+  align-self: center; justify-self: center;
+  display: grid; justify-items: center; align-content: center; gap: 5px;
+  width: clamp(112px, 10.2vw, 148px); aspect-ratio: 1;
   border-radius: 50%;
   background:
     radial-gradient(circle at 32% 20%, color-mix(in srgb, var(--text-1) 28%, transparent), transparent 28%),
@@ -144,7 +150,6 @@
     0 0 110px color-mix(in srgb, var(--brand) 50%, transparent);
   text-align: center;
 }
-:global([dir='rtl']) .core { transform: translate(50%, -50%); }
 .core::after {
   content: ''; position: absolute; inset: -32%; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--brand) 34%, transparent), color-mix(in srgb, var(--brand) 14%, transparent) 44%, transparent 68%);
@@ -153,34 +158,31 @@
    violet above it, so the core reads as lit from inside rather than pasted on. */
 .coreMark {
   position: relative; z-index: 1;
-  width: clamp(52px, 5.4vw, 72px);
+  width: clamp(44px, 3.4vw, 56px);
   filter:
     drop-shadow(0 0 3px var(--text-1))
     drop-shadow(0 0 14px var(--brand))
     drop-shadow(0 0 30px color-mix(in srgb, var(--gold) 50%, transparent));
 }
-.core strong { position: relative; z-index: 1; color: var(--text-1); font-size: clamp(12px, 1.05vw, 14px); letter-spacing: .3em; font-weight: 600; }
-.core small { position: relative; z-index: 1; color: var(--text-2); font: 12px var(--font-mono, monospace); letter-spacing: .24em; }
+.core strong { position: relative; z-index: 1; color: var(--text-1); font-size: clamp(12px, .95vw, 13px); letter-spacing: .18em; font-weight: 600; }
 
 /* The eight stations ride one elliptical orbit around the core, the way the
-   reference places them. `offset-rotate: 0deg` keeps every card upright and
-   readable while it travels; `offset-anchor: center` keeps its middle on the
-   path instead of its corner. Without motion-path support the stations fall
-   back to the same radial layout as fixed percentages. */
+   reference places them. On the wide R3 stage the field is a 3×3 ring: the
+   core holds the middle cell, every station owns one outer cell, and CSS grid
+   mirrors the whole ring automatically in RTL. Each cell is wide enough to
+   carry the label at 12px instead of the ~49px that letter-by-letter wrapping
+   inside a fixed 190px card produced at this width. */
 .station {
-  position: absolute;
-  inset-inline-start: var(--orbit-x);
-  top: var(--orbit-y);
+  position: relative;
   z-index: 2;
-  transform: translate(-50%, -50%);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   grid-template-areas: 'icon text' 'open open';
-  align-items: center; column-gap: 9px; row-gap: 7px;
-  width: min(190px, 21%);
-  padding: 10px 11px;
+  align-content: center; align-items: center; column-gap: 8px; row-gap: 6px;
+  min-width: 0; min-height: 0;
+  padding: 9px 10px;
   border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent);
-  border-radius: 13px;
+  border-radius: 12px;
   background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 58%, transparent), color-mix(in srgb, var(--bg-1) 72%, transparent) 76%);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent),
@@ -189,18 +191,14 @@
   color: var(--text-1); text-decoration: none;
   backdrop-filter: blur(12px);
 }
-:global([dir='rtl']) .station { transform: translate(50%, -50%); }
-@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
-  .station {
-    inset-inline-start: 0;
-    top: 0;
-    transform: none;
-    offset-path: ellipse(33% 40% at 50% 50%);
-    offset-rotate: 0deg;
-    offset-anchor: center;
-  }
-  :global([dir='rtl']) .station { transform: none; }
-}
+.station[data-station='ai command center'] { grid-area: 1 / 2; }
+.station[data-station='model discovery'] { grid-area: 1 / 1; }
+.station[data-station='model routing'] { grid-area: 1 / 3; }
+.station[data-station='providers'] { grid-area: 2 / 1; }
+.station[data-station='docs & knowledge'] { grid-area: 2 / 3; }
+.station[data-station='engineering'] { grid-area: 3 / 1; }
+.station[data-station='build'] { grid-area: 3 / 3; }
+.station[data-station='settings'] { grid-area: 3 / 2; }
 .station::before {
   content: ''; position: absolute; inset-inline-start: 12px; top: -1px;
   width: 42%; height: 1px; pointer-events: none;
@@ -216,7 +214,7 @@
 }
 .stationIcon svg { width: 17px; height: 17px; }
 .stationText { grid-area: text; display: grid; gap: 2px; min-width: 0; }
-.stationText strong { font-size: 12px; font-weight: 600; color: var(--text-1); overflow-wrap: anywhere; }
+.stationText strong { font-size: 12px; font-weight: 600; color: var(--text-1); overflow-wrap: break-word; }
 .stationText small {
   color: var(--text-2); font-size: 12px; line-height: 1.4;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -247,33 +245,10 @@
   .page:not([data-reduced]) .station:hover { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 26%, transparent), inset 0 0 22px color-mix(in srgb, var(--warm-4) 30%, transparent), 0 16px 34px color-mix(in srgb, var(--bg-0) 50%, transparent), 0 0 30px var(--hub-gold-soft); }
   .page:not([data-reduced]) .core { animation: hub-breathe 5.5s ease-in-out infinite alternate; }
   .page:not([data-reduced]) .connectors circle[data-node] { animation: hub-node 2.6s ease-in-out infinite alternate; }
-  .page:not([data-reduced]) .station { animation: hub-arrive 620ms cubic-bezier(.22, .8, .3, 1) backwards; }
+  .page:not([data-reduced]) .station { animation: hub-arrive 620ms cubic-bezier(.22, .8, .3, 1) backwards; animation-delay: calc(var(--orbit-index) * 78ms); }
 }
-/* The stations travel the orbit continuously and evenly: one 48s revolution,
-   each card a 48/8 = 6s phase apart, so the ring never bunches and the motion
-   stays smooth rather than stepped. */
-@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .page:not([data-reduced]) .station {
-      animation:
-        hub-arrive 620ms cubic-bezier(.22, .8, .3, 1) backwards,
-        hub-orbit 48s linear infinite;
-      animation-delay:
-        calc(var(--orbit-index) * 78ms),
-        calc(var(--orbit-index) * -6s);
-    }
-  }
-}
-@keyframes hub-orbit { to { offset-distance: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   .station { animation: none !important; }
-}
-@supports (offset-path: ellipse(50% 50% at 50% 50%)) {
-  /* Reduced motion keeps the ring composed: the stations still sit evenly on
-     the orbit, they simply stop travelling. */
-  @media (prefers-reduced-motion: reduce) {
-    .station { offset-distance: calc(var(--orbit-index) * 12.5%); }
-  }
 }
 @keyframes hub-breathe {
   from { box-shadow: inset 0 0 34px color-mix(in srgb, var(--brand) 30.2%, transparent), 0 0 44px color-mix(in srgb, var(--brand) 23.92%, transparent), 0 0 90px color-mix(in srgb, var(--brand) 14.9%, transparent); }
@@ -304,22 +279,18 @@
 }
 
 /* ---- registry pane ------------------------------------------------------ */
-/* Five owned rows: filters, heading, the scrolling registry, the inspector and
-   the local-project disclosure. Each row keeps its own boundary so a long
-   registry can never push the inspector or the rail out of the viewport. */
-/* Four owned rows: filters, heading, the scrolling registry and the inspector.
-   The local-project disclosure, when the bridge reports one, becomes an
-   implicit auto row so an empty session pays no gap for a panel it does not
-   have. Each row keeps its own boundary, so a long registry can never push the
-   inspector or the rail out of the viewport. */
+/* Four owned rows: the compact toolbar, the titled card (head + scrolling
+   registry + inspector) and the local-project disclosure when the bridge
+   reports one. Each row keeps its own boundary, so a long registry can never
+   push the inspector or the rail out of the viewport. */
 .registryPane {
   position: relative;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   grid-auto-rows: auto;
-  gap: 16px;
+  gap: 12px;
   height: 100%; min-height: 0; min-width: 0;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid transparent;
   border-radius: 20px;
   background:
@@ -338,7 +309,7 @@
 /* The inner registry card: a titled instrument inside the outer glass panel. */
 .registryCard {
   display: grid;
-  grid-template-rows: auto minmax(120px, 1.3fr) minmax(150px, .8fr);
+  grid-template-rows: auto minmax(0, 1.2fr) minmax(0, .85fr);
   min-height: 0; min-width: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--text-2) 26%, transparent);
@@ -351,34 +322,35 @@
 .registryCard[data-inspector='closed'] { grid-template-rows: auto minmax(0, 1fr); }
 .registryCard[data-inspector='closed'] > .inspector { display: none; }
 
-.toolbar { display: grid; gap: 16px; min-width: 0; }
-.tabs { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
-.tabs button {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 28px; padding: 0 11px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent); border-radius: 999px;
-  background: color-mix(in srgb, var(--bg-2) 72%, transparent); color: var(--text-2);
-  font-size: 12px; cursor: pointer; white-space: nowrap;
+/* One compact control row: search, view mode and the family filter. Six
+   families of chip buttons wrapped this pane into four rows at 452px and
+   starved the registry to zero; a real select carries the same filter in
+   one 38px row and reads the same to assistive technology. */
+.toolbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.familyFilter { position: relative; display: flex; align-items: center; flex: 0 1 152px; min-width: 112px; }
+.familyFilter::after {
+  content: ''; position: absolute; inset-inline-end: 12px; top: 50%;
+  width: 6px; height: 6px; pointer-events: none;
+  border-inline-end: 1.5px solid var(--text-2); border-block-end: 1.5px solid var(--text-2);
+  transform: translateY(-70%) rotate(45deg);
 }
-.tabs button span { color: var(--text-2); font-size: 12px; }
-.tabs button:hover { border-color: color-mix(in srgb, var(--warm-4) 62%, transparent); color: var(--text-1); }
-.tabs button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
-.tabs button[aria-pressed='true'] {
-  border-color: color-mix(in srgb, var(--gold) 82%, transparent);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 94%, transparent), color-mix(in srgb, var(--gold) 94%, transparent));
-  color: var(--bg-1); font-weight: 650;
-  box-shadow: 0 0 18px var(--hub-gold-soft), inset 0 1px 0 color-mix(in srgb, var(--text-1) 42%, transparent);
+.familySelect {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; min-height: 38px; padding-inline: 12px 28px;
+  border: 1px solid color-mix(in srgb, var(--text-2) 37%, transparent); border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-1);
+  font: 12px var(--font-arabic, inherit); cursor: pointer;
+  text-overflow: ellipsis;
 }
-.tabs button[aria-pressed='true'] span { color: var(--bg-2); }
+.familySelect option { background: var(--bg-1); color: var(--text-1); }
+.familySelect:focus-visible { outline: 2px solid var(--warm-4); outline-offset: 2px; }
 
-.toolbarRight { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .search {
   flex: 1 1 auto; display: flex; align-items: center; gap: 9px;
   min-height: 38px; min-width: 0; padding: 0 12px;
   border: 1px solid color-mix(in srgb, var(--text-2) 37%, transparent); border-radius: 10px;
   background: color-mix(in srgb, var(--bg-2) 80%, transparent); color: var(--text-2);
 }
-.search .searchInput,
 .search input.searchInput {
   flex: 1; min-width: 0; width: 100%;
   border: 0 !important; border-radius: 0 !important; padding: 0 !important; min-height: 0 !important;
@@ -394,21 +366,21 @@
 .viewToggle button:focus-visible { outline: 2px solid var(--warm-4); outline-offset: -2px; }
 .viewToggle svg { width: 15px; height: 15px; }
 
+/* Two owned lines: the title with its fold control, then the honest count
+   across the full card width. The removed star and the removed second sentence
+   duplicated what the masthead, the rail and the shell footer already say. */
 .registryHead {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center; gap: 12px;
-  padding: 14px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px;
+  padding: 8px 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--text-2) 22%, transparent);
   background: linear-gradient(90deg, color-mix(in srgb, var(--bg-2) 50%, transparent), color-mix(in srgb, var(--bg-1) 34%, transparent));
 }
-.registryStar { color: var(--hub-gold); font-size: 16px; text-shadow: 0 0 14px color-mix(in srgb, var(--gold) 70%, transparent); }
-.registryHeading { min-width: 0; }
-.registryHeading h2 { margin: 0; color: var(--text-1); font-size: 15.5px; font-weight: 600; letter-spacing: -.005em; }
-.registryHeading p { margin: 2px 0 0; color: var(--text-2); font-size: 12px; line-height: 1.4; }
-.registryCount { color: var(--text-2); font: 12px var(--font-mono, monospace); letter-spacing: .1em; white-space: nowrap; }
+.registryHead h2 { margin: 0; flex: 1 1 auto; min-width: 0; color: var(--text-1); font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; }
+.registryCount { flex: 1 0 100%; color: var(--text-2); font: 12px/1.3 var(--font-mono, monospace); letter-spacing: .06em; }
 .inspectorToggle {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 30px; padding: 0 12px;
+  flex: none;
+  min-height: 28px; padding: 0 11px;
   border: 1px solid color-mix(in srgb, var(--text-2) 34%, transparent); border-radius: 999px;
   background: color-mix(in srgb, var(--bg-2) 60%, transparent); color: var(--text-2);
   font-size: 12px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
@@ -583,13 +555,17 @@
 
 /* ---- bottom intelligence / action rail ----------------------------------- */
 /* One floating glass bar across the full width, framed by a warm amber plasma
-   edge so the eye lands on the single action it carries. */
+   edge so the eye lands on the single action it carries. It owns exactly one
+   42px line of content: the fact explanations stay in the DOM as the `title`
+   of their fact, because at the widths the shell gives this band the secondary
+   lines are what pushed the rail to a second row and the rail to overflow the
+   stage. At ≥1600px there is room for them and they come back. */
 .rail {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
-  align-items: center; gap: clamp(12px, 1.8vw, 26px);
-  padding: clamp(15px, 1.9vh, 20px) clamp(18px, 1.9vw, 28px);
+  align-items: center; gap: clamp(10px, 1.4vw, 20px);
+  padding: clamp(10px, 1.2vh, 14px) clamp(16px, 1.6vw, 24px);
   border: 1px solid transparent;
   border-radius: 999px;
   background:
@@ -616,32 +592,31 @@
     radial-gradient(ellipse 46% 70% at 92% 50%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 72%);
   filter: blur(22px);
 }
-.railLead { display: flex; align-items: center; gap: 11px; margin: 0; min-width: 0; }
+.railLead { display: flex; align-items: center; gap: 10px; margin: 0; min-width: 0; }
 .railIcon {
-  display: grid; place-items: center; width: 30px; height: 30px; flex: none;
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none;
   border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); border-radius: 50%;
-  background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--hub-gold); font-size: 14px;
+  background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--hub-gold); font-size: 13px;
   box-shadow: 0 0 14px var(--hub-gold-soft);
 }
-.railLead strong { display: block; color: var(--text-1); font-size: 12.5px; font-weight: 650; letter-spacing: .005em; }
-.railLead small { display: block; color: var(--text-2); font-size: 12px; line-height: 1.35; }
+.railLead strong { min-width: 0; color: var(--text-1); font-size: 12.5px; font-weight: 650; letter-spacing: .005em; }
 .railFacts {
-  display: flex; flex-wrap: wrap; align-items: center; gap: clamp(12px, 1.4vw, 22px);
+  display: flex; flex-wrap: nowrap; align-items: center; gap: clamp(10px, 1.1vw, 16px);
   margin: 0; padding: 0; list-style: none; min-width: 0;
 }
 .railFacts li {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px;
-  align-items: baseline; min-width: 0;
-  padding-inline-start: clamp(12px, 1.4vw, 20px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 7px;
+  align-items: center; min-width: 0;
+  padding-inline-start: clamp(10px, 1vw, 14px);
   border-inline-start: 1px solid color-mix(in srgb, var(--text-2) 20%, transparent);
 }
 .railFacts li:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.railFacts span { grid-row: 1 / span 2; color: var(--text-2); font-size: 12px; }
+.railFacts span { color: var(--text-2); font-size: 12px; }
 .railFacts strong { color: var(--text-1); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.railFacts small { color: var(--text-3); font-size: 12px; line-height: 1.3; }
+.railFacts small { display: none; }
 .railCta {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  min-height: 42px; flex: none; padding: 0 clamp(16px, 1.6vw, 24px);
+  min-height: 42px; flex: none; padding: 0 clamp(14px, 1.4vw, 20px);
   border: 1px solid color-mix(in srgb, var(--gold) 82%, transparent); border-radius: 999px;
   background: linear-gradient(135deg, var(--gold), var(--gold) 58%, var(--err));
   color: var(--bg-1); font-size: 13px; font-weight: 700; letter-spacing: .01em;
@@ -650,6 +625,11 @@
 }
 .railCta:hover { translate: 0 -2px; box-shadow: 0 0 32px color-mix(in srgb, var(--gold) 48%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 58%, transparent); }
 .railCta:focus-visible { outline: 2px solid var(--text-1); outline-offset: 3px; }
+@media (min-width: 1600px) {
+  .railFacts li { align-items: start; gap: 2px 7px; }
+  .railFacts span { grid-row: 1 / span 2; }
+  .railFacts small { display: block; color: var(--text-3); font-size: 12px; line-height: 1.3; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .page:not([data-reduced]) .railCta { transition: box-shadow 200ms ease, translate 200ms ease; }
 }
@@ -679,26 +659,27 @@
   .hub[data-zone='orbit'] .hubMain > .toolsDrawer { display: grid; }
   .hubMain > .registryPane { display: none; }
   .hub[data-zone='registry'] .hubMain > .registryPane { display: grid; }
-  .registryPane { grid-template-rows: auto auto minmax(120px, 1.05fr) minmax(170px, .95fr); }
+  /* One zone at a time: the pane owns a real viewport so the registry keeps
+     its own scroll and the inspector keeps a real band, instead of a list of
+     zero-height rows that clipped every product out of the layout. */
+  .registryPane { grid-template-rows: auto minmax(0, 1fr); height: min(660px, 66dvh); }
   .rail { grid-template-columns: minmax(0, 1fr) auto; border-radius: 20px; }
-  .railFacts { grid-column: 1 / -1; }
+  .railFacts { grid-column: 1 / -1; flex-wrap: wrap; }
 }
 
 @media (max-width: 980px) {
-  .orbitStage { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; border: 1px solid color-mix(in srgb, var(--text-3) 32.16%, transparent); }
+  .orbitStage { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: 10px; padding: 14px; border: 1px solid color-mix(in srgb, var(--text-3) 32.16%, transparent); }
   .connectors { display: none; }
-  .core { position: static; transform: none; grid-column: 1 / -1; justify-self: center; width: 168px; margin-bottom: 6px; }
-  :global([dir='rtl']) .core { transform: none; }
+  .core { position: static; grid-area: auto; grid-column: 1 / -1; justify-self: center; width: 152px; margin-bottom: 6px; }
   .core::after { display: none; }
   /* The smoke halo is inset -64% with a 24px blur, which is larger than the
      stacked stage itself; it produced the last horizontal overflow at 390px. */
   .core::before { display: none; }
-  /* The desktop layout rides the stations along an offset-path ellipse. In the
-     stacked layout they are ordinary grid items, so the path has to be cleared
-     explicitly: offset-path still displaces a static element, which pushed the
-     right-hand stations past the viewport edge at 390px. */
-  .station { position: static; z-index: 2; transform: none; width: auto; offset-path: none; offset-rotate: 0deg; inset-inline-start: auto; top: auto; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
-  :global([dir='rtl']) .station { transform: none; offset-path: none; }
+  /* The desktop ring places each station by attribute. The stacked layout is
+     ordinary flow, so the placements have to be cleared and the cards go back
+     to one row each: icon, text, action. */
+  .station { position: relative; grid-area: auto; align-self: stretch; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'icon text open'; }
+  .station[data-station] { grid-area: auto; }
   .stationText small { -webkit-line-clamp: unset; display: block; }
   .stationOpen { justify-self: auto; align-self: center; }
   .toolsDrawer { height: auto; }
@@ -714,8 +695,9 @@
 
 @media (max-width: 620px) {
   .orbitStage { grid-template-columns: minmax(0, 1fr); }
-  .registryHead { grid-template-columns: auto minmax(0, 1fr); }
-  .registryCount { grid-column: 2; }
+  .toolbar { flex-wrap: wrap; }
+  .toolbar .search { flex: 1 1 100%; }
+  .familyFilter { flex: 1 1 auto; }
   .rail { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
   .railCta { width: 100%; box-sizing: border-box; }
   .productRow { grid-template-columns: 30px minmax(0, 1fr); grid-template-areas: 'glyph body' 'glyph state' 'glyph action'; row-gap: 6px; }

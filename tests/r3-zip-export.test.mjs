@@ -38,7 +38,7 @@ const SOURCES = [
   'package.json',
   'AGENTS.md',
   'src/components/build/r3/zip.ts',
-  'src/components/build/r3/NeonTubeRail.tsx',
+  'src/components/build/r3/LumenFlow.tsx',
   'qa/visual-parity/audit-r3.mjs',
 ];
 

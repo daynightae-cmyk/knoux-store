@@ -2,9 +2,11 @@ import type { Page } from '@playwright/test';
 import type { ProviderWorkspaceSnapshot, ProviderProfile } from '../../src/lib/ai/provider-os/types';
 import { defaultPermissions, EMPTY_CONNECTION } from '../../src/lib/ai/provider-os/policy';
 import { CONTRACT_MODEL } from './build-generator';
+import { operatorSession } from './operator';
 const owner = '11111111-1111-4111-8111-111111111111', credential = '33333333-3333-4333-8333-333333333333', id = '22222222-2222-4222-8222-222222222222';
 /** UI contracts only. SQL/runtime tests separately prove persistence and authorization. */
 export async function providerFixture(page: Page) {
+    await operatorSession(page);
     const markFixture = () => {
         if (!document.body || document.getElementById('provider-contract-fixture-label'))
             return;

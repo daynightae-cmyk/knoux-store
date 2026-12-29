@@ -8,6 +8,9 @@ import { entityById } from '@/data/composer-rules';
 import { TrackOnView } from '@/components/TrackOnView';
 import { ChannelWorkbench } from '@/components/growth/ChannelWorkbench';
 import styles from '@/components/growth/channel-workbench.module.css';
+import { SerpPreview } from '@/components/growth/SerpPreview';
+import { CHANNEL_BRAND_ICONS, brandIcons } from '@/lib/brand-icons';
+import { BrandRow } from '@/components/BrandMark';
 
 export function generateStaticParams() {
   return growthChannelsDetail.map((channel) => ({ slug: channel.slug }));
@@ -30,12 +33,23 @@ export default async function GrowthChannelPage({ params }: { params: Promise<{ 
     .map((id) => entityById.get(id))
     .filter((entity): entity is NonNullable<typeof entity> => Boolean(entity));
   const others = growthChannelsDetail.filter((entry) => entry.id !== channel.id);
+  const brandMarks = brandIcons(CHANNEL_BRAND_ICONS[channel.slug] ?? []);
 
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <TrackOnView event={{ type: 'division_opened', division: 'growth', route: `/growth/${channel.slug}` }} />
       <PageIntro index={channel.code} label="Growth" title={channel.name.replace(/ \([^)]*\)/, '')} italic="channel." description={channel.tagline} />
-      <ChannelWorkbench channel={channel.slug} modules={modules} />
+      {brandMarks.length > 0 ? (
+        <div className="shell" style={{ paddingBlockEnd: 8 }}>
+          <BrandRow icons={brandMarks} label={`Platforms this channel works in: ${brandMarks.map((icon) => icon.name).join(', ')}`} />
+        </div>
+      ) : null}
+      <ChannelWorkbench key={channel.slug} channel={channel.slug} modules={modules} />
+      {channel.slug === 'seo' ? (
+        <section className="shell" style={{ paddingBlock: 'clamp(40px, 6vw, 88px)' }}>
+          <SerpPreview />
+        </section>
+      ) : null}
       <SignalRail division="growth" path={`/growth/${channel.slug}`} />
 
       <section className="shell" style={{ paddingTop: 'clamp(56px, 7vw, 110px)', paddingBottom: 'clamp(70px, 8vw, 130px)' }}>

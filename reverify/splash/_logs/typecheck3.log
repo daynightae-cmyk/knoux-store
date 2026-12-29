@@ -1,0 +1,20 @@
+
+> knoux-digital-headquarters@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+Γ£ô Types generated successfully
+src/components/identity/KnouxIntroV3.tsx(111,13): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(137,11): error TS2322: Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; } & KnouxIntroApi'.
+  Type 'KnouxIntroApi' is not assignable to type '{ getState(): IntroState; }'.
+    The types of 'getState().presence' are incompatible between these types.
+      Type 'string | undefined' is not assignable to type 'string'.
+        Type 'undefined' is not assignable to type 'string'.
+src/components/identity/KnouxIntroV3.tsx(156,28): error TS2322: Type '() => { state: "failed"; }' is not assignable to type '(() => IntroState) & (() => KnouxIntroState)'.
+  Type '() => { state: "failed"; }' is not assignable to type '() => IntroState'.
+    Type '{ state: "failed"; }' is missing the following properties from type 'IntroState': presence, paused, muted, reducedMotion, and 3 more.
+src/components/identity/KnouxIntroV3.tsx(169,63): error TS2322: Type 'null' is not assignable to type '({ getState(): IntroState; } & KnouxIntroApi) | undefined'.

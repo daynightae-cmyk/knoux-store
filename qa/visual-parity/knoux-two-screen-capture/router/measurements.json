@@ -13,40 +13,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 8,
-      "width": 218,
-      "height": 923,
-      "bottom": 931
+      "y": 56,
+      "width": 248,
+      "height": 857,
+      "bottom": 913
     },
     "orbitalRing": {
-      "x": 250,
-      "y": 342,
-      "width": 1370,
-      "height": 479,
-      "bottom": 821
+      "x": 286,
+      "y": 216,
+      "width": 1364,
+      "height": 424,
+      "bottom": 640
     },
     "orbitalInspector": {
-      "x": 268,
-      "y": 748,
-      "width": 1335,
-      "height": 56,
-      "bottom": 804
+      "x": 307,
+      "y": 576,
+      "width": 1322,
+      "height": 49,
+      "bottom": 625
     },
     "orbitalNucleus": {
-      "x": 876,
-      "y": 515,
-      "width": 118,
-      "height": 118,
-      "bottom": 633
+      "x": 893,
+      "y": 341,
+      "width": 150,
+      "height": 150,
+      "bottom": 491
     },
     "routeButton": {
-      "x": 269,
-      "y": 1107,
-      "width": 84,
-      "height": 34,
-      "bottom": 1141
+      "x": 307,
+      "y": 841,
+      "width": 117,
+      "height": 37,
+      "bottom": 878
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -65,40 +65,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 16,
-      "width": 218,
-      "height": 1054,
-      "bottom": 1070
+      "y": 56,
+      "width": 248,
+      "height": 1002,
+      "bottom": 1058
     },
     "orbitalRing": {
-      "x": 250,
-      "y": 349,
-      "width": 1146,
+      "x": 281,
+      "y": 289,
+      "width": 1147,
       "height": 479,
-      "bottom": 828
+      "bottom": 768
     },
     "orbitalInspector": {
-      "x": 265,
-      "y": 755,
-      "width": 1115,
+      "x": 306,
+      "y": 695,
+      "width": 1097,
       "height": 56,
-      "bottom": 811
+      "bottom": 751
     },
     "orbitalNucleus": {
-      "x": 764,
-      "y": 522,
-      "width": 118,
-      "height": 118,
-      "bottom": 640
+      "x": 773,
+      "y": 442,
+      "width": 164,
+      "height": 164,
+      "bottom": 606
     },
     "routeButton": {
-      "x": 269,
-      "y": 1113,
-      "width": 84,
-      "height": 34,
-      "bottom": 1147
+      "x": 306,
+      "y": 983,
+      "width": 117,
+      "height": 41,
+      "bottom": 1024
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -117,40 +117,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 8,
-      "width": 218,
-      "height": 882,
-      "bottom": 890
+      "y": 56,
+      "width": 248,
+      "height": 816,
+      "bottom": 872
     },
     "orbitalRing": {
-      "x": 250,
-      "y": 341,
-      "width": 1138,
-      "height": 479,
-      "bottom": 820
+      "x": 281,
+      "y": 211,
+      "width": 1139,
+      "height": 391,
+      "bottom": 602
     },
     "orbitalInspector": {
-      "x": 265,
-      "y": 747,
-      "width": 1107,
+      "x": 302,
+      "y": 531,
+      "width": 1097,
       "height": 56,
-      "bottom": 803
+      "bottom": 587
     },
     "orbitalNucleus": {
-      "x": 760,
-      "y": 514,
-      "width": 118,
-      "height": 118,
-      "bottom": 632
+      "x": 776,
+      "y": 316,
+      "width": 150,
+      "height": 150,
+      "bottom": 466
     },
     "routeButton": {
-      "x": 269,
-      "y": 1105,
-      "width": 84,
-      "height": 34,
-      "bottom": 1139
+      "x": 302,
+      "y": 803,
+      "width": 117,
+      "height": 37,
+      "bottom": 840
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -169,40 +169,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 8,
-      "width": 218,
-      "height": 750,
-      "bottom": 758
+      "y": 56,
+      "width": 200,
+      "height": 684,
+      "bottom": 740
     },
     "orbitalRing": {
-      "x": 250,
-      "y": 339,
-      "width": 1064,
-      "height": 479,
-      "bottom": 818
+      "x": 232,
+      "y": 199,
+      "width": 1115,
+      "height": 303,
+      "bottom": 503
     },
     "orbitalInspector": {
-      "x": 265,
-      "y": 745,
-      "width": 1034,
+      "x": 247,
+      "y": 436,
+      "width": 1085,
       "height": 56,
-      "bottom": 801
+      "bottom": 492
     },
     "orbitalNucleus": {
-      "x": 723,
-      "y": 512,
-      "width": 118,
-      "height": 118,
-      "bottom": 630
+      "x": 722,
+      "y": 266,
+      "width": 136,
+      "height": 136,
+      "bottom": 402
     },
     "routeButton": {
-      "x": 269,
-      "y": 1103,
-      "width": 84,
-      "height": 34,
-      "bottom": 1137
+      "x": 247,
+      "y": 676,
+      "width": 117,
+      "height": 37,
+      "bottom": 713
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -221,40 +221,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 8,
+      "y": 56,
       "width": 200,
-      "height": 782,
-      "bottom": 790
+      "height": 716,
+      "bottom": 772
     },
     "orbitalRing": {
-      "x": 232,
-      "y": 336,
-      "width": 996,
-      "height": 479,
-      "bottom": 815
+      "x": 231,
+      "y": 198,
+      "width": 1031,
+      "height": 338,
+      "bottom": 536
     },
     "orbitalInspector": {
-      "x": 247,
-      "y": 742,
-      "width": 966,
+      "x": 246,
+      "y": 469,
+      "width": 1001,
       "height": 56,
-      "bottom": 798
+      "bottom": 525
     },
     "orbitalNucleus": {
-      "x": 671,
-      "y": 509,
-      "width": 118,
-      "height": 118,
-      "bottom": 627
+      "x": 679,
+      "y": 282,
+      "width": 136,
+      "height": 136,
+      "bottom": 418
     },
     "routeButton": {
-      "x": 251,
-      "y": 1100,
-      "width": 84,
-      "height": 34,
-      "bottom": 1134
+      "x": 246,
+      "y": 709,
+      "width": 117,
+      "height": 37,
+      "bottom": 746
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -273,40 +273,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "y": 56,
+      "width": 72,
+      "height": 684,
+      "bottom": 740
     },
     "orbitalRing": {
-      "x": 28,
-      "y": 470,
-      "width": 968,
-      "height": 512,
-      "bottom": 982
+      "x": 100,
+      "y": 195,
+      "width": 909,
+      "height": 289,
+      "bottom": 484
     },
     "orbitalInspector": {
-      "x": 43,
-      "y": 791,
-      "width": 938,
-      "height": 174,
-      "bottom": 965
+      "x": 115,
+      "y": 424,
+      "width": 879,
+      "height": 49,
+      "bottom": 473
     },
     "orbitalNucleus": {
-      "x": 402,
-      "y": 538,
-      "width": 220,
-      "height": 71,
-      "bottom": 609
+      "x": 487,
+      "y": 258,
+      "width": 136,
+      "height": 136,
+      "bottom": 394
     },
     "routeButton": {
-      "x": 47,
-      "y": 1268,
-      "width": 84,
-      "height": 34,
-      "bottom": 1302
+      "x": 115,
+      "y": 680,
+      "width": 117,
+      "height": 37,
+      "bottom": 717
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -325,40 +325,40 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "y": 56,
+      "width": 72,
+      "height": 940,
+      "bottom": 996
     },
     "orbitalRing": {
-      "x": 28,
-      "y": 464,
-      "width": 712,
-      "height": 565,
-      "bottom": 1028
+      "x": 100,
+      "y": 230,
+      "width": 654,
+      "height": 438,
+      "bottom": 667
     },
     "orbitalInspector": {
-      "x": 43,
-      "y": 837,
-      "width": 682,
-      "height": 174,
-      "bottom": 1011
+      "x": 125,
+      "y": 585,
+      "width": 604,
+      "height": 71,
+      "bottom": 656
     },
     "orbitalNucleus": {
-      "x": 274,
-      "y": 531,
-      "width": 220,
-      "height": 70,
-      "bottom": 601
+      "x": 389,
+      "y": 310,
+      "width": 77,
+      "height": 77,
+      "bottom": 387
     },
     "routeButton": {
-      "x": 47,
-      "y": 1345,
-      "width": 84,
-      "height": 34,
-      "bottom": 1379
+      "x": 125,
+      "y": 887,
+      "width": 117,
+      "height": 41,
+      "bottom": 928
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -383,34 +383,34 @@
       "bottom": 0
     },
     "orbitalRing": {
-      "x": 20,
-      "y": 557,
-      "width": 350,
-      "height": 897,
-      "bottom": 1455
+      "x": 10,
+      "y": 203,
+      "width": 368,
+      "height": 362,
+      "bottom": 566
     },
     "orbitalInspector": {
-      "x": 35,
-      "y": 1190,
-      "width": 320,
-      "height": 248,
-      "bottom": 1438
+      "x": 25,
+      "y": 467,
+      "width": 338,
+      "height": 90,
+      "bottom": 557
     },
     "orbitalNucleus": {
-      "x": 85,
-      "y": 668,
-      "width": 220,
-      "height": 70,
-      "bottom": 738
+      "x": 158,
+      "y": 313,
+      "width": 72,
+      "height": 72,
+      "bottom": 385
     },
     "routeButton": {
-      "x": 39,
-      "y": 1833,
-      "width": 84,
-      "height": 34,
-      "bottom": 1867
+      "x": 25,
+      "y": 758,
+      "width": 105,
+      "height": 37,
+      "bottom": 795
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -435,34 +435,34 @@
       "bottom": 0
     },
     "orbitalRing": {
-      "x": 20,
-      "y": 570,
-      "width": 320,
-      "height": 897,
-      "bottom": 1467
+      "x": 10,
+      "y": 203,
+      "width": 338,
+      "height": 318,
+      "bottom": 522
     },
     "orbitalInspector": {
-      "x": 35,
-      "y": 1202,
-      "width": 290,
-      "height": 248,
-      "bottom": 1450
+      "x": 25,
+      "y": 423,
+      "width": 308,
+      "height": 90,
+      "bottom": 513
     },
     "orbitalNucleus": {
-      "x": 70,
-      "y": 680,
-      "width": 220,
-      "height": 70,
-      "bottom": 750
+      "x": 143,
+      "y": 291,
+      "width": 72,
+      "height": 72,
+      "bottom": 363
     },
     "routeButton": {
-      "x": 39,
-      "y": 1907,
-      "width": 84,
-      "height": 34,
-      "bottom": 1941
+      "x": 25,
+      "y": 714,
+      "width": 105,
+      "height": 37,
+      "bottom": 751
     },
-    "routeButtonVisible": false,
+    "routeButtonVisible": true,
     "providerNodes": 15,
     "providerNodeOverlaps": 0,
     "providerNodesOutsideStage": 0
@@ -481,38 +481,38 @@
     },
     "sidebar": {
       "x": 0,
-      "y": 16,
-      "width": 218,
-      "height": 1054,
-      "bottom": 1070
+      "y": 56,
+      "width": 248,
+      "height": 1002,
+      "bottom": 1058
     },
     "orbitalRing": {
-      "x": 250,
-      "y": 128,
-      "width": 1146,
+      "x": 281,
+      "y": 289,
+      "width": 1147,
       "height": 479,
-      "bottom": 607
+      "bottom": 768
     },
     "orbitalInspector": {
-      "x": 265,
-      "y": 534,
-      "width": 1115,
+      "x": 306,
+      "y": 695,
+      "width": 1097,
       "height": 56,
-      "bottom": 590
+      "bottom": 751
     },
     "orbitalNucleus": {
-      "x": 764,
-      "y": 301,
-      "width": 118,
-      "height": 118,
-      "bottom": 419
+      "x": 773,
+      "y": 442,
+      "width": 164,
+      "height": 164,
+      "bottom": 606
     },
     "routeButton": {
-      "x": 269,
-      "y": 891,
-      "width": 84,
-      "height": 34,
-      "bottom": 925
+      "x": 306,
+      "y": 983,
+      "width": 117,
+      "height": 41,
+      "bottom": 1024
     },
     "routeButtonVisible": true,
     "providerNodes": 15,
@@ -520,7 +520,7 @@
     "providerNodesOutsideStage": 0
   },
   "decision-text": {
-    "text": "Sign in with Build access to resolve a route."
+    "text": "Routing DecisionCloseROUTE FAILEDSign in with Build access to resolve a route.ROUTE FAILEDSign in with Build access to resolve a route.Details"
   },
   "manual-empty-disabled": {
     "routeDisabled": true

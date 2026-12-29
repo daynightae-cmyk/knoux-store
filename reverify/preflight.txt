@@ -1,0 +1,29 @@
+=== PREFLIGHT (02_AGENT_PROMPT 9.1) 2026-12-23 04:11:18 ===
+--- toplevel/remote/branch ---
+K:/Knoux Projects/KNOuX Store/Base
+origin	https://github.com/daynightae-cmyk/knoux-store.git (fetch) origin	https://github.com/daynightae-cmyk/knoux-store.git (push)
+main
+--- HEAD vs origin/main ---
+HEAD=e77e8f76982d7d688556ae5d93fd9be4fc8747ad
+origin/main=4df88577deab5ab06529b60a9a1fb99643bfd15a
+--- fetch ---
+
+origin/main(after fetch)=4df88577deab5ab06529b60a9a1fb99643bfd15a
+ahead/behind=76	4
+--- porcelain count ---
+43
+--- stash list ---
+
+--- .next type ---
+Mode  LinkType Target
+----  -------- ------
+d----
+--- port 3342 ---
+listen=LocalAddress                        LocalPort RemoteAddress                       RemotePort State       AppliedSetting
+------------                        --------- -------------                       ---------- -----       --------------
+::                                  3342      ::                                  0          Listen
+process=ProcessId Name     CommandLine
+--------- ----     -----------
+     3512 node.exe "C:\Program Files\nodejs\node.exe" "K:\Knoux Projects\KNOuX Store\Base\node_modules\next\dist\server…
+--- environment (summary) ---
+env keys=environment,host,note,providers,signals,verificationRunner

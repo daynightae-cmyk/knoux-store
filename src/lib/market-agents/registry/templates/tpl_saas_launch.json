@@ -44,7 +44,7 @@
     { "id": "pricing_tiers", "label": "Pricing Tiers", "type": "config", "description": "Tier data with Stripe price IDs, features, limits", "defaultValue": "[]" },
     { "id": "faq_items", "label": "FAQ Items", "type": "component", "description": "Question and answer pairs for FAQ section", "defaultValue": "[]" },
     { "id": "testimonials", "label": "Testimonials", "type": "component", "description": "Social proof cards with author, role, quote", "defaultValue": "[]" },
-    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#9c6bff" },
+    { "id": "accent_color", "label": "Accent Color", "type": "color", "description": "Primary brand color", "defaultValue": "#8a5cf3" },
     { "id": "primary_cta", "label": "Primary CTA", "type": "text", "description": "Main call-to-action button text", "defaultValue": "Start Free Trial" },
     { "id": "analytics_id", "label": "Analytics ID", "type": "config", "description": "GA4 Measurement ID or Plausible domain", "defaultValue": "" }
   ],

@@ -334,7 +334,7 @@
 }
 .monitorHead p {
   margin: 3px 0 0;
-  font-size: 9px;
+  font-size: 10px;
   color: var(--text-3);
 }
 .online {
@@ -1144,18 +1144,18 @@
   .scene { padding-inline: 14px; }
   .title { gap: 9px; font-size: clamp(22px, 6.9vw, 32px); letter-spacing: .5px; }
   .arabic { font-size: clamp(14px, 4vw, 18px); }
-  .edition { font-size: 8px; letter-spacing: .24em; }
+  .edition { font-size: 10px; letter-spacing: .24em; }
   .gateway { width: min(88vw, 360px); height: auto; aspect-ratio: 1; }
   .libraryNav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .libraryNav small { white-space: normal; }
   .pillars { width: 100%; gap: 7px; }
   .pillar { padding: 9px 10px; gap: 7px; border-radius: 12px; }
   .pillarTitle { font-size: 11px; white-space: normal; line-height: 1.2; }
-  .pillarMeta { font-size: 9px; }
+  .pillarMeta { font-size: 10px; }
   .features { width: 100%; }
   .features a { gap: 9px; padding: 11px 12px; }
   .features b { font-size: 12px; }
-  .features small { font-size: 9px; white-space: normal; }
+  .features small { font-size: 10px; white-space: normal; }
   .enter { min-height: 50px; }
 }
 
@@ -1165,7 +1165,7 @@
   .header { padding-top: 4px; }
   .title { font-size: clamp(26px, 3vw, 40px); }
   .arabic { margin-top: 2px; font-size: 15px; }
-  .edition { margin-top: 1px; font-size: 9px; }
+  .edition { margin-top: 1px; font-size: 10px; }
   .gateway { width: min(56vh, 400px); height: auto; }
   .pillars { margin-top: 6px; }
   .library { display: none; }

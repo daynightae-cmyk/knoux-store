@@ -13,8 +13,11 @@ export async function GET(request: NextRequest) {
     const instance = await requestProjectAdapter(request);
     // The cache key identifies the snapshot; the root itself is already in the
     // payload, so it need not appear in a shared key.
+    // `slow:` puts this walk in the longer-window family; the window is cleared
+    // the moment any mutating workspace call (or a project import) lands, so an
+    // edit followed by a refresh never answers from a stale tree.
     const snapshot = await withShortCache(
-      `project:${instance.environment}:${instance.id}:${request.nextUrl.searchParams.get('project') ? await resolveBuildOwnerId() : 'checkout'}:${request.nextUrl.searchParams.get('project') ?? ''}`,
+      `slow:project:${instance.environment}:${instance.id}:${request.nextUrl.searchParams.get('project') ? await resolveBuildOwnerId() : 'checkout'}:${request.nextUrl.searchParams.get('project') ?? ''}`,
       () => instance.snapshot(),
     );
     const capabilities = instance.capabilities();

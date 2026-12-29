@@ -348,6 +348,7 @@ test("mergeCostBasis returns UNKNOWN when all UNKNOWN", () => {
 
 test("manual mode honours explicit selection", () => {
   const healthMap = new Map([["openai", OPENAI_HEALTH]]);
+  registry.setDiscoveryCache("openai", [GPT41_DISCOVERED], "LIVE");
   const decision = router.routeV2(
     {
       taskClass: "general",
@@ -360,8 +361,31 @@ test("manual mode honours explicit selection", () => {
     },
     healthMap,
   );
+  registry.clearDiscoveryCache("openai");
   assert.equal(decision.mode, "manual");
   assert.equal(decision.selected?.providerId, "openai");
+});
+
+test("manual mode refuses a model absent from the discovered catalogue", () => {
+  const healthMap = new Map([["openai", OPENAI_HEALTH]]);
+  registry.clearDiscoveryCache("openai");
+  const decision = router.routeV2(
+    {
+      taskClass: "general",
+      contextRequirement: 0,
+      visionRequired: false,
+      toolsRequired: false,
+      structuredOutputRequired: false,
+      mode: "manual",
+      manualSelection: { providerId: "openai", modelId: "gpt-4.1" },
+    },
+    healthMap,
+  );
+  assert.equal(decision.status, "unavailable");
+  assert.equal(decision.selected, null);
+  assert.equal(decision.fallbackChain.length, 0);
+  assert.ok(decision.blocker?.includes("not overridden"));
+  assert.equal(decision.candidates[0]?.accepted, false);
 });
 
 test("manual mode rejects unconfigured without override", () => {
@@ -862,6 +886,15 @@ test("streaming a canonical model still builds the streaming URL", async () => {
 // own registry before anything is written.
 // ---------------------------------------------------------------------------
 
+const GPT41_DISCOVERED = {
+  providerId: "openai",
+  modelId: "gpt-4.1",
+  displayName: "GPT-4.1",
+  contextWindow: 1047576,
+  modalities: { text: true },
+  capabilities: { vision: "SUPPORTED", tools: "SUPPORTED", structuredOutput: "SUPPORTED" },
+};
+
 const OPENAI_HEALTH = {
   providerId: "openai",
   displayName: "OpenAI",
@@ -893,7 +926,9 @@ const manualInput = (providerId) => ({
 
 test("manual mode keys health by the registry's own provider id", () => {
   const healthMap = new Map([["openai", OPENAI_HEALTH]]);
+  registry.setDiscoveryCache("openai", [GPT41_DISCOVERED], "LIVE");
   const decision = router.routeV2(manualInput("openai"), healthMap);
+  registry.clearDiscoveryCache("openai");
   assert.equal(decision.status, "resolved");
   assert.deepEqual(Object.keys(decision.health), ["openai"]);
 });

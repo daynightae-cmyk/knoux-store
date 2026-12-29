@@ -14,8 +14,12 @@ test.beforeEach(async ({ page }) => {
  */
 async function openAssistant(page: Page) {
   const launcher = page.getByRole('button', { name: /KNOuX Assistant/ });
+  const assistantTab = page.getByRole('tab', { name: 'Assistant', exact: true });
+  // The workspace mounts into the shell asynchronously; wait for either entry
+  // point instead of racing the first hydration frame.
+  await expect(launcher.or(assistantTab).first()).toBeVisible();
   if (!(await launcher.isVisible())) {
-    await page.getByRole('tab', { name: 'Assistant', exact: true }).click();
+    await assistantTab.click();
   }
   await launcher.click();
   await expect(page.getByRole('dialog', { name: 'KNOuX Assistant' })).toBeVisible();
@@ -68,7 +72,7 @@ test('main Build prompt calls the canonical stream and renders a reviewable prop
   await engineering.click();
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
   if (await menu.isVisible()) await menu.click();
-  await page.locator('.dev-nav-link[href="/build"]').click();
+  await page.locator('.r3-nav-link[href="/build"]').click();
   await expect(page.locator('[data-region="plan-ready"]')).toBeVisible();
 
   // ---- Live R3 finished-plan review: Studio → Artifacts → PlanSystemMap. ----

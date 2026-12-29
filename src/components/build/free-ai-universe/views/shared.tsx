@@ -23,7 +23,7 @@ export function StatTile({ label, value, hint, accent }: Readonly<{ label: strin
   return <article className={accent ? styles.statTileAccent : styles.statTile}>
     <span>{label}</span>
     <strong>{value}</strong>
-    {hint ? <small>{hint}</small> : null}
+    {hint ? <small title={hint}>{hint}</small> : null}
   </article>;
 }
 
@@ -45,7 +45,6 @@ export function SearchInput({ value, onChange, placeholder }: Readonly<{ value: 
   return <label className={styles.searchField}>
     <span className={styles.searchGlyph} aria-hidden="true">⌕</span>
     <input type="search" value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} aria-label={placeholder} />
-    <kbd aria-hidden="true">⌘ K</kbd>
   </label>;
 }
 

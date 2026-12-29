@@ -2,3 +2,7 @@ name: KNOuX maintained runtime source
 paths-ignore:
   - references/**
   - .claude/**
+  # Generated bundles of vendor/knoux-identity-src. The hand-written source in
+  # vendor/knoux-identity-src/src is still scanned.
+  - vendor/knoux-identity-src/dist/**
+  - public/vendor/knoux-identity/**

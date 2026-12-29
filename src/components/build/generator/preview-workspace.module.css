@@ -328,7 +328,7 @@
 }
 :global([dir='rtl']) .phases li:not(:first-child)::before { left: auto; right: -50%; }
 .phases li > span { position: relative; background-color: var(--bg-2); }
-.phases [data-state='done']::before { background: linear-gradient(90deg,var(--bg-2),color-mix(in srgb, var(--cyan) 63.14%, transparent),color-mix(in srgb, var(--ok) 41.18%, transparent)); }
+.phases [data-state='done']::before { background: linear-gradient(90deg,var(--bg-2),color-mix(in srgb, var(--violet-soft) 63.14%, transparent),color-mix(in srgb, var(--ok) 41.18%, transparent)); }
 .phases [data-state='active']::before {
   background: linear-gradient(90deg,color-mix(in srgb, var(--gold) 13.33%, transparent) 0%,color-mix(in srgb, var(--gold) 80%, transparent) 36%,var(--text-1) 50%,color-mix(in srgb, var(--gold) 80%, transparent) 64%,color-mix(in srgb, var(--gold) 13.33%, transparent) 100%);
   background-size: 240% 100%; box-shadow: 0 0 7px color-mix(in srgb, var(--gold) 40%, transparent);

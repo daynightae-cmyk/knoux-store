@@ -21,33 +21,33 @@
     "hubHero": {
       "x": 286,
       "y": 76,
-      "width": 1005,
-      "height": 95,
-      "bottom": 171
+      "width": 998,
+      "height": 84,
+      "bottom": 160
     },
     "hubQuick": {
       "x": 286,
-      "y": 367,
-      "width": 1005,
-      "height": 116,
-      "bottom": 483
+      "y": 295,
+      "width": 998,
+      "height": 115,
+      "bottom": 411
     },
     "hubProjects": {
       "x": 286,
-      "y": 504,
-      "width": 1005,
-      "height": 154,
-      "bottom": 658
+      "y": 431,
+      "width": 998,
+      "height": 181,
+      "bottom": 612
     },
     "hubTemplates": null,
     "hubIntegrations": null,
     "hubDeployment": null,
     "hubActivity": {
-      "x": 1328,
-      "y": 458,
-      "width": 113,
-      "height": 15,
-      "bottom": 473
+      "x": 1322,
+      "y": 554,
+      "width": 123,
+      "height": 17,
+      "bottom": 571
     },
     "hubAssistant": null
   },
@@ -73,33 +73,33 @@
     "hubHero": {
       "x": 281,
       "y": 73,
-      "width": 1149,
-      "height": 42,
-      "bottom": 115
+      "width": 812,
+      "height": 80,
+      "bottom": 154
     },
     "hubQuick": {
       "x": 281,
-      "y": 199,
-      "width": 1149,
-      "height": 65,
-      "bottom": 264
+      "y": 285,
+      "width": 812,
+      "height": 115,
+      "bottom": 401
     },
     "hubProjects": {
       "x": 281,
-      "y": 283,
-      "width": 1149,
-      "height": 96,
-      "bottom": 379
+      "y": 419,
+      "width": 812,
+      "height": 342,
+      "bottom": 762
     },
     "hubTemplates": null,
     "hubIntegrations": null,
     "hubDeployment": null,
     "hubActivity": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "x": 1128,
+      "y": 559,
+      "width": 123,
+      "height": 17,
+      "bottom": 576
     },
     "hubAssistant": null
   },
@@ -125,33 +125,33 @@
     "hubHero": {
       "x": 281,
       "y": 73,
-      "width": 1141,
-      "height": 42,
-      "bottom": 115
+      "width": 806,
+      "height": 80,
+      "bottom": 153
     },
     "hubQuick": {
       "x": 281,
-      "y": 198,
-      "width": 1141,
-      "height": 65,
-      "bottom": 263
+      "y": 284,
+      "width": 806,
+      "height": 115,
+      "bottom": 400
     },
     "hubProjects": {
       "x": 281,
-      "y": 282,
-      "width": 1141,
-      "height": 96,
-      "bottom": 378
+      "y": 419,
+      "width": 806,
+      "height": 167,
+      "bottom": 586
     },
     "hubTemplates": null,
     "hubIntegrations": null,
     "hubDeployment": null,
     "hubActivity": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "x": 1121,
+      "y": 559,
+      "width": 123,
+      "height": 17,
+      "bottom": 576
     },
     "hubAssistant": null
   },
@@ -177,33 +177,33 @@
     "hubHero": {
       "x": 232,
       "y": 72,
-      "width": 1117,
-      "height": 42,
-      "bottom": 114
+      "width": 799,
+      "height": 66,
+      "bottom": 138
     },
     "hubQuick": {
       "x": 232,
-      "y": 195,
-      "width": 1117,
-      "height": 65,
-      "bottom": 260
+      "y": 261,
+      "width": 799,
+      "height": 102,
+      "bottom": 364
     },
     "hubProjects": {
       "x": 232,
-      "y": 277,
-      "width": 1117,
-      "height": 96,
-      "bottom": 373
+      "y": 382,
+      "width": 799,
+      "height": 119,
+      "bottom": 500
     },
     "hubTemplates": null,
     "hubIntegrations": null,
     "hubDeployment": null,
     "hubActivity": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "x": 1063,
+      "y": 494,
+      "width": 123,
+      "height": 17,
+      "bottom": 511
     },
     "hubAssistant": null
   },
@@ -229,33 +229,33 @@
     "hubHero": {
       "x": 231,
       "y": 71,
-      "width": 1033,
-      "height": 42,
-      "bottom": 113
+      "width": 735,
+      "height": 64,
+      "bottom": 136
     },
     "hubQuick": {
       "x": 231,
-      "y": 190,
-      "width": 1033,
-      "height": 65,
-      "bottom": 255
+      "y": 258,
+      "width": 735,
+      "height": 133,
+      "bottom": 391
     },
     "hubProjects": {
       "x": 231,
-      "y": 272,
-      "width": 1033,
-      "height": 96,
-      "bottom": 368
+      "y": 408,
+      "width": 735,
+      "height": 120,
+      "bottom": 528
     },
     "hubTemplates": null,
     "hubIntegrations": null,
     "hubDeployment": null,
     "hubActivity": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "x": 997,
+      "y": 492,
+      "width": 123,
+      "height": 17,
+      "bottom": 509
     },
     "hubAssistant": null
   },
@@ -281,33 +281,33 @@
     "hubHero": {
       "x": 100,
       "y": 68,
-      "width": 911,
-      "height": 42,
-      "bottom": 110
+      "width": 619,
+      "height": 79,
+      "bottom": 147
     },
     "hubQuick": {
       "x": 100,
-      "y": 185,
-      "width": 911,
-      "height": 65,
-      "bottom": 250
+      "y": 283,
+      "width": 619,
+      "height": 135,
+      "bottom": 418
     },
     "hubProjects": {
       "x": 100,
-      "y": 266,
-      "width": 911,
-      "height": 96,
-      "bottom": 362
+      "y": 434,
+      "width": 619,
+      "height": 72,
+      "bottom": 506
     },
     "hubTemplates": null,
     "hubIntegrations": null,
     "hubDeployment": null,
     "hubActivity": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0
+      "x": 750,
+      "y": 488,
+      "width": 123,
+      "height": 17,
+      "bottom": 505
     },
     "hubAssistant": null
   },
@@ -334,22 +334,22 @@
       "x": 100,
       "y": 68,
       "width": 656,
-      "height": 40,
-      "bottom": 108
+      "height": 50,
+      "bottom": 118
     },
     "hubQuick": {
       "x": 100,
-      "y": 238,
+      "y": 253,
       "width": 656,
-      "height": 81,
-      "bottom": 319
+      "height": 136,
+      "bottom": 389
     },
     "hubProjects": {
       "x": 100,
-      "y": 335,
+      "y": 405,
       "width": 656,
-      "height": 94,
-      "bottom": 429
+      "height": 203,
+      "bottom": 608
     },
     "hubTemplates": null,
     "hubIntegrations": null,
@@ -386,21 +386,21 @@
       "x": 10,
       "y": 66,
       "width": 370,
-      "height": 38,
-      "bottom": 104
+      "height": 37,
+      "bottom": 103
     },
     "hubQuick": {
       "x": 10,
-      "y": 255,
+      "y": 242,
       "width": 370,
-      "height": 59,
-      "bottom": 314
+      "height": 88,
+      "bottom": 330
     },
     "hubProjects": {
       "x": 10,
-      "y": 330,
+      "y": 346,
       "width": 370,
-      "height": 92,
+      "height": 77,
       "bottom": 422
     },
     "hubTemplates": null,
@@ -438,22 +438,22 @@
       "x": 10,
       "y": 66,
       "width": 340,
-      "height": 38,
-      "bottom": 104
+      "height": 37,
+      "bottom": 103
     },
     "hubQuick": {
       "x": 10,
-      "y": 206,
+      "y": 242,
       "width": 340,
-      "height": 75,
-      "bottom": 281
+      "height": 92,
+      "bottom": 334
     },
     "hubProjects": {
       "x": 10,
-      "y": 297,
+      "y": 350,
       "width": 340,
-      "height": 92,
-      "bottom": 389
+      "height": 22,
+      "bottom": 372
     },
     "hubTemplates": null,
     "hubIntegrations": null,

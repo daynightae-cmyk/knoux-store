@@ -64,7 +64,7 @@ export function SolutionsMissionPath({ missions }: { missions: MissionRecord[] }
             </div>
           </div>
           <div id="solution-layer-detail" className={styles.layerDetail} aria-live="polite" aria-atomic="true">
-            <h4>{layer.label}</h4><p>{layer.because}</p>
+            <h3>{layer.label}</h3><p>{layer.because}</p>
             <nav aria-label={`${layer.label} documented systems and services`}>
               {linksFor(layer.entityIds).map(entity => <Link key={entity.id} href={entity.route}>{entity.name} <span aria-hidden="true">↗</span></Link>)}
             </nav>

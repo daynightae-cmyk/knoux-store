@@ -1,0 +1,55 @@
+{
+  "id": "skill_knoux_connector_compass",
+  "slug": "knoux-connector-compass",
+  "displayName": "KNOuX Connector Compass",
+  "version": "1.0.0",
+  "status": "active",
+  "kind": "connector",
+  "summary": "بوصلة الوصل: يرشدك من «عندي مفتاح مزوّد» إلى «موصول فعليًا» عبر مزود واحد موصى به بناءً على المهمة والميزانية، بخطوات موثقة من سجل المزودين الحقيقي.",
+  "mission": "أقصر طريق موثّق من المفتاح إلى أول طلب ناجح، بلا تخزين أي سرّ في الواجهة.",
+  "role": "connection",
+  "exclusivity": "knoux-original",
+  "seal": {
+    "mark": "K",
+    "label": "KNOuX Original",
+    "description": "حزمة أصلية من ورشة KNOuX — تعمل فوق Provider Catalog وسجل المزودين المعتمد."
+  },
+  "capabilities": [
+    "provider_match",
+    "key_walkthrough",
+    "first_request_probe",
+    "credential_vault_guidance",
+    "fallback_planning"
+  ],
+  "nonGoals": [
+    "استقبال المفاتيح في الواجهة",
+    "قياس الاستهلاك",
+    "الوساطة مع المزوّد"
+  ],
+  "steps": [
+    { "n": "01", "title": "قراءة المهمة", "text": "ما نوع المهمة؟ توليد، مراجعة، رؤية، أو تضمين؟ من سجل القدرات الحقيقي." },
+    { "n": "02", "title": "مطابقة المزوّد", "text": "أفضل مزوّد متاح من الكتالوج المُثبت — بديل واحد على الأقل." },
+    { "n": "03", "title": "خطوة المفتاح", "text": "الوصول لصفحة المفاتيح الرسمية للمزوّد — المفتاح لا يُكتب هنا أبدًا." },
+    { "n": "04", "title": "أول اتصال", "text": "طلب تحقق واحد صغير وإثبات الاستجابة — بعد البقاء في الخزنة المعتمدة." }
+  ],
+  "inputs": [
+    { "id": "taskType", "label": "نوع المهمة", "required": true, "kind": "text" },
+    { "id": "budgetTone", "label": "تفضيل الكلفة", "required": false, "kind": "text" }
+  ],
+  "outputs": [
+    { "id": "recommendation", "label": "المزوّد الموصى به", "kind": "document" },
+    { "id": "walkthrough", "label": "خطوات الوصل", "kind": "document" },
+    { "id": "fallback", "label": "خطة البديل", "kind": "document" }
+  ],
+  "agentSlugs": ["researcher", "architect"],
+  "permissionLevel": "read",
+  "providerRequirements": {
+    "required": false,
+    "categories": [],
+    "capabilities": [],
+    "localRuntimeOk": true
+  },
+  "approvalPolicy": { "required": false, "approvers": [] },
+  "outputArtifactTypes": ["provider_recommendation", "connection_walkthrough"],
+  "compat": { "buildSurfaces": ["providers", "services", "market"] }
+}

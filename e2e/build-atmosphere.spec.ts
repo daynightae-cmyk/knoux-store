@@ -51,9 +51,6 @@ test('shared atmosphere is bounded, click-through, static in reduced motion and 
 
 test('real launcher activation coalesces repeated triggers and follows all four phases before settling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto('/build');
-  // The projector listener lives in the dynamically imported workspace; wait
-  // for its landmark before dispatching the New build gesture.
-  await expect(page.locator('#build-workspace')).toBeVisible();
   // /build is the R3 shell. CosmicSky decorates its own parent element
   // (`stage = surface.parentElement`, CosmicSky.tsx:291); on this route that is
   // the `.r3-shell` root — the R3 counterpart of the legacy `.dev-shell__stage`
@@ -95,13 +92,13 @@ test('real launcher activation coalesces repeated triggers and follows all four 
       }
     }).observe(host, { attributes: true, attributeFilter: ['data-cosmic-phase'], attributeOldValue: true });
   });
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: /Open workspace navigation/ }).click();
+  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   await page.getByRole('button', { name: 'New build', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Project launcher' })).toBeVisible();
   await expect(stage).toHaveAttribute('data-cosmic-energy', 'active');
   await page.keyboard.press('Escape');
   // Getting Started is another real activation entry, but cannot stack with New build.
-  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: /Open workspace navigation/ }).click();
+  if (page.viewportSize()!.width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
   // R3 names its destination links `.r3-nav-link` (R3Shell.tsx:143); the legacy
   // `.dev-nav-link` class exists only on the non-/build routes. Same Getting
   // Started link, same href="/build" — the real R3 element, not a retarget.
@@ -244,6 +241,10 @@ for (const [width, height] of viewports) {
       const context = await browser.newContext({ baseURL, viewport: { width, height }, reducedMotion: 'no-preference', hasTouch: width < 500,
         ...(process.env.KNOUX_RECORD_VIDEO === '1' ? { recordVideo: { dir: evidence, size: { width, height } } } : {}) });
       await context.addInitScript(() => {
+        // Returning-visitor state, matching the suite's default storageState:
+        // this test measures the live Build stage, not the first-visit film
+        // (which would otherwise replay over the scene on a fresh origin).
+        localStorage.setItem('knoux_seen', '1');
         sessionStorage.setItem('knoux-dev-entry-intent', 'Measured live layout; no generated runtime claim');
         const cues: string[] = [];
         (window as unknown as { measuredAtmosphereCues: string[] }).measuredAtmosphereCues = cues;
@@ -260,7 +261,10 @@ for (const [width, height] of viewports) {
         if (width <= 1024) await page.getByRole('button', { name: 'Open workspace navigation' }).click();
         await page.getByRole('button', { name: 'New build', exact: true }).click(); await page.keyboard.press('Escape');
       } else {
-        const bounds = await page.locator('.dev-shell__stage').boundingBox();
+        // VISUAL_R3/R4: every Build destination, /build/engineering included,
+        // renders inside the shared R3 shell; the stage is the main region
+        // (the retired `.dev-shell__stage` no longer exists on any route).
+        const bounds = await page.locator('.r3-main').boundingBox();
         if (bounds) {
           if (width < 500) await page.touchscreen.tap(bounds.x + bounds.width * .8, bounds.y + bounds.height * .35);
           else await page.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height * .35);
