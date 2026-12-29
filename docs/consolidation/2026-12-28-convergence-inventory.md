@@ -209,6 +209,81 @@ two commits titled `fix(navigation): paint every signature phase before
 dissolution` and `test(e2e): stabilise hydration, R3 navigation and gated
 transition/film checks`.
 
+## 6b. Round 2 (2026-12-29): CI blockers, hub layout repair, origin/main merge
+
+CI run `52354441191` on `179e3ede` was green in every job except two browser
+jobs: **Browser (desktop)** (8 failures in `build-generator-visual.spec.ts`:
+1600x1000, 1440x900, 1366x768, 1280x800, 430x932, 390x844, 375x812, 360x800)
+and **Browser (mobile)** (`accessibility.spec.ts` keyboard focus indicator on
+`/build`; `build-cinematic.spec.ts` real-preview spec timing out on the hidden
+Route select). Root causes and fixes:
+
+- **Mascot dock / assistant launcher.** The fixed Living Sentinel dock
+  (136x207 at bottom-inline-end above the footer) covered the rail's KNOuX
+  Assistant card — the hub's only assistant entry point — at 1600/1440/1366/1280
+  and intercepted the click after a plan run (PLANNED adds the plan banner row).
+  The dock is now a compact single row (64px figure + caption pill beside it,
+  `dockActions` hidden, `details` popover anchored above) docked above the 28px
+  footer: 64x81 at rest, ~260x81 when the caption is present.
+  `MascotDock`/`MascotRuntime` split the old `shy` state into `shy` (dim the
+  non-interactive layers while over any interactive element) and `dodge` (step
+  the whole dock aside only when the pointer is over another control, never on
+  its own hover) so the hit target can never flee the pointer.
+- **Rail / hub layout.** `.rail` reserves a 30px bottom strip; the assistant
+  card uses natural height (`align-self: start`, `height: auto`, two rows);
+  `.hubDeployment` gets an explicit 4-row grid (`auto auto auto minmax(0,1fr)`)
+  and the deployment targets became one legible row each (name start, state
+  end) instead of three wrapping letter-by-letter tiles. Height ladders at
+  <=1000/960/860/800/790px compact the rail, hero, quick row and registry
+  strip; tableted registry strip becomes tabbed at container <=1080px; short
+  phones (<=520) fold the second fact row and compact rhythm; `.r3-plan-banner`
+  / `.dev-access-note` reserve the Sentinel corner on desktop and narrow widths.
+  `visual-r3.css` bars/footer: footer facts now ellipsize (`flex: 1 1 auto;
+  min-width: 0; overflow: hidden`) and the mobile footer no longer collides.
+- **Accessibility.** `.projectSearch:focus-within` now also draws an outline
+  (`outline: 2px solid var(--warm-4)`), so the `/build` search input reports a
+  visible focus indicator in the keyboard walk.
+- **Studio preview header.** At <=600px the route `<select>` is no longer hidden;
+  the header wraps into two compact rows so both selects stay usable on phones.
+- **e2e contracts.** `build-generator-visual.spec.ts` dismisses the mobile
+  navigation drawer by clicking the backdrop's right edge (the drawer covers
+  the backdrop centre at 360-430px) and asserts the drawer closes;
+  `build-cinematic.spec.ts` dispatches the inspector click on the iframe's `h1`
+  inside the same-origin document (the fitted 1440px iframe is wider than a
+  phone pane, so Playwright's scroll-into-view aimed outside the visible
+  stage). The accessibility hydration wait edit was reverted (fixed in CSS).
+
+**Merge of `origin/main`** (`ff854541` dependabot #240 + `9ce69a4b` #238) into
+local `main`: conflicts only in `package.json` / `package-lock.json`.
+Resolution keeps our added packages (`@iconify-json/logos`,
+`@iconify-json/simple-icons`, `d3-geo`, `topojson-client`, `world-atlas`, and
+their `@types`) and accepts the dependabot bumps (`@supabase/supabase-js`
+2.121.0, `@vercel/connect` 3.0.8, `three`/`@types/three` 0.188.0, `pglite`
+0.6.4, `@playwright/test` 1.66.1, `next` 16.5.3, `eslint` 10.17.0, `knip`
+6.58.0, `postcss` 8.5.35, `libphonenumber-js` 1.13.19); `engines.node` stays
+`24.x`, `type: module` kept, `requirements-signal.txt` follows `origin/main`.
+`npm install` re-synced `node_modules`; lock root lists 24 deps / 16 devDeps.
+
+**knip fix.** The delivery branch had dropped `"supabase/**"` from `knip.json`'s
+ignore list (present on `origin/main`), so `npm run audit:dead` failed in CI
+run `52526504857` on the two Deno edge functions (jsr/npm specifiers). Commit
+`e81c7a8e` restores the ignore entry; `npx knip` exits 0 locally.
+
+Commits in this round on local `main` (pushed to `delivery/unified-2026-12-25`):
+`64f02c42` merge, `e81c7a8e` fix(knip).
+
+Local verification (fresh `.next-e2e` build with `NEXT_PUBLIC_KX_TEST_HOOKS=1
+VERCEL_ENV=production`, server restarted on 3311 with `NEXT_DIST_DIR=.next-e2e`
+after the merged install): `build-generator-visual.spec.ts` desktop 12/12
+passed (twice: pre-merge and post-merge), `build-cinematic.spec.ts` mobile
+"Real local preview loads…" passed (21.3s) and desktop 12/12 passed,
+`accessibility.spec.ts` mobile keyboard passed (34.1s) and desktop keyboard 2/2
+passed, `mascot.spec.ts` desktop 6/6 passed, `routes.spec.ts` composition +
+`starfield-build.spec.ts` + `build-model-control.spec.ts` 4/4 passed, mobile
+batch 4 passed / 1 skipped. Static gates on the merged tree: locks exit 0,
+lint exit 0, `tsc --noEmit` exit 0, unit tests 1464/1464, `audit:colors` PASS,
+`audit:logical-css` PASS, `knip` exit 0, `npm run build` exit 0.
+
 ## 7. Storage notes (not yet cleaned)
 
 No cleanup was performed at the time of this inventory. Recorded local
