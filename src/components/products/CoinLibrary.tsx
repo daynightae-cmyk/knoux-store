@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { softwareProducts, softwareAuditDate } from '@/data/software';
+import type { SoftwareCoinProduct, SoftwareLedgerRow } from '@/data/software-field';
 import { resolveProductLogo } from '@/data/product-visuals';
 import { RepositoryLedger } from '@/components/RepositoryLedger';
 import { useSiteLanguage } from '@/lib/i18n/use-language';
@@ -30,18 +30,28 @@ import styles from './CoinLibrary.module.css';
  * prefers-reduced-motion and on narrow viewports, where the flip becomes a
  * plain in-flow swap. No WebGL, no canvas.
  */
-export function CoinLibrary({ stackIcons }: { stackIcons: Record<string, readonly StackIcon[]> }) {
+export function CoinLibrary({
+  products,
+  ledger,
+  auditDate,
+  stackIcons,
+}: {
+  products: readonly SoftwareCoinProduct[];
+  ledger: readonly SoftwareLedgerRow[];
+  auditDate: string;
+  stackIcons: Record<string, readonly StackIcon[]>;
+}) {
   const language = useSiteLanguage();
   const t = (en: string) => translatedSiteCopy(en, language);
 
-  const families = useMemo(() => [...new Set(softwareProducts.map((product) => product.family))], []);
+  const families = useMemo(() => [...new Set(products.map((product) => product.family))], [products]);
   const [family, setFamily] = useState<string>('all');
   const [openId, setOpenId] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const open = softwareProducts.find((product) => product.id === openId) ?? null;
-  const onShelf = (product: (typeof softwareProducts)[number]) => family === 'all' || product.family === family;
-  const shelfCount = family === 'all' ? softwareProducts.length : softwareProducts.filter(onShelf).length;
+  const open = products.find((product) => product.id === openId) ?? null;
+  const onShelf = (product: SoftwareCoinProduct) => family === 'all' || product.family === family;
+  const shelfCount = family === 'all' ? products.length : products.filter(onShelf).length;
 
   const pickFamily = (next: string) => {
     setFamily(next);
@@ -97,13 +107,13 @@ export function CoinLibrary({ stackIcons }: { stackIcons: Record<string, readonl
           ))}
         </div>
         <p className={styles.count} role="status">
-          {String(shelfCount).padStart(2, '0')} / {String(softwareProducts.length).padStart(2, '0')} {t('ON THE SHELF')}
+          {String(shelfCount).padStart(2, '0')} / {String(products.length).padStart(2, '0')} {t('ON THE SHELF')}
         </p>
       </div>
 
       <div className={styles.shelfWrap}>
         <ul className={styles.shelf} dir="ltr" aria-label={t('The audited systems as coins')}>
-          {softwareProducts.map((product) => {
+          {products.map((product) => {
             const logo = resolveProductLogo(product.slug);
             const isOpen = openId === product.id;
             const dimmed = !onShelf(product);
@@ -190,7 +200,7 @@ export function CoinLibrary({ stackIcons }: { stackIcons: Record<string, readonl
             </p>
           </div>
           <div className={styles.drawerBar}>
-            <span className={styles.drawerDate}>{t('Audited')} {softwareAuditDate}</span>
+            <span className={styles.drawerDate}>{t('Audited')} {auditDate}</span>
             <button
               type="button"
               className={styles.drawerHandle}
@@ -206,7 +216,7 @@ export function CoinLibrary({ stackIcons }: { stackIcons: Record<string, readonl
         <div className={styles.drawerSlot} data-open={drawerOpen || undefined}>
           <div className={styles.drawerBody}>
             <div id="ledger-drawer" inert={!drawerOpen}>
-              <RepositoryLedger />
+              <RepositoryLedger rows={ledger} />
             </div>
           </div>
         </div>

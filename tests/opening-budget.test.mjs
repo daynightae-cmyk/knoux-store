@@ -333,7 +333,7 @@ test('the division pages draw their surfaces from server-read projections', () =
   const cases = [
     ['src/app/web/page.tsx', 'SystemBlueprint', 'webSystemBlueprints()'],
     ['src/app/growth/page.tsx', 'SignalField', 'growthSignalChannels()'],
-    ['src/app/products/page.tsx', 'ProjectRail', 'softwareRailProducts()'],
+    ['src/app/products/page.tsx', 'CoinLibrary', 'softwareCoinProducts()'],
     ['src/app/creative/page.tsx', 'MaterialLab', 'creativeMaterialDisciplines()'],
   ];
   for (const [file, component, reader] of cases) {
@@ -348,6 +348,7 @@ test('the division pages draw their surfaces from server-read projections', () =
     'src/components/spatial/ProjectRail.tsx',
     'src/components/spatial/MaterialLab.tsx',
     'src/components/creative/AtelierLab.tsx',
+    'src/components/products/CoinLibrary.tsx',
   ]) {
     const reached = firstCatalogueIn(file);
     assert.equal(reached, null, `${file} reaches ${reached}`);
@@ -365,6 +366,19 @@ test('the projections the browser draws agree with the catalogues they narrow', 
     assert.equal(projected.name, product.name);
     assert.deepEqual(projected.relatedIds, product.relatedIds);
     assert.deepEqual(projected.topology, product.topology);
+  }
+  assert.equal(field.softwareCoinProducts().length, software.softwareProducts.length);
+  for (const [index, product] of software.softwareProducts.entries()) {
+    const projected = field.softwareCoinProducts()[index];
+    assert.equal(projected.id, product.id);
+    assert.equal(projected.code, product.code);
+    assert.equal(projected.slug, product.slug);
+    assert.equal(projected.shortName, product.shortName);
+    assert.equal(projected.family, product.family);
+    assert.equal(projected.status, product.status);
+    assert.equal(projected.statement, product.statement);
+    assert.equal(projected.repository, product.repository);
+    assert.deepEqual(projected.technologies, product.technologies);
   }
 
   const solutions = await loadTypeScript('../src/data/solutions.ts');
