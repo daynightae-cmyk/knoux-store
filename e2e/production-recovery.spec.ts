@@ -29,7 +29,6 @@ test('Growth uses the full content track and preserves progressive keyboard choi
   // The patch bay is the one with numeric steps and disabled progression.
   const panels = page.locator('fieldset[data-step]');
   await expect(panels).toHaveCount(6);
-  const patchBay = panels.filter({ has: page.locator('legend') });
   const steps = page.locator('fieldset[data-step="1"], fieldset[data-step="2"], fieldset[data-step="3"]');
   await expect(steps).toHaveCount(3);
   const first = steps.first().getByRole('button').first();
@@ -39,7 +38,6 @@ test('Growth uses the full content track and preserves progressive keyboard choi
   await expect(steps.nth(1).getByRole('button').first()).toBeEnabled();
   await steps.nth(1).getByRole('button').first().click();
   await expect(steps.nth(2).getByRole('button').first()).toBeEnabled();
-  const width = page.viewportSize()!.width;
   // v2 patch bay panels are narrower than the old full-width option grid
   // The sockets group should still be a meaningful width
   const grid = await steps.first().locator('[role="group"]').boundingBox();
