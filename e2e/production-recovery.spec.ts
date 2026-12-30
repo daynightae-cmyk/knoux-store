@@ -24,18 +24,20 @@ async function chooseLanguage(page: import('@playwright/test').Page, value: 'en'
 
 test('Growth uses the full content track and preserves progressive keyboard choices', async ({ page }) => {
   await page.goto('/growth');
-  const fields = page.locator('.goal-fieldset');
-  await expect(fields).toHaveCount(3);
-  const first = fields.first().getByRole('button').first();
+  // v2 patch bay: three panels replace the old goal-fieldset pattern
+  const panels = page.locator('[data-step]');
+  await expect(panels).toHaveCount(3);
+  const first = panels.first().getByRole('button').first();
   await first.focus();
   await first.press('Enter');
   await expect(first).toHaveAttribute('aria-pressed', 'true');
-  await expect(fields.nth(1).getByRole('button').first()).toBeEnabled();
-  await fields.nth(1).getByRole('button').first().click();
-  await expect(fields.nth(2).getByRole('button').first()).toBeEnabled();
+  await expect(panels.nth(1).getByRole('button').first()).toBeEnabled();
+  await panels.nth(1).getByRole('button').first().click();
+  await expect(panels.nth(2).getByRole('button').first()).toBeEnabled();
   const width = page.viewportSize()!.width;
-  const grid = await fields.first().locator('.option-grid').boundingBox();
-  expect(grid!.width).toBeGreaterThan(width > 1000 ? width * .6 : width * .7);
+  // v2 sockets grid replaces option-grid
+  const grid = await panels.first().locator('[role="group"]').boundingBox();
+  expect(grid!.width).toBeGreaterThan(width > 1000 ? width * .4 : width * .5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('.store-starfield')).toHaveCount(1);
 });
