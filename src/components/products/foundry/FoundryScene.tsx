@@ -46,6 +46,24 @@ type Palette = {
   pale: THREE.Color;
 };
 
+/** Every shader uniform is one of these scalar channels; declared once. */
+function uniform(value: number | THREE.Color) {
+  return { value };
+}
+
+/** The palette uniforms shared by every glow material, by channel name. */
+const PALETTE_UNIFORMS = {
+  uHot: 'hot',
+  uCore: 'core',
+  uViolet: 'violet',
+} as const;
+
+function paletteUniforms(palette: Palette) {
+  return Object.fromEntries(
+    Object.entries(PALETTE_UNIFORMS).map(([name, channel]) => [name, uniform(palette[channel])]),
+  );
+}
+
 function readPalette(): Palette {
   return {
     hot: new THREE.Color(readKnouxColor('--gold')),
@@ -304,25 +322,23 @@ function FurnaceLight({ palette, pour }: PourProps) {
 
 function Mold({ palette, pour, activeIndex }: MoldProps) {
   const poolUniforms = useMemo(() => ({
-    uTime: { value: 0 },
-    uHeat: { value: 0 },
-    uCool: { value: 0 },
-    uHot: { value: palette.hot },
-    uCore: { value: palette.core },
-    uViolet: { value: palette.violet },
+    uTime: uniform(0),
+    uHeat: uniform(0),
+    uCool: uniform(0),
+    ...paletteUniforms(palette),
   }), [palette]);
   const haloUniforms = useMemo(() => ({
-    uHeat: { value: 0 },
-    uCool: { value: 0 },
-    uHot: { value: palette.hot },
-    uViolet: { value: palette.violet },
+    uHeat: uniform(0),
+    uCool: uniform(0),
+    uHot: uniform(palette.hot),
+    uViolet: uniform(palette.violet),
   }), [palette]);
 
   const impactUniforms = useMemo(() => ({
-    uTime: { value: 0 },
-    uFlow: { value: 0 },
-    uHot: { value: palette.hot },
-    uCore: { value: palette.core },
+    uTime: uniform(0),
+    uFlow: uniform(0),
+    uHot: uniform(palette.hot),
+    uCore: uniform(palette.core),
   }), [palette]);
 
   const poolMaterial = useRef<THREE.ShaderMaterial>(null);
@@ -435,20 +451,16 @@ function Stream({ palette, pour }: PourProps) {
   const coreGeometry = useMemo(() => new THREE.TubeGeometry(curve, 72, 0.07, 12, false), [curve]);
   const glowGeometry = useMemo(() => new THREE.TubeGeometry(curve, 72, 0.17, 12, false), [curve]);
   const coreUniforms = useMemo(() => ({
-    uTime: { value: 0 },
-    uPour: { value: 0 },
-    uSoft: { value: 0 },
-    uHot: { value: palette.hot },
-    uCore: { value: palette.core },
-    uViolet: { value: palette.violet },
+    uTime: uniform(0),
+    uPour: uniform(0),
+    uSoft: uniform(0),
+    ...paletteUniforms(palette),
   }), [palette]);
   const glowUniforms = useMemo(() => ({
-    uTime: { value: 0 },
-    uPour: { value: 0 },
-    uSoft: { value: 1 },
-    uHot: { value: palette.hot },
-    uCore: { value: palette.core },
-    uViolet: { value: palette.violet },
+    uTime: uniform(0),
+    uPour: uniform(0),
+    uSoft: uniform(1),
+    ...paletteUniforms(palette),
   }), [palette]);
   const coreMaterial = useRef<THREE.ShaderMaterial>(null);
   const glowMaterial = useRef<THREE.ShaderMaterial>(null);
