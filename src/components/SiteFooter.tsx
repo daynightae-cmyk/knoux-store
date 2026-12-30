@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { divisions } from '@/lib/entities';
 import { institutionNavigation, primaryNavigation } from '@/data/navigation';
 import { growthChannelIndex } from '@/data/growth-index';
+import { TheThread } from '@/components/layout/TheThread';
 
 /**
  * Site footer.
@@ -32,6 +33,12 @@ export function SiteFooter() {
           <em>{t('what comes next.')}</em>
           <span aria-hidden="true">↗</span>
         </Link>
+      </div>
+
+      {/* The Thread, laid flat: the same eight-node edge line as the floor
+          plan of the institution. One link per wing, current wing lit. */}
+      <div className="shell">
+        <TheThread variant="floor" />
       </div>
 
       <div className="footer-index shell">

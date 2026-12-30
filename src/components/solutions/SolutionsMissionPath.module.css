@@ -16,6 +16,32 @@
   margin: 0;
 }
 
+.rail { display: grid; gap: 10px; min-width: 0; align-content: start; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.path .filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 13px;
+  border: 1px solid var(--bg-2);
+  border-radius: 999px;
+  background: var(--bg-1);
+  color: var(--text-2);
+  font: 12px/1 var(--mono);
+  cursor: pointer;
+  transition: border-color .6s cubic-bezier(.2,.8,.2,1), background .6s cubic-bezier(.2,.8,.2,1), color .6s cubic-bezier(.2,.8,.2,1);
+}
+.path .filter small { font-size: 10px; color: var(--text-2); }
+.path .filter:hover { border-color: var(--text-3); color: var(--text-1); }
+.path .filter[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--violet-soft) 65%, transparent);
+  background: color-mix(in srgb, var(--violet-soft) 16%, var(--bg-1));
+  color: var(--text-1);
+}
+
 .missions, .handoff {
   min-width: 0;
   border: 1px solid var(--bg-2);
@@ -57,14 +83,14 @@
 }
 .node { grid-row: 1 / span 2; }
 .path .station[aria-pressed="true"] {
-  background: linear-gradient(125deg, color-mix(in srgb, var(--warm-4) 22%, var(--bg-2)), var(--bg-2));
-  border-color: color-mix(in srgb, var(--warm-5) 55%, transparent);
-  box-shadow: inset 0 0 18px color-mix(in srgb, var(--warm-5) 18%, transparent), 0 0 14px color-mix(in srgb, var(--warm-5) 26%, transparent);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--violet-soft) 18%, var(--bg-2)), var(--bg-2));
+  border-color: color-mix(in srgb, var(--violet-soft) 55%, transparent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--violet-soft) 16%, transparent), 0 0 14px color-mix(in srgb, var(--violet-soft) 22%, transparent);
 }
 .station[aria-pressed="true"] .node,
 .layerRail button[aria-pressed="true"] .layerNode {
-  background: var(--warm-5);
-  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--warm-5) 65%, transparent);
+  background: var(--violet-soft);
+  box-shadow: 0 0 12px 3px color-mix(in srgb, var(--violet-soft) 55%, transparent);
 }
 .path :where(button, a, summary):focus-visible { outline: 2px solid var(--text-2); outline-offset: 3px; }
 
@@ -139,8 +165,8 @@
   top: 50%;
   border-top: 1px solid var(--text-3);
 }
-.layerRail button[aria-pressed="true"], .layerRail button:hover { border-color: color-mix(in srgb, var(--warm-5) 55%, transparent); background: color-mix(in srgb, var(--warm-5) 14%, var(--bg-2)); }
-.layerRail button[aria-pressed="true"]::before { border-color: var(--warm-5); box-shadow: 0 0 6px color-mix(in srgb, var(--warm-5) 65%, transparent); }
+.layerRail button[aria-pressed="true"], .layerRail button:hover { border-color: color-mix(in srgb, var(--violet-soft) 55%, transparent); background: color-mix(in srgb, var(--violet-soft) 12%, var(--bg-2)); }
+.layerRail button[aria-pressed="true"]::before { border-color: var(--violet-soft); box-shadow: 0 0 6px color-mix(in srgb, var(--violet-soft) 55%, transparent); }
 .layerNode { flex: 0 0 8px; }
 .layerRail button strong { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
 
@@ -180,5 +206,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .path .station { transition: none; }
+  .path .station, .path .filter { transition: none; }
 }

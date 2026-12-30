@@ -42,13 +42,65 @@ export function GrowthExperience() {
 const FIELDS = [
   ['name', 'Your name'], ['email', 'Email'], ['organisation', 'Business name'], ['category', 'Business category'], ['market', 'Market / country'], ['geography', 'Target geography'], ['languages', 'Target languages'], ['platforms', 'Current platforms'],
 ] as const;
+
+const STEPS: readonly { id: string; label: string; hint: string; fields: readonly (typeof FIELDS)[number][] }[] = [
+  { id: 'who', label: '01 / The business', hint: 'Who is asking, and where answers should go.', fields: FIELDS.slice(0, 3) },
+  { id: 'market', label: '02 / The market', hint: 'Where the customers are and what they already use.', fields: FIELDS.slice(3, 8) },
+  { id: 'scope', label: '03 / The scope', hint: 'What the brief is for. Every answer stays editable.', fields: [] },
+];
+
+const TICKET_ROWS: readonly (readonly [string, string])[] = [
+  ['name', 'Your name'],
+  ['organisation', 'Business name'],
+  ['market', 'Market / country'],
+  ['geography', 'Target geography'],
+  ['platforms', 'Current platforms'],
+  ['budgetBand', 'Monthly media budget · client-paid'],
+];
+
+type Draft = Record<string, string>;
+
+function readDraft(form: HTMLFormElement): Draft {
+  const data = new FormData(form);
+  return {
+    name: String(data.get('name') ?? ''),
+    email: String(data.get('email') ?? ''),
+    organisation: String(data.get('organisation') ?? ''),
+    category: String(data.get('category') ?? ''),
+    market: String(data.get('market') ?? ''),
+    geography: String(data.get('geography') ?? ''),
+    languages: String(data.get('languages') ?? ''),
+    platforms: String(data.get('platforms') ?? ''),
+    goal: String(data.get('goal') ?? 'LEADS'),
+    budgetBand: String(data.get('budgetBand') ?? ''),
+    assets: String(data.get('assets') ?? ''),
+  };
+}
+
 function GrowthBrief() {
   const [review, setReview] = useState<Record<string, unknown> | null>(null);
   const [status, setStatus] = useState('');
   const [sending, setSending] = useState(false);
   const [delivered, setDelivered] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [draft, setDraft] = useState<Draft>({});
   const t = useRouteCopy();
+  const filled = FIELDS.filter(([key]) => (draft[key] ?? '').trim().length > 0).length;
+
+  function onInput(event: FormEvent<HTMLFormElement>) {
+    const form = event.currentTarget;
+    setReview(null);
+    setStatus('');
+    setDraft(readDraft(form));
+    setErrors((previous) => {
+      const key = (event.target as HTMLInputElement | HTMLSelectElement).name;
+      if (!key || !(key in previous)) return previous;
+      const next = { ...previous };
+      delete next[key];
+      return next;
+    });
+  }
+
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -63,6 +115,7 @@ function GrowthBrief() {
     setReview({ name: fields.name.trim(), email: fields.email.trim(), organisation: fields.organisation.trim(), message, requestType: 'growth', selectedItems: [], preferredChannels: fields.platforms.split(',').map((value) => value.trim()).filter(Boolean), budgetBand: fields.budgetBand, timeline: '', sourceInput: null, entryRoute: '/growth', website: fields.website ?? '' });
     setStatus('');
   }
+
   async function send() {
     if (!review || sending) return;
     setSending(true);
@@ -75,5 +128,110 @@ function GrowthBrief() {
     } catch { setStatus(t('Network error. Nothing confirmed delivered; your brief is preserved.')); }
     finally { setSending(false); }
   }
-  return <section id="growth-brief" className={styles.brief} aria-label="Growth qualification brief"><div><span className={styles.kicker}>{t('START WITH YOUR BUSINESS')}</span><h2>{t('A useful brief. A real conversation.')}</h2><p>{t('Tell us what you need. Review the exact request before sending. This is an inquiry, not a quote or an advertising purchase.')}</p><span className={styles.privacyNote}>{t('Your details are used only to respond to this inquiry.')}</span></div><form noValidate onSubmit={prepare} onChange={() => { setReview(null); setStatus(''); }} className={styles.form}>{FIELDS.map(([key, en]) => <label key={key}>{t(en)}<input aria-label={t(en)} name={key} type={key === 'email' ? 'email' : 'text'} maxLength={key === 'email' ? 254 : 100} required dir={key === 'email' ? 'ltr' : undefined} autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : key === 'organisation' ? 'organization' : undefined} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `brief-${key}-error` : undefined} />{errors[key] && <small id={`brief-${key}-error`}>{errors[key]}</small>}</label>)}<label>{t('Business goal')}<select name="goal">{[['LEADS', 'Leads'], ['SALES', 'Sales'], ['CALLS', 'Calls'], ['WHATSAPP', 'WhatsApp'], ['BOOKINGS', 'Bookings'], ['BRAND', 'Brand']].map(([value, en]) => <option value={value} key={value}>{t(en)}</option>)}</select></label><label>{t('Monthly media budget · client-paid')}<select name="budgetBand">{['To be scoped', 'AED under 5,000', 'AED 5,000–15,000', 'AED 15,000–50,000', 'AED 50,000+'].map((value) => <option value={value} key={value}>{t(value)}</option>)}</select></label><label>{t('Landing page / creative needed?')}<select name="assets"><option value="Both">{t('Both')}</option><option value="Landing page">{t('Landing page')}</option><option value="Creative">{t('Creative assets')}</option><option value="Neither">{t('Already available')}</option></select></label><div className={styles.honeypot} aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div><label className={styles.consent}><input type="checkbox" name="consent" required />{t('I consent to KNOuX using these details to respond to this inquiry.')}{errors.consent && <small>{errors.consent}</small>}</label><button type="submit">{t('Review exact request')} ↗</button>{review && <div className={styles.review}><h3>{t('Request summary')}</h3><pre>{JSON.stringify(review, null, 2)}</pre><button type="button" disabled={sending || delivered} onClick={send}>{sending ? t('Sending…') : t('Send growth inquiry')}</button></div>}<p role="status">{status}</p></form></section>;
+
+  return (
+    <section id="growth-brief" className={styles.brief} aria-label="Growth qualification brief">
+      <div className={styles.briefIntro}>
+        <span className={styles.kicker}>{t('START WITH YOUR BUSINESS')}</span>
+        <h2>{t('A useful brief. A real conversation.')}</h2>
+        <p>{t('Tell us what you need. Review the exact request before sending. This is an inquiry, not a quote or an advertising purchase.')}</p>
+        <span className={styles.privacyNote}>{t('Your details are used only to respond to this inquiry.')}</span>
+
+        <aside className={styles.ticket} aria-label={t('Request summary')}>
+          <header className={styles.ticketHead}>
+            <span>{t('Request summary')}</span>
+            <span className={styles.ticketCount}>{filled} / {FIELDS.length}</span>
+          </header>
+          <dl>
+            {TICKET_ROWS.map(([key, label]) => (
+              <div key={key}>
+                <dt>{t(label)}</dt>
+                <dd>{(draft[key] ?? '').trim() || '—'}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
+
+      <form noValidate onSubmit={prepare} onInput={onInput} className={styles.form}>
+        {STEPS.map((step) => (
+          <fieldset key={step.id} className={styles.step} data-step={step.id}>
+            <legend className={styles.stepHead}>
+              <span>{step.label}</span>
+              <small>{step.hint}</small>
+            </legend>
+            {step.fields.length > 0 ? (
+              <div className={styles.stepGrid}>
+                {step.fields.map(([key, en]) => (
+                  <label key={key}>
+                    {t(en)}
+                    <input
+                      aria-label={t(en)}
+                      name={key}
+                      type={key === 'email' ? 'email' : 'text'}
+                      maxLength={key === 'email' ? 254 : 100}
+                      required
+                      dir={key === 'email' ? 'ltr' : undefined}
+                      autoComplete={key === 'name' ? 'name' : key === 'email' ? 'email' : key === 'organisation' ? 'organization' : undefined}
+                      aria-invalid={!!errors[key]}
+                      aria-describedby={errors[key] ? `brief-${key}-error` : undefined}
+                    />
+                    {errors[key] && <small id={`brief-${key}-error`}>{errors[key]}</small>}
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <div className={styles.stepGrid}>
+                <label>
+                  {t('Business goal')}
+                  <select name="goal">
+                    {[['LEADS', 'Leads'], ['SALES', 'Sales'], ['CALLS', 'Calls'], ['WHATSAPP', 'WhatsApp'], ['BOOKINGS', 'Bookings'], ['BRAND', 'Brand']].map(([value, en]) => (
+                      <option value={value} key={value}>{t(en)}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t('Monthly media budget · client-paid')}
+                  <select name="budgetBand">
+                    {['To be scoped', 'AED under 5,000', 'AED 5,000–15,000', 'AED 15,000–50,000', 'AED 50,000+'].map((value) => (
+                      <option value={value} key={value}>{t(value)}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t('Landing page / creative needed?')}
+                  <select name="assets">
+                    <option value="Both">{t('Both')}</option>
+                    <option value="Landing page">{t('Landing page')}</option>
+                    <option value="Creative">{t('Creative assets')}</option>
+                    <option value="Neither">{t('Already available')}</option>
+                  </select>
+                </label>
+              </div>
+            )}
+          </fieldset>
+        ))}
+
+        <div className={styles.honeypot} aria-hidden="true">
+          <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+        </div>
+        <label className={styles.consent}>
+          <input type="checkbox" name="consent" required />
+          {t('I consent to KNOuX using these details to respond to this inquiry.')}
+          {errors.consent && <small>{errors.consent}</small>}
+        </label>
+        <button type="submit">{t('Review exact request')} ↗</button>
+        {review && (
+          <div className={styles.review}>
+            <h3>{t('Request summary')}</h3>
+            <pre>{JSON.stringify(review, null, 2)}</pre>
+            <button type="button" disabled={sending || delivered} onClick={send}>
+              {sending ? t('Sending…') : t('Send growth inquiry')}
+            </button>
+          </div>
+        )}
+        <p role="status">{status}</p>
+      </form>
+    </section>
+  );
 }

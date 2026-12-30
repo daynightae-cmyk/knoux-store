@@ -78,3 +78,61 @@
 .experience :focus-visible { outline: 2px solid var(--text-2); outline-offset: 4px; }
 @media(max-width:900px) { .hero, .brief { grid-template-columns: minmax(0, 1fr); } .brief { gap: 30px; } .editorial h1 { font-size: clamp(44px, 8vw, 75px); } .deliver { gap: 20px; } }
 @media(max-width:540px) { .experience { padding-top: 110px; } .glimpse { padding: 16px; } .form, .deliver { grid-template-columns: minmax(0, 1fr); } .operatingMap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .operatingMap > span { border-bottom: 1px solid var(--bg-2); } }
+
+/* v2: three-step brief with a live summary ticket */
+.briefIntro { display: grid; align-content: start; min-inline-size: 0; }
+.ticket {
+  margin-block-start: 26px;
+  max-inline-size: 420px;
+  border: 1px solid var(--text-3);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, color-mix(in srgb, var(--violet-soft) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  padding: 14px 16px;
+}
+.ticketHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block-end: 10px;
+  margin-block-end: 4px;
+  border-block-end: 1px dashed var(--text-3);
+  font: 11px/1.3 var(--mono);
+  letter-spacing: .08em;
+  color: var(--text-2);
+  text-transform: uppercase;
+}
+.ticketCount { color: var(--violet-soft); }
+.ticket dl { margin: 0; display: grid; }
+.ticket dl > div {
+  display: grid;
+  grid-template-columns: minmax(96px, .8fr) minmax(0, 1.2fr);
+  gap: 10px;
+  padding-block: 6px;
+  border-block-end: 1px solid color-mix(in srgb, var(--text-3) 45%, transparent);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.ticket dl > div:last-child { border-block-end: 0; }
+.ticket dt { color: var(--text-2); }
+.ticket dd { margin: 0; color: var(--text-1); overflow-wrap: anywhere; }
+
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.step {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--text-3);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg-1) 70%, transparent);
+}
+.stepHead { display: grid; gap: 3px; inline-size: 100%; padding: 0; margin-block-end: 12px; }
+.stepHead span { font: 11px/1.3 var(--mono); letter-spacing: .08em; color: var(--violet-soft); text-transform: uppercase; }
+.stepHead small { font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.stepGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 620px) {
+  .stepGrid { grid-template-columns: minmax(0, 1fr); }
+  .ticket dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

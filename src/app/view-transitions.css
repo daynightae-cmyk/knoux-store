@@ -1,0 +1,46 @@
+/* Shared-element page transitions (v2 brief).
+   ---------------------------------------------------------------------------
+   Two layers, one contract:
+   1. `@view-transition { navigation: auto; }` gives full document navigations
+      the same cross-document transition with no script.
+   2. The public-route router bridge (ViewTransitions.tsx) wraps Next.js
+      soft navigations in `document.startViewTransition` so the named
+      elements below are shared between pages.
+
+   Names are unique per page: PageIntro renders one <h1>, the layout renders
+   one SiteHeader, one edge rail (TheThread) and one footer floor plan.
+   Build, WordPress and the authenticated workspaces never mount the bridge
+   and are excluded from the rail, so they keep their own shells.
+
+   Under prefers-reduced-motion the whole layer is absent — no names, no
+   pseudo-elements, no animation — and the bridge does not wrap clicks. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 600ms;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  ::view-transition-group(kx-page-title),
+  ::view-transition-group(kx-site-header),
+  ::view-transition-group(kx-thread),
+  ::view-transition-group(kx-thread-floor) {
+    animation-duration: 600ms;
+    animation-timing-function: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  /* One title per page: the h1 inside the shared PageIntro. */
+  .page-intro h1 {
+    view-transition-name: kx-page-title;
+  }
+
+  .site-header {
+    view-transition-name: kx-site-header;
+  }
+}

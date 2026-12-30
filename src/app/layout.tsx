@@ -16,6 +16,7 @@ import { TheThread } from '@/components/layout/TheThread';
 import { UnifiedKOSmos } from '@/components/cosmic/UnifiedKOSmos';
 import { AmbientDirector } from '@/components/identity/AmbientDirector';
 import { KNOUXSignatureTransition } from '@/components/navigation/KNOUXSignatureTransition';
+import { ViewTransitions } from '@/components/navigation/ViewTransitions';
 import { motionTokens } from '@/lib/motion';
 import './globals.css';
 import './visual-system-v2.css';
@@ -23,6 +24,7 @@ import './visual-system-v3.css';
 import './ambient.css';
 import './unified-cosmos.css';
 import './typography-v3.css';
+import './view-transitions.css';
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
@@ -131,6 +133,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         {children}
         <SiteFooter />
+        <ViewTransitions />
         <KNOUXSignatureTransition />
         <CommandPalette />
         <DocumentCenter />

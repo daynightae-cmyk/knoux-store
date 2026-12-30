@@ -1,47 +1,88 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { divisions } from '@/lib/entities';
+import { useSiteLanguage } from '@/lib/i18n/use-language';
+import { translatedSiteCopy } from '@/lib/i18n/site-copy';
 import styles from './TheThread.module.css';
 
 /**
  * TheThread — the visual connective tissue of the KNOuX store (v2 brief).
- * A thin, violet luminous line on the screen edge representing the
- * institutional layout (8 wings). The current wing is highlighted,
- * and movement between wings is a seamless transition of the glow.
+ *
+ * One element, two readings:
+ *  - `rail`  (default): a thin violet luminous line on the screen edge with
+ *    eight nodes, one per wing. The current wing is lit. Decorative only.
+ *  - `floor`: the same eight-node line as an interactive floor plan in the
+ *    site footer — the institution laid flat, every wing a real link.
+ *
+ * Public pages outside Build only: Build mounts its own R3 shell and
+ * WordPress is locked, so neither gets the rail or the floor plan.
  */
-export function TheThread() {
-  const pathname = usePathname() ?? '/';
 
-  // v2 brief: the thread is for the public pages outside Build. Build mounts
-  // its own R3 shell and WordPress is locked, so neither gets the rail.
+function activeWingIndexFor(pathname: string): number {
+  return divisions.findIndex((wing) => {
+    if (wing.route === pathname) return true;
+    // Sub-routes (e.g., /growth/seo) belong to their wing.
+    if (wing.route !== '/' && pathname.startsWith(`${wing.route}/`)) return true;
+    return false;
+  });
+}
+
+export function TheThread({ variant = 'rail' }: { variant?: 'rail' | 'floor' }) {
+  const pathname = usePathname() ?? '/';
+  const language = useSiteLanguage();
+  const t = (text: string) => translatedSiteCopy(text, language);
+
   const isBuild = pathname === '/build' || pathname.startsWith('/build/');
   const isWordPress = pathname === '/wordpress' || pathname.startsWith('/wordpress/');
   if (isBuild || isWordPress) return null;
 
-  // Find which wing the current path belongs to.
-  const activeWingIndex = divisions.findIndex((wing) => {
-    if (wing.route === pathname) return true;
-    // Handle sub-routes (e.g., /growth/seo belongs to /growth)
-    if (pathname.startsWith(wing.route) && wing.route !== '/') return true;
-    return false;
-  });
+  const currentIndex = activeWingIndexFor(pathname);
 
-  // Fallback to index 0 (Software) or a neutral state if not in a wing.
-  const currentIndex = activeWingIndex === -1 ? -1 : activeWingIndex;
+  if (variant === 'floor') {
+    return (
+      <nav className={styles.floor} aria-label={t('The Thread — eight wings')} data-thread="floor">
+        <div className={styles.floorHead}>
+          <span className={styles.floorLabel}>{t('THE THREAD / FLOOR PLAN')}</span>
+          <span className={styles.floorCount}>{String(divisions.length).padStart(2, '0')} {t('WINGS')}</span>
+        </div>
+        <div className={styles.floorRail}>
+          <span className={styles.floorLine} aria-hidden="true" />
+          {divisions.map((wing, index) => {
+            const current = currentIndex === index;
+            return (
+              <Link
+                key={wing.id}
+                href={wing.route}
+                prefetch={false}
+                className={styles.floorNode}
+                data-active={current ? 'true' : undefined}
+                aria-current={current ? 'page' : undefined}
+              >
+                <span className={styles.floorDot} aria-hidden="true" />
+                <span className={styles.floorIndex}>{wing.index}</span>
+                <span className={styles.floorName}>{t(wing.label)}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    );
+  }
 
   return (
-    <div className={styles.threadContainer} aria-hidden="true">
+    <div className={styles.threadContainer} aria-hidden="true" data-thread="rail">
       <div className={styles.track}>
         {divisions.map((wing, index) => (
-          <div
+          <span
             key={wing.id}
             className={`${styles.node} ${currentIndex === index ? styles.nodeActive : ''}`}
-            title={wing.label}
+            data-wing={wing.id}
             data-index={index + 1}
           />
         ))}
-        <div
+        <span
           className={styles.glow}
           style={{
             transform: currentIndex === -1

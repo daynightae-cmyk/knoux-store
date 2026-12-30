@@ -24,18 +24,24 @@ async function chooseLanguage(page: import('@playwright/test').Page, value: 'en'
 
 test('Growth uses the full content track and preserves progressive keyboard choices', async ({ page }) => {
   await page.goto('/growth');
-  const fields = page.locator('.goal-fieldset');
-  await expect(fields).toHaveCount(3);
-  const first = fields.first().getByRole('button').first();
+  // v2 patch bay: three panels replace the old goal-fieldset pattern
+  // GrowthExperience brief uses data-step="who|market|scope"; GrowthFlow uses "1|2|3".
+  // The patch bay is the one with numeric steps and disabled progression.
+  const panels = page.locator('fieldset[data-step]');
+  await expect(panels).toHaveCount(6);
+  const steps = page.locator('fieldset[data-step="1"], fieldset[data-step="2"], fieldset[data-step="3"]');
+  await expect(steps).toHaveCount(3);
+  const first = steps.first().getByRole('button').first();
   await first.focus();
   await first.press('Enter');
   await expect(first).toHaveAttribute('aria-pressed', 'true');
-  await expect(fields.nth(1).getByRole('button').first()).toBeEnabled();
-  await fields.nth(1).getByRole('button').first().click();
-  await expect(fields.nth(2).getByRole('button').first()).toBeEnabled();
-  const width = page.viewportSize()!.width;
-  const grid = await fields.first().locator('.option-grid').boundingBox();
-  expect(grid!.width).toBeGreaterThan(width > 1000 ? width * .6 : width * .7);
+  await expect(steps.nth(1).getByRole('button').first()).toBeEnabled();
+  await steps.nth(1).getByRole('button').first().click();
+  await expect(steps.nth(2).getByRole('button').first()).toBeEnabled();
+  // v2 patch bay panels are narrower than the old full-width option grid
+  // The sockets group should still be a meaningful width
+  const grid = await steps.first().locator('[role="group"]').boundingBox();
+  expect(grid!.width).toBeGreaterThan(200);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('.store-starfield')).toHaveCount(1);
 });
