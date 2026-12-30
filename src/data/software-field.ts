@@ -91,14 +91,13 @@ export function softwareRailProducts(): readonly SoftwareRailProduct[] {
 }
 
 /**
- * The fields the coin shelf draws (v2 `/products`): the coin's identity, the
- * record on its back, the stack and the real links.
- *
- * The registry itself stays on the server. Capabilities, limitations, evidence
- * notes and search terms belong to the dossier, which reads the catalogue
- * directly — the shelf only draws what a coin shows.
+ * The fields the Foundry draws (`/products`, Worlds brief §6.5): the cast
+ * piece's identity, its real badge, the one-line tagline, the stack and the
+ * real links. The long statement, capabilities, limitations and evidence
+ * prose stay on the server and on the dossier — a world shows a few words and
+ * a strong scene, not a text wall.
  */
-export type SoftwareCoinProduct = {
+export type SoftwareFoundryProduct = {
   id: string;
   code: string;
   slug: string;
@@ -106,15 +105,15 @@ export type SoftwareCoinProduct = {
   shortName: string;
   family: string;
   status: SoftwareProduct['status'];
-  statement: string;
+  tagline: string;
   version?: string;
   technologies: readonly string[];
   repository: string;
   liveUrl?: string;
 };
 
-/** Every system, in registry order, narrowed to what the coin shelf draws. */
-export function softwareCoinProducts(): readonly SoftwareCoinProduct[] {
+/** Every system, in registry order, narrowed to what the Foundry draws. */
+export function softwareFoundryProducts(): readonly SoftwareFoundryProduct[] {
   return softwareProducts.map((product) => ({
     id: product.id,
     code: product.code,
@@ -123,7 +122,7 @@ export function softwareCoinProducts(): readonly SoftwareCoinProduct[] {
     shortName: product.shortName,
     family: product.family,
     status: product.status,
-    statement: product.statement,
+    tagline: product.tagline,
     ...(product.version ? { version: product.version } : {}),
     technologies: [...product.technologies],
     repository: product.repository,
