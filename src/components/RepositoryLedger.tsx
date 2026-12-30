@@ -20,7 +20,7 @@ const CLASS_TONE: Record<RepositoryRecord['classification'], string> = {
   'EXTERNAL / CLIENT / NON-KNOUX': 'class-cell--muted',
 };
 
-export function RepositoryLedger({ rows }: { rows: readonly SoftwareLedgerRow[] }) {
+export function RepositoryLedger({ rows }: Readonly<{ rows: readonly SoftwareLedgerRow[] }>) {
   return (
     <div style={{ marginTop: 26 }}>
       <table className="ledger">

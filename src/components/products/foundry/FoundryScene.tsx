@@ -63,6 +63,20 @@ function seeded(index: number, salt: number): number {
 const MOLD = [0, -2.2] as const;
 const FRUSTUM_HEIGHT = 10;
 
+/**
+ * Shared props of every additive glow material in the scene. Declared once:
+ * the mould pool, halo, stream core, stream glow and impact glow are all the
+ * same kind of surface — transparent, unlit, double-sided, additive — so the
+ * repetition would read as five materials rather than one idea.
+ */
+const GLOW_MATERIAL = {
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  side: THREE.DoubleSide,
+  toneMapped: false,
+} as const;
+
 /* ── Shaders ─────────────────────────────────────────────────────────────── */
 
 const UV_VERTEX = /* glsl */ `
@@ -172,7 +186,11 @@ function OrthoRig() {
 
 /* ── Backdrop arcs and dust ──────────────────────────────────────────────── */
 
-function Arcs({ palette }: { palette: Palette }) {
+type GlowProps = Readonly<{ palette: Palette }>;
+type PourProps = Readonly<{ palette: Palette; pour: number }>;
+type MoldProps = Readonly<{ palette: Palette; pour: number; activeIndex: number }>;
+
+function Arcs({ palette }: GlowProps) {
   return (
     <group position={[MOLD[0], MOLD[1], -2.4]}>
       {[3.4, 4.6, 5.8].map((radius, index) => (
@@ -185,7 +203,7 @@ function Arcs({ palette }: { palette: Palette }) {
   );
 }
 
-function Dust({ palette }: { palette: Palette }) {
+function Dust({ palette }: GlowProps) {
   const geometry = useMemo(() => {
     const count = 80;
     const positions = new Float32Array(count * 3);
@@ -208,7 +226,7 @@ function Dust({ palette }: { palette: Palette }) {
 
 /* ── The light source: a crucible top-right ──────────────────────────────── */
 
-function Crucible({ palette, pour }: { palette: Palette; pour: number }) {
+function Crucible({ palette, pour }: PourProps) {
   const bowl = useMemo(() => {
     const geometry = new THREE.CylinderGeometry(0.62, 0.4, 0.9, 28, 1, true);
     geometry.rotateZ(Math.PI / 2);
@@ -271,7 +289,7 @@ function Crucible({ palette, pour }: { palette: Palette; pour: number }) {
   );
 }
 
-function FurnaceLight({ palette, pour }: { palette: Palette; pour: number }) {
+function FurnaceLight({ palette, pour }: PourProps) {
   const light = useRef<THREE.PointLight>(null);
   const { heat } = pourState(pour);
   useFrame((state) => {
@@ -284,7 +302,7 @@ function FurnaceLight({ palette, pour }: { palette: Palette; pour: number }) {
 
 /* ── The mould ───────────────────────────────────────────────────────────── */
 
-function Mold({ palette, pour, activeIndex }: { palette: Palette; pour: number; activeIndex: number }) {
+function Mold({ palette, pour, activeIndex }: MoldProps) {
   const poolUniforms = useMemo(() => ({
     uTime: { value: 0 },
     uHeat: { value: 0 },
@@ -355,32 +373,12 @@ function Mold({ palette, pour, activeIndex }: { palette: Palette; pour: number; 
       {/* Molten pool under the HTML emblem */}
       <mesh position={[MOLD[0], MOLD[1], 0.18]}>
         <circleGeometry args={[1.03, 72]} />
-        <shaderMaterial
-          ref={poolMaterial}
-          vertexShader={UV_VERTEX}
-          fragmentShader={POOL_FRAGMENT}
-          uniforms={poolUniforms}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-          toneMapped={false}
-        />
+        <shaderMaterial ref={poolMaterial} vertexShader={UV_VERTEX} fragmentShader={POOL_FRAGMENT} uniforms={poolUniforms} {...GLOW_MATERIAL} />
       </mesh>
       {/* Halo */}
       <mesh position={[MOLD[0], MOLD[1], 0.14]}>
         <ringGeometry args={[1.05, 1.52, 96]} />
-        <shaderMaterial
-          ref={haloMaterial}
-          vertexShader={UV_VERTEX}
-          fragmentShader={HALO_FRAGMENT}
-          uniforms={haloUniforms}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-          toneMapped={false}
-        />
+        <shaderMaterial ref={haloMaterial} vertexShader={UV_VERTEX} fragmentShader={HALO_FRAGMENT} uniforms={haloUniforms} {...GLOW_MATERIAL} />
       </mesh>
       {/* Outer cast ring */}
       <mesh position={[MOLD[0], MOLD[1], 0.24]}>
@@ -417,17 +415,7 @@ function Mold({ palette, pour, activeIndex }: { palette: Palette; pour: number; 
       {/* Impact glow where the stream meets the mould */}
       <mesh position={[0, -1.08, 0.36]}>
         <planeGeometry args={[0.95, 0.95]} />
-        <shaderMaterial
-          ref={impactMaterial}
-          vertexShader={UV_VERTEX}
-          fragmentShader={IMPACT_FRAGMENT}
-          uniforms={impactUniforms}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-          toneMapped={false}
-        />
+        <shaderMaterial ref={impactMaterial} vertexShader={UV_VERTEX} fragmentShader={IMPACT_FRAGMENT} uniforms={impactUniforms} {...GLOW_MATERIAL} />
       </mesh>
     </group>
   );
@@ -435,7 +423,7 @@ function Mold({ palette, pour, activeIndex }: { palette: Palette; pour: number; 
 
 /* ── The molten stream ───────────────────────────────────────────────────── */
 
-function Stream({ palette, pour }: { palette: Palette; pour: number }) {
+function Stream({ palette, pour }: PourProps) {
   const curve = useMemo(
     () => new THREE.QuadraticBezierCurve3(
       new THREE.Vector3(1.5, 3.14, 0.12),
@@ -494,11 +482,7 @@ function Stream({ palette, pour }: { palette: Palette; pour: number }) {
           vertexShader={UV_VERTEX}
           fragmentShader={STREAM_FRAGMENT}
           uniforms={glowUniforms}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-          toneMapped={false}
+          {...GLOW_MATERIAL}
         />
       </mesh>
       <mesh geometry={coreGeometry}>
@@ -507,11 +491,7 @@ function Stream({ palette, pour }: { palette: Palette; pour: number }) {
           vertexShader={UV_VERTEX}
           fragmentShader={STREAM_FRAGMENT}
           uniforms={coreUniforms}
-          transparent
-          depthWrite={false}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-          toneMapped={false}
+          {...GLOW_MATERIAL}
         />
       </mesh>
     </group>
@@ -520,7 +500,7 @@ function Stream({ palette, pour }: { palette: Palette; pour: number }) {
 
 /* ── Sparks ──────────────────────────────────────────────────────────────── */
 
-function Sparks({ palette, pour }: { palette: Palette; pour: number }) {
+function Sparks({ palette, pour }: PourProps) {
   const COUNT = 96;
   const data = useMemo(
     () => Array.from({ length: COUNT }, (_, index) => ({

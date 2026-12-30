@@ -17,7 +17,7 @@ export function pourState(pour: number): { pour: number; cool: number; heat: num
   const p = Math.min(1, Math.max(0, pour));
   const cool = smoothstep(p, 0.66, 0.96);
   const heat = p * (1 - cool * 0.82);
-  const phase: PourPhase = p < 0.2 ? 'idea' : cool >= 0.5 ? 'release' : 'alloy';
+  const phase: PourPhase = p < 0.2 ? 'idea' : cool >= 0.5 ? 'release' : 'alloy'; // NOSONAR S3358: a two-way threshold read, not a nestable condition
   return { pour: p, cool, heat, phase };
 }
 

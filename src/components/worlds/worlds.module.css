@@ -107,6 +107,22 @@
   100% { opacity: 0; }
 }
 
+/* Reduced motion: the crossing is skipped entirely (the component also never
+   mounts its content), and the static stage never transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .gate {
+    display: none;
+  }
+  .gateVeil,
+  .gateSweep,
+  .gateWord {
+    animation: none;
+  }
+  .stageStatic {
+    transition: none;
+  }
+}
+
 @keyframes gate-sweep {
   0% { transform: translateX(-110%); opacity: 0; }
   20% { opacity: 1; }
@@ -129,13 +145,4 @@
   0% { transform: translateX(110%); opacity: 0; }
   20% { opacity: 1; }
   100% { transform: translateX(-260%); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gate {
-    display: none;
-  }
-  .stageStatic {
-    transition: none;
-  }
 }

@@ -122,7 +122,7 @@ export function WorldStage<P extends object>({
   label,
   className,
   children,
-}: WorldStageProps<P>) {
+}: Readonly<WorldStageProps<P>>) {
   const hostRef = useRef<HTMLDivElement>(null);
   const { allowed, quality } = useSyncExternalStore(subscribeCapability, readCapability, serverCapability);
   const [nearScreen, setNearScreen] = useState(false);

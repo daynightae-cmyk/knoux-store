@@ -67,13 +67,13 @@ export function FoundryWorld({
   stackIcons,
   auditDate,
   auditOwner,
-}: {
+}: Readonly<{
   products: readonly SoftwareFoundryProduct[];
   ledger: readonly SoftwareLedgerRow[];
   stackIcons: Record<string, readonly StackIcon[]>;
   auditDate: string;
   auditOwner: string;
-}) {
+}>) {
   const language = useSiteLanguage();
   const t = (en: string) => translatedSiteCopy(en, language);
   const rtl = siteDirection(language) === 'rtl';
@@ -231,7 +231,7 @@ export function FoundryWorld({
             </span>
           </div>
 
-          <div className={styles.ingots} role="group" aria-label={t('The seven systems')}>
+          <div className={styles.ingots} role="toolbar" aria-orientation="vertical" aria-label={t('The seven systems')}>
             {products.map((product, index) => {
               const angle = SOCKET_ANGLES[index] ?? 0;
               const logo = resolveProductLogo(product.slug);

@@ -14,7 +14,7 @@ import { SOCKET_ANGLES, pourState } from './pour';
  * 0.001 × stage height, so `(0, 220)` is the mould at 72% from the top and
  * `(190, -300)` is the ladle at the top-right, matching the 3D frustum.
  */
-export function FoundryFallback({ pour, mirrored }: { pour: number; mirrored: boolean }) {
+export function FoundryFallback({ pour, mirrored }: Readonly<{ pour: number; mirrored: boolean }>) {
   const { heat, cool } = pourState(pour);
   const flow = Math.min(1, pour) * (1 - cool * 0.92);
 

@@ -37,7 +37,7 @@ test('the foundry casts seven audited systems around one mould', async ({ page }
   await expect(world.getByRole('heading', { level: 1 })).toHaveText(/Seven ingots\.\s*One melt\./);
 
   // Seven ingots, each a real button with its accessible name and badge.
-  const ingots = world.getByRole('group', { name: 'The seven systems' }).getByRole('button');
+  const ingots = world.getByRole('toolbar', { name: 'The seven systems' }).getByRole('button');
   await expect(ingots).toHaveCount(7);
   for (const [index, name] of SYSTEM_NAMES.entries()) {
     await expect(ingots.nth(index)).toHaveAccessibleName(name);
@@ -143,7 +143,7 @@ test('every ingot opens its real dossier route', async ({ page }, testInfo) => {
   const world = page.locator('section[aria-labelledby="foundry-title"]');
   await expect(world).toBeVisible();
 
-  const ingots = world.getByRole('group', { name: 'The seven systems' }).getByRole('button');
+  const ingots = world.getByRole('toolbar', { name: 'The seven systems' }).getByRole('button');
   const detail = world.locator('[aria-live="polite"]');
   const hrefs: string[] = [];
 
