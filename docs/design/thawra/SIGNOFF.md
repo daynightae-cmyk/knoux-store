@@ -57,7 +57,7 @@
 - [x] `current_main_sha`: `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf`
 - [x] `design_reference_sha`: نفس `origin/main`
 - [x] `pr_base_sha`: `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf`
-- [x] `last_verified_at`: 2026-12-31T16:58:44Z
+- [x] `last_verified_at`: 2026-12-31T18:22:09Z
 - [x] لا خلط بين snapshots — كل البيانات من snapshot واحدة مختومة
 
 ## النقاط المفتوحة (Owner sign-off needed)
@@ -138,4 +138,4 @@
 
 ---
 
-**status:** `DESIGNED` (مش `APPROVED` ولا `IMPLEMENTED`) · **last_verified_at:** 2026-12-31T16:58:44Z · **الالتزام:** owner sign-off مطلوب قبل الـ implementation
+**status:** `DESIGNED` (مش `APPROVED` ولا `IMPLEMENTED`) · **last_verified_at:** 2026-12-31T18:22:09Z · **الالتزام:** owner sign-off مطلوب قبل الـ implementation

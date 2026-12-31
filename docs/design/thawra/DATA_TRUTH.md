@@ -11,7 +11,7 @@
 | `current_main_sha` | `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` (origin/main وقت المراجعة) |
 | `design_reference_sha` | نفس `origin/main` — الفرع `design/thawra-first-three` من `origin/main` مباشرة |
 | `pr_base_sha` | `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` |
-| `last_verified_at` | 2026-12-31T16:58:44Z |
+| `last_verified_at` | 2026-12-31T18:22:09Z |
 | مصدر البيانات | snapshots حقيقية محفوظة في repo (`data/*.json`) |
 | أرقام خارجية | لا — كل الأرقام من snapshots محفوظة |
 | أختام زمنية | snapshot themes: 12:56 UTC · plugins: 12:06 UTC · disciplines: static source |
@@ -127,4 +127,4 @@
 
 ---
 
-**last_verified_at:** 2026-12-31T16:58:44Z · **الالتزام:** كل رقم جا من مصدر حقيقي ومختوم · **status:** DESIGNED (مش APPROVED ولا IMPLEMENTED)
+**last_verified_at:** 2026-12-31T18:22:09Z · **الالتزام:** كل رقم جا من مصدر حقيقي ومختوم · **status:** DESIGNED (مش APPROVED ولا IMPLEMENTED)
