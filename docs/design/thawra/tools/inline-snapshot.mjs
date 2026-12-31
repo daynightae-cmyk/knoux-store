@@ -1,6 +1,7 @@
-// Replaces the __SNAPSHOT_JSON__ marker in a prototype HTML file with the real
-// snapshot JSON from data/*.json, so the page opens straight from disk (file://)
-// without a fetch and always shows the same recorded snapshot.
+// Replaces the inline snapshot block in a prototype HTML file with the real
+// snapshot JSON from data/*.json. The data is emitted as a plain object literal
+// assigned to window.__THAWRA_DATA__ (never parsed from DOM text), so the page
+// opens straight from disk (file://) and CodeQL sees no DOM-text-to-HTML path.
 //
 // Run: node docs/design/thawra/tools/inline-snapshot.mjs <html> <json>
 import fs from 'node:fs';
@@ -13,10 +14,18 @@ if (!htmlFile || !jsonFile) {
 
 const html = fs.readFileSync(htmlFile, 'utf8');
 const json = fs.readFileSync(jsonFile, 'utf8');
-const safe = json.replace(/<\/script/gi, '<\\/script');
-if (!html.includes('__SNAPSHOT_JSON__')) {
-  console.error(`marker __SNAPSHOT_JSON__ not found in ${htmlFile}`);
+JSON.parse(json); // fail early on a broken snapshot
+const safe = json.trim().replace(/</g, '\\u003c');
+const block = '<script id="snapshot-data">window.__THAWRA_DATA__ = ' + safe + ';</script>';
+const pattern = /<script id="snapshot-data">window\.__THAWRA_DATA__ = [\s\S]*?;<\/script>/;
+
+if (pattern.test(html)) {
+  fs.writeFileSync(htmlFile, html.replace(pattern, () => block), 'utf8');
+} else if (html.includes('__SNAPSHOT_JSON__')) {
+  const legacy = '<script id="snapshot-data">window.__THAWRA_DATA__ = ' + safe + ';</script>';
+  fs.writeFileSync(htmlFile, html.replace('__SNAPSHOT_JSON__', () => legacy), 'utf8');
+} else {
+  console.error(`snapshot block not found in ${htmlFile}`);
   process.exit(1);
 }
-fs.writeFileSync(htmlFile, html.replace('__SNAPSHOT_JSON__', () => safe), 'utf8');
 console.log(`inlined ${jsonFile} (${json.length} bytes) -> ${htmlFile}`);

@@ -24,11 +24,22 @@ for (const file of fs.readdirSync(iconsDir)) {
   iconFiles.set(file.slice(0, file.length - ext.length), file);
 }
 
-const decodeHtml = (value) => String(value ?? '')
-  .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'")
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// Single-pass entity decode: never re-scan substituted output, so "&amp;lt;" stays literal.
+const NAMED_ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', '#039': "'" };
+const decodeHtml = (value) => String(value ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, body) => {
+  const lower = body.toLowerCase();
+  if (lower.startsWith('#x')) return String.fromCodePoint(parseInt(lower.slice(2), 16) || 63);
+  if (lower.startsWith('#')) return String.fromCodePoint(Number(lower.slice(1)) || 63);
+  return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, lower) ? NAMED_ENTITIES[lower] : match;
+});
+
+// Loop until no tag-like sequence remains, so "<scr<script>ipt>" cannot survive a single pass.
+function stripTags(value) {
+  let out = String(value ?? '');
+  let previous;
+  do { previous = out; out = out.replace(/<[^>]*>/g, ''); } while (out !== previous);
+  return out.replace(/[<>]/g, '');
+}
 
 const items = raw.plugins.slice(0, 12).map((record, index) => {
   const slug = String(record.slug || '').trim();
@@ -38,7 +49,7 @@ const items = raw.plugins.slice(0, 12).map((record, index) => {
     name: decodeHtml(record.name).replace(/\s+/g, ' ').trim(),
     slug,
     version: String(record.version || ''),
-    author: decodeHtml(String(record.author || '').replace(/<[^>]*>/g, '')).trim(),
+    author: stripTags(decodeHtml(String(record.author || ''))).trim(),
     short: decodeHtml(record.description || '').replace(/\s+/g, ' ').trim(),
     activeInstalls: Number(record.activeInstalls || 0),
     downloaded: Number(record.downloaded || 0),

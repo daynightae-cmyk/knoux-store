@@ -298,7 +298,7 @@ button{font:inherit;color:inherit}
 
 <noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px;text-align:center;background:#0d0a1b;color:#f5f1ff">النموذج ده محتاج JavaScript علشان يعرض المنحوتة والظل.</p></noscript>
 
-<script type="application/json" id="snapshot-data">{
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
   "kind": "creative-disciplines",
   "source": "src/data/services.ts -> creativeDisciplines (8 entries, lines ~232-338)",
   "sourceRef": "origin/main @ 023769ea572e823928a6b6cd181e86f75914d71a",
@@ -379,8 +379,7 @@ button{font:inherit;color:inherit}
       "shadow": "رسم بياني — عرض"
     }
   ]
-}
-</script>
+};</script>
 <script>
 (() => {
   'use strict';
@@ -396,9 +395,11 @@ button{font:inherit;color:inherit}
   };
 
   const DATA = (() => {
-    try { return JSON.parse(document.getElementById('snapshot-data').textContent); } catch (error) { return null; }
+    try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; }
   })();
   const forcedState = new URLSearchParams(location.search).get('state');
+  // Room links come from the source snapshot: only /creative/<slug> of the eight recorded slugs is allowed.
+  const SLUG_RE = /^[a-z][a-z0-9-]{0,40}$/;
 
   /* ---------- eight shadows, one shape language ---------- */
   const N = 96;
@@ -597,7 +598,7 @@ button{font:inherit;color:inherit}
     $('pl-title').textContent = item.arabic;
     $('pl-en').textContent = item.title;
     $('pl-sub').textContent = item.subtitle;
-    $('pl-link').href = '/creative/' + item.slug;
+    $('pl-link').href = '/creative/' + (SLUG_RE.test(item.slug) ? item.slug : '');
     $('pl-link').textContent = 'افتح الغرفة ←';
     $('pl-link').setAttribute('aria-label', 'افتح غرفة ' + item.title + ' على /creative/' + item.slug);
     $('lb-now').textContent = String(index + 1);

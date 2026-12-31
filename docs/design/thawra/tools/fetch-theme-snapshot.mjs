@@ -1,9 +1,10 @@
-// Fetches one real WordPress.org theme snapshot for the Themes street prototype.
+// Fetches one real WordPress.org theme snapshot (metadata only) for the Themes street prototype.
 // Query shape mirrors src/lib/wordpress/wordpress-org.ts (themeUrl):
 // query_themes, page 1, per_page 12, the same field list, plus browse=popular so the
 // street holds a real spread of last_updated dates (the dim-shop rule needs real age).
-// Output is one coherent snapshot: data/themes.json + assets/shops/<slug>.<ext>
-// downloaded in the same run.
+// Output: data/themes.json. Publisher screenshots are NOT downloaded by this script:
+// every record keeps its official screenshotUrl, and localScreenshot points at the
+// already-committed file under assets/shops/ when the slug is present there.
 //
 // Run: node docs/design/thawra/tools/fetch-theme-snapshot.mjs
 import fs from 'node:fs';
@@ -22,6 +23,7 @@ const FIELDS = [
   'downloaded', 'last_updated', 'homepage', 'tags', 'requires_php', 'version', 'author',
 ];
 const PER_PAGE = 12;
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 
 const url = new URL(ENDPOINT);
 url.searchParams.set('action', 'query_themes');
@@ -38,49 +40,36 @@ if (!payload || !Array.isArray(payload.themes) || payload.themes.length === 0) {
   throw new Error('WordPress.org themes API returned no themes');
 }
 
-const decodeHtml = (value) => String(value ?? '')
-  .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-  .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
-  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'")
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// Single-pass entity decode: never re-scan substituted output, so "&amp;lt;" stays literal.
+const NAMED_ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', '#039': "'" };
+const decodeHtml = (value) => String(value ?? '').replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, body) => {
+  const lower = body.toLowerCase();
+  if (lower.startsWith('#x')) return String.fromCodePoint(parseInt(lower.slice(2), 16) || 63);
+  if (lower.startsWith('#')) return String.fromCodePoint(Number(lower.slice(1)) || 63);
+  return Object.prototype.hasOwnProperty.call(NAMED_ENTITIES, lower) ? NAMED_ENTITIES[lower] : match;
+});
 
 const toExcerpt = (value) => decodeHtml(value).replace(/\s+/g, ' ').trim().slice(0, 180);
 
-function extensionFor(contentType) {
-  const type = String(contentType || '').toLowerCase();
-  if (type.includes('png')) return 'png';
-  if (type.includes('jpeg') || type.includes('jpg')) return 'jpg';
-  if (type.includes('webp')) return 'webp';
-  if (type.includes('gif')) return 'gif';
-  return 'png';
+function existingScreenshot(slug) {
+  for (const ext of ['jpg', 'png', 'webp', 'gif']) {
+    const candidate = path.join(shopsDir, `${slug}.${ext}`);
+    if (fs.existsSync(candidate)) {
+      return { file: `assets/shops/${slug}.${ext}`, bytes: fs.statSync(candidate).size };
+    }
+  }
+  return null;
 }
 
 const items = [];
 for (const record of payload.themes) {
   const slug = String(record.slug || '').trim();
   const name = decodeHtml(record.name || '').trim();
-  if (!slug || !name) continue;
+  if (!SLUG_RE.test(slug) || !name) continue;
 
   const rawShot = String(record.screenshot_url || '').trim();
   const shotUrl = rawShot.startsWith('//') ? `https:${rawShot}` : rawShot;
-  let shot = null;
-  if (shotUrl) {
-    try {
-      const imageResponse = await fetch(shotUrl, { headers: { accept: 'image/*' } });
-      if (imageResponse.ok) {
-        const bytes = Buffer.from(await imageResponse.arrayBuffer());
-        const ext = extensionFor(imageResponse.headers.get('content-type'), slug)
-          || (path.extname(new URL(shotUrl).pathname).slice(1) || 'png');
-        const file = `${slug}.${ext}`;
-        fs.writeFileSync(path.join(shopsDir, file), bytes);
-        shot = { file: `assets/shops/${file}`, bytes: bytes.length, contentType: imageResponse.headers.get('content-type') || '' };
-      } else {
-        console.warn(`screenshot HTTP ${imageResponse.status}: ${slug}`);
-      }
-    } catch (error) {
-      console.warn(`screenshot failed: ${slug} ${error.message}`);
-    }
-  }
+  const shot = existingScreenshot(slug);
 
   const authorName = record.author && typeof record.author === 'object'
     ? String(record.author.display_name || record.author.author || '')
@@ -127,6 +116,6 @@ console.log(`fetchedAt=${fetchedAt} total=${snapshot.total} pages=${snapshot.pag
 for (const item of items) {
   console.log([
     item.rank, item.slug, `"${item.name}"`, `v${item.version}`, `wp>=${item.requiresWp}`,
-    `updated=${item.lastUpdated}`, `dl=${item.downloaded}`, `shot=${item.localScreenshot || 'MISSING'}(${item.screenshotBytes}B)`,
+    `updated=${item.lastUpdated}`, `dl=${item.downloaded}`, `shot=${item.localScreenshot || 'MISSING'}`,
   ].join(' | '));
 }

@@ -406,7 +406,7 @@ a{color:inherit}
 
 <noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px;text-align:center;background:#0d0a1b;color:#f5f1ff">النموذج ده محتاج JavaScript علشان يعرض الشارع.</p></noscript>
 
-<script type="application/json" id="snapshot-data">{
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
   "kind": "themes",
   "source": "wordpress.org",
   "endpoint": "https://api.wordpress.org/themes/info/1.2/?action=query_themes&request%5Bpage%5D=1&request%5Bper_page%5D=12&request%5Bbrowse%5D=popular&request%5Bfields%5D%5Bdescription%5D=1&request%5Bfields%5D%5Brequires%5D=1&request%5Bfields%5D%5Bscreenshot_url%5D=1&request%5Bfields%5D%5Bpreview_url%5D=1&request%5Bfields%5D%5Brating%5D=1&request%5Bfields%5D%5Bdownloaded%5D=1&request%5Bfields%5D%5Blast_updated%5D=1&request%5Bfields%5D%5Bhomepage%5D=1&request%5Bfields%5D%5Btags%5D=1&request%5Bfields%5D%5Brequires_php%5D=1&request%5Bfields%5D%5Bversion%5D=1&request%5Bfields%5D%5Bauthor%5D=1",
@@ -647,8 +647,7 @@ a{color:inherit}
       "sourceUrl": "https://wordpress.org/themes/generatepress/"
     }
   ]
-}
-</script>
+};</script>
 <script>
 (() => {
   'use strict';
@@ -672,11 +671,19 @@ a{color:inherit}
   ];
 
   const SNAPSHOT = (() => {
-    try {
-      const node = document.getElementById('snapshot-data');
-      return JSON.parse(node ? node.textContent : 'null');
-    } catch (error) { return null; }
+    try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; }
   })();
+
+  // Snapshot fields are data, never markup: local assets must match the recorded
+  // asset folder, outbound links must be https URLs, request URLs are built by URLSearchParams.
+  const ASSET_RE = /^assets\/shops\/[a-z0-9-]+\.(png|jpg|jpeg|webp|gif)$/;
+  const localAsset = (value) => (typeof value === 'string' && ASSET_RE.test(value) ? value : '');
+  const safeHttps = (value) => {
+    try {
+      const url = new URL(String(value || ''));
+      return url.protocol === 'https:' ? url.href : '';
+    } catch (error) { return ''; }
+  };
 
   const forcedState = new URLSearchParams(location.search).get('state');
   const NOW = Date.now();
@@ -686,7 +693,6 @@ a{color:inherit}
   let activeIndex = -1;
   let openIndex = -1;
   let lastFocus = null;
-  let bubbleTimer = 0;
   let bubbleCount = 0;
 
   const fmtInt = new Intl.NumberFormat('en-US');
@@ -793,11 +799,13 @@ a{color:inherit}
       const pane = document.createElement('span');
       pane.className = 'pane';
       const img = document.createElement('img');
-      img.src = item.localScreenshot;
+      const shopShot = localAsset(item.localScreenshot);
+      img.src = shopShot;
       img.alt = 'معاينة قالب ' + item.name;
       img.width = 1200; img.height = 900;
       img.loading = index < 3 ? 'eager' : 'lazy';
       img.decoding = 'async';
+      img.hidden = !shopShot;
       const glare = document.createElement('span');
       glare.className = 'glare';
       glare.setAttribute('aria-hidden', 'true');
@@ -837,10 +845,11 @@ a{color:inherit}
       reflect.className = 'reflect';
       reflect.setAttribute('aria-hidden', 'true');
       const rimg = document.createElement('img');
-      rimg.src = item.localScreenshot;
+      rimg.src = shopShot;
       rimg.alt = '';
       rimg.loading = 'lazy';
       rimg.decoding = 'async';
+      rimg.hidden = !shopShot;
       reflect.appendChild(rimg);
 
       shop.append(facade, reflect);
@@ -998,15 +1007,17 @@ a{color:inherit}
     $('d-rating').textContent = item.rating > 0 ? (item.rating + '/100 · ' + fmtInt.format(item.ratingCount || 0) + ' تقييم') : 'بدون تقييم بعد';
     $('d-light').textContent = Math.round(light * 100) + '٪' + (light < 0.5 ? ' · نور خافت' : light < 0.8 ? ' · نور متوسط' : ' · نور قوي');
     const img = $('room-img');
-    img.src = item.localScreenshot;
+    const shot = localAsset(item.localScreenshot);
+    img.src = shot;
     img.alt = 'معاينة قالب ' + item.name;
+    img.hidden = !shot;
     const params = new URLSearchParams({
       requestType: 'wordpress',
-      items: 'WordPress site; theme: ' + item.name + '; source: ' + item.sourceUrl + '; domain and hosting review; maintenance'
+      items: 'WordPress site; theme: ' + item.name + '; source: ' + (safeHttps(item.sourceUrl) || 'https://wordpress.org/themes/' + encodeURIComponent(item.slug)) + '; domain and hosting review; maintenance'
     });
     $('room-cta').href = '/contact?' + params.toString();
-    $('room-preview').href = item.previewUrl || item.sourceUrl;
-    $('room-source').href = item.sourceUrl;
+    $('room-preview').href = safeHttps(item.previewUrl) || safeHttps(item.sourceUrl) || '#';
+    $('room-source').href = safeHttps(item.sourceUrl) || '#';
     if (!REDUCE && $('room').animate) {
       $('room').animate([{ opacity: .82, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
     }
