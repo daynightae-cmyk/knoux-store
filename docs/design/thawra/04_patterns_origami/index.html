@@ -42,7 +42,9 @@ button{font:inherit;color:inherit}
 .sheet-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
 .sheet{position:relative;width:min(100%,560px);aspect-ratio:4/3.25;perspective:1400px}
 .sheet .shadow{position:absolute;inset:6% 4% 2% 6%;background:rgba(0,0,0,.5);filter:blur(26px);transform:rotate(-2deg) translateY(16px);border-radius:12px}
-.paper{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(8deg) rotateZ(-1.4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.paper{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(8deg) rotateZ(-1.4deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.paper.tilt3d{transition:transform .12s linear}
+.sheet:hover .paper:not(.tilt3d), .sheet.tilt .paper{transform:rotateX(14deg) rotateY(-9deg) rotateZ(-1.4deg) translateZ(18px)}
 .paper.unfolded{transform:rotateX(2deg) rotateZ(0deg)}
 .fold{position:absolute;top:0;bottom:0;width:33.334%;background:
   linear-gradient(135deg,rgba(255,255,255,.5),transparent 42%),
@@ -617,6 +619,21 @@ button{font:inherit;color:inherit}
     });
     $('unfold').addEventListener('click', toggleUnfold);
     $('sheet').addEventListener('dblclick', toggleUnfold);
+    // paper follows the pointer with real depth (desktop, fine pointer)
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      const sheet = $('sheet');
+      sheet.addEventListener('pointermove', (e) => {
+        const r = sheet.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        sheet.classList.add('tilt');
+        $('paper').style.transform = 'rotateX(' + (14 - ny * 16).toFixed(2) + 'deg) rotateY(' + (-9 + nx * 20).toFixed(2) + 'deg) rotateZ(-1.4deg) translateZ(18px)';
+      });
+      sheet.addEventListener('pointerleave', () => {
+        sheet.classList.remove('tilt');
+        $('paper').style.transform = '';
+      });
+    }
     selectPattern(0);
     bubbleCount = 0; say('enter', { rotate: false });
   }

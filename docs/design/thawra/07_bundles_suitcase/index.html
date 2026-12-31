@@ -54,13 +54,21 @@ button{font:inherit;color:inherit}
 .luggage-head span{font-size:12.5px;color:#e8d6b0;background:rgba(8,6,17,.7);border:1px solid rgba(229,166,59,.32);border-radius:8px;padding:5px 11px}
 .luggage-head b{color:#ffe2a6}
 
-.suit{position:relative;width:min(72%,520px);aspect-ratio:1.5/1;transform-style:preserve-3d}
+.suit{position:relative;width:min(72%,520px);aspect-ratio:1.5/1;transform-style:preserve-3d;
+  perspective:1100px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.suit.hover3d{transform:rotateX(8deg) rotateY(-10deg) translateZ(14px)}
 .suit-shadow{position:absolute;inset-inline:-8%;bottom:-9%;height:16%;background:rgba(0,0,0,.55);filter:blur(24px);border-radius:50%}
-.body-open,.body-closed{position:absolute;inset:0;border-radius:18px;transition:opacity .5s .1s}
+.body-open,.body-closed{position:absolute;inset:0;border-radius:18px;transition:opacity .5s .1s;transform-style:preserve-3d}
 .body-open{background:
   linear-gradient(90deg,rgba(0,0,0,.28),transparent 12%,transparent 88%,rgba(0,0,0,.28)),
   linear-gradient(180deg,#4a3418 0%,#3a2812 46%,#2c1e0c 100%);
   border:1px solid rgba(120,86,36,.5);box-shadow:inset 0 3px 0 rgba(255,222,150,.22), inset 0 -18px 30px rgba(0,0,0,.4)}
+/* side walls: the case gains real depth when tilted */
+.wall{position:absolute;inset-block:0;width:16px;transform-style:preserve-3d;opacity:0;transition:opacity .4s}
+.wall-r{right:-16px;transform-origin:left center;background:linear-gradient(90deg,#2c1e0c,#1a1108);border-radius:0 10px 10px 0}
+.wall-l{left:-16px;transform-origin:right center;background:linear-gradient(270deg,#2c1e0c,#1a1108);border-radius:10px 0 0 10px}
+.suit.hover3d .wall{opacity:1}
+.suit.packed .wall{opacity:1}
 .body-closed{background:
   linear-gradient(90deg,rgba(0,0,0,.26),transparent 10%,transparent 90%,rgba(0,0,0,.26)),
   repeating-linear-gradient(90deg,rgba(255,222,150,.06) 0 34px,rgba(0,0,0,.10) 34px 36px),
@@ -226,6 +234,8 @@ button{font:inherit;color:inherit}
         <div class="suit-shadow" aria-hidden="true"></div>
         <div class="handle" aria-hidden="true"><i></i></div>
         <div class="body-closed" aria-hidden="true"></div>
+        <div class="wall wall-l" aria-hidden="true"></div>
+        <div class="wall wall-r" aria-hidden="true"></div>
         <div class="body-open">
           <div class="packed-list" id="packed-list" aria-hidden="true"></div>
           <div id="pockets" aria-hidden="true"></div>
@@ -516,6 +526,23 @@ button{font:inherit;color:inherit}
   /* zipper drag + keyboard */
   function bindPull() {
     const pull = $('pull');
+    // 3D tilt follows the pointer over the suitcase (desktop, fine pointer only)
+    const suitEl = $('suit');
+    const luggage = suitEl.parentElement;
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      luggage.addEventListener('pointermove', (e) => {
+        if (drag) return;
+        const r = luggage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        suitEl.classList.add('hover3d');
+        suitEl.style.transform = 'rotateX(' + (8 - ny * 14).toFixed(2) + 'deg) rotateY(' + (-10 + nx * 18).toFixed(2) + 'deg) translateZ(14px)';
+      });
+      luggage.addEventListener('pointerleave', () => {
+        suitEl.classList.remove('hover3d');
+        suitEl.style.transform = '';
+      });
+    }
     pull.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       try { pull.setPointerCapture(e.pointerId); } catch (error) {}

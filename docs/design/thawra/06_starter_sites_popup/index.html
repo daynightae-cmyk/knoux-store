@@ -34,7 +34,8 @@ button{font:inherit;color:inherit}
 .stage{position:absolute;inset:104px 0 64px 0;z-index:5;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;padding:6px 34px 0}
 .book-col{min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
 .book-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1500px}
-.book{position:relative;width:min(100%,640px);height:min(100%,430px);transform-style:preserve-3d;transform:rotateX(16deg) rotateZ(-.6deg)}
+.book{position:relative;width:min(100%,640px);height:min(100%,430px);transform-style:preserve-3d;transform:rotateX(16deg) rotateZ(-.6deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.book.tilt{transition:transform .12s linear}
 .book-shadow{position:absolute;inset-inline:-6%;bottom:-7%;height:22%;background:rgba(0,0,0,.55);filter:blur(28px);transform:rotateX(70deg);border-radius:50%}
 .page{position:absolute;top:0;bottom:0;width:50%;background:
   linear-gradient(90deg,rgba(120,90,40,.22),transparent 8%,transparent 92%,rgba(120,90,40,.22)),
@@ -538,6 +539,22 @@ button{font:inherit;color:inherit}
     });
     $('prev').addEventListener('click', () => applyVertical(current - 1, { turn: true }));
     $('next').addEventListener('click', () => applyVertical(current + 1, { turn: true }));
+    // the book leans into the pointer with deeper 3D (desktop, fine pointer)
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      const wrap = document.querySelector('.book-wrap');
+      const book = $('book');
+      wrap.addEventListener('pointermove', (e) => {
+        const r = wrap.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        book.classList.add('tilt');
+        book.style.transform = 'rotateX(' + (16 - ny * 12).toFixed(2) + 'deg) rotateY(' + (nx * 16).toFixed(2) + 'deg) rotateZ(-.6deg)';
+      });
+      wrap.addEventListener('pointerleave', () => {
+        book.classList.remove('tilt');
+        book.style.transform = '';
+      });
+    }
     tabs.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
