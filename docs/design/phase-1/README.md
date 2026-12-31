@@ -93,3 +93,8 @@ docs/design/phase-1/
 - `wordpress--themes-explorer--1672x941` (T-101) — 12 لقطة مؤلف رسمية حقيقية من WordPress.org، شبكة 4×3 + لوحة Inkfold المختار؛ قيم API مؤرخة، فلاتر/بحث/ترتيب، صفر إصدارات KNOuX، header + WP rail + صفحة الدليل.
 - `wordpress--themes-explorer--390x844` (T-102) — تجربة موبايل محرّرة: بطاقة مختار + أدوات بحث/فلاتر + 2×3 يقرأ 6 من 12؛ الرقم الكلي وصفحات الدليل وصفر KNOuX واضحة، والرصيف لا يغطي الأزرار أو الحالة.
 - لقطات القوالب الأصلية (12 × 1200×900) موجودة في `03_public_website/_assets/themes/`. الـAPI snapshot وقت الالتقاط `2026-12-31T11:24:40.425Z`; يختلف total عن كاش الإنتاج بتصميم صادق، موضح في `DATA_TRUTH.md` §6c-ter.
+
+### 03_public_website — شبكة الإضافات Plugin Intelligence (`/wordpress/plugins` — WP-02)
+- `wordpress--plugins-intelligence--1672x941` (P-101) — شبكة 12 إضافة حقيقية بأيقونات الناشرين الرسمية + لوحة Elementor؛ تثبيتات نشطة/تقييمات/مراجعات/إصدارات/توافق WordPress.org، ومؤشر تقييم 90/100 من القيمة الخام، 939,691,517 تنزيلًا، 81,124 إجمالي/6,761 صفحة، و0 إضافات KNOuX.
+- `wordpress--plugins-intelligence--390x844` (P-102) — اختيار Elementor + 2×3 وحدات؛ كل بطاقة تعرض install band والتقييم والإصدار وأدنى WP، بوضوح 6 من 12 محمّلة. Network metaphor للبحث فقط — لا يوحي باعتماد تقني بين الإضافات.
+- 12 أيقونة أصلية GIF/PNG/SVG من `ps.w.org` في `03_public_website/_assets/plugins/`. API snapshot `2026-12-31T12:06:20.184Z`؛ الحقول وطريقة تحويل rating وحقائق كل إضافة موثقة في `DATA_TRUTH.md` §6c-quater.

@@ -153,6 +153,27 @@
 | انجراف مخبأ الإنتاج: لقطة `/wordpress/themes` عند probe سابق تعرض `SHOWING 12 OF 9,226` وNewsBlogs Narya كالمختار؛ API snapshot أعلاه أعاد 9,227 واختير Inkfold للحالة التصميمية. ورد أيضًا اختلاف downloads بين لقطة الإنتاج وsnapshot (NewsBlogs: 6 ثم 26). لا ندمج الرقمين ولا نعرض اختيار Inkfold كحقيقة إنتاجية | `D:\Temp\opencode\knoux-live\wp-subpages-geometry.json` + `wordpress-themes-1672.png` مقابل `themes-12.json` المؤرخ |
 | قرارات التكوين: WP-01…WP-05 كما في rail الإنتاجي · canonical SiteHeader (78px؛ production WordPressMasthead deviation مسجل §6c) · world-02 violet · desktop 4×3 + لوحة Inkfold · mobile 2×3/6 ظاهرة + حالة عددية · mascot 64×81 عند inline-start؛ لا تداخل (DOM audit آلي للـHTML board) | T-101/T-102 + `audit-themes-1672.json` و`audit-themes-390.json` في `D:\Temp\opencode\` |
 
+### 6c-quater) شبكة الإضافات — `/wordpress/plugins` (لوحتا P-101 · P-102)
+
+| الحقيقة | المصدر |
+| --- | --- |
+| API snapshot: `fetchedAt 2026-12-31T12:06:20.184Z` · `total=81,124` · `pages=6,761` · `per_page=12` · 12 نتيجة في الصفحة الأولى | `D:\Temp\opencode\knoux-live\plugins-directory-12.json` (WordPress.org Plugins API `action=query_plugins`) |
+| Elementor · author Elementor · v4.4.6 · `active_installs=10,000,000` (يعرضه دليل WordPress.org كـ10M+) · raw `rating=90/100` → 4.5/5 · 7,347 ratings · requires WP 6.8 · tested 7.2 · `downloaded=939,691,517` · last updated 2026-12-30 11:40am GMT | نفس الـsnapshot؛ `slug=elementor`, `tags=ai/editor/mcp/page-builder/website-builder` |
+| Yoast SEO · Yoast · v29.1 · 10,000,000 active · rating 96→4.8/5 · 27,829 ratings · requires 7.0 · tested 7.2 | نفس الـsnapshot؛ `slug=wordpress-seo` |
+| Contact Form 7 · Rock Lobster Inc. · v6.2.7 · 10,000,000 active · rating 80→4.0/5 · 2,197 ratings · requires 7.1 · tested 7.2 | نفس الـsnapshot؛ `slug=contact-form-7` |
+| Classic Editor · WordPress.org · v1.7.0 · 8,000,000 active · rating 98→4.9/5 · 1,255 ratings · requires 4.9 · tested 7.0.9 | نفس الـsnapshot؛ `slug=classic-editor` |
+| LiteSpeed Cache · LiteSpeed Technologies · v7.9.6 · 7,000,000 active · rating 96→4.8/5 · 2,787 ratings · requires 6.0 · tested 7.2 | نفس الـsnapshot؛ `slug=litespeed-cache` |
+| WooCommerce · Automattic · v11.4.2 · 7,000,000 active · rating 90→4.5/5 · 4,844 ratings · requires 7.1 · tested 7.2 | نفس الـsnapshot؛ `slug=woocommerce` |
+| Site Kit by Google · Google · v1.194.0 · 5,000,000 active · rating 84→4.2/5 · 1,022 ratings · requires 5.2 · tested 7.2 | نفس الـsnapshot؛ `slug=google-site-kit` |
+| Akismet Anti-spam · Automattic · v5.7.2 · 5,000,000 active · rating 94→4.7/5 · 1,187 ratings · requires 5.8 · tested 7.2 | نفس الـsnapshot؛ `slug=akismet` |
+| WPForms · Syed Balkhi · v2.0.6 · 5,000,000 active · rating 96→4.8/5 · 14,413 ratings · requires 5.5 · tested 7.2 | نفس الـsnapshot؛ `slug=wpforms-lite` |
+| Wordfence Security · Mark Maunder · v9.2.1 · 5,000,000 active · rating 94→4.7/5 · 5,084 ratings · requires 4.7 · tested 7.2 | نفس الـsnapshot؛ `slug=wordfence` |
+| All-in-One WP Migration and Backup · ServMask · v7.115 · 4,000,000 active · rating 90→4.5/5 · 7,685 ratings · requires 3.3 · tested 7.2 | نفس الـsnapshot؛ `slug=all-in-one-wp-migration` |
+| WP Mail SMTP by WPForms · Syed Balkhi · v4.11.0 · 4,000,000 active · rating 96→4.8/5 · 5,243 ratings · requires 5.5 · tested 7.2 | نفس الـsnapshot؛ `slug=wp-mail-smtp` |
+| جميع أيقونات الناشرين الأصلية من `ps.w.org`, كما أعادها `icons['1x']` أو `icons.default`; 12 ملف GIF/PNG/SVG محفوظة في `_assets/plugins/` بلا إعادة رسم | `plugins-directory-12.json` + قياس الملفات + P-101/P-102 |
+| كل 12 نتيجة في الشبكة هي إدخالات دليل مستقلة؛ الزخرفة لا تمثل اعتمادًا بين plugin وآخر، ولا تثبيت/فحص أمني/توصية. KNOuX first-party plugins المنشورة = **0** | تصميم اللوحتين + `src/data/wordpress.ts` و`ExternalMarketplace.tsx` (main) |
+| هندسة desktop 4×3 بفواصل 16px + لوحة Elementor؛ mobile 2×3 (6 معروض من 12 محمّل)؛ صفر قص/تداخل عناصر مستقلة، 14/14 صورة محمّلة desktop و8/8 mobile حسب DOM audit | P-101/P-102 + `D:\Temp\opencode\audit-plugins-1672.json` و`audit-plugins-390.json` |
+
 ## 7) أعطال التدقيق (§7) — أدلة حقيقية
 
 | العيب | الدليل |
