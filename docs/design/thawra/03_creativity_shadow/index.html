@@ -65,6 +65,7 @@ button{font:inherit;color:inherit}
     repeating-linear-gradient(0deg, rgba(72,50,24,.10) 0 1px, transparent 1px 4px),
     repeating-linear-gradient(90deg, rgba(72,50,24,.07) 0 1px, transparent 1px 5px)}
 .shadow-svg{position:absolute;inset:6% 7% 8% 7%;width:86%;height:86%;z-index:2;overflow:visible}
+#sh-core{transform-box:fill-box;transform-origin:center}
 .wall-corner{position:absolute;bottom:12px;inset-inline-end:14px;z-index:4;font-size:12px;letter-spacing:.2em;color:#f0d9a8;direction:ltr;unicode-bidi:isolate;pointer-events:none;
   padding:4px 10px;border-radius:6px;background:rgba(8,6,17,.6);border:1px solid rgba(229,166,59,.32);backdrop-filter:blur(4px)}
 .wall-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(40% 44% at 52% 46%, rgba(255,246,222,.55), transparent 72%);mix-blend-mode:screen}
@@ -609,6 +610,12 @@ button{font:inherit;color:inherit}
     knob.setAttribute('aria-valuenow', String(index + 1));
     knob.setAttribute('aria-valuetext', item.arabic + ' — ' + item.title);
     for (let i = 0; i < stops.length; i++) stops[i].setAttribute('aria-current', i === index ? 'true' : 'false');
+    if (announce && !REDUCE && $('sh-core').animate) {
+      $('sh-core').animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.028)' }, { transform: 'scale(1)' }],
+        { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      );
+    }
     if (announce && bubbleCount < 4) say('act');
   }
 

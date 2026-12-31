@@ -755,6 +755,8 @@ button{font:inherit;color:inherit}
       drag.over = over;
       drag.group.classList.toggle('over', over);
       hub.classList.toggle('over', over);
+      const hint = $('hub-hint');
+      if (hint) hint.textContent = over ? 'سيبه هنا' : 'اسحب الكابل هنا';
     }
     const from = socketCenter(drag.jack);
     const to = over ? hubAnchor(from) : { x: drag.x, y: drag.y };
@@ -768,6 +770,8 @@ button{font:inherit;color:inherit}
     const current = drag;
     drag = null;
     hub.classList.remove('over');
+    const hint = $('hub-hint');
+    if (hint) hint.textContent = 'اسحب الكابل هنا';
     current.group.remove();
     if (current.over && overHub(current.x, current.y)) connect(current.item, current.jack, true);
     else setReadout('الكابل رجع مكانه. اسحب لحد موقعك في النص.', '');
@@ -777,6 +781,8 @@ button{font:inherit;color:inherit}
     const current = drag;
     drag = null;
     hub.classList.remove('over');
+    const hint = $('hub-hint');
+    if (hint) hint.textContent = 'اسحب الكابل هنا';
     current.group.remove();
   }
 
@@ -857,6 +863,23 @@ button{font:inherit;color:inherit}
       entry.core.setAttribute('d', d);
     });
   }
+
+  // Every few seconds one connected cable carries a pulse from the plugin to the site.
+  function pulseConnected() {
+    if (REDUCE || drag || connected.size === 0 || document.hidden) return;
+    const entries = [...connected.values()];
+    const entry = entries[Math.floor(Math.random() * entries.length)];
+    const core = entry.core;
+    const len = core && core.getTotalLength ? core.getTotalLength() : 0;
+    if (!len) return;
+    const dash = Math.max(14, len * 0.07);
+    const pulse = makePath('wire-pulse', core.getAttribute('d'), Math.max(2, entry.width * 0.4));
+    pulse.setAttribute('stroke-dasharray', dash.toFixed(1) + ' ' + (len + dash).toFixed(1));
+    entry.group.appendChild(pulse);
+    const anim = pulse.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -(len + dash) }], { duration: 900, easing: 'ease-in-out' });
+    anim.onfinish = () => pulse.remove();
+  }
+  window.setInterval(pulseConnected, 6500);
 
   if (forcedState === 'error') showClosed('error');
   else if (forcedState === 'empty') showClosed('empty');
