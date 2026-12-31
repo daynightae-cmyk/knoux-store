@@ -1,7 +1,26 @@
-# ثورة الصفحات — أول ثلاث صفحات (DESIGNED)
+# ثورة الصفحات — 13 صفحة: ووردبريس + الأقسام العامة (APPROVED)
 
-> **المرحلة:** التصميم فقط · **status:** `DESIGNED` · **مش IMPLEMENTED** · **مش APPROVED**
-> **المكان:** `docs/design/thawra/` · **الفرع:** `design/thawra-first-three` من `origin/main @ 023769ea`
+> **المرحلة:** التصميم فقط · **status:** `DESIGNED` · **مش IMPLEMENTED** · **APPROVED** (owner sign-off كامل 2027-01-01)
+> **المكان:** `docs/design/thawra/` · **الفرع:** `design/thawra-wp-remaining-2` (PR #248) من `origin/main @ ef35f0f2`
+
+## التحديث — الموجة التالتة: الأقسام العامة (2027-01-01)
+
+ست صفحات للأقسام العامة كمّلت الحزمة (13 صفحة إجمالًا) بنفس القوانين الخمسة:
+
+| الصفحة | المكان | لحظة التوقيع |
+| --- | --- | --- |
+| **الويب** `/web` | مكتبة المخططات — رف مخططات ملفوفة | اختار نظام يتفرد المخطط على أربع طبقات، وكل طبقة تفتح تفصيلها |
+| **النمو** `/growth` | البيت الزجاجي — صفوف زجاج وأعمدة قنوات | اختار هدف فتتعلّم القنوات المرشّحة بالدهبي، واسقي قناة فتطلع موديولاتها على الساق |
+| **المختبر** `/labs` | حجرة المختبر — جرسّتان زجاجيتان على طاولة | ارفع الجرسة أو نزّلها — التجربة مش منتج ومكتوب ده على كل جرسة |
+| **المؤسسة** `/about` | قاعة الأجنحة — حلقة ثلاثية الأبعاد بثمانية أجنحة | لفّ الحلقة بإيدك (أو بالأسهم) فيطلع الجناح الأمامي وبيانه؛ وتاب «الأعداد الصادقة» فيه 12 رقم قابل للعد |
+| **الأعمال** `/work` | أرشيف الملفات — غلاف دوسية على طاولة القراءة | افتح الغلاف تتكشّف أوراق الدليل (المصدر/الملاحظة/القدرات/الحدود)، واقفله ترجع للرفّ |
+| **تواصل** `/contact` | مكتب البرقيات — برقية من سبعة أنواع | املأ البرقية **واختمها** — الختمة تجهّز `mailto:` بس، **مفيش إرسال من الصفحة** |
+
+- **الأدلة:** كل صفحة فيها 4 story frames (1440×900) + 3 mobile frames (390×844) + states (error/empty/reduced-motion) + shadow-test.png + `data/snap-*.json` — انظر `tools/capture-thawra-wave3.mjs` و`_evidence/audit.json → wave3`.
+- **نتيجة audit الموجة التالتة:** 0 console errors · 0 نص <12px · 0 escaped · zero scroll على 1440×900 و390×844 للست صفحات، وحالات error/empty من غير أي أخطاء.
+- **البيانات حقيقية:** web/growth/labs/work من `src/data/services.ts` · `src/data/growth.ts` · `src/data/software.ts`؛ about من `src/lib/entities.ts` + عدّادات `src/data/*`؛ contact من `RequestForm.tsx` + `contact/page.tsx` (نفس السلوك: reset عند تغيير النوع، الميزانية لـ 4 أنواع، القنوات لـ 3، برامج بتنزل كمصدر).
+- **إصلاحات مؤثرة أثناء التحقق:** في 08–10 كانت `showClosed` بتلمس عنصر `bar` غير موجود فكانت حالات error/empty بترمي pageerror — اتصلحت وبقت error وempty بشكلين مختلفين (`m-error` / `m-idle`). في 13 كان الميلان على الفورم نفسه فبيحرّك زر الإرسال تحت المؤشر — الميلان اتنقل على لوح خلفي زخرفي وزاد العمق (9°/11°).
+- **بريفيو محلي:** `node docs/design/thawra/tools/preview-server.mjs` → `http://127.0.0.1:4173/` (zero-dependency، GET/HEAD فقط).
 
 ## التحديث — الموجة التانية (2027-01-01)
 
@@ -211,4 +230,4 @@ mobile : scroll 390x844 zeroScroll=true | small<12px 0 | escaped 0 | images 2/2 
 
 ---
 
-**الفرع:** `design/thawra-first-three` · **current_main_sha / pr_base_sha:** `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` · **design_reference_sha:** `023769ea572e823928a6b6cd181e86f75914d71a` · **last_verified_at:** 2026-12-31T16:10:21Z
+**الفرع:** `design/thawra-wp-remaining-2` (PR #248) · **current_main_sha / pr_base_sha:** `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` · **design_reference_sha:** `4350ace8919c4034a6c737c02562a807e619c84d` · **last_verified_at:** 2027-01-01

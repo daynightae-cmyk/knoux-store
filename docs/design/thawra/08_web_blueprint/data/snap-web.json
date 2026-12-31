@@ -1,0 +1,353 @@
+{
+  "kind": "web",
+  "source": "src/data/services.ts (webSystems, webSystemCategories)",
+  "fetchedAt": "2026-12-31T21:01:41.237Z",
+  "categories": [
+    {
+      "id": "site",
+      "label": "Website",
+      "question": "A site that represents an organisation and has to be maintained."
+    },
+    {
+      "id": "commerce",
+      "label": "Store",
+      "question": "A site whose job is to take money, so the checkout is the product."
+    },
+    {
+      "id": "application",
+      "label": "Application",
+      "question": "Software where the user is doing work, not reading."
+    },
+    {
+      "id": "platform",
+      "label": "Platform",
+      "question": "Several internal or external roles sharing one authenticated surface."
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "question": "A spatial or interactive build where the medium is the argument."
+    }
+  ],
+  "systems": [
+    {
+      "id": "web-corporate",
+      "code": "WEB-01",
+      "slug": "corporate-site",
+      "category": "site",
+      "title": "Institutional Website",
+      "shortName": "Website",
+      "tagline": "A site that has to stay correct for years",
+      "statement": "A site whose quality is mostly editorial discipline: a content model that survives reorganisations, an accessibility baseline that does not regress, and a build a non-specialist can safely update without breaking layout.",
+      "capabilityIds": [
+        "web-corporate",
+        "web-performance-audit",
+        "wordpress-migration"
+      ],
+      "disciplines": [
+        {
+          "label": "Content model",
+          "detail": "Structuring what exists, naming what repeats, and deciding what the editor owns."
+        },
+        {
+          "label": "Interface system",
+          "detail": "Typography, spacing and component rules that hold across unpredictable content lengths."
+        },
+        {
+          "label": "Accessibility",
+          "detail": "Keyboard paths, contrast, focus order and screen-reader labels treated as build requirements."
+        },
+        {
+          "label": "Delivery",
+          "detail": "A build and hosting arrangement with a documented update path."
+        }
+      ],
+      "artefacts": [
+        "Content model and page inventory",
+        "Design token set and component library",
+        "Accessible, tested build",
+        "Update and ownership documentation"
+      ],
+      "platformNotes": [
+        "Next.js for highly dynamic or multi-role sites",
+        "WordPress where the editorial team needs a familiar admin"
+      ],
+      "qualifiers": [
+        "How many people will publish, and how often?",
+        "Does legal or compliance review apply to any of the content?",
+        "Is there a design system already in place?"
+      ],
+      "relatedEntityIds": [
+        "wordpress-theme",
+        "creative-brand-identity",
+        "growth-technical-seo"
+      ]
+    },
+    {
+      "id": "web-ecommerce",
+      "code": "WEB-02",
+      "slug": "ecommerce",
+      "category": "commerce",
+      "title": "E-Commerce",
+      "shortName": "Store",
+      "tagline": "A storefront where the checkout is the product",
+      "statement": "Catalogue structure, cart behaviour, payment and shipping integration, and the measurement required to know which of those steps is losing people. Performance work here follows the money path rather than the homepage.",
+      "capabilityIds": [
+        "web-ecommerce",
+        "growth-conversion-tracking",
+        "wordpress-starter"
+      ],
+      "disciplines": [
+        {
+          "label": "Catalogue",
+          "detail": "Taxonomy, variants, search and filtering designed for how people actually search."
+        },
+        {
+          "label": "Checkout",
+          "detail": "Payment provider, taxes, shipping rules and the failure states nobody designs until they are needed."
+        },
+        {
+          "label": "Operations",
+          "detail": "Inventory, order flow and the reconciliation between the storefront and reality."
+        },
+        {
+          "label": "Measurement",
+          "detail": "Server-side and client-side events, deduplicated, agreeing with the back office."
+        }
+      ],
+      "artefacts": [
+        "Storefront with tested checkout path",
+        "Catalogue and product data model",
+        "Payment and shipping integration",
+        "Conversion event map wired to reporting"
+      ],
+      "platformNotes": [
+        "WordPress with WooCommerce where the team wants a familiar admin",
+        "A headless storefront where catalogue scale or checkout control justifies it"
+      ],
+      "qualifiers": [
+        "Roughly how many products, and how many variants?",
+        "Which markets and currencies need to be supported?",
+        "Is there an existing ERP or warehouse system to integrate?"
+      ],
+      "relatedEntityIds": [
+        "wordpress-starter",
+        "growth-google-ads",
+        "growth-meta-ads",
+        "creative-product-visuals"
+      ]
+    },
+    {
+      "id": "web-application",
+      "code": "WEB-03",
+      "slug": "web-application",
+      "category": "application",
+      "title": "Web Application",
+      "shortName": "Application",
+      "tagline": "Software where the user is doing work",
+      "statement": "A build with real state, real permissions and real failure modes. The interesting engineering is in the data model, the authorisation boundaries and what the interface does when a request is slow or fails.",
+      "capabilityIds": [
+        "web-application",
+        "web-dashboard",
+        "web-internal-tools"
+      ],
+      "disciplines": [
+        {
+          "label": "Data model",
+          "detail": "Schema, migrations and the invariants the application refuses to violate."
+        },
+        {
+          "label": "Authorisation",
+          "detail": "Who may read and write what, enforced on the server and not only in the interface."
+        },
+        {
+          "label": "Interface states",
+          "detail": "Empty, loading, partial, error and offline treated as designed states."
+        },
+        {
+          "label": "Operations",
+          "detail": "Logging, backups and a deployment path that can be run more than once."
+        }
+      ],
+      "artefacts": [
+        "Data model and migration path",
+        "Authenticated application with role-based access",
+        "Admin surfaces and audit trail",
+        "Deployment and recovery documentation"
+      ],
+      "platformNotes": [
+        "Next.js with a typed API layer",
+        "A split frontend and service tier when the domain warrants it"
+      ],
+      "qualifiers": [
+        "Who are the user roles, and what may each one not do?",
+        "What is the expected volume and the cost of a wrong write?",
+        "Does this replace an existing system of record?"
+      ],
+      "relatedEntityIds": [
+        "web-portal",
+        "web-internal-tools",
+        "software-engineering"
+      ]
+    },
+    {
+      "id": "web-portal",
+      "code": "WEB-04",
+      "slug": "customer-portal",
+      "category": "platform",
+      "title": "Customer Portal",
+      "shortName": "Portal",
+      "tagline": "Authenticated space for customers or members",
+      "statement": "A gated surface where a person expects to see their own information: an order, a subscription, a booking, a document. The work is in identity, in personalisation, and in making the boundary between one customer and another unbreakable.",
+      "capabilityIds": [
+        "web-portal",
+        "web-booking",
+        "web-application"
+      ],
+      "disciplines": [
+        {
+          "label": "Identity",
+          "detail": "Authentication, session handling, recovery and account linking."
+        },
+        {
+          "label": "Personalisation",
+          "detail": "Every surface scoped to the authenticated person, verified server-side."
+        },
+        {
+          "label": "Self-service",
+          "detail": "The actions a user should never have to email about."
+        },
+        {
+          "label": "Notification",
+          "detail": "How a user learns that something changed or is waiting for them."
+        }
+      ],
+      "artefacts": [
+        "Authenticated portal with scoped access",
+        "Account and recovery flows",
+        "Self-service actions with confirmation states",
+        "Notification configuration"
+      ],
+      "platformNotes": [
+        "Next.js with server-side session handling",
+        "An existing identity provider, integrated rather than replaced"
+      ],
+      "qualifiers": [
+        "Is there an existing account system or CRM to integrate with?",
+        "What does a customer need to see that staff currently send by email?",
+        "How many distinct member tiers exist?"
+      ],
+      "relatedEntityIds": [
+        "web-application",
+        "growth-conversion-tracking",
+        "wordpress-maintenance"
+      ]
+    },
+    {
+      "id": "web-dashboard",
+      "code": "WEB-05",
+      "slug": "admin-dashboard",
+      "category": "platform",
+      "title": "Admin & Reporting",
+      "shortName": "Dashboard",
+      "tagline": "An internal view over operational data",
+      "statement": "The screen staff use all day. Dense, fast to read, honest about stale data, and designed so a mistake in the interface is difficult to commit in the first place.",
+      "capabilityIds": [
+        "web-dashboard",
+        "web-internal-tools",
+        "web-application"
+      ],
+      "disciplines": [
+        {
+          "label": "Information density",
+          "detail": "Structured so the common case is one glance and the rare case is still reachable."
+        },
+        {
+          "label": "Data freshness",
+          "detail": "Showing how recent a figure is, rather than presenting a stale number as current."
+        },
+        {
+          "label": "Safe actions",
+          "detail": "Destructive operations behind explicit confirmation with an undo where one is possible."
+        },
+        {
+          "label": "Export",
+          "detail": "Getting data out in a form the business already uses."
+        }
+      ],
+      "artefacts": [
+        "Role-scoped dashboard",
+        "Reporting views with freshness indicators",
+        "Safe-action patterns and audit trail",
+        "Export to the formats the team already uses"
+      ],
+      "platformNotes": [
+        "A typed web application sharing the operational database",
+        "Read-only replicas where reporting load would affect operations"
+      ],
+      "qualifiers": [
+        "Which decisions does this screen actually drive?",
+        "What is the current reporting process people work around?",
+        "Is real-time necessary, or is daily freshness sufficient?"
+      ],
+      "relatedEntityIds": [
+        "web-application",
+        "creative-ui-ux",
+        "software-engineering"
+      ]
+    },
+    {
+      "id": "web-experience",
+      "code": "WEB-06",
+      "slug": "interactive-experience",
+      "category": "experience",
+      "title": "Interactive & Spatial",
+      "shortName": "Experience",
+      "tagline": "A build where the medium carries the argument",
+      "statement": "Spatial or interactive work where a static page would not communicate the thing. Treated as a performance problem first: an accessible DOM carries the meaning, and the interactive layer enhances it.",
+      "capabilityIds": [
+        "web-landing",
+        "creative-motion",
+        "web-performance-audit"
+      ],
+      "disciplines": [
+        {
+          "label": "Asset pipeline",
+          "detail": "Geometry, texture and animation budgets decided before modelling starts."
+        },
+        {
+          "label": "Interaction",
+          "detail": "Pointer, touch and keyboard input treated as equally required."
+        },
+        {
+          "label": "Graceful degradation",
+          "detail": "A readable, navigable page when the interactive layer cannot run."
+        },
+        {
+          "label": "Accessibility",
+          "detail": "Semantic DOM and text alternatives for everything the canvas presents."
+        }
+      ],
+      "artefacts": [
+        "Interactive scene with defined asset budgets",
+        "Accessible DOM equivalent carrying the same content",
+        "Progressive enhancement from static to interactive",
+        "Documented performance envelope on target devices"
+      ],
+      "platformNotes": [
+        "React Three Fiber or direct WebGL where a real-time scene is required",
+        "CSS and SVG where the requirement is motion, not depth"
+      ],
+      "qualifiers": [
+        "What must the interaction communicate that a photograph cannot?",
+        "Which devices must it run on, including older phones?",
+        "Is there a non-interactive fallback the content depends on?"
+      ],
+      "relatedEntityIds": [
+        "creative-motion",
+        "creative-editorial",
+        "web-performance-audit"
+      ]
+    }
+  ]
+}

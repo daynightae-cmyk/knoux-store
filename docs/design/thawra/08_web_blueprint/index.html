@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="web-blueprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة المخططات — الويب · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--blue:#0f2f5e;--blue-2:#0a2144;--cyan:#9fd8ff;--paper:#e9dfc8;--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.desk{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(64% 56% at 26% 18%, rgba(138,92,243,.16), transparent 64%),
+  radial-gradient(50% 50% at 88% 90%, rgba(229,166,59,.14), transparent 70%),
+  linear-gradient(180deg,#070612 0%,#0e0b21 48%,#070612 100%)}
+.desk::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(rgba(206,179,250,.13) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 42%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 42%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,14,.94),rgba(5,4,14,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#fbf7ff;text-shadow:0 2px 24px rgba(138,92,243,.32)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:640px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:470px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(10,7,22,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+/* stage: rack | drafting table | details */
+.stage{position:absolute;inset:112px 0 64px 0;z-index:5;display:grid;grid-template-columns:252px minmax(0,1fr) 292px;gap:22px;padding:4px 32px 0}
+.rack{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:150px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.rack h2{margin:0;font-size:16px;font-weight:800;color:#fbf5ff}
+.rack p{margin:0 0 2px;font-size:12.5px;color:var(--text-3);line-height:1.5}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cat{min-height:32px;padding:5px 11px;border-radius:999px;border:1px solid rgba(206,179,250,.25);background:rgba(16,12,32,.7);color:#e6d9f7;font-size:12px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.cat:hover{border-color:rgba(229,166,59,.55)}
+.cat[aria-pressed="true"]{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.8)}
+.syslist{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.sys{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 10px;text-align:start;cursor:pointer;border-radius:11px;border:1px solid rgba(206,179,250,.18);background:linear-gradient(180deg,rgba(26,19,52,.92),rgba(12,9,26,.94));box-shadow:0 8px 18px rgba(0,0,0,.38);transition:border-color .2s,transform .2s}
+.sys:hover{border-color:rgba(229,166,59,.55);transform:translateY(-1px)}
+.sys[aria-pressed="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(58,40,20,.94),rgba(22,15,9,.96));box-shadow:0 0 0 1px rgba(229,166,59,.3) inset}
+.sys .code{flex:0 0 46px;text-align:center;font-size:12px;font-weight:700;color:#f3d28f;background:rgba(8,6,17,.74);border:1px solid rgba(229,166,59,.34);border-radius:6px;padding:4px 0;direction:ltr;unicode-bidi:isolate}
+.sys .st{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sys .sn{font-size:13px;font-weight:700;color:#f6eeff;direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.25}
+.sys .sc{font-size:12px;color:var(--text-3);direction:ltr;unicode-bidi:isolate;text-align:start}
+
+/* the blueprint table */
+.draft{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:20px;border:1px solid rgba(229,166,59,.28);
+  background:linear-gradient(180deg,rgba(18,14,38,.86),rgba(8,7,18,.93));box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 80px rgba(0,0,0,.45);overflow:hidden}
+.draft-head{position:absolute;inset-inline:14px;top:12px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.draft-head span{font-size:12.5px;color:#e8d6b0;background:rgba(8,6,17,.7);border:1px solid rgba(229,166,59,.32);border-radius:8px;padding:5px 11px}
+.draft-head b{color:#ffe2a6}
+.sheet-wrap{position:relative;width:min(88%,660px);aspect-ratio:1.42/1;transform-style:preserve-3d;transition:transform .14s linear}
+.sheet{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.25,.9,.2,1);
+  background:
+    linear-gradient(rgba(159,216,255,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(159,216,255,.10) 1px,transparent 1px),
+    linear-gradient(180deg,var(--blue),var(--blue-2));
+  background-size:24px 24px,24px 24px,100% 100%;
+  border:1px solid rgba(159,216,255,.5);border-radius:6px;
+  box-shadow:0 30px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 0 60px rgba(6,20,44,.6)}
+.sheet.rolled{transform:rotateX(74deg) scaleY(.06) translateZ(40px)}
+.sheet.unrolled{transform:rotateX(0deg)}
+.tube{position:absolute;inset-inline:2%;bottom:-4%;height:34px;border-radius:18px;background:linear-gradient(180deg,#274a80,#0e2550 55%,#081a3a);border:1px solid rgba(159,216,255,.4);box-shadow:0 16px 28px rgba(0,0,0,.5);opacity:1;transition:opacity .4s .2s}
+.sheet-wrap.open .tube{opacity:0;transition-delay:0s}
+.tb{position:absolute;inset-inline-end:4%;bottom:4%;width:46%;padding:8px 11px;border:1px solid rgba(159,216,255,.55);background:rgba(6,22,46,.72);display:flex;flex-direction:column;gap:2px}
+.tb .tb-code{font-size:12px;color:#9fd8ff;direction:ltr;unicode-bidi:isolate;display:flex;justify-content:space-between;gap:8px}
+.tb h2{margin:0;font-size:17px;line-height:1.15;font-weight:800;color:#f2f8ff;direction:ltr;unicode-bidi:isolate;text-align:start}
+.tb .tb-sub{font-size:12px;color:#bcd9ef;direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.35}
+.layers{position:absolute;inset:9% 24% 22% 5%;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.layer{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:5px;border:1px solid rgba(159,216,255,.45);background:rgba(10,36,72,.66);cursor:pointer;text-align:start;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s;transform:translateZ(0)}
+.layer:hover{border-color:rgba(255,226,160,.8);transform:translateZ(18px)}
+.layer[aria-expanded="true"]{background:rgba(16,52,96,.9);border-color:rgba(255,226,160,.85);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.layer .no{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#06203f;background:#9fd8ff}
+.layer .ltxt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.layer .lname{font-size:13px;font-weight:700;color:#eaf6ff;direction:ltr;unicode-bidi:isolate;text-align:start}
+.layer .ldetail{display:none;font-size:12px;color:#b9d8ee;direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.5}
+.layer[aria-expanded="true"] .ldetail{display:block}
+.sheet-note{position:absolute;inset-inline-start:5%;top:5%;font-size:12px;color:#86b6d6;direction:ltr;unicode-bidi:isolate;letter-spacing:.14em}
+.unroll{position:absolute;inset-inline-start:14px;bottom:12px;z-index:5;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,226,160,.7);cursor:pointer;font-size:13px;font-weight:700;background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;box-shadow:0 12px 26px rgba(229,166,59,.3), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.unroll:hover{transform:translateY(-1px)}
+
+/* details */
+.note{min-width:0;display:flex;flex-direction:column;gap:10px;padding-top:8px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:12px 14px;border-radius:13px;background:linear-gradient(180deg,rgba(22,16,44,.92),rgba(10,8,22,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 5px;font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.65}
+.card .stm{direction:ltr;unicode-bidi:isolate;text-align:start;font-size:12.5px}
+.list{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.list li{position:relative;padding-inline-start:14px;font-size:12.5px;color:#e9e1f7;line-height:1.55;direction:ltr;unicode-bidi:isolate;text-align:start;list-style:none}
+.list li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.8}
+.list.q li{color:#cbbfe6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(229,166,59,.28), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+
+/* bottom bar */
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,4,12,.7),rgba(5,4,12,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+/* walker */
+.walker{position:absolute;z-index:30;inset-inline-end:10px;bottom:10px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.2))}
+.bubble{margin:0 0 2px;max-width:206px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+/* closed */
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:220px minmax(0,1fr) 246px;gap:14px;padding-inline:20px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .draft{order:1;flex:1 1 auto;min-height:0;border-radius:16px}
+  .sheet-wrap{width:min(96%,520px)}
+  .layers{inset:10% 22% 25% 5%}
+  .layer{padding:5px 8px}
+  .layer .lname{font-size:12.5px}
+  .layer .ldetail{font-size:12px}
+  .tb{width:52%;padding:6px 8px}
+  .tb h2{font-size:14.5px}
+  .tb .tb-sub{font-size:12px}
+  .rack{order:2;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 4px;gap:8px}
+  .rack h2,.rack p{display:none}
+  .cats{flex-wrap:nowrap;width:max-content}
+  .syslist{flex-direction:row;width:max-content;gap:8px}
+  .sys{width:auto;min-height:44px;padding:5px 9px}
+  .sys .sc{display:none}
+  .note{display:none}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;bottom:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WEB</span> · المخططات</p>
+      <h1>مكتبة المخططات</h1>
+      <p class="lede">ستة أنظمة ويب من <span class="lat">webSystems</span> — كل نظام مخطط ملفوف على الرف. اختار نظامًا فيتفرد المخطط: <b>أربع طبقات</b> بتحمله، وكل طبقة تفتحها تشوف تفصيلها. مفيش وعود تسليم — المخطط بيتكلم عن الشغل نفسه.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">webSystems · webSystemCategories</span> · <span class="lat">src/data/services.ts</span></span>
+      <span><b>6</b> أنظمة</span>
+      <span><b>5</b> فئات</span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="rack" aria-label="أنظمة الويب">
+      <h2>الأنظمة الستة</h2>
+      <p>فلترة بالفئة أو اختيار مباشر — كل نظام ليه رمز <span class="lat">WEB-0x</span> من المصدر.</p>
+      <div class="cats" id="cats" role="group" aria-label="فئات الأنظمة" data-rail></div>
+      <div class="syslist" id="syslist" role="group" aria-label="اختر نظامًا" data-rail></div>
+    </aside>
+
+    <section class="draft" aria-label="طاولة المخطط" id="draft">
+      <div class="draft-head">
+        <span>المخطط: <b id="dh-name">—</b></span>
+        <span><b id="dh-code">—</b></span>
+      </div>
+      <div class="sheet-wrap open" id="sheet-wrap">
+        <div class="sheet unrolled" id="sheet" aria-hidden="true">
+          <span class="sheet-note">SECTION · SYSTEM BLUEPRINT</span>
+          <div class="layers" id="layers"></div>
+          <div class="tb">
+            <span class="tb-code"><span id="tb-code">—</span><span id="tb-cat">—</span></span>
+            <h2 id="tb-title">—</h2>
+            <span class="tb-sub" id="tb-sub">—</span>
+          </div>
+        </div>
+        <div class="tube" aria-hidden="true"></div>
+      </div>
+      <button type="button" class="unroll" id="unroll" aria-pressed="true">اطوي المخطط</button>
+      <div class="walker">
+        <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+        <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="note" aria-label="تفاصيل النظام" id="note"></aside>
+  </main>
+
+  <footer class="bar">
+    <div class="bar-info"><span>النظام</span><b id="bar-now">1</b><span>من</span><b id="bar-count">0</b></div>
+    <p class="bar-readout" id="bar-readout">افرد مخططًا — أربع طبقات بتحمل النظام.</p>
+    <p class="bar-hint">اضغط طبقة تفتحها · أسهم الكيبورد تتنقل بين الأنظمة</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند الطاولة" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">WEB</span> · مكتبة المخططات</p>
+      <h2 id="closed-title">الرفّ فاضي</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة أنظمة الويب من المصدر. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"web","source":"src/data/services.ts (webSystems, webSystemCategories)","fetchedAt":"2026-12-31T21:01:41.237Z","categories":[{"id":"site","label":"Website","question":"A site that represents an organisation and has to be maintained."},{"id":"commerce","label":"Store","question":"A site whose job is to take money, so the checkout is the product."},{"id":"application","label":"Application","question":"Software where the user is doing work, not reading."},{"id":"platform","label":"Platform","question":"Several internal or external roles sharing one authenticated surface."},{"id":"experience","label":"Experience","question":"A spatial or interactive build where the medium is the argument."}],"systems":[{"id":"web-corporate","code":"WEB-01","slug":"corporate-site","category":"site","title":"Institutional Website","shortName":"Website","tagline":"A site that has to stay correct for years","statement":"A site whose quality is mostly editorial discipline: a content model that survives reorganisations, an accessibility baseline that does not regress, and a build a non-specialist can safely update without breaking layout.","capabilityIds":["web-corporate","web-performance-audit","wordpress-migration"],"disciplines":[{"label":"Content model","detail":"Structuring what exists, naming what repeats, and deciding what the editor owns."},{"label":"Interface system","detail":"Typography, spacing and component rules that hold across unpredictable content lengths."},{"label":"Accessibility","detail":"Keyboard paths, contrast, focus order and screen-reader labels treated as build requirements."},{"label":"Delivery","detail":"A build and hosting arrangement with a documented update path."}],"artefacts":["Content model and page inventory","Design token set and component library","Accessible, tested build","Update and ownership documentation"],"platformNotes":["Next.js for highly dynamic or multi-role sites","WordPress where the editorial team needs a familiar admin"],"qualifiers":["How many people will publish, and how often?","Does legal or compliance review apply to any of the content?","Is there a design system already in place?"],"relatedEntityIds":["wordpress-theme","creative-brand-identity","growth-technical-seo"]},{"id":"web-ecommerce","code":"WEB-02","slug":"ecommerce","category":"commerce","title":"E-Commerce","shortName":"Store","tagline":"A storefront where the checkout is the product","statement":"Catalogue structure, cart behaviour, payment and shipping integration, and the measurement required to know which of those steps is losing people. Performance work here follows the money path rather than the homepage.","capabilityIds":["web-ecommerce","growth-conversion-tracking","wordpress-starter"],"disciplines":[{"label":"Catalogue","detail":"Taxonomy, variants, search and filtering designed for how people actually search."},{"label":"Checkout","detail":"Payment provider, taxes, shipping rules and the failure states nobody designs until they are needed."},{"label":"Operations","detail":"Inventory, order flow and the reconciliation between the storefront and reality."},{"label":"Measurement","detail":"Server-side and client-side events, deduplicated, agreeing with the back office."}],"artefacts":["Storefront with tested checkout path","Catalogue and product data model","Payment and shipping integration","Conversion event map wired to reporting"],"platformNotes":["WordPress with WooCommerce where the team wants a familiar admin","A headless storefront where catalogue scale or checkout control justifies it"],"qualifiers":["Roughly how many products, and how many variants?","Which markets and currencies need to be supported?","Is there an existing ERP or warehouse system to integrate?"],"relatedEntityIds":["wordpress-starter","growth-google-ads","growth-meta-ads","creative-product-visuals"]},{"id":"web-application","code":"WEB-03","slug":"web-application","category":"application","title":"Web Application","shortName":"Application","tagline":"Software where the user is doing work","statement":"A build with real state, real permissions and real failure modes. The interesting engineering is in the data model, the authorisation boundaries and what the interface does when a request is slow or fails.","capabilityIds":["web-application","web-dashboard","web-internal-tools"],"disciplines":[{"label":"Data model","detail":"Schema, migrations and the invariants the application refuses to violate."},{"label":"Authorisation","detail":"Who may read and write what, enforced on the server and not only in the interface."},{"label":"Interface states","detail":"Empty, loading, partial, error and offline treated as designed states."},{"label":"Operations","detail":"Logging, backups and a deployment path that can be run more than once."}],"artefacts":["Data model and migration path","Authenticated application with role-based access","Admin surfaces and audit trail","Deployment and recovery documentation"],"platformNotes":["Next.js with a typed API layer","A split frontend and service tier when the domain warrants it"],"qualifiers":["Who are the user roles, and what may each one not do?","What is the expected volume and the cost of a wrong write?","Does this replace an existing system of record?"],"relatedEntityIds":["web-portal","web-internal-tools","software-engineering"]},{"id":"web-portal","code":"WEB-04","slug":"customer-portal","category":"platform","title":"Customer Portal","shortName":"Portal","tagline":"Authenticated space for customers or members","statement":"A gated surface where a person expects to see their own information: an order, a subscription, a booking, a document. The work is in identity, in personalisation, and in making the boundary between one customer and another unbreakable.","capabilityIds":["web-portal","web-booking","web-application"],"disciplines":[{"label":"Identity","detail":"Authentication, session handling, recovery and account linking."},{"label":"Personalisation","detail":"Every surface scoped to the authenticated person, verified server-side."},{"label":"Self-service","detail":"The actions a user should never have to email about."},{"label":"Notification","detail":"How a user learns that something changed or is waiting for them."}],"artefacts":["Authenticated portal with scoped access","Account and recovery flows","Self-service actions with confirmation states","Notification configuration"],"platformNotes":["Next.js with server-side session handling","An existing identity provider, integrated rather than replaced"],"qualifiers":["Is there an existing account system or CRM to integrate with?","What does a customer need to see that staff currently send by email?","How many distinct member tiers exist?"],"relatedEntityIds":["web-application","growth-conversion-tracking","wordpress-maintenance"]},{"id":"web-dashboard","code":"WEB-05","slug":"admin-dashboard","category":"platform","title":"Admin & Reporting","shortName":"Dashboard","tagline":"An internal view over operational data","statement":"The screen staff use all day. Dense, fast to read, honest about stale data, and designed so a mistake in the interface is difficult to commit in the first place.","capabilityIds":["web-dashboard","web-internal-tools","web-application"],"disciplines":[{"label":"Information density","detail":"Structured so the common case is one glance and the rare case is still reachable."},{"label":"Data freshness","detail":"Showing how recent a figure is, rather than presenting a stale number as current."},{"label":"Safe actions","detail":"Destructive operations behind explicit confirmation with an undo where one is possible."},{"label":"Export","detail":"Getting data out in a form the business already uses."}],"artefacts":["Role-scoped dashboard","Reporting views with freshness indicators","Safe-action patterns and audit trail","Export to the formats the team already uses"],"platformNotes":["A typed web application sharing the operational database","Read-only replicas where reporting load would affect operations"],"qualifiers":["Which decisions does this screen actually drive?","What is the current reporting process people work around?","Is real-time necessary, or is daily freshness sufficient?"],"relatedEntityIds":["web-application","creative-ui-ux","software-engineering"]},{"id":"web-experience","code":"WEB-06","slug":"interactive-experience","category":"experience","title":"Interactive & Spatial","shortName":"Experience","tagline":"A build where the medium carries the argument","statement":"Spatial or interactive work where a static page would not communicate the thing. Treated as a performance problem first: an accessible DOM carries the meaning, and the interactive layer enhances it.","capabilityIds":["web-landing","creative-motion","web-performance-audit"],"disciplines":[{"label":"Asset pipeline","detail":"Geometry, texture and animation budgets decided before modelling starts."},{"label":"Interaction","detail":"Pointer, touch and keyboard input treated as equally required."},{"label":"Graceful degradation","detail":"A readable, navigable page when the interactive layer cannot run."},{"label":"Accessibility","detail":"Semantic DOM and text alternatives for everything the canvas presents."}],"artefacts":["Interactive scene with defined asset budgets","Accessible DOM equivalent carrying the same content","Progressive enhancement from static to interactive","Documented performance envelope on target devices"],"platformNotes":["React Three Fiber or direct WebGL where a real-time scene is required","CSS and SVG where the requirement is motion, not depth"],"qualifiers":["What must the interaction communicate that a photograph cannot?","Which devices must it run on, including older phones?","Is there a non-interactive fallback the content depends on?"],"relatedEntityIds":["creative-motion","creative-editorial","web-performance-audit"]}]};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['المخططات بتتكلم لوحدها، اقعد بص'],
+    act: ['الطبقة دي هي اللي شايلة النظام', 'كمّل فرد، لسه في تفاصيل', 'المخطط ده متربي في الشغل مش في العرض', 'ده مش وعد، ده وصف شغل', 'الفئة دي ليها منطقها'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+
+  let categories = [];
+  let systems = [];
+  let activeCat = 'all';
+  let filtered = [];
+  let current = 0;
+  let rolled = false;
+  let bubbleCount = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = document.querySelector('.closed-mascot');
+    if (img) { img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png'; img.alt = empty ? 'KNOUx واقف مستني عند الرفّ' : 'KNOUx واقف عند الطاولة'; }
+    $('closed-title').textContent = empty ? 'الرفّ فاضي' : 'الرفّ مقفول';
+    const msg = $('closed-msg'); if (msg) msg.textContent = empty ? 'السجل رجع من غير أنظمة ويب — المكتبة فاضية.' : 'تعذّر قراءة أنظمة الويب من المصدر — مفيش مخططات نعرضها دلوقتي.';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed').hidden = false; $('stage').style.visibility = 'hidden';
+    const bar = document.querySelector('.bar'); if (bar) bar.style.visibility = 'hidden';
+    $('closed-retry').onclick = () => { const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload(); };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+  function setReadout(text) { $('bar-readout').textContent = text; }
+  const catLabel = (id) => { const c = categories.find((x) => x.id === id); return c ? c.label : id; };
+
+  function renderCats() {
+    const host = $('cats'); host.textContent = '';
+    const all = document.createElement('button');
+    all.type = 'button'; all.className = 'cat'; all.textContent = 'الكل'; all.setAttribute('aria-pressed', activeCat === 'all' ? 'true' : 'false');
+    all.addEventListener('click', () => setCat('all'));
+    host.appendChild(all);
+    categories.forEach((c) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'cat'; b.textContent = c.label; b.setAttribute('aria-pressed', activeCat === c.id ? 'true' : 'false');
+      b.title = c.question;
+      b.addEventListener('click', () => setCat(c.id));
+      host.appendChild(b);
+    });
+  }
+
+  function setCat(id) {
+    activeCat = id;
+    filtered = systems.filter((s) => activeCat === 'all' || s.category === activeCat);
+    renderCats();
+    renderList();
+    if (filtered.length) selectSystem(0, { unroll: true });
+    else setReadout('مفيش أنظمة في الفئة دي.');
+  }
+
+  function renderList() {
+    const host = $('syslist'); host.textContent = '';
+    filtered.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sys'; b.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      b.setAttribute('aria-label', 'نظام ' + s.title + ' — ' + s.code);
+      const code = document.createElement('span'); code.className = 'code'; code.textContent = s.code;
+      const st = document.createElement('span'); st.className = 'st';
+      const sn = document.createElement('span'); sn.className = 'sn'; sn.textContent = s.title;
+      const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = s.tagline;
+      st.append(sn, sc); b.append(code, st);
+      b.addEventListener('click', () => selectSystem(i, { unroll: true }));
+      host.appendChild(b);
+    });
+  }
+
+  function renderSheet(s) {
+    $('dh-name').textContent = s.title;
+    $('dh-code').textContent = s.code;
+    $('tb-code').textContent = s.code;
+    $('tb-cat').textContent = catLabel(s.category);
+    $('tb-title').textContent = s.title;
+    $('tb-sub').textContent = s.tagline;
+    const host = $('layers'); host.textContent = '';
+    (s.disciplines || []).forEach((d, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'layer'; btn.setAttribute('aria-expanded', 'false');
+      const no = document.createElement('span'); no.className = 'no'; no.textContent = String(i + 1);
+      const lt = document.createElement('span'); lt.className = 'ltxt';
+      const ln = document.createElement('span'); ln.className = 'lname'; ln.textContent = d.label;
+      const ld = document.createElement('span'); ld.className = 'ldetail'; ld.textContent = d.detail;
+      lt.append(ln, ld); btn.append(no, lt);
+      btn.setAttribute('aria-label', 'طبقة ' + d.label + ' — افتح التفصيل');
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        setReadout(open ? 'قفلت طبقة ' + d.label + '.' : 'طبقة ' + d.label + ' — ' + d.detail);
+        say('act');
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderNote(s) {
+    const host = $('note'); host.textContent = '';
+    const c1 = document.createElement('div'); c1.className = 'card';
+    const h1 = document.createElement('h3'); h1.textContent = 'الوصف المنشور';
+    const st = document.createElement('p'); st.className = 'stm'; st.textContent = s.statement;
+    c1.append(h1, st);
+    host.appendChild(c1);
+
+    const c2 = document.createElement('div'); c2.className = 'card';
+    const h2 = document.createElement('h3'); h2.textContent = 'المخرجات (Artefacts)';
+    const ul = document.createElement('ul'); ul.className = 'list';
+    (s.artefacts || []).forEach((a) => { const li = document.createElement('li'); li.textContent = a; ul.appendChild(li); });
+    c2.append(h2, ul);
+    host.appendChild(c2);
+
+    const c3 = document.createElement('div'); c3.className = 'card';
+    const h3 = document.createElement('h3'); h3.textContent = 'ملاحظات المنصة والأسئلة';
+    const ul3 = document.createElement('ul'); ul3.className = 'list q';
+    (s.platformNotes || []).concat(s.qualifiers || []).forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul3.appendChild(li); });
+    c3.append(h3, ul3);
+    host.appendChild(c3);
+
+    const cta = document.createElement('a'); cta.className = 'btn'; cta.id = 'web-cta';
+    const params = new URLSearchParams({ requestType: 'web', items: [s.title, s.code].join(' · ') });
+    cta.href = '/contact?' + params.toString();
+    cta.textContent = 'اطلب النظام ده ←';
+    host.appendChild(cta);
+  }
+
+  function selectSystem(i, { unroll = false } = {}) {
+    if (!filtered.length) return;
+    current = (i + filtered.length) % filtered.length;
+    const s = filtered[current];
+    renderSheet(s);
+    renderNote(s);
+    $('bar-now').textContent = String(current + 1);
+    $('bar-count').textContent = String(filtered.length);
+    const rows = $('syslist').children;
+    for (let k = 0; k < rows.length; k++) rows[k].setAttribute('aria-pressed', k === current ? 'true' : 'false');
+    setReadout(s.title + ' — ' + (s.disciplines || []).length + ' طبقات · ' + (s.artefacts || []).length + ' مخرجات.');
+    if (unroll) { rolled = false; applyRoll(false); if (bubbleCount < 4) say('act'); }
+  }
+
+  function applyRoll(animate = true) {
+    const sheet = $('sheet');
+    sheet.classList.toggle('rolled', rolled);
+    sheet.classList.toggle('unrolled', !rolled);
+    $('sheet-wrap').classList.toggle('open', !rolled);
+    const btn = $('unroll');
+    btn.setAttribute('aria-pressed', rolled ? 'false' : 'true');
+    btn.textContent = rolled ? 'افرد المخطط' : 'اطوي المخطط';
+    if (!animate || REDUCE) { /* class switch is instant under reduced motion via CSS */ }
+  }
+  function toggleRoll() {
+    rolled = !rolled;
+    applyRoll();
+    if (rolled) setReadout('المخطط اتطوى على الرف — اضغط «افرد المخطط» ترجع تشوفه.');
+    else { const s = filtered[current]; setReadout('المخطط اتفرد — ' + s.title + '، ' + (s.disciplines || []).length + ' طبقات.'); say('act'); }
+  }
+
+  function bindTilt() {
+    if (!window.matchMedia('(pointer: fine)').matches || REDUCE) return;
+    const wrap = $('sheet-wrap');
+    const area = $('draft');
+    area.addEventListener('pointermove', (e) => {
+      const r = area.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      if (rolled) { wrap.style.transform = ''; return; }
+      wrap.style.transform = 'perspective(1300px) rotateX(' + (4 - ny * 10).toFixed(2) + 'deg) rotateY(' + (nx * 14).toFixed(2) + 'deg)';
+    });
+    area.addEventListener('pointerleave', () => { wrap.style.transform = ''; });
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.systems) || !DATA.systems.length) { showClosed(); return; }
+    systems = DATA.systems;
+    categories = Array.isArray(DATA.categories) ? DATA.categories : [];
+    $('src-at').textContent = fmtStamp.format(new Date(DATA.fetchedAt)) + ' UTC';
+    filterAndStart();
+    $('unroll').addEventListener('click', toggleRoll);
+    $('syslist').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      const step = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? 1 : -1;
+      selectSystem(current + step, { unroll: true });
+      const row = $('syslist').children[current];
+      if (row) row.focus();
+    });
+    bindTilt();
+    say('enter', { rotate: false });
+  }
+  function filterAndStart() {
+    filtered = systems.slice();
+    renderCats(); renderList(); selectSystem(0, { unroll: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') { systems = []; showClosed('empty'); }
+  else render();
+})();
+</script>
+</body>
+</html>

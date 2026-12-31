@@ -1,0 +1,310 @@
+{
+  "kind": "work",
+  "source": "src/data/software.ts (softwareProducts)",
+  "fetchedAt": "2026-12-31T21:01:41.237Z",
+  "auditDate": "2026-09-28",
+  "auditOwner": "daynightae-cmyk",
+  "products": [
+    {
+      "id": "sw-one",
+      "code": "SW-01",
+      "slug": "knoux-one",
+      "name": "KNOUX ONE",
+      "shortName": "ONE",
+      "index": "01",
+      "family": "Windows Intelligence",
+      "discipline": "Systems",
+      "status": "active",
+      "tagline": "Windows Intelligence & Developer Suite",
+      "repository": "https://github.com/daynightae-cmyk/KNOUX-ONE",
+      "platform": "Windows 10/11 x64 desktop (Tauri 2) with a browser preview that declines desktop operations",
+      "capabilitiesCount": 5,
+      "limitationsCount": 3,
+      "evidence": [
+        {
+          "source": "README.md",
+          "note": "Product title, stack, module and service evidence matrix, safety boundaries"
+        },
+        {
+          "source": "REAL_IMPLEMENTATION_MATRIX.md",
+          "note": "Referenced as the service evidence authority"
+        },
+        {
+          "source": "docs/services/service-reality-baseline.md",
+          "note": "Generated evidence baseline referenced by the README"
+        },
+        {
+          "source": ".github/workflows/m03-native-validation.yml",
+          "note": "Windows Rust formatting, Clippy and native test workflow"
+        },
+        {
+          "source": "repository homepage field",
+          "note": "https://knoux-one.vercel.app"
+        }
+      ],
+      "technologies": [
+        "Tauri 2",
+        "Rust",
+        "React 19",
+        "TypeScript",
+        "Vite"
+      ]
+    },
+    {
+      "id": "sw-forge",
+      "code": "SW-02",
+      "slug": "kforge",
+      "name": "KNOuX Forge",
+      "shortName": "Forge",
+      "index": "02",
+      "family": "Engineering Tooling",
+      "discipline": "Development",
+      "status": "active",
+      "tagline": "Local-first engineering command center",
+      "repository": "https://github.com/daynightae-cmyk/KForge",
+      "platform": "Node.js local server with a React workspace, packaged as a Windows x64 desktop application",
+      "capabilitiesCount": 6,
+      "limitationsCount": 4,
+      "evidence": [
+        {
+          "source": "README.md",
+          "note": "Product description, reference verification baseline, architecture map, truthful limitations"
+        },
+        {
+          "source": "docs/KFORGE-CAPABILITY-MATRIX.md",
+          "note": "Capability-level status evidence"
+        },
+        {
+          "source": "docs/DESKTOP_ARCHITECTURE_DECISION.md",
+          "note": "Architecture and trust boundaries"
+        },
+        {
+          "source": "docs/SIGNING.md",
+          "note": "Release modes and the CI signing contract"
+        },
+        {
+          "source": "repository metadata",
+          "note": "License MIT"
+        }
+      ],
+      "technologies": [
+        "React 18",
+        "Express",
+        "TypeScript",
+        "Zod",
+        "Vite",
+        "Vitest",
+        "Playwright"
+      ]
+    },
+    {
+      "id": "sw-repair",
+      "code": "SW-03",
+      "slug": "knoux-repair",
+      "name": "KNOuX Repair",
+      "shortName": "Repair",
+      "index": "03",
+      "family": "System Maintenance",
+      "discipline": "Utilities",
+      "status": "active",
+      "tagline": "Diagnostics, repair and recovery workstation",
+      "repository": "https://github.com/daynightae-cmyk/knoux-Repair",
+      "platform": "Windows workstation: web UI, Electron desktop, native desktop, and a PowerShell console",
+      "capabilitiesCount": 5,
+      "limitationsCount": 2,
+      "evidence": [
+        {
+          "source": "README-EN.md",
+          "note": "Product surfaces, service map, safety model, authentication, CI gate"
+        },
+        {
+          "source": "VERSION",
+          "note": "Version 2.0.2"
+        },
+        {
+          "source": "Docs/SERVICE-INVENTORY.md",
+          "note": "Authoritative current service and tool maturity matrix"
+        },
+        {
+          "source": "Docs/SAFETY-MODEL.md",
+          "note": "Execution, UAC, quarantine and protection boundaries"
+        },
+        {
+          "source": "Docs/TOOLS-MANIFEST.json",
+          "note": "Registered execution inventory"
+        },
+        {
+          "source": ".github/workflows/ci.yml",
+          "note": "Windows quality gate"
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "React 18",
+        "Vite",
+        "Electron",
+        "PowerShell",
+        ".NET"
+      ]
+    },
+    {
+      "id": "sw-organizer",
+      "code": "SW-04",
+      "slug": "knoux-smartorganizer",
+      "name": "KNOuX SmartOrganizer",
+      "shortName": "Organizer",
+      "index": "04",
+      "family": "File Management",
+      "discipline": "Organization",
+      "status": "active",
+      "tagline": "Local-first file organization utility",
+      "repository": "https://github.com/daynightae-cmyk/Knoux-SmartOrganizer",
+      "platform": "Windows desktop (Electron main process with a React and Vite renderer)",
+      "capabilitiesCount": 6,
+      "limitationsCount": 3,
+      "evidence": [
+        {
+          "source": "README.md",
+          "note": "Implemented-capability table, intentionally-unavailable list, privacy model, architecture"
+        },
+        {
+          "source": "docs/FORENSIC_BASELINE_AUDIT.md",
+          "note": "Detailed baseline findings referenced by the README"
+        }
+      ],
+      "technologies": [
+        "Electron",
+        "React",
+        "TypeScript",
+        "Vite",
+        "NSIS"
+      ]
+    },
+    {
+      "id": "sw-rec",
+      "code": "SW-05",
+      "slug": "knoux-rec",
+      "name": "KNOuX REC",
+      "shortName": "REC",
+      "index": "05",
+      "family": "Capture & Media",
+      "discipline": "Media",
+      "status": "active",
+      "tagline": "Local screen recorder and non-destructive recording workspace",
+      "repository": "https://github.com/daynightae-cmyk/knoux-rec",
+      "platform": "Windows desktop (hardened Electron shell with React and TypeScript)",
+      "capabilitiesCount": 5,
+      "limitationsCount": 1,
+      "evidence": [
+        {
+          "source": "README.md",
+          "note": "Current product reality, security boundaries, verification commands"
+        },
+        {
+          "source": "docs/CURRENT_BASELINE.md",
+          "note": "Declared current authority for product behaviour"
+        },
+        {
+          "source": "docs/PRODUCTION_STATUS.md",
+          "note": "Detailed status matrix"
+        },
+        {
+          "source": "docs/PROJECT_FORMAT.md",
+          "note": ".knouxrec project format"
+        }
+      ],
+      "technologies": [
+        "Electron",
+        "React",
+        "TypeScript",
+        "FFmpeg",
+        "FFprobe",
+        "WASAPI"
+      ]
+    },
+    {
+      "id": "sw-player-x",
+      "code": "SW-06",
+      "slug": "knoux-x",
+      "name": "KNOuX Player X",
+      "shortName": "Player X",
+      "index": "06",
+      "family": "Capture & Media",
+      "discipline": "Media",
+      "status": "active",
+      "tagline": "Desktop media player with FFmpeg inspection and OpenRouter models",
+      "repository": "https://github.com/daynightae-cmyk/knoux-x",
+      "platform": "Windows desktop (Electron 28) with a React 18 renderer",
+      "capabilitiesCount": 6,
+      "limitationsCount": 2,
+      "evidence": [
+        {
+          "source": "README.md",
+          "note": "Feature set, tech stack table, project structure, keyboard shortcuts, version badge"
+        },
+        {
+          "source": "LICENSE",
+          "note": "MIT"
+        },
+        {
+          "source": "repository homepage field",
+          "note": "https://knoux-x.vercel.app"
+        }
+      ],
+      "technologies": [
+        "Electron 28",
+        "React 18",
+        "TypeScript",
+        "FFmpeg Static",
+        "Zustand",
+        "Framer Motion"
+      ]
+    },
+    {
+      "id": "sw-clipboard",
+      "code": "SW-07",
+      "slug": "knoux-clipboard-ai",
+      "name": "KNOuX Clipboard AI",
+      "shortName": "Clipboard",
+      "index": "07",
+      "family": "Developer Productivity",
+      "discipline": "Productivity",
+      "status": "release-candidate",
+      "tagline": "Clipboard workspace with guarded AI actions",
+      "repository": "https://github.com/daynightae-cmyk/knoux_ai_clipboard_pro",
+      "platform": "Windows desktop (Electron 43.4.1) with a React and Vite renderer; Node.js 22.x",
+      "capabilitiesCount": 5,
+      "limitationsCount": 3,
+      "evidence": [
+        {
+          "source": "README.md",
+          "note": "Status, runtime baseline table, security boundaries, CI gates, service truth model"
+        },
+        {
+          "source": ".nvmrc",
+          "note": "Node.js 22.x baseline"
+        },
+        {
+          "source": "docs/audit/FINAL-RELEASE-GATE.md",
+          "note": "Named as the release evidence record"
+        },
+        {
+          "source": "LICENSE",
+          "note": "MIT"
+        },
+        {
+          "source": "repository homepage field",
+          "note": "https://knoux-ai-clipboard-pro.vercel.app"
+        }
+      ],
+      "technologies": [
+        "Electron 43.4.1",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Vitest",
+        "NSIS"
+      ]
+    }
+  ]
+}

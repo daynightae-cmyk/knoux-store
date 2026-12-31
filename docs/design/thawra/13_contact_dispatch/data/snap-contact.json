@@ -1,0 +1,194 @@
+{
+  "kind": "contact",
+  "source": "src/app/contact/page.tsx + src/components/RequestForm.tsx + src/lib/entities.ts",
+  "fetchedAt": "2026-12-31T21:30:34.334Z",
+  "email": "knouxio@zohomail.com",
+  "divisions": [
+    {
+      "id": "software",
+      "label": "Software",
+      "index": "01"
+    },
+    {
+      "id": "wordpress",
+      "label": "WordPress",
+      "index": "02"
+    },
+    {
+      "id": "web",
+      "label": "Web",
+      "index": "03"
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "index": "04"
+    },
+    {
+      "id": "creative",
+      "label": "Creative",
+      "index": "05"
+    },
+    {
+      "id": "solutions",
+      "label": "Solutions",
+      "index": "06"
+    },
+    {
+      "id": "labs",
+      "label": "Labs",
+      "index": "07"
+    },
+    {
+      "id": "institution",
+      "label": "Institution",
+      "index": "08"
+    }
+  ],
+  "requestTypes": [
+    {
+      "id": "software",
+      "label": "Software",
+      "blurb": "A KNOuX desktop system, its access, or custom implementation of one."
+    },
+    {
+      "id": "wordpress",
+      "label": "WordPress",
+      "blurb": "Install, migration, maintenance, performance, security or backup."
+    },
+    {
+      "id": "web",
+      "label": "Web",
+      "blurb": "A site, store, application, portal, dashboard or interactive build."
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "blurb": "Campaign structure, measurement, content or discoverability."
+    },
+    {
+      "id": "creative",
+      "label": "Creative",
+      "blurb": "Identity, interface, art direction, motion or campaign assets."
+    },
+    {
+      "id": "solution",
+      "label": "Solution",
+      "blurb": "Several divisions combined for one outcome."
+    },
+    {
+      "id": "custom",
+      "label": "Something else",
+      "blurb": "Anything that does not fit the categories above."
+    }
+  ],
+  "options": {
+    "software": [
+      "KNOUX ONE",
+      "KNOuX Forge",
+      "KNOuX Repair",
+      "KNOuX SmartOrganizer",
+      "KNOuX REC",
+      "KNOuX Player X",
+      "KNOuX Clipboard AI"
+    ],
+    "wordpress": [
+      "Install & configuration",
+      "Migration",
+      "Maintenance",
+      "Performance",
+      "Security",
+      "Backup & recovery",
+      "Headless delivery"
+    ],
+    "web": [
+      "Institutional Website",
+      "E-Commerce",
+      "Web Application",
+      "Customer Portal",
+      "Admin & Reporting",
+      "Interactive & Spatial"
+    ],
+    "growth": [
+      "Google Advertising",
+      "Meta Advertising",
+      "Social Media",
+      "Content Systems",
+      "SEO & Discoverability"
+    ],
+    "creative": [
+      "Brand Identity",
+      "UI / UX Architecture",
+      "Web Art Direction",
+      "Campaign Creative",
+      "Social Content",
+      "Motion & Interaction",
+      "Product Visuals",
+      "Presentation Systems"
+    ],
+    "solution": [
+      "Start a Business",
+      "Launch a New Product",
+      "Build an Online Store",
+      "Digitise Operations",
+      "Create a Customer Portal",
+      "Promote a Local Business",
+      "Build an Academy Platform",
+      "Modernise an Existing Website"
+    ],
+    "custom": []
+  },
+  "timelines": [
+    {
+      "id": "unknown",
+      "label": "Not decided yet"
+    },
+    {
+      "id": "urgent",
+      "label": "Urgent — something is broken"
+    },
+    {
+      "id": "quarter",
+      "label": "This quarter"
+    },
+    {
+      "id": "year",
+      "label": "This year"
+    },
+    {
+      "id": "exploring",
+      "label": "Exploring, no date in mind"
+    }
+  ],
+  "budgetBands": [
+    {
+      "id": "unstated",
+      "label": "Not decided"
+    },
+    {
+      "id": "under-5k",
+      "label": "Under 5,000"
+    },
+    {
+      "id": "5k-15k",
+      "label": "5,000 – 15,000"
+    },
+    {
+      "id": "15k-50k",
+      "label": "15,000 – 50,000"
+    },
+    {
+      "id": "over-50k",
+      "label": "Over 50,000"
+    }
+  ],
+  "channels": [
+    "Google Search",
+    "YouTube",
+    "Instagram",
+    "Facebook",
+    "TikTok",
+    "Organic search",
+    "Not decided"
+  ]
+}
