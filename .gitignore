@@ -241,3 +241,8 @@ visual-audit/
 /qa/visual-parity/r4-warm/
 /qa/visual-parity/warm-rhythm/
 /qa/visual-parity/warm-rhythm-prod/
+
+# Phase-1 visual design package - design boards are tracked deliverables (owner directive 2026-12-31)
+!docs/design/phase-1/**/*.png
+docs/design/phase-1/01_mascot/_assets/_render-src/
+

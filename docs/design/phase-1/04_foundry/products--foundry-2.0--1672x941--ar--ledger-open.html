@@ -1,0 +1,145 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>products--foundry-2.0--1672x941--ar--ledger-open</title>
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== The Foundry 2.0 — /products — state: ledger open (state 2 of 3) — DESIGN ONLY (Phase 1) =====
+     الخلفية = لوحة الحالة الافتراضية نفسها (iframe) · الدرج يعرض 16 صفًا حقيقيًا من repositoryLedger @ main 614fa948
+     (softwareLedgerRows() — نفس صفوف RepositoryLedger) · كل الأرقام محسوبة من البيانات: 9 منشورة من 16 */
+  html,body{margin:0;padding:0;overflow:hidden;background:var(--bg-0)}
+  body{width:1672px;height:941px;position:relative;font-family:'IBM Plex Sans Arabic',Arial,sans-serif;color:var(--text-1)}
+  .lg-world{position:absolute;inset:0;width:1672px;height:941px;border:0;display:block;z-index:0}
+  .lg-scrim{position:absolute;top:78px;left:0;right:0;bottom:0;z-index:2;
+    background:linear-gradient(180deg, color-mix(in srgb,var(--bg-0) 58%,transparent) 0%, color-mix(in srgb,var(--bg-0) 80%,transparent) 100%);
+    backdrop-filter:blur(1.5px)}
+  .lg-drawer{position:absolute;inset-inline:150px;top:100px;bottom:20px;z-index:5;display:flex;flex-direction:column;gap:9px;padding:11px 30px 11px;border-radius:22px;
+    border:1px solid color-mix(in srgb,var(--brand) 42%,transparent);
+    background:
+      radial-gradient(58% 42% at 88% 0%, color-mix(in srgb,var(--brand) 17%,transparent), transparent 70%),
+      radial-gradient(42% 32% at 8% 100%, color-mix(in srgb,var(--gold) 9%,transparent), transparent 70%),
+      color-mix(in srgb,var(--bg-1) 95%,transparent);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 14%,transparent), 0 0 46px color-mix(in srgb,var(--brand) 26%,transparent), 0 0 130px color-mix(in srgb,var(--brand) 14%,transparent), inset 0 1px 0 color-mix(in srgb,var(--text-1) 10%,transparent)}
+  .lg-drawer::before{content:'';position:absolute;top:-1px;inset-inline:22%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.85;pointer-events:none}
+  .lg-pull{flex:none;width:74px;height:5px;border-radius:999px;margin:0 auto 1px;background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 55%,transparent),var(--gold),color-mix(in srgb,var(--brand) 55%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--gold) 40%,transparent)}
+
+  .lg-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+  .lg-kicker{display:flex;align-items:center;gap:9px;font:600 11px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.08em;color:var(--gold)}
+  .lg-kicker::before{content:'';width:20px;height:2px;border-radius:2px;background:var(--gold)}
+  .lg-kicker em{font:600 10px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.22em;color:color-mix(in srgb,var(--gold) 80%, var(--text-2))}
+  .lg-head h2{margin:7px 0 0;font:700 28px/1.15 'IBM Plex Sans Arabic',sans-serif;letter-spacing:-.01em;color:var(--text-1)}
+  .lg-close{flex:none;display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--violet-soft) 34%,transparent);background:color-mix(in srgb,var(--bg-2) 72%,transparent);color:var(--text-1);font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;box-shadow:0 0 18px color-mix(in srgb,var(--brand) 16%,transparent)}
+  .lg-close span{color:var(--gold);font:600 13px 'JetBrains Mono',monospace;line-height:1}
+
+  .lg-note{flex:none;margin:0;font:400 12.5px/1.65 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);max-inline-size:148ch}
+
+  .lg-chips{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+  .lg-chip{display:inline-flex;align-items:center;gap:6px;direction:ltr;padding:4px 9px;border-radius:8px;font:600 10px/1.2 'JetBrains Mono',monospace;letter-spacing:.03em;color:var(--text-2);border:1px solid color-mix(in srgb,var(--text-3) 30%,transparent);background:color-mix(in srgb,var(--bg-2) 66%,transparent);white-space:nowrap}
+  .lg-chip b{margin-inline-start:2px;color:var(--text-1)}
+  .lg-chip i{width:7px;height:7px;border-radius:50%;flex:none}
+  .lg-chip.all{direction:rtl;font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);border-color:color-mix(in srgb,var(--gold) 46%,transparent);background:color-mix(in srgb,var(--gold) 11%,transparent);padding:4px 11px}
+  .lg-chip.all b{color:var(--gold);font:600 11px 'JetBrains Mono',monospace}
+  .lg-chip.canon{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+  .lg-chip.canon i{background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 70%,transparent)}
+  .lg-chip.lab{color:var(--violet-soft);border-color:color-mix(in srgb,var(--violet-soft) 40%,transparent)}
+  .lg-chip.lab i{background:var(--violet-soft)}
+  .lg-chip.muted i{border:1px solid var(--text-3)}
+  .lg-chip.store{color:var(--text-1);border-color:color-mix(in srgb,var(--brand) 46%,transparent);background:color-mix(in srgb,var(--brand) 14%,transparent)}
+  .lg-chip.store i{background:var(--brand)}
+
+  .lg-tableWrap{flex:none;border:1px solid color-mix(in srgb,var(--brand) 26%,transparent);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--bg-0) 34%,transparent)}
+  .lg-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+  .lg-table col.c-repo{width:248px}.lg-table col.c-cls{width:214px}.lg-table col.c-basis{width:auto}.lg-table col.c-pub{width:96px}
+  .lg-table thead th{padding:7px 14px 6px;text-align:right;vertical-align:bottom;border-bottom:1px solid color-mix(in srgb,var(--brand) 28%,transparent);background:color-mix(in srgb,var(--bg-2) 74%,transparent)}
+  .lg-table thead th span{display:block;font:400 9px/1.2 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--text-4)}
+  .lg-table thead th b{display:block;margin-top:3px;font:600 11.5px/1.25 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .lg-table thead th.c-pub{text-align:center}
+  .lg-table td{padding:5px 14px;vertical-align:middle;border-bottom:1px solid color-mix(in srgb,var(--brand) 11%,transparent)}
+  .lg-table tbody tr:last-child td{border-bottom:0}
+  .lg-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg-2) 32%,transparent)}
+  .lg-repo{font:600 12px/1.25 'JetBrains Mono',monospace;color:var(--text-1);direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lg-basis{font:400 12px/1.4 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lg-cls{display:inline-flex;align-items:center;gap:6px;direction:ltr;font:600 9.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.04em;padding:4px 8px;border-radius:7px;white-space:nowrap;border:1px solid transparent}
+  .lg-cls.canon{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 44%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+  .lg-cls.lab{color:var(--violet-soft);border-color:color-mix(in srgb,var(--violet-soft) 44%,transparent);background:color-mix(in srgb,var(--violet-soft) 10%,transparent)}
+  .lg-cls.muted{color:var(--text-3);border-color:color-mix(in srgb,var(--text-3) 30%,transparent);background:color-mix(in srgb,var(--bg-2) 60%,transparent)}
+  .lg-cls.store{color:var(--text-1);border-color:color-mix(in srgb,var(--brand) 52%,transparent);background:color-mix(in srgb,var(--brand) 17%,transparent)}
+  .lg-table td.c-pub{text-align:center}
+  .lg-pub{display:inline-flex;align-items:center;gap:6px;direction:ltr;font:600 10.5px/1.2 'JetBrains Mono',monospace;letter-spacing:.06em}
+  .lg-pub i{width:7px;height:7px;border-radius:50%;flex:none}
+  .lg-pub.yes{color:var(--gold)} .lg-pub.yes i{background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 70%,transparent)}
+  .lg-pub.no{color:var(--text-4)} .lg-pub.no i{border:1px solid var(--text-4)}
+
+  .lg-foot{flex:none;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:2px}
+  .lg-foot span{font:400 11.5px/1.4 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .lg-foot span b{font:600 11.5px 'JetBrains Mono',monospace;color:var(--gold)}
+  .lg-foot em{font:400 9.5px 'JetBrains Mono',monospace;font-style:normal;color:var(--text-4);letter-spacing:.02em}
+</style>
+</head>
+<body>
+  <!-- default state as the world behind the drawer (same board file, 1672×941) -->
+  <iframe class="lg-world" src="products--foundry-2.0--1672x941--ar--default.html" title="Foundry 2.0 — default state (backdrop)" scrolling="no"></iframe>
+  <div class="lg-scrim" aria-hidden="true"></div>
+
+  <section class="lg-drawer" role="dialog" aria-modal="true" aria-labelledby="lg-title">
+    <div class="lg-pull" aria-hidden="true"></div>
+    <header class="lg-head">
+      <div>
+        <span class="lg-kicker">سجل التدقيق <em>LEDGER</em></span>
+        <h2 id="lg-title">ما الذي تم تدقيقُه.</h2>
+      </div>
+      <button class="lg-close" type="button">أغلق الدرج <span aria-hidden="true">⌃</span></button>
+    </header>
+    <p class="lg-note">التصنيف الكامل لمستودعات KNOuX، بما في ذلك التي لم تُنشر عمدًا كمنتجات. المستودعات غير الحاملة لاسم KNOuX خارج هذا الكتالوج ولا تُدرَج.</p>
+
+    <div class="lg-chips">
+      <span class="lg-chip all">الكتالوج العام <b>9</b> من <b>16</b></span>
+      <span class="lg-chip canon" dir="ltr"><i></i>CANONICAL PRODUCT <b>7</b></span>
+      <span class="lg-chip lab" dir="ltr"><i></i>LAB <b>2</b></span>
+      <span class="lg-chip muted" dir="ltr"><i></i>PLACEHOLDER <b>4</b></span>
+      <span class="lg-chip muted" dir="ltr"><i></i>DUPLICATE <b>2</b></span>
+      <span class="lg-chip store" dir="ltr"><i></i>STORE / INFRASTRUCTURE <b>1</b></span>
+    </div>
+
+    <div class="lg-tableWrap">
+      <table class="lg-table">
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">KNOuX-branded repositories and their publication classification — repositoryLedger (16 rows)</caption>
+        <colgroup><col class="c-repo"><col class="c-cls"><col class="c-basis"><col class="c-pub"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col"><span>Repository</span><b>المستودع</b></th>
+            <th scope="col"><span>Classification</span><b>التصنيف</b></th>
+            <th scope="col"><span>Basis</span><b>الأساس</b></th>
+            <th scope="col" class="c-pub"><span>Published</span><b>منشور</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><div class="lg-repo">KNOUX-ONE</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, active evidence baseline, workflow, declared preview URL</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">KForge</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, MIT license, verification gate, architecture and limitation documents</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-Repair</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, VERSION file, service inventory, Windows CI gate</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">Knoux-SmartOrganizer</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, implemented-capability table, stated unavailable list</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-rec</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, current baseline document, hardened shell declarations</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-x</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, MIT license, feature and stack documentation, declared preview URL</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">knoux_ai_clipboard_pro</div></td><td><span class="lg-cls canon">CANONICAL PRODUCT</span></td><td><div class="lg-basis">Branded product, MIT license, explicit release-candidate gate record</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">KnouxCrypt</div></td><td><span class="lg-cls lab">LAB</span></td><td><div class="lg-basis">Branded but a design document, not a verified build</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">Knoux-Quill</div></td><td><span class="lg-cls lab">LAB</span></td><td><div class="lg-basis">Branded writing research application, no published deployment evidence</div></td><td class="c-pub"><span class="lg-pub yes"><i></i>YES</span></td></tr>
+          <tr><td><div class="lg-repo">knoux</div></td><td><span class="lg-cls muted">PLACEHOLDER</span></td><td><div class="lg-basis">Default AI Studio scaffold README, no product identity</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-security</div></td><td><span class="lg-cls muted">PLACEHOLDER</span></td><td><div class="lg-basis">Default AI Studio scaffold README, 124 KB repository, no product identity</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-x-Pro</div></td><td><span class="lg-cls muted">PLACEHOLDER</span></td><td><div class="lg-basis">README only, AI Studio banner, 1 KB repository</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-Repair-X</div></td><td><span class="lg-cls muted">PLACEHOLDER</span></td><td><div class="lg-basis">Empty repository, no README, no root contents</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+          <tr><td><div class="lg-repo">Knouxrec</div></td><td><span class="lg-cls muted">DUPLICATE</span></td><td><div class="lg-basis">Overlap with knoux-rec, older push, superseded by the maintained repository</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+          <tr><td><div class="lg-repo">KnouxSmartOrganizer</div></td><td><span class="lg-cls muted">DUPLICATE</span></td><td><div class="lg-basis">Overlap with Knoux-SmartOrganizer, older push, superseded by the maintained repository</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+          <tr><td><div class="lg-repo">knoux-store</div></td><td><span class="lg-cls store">STORE / INFRASTRUCTURE</span></td><td><div class="lg-basis">This site. Infrastructure, not a catalogue item</div></td><td class="c-pub"><span class="lg-pub no"><i></i>NO</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="lg-foot">
+      <span>المستودعات خارج كتالوج KNOuX غير مُدرجة هنا</span>
+      <em dir="ltr">DESIGNED · Phase 1 · /products · ledger open · 1672×941 · ar-RTL</em>
+      <span>الكتالوج العام: <b>9</b> من <b>16</b></span>
+    </footer>
+  </section>
+</body>
+</html>

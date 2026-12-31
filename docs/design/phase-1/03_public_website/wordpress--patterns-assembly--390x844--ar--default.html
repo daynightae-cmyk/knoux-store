@@ -1,0 +1,226 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>wordpress--patterns-assembly--390x844--ar--default</title>
+<link rel="stylesheet" href="../tools/board.css">
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== ورشة التركيب — /wordpress/patterns @390×844 — DESIGN ONLY (Phase 1) =====
+     نفس بيانات لوحة 1672: النمط 1776690 (Bento grid… · about · 30 كتلة) + 12 نمطًا محمّلًا + 0 KNOuX.
+     كل شيء داخل 844 · الرصيف 64×81 inline-start (يمين RTL) ولا يغطي أي عنصر تفاعلي (آخر عنصر تفاعلي قبل y≈745). */
+  html,body{overflow:hidden}
+  body.awm{width:390px;height:844px;position:relative;background:var(--bg-0);color:var(--text-1);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;overflow:hidden}
+  .awm-world{position:absolute;inset:0;overflow:hidden;
+    background:
+      radial-gradient(70% 28% at 84% 3%, color-mix(in srgb,var(--brand) 26%,transparent), transparent 70%),
+      radial-gradient(56% 22% at 24% 40%, color-mix(in srgb,var(--brand) 13%,transparent), transparent 72%),
+      radial-gradient(60% 22% at 6% 98%, color-mix(in srgb,var(--gold) 10%,transparent), transparent 72%),
+      var(--bg-0)}
+  .awm-stars{position:absolute;inset:0;pointer-events:none;opacity:.75;background-image:
+    radial-gradient(1.4px 1.4px at 8% 12%, color-mix(in srgb,var(--text-1) 60%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 27% 7%, color-mix(in srgb,var(--text-2) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 45% 18%, color-mix(in srgb,var(--text-3) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 70% 9%, color-mix(in srgb,var(--text-2) 48%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 92% 22%, color-mix(in srgb,var(--text-3) 50%,transparent) 50%, transparent 51%)}
+
+  /* SiteHeader mobile — RED LINE */
+  .ks-header{position:absolute;top:0;left:0;right:0;height:68px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 24px}
+  .brand{display:flex;align-items:center;gap:8px;font:800 20px/1 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.075em;color:var(--text-1)}
+  .brand-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 14px color-mix(in srgb,var(--brand) 90%,transparent)}
+  .brand-end{align-self:flex-start;font-size:10px;letter-spacing:0;font-weight:600;color:var(--text-2)}
+  .m-actions{display:flex;align-items:center;gap:10px;font:400 10px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.06em;color:var(--text-2)}
+  .m-lang{padding:5px 9px;border:1px solid color-mix(in srgb,var(--text-3) 40%,transparent);border-radius:8px;color:var(--text-1)}
+  .m-toggle{display:inline-flex;align-items:center;gap:7px;color:var(--text-1)}
+  .m-toggle b{font:400 20px/1 'Space Grotesk';color:var(--text-2)}
+
+  /* title */
+  .awm-title{position:absolute;inset-inline-start:16px;top:78px;width:358px;z-index:6;display:flex;flex-direction:column;gap:5px}
+  .awm-eyebrow{display:flex;align-items:center;gap:7px;font:600 10.5px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.05em;color:var(--violet-soft);white-space:nowrap}
+  .awm-eyebrow::before{content:'';width:14px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .awm-eyebrow em{font:600 8.5px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.14em;color:color-mix(in srgb,var(--violet-soft) 58%,var(--text-3))}
+  .awm-title h1{margin:0;font:600 33px/1.06 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.02em;color:var(--text-1)}
+  .awm-title h1 em{display:block;font-style:normal;color:transparent;background:linear-gradient(120deg,var(--violet-soft) 0%,var(--brand) 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:2px}
+  .awm-lede{font:400 11px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .awm-facts{display:flex;gap:5px;margin-top:1px}
+  .awm-fact{display:inline-flex;align-items:center;gap:4px;font:600 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:3px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 36%,transparent);background:color-mix(in srgb,var(--bg-1) 72%,transparent);white-space:nowrap}
+  .awm-fact b{font:600 9.5px 'JetBrains Mono',monospace;color:var(--text-1)}
+  .awm-fact.zero{border-color:color-mix(in srgb,var(--gold) 52%,transparent);border-style:dashed}
+
+  /* bento stage */
+  .awm-stage{position:absolute;left:10px;top:222px;width:370px;height:176px;z-index:2}
+  .awm-stage svg{position:absolute;inset:0;width:370px;height:176px;display:block}
+  .awm-stageLbl{position:absolute;left:16px;top:402px;width:358px;display:flex;justify-content:space-between;align-items:center;font:400 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap}
+  .awm-stageLbl b{color:var(--violet-soft);font-weight:600}
+
+  /* selected pattern card */
+  .awm-panel{position:absolute;inset-inline-start:16px;top:424px;width:358px;z-index:6;display:flex;flex-direction:column;gap:5px;padding:9px 10px;border-radius:13px;border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);background:color-mix(in srgb,var(--bg-1) 86%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--brand) 18%,transparent)}
+  .awm-kicker{display:flex;align-items:center;gap:6px;font:600 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft);white-space:nowrap}
+  .awm-kicker::before{content:'';width:11px;height:2px;border-radius:2px;background:var(--brand)}
+  .awm-kicker em{font:600 8px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.12em;color:color-mix(in srgb,var(--violet-soft) 58%,var(--text-3))}
+  .awm-kicker span{margin-inline-start:auto;font:600 8.5px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .awm-patName{direction:ltr;text-align:right;font:600 11.5px/1.3 'Space Grotesk',sans-serif;color:var(--text-1)}
+  .awm-blocks{display:flex;flex-wrap:wrap;gap:4px}
+  .awm-b{display:inline-flex;align-items:center;gap:4px;font:400 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:2px 6px;border-radius:6px;border:1px solid color-mix(in srgb,var(--text-3) 24%,transparent);background:color-mix(in srgb,var(--bg-2) 60%,transparent);white-space:nowrap}
+  .awm-b b{font:600 9px 'JetBrains Mono',monospace;color:var(--violet-soft);direction:ltr}
+
+  /* loaded list */
+  .awm-list{position:absolute;inset-inline-start:16px;top:566px;width:358px;z-index:6}
+  .awm-lrow{display:grid;grid-template-columns:18px 1fr auto;align-items:center;column-gap:6px;height:22px;padding:0 7px;border-radius:7px;border:1px solid color-mix(in srgb,var(--brand) 14%,transparent);background:color-mix(in srgb,var(--bg-2) 32%,transparent);margin-bottom:2px}
+  .awm-lrow i{font:600 8.5px 'JetBrains Mono',monospace;font-style:normal;color:var(--text-4);text-align:center}
+  .awm-lrow b{direction:ltr;text-align:right;font:600 10px/1 'Space Grotesk',sans-serif;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .awm-lrow span{font:400 8.5px 'JetBrains Mono',monospace;color:var(--text-3);white-space:nowrap;direction:ltr}
+  .awm-lrow.sel{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 9%, color-mix(in srgb,var(--bg-2) 54%,transparent))}
+  .awm-lrow.sel i{color:var(--bg-0);background:var(--gold);border-radius:4px;line-height:15px;height:15px}
+
+  /* dock */
+  .awm-dock{position:absolute;left:16px;bottom:24px;width:272px;z-index:6;display:flex;align-items:center;gap:7px}
+  .awm-btn{display:inline-flex;align-items:center;gap:5px;font:600 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);padding:6px 11px;border-radius:9px;border:1px solid color-mix(in srgb,var(--violet-soft) 46%,transparent);background:color-mix(in srgb,var(--brand) 20%,transparent);white-space:nowrap}
+  .awm-btn.ghost{border-color:color-mix(in srgb,var(--text-3) 32%,transparent);background:transparent;color:var(--text-2)}
+  .awm-vp{display:inline-flex;align-items:center;gap:3px;padding:2px;border-radius:9px;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);background:color-mix(in srgb,var(--bg-2) 56%,transparent)}
+  .awm-vp span{font:600 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);padding:4px 7px;border-radius:6px;white-space:nowrap}
+  .awm-vp span.on{color:var(--bg-0);background:var(--gold)}
+  .awm-zero{position:absolute;inset-inline-end:16px;bottom:58px;width:278px;z-index:6;display:flex;align-items:center;gap:6px;font:400 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);white-space:nowrap}
+  .awm-zero i{width:8px;height:8px;border-radius:2px;border:1.5px dashed var(--gold);flex:none}
+  .awm-zero b{font:600 9.5px 'JetBrains Mono',monospace;color:var(--gold)}
+  .awm-stamp{position:absolute;inset-inline-end:16px;bottom:8px;z-index:6;font:400 7.5px 'JetBrains Mono',monospace;color:var(--text-4);letter-spacing:.02em;white-space:nowrap;direction:ltr}
+
+  /* mascot dock 64×81 inline-start (right in RTL) */
+  .awm-mascot{position:absolute;inset-inline-start:14px;bottom:14px;width:64px;height:81px;z-index:8}
+  .awm-mascot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--gold) 38%,transparent))}
+</style>
+</head>
+<body class="awm">
+<div class="awm-world">
+  <header class="ks-header" aria-label="رأس الموقع">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>KNOuX<span class="brand-end">r</span></a>
+    <div class="m-actions"><span class="m-toggle"><b>＋</b> القائمة</span><span class="m-lang">العربية ⌄</span></div>
+  </header>
+  <div class="awm-stars" aria-hidden="true"></div>
+
+  <header class="awm-title">
+    <p class="awm-eyebrow">العالم 02 · ورشة التركيب <em>ASSEMBLY</em></p>
+    <h1>قطعٌ تسبح. <em>ثمَّ تلتحم.</em></h1>
+    <p class="awm-lede">تخطيطات كتل من دليل WordPress.org الرسمي. اختر نمطًا فيلتحم؛ «فكّكه» يعيد كل كتلة باسمها.</p>
+    <div class="awm-facts">
+      <span class="awm-fact">الكتل <b>30</b></span>
+      <span class="awm-fact">محمّلة <b>12</b></span>
+      <span class="awm-fact zero">KNOuX <b>0</b></span>
+    </div>
+  </header>
+
+  <!-- compact bento 370×176 -->
+  <div class="awm-stage">
+    <svg viewBox="0 0 370 176" aria-hidden="true">
+      <defs>
+        <radialGradient id="awm-neb" cx="55%" cy="50%" r="60%"><stop offset="0%" stop-color="var(--brand)" stop-opacity=".30"/><stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="awm-hot" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".8"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="awm-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--brand)" stop-opacity=".24"/><stop offset="100%" stop-color="var(--brand)" stop-opacity=".08"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="90" rx="180" ry="82" fill="url(#awm-neb)" opacity=".8"/>
+
+      <!-- bento tiles (7) -->
+      <rect x="116" y="8" width="104" height="84" rx="10" fill="url(#awm-tile)" stroke="var(--brand)" stroke-opacity=".8" stroke-width="1.3"/>
+      <rect x="124" y="16" width="56" height="8" rx="3" fill="var(--text-1)" opacity=".82"/>
+      <rect x="124" y="29" width="84" height="4" rx="2" fill="var(--text-2)" opacity=".42"/>
+      <rect x="124" y="37" width="66" height="4" rx="2" fill="var(--text-2)" opacity=".32"/>
+      <rect x="124" y="52" width="40" height="14" rx="7" fill="var(--gold)" opacity=".82"/>
+
+      <rect x="224" y="8" width="52" height="42" rx="8" fill="url(#awm-tile)" stroke="var(--gold)" stroke-opacity=".8" stroke-width="1.2"/>
+      <rect x="231" y="15" width="30" height="5" rx="2" fill="var(--text-1)" opacity=".8"/>
+      <rect x="231" y="25" width="38" height="3" rx="1.5" fill="var(--text-2)" opacity=".4"/>
+      <circle cx="224" cy="30" r="8" fill="url(#awm-hot)" opacity=".9"/>
+
+      <rect x="280" y="8" width="52" height="42" rx="8" fill="url(#awm-tile)" stroke="var(--brand)" stroke-opacity=".7" stroke-width="1.2"/>
+      <rect x="287" y="15" width="30" height="5" rx="2" fill="var(--text-1)" opacity=".76"/>
+      <rect x="287" y="25" width="38" height="3" rx="1.5" fill="var(--text-2)" opacity=".38"/>
+
+      <rect x="224" y="54" width="108" height="38" rx="8" fill="url(#awm-tile)" stroke="var(--brand)" stroke-opacity=".72" stroke-width="1.2"/>
+      <rect x="232" y="61" width="44" height="6" rx="2" fill="var(--text-1)" opacity=".8"/>
+      <rect x="232" y="72" width="88" height="3.5" rx="1.5" fill="var(--text-2)" opacity=".4"/>
+      <rect x="232" y="80" width="64" height="3.5" rx="1.5" fill="var(--text-2)" opacity=".3"/>
+
+      <rect x="116" y="96" width="52" height="72" rx="8" fill="url(#awm-tile)" stroke="var(--brand)" stroke-opacity=".68" stroke-width="1.2"/>
+      <rect x="124" y="103" width="28" height="5" rx="2" fill="var(--text-1)" opacity=".78"/>
+      <rect x="124" y="113" width="36" height="3" rx="1.5" fill="var(--text-2)" opacity=".38"/>
+      <rect x="124" y="120" width="30" height="3" rx="1.5" fill="var(--text-2)" opacity=".3"/>
+
+      <rect x="172" y="96" width="160" height="34" rx="8" fill="url(#awm-tile)" stroke="var(--brand)" stroke-opacity=".66" stroke-width="1.2"/>
+      <rect x="180" y="103" width="52" height="6" rx="2" fill="var(--text-1)" opacity=".78"/>
+      <rect x="180" y="114" width="140" height="3.5" rx="1.5" fill="var(--text-2)" opacity=".38"/>
+
+      <rect x="172" y="134" width="160" height="34" rx="8" fill="url(#awm-tile)" stroke="var(--brand)" stroke-opacity=".6" stroke-width="1.2"/>
+      <rect x="180" y="141" width="44" height="6" rx="2" fill="var(--text-1)" opacity=".74"/>
+      <rect x="180" y="152" width="120" height="3.5" rx="1.5" fill="var(--text-2)" opacity=".36"/>
+
+      <!-- specimens floating at the left edge -->
+      <g transform="translate(6,14)">
+        <rect x="2" y="4" width="44" height="34" rx="6" fill="var(--bg-1)" fill-opacity=".9" stroke="var(--violet-soft)" stroke-opacity=".8" stroke-width="1.1" stroke-dasharray="3.5 3"/>
+        <rect x="7" y="10" width="15" height="9" rx="2" fill="var(--brand)" opacity=".4"/>
+        <rect x="25" y="10" width="15" height="9" rx="2" fill="var(--brand)" opacity=".22"/>
+        <text x="24" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="var(--text-3)">group ×14</text>
+      </g>
+      <g transform="translate(6,64)">
+        <rect x="2" y="0" width="52" height="26" rx="6" fill="var(--bg-1)" fill-opacity=".9" stroke="var(--violet-soft)" stroke-opacity=".72" stroke-width="1.1"/>
+        <line x1="9" y1="9" x2="42" y2="9" stroke="var(--text-2)" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="9" y1="15" x2="34" y2="15" stroke="var(--text-2)" stroke-opacity=".44" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="9" y1="21" x2="24" y2="21" stroke="var(--text-2)" stroke-opacity=".32" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(6,110)">
+        <rect x="2" y="0" width="56" height="22" rx="6" fill="var(--bg-1)" fill-opacity=".9" stroke="var(--violet-soft)" stroke-opacity=".76" stroke-width="1.1"/>
+        <rect x="10" y="7" width="38" height="6" rx="2" fill="var(--text-1)" opacity=".8"/>
+        <text x="30" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="var(--text-3)">heading ×5</text>
+      </g>
+      <g transform="translate(6,150)">
+        <rect x="2" y="0" width="34" height="14" rx="7" fill="var(--gold)" opacity=".84"/>
+        <line x1="10" y1="7" x2="28" y2="7" stroke="var(--bg-0)" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- beams -->
+      <g fill="none" stroke="var(--violet-soft)" stroke-opacity=".34" stroke-width="1" stroke-linecap="round">
+        <path d="M 56 30 C 80 32, 96 38, 116 46"/>
+        <path d="M 64 76 C 86 74, 100 70, 116 64"/>
+        <path d="M 56 120 C 80 116, 96 112, 116 112"/>
+      </g>
+      <!-- hot seam -->
+      <ellipse cx="170" cy="94" rx="12" ry="4" fill="url(#awm-hot)" opacity=".55"/>
+      <circle cx="166" cy="92" r="1.4" fill="var(--gold)"/><circle cx="174" cy="96" r="1.1" fill="var(--gold)"/>
+    </svg>
+  </div>
+  <div class="awm-stageLbl"><span><b>التخطيط الملتحم</b> · 7 بلاطات من 30 كتلة</span><span dir="ltr">1776690 · about</span></div>
+
+  <!-- selected pattern card -->
+  <section class="awm-panel">
+    <div class="awm-kicker">النمط المختار <em>SELECTED</em><span>id 1776690</span></div>
+    <div class="awm-patName" dir="ltr">Bento grid of climbing gym facts with a day pass tile</div>
+    <div class="awm-blocks">
+      <span class="awm-b"><b>group</b> 14</span>
+      <span class="awm-b"><b>paragraph</b> 9</span>
+      <span class="awm-b"><b>heading</b> 5</span>
+      <span class="awm-b"><b>buttons</b> 1</span>
+      <span class="awm-b"><b>button</b> 1</span>
+    </div>
+  </section>
+
+  <!-- loaded list (4 rows visible) -->
+  <ol class="awm-list">
+    <li class="awm-lrow sel"><i>01</i><b>Bento grid of climbing gym facts…</b><span>30 · about</span></li>
+    <li class="awm-lrow"><i>02</i><b>ڈے پاس ٹائل کے ساتھ چڑھائی جم…</b><span>30 · about</span></li>
+    <li class="awm-lrow"><i>03</i><b>Bento mřížka s údaji o lezeckém…</b><span>30 · about</span></li>
+    <li class="awm-lrow"><i>04</i><b>Bento raster met feiten over de…</b><span>30 · about</span></li>
+    <li class="awm-lrow"><i>05</i><b>Four season produce calendar…</b><span>47 · cta</span></li>
+  </ol>
+
+  <!-- dock -->
+  <div class="awm-dock">
+    <span class="awm-btn">فكّكه</span>
+    <span class="awm-btn ghost">أعد التركيب</span>
+    <span class="awm-vp"><span class="on">سطح المكتب</span><span>هاتف</span></span>
+  </div>
+  <div class="awm-zero"><i></i>منشور من KNOuX: <b>0</b> نمط · الدليل حيّ من WordPress.org</div>
+  <div class="awm-stamp">DESIGNED · Phase 1 · /wordpress/patterns · 390×844 · ar-RTL</div>
+
+  <!-- mascot dock 64×81 inline-start (right in RTL) -->
+  <div class="awm-mascot" aria-hidden="true"><img src="../01_mascot/_assets/poses-transparent/idle.png" alt=""></div>
+</div>
+</body>
+</html>

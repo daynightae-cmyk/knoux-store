@@ -1,0 +1,62 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>mascot--presence-map</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css"></head>
+<body class="board" style="width:1672px;height:941px">
+<header class="b-head">
+  <div class="t">KNOuX — خريطة حضور التميمة<small>Phase 1 · الشكل خط أحمر (الروبوت الذهبي كما هو) — التصميم = أين/كيف تجلس فقط · القيم من البريفيو الحي</small></div>
+  <div class="chips"><span class="chip">DESIGNED</span><span class="chip dim">تميمة واحدة في كل مكان</span></div>
+</header>
+<div class="b-grid" style="grid-template-columns:440px 1fr;grid-template-rows:1fr auto">
+
+  <section class="panel goldt">
+    <h3>الشكل الكانوني <span class="en">Canonical body</span><span class="cnt">رندر حقيقي من كود main</span></h3>
+    <div style="display:flex;gap:16px;align-items:flex-start">
+      <img src="_assets/mascot-real.png" alt="التميمة الحقيقية من البريفيو" style="width:128px;height:160px;object-fit:contain;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:var(--bg-2)">
+      <div class="small" style="display:flex;flex-direction:column;gap:7px">
+        <span class="mono dim">المصدر: src/components/mascot/KnouxMascot.tsx</span>
+        <span>رسم فيكتري <b class="mono">600×760</b> — إطار ذهبي مزدوج · زجاج أسود مكسّر · <b class="gold">7 أشواك ذهبية</b> · كتفان ذهبيان · صدر chevron بنواة بنفسجية · أذرع مفصلية بحلقات ذهبية · حافظة «استجابة» بحرف K chrome.</span>
+        <span>كل الحالات = <b class="mono">CSS variables على نفس الهندسة</b> — لا تعبير يُعاد رسمه. SHARDS ذهبية = success/waiting · BOLTS بنفسجية = error عند anger 3.</span>
+        <span class="mono dim">الواقع الحالي (مقاس 2026-12-31): [data-knoux-sentinel] @1440 RTL = دبوس Sentinel القديم 64×80px (لقطة: _assets/sentinel-pin-current.png) — استبداله بهذا الروبوت عبر KnouxMascotRoot (WIP 2ce0b366، غير مدموج في main) هو هدف التوحيد.</span>
+      </div>
+    </div>
+    <h3>العقود المحفوظة <span class="en">Kept contracts</span></h3>
+    <div class="tchips">
+      <span class="c mono">[data-knoux-sentinel]</span><span class="c mono">[data-sentinel-launcher]</span><span class="c mono">.ks-trigger</span><span class="c mono">#sentinel-guide-panel</span><span class="c mono">knoux:sentinel-guide</span><span class="c mono">knoux:sentinel-preferences</span>
+    </div>
+    <p class="small dim">لا حذف ولا إعادة تصميم: knoux-sentinel.ts (SHARDS) · SentinelGuidePanel · SentinelGuide.module.css · مشهد الاستيقاظ — كلها كما هي.</p>
+  </section>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:14px;min-width:0;min-height:0">
+    <section class="card">
+      <h4>① الصفحات العامة</h4>
+      <div class="wire"><div class="h"></div><div class="blk" style="top:32px;inset-inline-start:12px;width:44%;height:14px"></div><div class="blk" style="top:56px;inset-inline-start:12px;width:70%;height:10px"></div><div class="blk" style="top:74px;inset-inline-start:12px;width:58%;height:10px"></div><div class="dock"><img src="_assets/mascot-real.png" alt="" onerror="this.remove()"></div></div>
+      <p>/products · /products/[slug] · /web · /creative · /solutions · /growth* · /labs · /about · /work · /store · /signal · /command* — رصيف الزاوية السفلية <b class="mono">inline-start</b> (يمين في RTL) · ينعكس في LTR · يتقلص عند التمرير الطويل.</p>
+    </section>
+    <section class="card">
+      <h4>② ووردبريس <span class="chip dim" style="font-size:12px;padding:2px 8px">استثناء مُلغى</span></h4>
+      <div class="wire"><div class="h"></div><div class="blk" style="top:32px;inset-inline-start:12px;width:50%;height:14px"></div><div class="blk" style="top:56px;inset-inline-start:12px;width:64%;height:10px"></div><div class="blk" style="top:74px;inset-inline-start:12px;width:40%;height:10px"></div><div class="dock"><img src="_assets/mascot-real.png" alt="" onerror="this.remove()"></div></div>
+      <p>/wordpress + themes · plugins · patterns · blocks · solutions · starter-sites — نفس الرصيف. الشرة القائمة <span class="mono">pathname === '/wordpress' → return null</span> تُزال عند التنفيذ (موثقة في DATA_TRUTH).</p>
+    </section>
+    <section class="card">
+      <h4>③ Build — /build*</h4>
+      <div class="wire"><div class="h"></div><div class="blk" style="top:6px;bottom:6px;inset-inline-start:6px;width:34px;background:color-mix(in srgb,var(--brand) 20%,transparent)"></div><div class="blk" style="top:32px;inset-inline-start:52px;width:38%;height:12px"></div><div class="blk" style="top:54px;inset-inline-start:52px;width:60%;height:10px"></div><div class="dock" style="inset-inline-start:auto;inset-inline-end:10px;width:30px;height:36px"><img src="_assets/mascot-real.png" alt="" onerror="this.remove()"></div></div>
+      <p>عبر رصيف <b class="mono">MascotRuntime</b> داخل R3Shell (الملفان قائمان: MascotRuntime.tsx · MascotDock.tsx) — الزاوية ملك للـbuild · نفس الشخصية <b class="gold">بلا ازدواج</b> · بيانات التوليد الحقيقية.</p>
+    </section>
+    <section class="card goldt" style="border-style:dashed">
+      <h4>④ خطوط حمراء <span class="gold">❄️</span></h4>
+      <div class="wire" style="border-style:dashed;border-color:color-mix(in srgb,var(--gold) 50%,transparent)"><div class="h"></div><div class="blk" style="inset:30px 14px 14px;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--gold) 12%,transparent) 0 8px,transparent 8px 16px)"></div></div>
+      <p>Splash (KnouxIntroV3) · SiteHeader · الرئيسية / — <b class="gold">لا تميمة جديدة فوقها أو داخلها</b> · حضورها الحالي فقط كما هو · أي تعديل يحتاج أمر مالك صريح.</p>
+    </section>
+    <section class="card">
+      <h4>⑤ Studio والحميات</h4>
+      <div class="wire"><div class="h"></div><div class="blk" style="inset:30px 14px 14px"></div></div>
+      <p>استوديو /wordpress الداخلي · أنظمة المصادقة/الأمان/RLS/الـAPIs — تُصمَّم الصفحات فقط، بلا تغيير عقود — التميمة تحترم مناطق الاستبعاد (لوحة safe-zones).</p>
+    </section>
+    <section class="card" style="grid-column:1/4;flex-direction:row;align-items:center;gap:18px">
+      <h4 style="white-space:nowrap">قواعد مشتركة</h4>
+      <p class="small">تميمة <b class="gold">واحدة فقط</b> لكل شاشة · لا تغطية أي عنصر تفاعلي أبدًا (neverCoverContent:true) · z-index أقل من الـdrawers/الـmodals/الـcommand palette · مناطق لمس ≥44px · السحب يلتصق لأقرب رصيف ولا يخرج عن الإطار · الداتا من <span class="mono">knoux-mascot-persona.ar-EG.json v3 — 282 سطرًا في 17 حالة</span> · الفقاعات ≤4/صفحة و≥20s بينها.</p>
+    </section>
+  </div>
+
+</div>
+<footer class="b-foot"><span class="mono">M-001</span><span class="mono">mascot--presence-map--1672x941--ar--default</span><b>DESIGNED — تصميم فقط: التطبيق لم يتغير</b><span>المصادر: DATA_TRUTH.md · لقطة التميمة من البريفيو الحي 2026-12-31</span></footer>
+</body></html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>wordpress--blocks-draft-workshop--1672x941--ar--unavailable</title>
+<link rel="stylesheet" href="../tools/board.css">
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== لبنات المسودة — Draft Workshop — /wordpress/blocks — DESIGN ONLY =====
+     المصدر الداخلي: StudioLayoutLibrary + ComposerDocument. BLOCK_TYPES الفعلية = 7:
+     hero, features, gallery, text, testimonials, cta, contact. أول اختيار Hero؛ عنصر واحد، align=center, gap=16.
+     دي لبنات للمسودة داخل Composer وليست منتجات مُنشورة. KNOuX block releases = 0 (wordPressItems).
+     المصدر الخارجي: BLOCK_DIRECTORY_ENDPOINT (?per_page=12) رجع HTML بدل JSON في معاينة الإنتاج؛
+     لا fixtures، لا results من endpoint بديل، ولا ادعاء أن عدد كتل WordPress.org = 0.
+     إعادة المحاولة هي المسار الحقيقي. API result state = unavailable. */
+  html,body{overflow:hidden}
+  body.bk{width:1672px;height:941px;position:relative;background:var(--bg-0);color:var(--text-1);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;overflow:hidden}
+  .bk-world{position:absolute;inset:0;overflow:hidden;background:
+    radial-gradient(44% 40% at 88% 4%,color-mix(in srgb,var(--brand) 24%,transparent),transparent 70%),
+    radial-gradient(40% 34% at 46% 50%,color-mix(in srgb,var(--brand) 14%,transparent),transparent 72%),
+    radial-gradient(42% 32% at 2% 96%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 72%),
+    radial-gradient(30% 26% at 0% 6%,color-mix(in srgb,var(--violet-soft) 9%,transparent),transparent 70%),var(--bg-0)}
+  .bk-stars{position:absolute;inset:0;pointer-events:none;opacity:.72;background-image:
+    radial-gradient(1.6px 1.6px at 6% 14%,color-mix(in srgb,var(--text-1) 60%,transparent) 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 13% 44%,color-mix(in srgb,var(--text-2) 46%,transparent) 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 22% 9%,color-mix(in srgb,var(--text-1) 48%,transparent) 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 34% 28%,color-mix(in srgb,var(--text-3) 48%,transparent) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 45% 12%,color-mix(in srgb,var(--text-2) 44%,transparent) 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 62% 7%,color-mix(in srgb,var(--text-2) 48%,transparent) 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 80% 16%,color-mix(in srgb,var(--text-1) 44%,transparent) 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 93% 42%,color-mix(in srgb,var(--text-3) 46%,transparent) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 97% 72%,color-mix(in srgb,var(--text-2) 38%,transparent) 50%,transparent 51%),
+    radial-gradient(1.2px 1.2px at 5% 70%,color-mix(in srgb,var(--text-2) 40%,transparent) 50%,transparent 51%)}
+
+  /* canonical SiteHeader */
+  .ks-header{position:absolute;top:0;left:0;right:0;height:78px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.3vw,24px);background:linear-gradient(180deg,color-mix(in srgb,var(--bg-0) 70%,transparent),transparent)}
+  .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.075em;color:var(--text-1);text-decoration:none;white-space:nowrap}
+  .brand-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 16px color-mix(in srgb,var(--brand) 90%,transparent)}
+  .brand-end{align-self:flex-start;font-size:10px;letter-spacing:0;font-weight:600;color:var(--text-2)}
+  .desktop-nav{display:flex;gap:clamp(8px,1.1vw,20px);margin-inline-start:clamp(16px,2.5vw,40px);align-items:center}
+  .desktop-nav a{font:400 10px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.12em;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .desktop-nav a.cur{color:var(--text-1);text-shadow:0 0 14px color-mix(in srgb,var(--gold) 60%,transparent)}
+  .h-actions{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;color:var(--text-2);white-space:nowrap}
+  .wake{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:8px;color:var(--gold)}
+  .wake i{font:600 10px 'JetBrains Mono';font-style:normal;width:16px;height:16px;display:grid;place-items:center;border-radius:4px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+  .lang{display:inline-flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--text-3) 40%,transparent);border-radius:8px;color:var(--text-1)}
+  .search{display:inline-flex;align-items:center;gap:8px;color:var(--text-1)}
+  .search kbd{font:400 10px 'JetBrains Mono';color:var(--text-3);padding:4px 6px;border:1px solid color-mix(in srgb,var(--text-3) 35%,transparent);border-radius:5px;letter-spacing:0}
+
+  .bk-rail{position:absolute;inset-inline-start:70px;top:86px;height:24px;z-index:8;display:flex;align-items:center;gap:15px;direction:rtl;white-space:nowrap}
+  .bk-railLbl{display:inline-flex;align-items:center;gap:8px;font:600 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft)}
+  .bk-railLbl::before{content:'';width:14px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .bk-rail a{display:inline-flex;align-items:baseline;gap:5px;font:500 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);text-decoration:none}
+  .bk-rail a b{font:600 8.5px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--text-4);direction:ltr}
+  .bk-rail a.cur{color:var(--text-1);text-shadow:0 0 12px color-mix(in srgb,var(--gold) 46%,transparent)}
+  .bk-rail a.cur b{color:var(--gold)}
+
+  .bk-title{position:absolute;inset-inline-start:70px;top:126px;width:352px;z-index:6;display:flex;flex-direction:column;gap:11px}
+  .bk-eyebrow{display:flex;align-items:center;gap:9px;font:600 12px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.05em;color:var(--violet-soft);white-space:nowrap}
+  .bk-eyebrow::before{content:'';width:20px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .bk-eyebrow em{font:600 9.5px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.14em;color:color-mix(in srgb,var(--violet-soft) 62%,var(--text-3))}
+  .bk-title h1{margin:0;font:600 48px/1.06 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.02em;color:var(--text-1)}
+  .bk-title h1 em{display:block;font-style:normal;color:transparent;background:linear-gradient(120deg,var(--violet-soft) 0%,var(--brand) 56%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:5px}
+  .bk-lede{font:400 14px/1.7 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .bk-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:1px}
+  .bk-fact{display:inline-flex;align-items:center;gap:6px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 36%,transparent);background:color-mix(in srgb,var(--bg-1) 72%,transparent);white-space:nowrap}
+  .bk-fact b{font:600 11px 'JetBrains Mono',monospace;color:var(--text-1);direction:ltr}
+  .bk-fact.zero{border-color:color-mix(in srgb,var(--gold) 52%,transparent);border-style:dashed}
+  .bk-fact.zero i{width:7px;height:7px;border-radius:2px;border:1.4px dashed var(--gold);flex:none}
+
+  /* local Draft Composer block types — explicitly not published directory items */
+  .bk-local{position:absolute;inset-inline-end:60px;top:110px;width:344px;z-index:6;display:flex;flex-direction:column;gap:9px;padding:14px 15px 12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);background:color-mix(in srgb,var(--bg-1) 89%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--brand) 22%,transparent),0 0 80px color-mix(in srgb,var(--brand) 12%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-1) 10%,transparent)}
+  .bk-kicker{display:flex;align-items:center;gap:8px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.05em;color:var(--violet-soft);white-space:nowrap}
+  .bk-kicker::before{content:'';width:16px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .bk-kicker em{font:600 9px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.15em;color:color-mix(in srgb,var(--violet-soft) 62%,var(--text-3))}
+  .bk-count{margin-inline-start:auto;font:600 9px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .bk-localTitle{font:700 18px/1.2 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;color:var(--text-1)}
+  .bk-localDesc{font:400 10px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .bk-list{display:flex;flex-direction:column;gap:5px}
+  .bk-type{display:flex;align-items:center;gap:8px;min-height:34px;padding:5px 8px;border-radius:9px;border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);background:color-mix(in srgb,var(--bg-2) 54%,transparent);font:500 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .bk-type i{width:24px;height:20px;flex:none;display:grid;place-items:center;border-radius:6px;border:1px solid color-mix(in srgb,var(--text-3) 30%,transparent);background:color-mix(in srgb,var(--bg-0) 45%,transparent);font:600 8px 'JetBrains Mono',monospace;color:var(--text-4);font-style:normal;direction:ltr}
+  .bk-type.sel{border-color:color-mix(in srgb,var(--gold) 62%,transparent);background:color-mix(in srgb,var(--gold) 8%,var(--bg-2));color:var(--text-1)}
+  .bk-type.sel i{border-color:var(--gold);color:var(--gold)}
+  .bk-release{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--gold) 44%,transparent);font:500 10px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .bk-release b{font:600 11px 'JetBrains Mono',monospace;color:var(--gold);direction:ltr}
+  .bk-localLink{display:flex;align-items:center;justify-content:center;gap:7px;height:34px;border-radius:10px;border:1px solid color-mix(in srgb,var(--violet-soft) 38%,transparent);background:color-mix(in srgb,var(--brand) 16%,transparent);font:600 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);white-space:nowrap}
+  .bk-localLink u{text-decoration:none;color:var(--violet-soft);font:600 11px 'JetBrains Mono',monospace}
+
+  /* composer preview — one actual Hero type, not a fictional template */
+  .bk-main{position:absolute;left:420px;top:116px;width:800px;z-index:5}
+  .bk-mainHead{height:28px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .bk-mainHead h2{font:600 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft)}
+  .bk-mainHead span{font:400 9px 'JetBrains Mono',monospace;color:var(--text-4);direction:ltr}
+  .bk-workspace{display:grid;grid-template-columns:minmax(0,1fr) 206px;gap:16px;direction:ltr;height:376px}
+  .bk-preview{position:relative;min-width:0;border-radius:16px;border:1px solid color-mix(in srgb,var(--brand) 34%,transparent);background:color-mix(in srgb,var(--bg-1) 73%,transparent);box-shadow:0 0 24px color-mix(in srgb,var(--brand) 14%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-1) 8%,transparent);overflow:hidden}
+  .bk-preview::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--violet-soft) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--violet-soft) 4%,transparent) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(140deg,black,transparent 85%)}
+  .bk-chrome{position:relative;z-index:2;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid color-mix(in srgb,var(--brand) 22%,transparent);font:400 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .bk-chrome span:last-child{font:400 8px 'JetBrains Mono',monospace;color:var(--text-4);direction:ltr}
+  .bk-hero{position:absolute;left:38px;right:38px;top:76px;height:226px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 52%,transparent);background:radial-gradient(48% 90% at 50% 50%,color-mix(in srgb,var(--brand) 17%,transparent),transparent 78%),color-mix(in srgb,var(--bg-0) 44%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--gold) 12%,transparent),inset 0 1px color-mix(in srgb,var(--text-1) 10%,transparent)}
+  .bk-heroMark{width:64px;height:78px;position:relative;filter:drop-shadow(0 4px 16px color-mix(in srgb,var(--brand) 40%,transparent))}
+  .bk-heroMark i{position:absolute;display:block;width:40px;height:22px;border-radius:9px;background:linear-gradient(140deg,color-mix(in srgb,var(--violet-soft) 90%,var(--brand)),var(--brand));border:1px solid color-mix(in srgb,var(--text-1) 42%,transparent);box-shadow:inset 0 1px color-mix(in srgb,var(--text-1) 24%,transparent)}
+  .bk-heroMark i:nth-child(1){top:4px;left:7px;transform:rotate(45deg)}
+  .bk-heroMark i:nth-child(2){top:28px;left:16px;transform:rotate(-45deg)}
+  .bk-heroMark i:nth-child(3){top:52px;left:7px;transform:rotate(45deg)}
+  .bk-heroMark b{position:absolute;top:31px;left:37px;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 70%,transparent)}
+  .bk-heroTitle{font:700 20px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);text-shadow:0 0 18px color-mix(in srgb,var(--brand) 20%,transparent)}
+  .bk-heroTag{font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--violet-soft);direction:ltr}
+  .bk-previewFoot{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-4)}
+  .bk-previewFoot b{font:500 9px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .bk-inspector{display:flex;flex-direction:column;gap:9px;padding:12px;border-radius:15px;border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);background:color-mix(in srgb,var(--bg-1) 84%,transparent);direction:rtl;min-width:0}
+  .bk-inspector h3{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft)}
+  .bk-inspectorName{display:flex;align-items:center;gap:7px;padding:9px;border-radius:9px;border:1px solid color-mix(in srgb,var(--gold) 48%,transparent);background:color-mix(in srgb,var(--gold) 7%,var(--bg-2));font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1)}
+  .bk-inspectorName i{font:600 8px 'JetBrains Mono',monospace;color:var(--gold);font-style:normal;direction:ltr}
+  .bk-spec{display:grid;grid-template-columns:1fr auto;gap:7px 8px;font:400 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .bk-spec b{font:500 9px 'JetBrains Mono',monospace;color:var(--text-2);direction:ltr}
+  .bk-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;margin-top:auto;border-radius:9px;background:linear-gradient(120deg,var(--gold),color-mix(in srgb,var(--gold) 74%,var(--violet-soft)));font:700 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--bg-0)}
+  .bk-add u{text-decoration:none;font:600 12px 'JetBrains Mono',monospace}
+  .bk-open{font:500 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);text-align:center}
+
+  /* official directory: unavailable state, no fake entries or false zero total */
+  .bk-directory{position:absolute;left:420px;top:548px;width:800px;height:192px;z-index:6;padding:13px 15px;border-radius:15px;border:1px solid color-mix(in srgb,var(--gold) 36%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--bg-1) 90%,transparent),color-mix(in srgb,var(--gold) 5%,var(--bg-1)));box-shadow:0 0 24px color-mix(in srgb,var(--gold) 10%,transparent),inset 0 1px color-mix(in srgb,var(--text-1) 7%,transparent)}
+  .bk-dirHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .bk-dirKicker{display:flex;align-items:center;gap:8px;font:600 10px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft);letter-spacing:.07em}
+  .bk-dirKicker::before{content:'';width:14px;height:2px;border-radius:2px;background:var(--brand)}
+  .bk-state{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 46%,transparent);background:color-mix(in srgb,var(--gold) 8%,transparent);font:600 8px 'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.08em;direction:ltr;white-space:nowrap}
+  .bk-state i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 55%,transparent)}
+  .bk-dirBody{display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:12px;align-items:center;margin-top:11px}
+  .bk-error{display:flex;align-items:flex-start;gap:11px;min-width:0}
+  .bk-errorIcon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:9px;border:1px solid color-mix(in srgb,var(--gold) 46%,transparent);background:color-mix(in srgb,var(--gold) 8%,var(--bg-2));font:600 15px 'JetBrains Mono',monospace;color:var(--gold)}
+  .bk-errorText{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .bk-errorText h2{font:700 15px/1.2 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1)}
+  .bk-errorText p{font:400 10px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);max-width:480px}
+  .bk-transport{display:flex;align-items:center;gap:6px;margin-top:3px}
+  .bk-transport span{font:500 8px 'JetBrains Mono',monospace;color:var(--text-3);padding:3px 6px;border-radius:6px;border:1px solid color-mix(in srgb,var(--text-3) 24%,transparent);background:color-mix(in srgb,var(--bg-2) 52%,transparent);direction:ltr;white-space:nowrap}
+  .bk-transport b{font:600 8px 'JetBrains Mono',monospace;color:var(--gold);letter-spacing:.04em}
+  .bk-endpoint{display:block;margin-top:2px;font:400 8px/1.5 'JetBrains Mono',monospace;color:var(--text-4);direction:ltr;overflow-wrap:anywhere}
+  .bk-dirActions{display:flex;flex-direction:column;gap:7px}
+  .bk-retry{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;border-radius:9px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent);font:700 10px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1)}
+  .bk-retry u{text-decoration:none;color:var(--gold);font:600 12px 'JetBrains Mono',monospace}
+  .bk-pageSize{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--text-3) 22%,transparent);font:400 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .bk-pageSize b{font:600 9px 'JetBrains Mono',monospace;color:var(--text-2);direction:ltr}
+  .bk-boundary{position:absolute;left:16px;bottom:11px;right:16px;border-top:1px solid color-mix(in srgb,var(--brand) 20%,transparent);padding-top:7px;font:400 8.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-4);white-space:nowrap}
+  .bk-boundary b{color:var(--text-3);font-weight:500}
+
+  .bk-stamp{position:absolute;left:60px;bottom:104px;z-index:5;font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-4);letter-spacing:.02em;white-space:nowrap;direction:ltr}
+  .bk-dock{position:absolute;left:60px;right:110px;bottom:16px;z-index:6;display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-1) 76%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--brand) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--text-1) 8%,transparent)}
+  .bk-dockLbl{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .bk-dockLbl::before{content:'';width:12px;height:2px;border-radius:2px;background:var(--violet-soft)}
+  .bk-vp{display:flex;align-items:center;gap:4px;padding:3px;border-radius:11px;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);background:color-mix(in srgb,var(--bg-2) 56%,transparent)}
+  .bk-vp span{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);padding:6px 12px;border-radius:8px;white-space:nowrap}
+  .bk-vp span.on{color:var(--bg-0);background:var(--gold);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 40%,transparent)}
+  .bk-zero{font:400 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+  .bk-zero i{width:9px;height:9px;border-radius:2px;border:1.5px dashed var(--gold);flex:none}
+  .bk-zero b{font:600 11px 'JetBrains Mono',monospace;color:var(--gold)}
+  .bk-next{display:inline-flex;align-items:center;gap:7px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);white-space:nowrap;margin-inline-start:auto}
+  .bk-next span{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .bk-next u{text-decoration:none;color:var(--gold);font:600 12px 'JetBrains Mono',monospace}
+  .bk-mascot{position:absolute;inset-inline-start:14px;bottom:18px;width:64px;height:81px;z-index:8}
+  .bk-mascot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--gold) 38%,transparent))}
+</style>
+</head>
+<body class="bk">
+<div class="bk-world">
+  <header class="ks-header" aria-label="رأس الموقع">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>KNOuX<span class="brand-end">r</span></a>
+    <nav class="desktop-nav" aria-label="الأقسام"><a href="#">سيجنال</a><a href="#">البرمجيات</a><a class="cur" href="#">ووردپرس</a><a href="#">الويب</a><a href="#">النمو</a><a href="#">الإبداع</a><a href="#">الحلول</a><a href="#">البناء</a></nav>
+    <div class="h-actions"><span class="wake"><i>K</i> استيقظ</span><span class="lang">English <b style="font-weight:400;color:var(--text-3)">⌄</b></span><span>الدخول</span><span class="search">بحث <kbd>⌘K</kbd></span></div>
+  </header>
+  <div class="bk-stars" aria-hidden="true"></div>
+  <nav class="bk-rail" aria-label="فهرس ووردبريس"><span class="bk-railLbl">فهرس ووردبريس</span><a href="#"><b>WP</b>نظرة عامة</a><a href="#"><b>WP-01</b>القوالب</a><a href="#"><b>WP-02</b>الإضافات</a><a class="cur" href="#"><b>WP-03</b>الكتل</a><a href="#"><b>WP-04</b>المواقع الجاهزة</a><a href="#"><b>WP-05</b>الحزم</a></nav>
+
+  <header class="bk-title">
+    <p class="bk-eyebrow">المسودة المحلية · الدليل الخارجي <em>WP-03 · BLOCKS</em></p>
+    <h1>لبناتٌ للمسودة. <em>والدليلُ بلا ردّ.</em></h1>
+    <p class="bk-lede">استكشف أنواع الكتل الفعلية في محرر الاستوديو، أو أعد طلب الدليل الرسمي. نفصل أدوات المسودة عن الإصدارات المنشورة — ونُظهر تعذّر المصدر بدل اختراع نتائج.</p>
+    <div class="bk-facts"><span class="bk-fact">أنواع المحرر <b>7</b></span><span class="bk-fact">الحالي <b>Hero</b></span><span class="bk-fact zero"><i></i>إصدارات KNOuX <b>0</b></span></div>
+  </header>
+
+  <aside class="bk-local" aria-label="كتل محرر الاستوديو المحلية">
+    <div class="bk-kicker">مكتبة تخطيطات الاستوديو <em>LOCAL DRAFT</em><span class="bk-count">7 TYPES</span></div>
+    <h2 class="bk-localTitle">اختَر لبنة واحدة.</h2>
+    <p class="bk-localDesc">نماذج المحرر الداخلية للمسودة؛ أنواع تركيب وليست إصدارات عامة في دليل WordPress.org.</p>
+    <div class="bk-list">
+      <div class="bk-type sel"><i>01</i>واجهة <b style="margin-inline-start:auto;color:var(--gold);font:600 8px 'JetBrains Mono'">HERO</b></div>
+      <div class="bk-type"><i>02</i>مزايا <b style="margin-inline-start:auto;color:var(--text-4);font:500 8px 'JetBrains Mono'">FEATURES</b></div>
+      <div class="bk-type"><i>03</i>معرض <b style="margin-inline-start:auto;color:var(--text-4);font:500 8px 'JetBrains Mono'">GALLERY</b></div>
+      <div class="bk-type"><i>04</i>نص <b style="margin-inline-start:auto;color:var(--text-4);font:500 8px 'JetBrains Mono'">TEXT</b></div>
+      <div class="bk-type"><i>05</i>آراء <b style="margin-inline-start:auto;color:var(--text-4);font:500 8px 'JetBrains Mono'">TESTIMONIALS</b></div>
+      <div class="bk-type"><i>06</i>دعوة لإجراء <b style="margin-inline-start:auto;color:var(--text-4);font:500 8px 'JetBrains Mono'">CTA</b></div>
+      <div class="bk-type"><i>07</i>تواصل <b style="margin-inline-start:auto;color:var(--text-4);font:500 8px 'JetBrains Mono'">CONTACT</b></div>
+    </div>
+    <div class="bk-release"><span>منشور في كتالوج KNOuX</span><b>0</b></div>
+    <a class="bk-localLink" href="#"><span>افتح محرر الموقع</span><u>↗</u></a>
+  </aside>
+
+  <main class="bk-main" aria-label="معاينة كتلة المحرر">
+    <div class="bk-mainHead"><h2>معاينة كتلة الاستوديو</h2><span>ComposerDocument · selected=Hero · 1 block</span></div>
+    <div class="bk-workspace">
+      <section class="bk-preview" aria-label="معاينة واجهة Hero المحلية">
+        <div class="bk-chrome"><span>مسودة محرر الموقع · معاينة غير منشورة</span><span>STUDIO / LOCAL</span></div>
+        <div class="bk-hero"><div class="bk-heroMark" aria-hidden="true"><i></i><i></i><i></i><b></b></div><b class="bk-heroTitle">موقعك، مُركَّباً.</b><span class="bk-heroTag">BLOCK TYPE / HERO</span></div>
+        <div class="bk-previewFoot"><span>الكتلة المحددة · Hero</span><b>align=center · gap=16</b></div>
+      </section>
+      <aside class="bk-inspector" aria-label="خصائص الكتلة المحددة">
+        <h3>الكتلة المحددة</h3>
+        <div class="bk-inspectorName"><span>واجهة</span><i>hero</i></div>
+        <div class="bk-spec"><span>المصدر</span><b>STUDIO</b><span>المحاذاة</span><b>center</b><span>المسافة</span><b>16 px</b><span>الحالة العامة</span><b style="color:var(--gold)">UNPUBLISHED</b></div>
+        <span class="bk-add">أضف إلى المسودة <u>＋</u></span>
+        <span class="bk-open">الإضافة تتطلب تأكيدًا في المحرر</span>
+      </aside>
+    </div>
+  </main>
+
+  <section class="bk-directory" aria-label="دليل WordPress.org للكتل">
+    <div class="bk-dirHead"><span class="bk-dirKicker">WORDPRESS.ORG BLOCK DIRECTORY</span><span class="bk-state"><i></i>UPSTREAM UNAVAILABLE</span></div>
+    <div class="bk-dirBody">
+      <div class="bk-error"><span class="bk-errorIcon" aria-hidden="true">!</span><div class="bk-errorText"><h2>مافيش نتائج نقدر نعرضها دلوقتي.</h2><p>دليل WordPress.org ردّ بصفحة HTML بدل قائمة كتل JSON. لم نستخدم مصدرًا بديلًا، ولم نضع نتائج تجريبية مكانه.</p><code class="bk-endpoint">block-directory.wordpress.org/wp-json/wp-block-directory/v1/block?per_page=12</code></div></div>
+      <div class="bk-dirActions"><a class="bk-retry" href="#">أعد المحاولة <u>↻</u></a><div class="bk-pageSize"><span>عدد النتائج للصفحة</span><b>12 / 24</b></div></div>
+    </div>
+    <div class="bk-boundary"><b>المسودّة المحلية</b> (7 أنواع محرر) منفصلة عن <b>دليل النشر الخارجي</b> (غير متاح الآن) · عدد إصدارات KNOuX المنشورة: <b>0</b></div>
+  </section>
+
+  <span class="bk-stamp" dir="ltr">DESIGNED · Phase 1 · /wordpress/blocks · Draft Workshop / unavailable · 1672×941 · ar-RTL</span>
+  <section class="bk-dock" aria-label="أدوات كتل الاستوديو"><span class="bk-dockLbl">كتل الاستوديو</span><div class="bk-vp"><span class="on">سطح المكتب</span><span>جهاز لوحي</span><span>هاتف</span></div><span class="bk-zero"><i></i>إصدارات KNOuX المنشورة: <b>0</b> · الدليل الخارجي غير متاح</span><span class="bk-next">التالي: المواقع المبدئية <span>/wordpress/starter-sites</span><u>←</u></span></section>
+  <div class="bk-mascot" aria-hidden="true"><img src="../01_mascot/_assets/poses-transparent/idle.png" alt=""></div>
+</div>
+</body>
+</html>

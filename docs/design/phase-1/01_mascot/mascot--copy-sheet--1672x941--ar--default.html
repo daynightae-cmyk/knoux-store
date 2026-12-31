@@ -1,0 +1,91 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>mascot--copy-sheet</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css"></head>
+<body class="board" style="width:1672px;height:941px">
+<header class="b-head">
+  <div class="t">KNOuX — ورقة النسخ الحرفية للتميمة<small>Phase 1 · كل سطر هنا حرفي من knoux-mascot-persona.ar-EG.json v3 (locale ar-EG) · 282 سطرًا في 17 حالة · الشكل خط أحمر والصوت مالك</small></div>
+  <div class="chips"><span class="chip">DESIGNED</span><span class="chip dim">مقتطفات موسومة بعدّها الحقيقي</span></div>
+</header>
+<div class="b-grid" style="grid-template-columns:1fr 1fr 1fr 1.05fr">
+
+  <section class="panel">
+    <h3>idle — السكون <span class="cnt">24 سطرًا · عرض 12</span></h3>
+    <div class="q">أنا هنا يا كبير، قول بس</div>
+    <div class="q">مستنيك على رواقة</div>
+    <div class="q">القعدة حلوة، بس الشغل أحلى</div>
+    <div class="q">فاضي ومتحمس، استغلني</div>
+    <div class="q">الكيبورد وحشته صوابعك</div>
+    <div class="q">مفيش استعجال، فكّر براحتك</div>
+    <div class="q">أنا واقف على الناصية لو احتجتني</div>
+    <div class="q">نفتح موضوع جديد ولا نكمل القديم؟</div>
+    <div class="q">هادي ورايق ومركز</div>
+    <div class="q">جاهز يا ريس</div>
+    <div class="q">لو تايه قولّي تايه، هنلاقي السكة</div>
+    <div class="q">الدنيا ساكتة.. ادّيني شغلانة</div>
+    <p class="small dim mono">+12 سطرًا أخرى في JSON — المصدر أدناه</p>
+  </section>
+
+  <section class="panel">
+    <h3>listening — الإصغاء <span class="cnt">22 سطرًا · عرض 8</span></h3>
+    <div class="q">سامعك</div>
+    <div class="q">قول قول، أنا معاك</div>
+    <div class="q">كمّل، ماتقطعش حبل أفكارك</div>
+    <div class="q">اكتب براحتك، مش هقاطعك</div>
+    <div class="q">أيوه.. وبعدين؟</div>
+    <div class="q">مركز في كل كلمة</div>
+    <div class="q">خد وقتك</div>
+    <div class="q">معاك على الخط</div>
+    <h3 style="margin-top:4px">thinking — التفكير <span class="cnt">22 سطرًا · عرض 8</span></h3>
+    <div class="q">ثانية أقلّبها</div>
+    <div class="q">بلمّ الخيوط</div>
+    <div class="q">سيبني أدوّرها في دماغي</div>
+    <div class="q">دي محتاجة تركيز</div>
+    <div class="q">فيه فكرة بتستوي</div>
+    <div class="q">دقيقة تفكير توفر ساعة تصليح</div>
+    <div class="q">استنى الفكرة بتحمّل</div>
+    <div class="q">فيه لمبة هتنور</div>
+  </section>
+
+  <section class="panel goldt">
+    <h3>error — الخطأ <span class="cnt">8 سطور · كامل — جاد بلا هزار</span></h3>
+    <div class="q err">حصلت مشكلة، والتفاصيل تحت بالظبط</div>
+    <div class="q err">مانفعتش، وهقولك ليه</div>
+    <div class="q err">الخطأ ظاهر، مش هغطي عليه</div>
+    <div class="q err">وقعت، بس شغلك محفوظ لحد آخر حفظ</div>
+    <div class="q err">المحاولة دي فشلت</div>
+    <div class="q err">محتاجين نبص على السبب سوا</div>
+    <div class="q err">العملية وقفت من غير ما تكمل</div>
+    <div class="q err">الرسالة الأصلية قدامك</div>
+    <h3 style="margin-top:4px">success <span class="cnt">22 · عرض 4</span></h3>
+    <div class="q ok">خلصانة بشياكة ✨</div>
+    <div class="q ok">عدّت على خير</div>
+    <div class="q ok">اتنفذت واتأكدت منها</div>
+    <div class="q ok">اللمبة خضرا</div>
+    <h3 style="margin-top:2px">warning <span class="cnt">10 · عرض 3</span></h3>
+    <div class="q">خد بالك من دي</div>
+    <div class="q">علامة صفرا، نهدّي السرعة</div>
+    <div class="q">نصلحها دلوقتي أرخص من بعدين</div>
+  </section>
+
+  <section class="panel">
+    <h3>القواعد الحقيقية <span class="en">PERSONA.rules</span><span class="cnt">mascot-persona.ts</span></h3>
+    <dl class="kv">
+      <dt>بين الفقاعات</dt><dd class="mono">minSecondsBetweenBubbles = 20</dd>
+      <dt>تلقائي/صفحة</dt><dd class="mono">maxAutoBubblesPerPage = 4</dd>
+      <dt>لا تكرار</dt><dd class="mono">noRepeatLast = 30 سطرًا</dd>
+      <dt>الخمول</dt><dd class="mono">idleAfterSeconds = 60</dd>
+      <dt>الكتم</dt><dd class="mono">userCanMute = true</dd>
+      <dt>التغطية</dt><dd class="mono">neverCoverContent = true</dd>
+      <dt>لا هزار في</dt><dd>error · warning · إحباط · استعجال (serious set)</dd>
+    </dl>
+    <h3 style="margin-top:6px">الأعداد الكاملة <span class="cnt">17 حالة</span></h3>
+    <div class="tchips">
+      <span class="c mono">idle 24</span><span class="c mono">listening 22</span><span class="c mono">thinking 22</span><span class="c mono">researching 22</span><span class="c mono">reading 12</span><span class="c mono">planning 12</span><span class="c mono">coding 22</span><span class="c mono">building 22</span><span class="c mono">testing 22</span><span class="c mono">reviewing 12</span><span class="c mono">debugging 12</span><span class="c mono">waiting 10</span><span class="c mono">success 22</span><span class="c mono">warning 10</span><span class="c mono">error 8</span><span class="c mono">celebrating 20</span><span class="c mono">recovering 8</span>
+    </div>
+    <h3 style="margin-top:6px">سياسة اللغة <span class="en">DECISIONS D4</span></h3>
+    <p class="small">AR: مصري حرفي من JSON v3 · EN/UR: صوت محايد حتى تُضاف داتا معتمدة — لا ترجمة آلية للشخصية. السطور الكاملة 282 في الملف؛ هذا عرض مقتطع موسوم بعدّه الحقيقي.</p>
+    <div class="rule">كل سطر يُعرض في الفقاعات بترتيب عشوائي موزون، ولا يتكرر قبل مرور 30 سطرًا، ولا يظهر أكثر من 4 فقاعات تلقائية في الصفحة الواحدة.</div>
+  </section>
+
+</div>
+<footer class="b-foot"><span class="mono">M-003</span><span class="mono">mascot--copy-sheet--1672x941--ar--default</span><b>DESIGNED — تصميم فقط: التطبيق لم يتغير</b><span>المصدر: git 2ce0b366:src/data/knoux-mascot-persona.ar-EG.json — DATA_TRUTH.md</span></footer>
+</body></html>

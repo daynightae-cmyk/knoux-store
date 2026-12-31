@@ -1,0 +1,164 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>wordpress--arrival-polish--1672x941--ar--motion</title>
+<link rel="stylesheet" href="../tools/board.css">
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== W-201 — /wordpress — ARRIVAL EXPERIENCE — POLISH (MOTION + LIGHT) — DESIGN ONLY =====
+     D7 (owner 2026-12-31): الصفحة محفوظة — لا يُعاد هيكلتها. الطبقة أدناه = موشن/ضوء فوق الـDOM الحقيقي بلا تغيير بنية أو محتوى.
+     الصورة: لقطة إنتاج knoux.store/wordpress @1672×941 → _assets/wp-arrival-live-1672.png
+     الإحداثيات: مقيسة من DOM الإنتاج (preserved-geometry.json) ومحوّلة إلى نسب % فوق نفس اللقطة.
+     القيم: src/components/wordpress/wordpress-welcome.module.css في main. */
+  body.w201{width:1672px;height:941px;display:grid;grid-template-rows:56px 1fr 34px;background:var(--bg-0);color:var(--text-1);font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+  .head{display:flex;align-items:center;gap:12px;padding:0 20px;border-bottom:1px solid color-mix(in srgb,var(--gold) 32%,transparent);background:color-mix(in srgb,var(--bg-1) 70%,transparent);z-index:3}
+  .head .t{font:600 15px/1.2 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:.02em}
+  .head .t small{display:block;font:400 11.5px/1.45 'IBM Plex Sans Arabic';color:var(--text-3);letter-spacing:0}
+  .head .sp{flex:1}
+  .body{display:grid;grid-template-columns:1fr 432px;gap:16px;padding:14px 20px;min-height:0}
+  /* ---------- shot column ---------- */
+  .shotCol{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;min-height:0}
+  .frame{position:relative;flex:none;width:100%;aspect-ratio:1672/941;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);overflow:hidden;background:var(--bg-1);box-shadow:0 0 26px color-mix(in srgb,var(--brand) 24%,transparent)}
+  .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:var(--bg-1)}
+  .zone{position:absolute;border-radius:6px;pointer-events:none}
+  .zone.gold{border:1.5px dashed color-mix(in srgb,var(--gold) 92%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--bg-0) 50%,transparent), inset 0 0 0 1px color-mix(in srgb,var(--bg-0) 40%,transparent)}
+  .zone.brand{border:1.5px solid color-mix(in srgb,var(--violet-soft) 80%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--bg-0) 50%,transparent)}
+  .zone.soft{border:1px dotted color-mix(in srgb,var(--violet-soft) 70%,transparent)}
+  .pin{position:absolute;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px 'JetBrains Mono',monospace;transform:translate(-50%,-50%);box-shadow:0 0 0 3px color-mix(in srgb,var(--bg-0) 78%,transparent),0 4px 14px color-mix(in srgb,var(--bg-0) 65%,transparent)}
+  .pin.g{background:var(--gold);color:var(--bg-0)}
+  .pin.b{background:var(--brand);color:var(--text-1)}
+  .pin.v{background:var(--bg-0);color:var(--violet-soft);border:1.5px solid var(--violet-soft)}
+  .tag{position:absolute;font:600 10px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 10px color-mix(in srgb,var(--bg-0) 60%,transparent)}
+  .tag.g{background:var(--gold);color:var(--bg-0)}
+  .tag.b{background:var(--brand);color:var(--text-1)}
+  .tag.o{background:color-mix(in srgb,var(--bg-0) 86%,transparent);color:var(--violet-soft);border:1px solid color-mix(in srgb,var(--brand) 65%,transparent)}
+  .shotMeta{display:flex;align-items:center;gap:8px;font:400 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap;overflow:hidden}
+  .shotMeta b{color:var(--gold);font-weight:600}
+  .shotMeta .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  /* ---------- legend column ---------- */
+  .legend{display:flex;flex-direction:column;gap:9px;min-height:0}
+  .lgHead{display:flex;align-items:baseline;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);background:color-mix(in srgb,var(--bg-1) 80%,transparent)}
+  .lgHead b{font:700 13px 'IBM Plex Sans Arabic',sans-serif;color:var(--gold)}
+  .lgHead em{font:600 10px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.16em;color:color-mix(in srgb,var(--gold) 60%,var(--text-3));margin-inline-start:auto}
+  .item{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-1) 72%,transparent);min-width:0}
+  .item i{font:700 11px 'JetBrains Mono',monospace;font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+  .item i.g{background:var(--gold);color:var(--bg-0)}
+  .item i.b{background:var(--brand);color:var(--text-1)}
+  .item i.v{background:transparent;border:1.5px solid var(--violet-soft);color:var(--violet-soft)}
+  .item h5{font:600 12px/1.45 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .item h5 span{font:400 10px 'JetBrains Mono',monospace;color:var(--text-4);direction:ltr}
+  .item p{font:400 11.5px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .item code{font:600 10.5px 'JetBrains Mono',monospace;color:var(--violet-soft);direction:ltr;unicode-bidi:embed}
+  .item em{font-style:normal;font:600 10.5px 'JetBrains Mono',monospace;color:var(--gold)}
+  .keep{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--gold) 50%,transparent);font:500 11.5px/1.5 'IBM Plex Sans Arabic',sans-serif;color:var(--gold)}
+  .keep b{font:600 10.5px 'JetBrains Mono',monospace}
+  .foot{display:flex;align-items:center;gap:12px;padding:0 20px;border-top:1px solid color-mix(in srgb,var(--brand) 25%,transparent);background:color-mix(in srgb,var(--bg-1) 70%,transparent);font:400 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap}
+  .foot b{color:var(--gold);font-weight:600}
+  .foot .sp{flex:1}
+</style>
+</head>
+<body class="w201">
+  <header class="head">
+    <div class="t">W-201 · /wordpress — ARRIVAL EXPERIENCE <small>بولش موشن/ضوء على الصفحة المحفوظة — الطبقة فوق الـDOM الحقيقي بلا إعادة هيكلة</small></div>
+    <span class="sp"></span>
+    <span class="chip">DESIGNED</span>
+    <span class="chip">POLISH · motion + light</span>
+    <span class="chip brand">محفوظة — D7 (2026-12-31)</span>
+  </header>
+
+  <div class="body">
+    <!-- ============ REAL LIVE SHOT + MEASURED ZONES ============ -->
+    <section class="shotCol">
+      <div class="frame">
+        <img src="_assets/wp-arrival-live-1672.png" alt="لقطة إنتاج حقيقية لبوابة /wordpress — knoux.store/wordpress @1672×941">
+
+        <!-- zones in % of the 1672×941 shot (from preserved-geometry.json) -->
+        <div class="zone soft" style="left:36.7%;top:25.2%;width:26.4%;height:47.0%"></div><!-- gateway 615,244 442×442 -->
+        <div class="zone brand" style="left:38.9%;top:74.0%;width:22.2%;height:5.9%;border-radius:26px"></div><!-- enter 652,698 368×51 -->
+        <div class="zone gold" style="left:77.6%;top:18.7%;width:17.6%;height:37.1%"></div><!-- library card 1301,178 291×346 -->
+        <div class="zone gold" style="left:4.3%;top:19.6%;width:17.5%;height:36.6%"></div><!-- status card 75,187 286×338 -->
+        <div class="zone gold" style="left:30.0%;top:11.9%;width:40.0%;height:6.5%"></div><!-- title 504,114 664×59 -->
+        <div class="zone soft" style="left:21.8%;top:82.0%;width:56.4%;height:7.0%"></div><!-- pillars 366,775 940×64 -->
+        <div class="zone soft" style="left:5.6%;top:48.9%;width:15.0%;height:4.4%"></div><!-- equalizer 97,465 242×38 -->
+
+        <!-- pins -->
+        <span class="pin g" style="left:50%;top:25.9%">1</span>
+        <span class="pin v" style="left:33.2%;top:31.9%">2</span>
+        <span class="pin g" style="left:50%;top:76.8%">3</span>
+        <span class="pin g" style="left:77.6%;top:18.7%">4</span>
+        <span class="pin g" style="left:4.3%;top:19.6%">5</span>
+        <span class="pin b" style="left:50%;top:12.1%">6</span>
+        <span class="pin b" style="left:50%;top:85.6%">7</span>
+        <span class="pin v" style="left:12.9%;top:51.0%">8</span>
+
+        <!-- callouts -->
+        <span class="tag g" style="left:52%;top:25.9%">GATE 429×429 · نبضة 3.2s</span>
+        <span class="tag o" style="left:34.6%;top:29.6%">ORBIT ×2 · 30s/36s + تتبع المؤشر</span>
+        <span class="tag b" style="left:61.9%;top:75.2%">CTA 368×51 · هالة 0→14px</span>
+        <span class="tag o" style="left:77.8%;top:57.2%">cardShine sweep · 9s</span>
+        <span class="tag o" style="left:4.3%;top:57.4%">equalizer wpEq 1.6s</span>
+      </div>
+      <div class="shotMeta">
+        <span class="dot"></span>
+        <span>الخلفية: <b>لقطة إنتاج حقيقية</b> knoux.store/wordpress @1672×941 — <span dir="ltr">02:03 UTC</span> · DOM مقيس: <span dir="ltr">preserved-geometry.json</span> · بلا أي تعديل على اللقطة</span>
+      </div>
+    </section>
+
+    <!-- ============ LEGEND (1..8) ============ -->
+    <aside class="legend">
+      <div class="lgHead"><b>طبقة البولش — البوابة</b><em>POLISH LAYER · 8</em></div>
+
+      <div class="item"><i class="g">1</i><div>
+        <h5>نبضة البوابة <span>gateBody 429×429 · @622,244</span></h5>
+        <p><code>scale 1→1.03</code> + هالة <code>box-shadow</code> ذهبية خلف البوابة · <em>3.2s ease-in-out infinite alternate</em>.</p>
+      </div></div>
+
+      <div class="item"><i class="v">2</i><div>
+        <h5>المداران <span>orbit 562×268 · 689×262</span></h5>
+        <p>يبقى دورانهما الحقيقي (30s/36s)؛ يُضاف انزياح <code>translate 6px</code> قطريًا مع المؤشر بنفس معامل <code>--px/--py</code> الموجود في الـCSS.</p>
+      </div></div>
+
+      <div class="item"><i class="g">3</i><div>
+        <h5>زر الدخول <span>enter 368×51 · @652,698</span></h5>
+        <p>هالة نابضة <code>box-shadow 0 0 0 0 → 0 0 0 14px</code> بنسبة 8% + <code>translateY(-1px)</code> عند hover (الانتقال الحالي 220ms يبقى).</p>
+      </div></div>
+
+      <div class="item"><i class="g">4</i><div>
+        <h5>لمعة الزجاج <span>.cardShine · 118deg</span></h5>
+        <p>التدرّج الموجود يتحرك sweep أفقي <code>background-position 0→100%</code> · <em>900ms</em> عند الدخول ثم كل <em>9s</em> — على بطاقتي المكتبة (1301,178) والحالة (75,187).</p>
+      </div></div>
+
+      <div class="item"><i class="g">5</i><div>
+        <h5>بطاقة حالة الاستوديو <span>@75,187 286×338</span></h5>
+        <p>حدّ ذهبي خفيف يتوهّج عند hover + نفس <code>cardShine</code> يمرّ فوقها كل <em>9s</em> — الأرقام تبقى حقيقية: <em>WP.org · 10 · 6</em>.</p>
+      </div></div>
+
+      <div class="item"><i class="b">6</i><div>
+        <h5>العنوان <span>ARRIVAL EXPERIENCE | 01 · 504,114 664×59</span></h5>
+        <p>لمعة حرفية <code>background-clip:text</code> تمرّ مرة واحدة · <em>1.4s</em> عند التحميل ثم تثبت.</p>
+      </div></div>
+
+      <div class="item"><i class="b">7</i><div>
+        <h5>الأعمدة الثلاثة <span>366 · 684 · 1002 @775 · 304×64</span></h5>
+        <p>توهج حافة ذهبي خفيف + <code>translateY(-2px)</code> عند hover؛ <strong>العدّاد يبقى من البيانات الحقيقية</strong>: القوالب <em>6</em> · الإضافات <em>6</em>.</p>
+      </div></div>
+
+      <div class="item"><i class="v">8</i><div>
+        <h5>الـequalizer <span>@97,465 242×38</span></h5>
+        <p><code>wpEq 1.6s ease-in-out infinite alternate</code> يبقى؛ يُضاف <code>drop-shadow</code> ذهبي عند القمة لكل عمود حسب <code>--delay</code>. والضوء المحيط: nebula <code>wpWelcomeDust 30s/36s</code> يبقى + طبقة <code>screen</code> 12% تتنفس <em>6s</em> خلف البوابة.</p>
+      </div></div>
+
+      <div class="keep"><span>الاثنان معًا:</span> <b>prefers-reduced-motion: reduce</b> يوقف كل ما فوق — مطابق لقاعدة الـCSS الحقيقية (L1177–1180).</div>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>W-201 · <b>/wordpress</b> — ARRIVAL EXPERIENCE · 1672×941 · ar-RTL</span>
+    <span class="sp"></span>
+    <span>لا تغيير في البنية/المحتوى/المسارات — <b>محفوظة بأمر المالك D7</b> · DESIGNED = تصميم فقط</span>
+    <span class="sp"></span>
+    <span class="mono" dir="ltr">Phase 1 · DESIGNED</span>
+  </footer>
+</body>
+</html>
