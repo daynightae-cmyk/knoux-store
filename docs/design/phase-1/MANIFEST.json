@@ -164,6 +164,30 @@
       "state": "polish-motion",
       "status": "DESIGNED",
       "note": "D7 — Studio PRESERVED (dialog[open]). 8-point motion/light polish layer over the real production shot; zones measured from DOM (studio-regions.json); timings from WordPressStudio.module.css in main. No structure/content/route change."
+    },
+    {
+      "id": "A-101",
+      "path": "03_public_website/wordpress--patterns-assembly--1672x941--ar--default.png",
+      "html": "03_public_website/wordpress--patterns-assembly--1672x941--ar--default.html",
+      "section": "03_public_website",
+      "route": "/wordpress/patterns",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED",
+      "note": "World 02 — The Assembly Workshop (ورشة التركيب). Restructure per D7. Real data: selected pattern 1776690 'Bento grid of climbing gym facts with a day pass tile' (30 blocks: group 14 · paragraph 9 · heading 5 · buttons 1 · button 1) + 12 patterns loaded from WordPress.org patterns API + 0 KNOuX patterns. Scene: specimens → welded bento layout + «فكّكه»."
+    },
+    {
+      "id": "A-102",
+      "path": "03_public_website/wordpress--patterns-assembly--390x844--ar--default.png",
+      "html": "03_public_website/wordpress--patterns-assembly--390x844--ar--default.html",
+      "section": "03_public_website",
+      "route": "/wordpress/patterns",
+      "viewport": "390x844",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED",
+      "note": "Assembly Workshop mobile — same data; compact 7-tile bento scene, selected-pattern card, 5 of 12 loaded rows, dock; mascot dock 64×81 inline-start clear of interactive controls."
     }
   ],
   "assets": [

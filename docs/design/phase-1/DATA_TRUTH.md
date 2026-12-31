@@ -115,7 +115,21 @@
 | اللوحات الخلفية الحقيقية: `_assets/wp-arrival-live-1672.png` (1528KB) · `_assets/wp-arrival-live-390.png` (351KB) · `_assets/wp-studio-live-1672.png` (1119KB) | نسخ من `D:\Temp\opencode\knoux-live\wp-arrival-prod-1672.png` · `wp-arrival-prod-390.png` · `wp-studio-prod-1672.png` |
 | قياس 390×844 للبوابة: scrollHeight 1069 (>844) · 0 أخطاء كونسول | `wp-preserved-probe.json` |
 
-**المتبقي في محور الووردبريس (NOT_STARTED):** إعادة هيكلة الستة مسارات الفرعية + لوحة بولش موبايل (390×844) للبوابة/الستوديو + لقطات «قبل» لكل مسار فرعي (تُقاس الآن من الإنتاج لأن البريفيو المحلي 3311 متوقف).
+**المتبقي في محور الووردبريس (NOT_STARTED):** إعادة هيكلة المسارات الفرعية الخمسة الباقية (themes/plugins/blocks/solutions/starter-sites) + لوحة بولش موبايل (390×844) للبوابة/الستوديو.
+
+### 6c-bis) ورشة التركيب — `/wordpress/patterns` (لوحتا A-101 · A-102)
+
+| الحقيقة | المصدر |
+| --- | --- |
+| العالم 02: `['assembly','02',['/wordpress/patterns'],['The Assembly Workshop','ورشة التركيب','اسمبلی ورکشاپ'],VIOLET]` | src/components/worlds/registry.ts row 54 |
+| التعريف: «قطع (blocks) تسبح ثم تلتحم في تخطيط النمط المختار؛ «فكّكه» تعيد كل كتلة باسمها» · الاختيار من WordPress.org API | docs/worlds/PLAN.md §3 6.1 |
+| الـAPI: `https://api.wordpress.org/patterns/1.0/?per_page=12&page=1` → 12 نمطًا · `normalisePattern` (title = `title.rendered` · category_slugs · id → slug `pattern-<id>`) · جسد النمط لا يُرسم (تعليق الكود صريح) | src/lib/wordpress/wordpress-org.ts (main) |
+| النمط المختار في اللوحتين: **id 1776690** · "Bento grid of climbing gym facts with a day pass tile" · `category_slugs: ["about"]` · **30 كتلة** — التوزيع: `group 14 · paragraph 9 · heading 5 · buttons 1 · button 1` | استجابة API حيّة 2026-12-31 (`D:\Temp\opencode\knoux-live\patterns-12.mjs`) |
+| النمط الثاني بنفس الكتل: 1774896 (ur) · 1763363 (cs) · 1758489 (nl) · 1757644 (es) · 1694823 (en) — كلها 30 كتلة/ about · ثم 6 أنماط «Four season produce calendar…» = 47 كتلة · call-to-action,text | نفس الاستجابة |
+| `queryPatterns`: `perPage = clamp(perPage ?? 12)` · `state = items.length===0 ? 'empty' : 'ok'` · `totalKnown: false` · صفحة 1 | wordpress-org.ts |
+| الواقع الحيّ للإنتاج (knoux.store/wordpress/patterns?splash=off): h1 «الأنماط الدليل.» · H2 "Explore the patterns directory." · 12 بطاقة/صفحة (H3 @y≈809) · 0 أخطاء كونسول · scrollHeight 4874 @1672 · 8468 @390 | `D:\Temp\opencode\knoux-live\wp-subpages-geometry.json` + `wordpress-patterns-1672.png`/`-390.png` |
+| أنماط KNOuX المنشورة: **0** — `data/wordpress.ts` فارغ عمدًا + `FirstPartyRail type="block"` (+ `firstPartyCount={0}` في الصفحة) | src/app/wordpress/patterns/page.tsx + src/data/wordpress.ts |
+| قرار إعادة الهيكلة: العالم يحمل المشهد (7 بلاطات = التخطيط الملتحم + قطع تسبح + نبضات لحام + «فكّكه») بدل البطاقات النصية وحدها؛ الـSiteHeader القانوني (78px) بدل WordPressMasthead المخفي؛ لوحة «النمط المختار» + قائمة 12 + دوك (سطح مكتب/لوحي/هاتف · فكّكه · أعد التركيب) | اللوحتان A-101/A-102 |
 
 ## 7) أعطال التدقيق (§7) — أدلة حقيقية
 

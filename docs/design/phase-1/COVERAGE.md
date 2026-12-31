@@ -60,8 +60,10 @@
 | W-102 | `wordpress--living-city--390x844--ar--default` — نسخة الموبايل: كل شيء داخل 844 · الرصيف 64×81 inline-start خارج قائمة الإضافات | DESIGNED — مرجع |
 | W-201 | `wordpress--arrival-polish--1672x941--ar--motion` — **البوابة المحفوظة**: 8 نقاط موشن/ضوء فوق لقطة الإنتاج الحقيقية | DESIGNED (بولش فقط) |
 | W-202 | `wordpress--studio-polish--1672x941--ar--motion` — **الستوديو المحفوظ** (dialog[open]): 8 نقاط موشن/ضوء فوق لقطة الإنتاج | DESIGNED (بولش فقط) |
+| A-101 | `wordpress--patterns-assembly--1672x941--ar--default` — **ورشة التركيب** (عالم 02): النمط 1776690 ملتحمًا (7 بلاطات من 30 كتلة: group 14 · paragraph 9 · heading 5 · buttons 1 · button 1) + 12 نمطًا محمّلًا + 0 أنماط KNOuX | DESIGNED (إعادة هيكلة) |
+| A-102 | `wordpress--patterns-assembly--390x844--ar--default` — ورشة التركيب موبايل: مشهد 7 بلاطات مضغوط + بطاقة النمط + 5 من 12 + دوك | DESIGNED (إعادة هيكلة) |
 | — | لوحة بولش الموبايل للبوابة/الستوديو (390×844) — اللقطة المرجعية `_assets/wp-arrival-live-390.png` جاهزة | NOT_STARTED |
-| — | إعادة هيكلة `/wordpress/themes` · `/plugins` · `/patterns` · `/blocks` · `/solutions` · `/starter-sites` | NOT_STARTED |
+| — | إعادة هيكلة `/wordpress/themes` · `/plugins` · `/blocks` · `/solutions` · `/starter-sites` | NOT_STARTED |
 
 ## خطوط حمراء — REDLINE (مستثناة بالكامل)
 

@@ -84,3 +84,7 @@ docs/design/phase-1/
 - `wordpress--living-city--1672x941` / `--390x844` (W-101/W-102) — مرجع تصميم/بيانات المحور (6 قوالب + 6 إضافات من الاستجابة الحيّة · 0 إصدارات KNOuX). **ليس بديلًا للبوابة المحفوظة.**
 - `wordpress--arrival-polish--1672x941--ar--motion` (W-201) — البوابة المحفوظة: 8 نقاط موشن/ضوء فوق لقطة إنتاج حقيقية (knoux.store/wordpress) بقياسات DOM حقيقية من preserved-geometry.json.
 - `wordpress--studio-polish--1672x941--ar--motion` (W-202) — الستوديو المحفوظ (dialog[open]): 8 نقاط موشن/ضوء فوق لقطة إنتاج حقيقية بقياسات studio-regions.json.
+
+### 03_public_website — ورشة التركيب The Assembly Workshop (`/wordpress/patterns` — عالم 02)
+- `wordpress--patterns-assembly--1672x941` (A-101) — المشهد: 30 كتلة حقيقية للنمط 1776690 (group 14 · paragraph 9 · heading 5 · buttons 1 · button 1) تسبح ثم تلتحم في 7 بلاطات bento + نبضات لحام ذهبية + «فكّكه» + لوحة النمط المختار + 12 نمطًا محمّلًا + 0 KNOuX + دوك (سطح مكتب/لوحي/هاتف).
+- `wordpress--patterns-assembly--390x844` (A-102) — نسخة الموبايل: مشهد 370×176 مضغوط، بطاقة النمط، 5 من 12 صفًا، دوك، الرصيف خارج منطقة التفاعل.
