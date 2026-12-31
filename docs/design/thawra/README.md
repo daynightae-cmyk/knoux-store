@@ -3,6 +3,23 @@
 > **المرحلة:** التصميم فقط · **status:** `DESIGNED` · **مش IMPLEMENTED** · **مش APPROVED**
 > **المكان:** `docs/design/thawra/` · **الفرع:** `design/thawra-first-three` من `origin/main @ 023769ea`
 
+## التحديث — الموجة التانية (2027-01-01)
+
+أربع صفحات ووردبريس إضافية انضمّت للحزمة بنفس القوانين الخمسة:
+
+| الصفحة | المكان | لحظة التوقيع |
+| --- | --- | --- |
+| **الأنماط** `/wordpress/patterns` | مكتب ورق دافئ — ورقة أوريجامي واحدة | اختيار نمط فيطوي الورقة لتخطيطه، و«افردها» يكشف خطوط الكتل |
+| **المكوّنات** `/wordpress/blocks` | صندوق رمل — كتل Studio بتقع بجاذبية وتراص | ارمِ كتلة فتهبط وتتراص، أو هزّ الصندوق فتتبعثر |
+| **المواقع الأولية** `/wordpress/starter-sites` | كتاب مجسمات ورقي | اقلب الصفحة فيقوم موقع المجال واقفًا من الورق |
+| **الباقات** `/wordpress/solutions` | طاولة تجهيز حقائب | حط الخدمات في الحقيبة، ولما اللستة تكتمل اقفل السحّاب فتسافر |
+
+- **الأدلة:** كل صفحة فيها 4 story frames (1440×900) + 3 mobile frames (390×844) + states + shadow-test.png — انظر `tools/capture-thawra-wave2.mjs` و`_evidence/audit.json → wave2`.
+- **نتيجة الـ audit للموجة التانية:** 0 console errors · 0 نص <12px · 0 escaped · zero scroll على 1440×900 و 390×844 للصفحات الأربعة.
+- **البيانات حقيقية:** patterns من WordPress.org Patterns API (snapshot 2026-12-31)، components من `ComposerDocument.tsx`، starter-sites وbundles من `wordPressGoals`/`wordPressServices`/`starterSiteVerticals` في `src/data/wordpress.ts` — و«0 منشور من KNOuX» ثابت في كل صفحة.
+- **إصلاح مؤثر أثناء التحقق:** في `06_starter_sites_popup` كان عنصر البوب-أب عليه class خاطئ (`pop-in` بدل `pop`) فالمجسم ما كان بيطلع من الورق أبدًا — اتصلح واتأكدت بلقطة قصة حقيقية.
+
+
 ## الملخص
 
 ثلاث صفحات اتحولت من «صفحة» لـ **مكان**، لكل واحدة **لحظة توقيع** و**يد قبل العين** و**موبايل مصمم من جديد**:

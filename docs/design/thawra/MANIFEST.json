@@ -1,12 +1,13 @@
 {
   "generatedAt": "2026-12-31T18:22:09Z",
-  "branch": "design/thawra-first-three",
+  "wave2UpdatedAt": "2027-01-01T00:00:00Z",
+  "branch": "design/thawra-wp-remaining-2",
   "head": "023769ea572e823928a6b6cd181e86f75914d71a",
   "originMain": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
   "currentMainSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
   "designReferenceSha": "023769ea572e823928a6b6cd181e86f75914d71a",
   "prBaseSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
-  "lastVerifiedAt": "2026-12-31T18:22:09Z",
+  "lastVerifiedAt": "2027-01-01T00:00:00Z",
   "status": "DESIGNED",
   "pages": [
     {
@@ -193,6 +194,123 @@
         ],
         "assets": [],
         "shadowTest": "03_creativity_shadow/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "04_patterns_origami",
+      "title": "الأنماط — طيّات الأنماط (ورقة أوريجامي تطوى لتخطيط النمط)",
+      "files": {
+        "html": "04_patterns_origami/index.html",
+        "story": [
+          "04_patterns_origami/story/01-arrival.png",
+          "04_patterns_origami/story/02-unfold.png",
+          "04_patterns_origami/story/03-second-pattern.png",
+          "04_patterns_origami/story/04-folded-again.png"
+        ],
+        "mobile": [
+          "04_patterns_origami/mobile/390x844-01-notebook.png",
+          "04_patterns_origami/mobile/390x844-02-unfolded.png",
+          "04_patterns_origami/mobile/390x844-03-selected.png"
+        ],
+        "states": [
+          "04_patterns_origami/states/error-1440x900.png",
+          "04_patterns_origami/states/empty-1440x900.png",
+          "04_patterns_origami/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "04_patterns_origami/data/patterns.json"
+        ],
+        "assets": [],
+        "shadowTest": "04_patterns_origami/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "05_components_sandbox",
+      "title": "المكوّنات — صندوق الرمل (جاذبية وتراص لكتل Studio)",
+      "files": {
+        "html": "05_components_sandbox/index.html",
+        "story": [
+          "05_components_sandbox/story/01-arrival.png",
+          "05_components_sandbox/story/02-dropped.png",
+          "05_components_sandbox/story/03-dragged.png",
+          "05_components_sandbox/story/04-shake.png"
+        ],
+        "mobile": [
+          "05_components_sandbox/mobile/390x844-01-box.png",
+          "05_components_sandbox/mobile/390x844-02-dropped.png",
+          "05_components_sandbox/mobile/390x844-03-stack.png"
+        ],
+        "states": [
+          "05_components_sandbox/states/error-1440x900.png",
+          "05_components_sandbox/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "05_components_sandbox/data/components.json"
+        ],
+        "assets": [],
+        "shadowTest": "05_components_sandbox/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "06_starter_sites_popup",
+      "title": "المواقع الأولية — كتاب المجسمات (البوب-أب يقوم من الورق)",
+      "files": {
+        "html": "06_starter_sites_popup/index.html",
+        "story": [
+          "06_starter_sites_popup/story/01-arrival.png",
+          "06_starter_sites_popup/story/02-store-turn.png",
+          "06_starter_sites_popup/story/03-no-goal.png",
+          "06_starter_sites_popup/story/04-back-turn.png"
+        ],
+        "mobile": [
+          "06_starter_sites_popup/mobile/390x844-01-book.png",
+          "06_starter_sites_popup/mobile/390x844-02-academy.png",
+          "06_starter_sites_popup/mobile/390x844-03-next.png"
+        ],
+        "states": [
+          "06_starter_sites_popup/states/error-1440x900.png",
+          "06_starter_sites_popup/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "06_starter_sites_popup/data/starter-sites.json"
+        ],
+        "assets": [],
+        "shadowTest": "06_starter_sites_popup/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "07_bundles_suitcase",
+      "title": "الباقات — حقيبة الباقات (السحّاب يقفل الحقيبة لما اللستة تكتمل)",
+      "files": {
+        "html": "07_bundles_suitcase/index.html",
+        "story": [
+          "07_bundles_suitcase/story/01-arrival.png",
+          "07_bundles_suitcase/story/02-packing.png",
+          "07_bundles_suitcase/story/03-shut.png",
+          "07_bundles_suitcase/story/04-incomplete.png"
+        ],
+        "mobile": [
+          "07_bundles_suitcase/mobile/390x844-01-table.png",
+          "07_bundles_suitcase/mobile/390x844-02-store-case.png",
+          "07_bundles_suitcase/mobile/390x844-03-modernise.png"
+        ],
+        "states": [
+          "07_bundles_suitcase/states/error-1440x900.png",
+          "07_bundles_suitcase/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "07_bundles_suitcase/data/bundles.json"
+        ],
+        "assets": [],
+        "shadowTest": "07_bundles_suitcase/shadow-test.png"
       },
       "data": null,
       "notes": []

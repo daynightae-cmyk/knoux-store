@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:20:42.797Z",
+  "generatedAt": "2026-12-31T20:01:18.814Z",
   "pages": {
     "themes": {
       "frames": [
@@ -213,6 +213,273 @@
       "desktopErrors": [],
       "mobileAudit": {
         "title": "منحوتة الظلال — الإبداع · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    }
+  },
+  "wave2": {
+    "patterns": {
+      "frames": [
+        "04_patterns_origami/story/01-arrival.png",
+        "04_patterns_origami/story/02-unfold.png",
+        "04_patterns_origami/story/03-second-pattern.png",
+        "04_patterns_origami/story/04-folded-again.png"
+      ],
+      "mobile": [
+        "04_patterns_origami/mobile/390x844-01-notebook.png",
+        "04_patterns_origami/mobile/390x844-02-unfolded.png",
+        "04_patterns_origami/mobile/390x844-03-selected.png"
+      ],
+      "states": {
+        "error": "04_patterns_origami/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "04_patterns_origami/states/empty-1440x900.png",
+        "emptyErrors": [],
+        "reducedMotion": "04_patterns_origami/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "Four season produce calendar with kitchen ideas",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "طيّات الأنماط — الأنماط · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "unfolded": {
+        "title": "Workshop card with date, price, and schedule",
+        "blocks": "24",
+        "tag": "مفروشة — خطوط الكتل من النمط"
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "طيّات الأنماط — الأنماط · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "components": {
+      "frames": [
+        "05_components_sandbox/story/01-arrival.png",
+        "05_components_sandbox/story/02-dropped.png",
+        "05_components_sandbox/story/03-dragged.png",
+        "05_components_sandbox/story/04-shake.png"
+      ],
+      "mobile": [
+        "05_components_sandbox/mobile/390x844-01-box.png",
+        "05_components_sandbox/mobile/390x844-02-dropped.png",
+        "05_components_sandbox/mobile/390x844-03-stack.png"
+      ],
+      "states": {
+        "error": "05_components_sandbox/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "05_components_sandbox/states/reduced-motion-1440x900.png",
+        "reducedMotionCount": "4",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "صندوق الرمل — المكوّنات · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "boxState": {
+        "count": "5",
+        "readout": "الصندوق اهتزّ — الكتل بتتبعثر وترجع تتراص."
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "صندوق الرمل — المكوّنات · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "starter": {
+      "frames": [
+        "06_starter_sites_popup/story/01-arrival.png",
+        "06_starter_sites_popup/story/02-store-turn.png",
+        "06_starter_sites_popup/story/03-no-goal.png",
+        "06_starter_sites_popup/story/04-back-turn.png"
+      ],
+      "mobile": [
+        "06_starter_sites_popup/mobile/390x844-01-book.png",
+        "06_starter_sites_popup/mobile/390x844-02-academy.png",
+        "06_starter_sites_popup/mobile/390x844-03-next.png"
+      ],
+      "states": {
+        "error": "06_starter_sites_popup/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "06_starter_sites_popup/states/reduced-motion-1440x900.png",
+        "reducedMotionLabel": "Store",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "كتاب المجسمات — المواقع الأولية · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "storeState": {
+        "label": "Store",
+        "goals": 1
+      },
+      "noGoalState": {
+        "label": "Delivery",
+        "none": false
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "كتاب المجسمات — المواقع الأولية · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "bundles": {
+      "frames": [
+        "07_bundles_suitcase/story/01-arrival.png",
+        "07_bundles_suitcase/story/02-packing.png",
+        "07_bundles_suitcase/story/03-shut.png",
+        "07_bundles_suitcase/story/04-incomplete.png"
+      ],
+      "mobile": [
+        "07_bundles_suitcase/mobile/390x844-01-table.png",
+        "07_bundles_suitcase/mobile/390x844-02-store-case.png",
+        "07_bundles_suitcase/mobile/390x844-03-modernise.png"
+      ],
+      "states": {
+        "error": "07_bundles_suitcase/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "07_bundles_suitcase/states/reduced-motion-1440x900.png",
+        "reducedMotionCount": "1",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "حقيبة الباقات — الباقات · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "shutState": {
+        "packed": true,
+        "readout": "الحقيبة اتقفلت — باقة Corporate جاهزة تتسلم. CTA تحت يوصل للنموذج."
+      },
+      "blockedState": {
+        "packed": false,
+        "readout": "الحقيبة ناقصة — أكمل اللستة الأول."
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "حقيبة الباقات — الباقات · KNOuX",
         "viewport": [
           390,
           844

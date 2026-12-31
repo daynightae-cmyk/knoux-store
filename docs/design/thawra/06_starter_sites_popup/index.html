@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="starter-sites-popup">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتاب المجسمات — المواقع الأولية · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--bg-1:#0d0a1b;--bg-2:#100c23;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--text-4:#877d9f;--line:rgba(206,179,250,.18);--paper:#f4ead4;--ink:#2a2012;--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.desk{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(64% 58% at 50% 30%, rgba(229,166,59,.20), transparent 64%),
+  radial-gradient(50% 50% at 90% 96%, rgba(138,92,243,.16), transparent 70%),
+  linear-gradient(180deg,#0d0a18 0%,#171024 48%,#0b0814 100%)}
+.desk::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(rgba(206,179,250,.13) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 42%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 42%,#000 22%,transparent 100%)}
+.desk-bg{position:absolute;left:50%;bottom:0;width:1100px;height:280px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(60% 90% at 50% 100%, rgba(229,166,59,.18), transparent 70%)}
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(6,4,12,.94),rgba(6,4,12,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#fbf7ff;text-shadow:0 2px 24px rgba(229,166,59,.28)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:640px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:470px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(10,7,22,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+/* stage */
+.stage{position:absolute;inset:104px 0 64px 0;z-index:5;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;padding:6px 34px 0}
+.book-col{min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.book-wrap{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1500px}
+.book{position:relative;width:min(100%,640px);height:min(100%,430px);transform-style:preserve-3d;transform:rotateX(16deg) rotateZ(-.6deg)}
+.book-shadow{position:absolute;inset-inline:-6%;bottom:-7%;height:22%;background:rgba(0,0,0,.55);filter:blur(28px);transform:rotateX(70deg);border-radius:50%}
+.page{position:absolute;top:0;bottom:0;width:50%;background:
+  linear-gradient(90deg,rgba(120,90,40,.22),transparent 8%,transparent 92%,rgba(120,90,40,.22)),
+  linear-gradient(180deg,#f8f0dd,#efe2c4 62%,#e2d1ac);border:1px solid rgba(110,82,36,.35);overflow:hidden}
+.page.right{right:0;border-radius:8px 4px 4px 8px;box-shadow:inset -16px 0 26px rgba(90,64,24,.25)}
+.page.left{left:0;border-radius:4px 8px 8px 4px;box-shadow:inset 16px 0 26px rgba(90,64,24,.22)}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,rgba(110,80,36,.06) 0 1px,transparent 1px 5px)}
+.spine{position:absolute;top:0;bottom:0;left:50%;width:14px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(70,48,16,.35),rgba(255,244,214,.3),rgba(70,48,16,.35));z-index:3;pointer-events:none}
+
+/* pop-up: rises from flat to standing on the right page */
+.popup{position:absolute;right:0;top:0;width:50%;height:100%;z-index:4;transform-style:preserve-3d;pointer-events:none}
+.pop-inner{position:absolute;left:9%;right:9%;bottom:10%;top:12%;transform-origin:50% 100%;transform:rotateX(84deg);transition:transform .85s cubic-bezier(.2,.86,.24,1.08);transform-style:preserve-3d;
+  border-radius:6px;background:linear-gradient(180deg,#5a3fa6 0%,#3b2a78 46%,#2a1d5a 100%);border:1px solid rgba(206,179,250,.5);
+  box-shadow:0 22px 34px rgba(40,24,8,.45), inset 0 2px 0 rgba(255,255,255,.22)}
+.pop.in .pop-inner{transform:rotateX(0deg)}
+.pop-inner::before{content:"";position:absolute;inset-inline:0;top:0;height:24%;background:linear-gradient(180deg,rgba(255,214,140,.32),transparent);border-radius:6px 6px 0 0}
+.pop-vert{position:absolute;inset-inline:8%;top:10%;display:flex;flex-direction:column;gap:2px;z-index:3}
+.pop-vert b{font-size:16px;font-weight:800;color:#fdf6e8;direction:ltr;unicode-bidi:isolate;line-height:1.2}
+.pop-vert span{font-size:12px;color:#e8d6b0}
+.pop-build{position:absolute;inset-inline:12%;bottom:9%;height:44%;display:flex;align-items:flex-end;justify-content:center;gap:6px;z-index:2}
+.pop-build i{display:block;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#f6ecd6,#d9c49a);border:1px solid rgba(90,64,24,.4);position:relative;box-shadow:inset 0 -14px 20px rgba(90,64,24,.18)}
+.pop-build i::before{content:"";position:absolute;inset:12% 16% 40% 16%;background:repeating-linear-gradient(90deg,rgba(90,64,24,.5) 0 4px,transparent 4px 10px),repeating-linear-gradient(0deg,rgba(90,64,24,.42) 0 4px,transparent 4px 10px);opacity:.55;border-radius:2px}
+.pop-build i:nth-child(1){width:22%;height:62%}
+.pop-build i:nth-child(2){width:26%;height:92%}
+.pop-build i:nth-child(3){width:18%;height:48%}
+.pop-zero{position:absolute;inset-inline-end:8%;top:8%;z-index:5;display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:rgba(12,8,20,.82);border:1px solid rgba(229,166,59,.5);font-size:12px;color:#f6e4ba}
+.pop-zero b{font-size:15px;color:#ffe2a6}
+.page-title{position:absolute;inset-inline:9%;top:7%;z-index:2;color:rgba(56,38,16,.55);font-size:12px;letter-spacing:.18em;direction:ltr;unicode-bidi:isolate}
+.left-note{position:absolute;inset:14% 12% 12% 12%;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:8px;color:#3c2a10}
+.left-note h3{margin:0;font-size:15px;font-weight:800;color:#2c1f0b}
+.left-note p{margin:0;font-size:12.5px;line-height:1.7;color:#4c381a}
+.left-note .wm{margin-top:4px;font-size:12px;letter-spacing:.24em;color:rgba(60,40,16,.5);direction:ltr;unicode-bidi:isolate}
+
+/* page turn leaf */
+.leaf{position:absolute;top:0;bottom:0;right:0;width:50%;z-index:6;pointer-events:none;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;
+  background:linear-gradient(90deg,#f7eed9,#ecdfc1 60%,#dcc9a3);border:1px solid rgba(110,82,36,.32);border-radius:4px 8px 8px 4px;opacity:0}
+.leaf.flip{animation:flip .6s cubic-bezier(.4,.1,.2,1) both}
+@keyframes flip{0%{opacity:1;transform:rotateY(0deg)}45%{opacity:1;transform:rotateY(-88deg)}96%{opacity:0;transform:rotateY(-178deg)}100%{opacity:0;transform:rotateY(-178deg)}}
+
+/* tabs */
+.tabs{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(229,166,59,.35) transparent}
+.tab{flex:0 0 auto;min-height:40px;padding:7px 13px;border-radius:999px;border:1px solid rgba(229,166,59,.25);background:rgba(16,11,26,.78);color:#e9d9b4;font-size:12.5px;font-weight:600;cursor:pointer;direction:ltr;unicode-bidi:isolate;transition:border-color .2s,background .2s,transform .2s}
+.tab:hover{border-color:rgba(229,166,59,.6);transform:translateY(-1px)}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.8);box-shadow:0 8px 20px rgba(229,166,59,.28)}
+
+/* info column */
+.info{min-width:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(229,166,59,.35) transparent}
+.vert-head{padding:12px 14px;border-radius:13px;background:linear-gradient(180deg,rgba(22,16,42,.94),rgba(10,8,22,.95));border:1px solid rgba(229,166,59,.28)}
+.vert-head .code{margin:0 0 3px;font-size:12.5px;color:var(--gold);display:flex;gap:8px;align-items:center}
+.vert-head h2{margin:0;font-size:24px;line-height:1.15;font-weight:800;color:#fbf5ff;direction:ltr;unicode-bidi:isolate;text-align:start}
+.vert-head p{margin:5px 0 0;font-size:12.5px;color:var(--text-3);line-height:1.6}
+.goal{padding:11px 13px;border-radius:12px;background:linear-gradient(180deg,rgba(19,13,37,.92),rgba(9,7,20,.94));border:1px solid var(--line)}
+.goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.goal-code{font-size:12px;color:var(--gold);letter-spacing:.12em;direction:ltr;unicode-bidi:isolate}
+.goal-label{font-size:14px;font-weight:800;color:#f7f0ff;direction:ltr;unicode-bidi:isolate}
+.goal p{margin:5px 0 0;font-size:12.5px;line-height:1.65;color:var(--text-2);direction:ltr;unicode-bidi:isolate;text-align:start}
+.goal-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{padding:3px 9px;border-radius:999px;background:rgba(8,6,17,.65);border:1px solid rgba(206,179,250,.22);font-size:12px;color:#e6d9f7;direction:ltr;unicode-bidi:isolate}
+.goal-cta{display:inline-flex;align-items:center;min-height:36px;margin-top:9px;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;color:#1a1005;background:linear-gradient(180deg,#f0b654,#d8942a);border:1px solid rgba(255,226,160,.7)}
+.goal-cta:hover{filter:brightness(1.06)}
+.no-goal{padding:11px 13px;border-radius:12px;border:1px dashed rgba(206,179,250,.3);font-size:12.5px;color:var(--text-3);line-height:1.6}
+
+/* bottom bar */
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,3,12,.7),rgba(5,3,12,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.bar-nav{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(206,179,250,.3);background:rgba(15,11,28,.78);color:#f4ecff;font-size:13px;font-weight:600;cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(229,166,59,.55)}
+
+/* walker */
+.walker{position:absolute;z-index:30;inset-inline-end:20px;bottom:72px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.2))}
+.bubble{margin:0 0 2px;max-width:204px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+/* closed */
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+/* mobile: single page, book on top, redesigned */
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px}
+  .source-plate{display:none}
+  .stage{inset:136px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .book-col{flex:0 0 auto;gap:6px}
+  .book-wrap{flex:0 0 auto;height:33vh;perspective:1100px}
+  .book{width:100%;height:100%;transform:rotateX(10deg)}
+  .page.left{display:none}
+  .page.right{width:100%;right:0;border-radius:10px}
+  .spine{display:none}
+  .popup{width:100%}
+  .leaf{display:none}
+  .tabs{padding:0 0 2px}
+  .tab{min-height:38px;padding:6px 11px;font-size:12px}
+  .info{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:8px}
+  .vert-head{padding:10px 12px}
+  .vert-head h2{font-size:20px}
+  .goal{padding:9px 11px}
+  .bar{height:56px;padding:0 12px;gap:8px}
+  .bar-hint{display:none}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .btn{min-height:36px;padding:7px 12px;font-size:12.5px}
+  .walker{position:fixed;inset-inline-end:auto;inset-inline-start:8px;top:8px;bottom:auto;z-index:50}
+  .walker img{height:84px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <div class="desk-bg" aria-hidden="true"></div>
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WORDPRESS</span> · المواقع الأولية</p>
+      <h1>كتاب المجسمات</h1>
+      <p class="lede">اقلب الصفحة فيقوم الموقع واقفًا من الورق. عشرة مجالات حقيقية من <span class="lat">starterSiteVerticals</span> — و<b>0 مواقع منشورة من KNOuX</b>، فالصفحة بتوريك الهدف والخدمات الحقيقيين اللي تبدأ بيهم.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span>starterSiteVerticals · <span class="lat">src/data/wordpress.ts</span></span>
+      <span><b>10</b> مجالات</span>
+      <span><b>0</b> موقع منشور من KNOuX</span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="book-col" aria-label="الكتاب">
+      <div class="book-wrap">
+        <div class="book" id="book" aria-hidden="true">
+          <div class="book-shadow"></div>
+          <div class="page right">
+            <span class="page-title">STARTER SITES · <span id="pg-no">01</span> / 10</span>
+          </div>
+          <div class="page left">
+            <div class="left-note">
+              <h3>الكتاب لسه بيتكوّن</h3>
+              <p>مفيش موقع أولي من KNOuX منشور لحد الآن. كل صفحة هنا بتحمل بيانات المجال الحقيقية من الدليل، وأول موقع ينزل بيتحوّل لمجسّم واقف على صفحته.</p>
+              <span class="wm">KNOuX · WORDPRESS</span>
+            </div>
+          </div>
+          <div class="spine"></div>
+          <div class="popup pop" id="popup">
+            <div class="pop-inner" id="pop-inner">
+              <div class="pop-vert"><b id="pop-label">Corporate</b><span>مجال — <span class="lat">starterSiteVerticals</span></span></div>
+              <div class="pop-zero"><b id="pop-zero">0</b> منشور من KNOuX</div>
+              <div class="pop-build"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="leaf" id="leaf"></div>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="مجالات المواقع الأولية" data-rail></div>
+    </section>
+
+    <aside class="info" id="info" aria-live="polite"></aside>
+  </main>
+
+  <div class="walker">
+    <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+    <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+  </div>
+
+  <footer class="bar">
+    <div class="bar-info"><span>المجال</span><b id="bar-now">1</b><span>من</span><b>10</b></div>
+    <p class="bar-hint">اختر مجالًا أو اقلب الصفحة · المجسم بيرتفع من الورق</p>
+    <div class="bar-nav">
+      <button type="button" class="btn" id="prev">→ الصفحة السابقة</button>
+      <button type="button" class="btn" id="next">الصفحة التالية ←</button>
+    </div>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند الكتاب" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">STARTER SITES</span> · كتاب المجسمات</p>
+      <h2 id="closed-title">الكتاب مقفول</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة مجالات المواقع الأولية من المصدر. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
+  "kind": "starter-sites",
+  "source": "src/data/wordpress.ts (starterSiteVerticals, wordPressGoals)",
+  "fetchedAt": "2026-12-31T18:27:33.847Z",
+  "sourceRef": "origin/main @ ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "firstParty": 0,
+  "verticals": [
+    {
+      "id": "corporate",
+      "label": "Corporate"
+    },
+    {
+      "id": "academy",
+      "label": "Academy"
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery"
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurant"
+    },
+    {
+      "id": "real-estate",
+      "label": "Real Estate"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio"
+    },
+    {
+      "id": "store",
+      "label": "Store"
+    },
+    {
+      "id": "professional-services",
+      "label": "Professional Services"
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    }
+  ],
+  "goals": [
+    {
+      "id": "wp-goal-corporate",
+      "code": "WPG-01",
+      "label": "Corporate",
+      "statement": "A controlled institutional site with governance, roles and review built into the editorial model.",
+      "verticals": [
+        "corporate",
+        "professional-services"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-maintenance",
+        "wp-svc-security"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-store",
+      "code": "WPG-02",
+      "label": "Store",
+      "statement": "A commerce site with a deliberate catalogue model, checkout behaviour and measurement in place.",
+      "verticals": [
+        "store"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-performance",
+        "wp-svc-maintenance"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-academy",
+      "code": "WPG-03",
+      "label": "Academy",
+      "statement": "A learning destination with a content hierarchy, enrolment path and a clear student experience.",
+      "verticals": [
+        "academy",
+        "education"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-maintenance",
+        "wp-svc-performance"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-local",
+      "code": "WPG-04",
+      "label": "Local Business",
+      "statement": "A site for a business that depends on being found and contacted from nearby.",
+      "verticals": [
+        "restaurant",
+        "delivery",
+        "real-estate",
+        "healthcare"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-backup",
+        "wp-svc-maintenance"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-modernise",
+      "code": "WPG-05",
+      "label": "Modernise",
+      "statement": "Replacing or repairing an install that has become slow, fragile or impossible to edit safely.",
+      "verticals": [
+        "corporate",
+        "portfolio",
+        "professional-services"
+      ],
+      "serviceIds": [
+        "wp-svc-performance",
+        "wp-svc-security",
+        "wp-svc-migration",
+        "wp-svc-backup"
+      ],
+      "itemCount": 0
+    }
+  ],
+  "note": "No KNOuX starter site has been released (wordPressItems is empty); the vertical filters and goal rows are the real product schema.",
+  "services": [
+    {
+      "id": "wp-svc-install",
+      "code": "WPS-01",
+      "name": "Install & Configuration"
+    },
+    {
+      "id": "wp-svc-migration",
+      "code": "WPS-02",
+      "name": "Migration"
+    },
+    {
+      "id": "wp-svc-maintenance",
+      "code": "WPS-03",
+      "name": "Maintenance"
+    },
+    {
+      "id": "wp-svc-performance",
+      "code": "WPS-04",
+      "name": "Performance"
+    },
+    {
+      "id": "wp-svc-security",
+      "code": "WPS-05",
+      "name": "Security"
+    },
+    {
+      "id": "wp-svc-backup",
+      "code": "WPS-06",
+      "name": "Backup & Recovery"
+    },
+    {
+      "id": "wp-svc-headless",
+      "code": "WPS-07",
+      "name": "Headless & Decoupled"
+    }
+  ]
+};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['اللي من دليل WordPress.org مكتوب عليه، مش هننسبه لنفسنا'],
+    act: ['القالب ده واجهته بحري', 'دوّر براحتك، الدليل واسع', 'مهندس تنظيم بصحيح', 'عاجبك؟ المصدر الأصلي على زرار', 'قبل ما تركّب أي حاجة، باك أب يا حبيبي'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  const SLUG_RE = /^[a-z0-9-]{0,40}$/;
+  const AR = { corporate: 'شركات', academy: 'أكاديمية', delivery: 'توصيل', restaurant: 'مطاعم', 'real-estate': 'عقارات', portfolio: 'بورتفوليو', store: 'متجر', 'professional-services': 'خدمات مهنية', healthcare: 'رعاية صحية', education: 'تعليم' };
+
+  let verticals = [];
+  let goals = [];
+  let services = [];
+  let current = 0;
+  let bubbleCount = 0;
+  let busy = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function showClosed() {
+    $('closed').hidden = false; $('stage').style.visibility = 'hidden'; $('bar').style.visibility = 'hidden';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed-retry').onclick = () => { const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload(); };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  const serviceName = (id) => { const s = services.find((x) => x.id === id); return s ? s.name : id; };
+  function goalsFor(verticalId) { return goals.filter((g) => Array.isArray(g.verticals) && g.verticals.includes(verticalId)); }
+  function contactHref(goal) {
+    const names = (goal.serviceIds || []).map(serviceName);
+    const params = new URLSearchParams({ requestType: 'wordpress', items: [goal.label, ...names].join(', ') });
+    return '/contact?' + params.toString();
+  }
+
+  function renderInfo(vertical) {
+    const info = $('info'); info.textContent = '';
+    const matches = goalsFor(vertical.id);
+    const head = document.createElement('div'); head.className = 'vert-head';
+    const code = document.createElement('p'); code.className = 'code';
+    const c1 = document.createElement('span'); c1.className = 'lat'; c1.textContent = 'STARTER SITE';
+    const c2 = document.createElement('span'); c2.textContent = '·'; c2.style.opacity = '.5';
+    const c3 = document.createElement('span'); c3.textContent = 'WP-04';
+    code.append(c1, c2, c3);
+    const h2 = document.createElement('h2'); h2.dir = 'ltr'; h2.textContent = vertical.label;
+    const p = document.createElement('p');
+    p.textContent = 'المجال: ' + (AR[vertical.id] || vertical.id) + ' · في الدليل الرسمي لسه 0 مواقع أولية من KNOuX في هذا المجال. البطاقات تحت هي الأهداف والخدمات الحقيقية اللي تبدأ بيها.';
+    head.append(code, h2, p);
+    info.appendChild(head);
+
+    if (!matches.length) {
+      const none = document.createElement('p'); none.className = 'no-goal';
+      none.textContent = 'مفيش هدف WordPress مسجّل للمجال ده في wordPressGoals لحد الآن.';
+      info.appendChild(none);
+      return;
+    }
+    matches.forEach((goal) => {
+      const card = document.createElement('div'); card.className = 'goal';
+      const top = document.createElement('div'); top.className = 'goal-top';
+      const codeEl = document.createElement('span'); codeEl.className = 'goal-code'; codeEl.textContent = goal.code;
+      const labelEl = document.createElement('span'); labelEl.className = 'goal-label'; labelEl.textContent = goal.label;
+      top.append(codeEl, labelEl);
+      const st = document.createElement('p'); st.textContent = goal.statement;
+      const chips = document.createElement('div'); chips.className = 'goal-chips';
+      (goal.serviceIds || []).forEach((sid) => { const ch = document.createElement('span'); ch.className = 'chip'; ch.textContent = serviceName(sid); chips.appendChild(ch); });
+      const cta = document.createElement('a'); cta.className = 'goal-cta'; cta.href = contactHref(goal); cta.textContent = 'اطلب موقعًا أوليًا لهذا الهدف ←';
+      card.append(top, st, chips, cta);
+      info.appendChild(card);
+    });
+  }
+
+  function applyVertical(index, { turn = false } = {}) {
+    if (!verticals.length) return;
+    current = (index + verticals.length) % verticals.length;
+    const v = verticals[current];
+    window.clearTimeout(busy);
+
+    const commit = () => {
+      $('pop-label').textContent = v.label;
+      $('pop-zero').textContent = String(DATA.firstParty ?? 0);
+      $('pg-no').textContent = String(current + 1).padStart(2, '0');
+      $('bar-now').textContent = String(current + 1);
+      renderInfo(v);
+      const tabs = $('tabs').children;
+      for (let i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-selected', i === current ? 'true' : 'false');
+      $('popup').classList.remove('in');
+      void $('popup').offsetWidth;
+      $('popup').classList.add('in');
+      if (bubbleCount < 4) say('act');
+    };
+
+    if (REDUCE || !turn) {
+      $('popup').classList.remove('in');
+      commit();
+      return;
+    }
+    // page turn: leaf flips, pop-up folds down then rises on the new spread
+    $('popup').classList.remove('in');
+    const leaf = $('leaf');
+    leaf.classList.remove('flip');
+    void leaf.offsetWidth;
+    leaf.classList.add('flip');
+    busy = window.setTimeout(() => { commit(); leaf.classList.remove('flip'); }, 300);
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.verticals) || !DATA.verticals.length) { showClosed(); return; }
+    verticals = DATA.verticals.slice(0, 10);
+    goals = Array.isArray(DATA.goals) ? DATA.goals : [];
+    services = Array.isArray(DATA.services) ? DATA.services : [];
+    $('src-at').textContent = fmtStamp.format(new Date(DATA.fetchedAt || DATA.copiedAt || Date.now())) + ' UTC';
+
+    const tabs = $('tabs'); tabs.textContent = '';
+    verticals.forEach((v, i) => {
+      const tab = document.createElement('button');
+      tab.type = 'button'; tab.className = 'tab'; tab.role = 'tab'; tab.id = 'tab-' + i; tab.setAttribute('aria-selected', 'false');
+      tab.setAttribute('aria-label', 'المجال ' + (i + 1) + ' من ' + verticals.length + ': ' + v.label);
+      tab.textContent = v.label;
+      tab.addEventListener('click', () => applyVertical(i, { turn: i !== current }));
+      tabs.appendChild(tab);
+    });
+    $('prev').addEventListener('click', () => applyVertical(current - 1, { turn: true }));
+    $('next').addEventListener('click', () => applyVertical(current + 1, { turn: true }));
+    tabs.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const next = current + (event.key === 'ArrowLeft' ? 1 : -1);
+      applyVertical(next, { turn: true });
+      const target = $('tabs').children[(next + verticals.length) % verticals.length];
+      if (target) target.focus();
+    });
+    applyVertical(0, { turn: false });
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed();
+  else render();
+})();
+</script>
+</body>
+</html>

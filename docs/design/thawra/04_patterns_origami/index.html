@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="patterns-origami">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طيّات الأنماط — الأنماط · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--bg-1:#0d0a1b;--bg-2:#100c23;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--text-4:#877d9f;--line:rgba(206,179,250,.18);--paper:#f3e9d2;--ink:#1d1608;--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* warm paper desk */
+.desk{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(70% 60% at 72% 38%, rgba(243,233,210,.18), transparent 62%),
+  radial-gradient(50% 50% at 12% 90%, rgba(229,166,59,.14), transparent 70%),
+  linear-gradient(180deg,#120c08 0%,#1a120b 44%,#0d0906 100%)}
+.desk::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:
+  repeating-linear-gradient(0deg,rgba(243,233,210,.05) 0 1px,transparent 1px 4px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 1px,transparent 1px 40px)}
+.lamp-glow{position:absolute;inset-inline-start:8%;top:-160px;width:620px;height:620px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,222,160,.28),rgba(229,166,59,.10) 45%,transparent 70%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,6,5,.94),rgba(9,6,5,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:#e8cf9f;display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#fdf7e8;text-shadow:0 2px 24px rgba(229,166,59,.25)}
+.lede{margin:5px 0 0;font-size:13px;color:#d9cbb0;max-width:620px}
+.lede b{color:#f5dfae;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:450px;padding:9px 13px;font-size:12px;line-height:1.5;color:#d9cbb0;
+  background:rgba(16,11,7,.78);border:1px solid rgba(229,166,59,.28);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f7e3b4;font-weight:600}
+
+/* stage */
+.stage{position:absolute;inset:100px 0 84px 0;z-index:5;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:30px;padding:8px 36px 0}
+.sheet-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
+.sheet{position:relative;width:min(100%,560px);aspect-ratio:4/3.25;perspective:1400px}
+.sheet .shadow{position:absolute;inset:6% 4% 2% 6%;background:rgba(0,0,0,.5);filter:blur(26px);transform:rotate(-2deg) translateY(16px);border-radius:12px}
+.paper{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(8deg) rotateZ(-1.4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.paper.unfolded{transform:rotateX(2deg) rotateZ(0deg)}
+.fold{position:absolute;top:0;bottom:0;width:33.334%;background:
+  linear-gradient(135deg,rgba(255,255,255,.5),transparent 42%),
+  linear-gradient(180deg,#f7eed9,#efe2c4 60%,#e4d3ae);
+  border:1px solid rgba(120,90,40,.28);box-shadow:inset 0 0 26px rgba(180,150,90,.22);
+  transform-origin:left center;transition:transform .85s cubic-bezier(.3,.9,.2,1),box-shadow .5s;overflow:hidden}
+.fold.right{transform-origin:right center}
+.fold.left{left:0}
+.fold.mid{left:33.333%}
+.fold.right{left:66.667%}
+.paper.folded .fold.left{transform:rotateY(-64deg);box-shadow:inset -30px 0 40px rgba(80,55,20,.22)}
+.paper.folded .fold.right{transform:rotateY(64deg);box-shadow:inset 30px 0 40px rgba(80,55,20,.22)}
+.paper.folded .fold.mid{transform:translateZ(18px)}
+.fold .crease{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,rgba(140,105,50,.55) 20%,rgba(140,105,50,.55) 80%,transparent)}
+.fold.left .crease{right:0}
+.fold.mid .crease{left:0}
+.fold.mid .crease.r{left:auto;right:0}
+
+/* wireframe blocks on the paper */
+.wire{position:absolute;inset:9% 8%;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .5s}
+.paper.unfolded .wire{opacity:1}
+.wire .blk{border:1.5px dashed rgba(90,62,24,.55);border-radius:6px;background:rgba(255,252,240,.4);position:relative;display:flex;align-items:center;justify-content:center;color:#6a4c1e;font-size:12px;font-weight:600;letter-spacing:.02em;min-height:18px}
+.wire .blk::before{content:attr(data-label);opacity:0;transition:opacity .4s .25s}
+.paper.unfolded .wire .blk::before{opacity:.85}
+.wire .b-hero{flex:1.2;background:rgba(229,166,59,.22)}
+.wire .b-row{display:flex;gap:8px;flex:1;border:0;background:none}
+.wire .b-row .blk{flex:1}
+.wire .b-cta{flex:.7;background:rgba(138,92,243,.14);border-color:rgba(96,66,160,.5);color:#55358f}
+
+/* crease caption + fold controls on the sheet */
+.sheet-tag{position:absolute;inset-inline-start:2%;bottom:-4%;padding:6px 12px;border-radius:8px;font-size:12.5px;color:#f6e4ba;background:rgba(14,9,6,.82);border:1px solid rgba(229,166,59,.35);z-index:4}
+.sheet-foldbtn{position:absolute;inset-inline-end:2%;top:-2%;z-index:6;min-height:44px;padding:9px 17px;border-radius:999px;border:1px solid rgba(255,226,160,.7);cursor:pointer;font-size:13.5px;font-weight:700;
+  background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;box-shadow:0 12px 28px rgba(229,166,59,.32), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.sheet-foldbtn:hover{transform:translateY(-1px)}
+.sheet-foldbtn:active{transform:translateY(0) scale(.98)}
+
+/* side: pattern list */
+.side{min-width:0;display:flex;flex-direction:column;gap:10px;min-height:0}
+.side-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.side-head h2{margin:0;font-size:17px;font-weight:800;color:#fbf3e2}
+.side-head span{font-size:12.5px;color:#c9b791}
+.list{flex:1 1 auto;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-inline-end:4px;scrollbar-width:thin;scrollbar-color:rgba(229,166,59,.35) transparent;align-content:start}
+.row{display:flex;flex-direction:column;gap:4px;text-align:start;padding:8px 11px;min-height:58px;cursor:pointer;
+  border-radius:12px;border:1px solid rgba(229,166,59,.2);background:linear-gradient(180deg,rgba(30,21,12,.9),rgba(17,12,8,.94));box-shadow:0 8px 18px rgba(0,0,0,.35);
+  transition:border-color .2s,transform .2s,background .2s}
+.row:hover{border-color:rgba(229,166,59,.6);transform:translateY(-1px)}
+.row[aria-pressed="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(64,43,19,.94),rgba(24,16,9,.96));box-shadow:0 0 0 1px rgba(229,166,59,.3) inset,0 10px 26px rgba(0,0,0,.45)}
+.row-title{font-size:12.5px;font-weight:700;color:#fbf1dc;line-height:1.35;direction:ltr;unicode-bidi:isolate;text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-meta{display:flex;flex-wrap:wrap;gap:5px 8px;font-size:12px;color:#c8b58d}
+.row-meta b{color:#f1d391;font-weight:700}
+.row-cats{font-size:12px;color:#a99266}
+
+/* plaque */
+.plaque{position:absolute;inset-inline:36px;bottom:0;height:84px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 22px;background:linear-gradient(180deg,rgba(12,8,5,.7),rgba(10,7,4,.97));border-top:1px solid rgba(229,166,59,.28);backdrop-filter:blur(8px)}
+.plaque-main{min-width:0}
+.plaque-code{margin:0 0 2px;font-size:12.5px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.plaque-code .sep{opacity:.5}
+.plaque h2{margin:0;font-size:20px;line-height:1.2;font-weight:800;color:#fdf5e6;direction:ltr;unicode-bidi:isolate;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plaque-meta{margin:2px 0 0;font-size:12.5px;color:#c9b791;display:flex;flex-wrap:wrap;gap:4px 12px}
+.plaque-meta b{color:#f2d898;font-weight:700}
+.plaque-side{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(206,179,250,.3);
+  background:rgba(20,14,10,.75);color:#f6ead0;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{background:transparent;font-weight:500}
+.plaque-hint{font-size:12px;color:#a99266;max-width:200px;text-align:end;line-height:1.45;margin:0}
+
+/* walker */
+.walker{position:absolute;z-index:8;left:-18px;bottom:-10px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.2))}
+.bubble{margin:0 0 2px;max-width:208px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+/* closed / error */
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;text-align:start;
+  background:radial-gradient(80% 60% at 50% 30%, rgba(229,166,59,.10), transparent 70%),rgba(8,5,3,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:#e8cf9f}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2;color:#fdf6e8}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:#d9cbb0}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+/* mobile */
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px}
+  .source-plate{display:none}
+  .stage{inset:126px 0 142px 0;display:flex;flex-direction:column;gap:12px;padding:0 12px}
+  .sheet-wrap{flex:0 0 auto;height:35vh}
+  .sheet{width:100%;aspect-ratio:auto;height:100%}
+  .sheet-foldbtn{top:-6%;inset-inline-end:0;min-height:40px;padding:8px 15px;font-size:13px}
+  .sheet-tag{bottom:-3%;inset-inline-start:0;font-size:12px;padding:5px 10px}
+  .side{flex:1 1 auto;min-height:0}
+  .list{grid-template-columns:1fr;gap:7px}
+  .row{min-height:56px;padding:8px 11px}
+  .row-title{font-size:12.5px;text-align:start}
+  .plaque{inset-inline:0;height:134px;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:8px 14px 10px}
+  .plaque-code{font-size:12px}
+  .plaque h2{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+  .plaque-meta{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .plaque-side{justify-content:flex-start}
+  .plaque-hint{display:none}
+  .btn{min-height:36px;padding:7px 14px;font-size:12.5px}
+  .walker{position:fixed;inset-inline-end:8px;left:auto;top:8px;bottom:auto;z-index:50}
+  .walker img{height:84px}
+  .bubble{display:none}
+  .closed{flex-direction:column-reverse;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+  .list{padding-bottom:6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <div class="lamp-glow" aria-hidden="true"></div>
+
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WORDPRESS</span> · الأنماط</p>
+      <h1>طيّات الأنماط</h1>
+      <p class="lede">ورقة أوريجامي واحدة. اختر نمطًا من دفتر الأنماط فينطوي أمامك إلى تخطيطه، و<b>«افردها»</b> تكشف خطوط الكتل.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span>WordPress.org Patterns API</span>
+      <span><b id="src-count">12</b> من <b id="src-total">—</b></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+      <span><b>0</b> أنماط من إنتاج KNOuX</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="sheet-wrap" aria-label="ورقة النمط">
+      <div class="sheet" id="sheet">
+        <div class="shadow" aria-hidden="true"></div>
+        <div class="paper folded" id="paper" aria-hidden="true">
+          <div class="fold left" id="fold-left">
+            <div class="crease"></div>
+            <div class="wire" style="inset:9% 12% 9% 7%">
+              <div class="blk b-hero" id="wk-0" data-label="Hero"></div>
+              <div class="blk" id="wk-1" data-label="Text"></div>
+              <div class="blk" id="wk-2" data-label="Button"></div>
+            </div>
+          </div>
+          <div class="fold mid" id="fold-mid">
+            <div class="crease"></div><div class="crease r"></div>
+            <div class="wire" style="inset:9% 7% 9% 7%">
+              <div class="blk b-hero" id="wk-3" data-label="Heading"></div>
+              <div class="blk" id="wk-4" data-label="Paragraph"></div>
+              <div class="blk" id="wk-5" data-label="Group"></div>
+            </div>
+          </div>
+          <div class="fold right" id="fold-right">
+            <div class="crease"></div>
+            <div class="wire" style="inset:9% 7% 9% 12%">
+              <div class="blk" id="wk-6" data-label="Columns"></div>
+              <div class="b-row"><div class="blk" id="wk-7" data-label="Column"></div><div class="blk" id="wk-8" data-label="Column"></div></div>
+              <div class="blk b-cta" id="wk-9" data-label="Call to action"></div>
+            </div>
+          </div>
+        </div>
+        <span class="sheet-tag" id="sheet-tag">مطويّة</span>
+        <button type="button" class="sheet-foldbtn" id="unfold" aria-pressed="false">افردها</button>
+        <div class="walker">
+          <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+          <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+        </div>
+      </div>
+    </section>
+
+    <section class="side" aria-label="دفتر الأنماط">
+      <div class="side-head"><h2>دفتر الأنماط</h2><span id="side-count">12 نمطًا</span></div>
+      <div class="list" id="list" role="group" aria-label="اختر نمطًا"></div>
+    </section>
+  </main>
+
+  <footer class="plaque">
+    <div class="plaque-main">
+      <p class="plaque-code"><span class="lat">PATTERN</span><span class="sep">·</span><span id="pl-rank">1 من 12</span><span class="sep">·</span><span id="pl-locale">en_US</span></p>
+      <h2 id="pl-title">—</h2>
+      <p class="plaque-meta"><span><b id="pl-blocks">—</b> كتلة</span><span><b id="pl-types">—</b> نوع كتلة</span><span id="pl-cats">—</span></p>
+    </div>
+    <div class="plaque-side">
+      <p class="plaque-hint">اختيار نمط يطوي الورقة لتخطيطه. «افردها» يفتح الطيّة ويكشف خطوط الكتل.</p>
+      <a class="btn" id="pl-src" href="https://wordpress.org/patterns/" target="_blank" rel="noopener noreferrer">دليل الأنماط ↗</a>
+    </div>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند المكتب" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">PATTERNS</span> · طيّات الأنماط</p>
+      <h2 id="closed-title">الورقة مقطوعة</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة دليل الأنماط من WordPress.org. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
+  "kind": "patterns",
+  "source": "api.wordpress.org/patterns/1.0",
+  "endpoint": "https://api.wordpress.org/patterns/1.0/?per_page=12&page=1&locale=en_US",
+  "fetchedAt": "2026-12-31T18:27:33.847Z",
+  "perPage": 12,
+  "total": 2639,
+  "pages": 220,
+  "locale": "en_US",
+  "firstParty": 0,
+  "items": [
+    {
+      "rank": 1,
+      "id": 1694823,
+      "title": "Bento grid of climbing gym facts with a day pass tile",
+      "categories": [
+        "about"
+      ],
+      "locale": "en_US",
+      "blockCount": 30,
+      "blockTypes": [
+        "group",
+        "paragraph",
+        "heading",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/bento-grid-of-climbing-gym-facts-with-a-day-pass-tile/"
+    },
+    {
+      "rank": 2,
+      "id": 1695879,
+      "title": "Four season produce calendar with kitchen ideas",
+      "categories": [
+        "call-to-action",
+        "text"
+      ],
+      "locale": "en_US",
+      "blockCount": 47,
+      "blockTypes": [
+        "group",
+        "heading",
+        "paragraph",
+        "list",
+        "list-item",
+        "separator",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/four-season-produce-calendar-with-kitchen-ideas/"
+    },
+    {
+      "rank": 3,
+      "id": 1726568,
+      "title": "Building floor directory with color-coded levels",
+      "categories": [
+        "about",
+        "services"
+      ],
+      "locale": "en_US",
+      "blockCount": 33,
+      "blockTypes": [
+        "group",
+        "paragraph",
+        "heading",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/building-floor-directory-with-color-coded-levels/"
+    },
+    {
+      "rank": 4,
+      "id": 1726921,
+      "title": "Workshop card with date, price, and schedule",
+      "categories": [
+        "call-to-action"
+      ],
+      "locale": "en_US",
+      "blockCount": 24,
+      "blockTypes": [
+        "group",
+        "paragraph",
+        "heading",
+        "separator",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/workshop-card-with-date-price-and-schedule/"
+    },
+    {
+      "rank": 5,
+      "id": 951557,
+      "title": "Journal issue banner with a start button",
+      "categories": [
+        "banner"
+      ],
+      "locale": "en_US",
+      "blockCount": 11,
+      "blockTypes": [
+        "group",
+        "paragraph",
+        "heading",
+        "buttons",
+        "button",
+        "separator"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/journal-issue-banner-with-a-start-button/"
+    },
+    {
+      "rank": 6,
+      "id": 1739367,
+      "title": "Testimonial and Call to Action",
+      "categories": [
+        "testimonials"
+      ],
+      "locale": "en_US",
+      "blockCount": 13,
+      "blockTypes": [
+        "group",
+        "paragraph",
+        "quote",
+        "image",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/testimonial-and-call-to-action/"
+    },
+    {
+      "rank": 7,
+      "id": 1740822,
+      "title": "Author Profile Bio Box",
+      "categories": [
+        "about",
+        "query",
+        "team"
+      ],
+      "locale": "en_US",
+      "blockCount": 17,
+      "blockTypes": [
+        "group",
+        "columns",
+        "column",
+        "paragraph",
+        "heading",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/author-profile-bio-box/"
+    },
+    {
+      "rank": 8,
+      "id": 1740808,
+      "title": "First Order Discount Coupon Call to Action",
+      "categories": [
+        "call-to-action",
+        "query",
+        "services"
+      ],
+      "locale": "en_US",
+      "blockCount": 13,
+      "blockTypes": [
+        "group",
+        "columns",
+        "column",
+        "heading",
+        "paragraph",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/first-order-discount-coupon-call-to-action/"
+    },
+    {
+      "rank": 9,
+      "id": 1740815,
+      "title": "Buy 2 Get 1 Free Bundle Offer Call to Action",
+      "categories": [
+        "call-to-action"
+      ],
+      "locale": "en_US",
+      "blockCount": 21,
+      "blockTypes": [
+        "group",
+        "columns",
+        "column",
+        "paragraph",
+        "heading",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/buy-2-get-1-free-bundle-offer-call-to-action/"
+    },
+    {
+      "rank": 10,
+      "id": 1740825,
+      "title": "Customer Testimonials Three Column Cards",
+      "categories": [
+        "testimonials"
+      ],
+      "locale": "en_US",
+      "blockCount": 32,
+      "blockTypes": [
+        "group",
+        "paragraph",
+        "heading",
+        "columns",
+        "column"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/customer-testimonials-three-column-cards/"
+    },
+    {
+      "rank": 11,
+      "id": 1740802,
+      "title": "Contact CTA",
+      "categories": [
+        "call-to-action"
+      ],
+      "locale": "en_US",
+      "blockCount": 3,
+      "blockTypes": [
+        "columns",
+        "column",
+        "html"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/contact-cta/"
+    },
+    {
+      "rank": 12,
+      "id": 1740843,
+      "title": "Three-Column Pricing Table",
+      "categories": [
+        "call-to-action",
+        "services"
+      ],
+      "locale": "en_US",
+      "blockCount": 43,
+      "blockTypes": [
+        "group",
+        "heading",
+        "paragraph",
+        "columns",
+        "column",
+        "separator",
+        "list",
+        "list-item",
+        "buttons",
+        "button"
+      ],
+      "viewportWidth": 1200,
+      "sourceUrl": "https://wordpress.org/patterns/pattern/three-column-pricing-table/"
+    }
+  ]
+};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['مفيش معرض مزيف هنا، دغري'],
+    act: ['اللون ده راكب عليك', 'الهوية الأول وبعدين الزغاريط', 'يا فنان'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const SLUG_RE = /^[a-z0-9-]{0,80}$/;
+  const fmtInt = new Intl.NumberFormat('en-US');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  let items = [];
+  let current = 0;
+  let unfolded = false;
+  let bubbleCount = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function showClosed(empty) {
+    $('closed').hidden = false; $('stage').style.visibility = 'hidden'; $('closed').style.visibility = 'visible';
+    $('closed-title').textContent = empty ? 'دفتر الأنماط فاضي' : 'الورقة مقطوعة';
+    $('closed-msg').textContent = empty ? 'دليل WordPress.org رجّع صفر أنماط في اللقطة دي.' : 'تعذّر قراءة دليل الأنماط من WordPress.org. مفيش بيانات محفوظة نعرضها.';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed-retry').onclick = () => { const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload(); };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+  const safePatternUrl = (value) => {
+    try { const u = new URL(String(value || '')); return u.protocol === 'https:' && u.hostname === 'wordpress.org' && u.pathname.startsWith('/patterns/') ? u.href : 'https://wordpress.org/patterns/'; }
+    catch (error) { return 'https://wordpress.org/patterns/'; }
+  };
+
+  function shortCats(cats) { return (cats || []).slice(0, 2).join(' · '); }
+  function blockTypesLabel(item) { return (item.blockTypes || []).slice(0, 4).map((t) => t.replace(/^core\//, '')).join('، '); }
+
+  function selectPattern(index) {
+    if (!items[index]) return;
+    current = index;
+    const item = items[index];
+    // fold: the sheet folds to the chosen layout; "unfold" reveals the wireframe
+    unfolded = false;
+    $('paper').classList.add('folded'); $('paper').classList.remove('unfolded');
+    $('unfold').setAttribute('aria-pressed', 'false'); $('unfold').textContent = 'افردها';
+    $('sheet-tag').textContent = 'مطويّة — تخطيط: ' + (item.categories[0] || 'pattern');
+    // mark "chosen" on the sheet with a subtle lift and the blocks from the real pattern
+    const labels = ['Hero', 'Text', 'Button', 'Heading', 'Paragraph', 'Group', 'Columns', 'Column', 'Column', 'Call to action'];
+    for (let i = 0; i < 10; i++) {
+      const el = $('wk-' + i);
+      if (el) el.dataset.label = (item.blockTypes && item.blockTypes[i % Math.max(1, item.blockTypes.length)] || labels[i]).replace(/^core\//, '');
+    }
+    $('pl-rank').textContent = (index + 1) + ' من ' + items.length;
+    $('pl-locale').textContent = item.locale || '—';
+    $('pl-title').textContent = item.title;
+    $('pl-blocks').textContent = String(item.blockCount);
+    $('pl-types').textContent = String((item.blockTypes || []).length) + ' (' + blockTypesLabel(item) + ')';
+    $('pl-cats').textContent = (item.categories || []).join(' · ');
+    $('pl-src').href = safePatternUrl(item.sourceUrl);
+    const rows = $('list').children;
+    for (let i = 0; i < rows.length; i++) rows[i].setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    if (!REDUCE && $('sheet').animate) $('sheet').animate([{ transform: 'translateY(4px) scale(.992)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (bubbleCount < 4) say('act');
+  }
+
+  function toggleUnfold() {
+    unfolded = !unfolded;
+    $('paper').classList.toggle('folded', !unfolded);
+    $('paper').classList.toggle('unfolded', unfolded);
+    $('unfold').setAttribute('aria-pressed', unfolded ? 'true' : 'false');
+    $('unfold').textContent = unfolded ? 'اطويها' : 'افردها';
+    $('sheet-tag').textContent = unfolded ? 'مفروشة — خطوط الكتل من النمط' : 'مطويّة — تخطيط: ' + ((items[current] && items[current].categories[0]) || 'pattern');
+    if (unfolded && bubbleCount < 4) say('act');
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.items)) { showClosed(false); return; }
+    items = DATA.items.slice(0, 12).slice().sort((a, b) => (a.rank || 0) - (b.rank || 0));
+    if (!items.length) { showClosed(true); return; }
+    $('src-count').textContent = String(items.length);
+    $('src-total').textContent = fmtInt.format(DATA.total || items.length);
+    $('src-at').textContent = fmtStamp.format(new Date(DATA.fetchedAt)) + ' UTC';
+    $('side-count').textContent = items.length + ' نمطًا';
+    const list = $('list');
+    items.forEach((item, index) => {
+      const row = document.createElement('button');
+      row.type = 'button'; row.className = 'row'; row.setAttribute('aria-pressed', 'false');
+      row.setAttribute('aria-label', 'نمط ' + item.title + ' — ' + item.blockCount + ' كتلة');
+      const t = document.createElement('span'); t.className = 'row-title'; t.dir = 'ltr'; t.textContent = item.title;
+      const m = document.createElement('span'); m.className = 'row-meta';
+      const b = document.createElement('b'); b.textContent = item.blockCount + ' كتلة';
+      const s = document.createElement('span'); s.textContent = (item.blockTypes || []).length + ' نوع';
+      m.append(b, s);
+      const c = document.createElement('span'); c.className = 'row-cats'; c.dir = 'ltr'; c.textContent = shortCats(item.categories);
+      row.append(t, m, c);
+      row.addEventListener('click', () => selectPattern(index));
+      list.appendChild(row);
+    });
+    $('unfold').addEventListener('click', toggleUnfold);
+    $('sheet').addEventListener('dblclick', toggleUnfold);
+    selectPattern(0);
+    bubbleCount = 0; say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed(false);
+  else if (forcedState === 'empty') showClosed(true);
+  else render();
+})();
+</script>
+</body>
+</html>
