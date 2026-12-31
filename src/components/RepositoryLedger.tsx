@@ -1,4 +1,5 @@
-import { repositoryLedger, type RepositoryClass } from '@/data/software';
+import type { RepositoryRecord } from '@/data/software';
+import type { SoftwareLedgerRow } from '@/data/software-field';
 
 /**
  * Repository ledger.
@@ -6,8 +7,11 @@ import { repositoryLedger, type RepositoryClass } from '@/data/software';
  * The published form of the audit. It exists so the classification is
  * inspectable: a reader can see which repositories were considered, which were
  * published, and which were held back and why.
+ *
+ * The rows are read on the server (`softwareLedgerRows()`) and handed down, so
+ * the client drawer draws the audit without importing the registry itself.
  */
-const CLASS_TONE: Record<RepositoryClass, string> = {
+const CLASS_TONE: Record<RepositoryRecord['classification'], string> = {
   'CANONICAL PRODUCT': 'class-cell--bright',
   LAB: '',
   PLACEHOLDER: 'class-cell--muted',
@@ -16,9 +20,7 @@ const CLASS_TONE: Record<RepositoryClass, string> = {
   'EXTERNAL / CLIENT / NON-KNOUX': 'class-cell--muted',
 };
 
-export function RepositoryLedger() {
-  const rows = repositoryLedger.filter((record) => record.classification !== 'EXTERNAL / CLIENT / NON-KNOUX');
-
+export function RepositoryLedger({ rows }: Readonly<{ rows: readonly SoftwareLedgerRow[] }>) {
   return (
     <div style={{ marginTop: 26 }}>
       <table className="ledger">

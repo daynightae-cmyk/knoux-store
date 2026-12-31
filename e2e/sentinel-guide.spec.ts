@@ -19,7 +19,12 @@ test('one canonical Sentinel, keyboard guide, bilingual sources and bounded layo
   await page.getByRole('button',{name:'Sources & settings',exact:true}).click();
   const panel = page.getByRole('dialog');
   await expect(panel).toBeVisible();
-  await expect(panel.getByRole('status').first()).toContainText('Solutions');
+  const englishStatus = panel.getByRole('status').first();
+  await expect(englishStatus).toBeVisible();
+  await expect(englishStatus).not.toBeEmpty();
+  const englishSource = panel.getByRole('navigation', { name: 'Published source' }).getByRole('link').first();
+  await expect(englishSource).toBeVisible();
+  await expect(englishSource).toHaveAttribute('href', /^\/solutions(?:\/|$)/);
   const close = panel.getByRole('button', { name: 'Close guide' });
   await expect(close).toBeFocused();
   const character = panel.locator('.ks-trigger');

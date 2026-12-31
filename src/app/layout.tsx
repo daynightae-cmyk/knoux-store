@@ -17,6 +17,7 @@ import { UnifiedKOSmos } from '@/components/cosmic/UnifiedKOSmos';
 import { AmbientDirector } from '@/components/identity/AmbientDirector';
 import { KNOUXSignatureTransition } from '@/components/navigation/KNOUXSignatureTransition';
 import { ViewTransitions } from '@/components/navigation/ViewTransitions';
+import { WorldGate } from '@/components/worlds/WorldGate';
 import { motionTokens } from '@/lib/motion';
 import './globals.css';
 import './visual-system-v2.css';
@@ -135,6 +136,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <ViewTransitions />
         <KNOUXSignatureTransition />
+        {/* The crossing gate between worlds (Worlds brief §5): a short,
+            skippable veil carrying the next world's colour and word. It never
+            plays on first load and never intercepts pointer input. */}
+        <WorldGate />
         <CommandPalette />
         <DocumentCenter />
         <SentinelGuideLauncher registry={sentinelRegistry()} />

@@ -19,7 +19,7 @@
  * name, its code, its status or where it sits.
  */
 
-import { softwareProducts, type SoftwareProduct } from '@/data/software';
+import { repositoryLedger, softwareProducts, type RepositoryRecord, type SoftwareProduct } from '@/data/software';
 
 /** The fields the System Field draws. Everything else stays on the server. */
 export type SoftwareFieldProduct = {
@@ -88,4 +88,66 @@ export function softwareRailProducts(): readonly SoftwareRailProduct[] {
     status: product.status,
     statement: product.statement,
   }));
+}
+
+/**
+ * The fields the Foundry draws (`/products`, Worlds brief §6.5): the cast
+ * piece's identity, its real badge, the one-line tagline, the stack and the
+ * real links. The long statement, capabilities, limitations and evidence
+ * prose stay on the server and on the dossier — a world shows a few words and
+ * a strong scene, not a text wall.
+ */
+export type SoftwareFoundryProduct = {
+  id: string;
+  code: string;
+  slug: string;
+  name: string;
+  shortName: string;
+  family: string;
+  status: SoftwareProduct['status'];
+  tagline: string;
+  version?: string;
+  technologies: readonly string[];
+  repository: string;
+  liveUrl?: string;
+};
+
+/** Every system, in registry order, narrowed to what the Foundry draws. */
+export function softwareFoundryProducts(): readonly SoftwareFoundryProduct[] {
+  return softwareProducts.map((product) => ({
+    id: product.id,
+    code: product.code,
+    slug: product.slug,
+    name: product.name,
+    shortName: product.shortName,
+    family: product.family,
+    status: product.status,
+    tagline: product.tagline,
+    ...(product.version ? { version: product.version } : {}),
+    technologies: [...product.technologies],
+    repository: product.repository,
+    ...(product.liveUrl ? { liveUrl: product.liveUrl } : {}),
+  }));
+}
+
+/**
+ * The rows the ledger drawer draws. Repositories outside the KNOuX catalogue
+ * are not listed — the drawer is the published form of the audit.
+ */
+export type SoftwareLedgerRow = {
+  repository: string;
+  classification: RepositoryRecord['classification'];
+  basis: string;
+  published: boolean;
+};
+
+export function softwareLedgerRows(): readonly SoftwareLedgerRow[] {
+  return repositoryLedger
+    .filter((record) => record.classification !== 'EXTERNAL / CLIENT / NON-KNOUX')
+    .map((record) => ({
+      repository: record.repository,
+      classification: record.classification,
+      basis: record.basis,
+      published: record.published,
+    }));
 }

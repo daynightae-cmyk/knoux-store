@@ -1,0 +1,756 @@
+/* المسبك — The Foundry world stylesheet (Worlds brief §6.5).
+   Tokens only, logical properties only. The overlay shares the 3D frustum:
+   the mould sits at 50% / 72% of the scene and the socket ring is 32.8cqh
+   across, so the HTML ingots land on the WebGL sockets at every size. */
+
+.foundry {
+  --pour: 1;
+  --heat: 0.2;
+  --cool: 1;
+  position: relative;
+  overflow-x: clip;
+  padding-block-end: clamp(56px, 7vw, 104px);
+}
+
+.world {
+  position: relative;
+  block-size: clamp(660px, 100svh, 900px);
+  display: block;
+}
+
+/* ── Scene stage (WorldStage root) ─────────────────────────────────────── */
+
+.world > .scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Static fallback: the vector tableau fills the stage. */
+.fallback {
+  position: absolute;
+  inset: 0;
+}
+
+/* A square vector field one stage-height wide, centred on the stage (the
+   viewBox maps 10 units to the stage height, so the mould at y = 220 of 1000
+   lands on 72% of the stage in both text directions). */
+.field {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  margin-inline: auto;
+  block-size: 100cqh;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+
+.art {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ── The mould emblem (HTML, always on top of either backdrop) ─────────── */
+
+/* Centring uses inset-inline: 0 + margin-inline: auto rather than a -50%
+   translate: a logical start edge flips in RTL, and translating by -50%
+   of the element's width would move it off the 3D mould there. */
+.mold {
+  position: absolute;
+  inset-block-start: 72%;
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 16.6cqh;
+  block-size: 16.6cqh;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.moldDisc {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--violet-soft) 30%, transparent), transparent 62%),
+    color-mix(in srgb, var(--bg-0) 88%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) calc(30% + var(--heat) * 50%), transparent),
+    0 0 calc(14px + var(--heat) * 46px) color-mix(in srgb, var(--gold) calc(18% + var(--heat) * 44%), transparent),
+    inset 0 0 22px color-mix(in srgb, var(--brand) 36%, transparent);
+  transition: box-shadow 0.6s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Every badge in public/knoux-universe is 1254 × 1254: the struck medallion
+   occupies y 74–848, the product name starts at y 888. The crop window is an
+   850 px circle centred on the medallion (649, 456) — x 224–1074, y 31–881 —
+   so only the coin shows and no lettering ever enters the disc. */
+.moldLogo,
+.ingotLogo {
+  position: absolute;
+  inset-inline-start: -26.35%;
+  inset-block-start: -3.65%;
+  inline-size: 147.5%;
+  block-size: auto;
+  aspect-ratio: 1;
+  max-inline-size: none;
+  pointer-events: none;
+}
+
+/* ── The seven ingots on the sockets ───────────────────────────────────── */
+
+.ingots {
+  --ingot: clamp(44px, 7.4cqh, 60px);
+  position: absolute;
+  inset-block-start: 72%;
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 3;
+  inline-size: 32.8cqh;
+  block-size: 32.8cqh;
+  transform: translateY(-50%);
+}
+
+/* Each socket is anchored by its logical start/block-start corner; the
+   negative logical margins pull the button back by half its own edge so its
+   centre lands on the anchor in both LTR and RTL. Only the scale is a
+   transform, which keeps hover and selection direction-neutral. */
+.ingot {
+  position: absolute;
+  inset-inline-start: calc(50% + var(--ix) * 50%);
+  inset-block-start: calc(50% - var(--iy) * 50%);
+  margin-inline-start: calc(var(--ingot) / -2);
+  margin-block-start: calc(var(--ingot) / -2);
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  inline-size: var(--ingot);
+  block-size: var(--ingot);
+  cursor: pointer;
+  filter: saturate(.72) brightness(.8);
+  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), filter 0.35s ease;
+}
+
+.ingotFace {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-0);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--violet-soft) 32%, transparent),
+    0 8px 20px color-mix(in srgb, var(--bg-0) 72%, transparent);
+  transition: box-shadow 0.35s ease;
+}
+
+.ingotBlank {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 40% 32%, color-mix(in srgb, var(--violet-soft) 32%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent));
+}
+
+.ingot:hover,
+.ingot:focus-visible {
+  filter: none;
+  transform: scale(1.08);
+}
+
+.ingot:hover .ingotFace,
+.ingot:focus-visible .ingotFace {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--violet-soft) 62%, transparent),
+    0 8px 22px color-mix(in srgb, var(--bg-0) 70%, transparent),
+    0 0 20px color-mix(in srgb, var(--violet-soft) 30%, transparent);
+}
+
+.ingot[data-selected] {
+  filter: none;
+  transform: scale(1.15);
+}
+
+.ingot[data-selected] .ingotFace {
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 0 0 6px color-mix(in srgb, var(--gold) 20%, transparent),
+    0 0 30px color-mix(in srgb, var(--gold) 56%, transparent);
+}
+
+.ingot:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 5px;
+}
+
+/* ── Title: few words, set high on the open side ───────────────────────── */
+
+.titleBlock {
+  position: absolute;
+  inset-block-start: clamp(150px, 17vh, 190px);
+  inset-inline-start: max(4.2vw, 22px);
+  z-index: 4;
+  max-inline-size: min(31ch, 30vw);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrowMark {
+  display: inline-block;
+  inline-size: 22px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.title {
+  margin: 0;
+  font: 600 clamp(40px, 5.2vw, 82px)/1.03 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  text-wrap: balance;
+}
+
+.title em {
+  display: block;
+  font-style: normal;
+  color: var(--text-1);
+  background: linear-gradient(100deg, var(--gold) 6%, var(--violet-soft) 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lede {
+  margin: 18px 0 0;
+  max-inline-size: 30ch;
+  font: 400 clamp(14px, 1.15vw, 17px)/1.65 var(--font-arabic);
+  color: var(--text-2);
+}
+
+/* ── The selected system: one compact plate of real facts ──────────────── */
+
+/* Lifted clear of the global mascot dock and companion launcher, which sit
+   in the bottom corners above the 28px footer strip. */
+.detail {
+  position: absolute;
+  inset-block-end: clamp(146px, 17vh, 168px);
+  inset-inline-end: max(4.2vw, 22px);
+  z-index: 4;
+  inline-size: min(336px, 30vw);
+  display: grid;
+  gap: 10px;
+  padding: 18px 20px 16px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 18%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 76%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 18px 44px color-mix(in srgb, var(--bg-0) 58%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 8%, transparent);
+}
+
+.detailMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.detailCode {
+  color: var(--gold);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 26%, transparent);
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+  color: var(--text-1);
+  letter-spacing: 0.08em;
+}
+
+.statusDot {
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--violet-soft);
+  box-shadow: 0 0 8px var(--violet-soft);
+}
+
+.status[data-status='release-candidate'] {
+  border-color: color-mix(in srgb, var(--gold) 44%, transparent);
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+}
+
+.status[data-status='release-candidate'] .statusDot {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.status[data-status='in-development'] {
+  border-color: color-mix(in srgb, var(--text-3) 40%, transparent);
+  background: color-mix(in srgb, var(--text-3) 12%, transparent);
+}
+
+.status[data-status='in-development'] .statusDot {
+  background: var(--text-3);
+  box-shadow: none;
+}
+
+.version {
+  color: var(--text-2);
+  letter-spacing: 0.06em;
+}
+
+.detailName {
+  margin: 0;
+  font: 600 clamp(22px, 2vw, 29px)/1.14 var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stackItem {
+  display: grid;
+  place-items: center;
+  inline-size: 23px;
+  block-size: 23px;
+  color: var(--text-2);
+}
+
+.stackItem svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+  padding-block-start: 11px;
+  border-block-start: 1px solid var(--line);
+}
+
+.dossier {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font: 600 12.5px/1 var(--font-arabic);
+  color: var(--bg-0);
+  background: linear-gradient(120deg, var(--gold), color-mix(in srgb, var(--gold) 70%, var(--violet-soft)));
+  text-decoration: none;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--gold) 26%, transparent);
+  transition: transform 0.3s cubic-bezier(.2, .8, .2, 1), box-shadow 0.3s ease;
+}
+
+.dossier:hover,
+.dossier:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--gold) 42%, transparent);
+}
+
+.subtleLink {
+  font: 500 11px/1.5 var(--mono);
+  color: var(--text-2);
+  text-decoration: none;
+  border-block-end: 1px solid color-mix(in srgb, var(--violet-soft) 28%, transparent);
+  padding-block-end: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.subtleLink:hover,
+.subtleLink:focus-visible {
+  color: var(--text-1);
+  border-color: var(--gold);
+}
+
+/* ── The time handle: idea → alloy → release ───────────────────────────── */
+
+.dock {
+  position: relative;
+  z-index: 5;
+  inline-size: min(1180px, calc(100% - 2 * max(4.2vw, 22px)));
+  margin-inline: auto;
+  padding-block-start: clamp(20px, 3vh, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 36px;
+}
+
+.handle {
+  flex: 1 1 340px;
+  max-inline-size: 660px;
+  display: grid;
+  gap: 8px;
+}
+
+.handleLabel {
+  font: 600 11px/1.3 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--violet-soft);
+  cursor: pointer;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 30px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.range::-webkit-slider-runnable-track {
+  block-size: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--violet-soft) 24%, transparent), color-mix(in srgb, var(--gold) 58%, transparent) 55%, var(--gold));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg-0) 55%, transparent);
+}
+
+:global([dir='rtl']) .range::-webkit-slider-runnable-track {
+  background: linear-gradient(270deg, color-mix(in srgb, var(--violet-soft) 24%, transparent), color-mix(in srgb, var(--gold) 58%, transparent) 55%, var(--gold));
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 26px;
+  block-size: 26px;
+  margin-block-start: -11px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--gold) 78%, var(--bg-0));
+  background: radial-gradient(circle at 35% 30%, var(--text-1), var(--gold) 52%, color-mix(in srgb, var(--gold) 55%, var(--bg-0)));
+  box-shadow: 0 0 calc(8px + var(--heat) * 26px) color-mix(in srgb, var(--gold) 62%, transparent);
+  cursor: grab;
+  transition: transform 0.25s cubic-bezier(.2, .8, .2, 1);
+}
+
+.range:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.14);
+}
+
+.range::-moz-range-track {
+  block-size: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--violet-soft) 24%, transparent);
+}
+
+.range::-moz-range-progress {
+  block-size: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--violet-soft) 40%, transparent), var(--gold));
+}
+
+.range::-moz-range-thumb {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--gold) 78%, var(--bg-0));
+  background: radial-gradient(circle at 35% 30%, var(--text-1), var(--gold) 52%, color-mix(in srgb, var(--gold) 55%, var(--bg-0)));
+  box-shadow: 0 0 calc(8px + var(--heat) * 26px) color-mix(in srgb, var(--gold) 62%, transparent);
+  cursor: grab;
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.stops {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+
+.stops span {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.stops span[data-on] {
+  color: var(--gold);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+.auditLine {
+  margin: 0;
+  font: 500 10.5px/1.7 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  text-align: end;
+}
+
+/* ── The ledger drawer ─────────────────────────────────────────────────── */
+
+.ledger {
+  inline-size: min(1180px, calc(100% - 2 * max(4.2vw, 22px)));
+  margin-inline: auto;
+  margin-block-start: clamp(22px, 3.4vh, 40px);
+  padding-block-start: 18px;
+  border-block-start: 1px solid var(--line);
+}
+
+.ledgerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.ledgerKicker {
+  display: block;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ledgerTitle {
+  margin: 7px 0 0;
+  font: 600 clamp(17px, 1.5vw, 21px)/1.2 var(--font-display);
+  color: var(--text-1);
+}
+
+.ledgerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 30%, transparent);
+  background: var(--glass);
+  color: var(--text-1);
+  font: 600 12.5px/1 var(--font-arabic);
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+.ledgerBtn:hover,
+.ledgerBtn:focus-visible {
+  border-color: color-mix(in srgb, var(--gold) 62%, transparent);
+  color: var(--gold);
+}
+
+.ledgerBtn:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 3px;
+}
+
+.ledgerCaret {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--gold);
+  transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ledgerCaret[data-open] {
+  transform: rotate(180deg);
+}
+
+.ledgerSlot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(.2, .8, .2, 1);
+}
+
+.ledgerSlot[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.ledgerClip {
+  overflow: hidden;
+  min-block-size: 0;
+}
+
+.ledgerScroll {
+  overflow-x: auto;
+  padding-block-end: 6px;
+}
+
+.ledgerNote {
+  margin: 18px 0 0;
+  max-inline-size: 72ch;
+  font: 400 13px/1.7 var(--font-arabic);
+  color: var(--text-2);
+}
+
+/* ── Next world ────────────────────────────────────────────────────────── */
+
+.nextWorld {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  inline-size: min(1180px, calc(100% - 2 * max(4.2vw, 22px)));
+  margin-inline: auto;
+  margin-block-start: clamp(26px, 4vh, 46px);
+  padding: 18px 24px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--violet-soft) 16%, transparent);
+  background: color-mix(in srgb, var(--bg-1) 56%, transparent);
+  color: var(--text-1);
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(.2, .8, .2, 1), background-color 0.3s ease;
+}
+
+.nextWorld:hover,
+.nextWorld:focus-visible {
+  border-color: color-mix(in srgb, var(--gold) 52%, transparent);
+  background: color-mix(in srgb, var(--bg-2) 72%, transparent);
+  transform: translateY(-2px);
+}
+
+.nextWorld:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 3px;
+}
+
+.nextKicker {
+  display: block;
+  margin-block-end: 6px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.nextName {
+  display: block;
+  font: 600 clamp(20px, 2vw, 28px)/1.1 var(--font-display);
+}
+
+.nextArrow {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* ── Narrow and touch screens: the world flows instead of overlaying ───── */
+
+@media (max-width: 899px) {
+  .world {
+    block-size: auto;
+  }
+
+  .titleBlock {
+    position: static;
+    max-inline-size: none;
+    padding-block-start: clamp(140px, 18vh, 176px);
+    padding-inline: max(5vw, 20px);
+  }
+
+  .eyebrow {
+    margin-block-end: 12px;
+  }
+
+  .title {
+    font-size: clamp(38px, 10.4vw, 58px);
+  }
+
+  .lede {
+    margin-block-start: 12px;
+    font-size: 14.5px;
+  }
+
+  .world > .scene {
+    position: relative;
+    inset: auto;
+    inline-size: 100%;
+    block-size: clamp(420px, 54svh, 520px);
+    margin-block-start: 4px;
+  }
+
+  .detail {
+    position: static;
+    inline-size: auto;
+    margin-inline: max(5vw, 20px);
+    margin-block-start: 6px;
+  }
+
+  .dock,
+  .ledger,
+  .nextWorld {
+    inline-size: auto;
+    margin-inline: max(5vw, 20px);
+  }
+
+  .dock {
+    padding-block-start: 28px;
+  }
+
+  .auditLine {
+    text-align: start;
+  }
+
+  .nextWorld {
+    padding: 16px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moldDisc,
+  .ingot,
+  .ingotFace,
+  .dossier,
+  .ledgerBtn,
+  .ledgerCaret,
+  .ledgerSlot,
+  .nextWorld,
+  .range::-webkit-slider-thumb,
+  .stops span {
+    transition: none;
+  }
+}

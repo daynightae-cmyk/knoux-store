@@ -177,11 +177,13 @@ test('rapid successive navigation lets the latest destination win', async ({ pag
 test('query-only and hash-only updates never start a page transition', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'URL filtering evidence once');
   await page.goto('/products');
-  const search = page.getByRole('searchbox', { name: 'Search KNOuX products' });
-  await search.fill('repair');
-  await expect(page).toHaveURL(/\/products\?q=repair$/);
-  await page.evaluate(() => { window.location.hash = 'register'; });
-  await expect(page).toHaveURL(/\/products\?q=repair#register$/);
+  // Selecting an ingot rewrites only the query (`?system=…`), naming the
+  // ledger adds only a hash. Neither is a page navigation, so neither may
+  // raise the signature overlay.
+  await page.getByRole('button', { name: 'KNOuX Clipboard AI' }).click();
+  await expect(page).toHaveURL(/\/products\?system=knoux-clipboard-ai$/);
+  await page.evaluate(() => { window.location.hash = 'foundry-ledger'; });
+  await expect(page).toHaveURL(/\/products\?system=knoux-clipboard-ai#foundry-ledger$/);
   await page.waitForTimeout(180);
   await expect(overlay(page)).toHaveCount(0);
 });

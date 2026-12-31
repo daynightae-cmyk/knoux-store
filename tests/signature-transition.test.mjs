@@ -36,8 +36,8 @@ async function until(predicate, timeout = 180) {
 
 test('only a same-origin pathname change is a genuine page navigation', () => {
   assert.equal(isInternalPageNavigation(url('/about?x=1'), url('/products')), true);
-  assert.equal(isInternalPageNavigation(url('/products'), url('/products?q=repair')), false);
-  assert.equal(isInternalPageNavigation(url('/products'), url('/products#register')), false);
+  assert.equal(isInternalPageNavigation(url('/products'), url('/products?system=knoux-clipboard-ai')), false);
+  assert.equal(isInternalPageNavigation(url('/products'), url('/products#foundry-ledger')), false);
   assert.equal(isInternalPageNavigation(url('/about'), url('https://example.com/products')), false);
   assert.equal(isInternalPageNavigation(url('/about'), url('mailto:hello@example.com')), false);
   assert.equal(normalizePathname('/products/'), '/products');

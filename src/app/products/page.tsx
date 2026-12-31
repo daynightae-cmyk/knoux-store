@@ -1,97 +1,41 @@
-import { Suspense } from 'react';
-import { PageIntro } from '@/components/PageIntro';
-import { ProductUniverse } from '@/components/ProductUniverse';
-import { KnouxSoftwareUniverse } from '@/components/KnouxSoftwareUniverse';
-import { DivisionBridge, NextLink, RevealGroup, SystemIndex, IndexRow } from '@/components/blocks';
-import { SignalRail } from '@/components/DivisionShell';
-import { KxSpotlight } from '@/components/kxvpn/KxSpotlight';
+import { FoundryWorld } from '@/components/products/foundry/FoundryWorld';
 import { pageMetadata } from '@/lib/metadata';
-import { softwareAuditDate, softwareAuditOwner, softwareProducts } from '@/data/software';
-import { softwareRailProducts } from '@/data/software-field';
-import { divisions } from '@/lib/entities';
-import { CoinLibrary } from '@/components/products/CoinLibrary';
+import { softwareAuditDate, softwareAuditOwner } from '@/data/software';
+import { softwareFoundryProducts, softwareLedgerRows } from '@/data/software-field';
 import { stackIconsFor } from '@/lib/tech-icons';
-import { ProjectRail } from '@/components/spatial/ProjectRail';
-import styles from '@/components/ProductUniverse.module.css';
 
 export const metadata = pageMetadata(
   'Software Universe',
-  'Audited KNOuX software systems: desktop workspaces, engineering tooling, media capture and local security, indexed as a technical topology.',
+  'The KNOuX software foundry: seven audited systems cast around one mould, each with its real status, stack, repository and dossier.',
   '/products',
 );
 
+/**
+ * /products — المسبك (The Foundry), Worlds brief §6.5.
+ *
+ * One scene, few words: a ladle pours into the ring mould and the seven
+ * published systems ride the cast sockets as ingots with their real badges.
+ * Selecting an ingot pours it again along the time handle (idea → alloy →
+ * release) and stops at its real status stage; the detail plate carries only
+ * evidence from the audited registry, and the repository ledger waits behind
+ * one drawer. The server reads the catalogue and hands the browser a narrow
+ * projection, so the registry never ships to the client.
+ */
 export default function ProductsPage() {
-  const families = new Set(softwareProducts.map((product) => product.family));
+  const products = softwareFoundryProducts();
   const stackIcons = Object.fromEntries(
-    softwareProducts.map((product) => [product.id, stackIconsFor(product.technologies)]),
+    products.map((product) => [product.id, stackIconsFor(product.technologies)]),
   );
 
   return (
-    <main id="main-content" tabIndex={-1} className={styles.page}>
-      <PageIntro
-        index="01"
-        label="Software"
-        title="The product"
-        italic="universe."
-        description={`Every public KNOuX system, classified from repository evidence. Audited ${softwareAuditDate} against ${softwareAuditOwner}. Nothing is listed that a repository does not establish.`}
+    <main id="main-content" tabIndex={-1}>
+      <FoundryWorld
+        products={products}
+        ledger={softwareLedgerRows()}
+        stackIcons={stackIcons}
+        auditDate={softwareAuditDate}
+        auditOwner={softwareAuditOwner}
       />
-      <Suspense fallback={<div className="shell" style={{ minHeight: 620 }} />}>
-        <ProductUniverse />
-      </Suspense>
-      <SignalRail division="software" path="/products" />
-
-      <KxSpotlight />
-
-      <KnouxSoftwareUniverse />
-
-      <CoinLibrary stackIcons={stackIcons} />
-
-      <section className="shell" style={{ paddingTop: 'clamp(70px, 8vw, 130px)' }}>
-        <div className="block-head"><div><span className="label label--signal">FEATURED ARCHIVE</span><h2 className="block-head__title">One system<br />at a time.</h2></div><p className="block-head__aside">Move through the same verified registry as the topology. Each system opens into its evidence backed dossier.</p></div>
-        <ProjectRail products={softwareRailProducts()} />
-      </section>
-
-      <RevealGroup>
-        <SystemIndex
-          eyebrow="REGISTRY"
-          title={<>Indexed by<br />family.</>}
-          statement="The universe is organised by what a system is for, not by how recently it shipped. A family filter narrows the same audited set the topology draws from."
-        >
-          <div className="index-rows">
-            {[...families].map((family, index) => {
-              const members = softwareProducts.filter((product) => product.family === family);
-              return (
-                <IndexRow
-                  key={family}
-                  index={String(index + 1).padStart(2, '0')}
-                  name={family}
-                  meta={members.map((product) => product.shortName).join(' / ')}
-                  metaSecondary={`${members.length} system${members.length === 1 ? '' : 's'}`}
-                  href={`/products?q=${encodeURIComponent(family)}`}
-                />
-              );
-            })}
-          </div>
-        </SystemIndex>
-      </RevealGroup>
-
-      <section className="shell" style={{ paddingBottom: 'clamp(80px, 9vw, 150px)' }}>
-        <div className="shell" style={{ paddingLeft: 0, paddingRight: 0 }}>
-          <DivisionBridge
-            label="NEXT LAYER"
-            title="Need one of these running on your own machine?"
-            body="KNOuX Software is built and maintained in-house. Custom implementation, deployment and support are handled by the Web and Composer divisions."
-            href="/build"
-            action="Compose a stack"
-          />
-        </div>
-        <div style={{ marginTop: 60 }}>
-          <NextLink label="The other divisions" name="WordPress ecosystem" href="/wordpress" />
-        </div>
-        <p className="meta-row" style={{ marginTop: 40 }}>
-          {divisions.length} divisions / one engineering practice / one data model
-        </p>
-      </section>
     </main>
   );
 }
