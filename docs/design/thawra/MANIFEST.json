@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31T16:10:21Z",
+  "generatedAt": "2026-12-31T16:23:29Z",
   "branch": "design/thawra-first-three",
   "head": "023769ea572e823928a6b6cd181e86f75914d71a",
   "originMain": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
   "currentMainSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
   "designReferenceSha": "023769ea572e823928a6b6cd181e86f75914d71a",
   "prBaseSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
-  "lastVerifiedAt": "2026-12-31T16:10:21Z",
+  "lastVerifiedAt": "2026-12-31T16:23:29Z",
   "status": "DESIGNED",
   "pages": [
     {
@@ -228,7 +228,63 @@
     "audit": {
       "file": "_evidence/audit.json",
       "bytes": 7276,
-      "generatedAt": "2026-12-31T14:09:13.946Z"
+      "generatedAt": "2026-12-31T15:59:32.245Z",
+      "summary": {
+        "themes": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "16/27",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "13/27",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3
+        },
+        "plugins": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "14/14",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "14/14",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3
+        },
+        "creativity": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3
+        }
+      }
     }
   },
   "tools": [

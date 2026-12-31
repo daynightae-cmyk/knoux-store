@@ -156,4 +156,4 @@
 
 ---
 
-**last_verified_at:** 2026-12-31T16:10:21Z · **status:** DESIGNED (مش APPROVED ولا IMPLEMENTED) · **الالتزام:** كل قرار له مبرر وبديل مرفوض
+**last_verified_at:** 2026-12-31T16:23:29Z · **status:** DESIGNED (مش APPROVED ولا IMPLEMENTED) · **الالتزام:** كل قرار له مبرر وبديل مرفوض
