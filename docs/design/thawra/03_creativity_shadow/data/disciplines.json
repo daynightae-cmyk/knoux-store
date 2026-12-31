@@ -1,0 +1,82 @@
+{
+  "kind": "creative-disciplines",
+  "source": "src/data/services.ts -> creativeDisciplines (8 entries, lines ~232-338)",
+  "sourceRef": "origin/main @ 023769ea572e823928a6b6cd181e86f75914d71a",
+  "copiedAt": "2026-12-31T13:05:00.000Z",
+  "note": "code, slug, title, shortName and subtitle are copied verbatim from the source. The Arabic label and the shadow glyph name are draft prototype copy: the source has no Arabic field for these entries, so they need owner sign-off.",
+  "firstParty": 8,
+  "items": [
+    {
+      "code": "CR-01",
+      "slug": "brand-identity",
+      "title": "Brand Identity",
+      "shortName": "Identity",
+      "subtitle": "Marks, colour and typographic systems that survive scale",
+      "arabic": "الهوية البصرية",
+      "shadow": "ختم رباعي — علامة"
+    },
+    {
+      "code": "CR-02",
+      "slug": "ui-ux",
+      "title": "UI / UX Architecture",
+      "shortName": "Interface",
+      "subtitle": "The structure of how a system is understood and used",
+      "arabic": "هندسة الواجهة والتجربة",
+      "shadow": "مؤشر — واجهة"
+    },
+    {
+      "code": "CR-03",
+      "slug": "art-direction",
+      "title": "Web Art Direction",
+      "shortName": "Art Direction",
+      "subtitle": "The visual standard a site holds itself to",
+      "arabic": "الإخراج الفني للويب",
+      "shadow": "عين — رؤية"
+    },
+    {
+      "code": "CR-04",
+      "slug": "campaign-creative",
+      "title": "Campaign Creative",
+      "shortName": "Campaign",
+      "subtitle": "Assets built to be tested, not admired",
+      "arabic": "إبداعات الحملات",
+      "shadow": "مكبر صوت — حملة"
+    },
+    {
+      "code": "CR-05",
+      "slug": "social-content",
+      "title": "Social Content",
+      "shortName": "Social",
+      "subtitle": "Short-form material built on a publishing rhythm",
+      "arabic": "محتوى السوشيال",
+      "shadow": "فقاعة كلام — محتوى"
+    },
+    {
+      "code": "CR-06",
+      "slug": "motion",
+      "title": "Motion & Interaction",
+      "shortName": "Motion",
+      "subtitle": "A shared grammar so the whole system moves the same way",
+      "arabic": "الحركة والتفاعل",
+      "shadow": "طائرة ورق — حركة"
+    },
+    {
+      "code": "CR-07",
+      "slug": "product-visuals",
+      "title": "Product Visuals",
+      "shortName": "Visuals",
+      "subtitle": "Imagery that shows the actual product",
+      "arabic": "صور المنتجات",
+      "shadow": "مكعب — منتج"
+    },
+    {
+      "code": "CR-08",
+      "slug": "presentation",
+      "title": "Presentation Systems",
+      "shortName": "Presentation",
+      "subtitle": "Decks and documents that carry a decision",
+      "arabic": "أنظمة العروض",
+      "shadow": "رسم بياني — عرض"
+    }
+  ]
+}

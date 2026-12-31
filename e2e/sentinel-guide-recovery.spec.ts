@@ -8,10 +8,17 @@ async function openGuide(page: Page) {
 
 test('published guide searches locally, persists Arabic, restores focus and closes on navigation', async ({ page }, testInfo) => {
   const queries: string[] = [];
-  page.on('request', request => { if (request.url().includes('/api/sentinel/')) queries.push(request.url()); });
+  // Contextual tips may legitimately fire before the guide is opened (the
+  // 3.2s route timer), so record from the moment the guide session starts:
+  // clicking the launcher freezes tips, and everything after it must stay
+  // catalog-only — a guide search must never reach the companion endpoints.
+  let recording = false;
+  page.on('request', request => { if (recording && request.url().includes('/api/sentinel/')) queries.push(request.url()); });
   await page.goto('/solutions');
   const launcher = page.locator('[data-sentinel-launcher] button').first();
-  await openGuide(page);
+  await launcher.click();
+  recording = true;
+  await page.getByRole('button', { name: /Sources & settings|المصادر والإعدادات/ }).first().click();
   const dialog = page.locator('#sentinel-guide-panel');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('status').first()).not.toContainText('Loading');
@@ -22,6 +29,7 @@ test('published guide searches locally, persists Arabic, restores focus and clos
   await dialog.getByRole('button', { name: 'ابحث عن خدمة' }).click();
   await expect(dialog.locator('section nav a').first()).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('sentinel-ar.png') });
+  expect(queries.length).toBeGreaterThan(0);
   expect(queries.every(url => url.endsWith('/api/sentinel/catalog'))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);

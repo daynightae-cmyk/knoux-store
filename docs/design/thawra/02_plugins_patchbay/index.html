@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="plugins-patchbay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جهاز التوصيلات — الإضافات · KNOuX</title>
+<meta name="description" content="نموذج تصميم تفاعلي: جهاز التوصيلات — الإضافات. موقعك في المنتصف وحواليه مقابس الإضافات؛ اسحب كابلًا فيسري الضوء.">
+<style>
+:root{
+  --bg-0:#080611; --bg-1:#0d0a1b; --bg-2:#100c23;
+  --brand:#8a5cf3; --gold:#e5a63b; --violet-soft:#ceb3fa;
+  --text-1:#f5f1ff; --text-2:#d3c9ea; --text-3:#a99fc5; --text-4:#877d9f;
+  --line:rgba(206,179,250,.18);
+  --brass:#e5a63b; --brass-dim:rgba(229,166,59,.45);
+  --copper:#c0845c; --wire:#cda9ff; --wire-hot:#ffe6ad;
+  --sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- the rig ---------- */
+.bay{position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(70% 55% at 50% 46%, rgba(138,92,243,.20), transparent 66%),
+    radial-gradient(50% 40% at 88% 100%, rgba(229,166,59,.10), transparent 70%),
+    linear-gradient(180deg,#07050f 0%,#0b0818 48%,#080611 100%);
+}
+.bay::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(206,179,250,.16) 1px, transparent 1.2px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(75% 70% at 50% 48%, #000 25%, transparent 100%);
+  mask-image:radial-gradient(75% 70% at 50% 48%, #000 25%, transparent 100%)}
+.rail-top,.rail-bot{position:absolute;inset-inline:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(229,166,59,.35) 20%,rgba(206,179,250,.4) 50%,rgba(229,166,59,.35) 80%,transparent)}
+.rail-top{top:0}
+.rail-bot{bottom:64px}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:20;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,4,12,.94),rgba(5,4,12,.6) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#fbf7ff;text-shadow:0 2px 24px rgba(138,92,243,.35)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:620px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:440px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);
+  background:rgba(10,7,22,.74);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+/* ---------- stage ---------- */
+.stage{position:absolute;inset:96px 0 64px 0;z-index:3;display:grid;grid-template-columns:340px minmax(0,1fr) 340px;align-items:stretch}
+.rack{display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:24px 22px 0;min-width:0}
+
+.jack{position:relative;z-index:6;display:flex;align-items:center;gap:12px;width:100%;min-height:82px;padding:8px 12px;text-align:start;cursor:grab;
+  border-radius:14px;border:1px solid rgba(206,179,250,.16);
+  background:linear-gradient(180deg,rgba(24,17,46,.92),rgba(13,10,27,.94));
+  box-shadow:0 10px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .2s,transform .2s,box-shadow .2s;touch-action:none}
+.jack:hover{border-color:rgba(206,179,250,.42);transform:translateY(-1px)}
+.jack:active{cursor:grabbing}
+.jack.connected{border-color:rgba(229,166,59,.55);box-shadow:0 10px 24px rgba(0,0,0,.42), 0 0 0 1px rgba(229,166,59,.25) inset, 0 0 34px rgba(229,166,59,.14)}
+.jack.connected .led{background:radial-gradient(circle,#fff1cf,#e5a63b 65%);box-shadow:0 0 12px rgba(229,166,59,.95)}
+
+.socket{position:relative;flex:0 0 56px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%, #2a1f45, #0c0919 70%);
+  box-shadow:0 0 0 3px #171128, 0 0 0 5px var(--ring,#e5a63b), 0 0 0 6px rgba(0,0,0,.6), inset 0 6px 12px rgba(0,0,0,.65), inset 0 -3px 8px rgba(255,255,255,.05);
+}
+.socket img{width:34px;height:34px;object-fit:contain;border-radius:7px;pointer-events:none;user-select:none}
+.jack[data-compat="legacy"] .socket{--ring:#b9794f}
+.jack.connected .socket{--ring:#ffd992;box-shadow:0 0 0 3px #171128, 0 0 0 5px var(--ring), 0 0 18px rgba(229,166,59,.55), inset 0 6px 12px rgba(0,0,0,.65)}
+.led{position:absolute;top:-3px;inset-inline-end:-3px;width:11px;height:11px;border-radius:50%;background:#2c2344;border:1px solid rgba(0,0,0,.5);pointer-events:none}
+.jack-text{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1 1 auto}
+.jack-name{direction:ltr;unicode-bidi:isolate;text-align:right;font-size:13.5px;font-weight:600;line-height:1.3;color:#f4eeff;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jack-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--text-3);line-height:1.35}
+.jack-meta .sep{opacity:.5}
+.jack-meta .installs{color:#e8dcc0;font-weight:600}
+.jack[data-compat="ok"] .tested{color:#f3d28f}
+.jack[data-compat="legacy"] .tested{color:#f0b592}
+
+/* hub */
+.hub{position:relative;z-index:7;align-self:center;justify-self:center;width:308px;height:308px;border-radius:50%;display:grid;place-items:center;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255,255,255,.10), transparent 40%),
+    radial-gradient(circle at 50% 50%, #1b1336 0%, #0e0a20 62%, #070510 100%);
+  box-shadow:0 0 0 2px rgba(229,166,59,.55), 0 0 0 10px #0d0a1c, 0 0 0 11px rgba(206,179,250,.16), 0 34px 80px rgba(0,0,0,.65), 0 0 90px rgba(138,92,243,.22);
+  transition:box-shadow .25s,transform .25s}
+.hub::before{content:"";position:absolute;inset:16px;border-radius:50%;border:1px dashed rgba(206,179,250,.22);pointer-events:none}
+.hub::after{content:"";position:absolute;inset:-11px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 20deg, transparent 0 8%, rgba(229,166,59,.35) 10%, transparent 13% 33%, rgba(206,179,250,.3) 36%, transparent 39% 66%, rgba(229,166,59,.28) 70%, transparent 74% 100%);
+  -webkit-mask:radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);
+  mask:radial-gradient(circle, transparent 66%, #000 67%, #000 70%, transparent 71%);opacity:.9}
+.hub.over{transform:scale(1.03);box-shadow:0 0 0 2px rgba(255,226,160,.95), 0 0 0 10px #0d0a1c, 0 0 0 11px rgba(229,166,59,.5), 0 34px 80px rgba(0,0,0,.65), 0 0 120px rgba(229,166,59,.42)}
+.hub-core{position:relative;z-index:2;width:226px;height:226px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(circle at 50% 30%, rgba(34,23,64,.9), rgba(8,6,17,.96) 70%);
+  border:1px solid rgba(206,179,250,.22);box-shadow:inset 0 0 30px rgba(0,0,0,.65)}
+.hub-kicker{font-size:12px;letter-spacing:.22em;color:var(--gold)}
+.hub-title{font-size:21px;font-weight:800;color:#fbf5ff;line-height:1.2}
+.hub-count{font-size:46px;font-weight:800;line-height:1;color:#ffe2a6;text-shadow:0 0 26px rgba(229,166,59,.5);font-variant-numeric:tabular-nums}
+.hub-sub{font-size:12.5px;color:var(--text-2)}
+.hub-hint{margin-top:4px;font-size:12px;color:var(--text-4)}
+
+/* wires */
+.wires{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+.wire-rubber{fill:none;stroke:#07050f;stroke-linecap:round}
+.wire-core{fill:none;stroke:var(--wire);stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(170,120,255,.55))}
+.wire-legacy .wire-core{stroke:#e3b189;filter:drop-shadow(0 0 5px rgba(224,150,96,.45))}
+.wire-live .wire-core{stroke:rgba(222,203,255,.92);stroke-dasharray:10 9;filter:drop-shadow(0 0 7px rgba(206,179,250,.7))}
+.wire-live.over .wire-core{stroke:var(--wire-hot);stroke-dasharray:none;filter:drop-shadow(0 0 9px rgba(255,214,140,.85))}
+.wire-pulse{fill:none;stroke:#fff3d6;stroke-linecap:round;opacity:.95;filter:drop-shadow(0 0 6px rgba(255,230,173,.9))}
+
+/* walker */
+.walker{position:absolute;z-index:9;inset-inline-end:20px;bottom:74px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:148px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(229,166,59,.2))}
+.bubble{position:relative;margin:0 0 4px;max-width:236px;padding:8px 13px 9px;font-size:13px;line-height:1.55;color:#fbf4e4;
+  background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 14px 4px;
+  box-shadow:0 16px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07)}
+.bubble[hidden]{display:none}
+.bubble::after{content:"";position:absolute;bottom:-6px;inset-inline-end:16px;width:11px;height:11px;background:#140e2a;border-inline-end:1px solid rgba(229,166,59,.45);border-bottom:1px solid rgba(229,166,59,.45);transform:rotate(45deg)}
+
+/* readout bar */
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;
+  background:linear-gradient(180deg,rgba(6,4,14,.7),rgba(6,4,14,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.readout{min-width:0;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.readout-main{font-size:13.5px;color:#f3ecff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.readout-meta{font-size:12px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-side{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.legend-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);white-space:nowrap}
+.legend-chip .dot{width:9px;height:9px;border-radius:50%}
+.legend-chip .dot.gold{background:radial-gradient(circle,#ffe6b0,#e5a63b 70%);box-shadow:0 0 8px rgba(229,166,59,.7)}
+.legend-chip .dot.copper{background:radial-gradient(circle,#f0c2a0,#b9794f 70%);box-shadow:0 0 8px rgba(192,132,92,.6)}
+.btn-clear{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid rgba(206,179,250,.3);background:rgba(13,10,27,.7);font-size:12.5px;font-weight:600;cursor:pointer;color:#efe6ff}
+.btn-clear:hover{border-color:rgba(229,166,59,.6)}
+.btn-clear[hidden]{display:none}
+
+/* closed / error */
+.closed{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;
+  background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%), rgba(4,3,11,.9)}
+.closed[hidden]{display:none}
+.closed-plate{flex:0 0 260px;height:min(300px,44vh);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%, #15102b, #070510 72%);
+  box-shadow:0 0 0 2px rgba(206,179,250,.16), 0 0 0 10px #0c091a, 0 0 0 11px rgba(206,179,250,.1), 0 26px 60px rgba(0,0,0,.6);position:relative}
+.closed-plate span{font-size:13px;color:var(--text-3);text-align:center;line-height:1.7}
+.closed-plate::before{content:"";position:absolute;inset:22px;border-radius:50%;border:1px dashed rgba(206,179,250,.2)}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2;color:#fbf5ff}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(206,179,250,.3);background:rgba(13,10,27,.72);color:#f1e9ff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn-primary{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.7);box-shadow:0 12px 28px rgba(229,166,59,.32), inset 0 1px 0 rgba(255,255,255,.35)}
+.closed-mascot{position:absolute;inset-inline-end:34px;bottom:74px;height:184px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+/* ---------- mobile: vertical rack, hub docked at the bottom ---------- */
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:92px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;max-height:54px;overflow:hidden}
+  .source-plate{justify-content:flex-start;max-width:none;padding:6px 9px;gap:3px 9px;font-size:12px;margin-top:6px;margin-inline-end:-78px}
+  .rail-bot{bottom:56px}
+  .stage{inset:168px 0 56px 0;display:block;overflow-y:auto;padding:4px 10px 130px;-webkit-overflow-scrolling:touch}
+  .rack{padding:0;gap:8px}
+  .rack + .hub + .rack{margin-top:8px}
+  .jack{min-height:74px;padding:7px 10px;gap:10px}
+  .jack-name{font-size:13px}
+  .socket{flex-basis:50px;width:50px;height:50px}
+  .socket img{width:30px;height:30px}
+  .hub{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);width:min(340px,88vw);height:88px;border-radius:22px;z-index:45;
+    box-shadow:0 0 0 1.5px rgba(229,166,59,.55), 0 0 0 6px #0d0a1c, 0 0 0 7px rgba(206,179,250,.16), 0 18px 50px rgba(0,0,0,.7), 0 0 60px rgba(138,92,243,.24)}
+  .hub.over{transform:translateX(-50%) scale(1.02)}
+  .hub::before,.hub::after{display:none}
+  .hub-core{width:auto;height:auto;border-radius:18px;flex-direction:row;gap:10px;padding:0 20px;background:transparent;border:0;box-shadow:none}
+  .hub-kicker,.hub-hint{display:none}
+  .hub-title{font-size:17px}
+  .hub-count{font-size:32px}
+  .hub-sub{font-size:12px}
+  .walker{position:fixed;inset-inline-end:8px;top:8px;bottom:auto;z-index:50}
+  .walker img{height:84px}
+  .bubble{display:none}
+  .bar{height:56px;padding:0 12px;gap:8px}
+  .readout-main{font-size:12.5px}
+  .readout-meta{display:none}
+  .bar-side .legend-chip{display:none}
+  .btn-clear{min-height:34px;padding:5px 12px;font-size:12px}
+  .closed{flex-direction:column-reverse;gap:18px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-plate{flex:0 0 auto;width:200px;height:200px}
+  .closed-mascot{position:static;height:128px;align-self:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="bay" id="bay">
+  <div class="rail-top" aria-hidden="true"></div>
+  <div class="rail-bot" aria-hidden="true"></div>
+
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WORDPRESS</span> · الإضافات</p>
+      <h1>جهاز التوصيلات</h1>
+      <p class="lede">موقعك في النص وحواليه المقابس. اسحب كابل من إضافة لموقعك، والنور يسري. <b>سُمك الكابل من عدد التنصيبات الحقيقي، ولون المقبس من توافق الإصدار</b> — والمقبس اللي اختباره قديم لونه نحاسي.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span>WordPress.org Plugins API</span>
+      <span><b id="src-count">12</b> من <b id="src-total">—</b></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+      <span><b>0</b> إضافات من إنتاج KNOuX</span>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="لوحة التوصيل: موقعك ومقابس الإضافات">
+    <div class="rack" id="rack-a"></div>
+    <div class="hub" id="hub" aria-live="polite">
+      <div class="hub-core">
+        <span class="hub-kicker lat">YOUR SITE</span>
+        <strong class="hub-title">موقعك</strong>
+        <span class="hub-count" id="hub-count">0</span>
+        <span class="hub-sub" id="hub-sub">إضافة موصولة</span>
+        <span class="hub-hint" id="hub-hint">اسحب الكابل هنا</span>
+      </div>
+    </div>
+    <div class="rack" id="rack-b"></div>
+  </section>
+
+  <div class="walker" id="walker">
+    <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+    <img src="../_assets/mascot/m-idle.png" alt="KNOUX" width="420" height="532">
+  </div>
+
+  <footer class="bar">
+    <div class="readout" aria-live="polite">
+      <span class="readout-main" id="readout-main">اسحب كابل من أي مقبس لموقعك — أو دوس على المقبس توصله.</span>
+      <span class="readout-meta" id="readout-meta"></span>
+    </div>
+    <div class="bar-side">
+      <span class="legend-chip" id="legend-ok"><i class="dot gold" aria-hidden="true"></i> <span id="legend-ok-text">مُختبر 7.2</span></span>
+      <span class="legend-chip" id="legend-legacy"><i class="dot copper" aria-hidden="true"></i> <span id="legend-legacy-text">آخر اختبار 7.0.9</span></span>
+      <button type="button" class="btn-clear" id="clear-all" hidden>افصل الكل</button>
+    </div>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOuX واقف عند اللوحة المطفية" width="420" height="532">
+    <div class="closed-plate" aria-hidden="true"><span>لا مقابس<br>ولا كابلات<br>اللوحة مطفية</span></div>
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">PLUGINS</span> · جهاز التوصيلات</p>
+      <h2 id="closed-title">اللوحة مطفية دلوقتي</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة دليل الإضافات من WordPress.org. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions">
+        <button type="button" class="btn btn-primary" id="closed-retry">حاول تاني</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<svg class="wires" id="wires" aria-hidden="true" focusable="false"></svg>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px;text-align:center;background:#0d0a1b;color:#f5f1ff">النموذج ده محتاج JavaScript علشان يعرض لوحة التوصيل.</p></noscript>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
+  "kind": "plugins",
+  "source": "wordpress.org",
+  "endpoint": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[per_page]=12&request[page]=1",
+  "fetchedAt": "2026-12-31T12:06:20.184Z",
+  "perPage": 12,
+  "total": 81124,
+  "pages": 6761,
+  "page": 1,
+  "query": "query_plugins · page 1 · 12 plugins · same field list as product pluginUrl",
+  "firstParty": 0,
+  "items": [
+    {
+      "rank": 1,
+      "name": "Elementor Agent Ready Website Builder",
+      "slug": "elementor",
+      "version": "4.4.6",
+      "author": "Elementor",
+      "short": "Build WordPress sites visually or with AI. Atomic Editor, design systems, MCP for Claude, Codex and Cursor, and Agent Ready tools.",
+      "activeInstalls": 10000000,
+      "downloaded": 939691517,
+      "rating": 90,
+      "ratingCount": 7347,
+      "requires": "6.8",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-30 11:40am GMT",
+      "icon": "assets/plugins/elementor.gif",
+      "sourceUrl": "https://elementor.com/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash"
+    },
+    {
+      "rank": 2,
+      "name": "Yoast SEO – Advanced SEO with real-time guidance and built-in AI",
+      "slug": "wordpress-seo",
+      "version": "29.1",
+      "author": "Yoast",
+      "short": "Real-time SEO guidance, schema, and AI built in. Help search engines and AI systems understand your content. All AI tools included, no hidden fees.",
+      "activeInstalls": 10000000,
+      "downloaded": 1036671063,
+      "rating": 96,
+      "ratingCount": 27829,
+      "requires": "7.0",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-14 8:50am GMT",
+      "icon": "assets/plugins/wordpress-seo.gif",
+      "sourceUrl": "https://yoa.st/1uj"
+    },
+    {
+      "rank": 3,
+      "name": "Contact Form 7",
+      "slug": "contact-form-7",
+      "version": "6.2.7",
+      "author": "Rock Lobster Inc.",
+      "short": "Just another contact form plugin. Simple but flexible.",
+      "activeInstalls": 10000000,
+      "downloaded": 439151828,
+      "rating": 80,
+      "ratingCount": 2197,
+      "requires": "7.1",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-27 7:39am GMT",
+      "icon": "assets/plugins/contact-form-7.svg",
+      "sourceUrl": "https://contactform7.com/"
+    },
+    {
+      "rank": 4,
+      "name": "Classic Editor",
+      "slug": "classic-editor",
+      "version": "1.7.0",
+      "author": "WordPress.org",
+      "short": "Enables the previous \"classic\" editor and the old-style Edit Post screen with TinyMCE, Meta Boxes, etc. Supports all plugins that extend this screen.",
+      "activeInstalls": 8000000,
+      "downloaded": 95295945,
+      "rating": 98,
+      "ratingCount": 1255,
+      "requires": "4.9",
+      "tested": "7.0.9",
+      "lastUpdated": "2026-05-28 1:51am GMT",
+      "icon": "assets/plugins/classic-editor.png",
+      "sourceUrl": "https://wordpress.org/plugins/classic-editor/"
+    },
+    {
+      "rank": 5,
+      "name": "LiteSpeed Cache",
+      "slug": "litespeed-cache",
+      "version": "7.9.6",
+      "author": "LiteSpeed Technologies",
+      "short": "All-in-one unbeatable acceleration & PageSpeed improvement: caching, image/CSS/JS optimization...",
+      "activeInstalls": 7000000,
+      "downloaded": 147184593,
+      "rating": 96,
+      "ratingCount": 2787,
+      "requires": "6.0",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-28 2:34pm GMT",
+      "icon": "assets/plugins/litespeed-cache.png",
+      "sourceUrl": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration"
+    },
+    {
+      "rank": 6,
+      "name": "WooCommerce",
+      "slug": "woocommerce",
+      "version": "11.4.2",
+      "author": "Automattic",
+      "short": "Everything you need to launch an online store in days and keep it growing for years. From your first sale to millions in revenue, Woo is with you.",
+      "activeInstalls": 7000000,
+      "downloaded": 483326600,
+      "rating": 90,
+      "ratingCount": 4844,
+      "requires": "7.1",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-29 2:24pm GMT",
+      "icon": "assets/plugins/woocommerce.svg",
+      "sourceUrl": "https://woocommerce.com/"
+    },
+    {
+      "rank": 7,
+      "name": "Site Kit by Google – Analytics, Search Console, AdSense, Speed",
+      "slug": "google-site-kit",
+      "version": "1.194.0",
+      "author": "Google",
+      "short": "Site Kit is a one-stop solution for WordPress users to use everything Google has to offer to make them successful on the web.",
+      "activeInstalls": 5000000,
+      "downloaded": 301961161,
+      "rating": 84,
+      "ratingCount": 1022,
+      "requires": "5.2",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-15 9:51pm GMT",
+      "icon": "assets/plugins/google-site-kit.png",
+      "sourceUrl": "https://sitekit.withgoogle.com"
+    },
+    {
+      "rank": 8,
+      "name": "Akismet Anti-spam: Spam Protection",
+      "slug": "akismet",
+      "version": "5.7.2",
+      "author": "Automattic",
+      "short": "The best anti-spam protection to block spam comments and spam in a contact form. The most trusted antispam solution for WordPress and WooCommerce.",
+      "activeInstalls": 5000000,
+      "downloaded": 410185032,
+      "rating": 94,
+      "ratingCount": 1187,
+      "requires": "5.8",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-08 11:33am GMT",
+      "icon": "assets/plugins/akismet.png",
+      "sourceUrl": "https://akismet.com/"
+    },
+    {
+      "rank": 9,
+      "name": "WPForms – AI Form Builder for WordPress – Contact Forms, Payment Forms, Survey Form, Quiz & More",
+      "slug": "wpforms-lite",
+      "version": "2.0.6",
+      "author": "Syed Balkhi",
+      "short": "The best WordPress contact form plugin. Drag & Drop form builder to create beautiful contact forms, payment forms, & other custom forms.",
+      "activeInstalls": 5000000,
+      "downloaded": 379676773,
+      "rating": 96,
+      "ratingCount": 14413,
+      "requires": "5.5",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-17 12:04pm GMT",
+      "icon": "assets/plugins/wpforms-lite.svg",
+      "sourceUrl": "https://wpforms.com"
+    },
+    {
+      "rank": 10,
+      "name": "Wordfence Security – Firewall, Malware Scan, and Login Security",
+      "slug": "wordfence",
+      "version": "9.2.1",
+      "author": "Mark Maunder",
+      "short": "Firewall, Malware Scanner, Two Factor Auth, and Comprehensive Security Features, powered by our 24-hour team. Make security a priority with Wordfence.",
+      "activeInstalls": 5000000,
+      "downloaded": 446088313,
+      "rating": 94,
+      "ratingCount": 5084,
+      "requires": "4.7",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-09 4:30pm GMT",
+      "icon": "assets/plugins/wordfence.svg",
+      "sourceUrl": "https://www.wordfence.com/"
+    },
+    {
+      "rank": 11,
+      "name": "All-in-One WP Migration and Backup",
+      "slug": "all-in-one-wp-migration",
+      "version": "7.115",
+      "author": "ServMask",
+      "short": "Trusted by 60M+ sites: The gold standard for WordPress migration and backup. Migrate, backup, and restore your WordPress site with one click.",
+      "activeInstalls": 4000000,
+      "downloaded": 197414114,
+      "rating": 90,
+      "ratingCount": 7685,
+      "requires": "3.3",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-23 12:53pm GMT",
+      "icon": "assets/plugins/all-in-one-wp-migration.png",
+      "sourceUrl": "https://servmask.com/"
+    },
+    {
+      "rank": 12,
+      "name": "WP Mail SMTP by WPForms – SMTP for Reliable Email Delivery with Gmail, Outlook, Amazon SES, Brevo, Other SMTP & More",
+      "slug": "wp-mail-smtp",
+      "version": "4.11.0",
+      "author": "Syed Balkhi",
+      "short": "Make email delivery easy for WordPress. Connect with SMTP, Gmail, Brevo, SendGrid, Amazon SES + more, with powerful WordPress SMTP Email plugin.",
+      "activeInstalls": 4000000,
+      "downloaded": 97662588,
+      "rating": 96,
+      "ratingCount": 5243,
+      "requires": "5.5",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-10 9:17am GMT",
+      "icon": "assets/plugins/wp-mail-smtp.png",
+      "sourceUrl": "https://wpmailsmtp.com/"
+    }
+  ]
+};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOBILE_Q = window.matchMedia('(max-width: 760px)');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+
+  // KNOUX lines quoted from the recorded persona (persona-ar-EG.json, pages.wordpress / serious)
+  const PERSONA = {
+    enter: ['إضافة واحدة صح أحسن من أربعين زحمة'],
+    act: ['بص على صاحب الإضافة قبل ما تناسبه', 'ركّبت واحدة؟ الحي نور', 'إضافتين بيعملوا نفس الشغلانة؟ خناقة مضمونة', 'قبل ما تركّب أي حاجة، باك أب يا حبيبي'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية', 'الطلب ماكملش، مفيش داعي تكرره بسرعة']
+  };
+
+  const SNAPSHOT = (() => {
+    try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; }
+  })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  // Publisher icons are only accepted from the recorded local asset folder.
+  const ICON_RE = /^assets\/plugins\/[a-z0-9][a-z0-9.-]*\.(png|jpe?g|webp|gif|svg)$/i;
+  const localIcon = (value) => (typeof value === 'string' && ICON_RE.test(value) ? value : '');
+
+  const fmtInt = new Intl.NumberFormat('en-US');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+
+  const wires = $('wires');
+  const hub = $('hub');
+  let items = [];
+  let jacks = [];
+  const connected = new Map(); // slug -> { item, group, pathCore, width }
+  let drag = null;
+  let bubbleCount = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble');
+    if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+    bubble.hidden = false;
+  }
+
+  function showClosed(kind) {
+    $('bay').classList.add('is-closed');
+    ['stage', 'walker', 'wires'].forEach((id) => { const el = $(id); if (el) el.style.visibility = 'hidden'; });
+    $('closed').hidden = false;
+    const empty = kind === 'empty';
+    $('closed-title').textContent = empty ? 'مفيش مقابس على اللوحة' : 'اللوحة مطفية دلوقتي';
+    $('closed-msg').textContent = empty
+      ? 'دليل WordPress.org رجّع صفر إضافات في اللقطة دي. مفيش حاجة نعرضها بدلًا منها.'
+      : 'تعذّر قراءة دليل الإضافات من WordPress.org. مفيش بيانات محفوظة نعرضها.';
+    $('closed-line').textContent = empty ? PERSONA.enter[0] : PERSONA.serious[0];
+    $('closed-retry').onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('state');
+      history.replaceState(null, '', url.toString());
+      location.reload();
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  const versionParts = (v) => String(v || '0').split('.').map((n) => parseInt(n, 10) || 0);
+  function versionCmp(a, b) {
+    const pa = versionParts(a), pb = versionParts(b);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+      const d = (pa[i] || 0) - (pb[i] || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+  const cableWidth = (installs) => Math.max(2.6, 2 + 6 * (Math.log10(Math.max(1, installs)) - 6));
+
+  function setReadout(main, meta) {
+    $('readout-main').textContent = main;
+    $('readout-meta').textContent = meta || '';
+  }
+
+  function detailFor(item) {
+    return 'v' + item.version + ' · تقييم ' + (item.rating > 0 ? item.rating + '/100 (' + fmtInt.format(item.ratingCount) + ')' : 'بدون تقييم') +
+      ' · ' + fmtInt.format(item.activeInstalls) + ' تنصيب · مُختبر ' + item.tested + ' · يتطلب ' + item.requires + '+ · آخر تحديث ' + item.lastUpdated;
+  }
+
+  function render() {
+    if (!SNAPSHOT || !Array.isArray(SNAPSHOT.items)) { showClosed('error'); return; }
+    items = SNAPSHOT.items.slice(0, 12);
+    if (!items.length) { showClosed('empty'); return; }
+
+    const maxTested = items.reduce((best, item) => (versionCmp(item.tested, best) > 0 ? item.tested : best), '0');
+    const legacy = items.filter((item) => versionCmp(item.tested, maxTested) < 0);
+    $('legend-ok-text').textContent = 'مُختبر ' + maxTested;
+    if (legacy.length) {
+      $('legend-legacy-text').textContent = 'آخر اختبار ' + [...new Set(legacy.map((i) => i.tested))].join(' / ');
+      $('legend-legacy').hidden = false;
+    } else {
+      $('legend-legacy').hidden = true;
+    }
+
+    $('src-count').textContent = String(items.length);
+    $('src-total').textContent = fmtInt.format(SNAPSHOT.total || items.length);
+    $('src-at').textContent = fmtStamp.format(new Date(SNAPSHOT.fetchedAt)) + ' UTC';
+
+    const rackA = $('rack-a'), rackB = $('rack-b');
+    items.forEach((item, index) => {
+      const compat = versionCmp(item.tested, maxTested) >= 0 ? 'ok' : 'legacy';
+      const jack = document.createElement('button');
+      jack.type = 'button';
+      jack.className = 'jack';
+      jack.dataset.slug = item.slug;
+      jack.dataset.compat = compat;
+      jack.setAttribute('aria-pressed', 'false');
+      jack.setAttribute('aria-label', 'وصّل ' + item.name + ' بموقعك — ' + fmtInt.format(item.activeInstalls) + ' تنصيب، مُختبر ' + item.tested);
+
+      const socket = document.createElement('span');
+      socket.className = 'socket';
+      socket.setAttribute('aria-hidden', 'true');
+      const img = document.createElement('img');
+      const iconSrc = localIcon(item.icon);
+      img.src = iconSrc;
+      img.alt = '';
+      img.width = 128; img.height = 128;
+      img.draggable = false;
+      img.hidden = !iconSrc;
+      const led = document.createElement('span');
+      led.className = 'led';
+      socket.append(img, led);
+
+      const text = document.createElement('span');
+      text.className = 'jack-text';
+      const name = document.createElement('span');
+      name.className = 'jack-name';
+      name.dir = 'ltr';
+      name.textContent = item.name;
+      const meta = document.createElement('span');
+      meta.className = 'jack-meta';
+      const installs = document.createElement('span');
+      installs.className = 'installs';
+      installs.textContent = fmtInt.format(item.activeInstalls) + ' تنصيب';
+      const sep = document.createElement('span');
+      sep.className = 'sep'; sep.textContent = '·';
+      const tested = document.createElement('span');
+      tested.className = 'tested';
+      tested.textContent = (compat === 'ok' ? 'مُختبر ' : 'آخر اختبار ') + item.tested;
+      meta.append(installs, sep, tested);
+      text.append(name, meta);
+
+      jack.append(socket, text);
+      (index % 2 === 0 ? rackA : rackB).appendChild(jack);
+      jacks.push(jack);
+
+      // pointer: drag to patch, tap/click to toggle
+      let pressed = null;
+      jack.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        pressed = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        try { jack.setPointerCapture(event.pointerId); } catch (error) {}
+        event.preventDefault();
+      });
+      jack.addEventListener('pointermove', (event) => {
+        if (!pressed || event.pointerId !== pressed.id) return;
+        if (!pressed.moved && Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > 7) {
+          pressed.moved = true;
+          if (!connected.has(item.slug)) startDrag(item, jack, event);
+        }
+        if (drag && drag.pointerId === event.pointerId) moveDrag(event);
+      });
+      const release = (event) => {
+        if (!pressed || event.pointerId !== pressed.id) return;
+        const wasDrag = pressed.moved;
+        try { jack.releasePointerCapture(pressed.id); } catch (error) {}
+        pressed = null;
+        if (wasDrag) { endDrag(event); return; }
+        if (event.type === 'pointerup') toggle(item, jack);
+      };
+      jack.addEventListener('pointerup', release);
+      jack.addEventListener('pointercancel', (event) => {
+        if (pressed && event.pointerId === pressed.id) {
+          const wasDrag = pressed.moved;
+          pressed = null;
+          if (wasDrag) cancelDrag();
+        }
+      });
+      jack.addEventListener('click', (event) => {
+        if (event.detail === 0) toggle(item, jack); // keyboard Enter/Space
+      });
+      jack.addEventListener('focus', () => setReadout(item.name, detailFor(item)));
+      jack.addEventListener('mouseenter', () => setReadout(item.name, detailFor(item)));
+      jack.addEventListener('blur', () => { if (!drag) setReadout('اسحب كابل من أي مقبس لموقعك — أو دوس على المقبس توصله.', ''); });
+      jack.addEventListener('mouseleave', () => { if (!drag && document.activeElement !== jack) setReadout('اسحب كابل من أي مقبس لموقعك — أو دوس على المقبس توصله.', ''); });
+    });
+
+    $('clear-all').addEventListener('click', () => {
+      [...connected.keys()].forEach((slug) => disconnect(slug, false));
+      setReadout('اتفصلت كل الكابلات. موقعك رجع زي ما كان.', '');
+    });
+
+    window.addEventListener('resize', () => requestAnimationFrame(redrawAll));
+    const stage = $('stage');
+    stage.addEventListener('scroll', () => { if (MOBILE_Q.matches) requestAnimationFrame(redrawAll); }, { passive: true });
+    window.addEventListener('scroll', () => requestAnimationFrame(redrawAll), { passive: true });
+
+    say('enter', { rotate: false });
+    updateHub();
+  }
+
+  function socketCenter(jack) {
+    const socket = jack.querySelector('.socket');
+    const r = (socket || jack).getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  function hubRect() { return hub.getBoundingClientRect(); }
+  function hubAnchor(from) {
+    const r = hubRect();
+    if (MOBILE_Q.matches) {
+      const x = Math.max(r.left + 26, Math.min(r.right - 26, from.x));
+      return { x, y: r.top + 3 };
+    }
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const ang = Math.atan2(from.y - cy, from.x - cx);
+    return { x: cx + Math.cos(ang) * (r.width / 2 - 3), y: cy + Math.sin(ang) * (r.height / 2 - 3) };
+  }
+  function overHub(x, y) {
+    const r = hubRect();
+    if (MOBILE_Q.matches) return x >= r.left - 14 && x <= r.right + 14 && y >= r.top - 30 && y <= r.bottom + 12;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    return Math.hypot(x - cx, y - cy) <= r.width / 2 + 28;
+  }
+  function wirePath(from, to) {
+    const sag = Math.min(110, Math.max(34, Math.abs(from.x - to.x) * 0.26 + 18));
+    const cy = Math.max(from.y, to.y) + sag;
+    const c1x = from.x + (to.x - from.x) * 0.14;
+    const c2x = to.x + (from.x - to.x) * 0.14;
+    return 'M ' + from.x.toFixed(1) + ' ' + from.y.toFixed(1) + ' C ' + c1x.toFixed(1) + ' ' + cy.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + cy.toFixed(1) + ', ' + to.x.toFixed(1) + ' ' + to.y.toFixed(1);
+  }
+  function makePath(cls, d, width) {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('class', cls);
+    path.setAttribute('d', d);
+    if (width) path.setAttribute('stroke-width', width.toFixed(2));
+    return path;
+  }
+
+  function startDrag(item, jack, event) {
+    if (connected.has(item.slug)) return;
+    drag = { slug: item.slug, item, jack, pointerId: event.pointerId, x: event.clientX, y: event.clientY, over: false };
+    const from = socketCenter(jack);
+    const group = document.createElementNS(SVG_NS, 'g');
+    group.setAttribute('class', 'wire wire-live');
+    const w = cableWidth(item.activeInstalls);
+    const rubber = makePath('wire-rubber', wirePath(from, { x: drag.x, y: drag.y }), w + 4);
+    const core = makePath('wire-core', wirePath(from, { x: drag.x, y: drag.y }), w);
+    group.append(rubber, core);
+    wires.appendChild(group);
+    drag.group = group;
+    drag.rubber = rubber;
+    drag.core = core;
+    drag.from = from;
+    drag.width = w;
+    setReadout(item.name, 'اسحب الكابل لحد ما يوصل لموقعك في النص.');
+  }
+
+  function moveDrag(event) {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    const over = overHub(drag.x, drag.y);
+    if (over !== drag.over) {
+      drag.over = over;
+      drag.group.classList.toggle('over', over);
+      hub.classList.toggle('over', over);
+      const hint = $('hub-hint');
+      if (hint) hint.textContent = over ? 'سيبه هنا' : 'اسحب الكابل هنا';
+    }
+    const from = socketCenter(drag.jack);
+    const to = over ? hubAnchor(from) : { x: drag.x, y: drag.y };
+    const d = wirePath(from, to);
+    drag.rubber.setAttribute('d', d);
+    drag.core.setAttribute('d', d);
+  }
+
+  function endDrag(event) {
+    if (!drag || (event && event.pointerId !== drag.pointerId)) return;
+    const current = drag;
+    drag = null;
+    hub.classList.remove('over');
+    const hint = $('hub-hint');
+    if (hint) hint.textContent = 'اسحب الكابل هنا';
+    current.group.remove();
+    if (current.over && overHub(current.x, current.y)) connect(current.item, current.jack, true);
+    else setReadout('الكابل رجع مكانه. اسحب لحد موقعك في النص.', '');
+  }
+  function cancelDrag() {
+    if (!drag) return;
+    const current = drag;
+    drag = null;
+    hub.classList.remove('over');
+    const hint = $('hub-hint');
+    if (hint) hint.textContent = 'اسحب الكابل هنا';
+    current.group.remove();
+  }
+
+  function toggle(item, jack) {
+    if (connected.has(item.slug)) disconnect(item.slug);
+    else connect(item, jack, false);
+  }
+
+  function connect(item, jack, fromDrag) {
+    if (connected.has(item.slug)) return;
+    const from = socketCenter(jack);
+    const to = hubAnchor(from);
+    const w = cableWidth(item.activeInstalls);
+    const legacy = jack.dataset.compat === 'legacy';
+    const d = wirePath(from, to);
+    const group = document.createElementNS(SVG_NS, 'g');
+    group.setAttribute('class', 'wire' + (legacy ? ' wire-legacy' : ''));
+    group.dataset.slug = item.slug;
+    const rubber = makePath('wire-rubber', d, w + 4);
+    const core = makePath('wire-core', d, w);
+    group.append(rubber, core);
+    wires.appendChild(group);
+
+    connected.set(item.slug, { item, jack, group, rubber, core, width: w });
+    jack.classList.add('connected');
+    jack.setAttribute('aria-pressed', 'true');
+    jack.setAttribute('aria-label', 'افصل ' + item.name + ' عن موقعك');
+
+    // light pulse runs from the plugin to the site
+    if (!REDUCE) {
+      const len = core.getTotalLength ? core.getTotalLength() : 0;
+      if (len > 0) {
+        const dash = Math.max(14, len * 0.08);
+        const pulse = makePath('wire-pulse', d, Math.max(2, w * 0.42));
+        pulse.setAttribute('stroke-dasharray', dash.toFixed(1) + ' ' + (len + dash).toFixed(1));
+        group.appendChild(pulse);
+        const anim = pulse.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -(len + dash) }], { duration: 720, easing: 'cubic-bezier(.3,.1,.2,1)' });
+        anim.onfinish = () => pulse.remove();
+        if (!fromDrag) {
+          core.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 520, easing: 'ease-out' });
+          core.setAttribute('stroke-dasharray', len.toFixed(1));
+        }
+      }
+    }
+
+    updateHub();
+    const count = connected.size;
+    setReadout(item.name + ' اتوصل بموقعك.', detailFor(item));
+    if (count === 1) say('act', { rotate: false });
+    else if (count === 3) say('act');
+    $('clear-all').hidden = false;
+  }
+
+  function disconnect(slug, announce = true) {
+    const entry = connected.get(slug);
+    if (!entry) return;
+    entry.group.remove();
+    connected.delete(slug);
+    entry.jack.classList.remove('connected');
+    entry.jack.setAttribute('aria-pressed', 'false');
+    entry.jack.setAttribute('aria-label', 'وصّل ' + entry.item.name + ' بموقعك');
+    updateHub();
+    if (announce) setReadout(entry.item.name + ' اتفصل عن موقعك.', '');
+    $('clear-all').hidden = connected.size === 0;
+  }
+
+  function updateHub() {
+    $('hub-count').textContent = String(connected.size);
+    $('hub-sub').textContent = connected.size === 0 ? 'إضافة موصولة' : (connected.size === 1 ? 'إضافة موصولة' : 'إضافات موصولة');
+  }
+
+  function redrawAll() {
+    connected.forEach((entry, slug) => {
+      const from = socketCenter(entry.jack);
+      const to = hubAnchor(from);
+      const d = wirePath(from, to);
+      entry.rubber.setAttribute('d', d);
+      entry.core.setAttribute('d', d);
+    });
+  }
+
+  // Every few seconds one connected cable carries a pulse from the plugin to the site.
+  function pulseConnected() {
+    if (REDUCE || drag || connected.size === 0 || document.hidden) return;
+    const entries = [...connected.values()];
+    const entry = entries[Math.floor(Math.random() * entries.length)];
+    const core = entry.core;
+    const len = core && core.getTotalLength ? core.getTotalLength() : 0;
+    if (!len) return;
+    const dash = Math.max(14, len * 0.07);
+    const pulse = makePath('wire-pulse', core.getAttribute('d'), Math.max(2, entry.width * 0.4));
+    pulse.setAttribute('stroke-dasharray', dash.toFixed(1) + ' ' + (len + dash).toFixed(1));
+    entry.group.appendChild(pulse);
+    const anim = pulse.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -(len + dash) }], { duration: 900, easing: 'ease-in-out' });
+    anim.onfinish = () => pulse.remove();
+  }
+  window.setInterval(pulseConnected, 6500);
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') showClosed('empty');
+  else render();
+})();
+</script>
+</body>
+</html>

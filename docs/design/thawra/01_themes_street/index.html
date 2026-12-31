@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="themes-street">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شارع الفتارين — القوالب · KNOuX</title>
+<meta name="description" content="نموذج تصميم تفاعلي: شارع الفتارين — القوالب. كل قالب واجهة محل على أسفلت مبلل، ونورها على قدر حداثة آخر تحديث.">
+<style>
+:root{
+  --bg-0:#080611; --bg-1:#0d0a1b; --bg-2:#100c23;
+  --brand:#8a5cf3; --gold:#e5a63b; --violet-soft:#ceb3fa;
+  --text-1:#f5f1ff; --text-2:#d3c9ea; --text-3:#a99fc5; --text-4:#877d9f;
+  --line:rgba(206,179,250,.18);
+  --brass:#e5a63b; --brass-dim:rgba(229,166,59,.45);
+  --danger:#ff9c9c;
+  --sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* ---------- the night scene ---------- */
+/* Mobile: tighten the header so the first shop gets more room */
+@media (max-width:760px){
+  .head{padding:10px 16px 12px}
+  .head h1{font-size:22px;margin-bottom:2px}
+  .lede{font-size:12px;margin:2px 0 0}
+  .source-plate{padding:5px 9px;font-size:12px;gap:2px 8px}
+}
+.scene{position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(90% 55% at 18% 0%, rgba(138,92,243,.24), transparent 62%),
+    radial-gradient(70% 48% at 82% 100%, rgba(229,166,59,.16), transparent 65%),
+    linear-gradient(180deg,#04030b 0%,#0a0719 42%,#120c29 66%,#0a0716 100%);
+}
+.sky-glow{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(46% 30% at 68% 26%, rgba(206,179,250,.13), transparent 70%),
+    radial-gradient(30% 22% at 22% 38%, rgba(138,92,243,.16), transparent 72%);
+}
+.skyline{position:absolute;left:0;right:0;bottom:148px;width:100%;height:200px;opacity:.9;pointer-events:none}
+.rain{position:absolute;inset:-30% -10% -10% -10%;pointer-events:none;opacity:.10;mix-blend-mode:screen;
+  background-image:repeating-linear-gradient(104deg,transparent 0 26px,rgba(214,226,255,.75) 26px 27px,transparent 27px 58px);
+  background-size:auto 220px;animation:rainfall 1.6s linear infinite;
+}
+.rain.b{opacity:.07;background-size:auto 170px;background-image:repeating-linear-gradient(102deg,transparent 0 34px,rgba(206,179,250,.7) 34px 35px,transparent 35px 72px);animation-duration:2.3s;animation-delay:-.8s}
+@keyframes rainfall{to{background-position:-150px 220px}}
+
+.ground{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(60% 120% at 24% 0%, rgba(229,166,59,.16), transparent 62%),
+    radial-gradient(46% 110% at 74% 0%, rgba(138,92,243,.22), transparent 64%),
+    linear-gradient(180deg,#0c0820 0%,#070512 46%,#04030a 100%);
+  border-top:1px solid rgba(206,179,250,.16);
+  box-shadow:inset 0 12px 26px rgba(0,0,0,.55);
+}
+.ground::after{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(206,179,250,.22),transparent)}
+
+/* ---------- header ---------- */
+.head{position:absolute;inset-inline:0;top:0;z-index:20;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  padding:20px 40px 30px;pointer-events:none;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(180deg,rgba(4,3,11,.94) 0%,rgba(4,3,11,.72) 55%,transparent 100%);
+}
+.kicker{margin:0 0 4px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(26px,2.4vw,36px);line-height:1.15;font-weight:800;letter-spacing:-.01em;color:#fbf7ff;text-shadow:0 2px 24px rgba(138,92,243,.35)}
+.lede{margin:6px 0 0;font-size:13.5px;color:var(--text-2);max-width:560px}
+.lede .hint-legend{color:#f0d9a8}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 14px;max-width:430px;padding:10px 14px;font-size:12px;line-height:1.5;
+  color:var(--text-2);background:rgba(10,7,22,.74);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+/* ---------- the street ---------- */
+.street{position:absolute;inset:0;z-index:5;display:flex;align-items:stretch;gap:44px;
+  padding-inline:8vw 4vw;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scrollbar-width:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;
+}
+.street::-webkit-scrollbar{display:none}
+.street.dragging{cursor:grabbing}
+.street.dragging .window{pointer-events:none}
+
+.shop{position:relative;flex:0 0 400px;height:100%;
+  --win-top:166px; --win-h:clamp(280px,45vh,404px);
+  --light:.9; --stripe-a:#d8a24c; --stripe-b:#2a1a4a; --wall-a:#171030; --wall-b:#100b24;
+}
+.facade{position:absolute;inset-inline:0;top:114px;bottom:148px;border-radius:7px 7px 0 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 1px, transparent 1px 64px),
+    linear-gradient(180deg,var(--wall-a),var(--wall-b));
+  box-shadow:inset 0 0 0 1px rgba(206,179,250,.09), inset 0 -40px 60px rgba(0,0,0,.35), 0 30px 60px rgba(0,0,0,.5);
+}
+.facade::before{content:"";position:absolute;top:-15px;inset-inline:-10px;height:17px;border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,#181130,#0c091c);border:1px solid rgba(206,179,250,.13);border-bottom:0;
+  box-shadow:0 -6px 18px rgba(0,0,0,.4)}
+.shop:nth-child(3n) .facade{top:96px}
+.shop:nth-child(4n+2) .facade{top:128px}
+.shop:nth-child(5n) .facade{top:104px}
+
+.lamp{position:absolute;top:62px;inset-inline-start:50%;width:280px;height:150px;transform:translateX(50%);
+  background:radial-gradient(50% 50% at 50% 50%, rgba(255,214,140,.6), transparent 72%);
+  opacity:calc(.06 + .94*var(--light));filter:blur(5px);pointer-events:none}
+
+.awning{position:absolute;top:50px;inset-inline:5%;height:38px;border-radius:7px 7px 2px 2px;
+  background:repeating-linear-gradient(90deg,var(--stripe-a) 0 20px,var(--stripe-b) 20px 40px);
+  box-shadow:0 12px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2);opacity:.94}
+.awning::after{content:"";position:absolute;inset-inline:0;top:100%;height:12px;
+  background:repeating-linear-gradient(90deg,var(--stripe-a) 0 20px,var(--stripe-b) 20px 40px);
+  -webkit-mask:radial-gradient(10px 12px at 50% 0,#000 96%,transparent 100%) 0 0/20px 12px repeat-x;
+  mask:radial-gradient(10px 12px at 50% 0,#000 96%,transparent 100%) 0 0/20px 12px repeat-x;
+  filter:brightness(.82)}
+
+.sign{position:absolute;top:96px;inset-inline-start:50%;transform:translateX(50%) rotate(-1.4deg);z-index:6;
+  display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 18px 6px;min-width:190px;max-width:88%;
+  background:linear-gradient(180deg,#1c1436,#0d0920);border:1px solid var(--brass-dim);border-radius:6px;
+  box-shadow:0 14px 26px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.09);pointer-events:none;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shop:nth-child(even) .sign{transform:translateX(50%) rotate(1.1deg)}
+.window:hover ~ .sign,.window:focus-visible ~ .sign{transform:translateX(50%) rotate(0deg) scale(1.02)}
+.sign-name{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:18px;line-height:1.2;color:#f8e9c8;letter-spacing:.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sign-author{direction:ltr;unicode-bidi:isolate;font-size:12px;line-height:1.35;color:#c8b58c;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.window{position:absolute;top:var(--win-top);inset-inline-start:50%;transform:translateX(50%);width:min(320px,82%);height:var(--win-h);
+  padding:0;border:0;background:none;cursor:pointer;border-radius:10px;z-index:5;
+  transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.window:hover{transform:translateX(50%) translateY(-4px)}
+.window:focus-visible{outline-offset:6px}
+.glass{display:block;position:relative;width:100%;height:100%;padding:9px;border-radius:10px;
+  background:linear-gradient(160deg,#33240f,#120c24 55%,#0b0818);
+  box-shadow:0 0 0 2px var(--brass-dim), 0 0 0 6px rgba(12,9,26,.94), 0 0 0 7px rgba(206,179,250,.16),
+    0 26px 60px rgba(0,0,0,.62), 0 0 calc(30px + 50px*var(--light)) rgba(229,166,59, calc(.10 + .30*var(--light)));
+}
+.pane{position:relative;display:block;width:100%;height:100%;border-radius:4px;overflow:hidden;background:#0b0818}
+.pane img{display:block;width:100%;height:100%;object-fit:cover;
+  filter:brightness(calc(.30 + .70*var(--light))) saturate(calc(.42 + .58*var(--light)));
+  transition:filter .45s ease, transform .5s cubic-bezier(.2,.7,.2,1)}
+.window:hover .pane img,.window:focus-visible .pane img{transform:scale(1.035);filter:brightness(calc(.42 + .58*var(--light))) saturate(calc(.55 + .45*var(--light)))}
+.glare{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.03) 24%,transparent 42%,transparent 70%,rgba(229,166,59,.10) 100%);
+  opacity:calc(.25 + .6*var(--light));mix-blend-mode:screen}
+.knock-tag{position:absolute;inset-inline:0;bottom:12px;margin-inline:auto;width:max-content;max-width:88%;
+  padding:5px 12px;border-radius:999px;font-size:12.5px;color:#fbeed0;background:rgba(8,6,17,.82);
+  border:1px solid rgba(229,166,59,.5);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.window:hover .knock-tag,.window:focus-visible .knock-tag{opacity:1;transform:none}
+.ripple{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,240,205,.9);opacity:0;pointer-events:none}
+.shop.is-knocking .ripple{animation:knock .62s ease-out}
+.shop.is-knocking .pane{animation:tap .32s ease-out}
+@keyframes knock{0%{transform:scale(.35);opacity:.95}100%{transform:scale(4.6);opacity:0}}
+@keyframes tap{0%{transform:scale(1)}35%{transform:scale(.985)}100%{transform:scale(1)}}
+
+.plate{position:absolute;top:calc(var(--win-top) + var(--win-h) + 13px);inset-inline-start:50%;transform:translateX(50%);
+  display:flex;align-items:center;gap:8px;margin:0;padding:5px 12px;max-width:92%;white-space:nowrap;
+  font-size:12.5px;color:#e2d3ad;background:rgba(9,6,20,.78);border:1px solid rgba(229,166,59,.3);border-radius:5px;z-index:5}
+.plate .sep{opacity:.5}
+.plate .light-pct{color:#f5dc9e}
+.plate bdi{color:#f1e6c8}
+
+.reflect{position:absolute;bottom:12px;inset-inline-start:50%;transform:translateX(50%);width:min(320px,82%);height:106px;overflow:hidden;
+  border-radius:0 0 12px 12px;pointer-events:none;z-index:1;
+  opacity:calc(.10 + .30*var(--light));filter:blur(4.5px) saturate(1.1) brightness(.82);
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 90%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),transparent 90%)}
+.reflect img{display:block;width:100%;height:auto;transform:scaleY(-1)}
+.window:hover ~ .reflect,.window:focus-visible ~ .reflect{opacity:calc(.16 + .38*var(--light));filter:blur(3.8px) saturate(1.15) brightness(.86)}
+
+/* ---------- walker (KNOUX) ---------- */
+.walker{position:absolute;z-index:24;inset-inline-start:26px;bottom:64px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.walker img{display:block;height:136px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(229,166,59,.22));animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bubble{position:relative;margin:0 0 2px;max-width:240px;padding:8px 13px 9px;font-size:13px;line-height:1.55;color:#fbf4e4;
+  background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;
+  box-shadow:0 16px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07)}
+.bubble[hidden]{display:none}
+.bubble::after{content:"";position:absolute;bottom:-6px;inset-inline-start:16px;width:11px;height:11px;background:#140e2a;border-inline-end:1px solid rgba(229,166,59,.45);border-bottom:1px solid rgba(229,166,59,.45);transform:rotate(45deg)}
+
+/* ---------- bottom bar ---------- */
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:26;height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 32px;background:linear-gradient(180deg,rgba(5,3,12,.55),rgba(5,3,12,.95));border-top:1px solid rgba(206,179,250,.14);
+  backdrop-filter:blur(8px);user-select:none;-webkit-user-select:none}
+.bar-walk{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-walk b{font-size:16px;color:#f8e8c2;font-weight:700}
+.ticks{display:flex;align-items:center;gap:4px}
+.tick{width:20px;height:26px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.tick::before{content:"";width:3px;height:12px;border-radius:2px;background:rgba(206,179,250,.28);transition:height .2s,background .2s,box-shadow .2s}
+.tick[aria-current="true"]::before{height:20px;background:var(--gold);box-shadow:0 0 12px rgba(229,166,59,.85)}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.bar-legend{margin:0;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.bar-legend i{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#ffe1a6,#e5a63b 70%);box-shadow:0 0 10px rgba(229,166,59,.85)}
+
+/* ---------- interior (shop open) ---------- */
+.interior{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px}
+.interior[hidden]{display:none}
+.interior-backdrop{position:absolute;inset:0;background:rgba(3,2,9,.78);backdrop-filter:blur(3px);animation:fadeIn .25s ease-out}
+.room{position:relative;width:min(1160px,94vw);height:min(690px,90vh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;
+  padding:30px 30px 26px;border-radius:18px;background:
+    radial-gradient(120% 80% at 100% 0%, rgba(138,92,243,.16), transparent 55%),
+    linear-gradient(180deg,#140e2a 0%,#0b0819 100%);
+  border:1px solid rgba(229,166,59,.34);box-shadow:0 40px 120px rgba(0,0,0,.75), 0 0 0 1px rgba(206,179,250,.08) inset, 0 0 90px rgba(138,92,243,.18);
+  animation:roomIn .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes roomIn{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
+.room-close{position:absolute;top:14px;inset-inline-end:16px;z-index:5;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;
+  background:rgba(8,6,17,.72);border:1px solid var(--line);color:var(--text-2);font-size:12.5px;cursor:pointer}
+.room-close:hover{border-color:var(--brass-dim);color:#f7e9c8}
+.room-close .x{font-size:16px;line-height:1}
+.room-info{min-width:0;overflow-y:auto;padding:26px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.25) transparent}
+.room-kicker{margin:0 0 8px;font-size:12.5px;color:var(--violet-soft);display:flex;gap:8px;align-items:center}
+.room-kicker .lat{font-size:12px;letter-spacing:.18em;color:var(--gold)}
+.room-info h2{margin:0;font-family:"Segoe UI",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;text-align:right;
+  font-size:clamp(26px,2.4vw,36px);line-height:1.12;font-weight:800;color:#fdf8ee;letter-spacing:-.01em}
+.room-author{margin:4px 0 0;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:13.5px;color:#d9c59a}
+.room-short{margin:12px 0 0;direction:ltr;unicode-bidi:isolate;text-align:right;font-size:13.5px;line-height:1.65;color:var(--text-2);max-width:56ch}
+.room-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.room-data>div{padding:9px 12px 10px;border-radius:10px;background:rgba(8,6,17,.55);border:1px solid var(--line);min-width:0}
+.room-data dt{margin:0 0 3px;font-size:12px;color:var(--text-3)}
+.room-data dd{margin:0;font-size:14.5px;font-weight:600;color:#f6efdd;overflow-wrap:anywhere}
+.room-data dd .muted{font-weight:400;font-size:12.5px;color:var(--text-3)}
+.room-note{margin:14px 0 0;font-size:12.5px;line-height:1.7;color:var(--text-3)}
+.room-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(206,179,250,.3);
+  background:rgba(13,10,27,.72);color:#f1e9ff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(206,179,250,.6)}
+.btn-primary{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.7);box-shadow:0 12px 28px rgba(229,166,59,.32), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{background:linear-gradient(180deg,#f7c166,#e1a033)}
+.btn-ghost{background:transparent;font-weight:500;font-size:13.5px}
+.room-cta-note{margin:10px 0 0;font-size:12.5px;color:var(--text-3)}
+.room-stage{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-top:16px}
+.stage-frame{margin:0;padding:10px;border-radius:12px;background:linear-gradient(160deg,#33240f,#120c24 55%,#0b0818);
+  box-shadow:0 0 0 2px var(--brass-dim), 0 26px 60px rgba(0,0,0,.6), 0 0 70px rgba(229,166,59,.16)}
+.stage-pane{border-radius:6px;overflow:hidden;background:#0b0818;aspect-ratio:4/3;position:relative}
+.stage-pane img{display:block;width:100%;height:100%;object-fit:cover}
+.stage-pane::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.16),transparent 38%,transparent 78%,rgba(229,166,59,.08));pointer-events:none;mix-blend-mode:screen}
+.room-nav{display:flex;justify-content:space-between;gap:10px}
+
+/* ---------- closed / error state ---------- */
+.closed{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:44px;padding:110px 40px 70px;text-align:start}
+.closed[hidden]{display:none}
+.closed-shutter{flex:0 0 300px;height:min(420px,52vh);border-radius:8px 8px 0 0;position:relative;
+  background:repeating-linear-gradient(180deg,#231a3c 0 14px,#151027 14px 28px);
+  box-shadow:inset 0 0 0 2px rgba(206,179,250,.16), inset 0 -60px 80px rgba(0,0,0,.5), 0 30px 60px rgba(0,0,0,.55)}
+.closed-shutter::before{content:"مقفول";position:absolute;top:38%;inset-inline:0;margin-inline:auto;width:max-content;padding:8px 26px;border:2px solid rgba(229,166,59,.6);border-radius:6px;
+  color:#f3d28f;font-weight:700;font-size:20px;background:rgba(8,6,17,.78);transform:rotate(-3deg)}
+.closed-card{max-width:520px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;color:#fbf5ff}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.closed-mascot{position:absolute;inset-inline-end:36px;bottom:78px;height:190px;width:auto;opacity:.92;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+.closed{background:radial-gradient(80% 60% at 50% 30%,rgba(138,92,243,.12),transparent 70%),rgba(4,3,11,.88)}
+
+/* ---------- mobile: the alley is vertical, designed anew ---------- */
+@media (max-width:760px){
+  .scene{display:flex;flex-direction:column}
+  .head{position:relative;inset:auto;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;padding:14px 16px 16px}
+  .head h1{font-size:26px}
+  .lede{font-size:13px;margin-top:2px}
+  .source-plate{justify-content:flex-start;max-width:none;padding:7px 10px;gap:4px 10px;font-size:12px}
+  .skyline{bottom:104px;height:140px}
+  .ground{height:104px}
+  .rain{opacity:.08}
+  .street{position:relative;inset:auto;flex:1 1 auto;min-height:0;order:1;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow-x:hidden;overflow-y:auto;
+    scroll-snap-type:y mandatory;overscroll-behavior-y:contain;cursor:auto;-webkit-overflow-scrolling:touch}
+  .shop{flex:0 0 auto;width:100%;height:100%;min-height:540px;scroll-snap-align:start;scroll-snap-stop:always;--win-top:132px;--win-h:38vh}
+  .shop:first-child{margin-top:0}
+  .facade{top:40px;bottom:92px}
+  .shop:nth-child(3n) .facade{top:34px}
+  .shop:nth-child(4n+2) .facade{top:48px}
+  .shop:nth-child(5n) .facade{top:38px}
+  .awning{top:34px;height:32px}
+  .sign{top:66px;min-width:168px;padding:6px 13px 5px}
+  .sign-name{font-size:17px}
+  .window{width:min(78vw,330px)}
+  .knock-tag{display:none}
+  .plate{font-size:12px;padding:4px 10px}
+  .reflect{width:min(78vw,330px);height:92px;bottom:10px}
+  .walker{inset-inline-start:10px;bottom:56px;gap:5px}
+  .walker img{height:92px}
+  .bubble{max-width:180px;font-size:12px;padding:6px 10px 7px;margin-bottom:2px}
+  .bar{height:56px;padding:0 14px;gap:10px}
+  .bar-hint,.bar-legend{display:none}
+  .bar-walk b{font-size:15px}
+  .ticks{gap:1px}
+  .tick{width:15px;height:26px}
+
+  .interior{padding:0}
+  .room{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0;display:flex;flex-direction:column;gap:14px;padding:14px 16px 22px;overflow-y:auto}
+  .room-close{position:sticky;top:0;align-self:flex-end;order:0;z-index:8}
+  .room-stage{order:1;padding-top:0;gap:10px}
+  .room-info{order:2;overflow:visible;padding:0 0 6px}
+  .room-info h2{font-size:27px}
+  .room-data{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room-actions{gap:8px}
+  .room-actions .btn{flex:1 1 100%}
+  .room-nav .btn{flex:1}
+  .closed{flex-direction:column-reverse;gap:20px;padding:110px 20px 60px;justify-content:flex-end}
+  .closed-shutter{flex:0 0 auto;width:min(260px,72vw);height:220px}
+  .closed-mascot{position:static;height:132px;align-self:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .rain{animation:none}
+  .walker img{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="sky-glow" aria-hidden="true"></div>
+  <svg class="skyline" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,180 V122 h58 v-26 h34 v26 h72 V96 h46 v-18 l14,-20 14,20 v18 h94 v40 h56 V84 h44 v-26 h52 v26 h30 v36 h96 V74 h58 v-20 h40 v20 h66 v46 h84 V92 h50 v-30 l12,-18 12,18 v30 h58 v36 h92 V64 h42 v-24 h60 v24 h36 v56 h74 V100 h44 v-22 h58 v22 h28 v40 h82 V88 h40 v-30 h24 v30 h40 v-28 h44 v28 h66 v52 h62 V110 h50 v-20 h40 v20 h30 v38 H1440 V180 Z" fill="#060411"/>
+    <g fill="#f4d48c" opacity=".42">
+      <rect x="96" y="112" width="6" height="8"/><rect x="118" y="112" width="6" height="8"/><rect x="300" y="100" width="6" height="8"/><rect x="420" y="92" width="6" height="8"/><rect x="640" y="86" width="6" height="8"/><rect x="760" y="98" width="6" height="8"/><rect x="900" y="104" width="6" height="8"/><rect x="1150" y="96" width="6" height="8"/><rect x="1290" y="110" width="6" height="8"/>
+    </g>
+  </svg>
+  <div class="rain" aria-hidden="true"></div>
+  <div class="rain b" aria-hidden="true"></div>
+  <div class="ground" aria-hidden="true"></div>
+
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WORDPRESS</span> · القوالب</p>
+      <h1>شارع الفتارين</h1>
+      <p class="lede">كل قالب واجهة محل على أسفلت مبلل. اسحب تمشي، واطرق الزجاج تدخل. <span class="hint-legend">نور الواجهة على قدر حداثة آخر تحديث.</span></p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span>WordPress.org Themes API</span>
+      <span><b id="src-count">12</b> من <b id="src-total">—</b></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+      <span><b>0</b> قوالب من إنتاج KNOuX</span>
+    </div>
+  </header>
+
+  <section class="street" id="street" aria-label="شارع الفتارين — واجهات القوالب" tabindex="-1"></section>
+
+  <div class="walker" id="walker">
+    <img id="mascot" src="../_assets/mascot/m-idle.png" alt="KNOuX" width="420" height="532">
+    <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+  </div>
+
+  <footer class="bar">
+    <div class="bar-walk"><span>محل</span><b id="pos-now">1</b><span>من</span><b id="pos-total">12</b></div>
+    <div class="ticks" id="ticks" role="group" aria-label="الانتقال بين المحلات"></div>
+    <p class="bar-hint" id="bar-hint">اسحب بالماوس تمشي · عجلة الماوس كمان · Enter يطرق الزجاج</p>
+    <p class="bar-legend"><i aria-hidden="true"></i> نور الواجهة = حداثة آخر تحديث</p>
+  </footer>
+
+  <div class="interior" id="interior" hidden>
+    <div class="interior-backdrop" data-close></div>
+    <div class="room" id="room" role="dialog" aria-modal="true" aria-labelledby="room-name" tabindex="-1">
+      <button class="room-close" id="room-close" type="button" data-close aria-label="اقفل وارجع للشارع"><span class="x" aria-hidden="true">×</span> اقفل</button>
+      <div class="room-info">
+        <p class="room-kicker"><span class="lat">THEME</span> · <span id="room-rank">—</span></p>
+        <h2 id="room-name" dir="ltr"></h2>
+        <p class="room-author" id="room-author" dir="ltr"></p>
+        <p class="room-short" id="room-short" dir="ltr"></p>
+        <dl class="room-data">
+          <div><dt>الإصدار</dt><dd class="lat" id="d-version">—</dd></div>
+          <div><dt>آخر تحديث</dt><dd><bdi id="d-updated">—</bdi><br><span class="muted" id="d-age"></span></dd></div>
+          <div><dt>يتطلب WordPress</dt><dd class="lat" id="d-requires">—</dd></div>
+          <div><dt>التنزيلات</dt><dd id="d-downloads">—</dd></div>
+          <div><dt>التقييم</dt><dd id="d-rating">—</dd></div>
+          <div><dt>نور الواجهة</dt><dd id="d-light">—</dd></div>
+        </dl>
+        <p class="room-note">القالب من دليل WordPress.org مش من إنتاج KNOuX. نور المحل في الشارع محسوب من تاريخ آخر تحديث حقيقي: كل ما قدم، النور خفت.</p>
+        <div class="room-actions">
+          <a class="btn btn-primary" id="room-cta" href="#">اطلب هذا القالب</a>
+          <a class="btn" id="room-preview" target="_blank" rel="noopener noreferrer">المعاينة على WordPress.org ↗</a>
+          <a class="btn btn-ghost" id="room-source" target="_blank" rel="noopener noreferrer">صفحة القالب ↗</a>
+        </div>
+        <p class="room-cta-note">الطلب بيتسجل في KNOuX كطلب WordPress على القالب ده — مفيش تركيب مباشر من هنا.</p>
+      </div>
+      <div class="room-stage">
+        <figure class="stage-frame"><div class="stage-pane"><img id="room-img" alt="" width="1200" height="900"></div></figure>
+        <div class="room-nav">
+          <button type="button" class="btn btn-ghost" id="room-prev">→ المحل السابق</button>
+          <button type="button" class="btn btn-ghost" id="room-next">المحل التالي ←</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOuX واقف عند الشارع المقفول" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">THEMES</span> · شارع الفتارين</p>
+      <h2 id="closed-title">الشارع مقفول دلوقتي</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة دليل القوالب من WordPress.org. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions">
+        <button type="button" class="btn btn-primary" id="closed-retry">حاول تاني</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px;text-align:center;background:#0d0a1b;color:#f5f1ff">النموذج ده محتاج JavaScript علشان يعرض الشارع.</p></noscript>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
+  "kind": "themes",
+  "source": "wordpress.org",
+  "endpoint": "https://api.wordpress.org/themes/info/1.2/?action=query_themes&request%5Bpage%5D=1&request%5Bper_page%5D=12&request%5Bbrowse%5D=popular&request%5Bfields%5D%5Bdescription%5D=1&request%5Bfields%5D%5Brequires%5D=1&request%5Bfields%5D%5Bscreenshot_url%5D=1&request%5Bfields%5D%5Bpreview_url%5D=1&request%5Bfields%5D%5Brating%5D=1&request%5Bfields%5D%5Bdownloaded%5D=1&request%5Bfields%5D%5Blast_updated%5D=1&request%5Bfields%5D%5Bhomepage%5D=1&request%5Bfields%5D%5Btags%5D=1&request%5Bfields%5D%5Brequires_php%5D=1&request%5Bfields%5D%5Bversion%5D=1&request%5Bfields%5D%5Bauthor%5D=1",
+  "fetchedAt": "2026-12-31T12:56:59.380Z",
+  "perPage": 12,
+  "total": 9146,
+  "pages": 763,
+  "page": 1,
+  "query": "query_themes · browse=popular · 12 fields (same field list as product themeUrl)",
+  "firstParty": 0,
+  "items": [
+    {
+      "rank": 1,
+      "name": "Ipsum",
+      "slug": "ipsum",
+      "author": "WordPress.org",
+      "version": "1.0",
+      "requiresWp": "7.2",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2026-12-08",
+      "downloaded": 16718,
+      "rating": 100,
+      "ratingCount": 2,
+      "short": "Ipsum is a blank canvas built around the blogging experience, our proposal for what a default theme should be. Named after lorem ipsum, the placeholder that fills a page until real",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/ipsum/screenshot.jpg?ver=1.0",
+      "localScreenshot": "assets/shops/ipsum.jpg",
+      "screenshotBytes": 28143,
+      "previewUrl": "https://wp-themes.com/ipsum/",
+      "sourceUrl": "https://wordpress.org/themes/ipsum/"
+    },
+    {
+      "rank": 2,
+      "name": "Twenty Twenty-Five",
+      "slug": "twentytwentyfive",
+      "author": "WordPress.org",
+      "version": "1.5",
+      "requiresWp": "6.7",
+      "requiresPhp": "7.2",
+      "lastUpdated": "2026-05-20",
+      "downloaded": 11741502,
+      "rating": 84,
+      "ratingCount": 13,
+      "short": "Twenty Twenty-Five emphasizes simplicity and adaptability. It offers flexible design options, supported by a variety of patterns for different page types, such as services and land",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/twentytwentyfive/screenshot.png?ver=1.5",
+      "localScreenshot": "assets/shops/twentytwentyfive.png",
+      "screenshotBytes": 216683,
+      "previewUrl": "https://wp-themes.com/twentytwentyfive/",
+      "sourceUrl": "https://wordpress.org/themes/twentytwentyfive/"
+    },
+    {
+      "rank": 3,
+      "name": "Hello Elementor",
+      "slug": "hello-elementor",
+      "author": "Elementor",
+      "version": "3.5.2",
+      "requiresWp": "6.0",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2026-11-03",
+      "downloaded": 16860569,
+      "rating": 84,
+      "ratingCount": 136,
+      "short": "Hello Elementor is a lightweight and minimalist WordPress theme that was built specifically to work seamlessly with the Elementor site builder plugin. The theme is free, open-sourc",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/hello-elementor/screenshot.png?ver=3.5.2",
+      "localScreenshot": "assets/shops/hello-elementor.png",
+      "screenshotBytes": 110816,
+      "previewUrl": "https://wp-themes.com/hello-elementor/",
+      "sourceUrl": "https://wordpress.org/themes/hello-elementor/"
+    },
+    {
+      "rank": 4,
+      "name": "Astra",
+      "slug": "astra",
+      "author": "Brainstorm Force",
+      "version": "4.14.7",
+      "requiresWp": "5.3",
+      "requiresPhp": "5.3",
+      "lastUpdated": "2026-12-30",
+      "downloaded": 28771222,
+      "rating": 98,
+      "ratingCount": 6582,
+      "short": "The Astra WordPress theme is lightning-fast and highly customizable. It has over 1 million downloads and the only theme in the world with 6,000+ five-star reviews! It’s ideal for p",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/astra/screenshot.jpg?ver=4.14.7",
+      "localScreenshot": "assets/shops/astra.jpg",
+      "screenshotBytes": 366434,
+      "previewUrl": "https://wp-themes.com/astra/",
+      "sourceUrl": "https://wordpress.org/themes/astra/"
+    },
+    {
+      "rank": 5,
+      "name": "Twenty Twenty-Four",
+      "slug": "twentytwentyfour",
+      "author": "WordPress.org",
+      "version": "1.6",
+      "requiresWp": "6.4",
+      "requiresPhp": "7.0",
+      "lastUpdated": "2026-08-19",
+      "downloaded": 10741342,
+      "rating": 76,
+      "ratingCount": 40,
+      "short": "Twenty Twenty-Four is designed to be flexible, versatile and applicable to any website. Its collection of templates and patterns tailor to different needs, such as presenting a bus",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/twentytwentyfour/screenshot.png?ver=1.6",
+      "localScreenshot": "assets/shops/twentytwentyfour.png",
+      "screenshotBytes": 721059,
+      "previewUrl": "https://wp-themes.com/twentytwentyfour/",
+      "sourceUrl": "https://wordpress.org/themes/twentytwentyfour/"
+    },
+    {
+      "rank": 6,
+      "name": "Kadence",
+      "slug": "kadence",
+      "author": "Nexcess",
+      "version": "1.6.0.2",
+      "requiresWp": "6.6",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2026-12-04",
+      "downloaded": 6484981,
+      "rating": 98,
+      "ratingCount": 462,
+      "short": "Kadence Theme is a lightweight yet full featured WordPress theme for creating beautiful fast loading and accessible websites, easier than ever. It features an easy to use drag and ",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/kadence/screenshot.png?ver=1.6.0.2",
+      "localScreenshot": "assets/shops/kadence.png",
+      "screenshotBytes": 285277,
+      "previewUrl": "https://wp-themes.com/kadence/",
+      "sourceUrl": "https://wordpress.org/themes/kadence/"
+    },
+    {
+      "rank": 7,
+      "name": "Twenty Twenty-Three",
+      "slug": "twentytwentythree",
+      "author": "WordPress.org",
+      "version": "1.7",
+      "requiresWp": "6.1",
+      "requiresPhp": "5.6",
+      "lastUpdated": "2026-08-19",
+      "downloaded": 8898061,
+      "rating": 68,
+      "ratingCount": 61,
+      "short": "Twenty Twenty-Three is designed to take advantage of the new design tools introduced in WordPress 6.1. With a clean, blank base as a starting point, this default theme includes ten",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/twentytwentythree/screenshot.png?ver=1.7",
+      "localScreenshot": "assets/shops/twentytwentythree.png",
+      "screenshotBytes": 81654,
+      "previewUrl": "https://wp-themes.com/twentytwentythree/",
+      "sourceUrl": "https://wordpress.org/themes/twentytwentythree/"
+    },
+    {
+      "rank": 8,
+      "name": "Extendable",
+      "slug": "extendable",
+      "author": "Extendify",
+      "version": "2.2.3",
+      "requiresWp": "6.6",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2026-12-03",
+      "downloaded": 1073384,
+      "rating": 100,
+      "ratingCount": 4,
+      "short": "Extendable is a distinct, dynamic block theme designed as a canvas for your next online venture. Sporting multiple style variations, Extendable is the most expressive block theme y",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/extendable/screenshot.png?ver=2.2.3",
+      "localScreenshot": "assets/shops/extendable.png",
+      "screenshotBytes": 341138,
+      "previewUrl": "https://wp-themes.com/extendable/",
+      "sourceUrl": "https://wordpress.org/themes/extendable/"
+    },
+    {
+      "rank": 9,
+      "name": "Blocksy",
+      "slug": "blocksy",
+      "author": "Creative Themes",
+      "version": "2.1.67",
+      "requiresWp": "6.7",
+      "requiresPhp": "7.0",
+      "lastUpdated": "2026-12-29",
+      "downloaded": 8498421,
+      "rating": 100,
+      "ratingCount": 882,
+      "short": "Blocksy is a fast, modern WordPress theme with advanced WooCommerce support and full compatibility with the block editor.",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/blocksy/screenshot.jpg?ver=2.1.67",
+      "localScreenshot": "assets/shops/blocksy.jpg",
+      "screenshotBytes": 366028,
+      "previewUrl": "https://wp-themes.com/blocksy/",
+      "sourceUrl": "https://wordpress.org/themes/blocksy/"
+    },
+    {
+      "rank": 10,
+      "name": "OceanWP",
+      "slug": "oceanwp",
+      "author": "oceanwp",
+      "version": "4.3.0",
+      "requiresWp": "5.9",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2026-12-21",
+      "downloaded": 10492864,
+      "rating": 98,
+      "ratingCount": 5725,
+      "short": "OceanWP is the perfect theme for your project. Lightweight and highly extendable, it will enable you to create almost any type of website such a blog, portfolio, business website a",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/oceanwp/screenshot.png?ver=4.3.0",
+      "localScreenshot": "assets/shops/oceanwp.png",
+      "screenshotBytes": 84869,
+      "previewUrl": "https://wp-themes.com/oceanwp/",
+      "sourceUrl": "https://wordpress.org/themes/oceanwp/"
+    },
+    {
+      "rank": 11,
+      "name": "Hello Biz",
+      "slug": "hello-biz",
+      "author": "Elementor",
+      "version": "1.2.2",
+      "requiresWp": "6.0",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2026-05-24",
+      "downloaded": 645096,
+      "rating": 44,
+      "ratingCount": 6,
+      "short": "Hello Biz is a free, user-friendly Hybrid WordPress Theme that was crafted for seamless integration with the Elementor site builder and tailored specifically for business websites.",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/hello-biz/screenshot.png?ver=1.2.2",
+      "localScreenshot": "assets/shops/hello-biz.png",
+      "screenshotBytes": 185239,
+      "previewUrl": "https://wp-themes.com/hello-biz/",
+      "sourceUrl": "https://wordpress.org/themes/hello-biz/"
+    },
+    {
+      "rank": 12,
+      "name": "GeneratePress",
+      "slug": "generatepress",
+      "author": "Tom",
+      "version": "3.6.1",
+      "requiresWp": "6.5",
+      "requiresPhp": "7.4",
+      "lastUpdated": "2025-12-01",
+      "downloaded": 7356034,
+      "rating": 98,
+      "ratingCount": 1428,
+      "short": "GeneratePress is a lightweight WordPress theme built with a focus on speed and usability. Performance is important to us, which is why a fresh GeneratePress install adds less than ",
+      "screenshotUrl": "https://ts.w.org/wp-content/themes/generatepress/screenshot.png?ver=3.6.1",
+      "localScreenshot": "assets/shops/generatepress.png",
+      "screenshotBytes": 70674,
+      "previewUrl": "https://wp-themes.com/generatepress/",
+      "sourceUrl": "https://wordpress.org/themes/generatepress/"
+    }
+  ]
+};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOBILE_Q = window.matchMedia('(max-width: 760px)');
+  const $ = (id) => document.getElementById(id);
+
+  // KNOUX lines quoted from the recorded persona (persona-ar-EG.json, pages.wordpress / serious)
+  const PERSONA = {
+    enter: ['نورت الحي'],
+    act: ['بتقلب في القوالب زي اللي بينقي شقة', 'القالب ده واجهته بحري', 'آخر تحديث مهم، زي تاريخ الصلاحية', 'ماتحكمش من الصورة بس', 'دوّر براحتك، الدليل واسع', 'اللي من دليل WordPress.org مكتوب عليه، مش هننسبه لنفسنا'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية', 'الطلب ماكملش، مفيش داعي تكرره بسرعة'],
+    offline: ['مفيش اتصال دلوقتي، هنستنتى', 'النت فصل، ماتقفلش الصفحة']
+  };
+
+  const PALETTES = [
+    ['#d8a24c', '#2a1a4a', '#181131', '#100b24'],
+    ['#c9794e', '#1c1232', '#171030', '#0f0a21'],
+    ['#a98bea', '#241640', '#1a1234', '#110c26'],
+    ['#e3c078', '#1a1333', '#151030', '#0e0a20']
+  ];
+
+  const SNAPSHOT = (() => {
+    try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; }
+  })();
+
+  // Snapshot fields are data, never markup: local assets must match the recorded
+  // asset folder, outbound links must be https URLs, request URLs are built by URLSearchParams.
+  const ASSET_RE = /^assets\/shops\/[a-z0-9-]+\.(png|jpg|jpeg|webp|gif)$/;
+  const localAsset = (value) => (typeof value === 'string' && ASSET_RE.test(value) ? value : '');
+  const safeHttps = (value) => {
+    try {
+      const url = new URL(String(value || ''));
+      return url.protocol === 'https:' ? url.href : '';
+    } catch (error) { return ''; }
+  };
+
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const NOW = Date.now();
+  const DAY = 86400000;
+  let items = [];
+  let shops = [];
+  let activeIndex = -1;
+  let openIndex = -1;
+  let lastFocus = null;
+  let bubbleCount = 0;
+
+  const fmtInt = new Intl.NumberFormat('en-US');
+  const fmtDate = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+
+  const ageDays = (iso) => Math.max(0, (NOW - Date.parse(iso + 'T12:00:00Z')) / DAY);
+  const lightFor = (days) => Math.max(0.06, Math.min(1, 1 - days / 600));
+  const ageLabel = (days) => {
+    const n = Math.floor(days);
+    if (n <= 0) return 'آخر تحديث النهاردة';
+    if (n === 1) return 'منذ يوم';
+    if (n === 2) return 'منذ يومين';
+    if (n <= 10) return 'منذ ' + n + ' أيام';
+    return 'منذ ' + n + ' يومًا';
+  };
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble');
+    if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    const text = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+    bubble.textContent = text;
+    bubble.hidden = false;
+  }
+
+  function showClosed(kind) {
+    $('street').hidden = true;
+    $('walker').hidden = true;
+    $('closed').hidden = false;
+    const empty = kind === 'empty';
+    $('closed-title').textContent = empty ? 'مفيش محلات في الشارع' : 'الشارع مقفول دلوقتي';
+    $('closed-msg').textContent = empty
+      ? 'دليل WordPress.org رجّع صفر قوالب في اللقطة دي. مفيش حاجة نعرضها بدلًا منها.'
+      : 'تعذّر قراءة دليل القوالب من WordPress.org. مفيش بيانات محفوظة نعرضها.';
+    $('closed-line').textContent = (empty ? PERSONA.act[4] : PERSONA.serious[0]);
+    const retry = $('closed-retry');
+    retry.onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('state');
+      history.replaceState(null, '', url.toString());
+      location.reload();
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  function renderStreet() {
+    const street = $('street');
+    const src = SNAPSHOT;
+    if (!src || !Array.isArray(src.items)) { showClosed('error'); return; }
+    items = src.items.slice(0, 12);
+    if (items.length === 0) { showClosed('empty'); return; }
+
+    $('src-count').textContent = String(items.length);
+    $('src-total').textContent = fmtInt.format(src.total || items.length);
+    $('src-at').textContent = fmtStamp.format(new Date(src.fetchedAt)) + ' UTC';
+    $('pos-total').textContent = String(items.length);
+
+    const frag = document.createDocumentFragment();
+    items.forEach((item, index) => {
+      const days = ageDays(item.lastUpdated);
+      const light = lightFor(days);
+      const palette = PALETTES[index % PALETTES.length];
+      const shop = document.createElement('article');
+      shop.className = 'shop';
+      shop.dataset.slug = item.slug;
+      shop.style.setProperty('--light', light.toFixed(3));
+      shop.style.setProperty('--stripe-a', palette[0]);
+      shop.style.setProperty('--stripe-b', palette[1]);
+      shop.style.setProperty('--wall-a', palette[2]);
+      shop.style.setProperty('--wall-b', palette[3]);
+
+      const facade = document.createElement('div');
+      facade.className = 'facade';
+
+      const lamp = document.createElement('span');
+      lamp.className = 'lamp';
+      lamp.setAttribute('aria-hidden', 'true');
+      facade.appendChild(lamp);
+
+      const awning = document.createElement('div');
+      awning.className = 'awning';
+      awning.setAttribute('aria-hidden', 'true');
+      facade.appendChild(awning);
+
+      const sign = document.createElement('div');
+      sign.className = 'sign';
+      const signName = document.createElement('b');
+      signName.className = 'sign-name';
+      signName.textContent = item.name;
+      const signAuthor = document.createElement('span');
+      signAuthor.className = 'sign-author';
+      signAuthor.textContent = 'by ' + (item.author || 'Author not stated');
+      sign.append(signName, signAuthor);
+      facade.appendChild(sign);
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'window';
+      button.dataset.index = String(index);
+      button.setAttribute('aria-label', 'اطرق زجاج قالب ' + item.name + ' — آخر تحديث ' + fmtDate.format(new Date(item.lastUpdated + 'T12:00:00Z')));
+      const glass = document.createElement('span');
+      glass.className = 'glass';
+      const pane = document.createElement('span');
+      pane.className = 'pane';
+      const img = document.createElement('img');
+      const shopShot = localAsset(item.localScreenshot);
+      img.src = shopShot;
+      img.alt = 'معاينة قالب ' + item.name;
+      img.width = 1200; img.height = 900;
+      img.loading = index < 3 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.hidden = !shopShot;
+      const glare = document.createElement('span');
+      glare.className = 'glare';
+      glare.setAttribute('aria-hidden', 'true');
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      const tag = document.createElement('span');
+      tag.className = 'knock-tag';
+      tag.setAttribute('aria-hidden', 'true');
+      tag.textContent = 'اطرق الزجاج';
+      pane.append(img, glare, ripple, tag);
+      glass.appendChild(pane);
+      button.appendChild(glass);
+      facade.appendChild(button);
+
+      const plate = document.createElement('p');
+      plate.className = 'plate';
+      const v = document.createElement('span');
+      v.className = 'lat';
+      v.textContent = 'v' + (item.version || '—');
+      const sep1 = document.createElement('span');
+      sep1.className = 'sep'; sep1.textContent = '·';
+      const upd = document.createElement('span');
+      upd.append('آخر تحديث ');
+      const bdi = document.createElement('bdi');
+      bdi.textContent = fmtDate.format(new Date(item.lastUpdated + 'T12:00:00Z'));
+      upd.appendChild(bdi);
+      const sep2 = document.createElement('span');
+      sep2.className = 'sep'; sep2.textContent = '·';
+      const pct = document.createElement('span');
+      pct.className = 'light-pct';
+      pct.textContent = 'نور ' + Math.round(light * 100) + '٪';
+      plate.append(v, sep1, upd, sep2, pct);
+      facade.appendChild(plate);
+
+      const reflect = document.createElement('div');
+      reflect.className = 'reflect';
+      reflect.setAttribute('aria-hidden', 'true');
+      const rimg = document.createElement('img');
+      rimg.src = shopShot;
+      rimg.alt = '';
+      rimg.loading = 'lazy';
+      rimg.decoding = 'async';
+      rimg.hidden = !shopShot;
+      reflect.appendChild(rimg);
+
+      shop.append(facade, reflect);
+      frag.appendChild(shop);
+      shops.push(shop);
+    });
+    street.appendChild(frag);
+
+    // ticks
+    const ticks = $('ticks');
+    ticks.textContent = '';
+    items.forEach((item, index) => {
+      const tick = document.createElement('button');
+      tick.type = 'button';
+      tick.className = 'tick';
+      tick.setAttribute('aria-label', 'روح للمحل ' + (index + 1) + ': ' + item.name);
+      tick.addEventListener('click', () => goToShop(index));
+      ticks.appendChild(tick);
+    });
+
+    // open handlers
+    street.addEventListener('click', (event) => {
+      const button = event.target.closest('.window');
+      if (!button) return;
+      const index = Number(button.dataset.index);
+      const shop = shops[index];
+      shop.classList.add('is-knocking');
+      window.setTimeout(() => shop.classList.remove('is-knocking'), 680);
+      window.setTimeout(() => openInterior(index, button), REDUCE ? 0 : 330);
+    });
+
+    // drag to walk (mouse/pen on desktop; touch scrolls natively)
+    let drag = null;
+    street.addEventListener('pointerdown', (event) => {
+      if (MOBILE_Q.matches) return;
+      if (event.pointerType === 'touch') return;
+      if (event.button !== 0) return;
+      if (event.target.closest('.window')) return;
+      drag = { id: event.pointerId, startX: event.clientX, startScroll: street.scrollLeft, moved: 0 };
+      try { street.setPointerCapture(event.pointerId); } catch (error) {}
+    });
+    street.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.startX;
+      drag.moved = Math.max(drag.moved, Math.abs(dx));
+      if (drag.moved > 4) street.classList.add('dragging');
+      street.scrollLeft = drag.startScroll + dx;
+    });
+    const endDrag = (event) => {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      try { street.releasePointerCapture(drag.id); } catch (error) {}
+      drag = null;
+      street.classList.remove('dragging');
+    };
+    street.addEventListener('pointerup', endDrag);
+    street.addEventListener('pointercancel', endDrag);
+
+    street.addEventListener('wheel', (event) => {
+      if (MOBILE_Q.matches) return;
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      street.scrollLeft -= event.deltaY;
+      event.preventDefault();
+    }, { passive: false });
+
+    street.addEventListener('keydown', (event) => {
+      if (MOBILE_Q.matches) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      const step = 444;
+      const dir = event.key === 'ArrowLeft' ? -1 : 1;
+      street.scrollBy({ left: dir * step, behavior: REDUCE ? 'auto' : 'smooth' });
+      event.preventDefault();
+    });
+
+    let raf = 0;
+    street.addEventListener('scroll', () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; updatePosition(); });
+    }, { passive: true });
+    window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updatePosition(); }); });
+
+    say('enter', { rotate: false });
+    updatePosition();
+  }
+
+  function goToShop(index) {
+    const shop = shops[index];
+    if (!shop) return;
+    const street = $('street');
+    const behavior = REDUCE ? 'auto' : 'smooth';
+    if (MOBILE_Q.matches) {
+      street.scrollTo({ top: shop.offsetTop, behavior });
+      return;
+    }
+    try {
+      shop.scrollIntoView({ behavior, inline: 'center', block: 'nearest' });
+    } catch (error) {
+      street.scrollLeft = -index * 444;
+    }
+  }
+
+  function updatePosition() {
+    if (!shops.length) return;
+    const street = $('street');
+    let best = 0;
+    if (MOBILE_Q.matches) {
+      const h = shops[0].offsetHeight || 1;
+      best = Math.round(street.scrollTop / h);
+    } else {
+      const step = Math.abs((shops[1] ? shops[1].offsetLeft - shops[0].offsetLeft : 444)) || 444;
+      best = Math.round(Math.abs(street.scrollLeft) / step);
+    }
+    best = Math.max(0, Math.min(shops.length - 1, best));
+    if (best === activeIndex) return;
+    activeIndex = best;
+    $('pos-now').textContent = String(best + 1);
+    const ticks = $('ticks').children;
+    for (let i = 0; i < ticks.length; i++) ticks[i].setAttribute('aria-current', i === best ? 'true' : 'false');
+    if (openIndex < 0 && best > 0 && bubbleCount < 5) say('act');
+  }
+
+  /* ---------- interior ---------- */
+  function openInterior(index, trigger) {
+    if (!items[index]) return;
+    openIndex = index;
+    lastFocus = trigger || document.activeElement;
+    $('interior').hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    populateInterior();
+    $('room-close').focus({ preventScroll: true });
+  }
+
+  function closeInterior() {
+    if (openIndex < 0) return;
+    openIndex = -1;
+    $('interior').hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    say('act');
+  }
+
+  function populateInterior() {
+    const item = items[openIndex];
+    if (!item) return;
+    const days = ageDays(item.lastUpdated);
+    const light = lightFor(days);
+    $('room-rank').textContent = 'محل ' + (openIndex + 1) + ' من ' + items.length;
+    $('room-name').textContent = item.name;
+    $('room-author').textContent = 'by ' + (item.author || 'Author not stated');
+    $('room-short').textContent = item.short || '';
+    $('d-version').textContent = item.version || '—';
+    $('d-updated').textContent = fmtDate.format(new Date(item.lastUpdated + 'T12:00:00Z'));
+    $('d-age').textContent = ageLabel(days);
+    $('d-requires').textContent = item.requiresWp ? ('WordPress ' + item.requiresWp + '+') : '—';
+    $('d-downloads').textContent = fmtInt.format(item.downloaded || 0);
+    $('d-rating').textContent = item.rating > 0 ? (item.rating + '/100 · ' + fmtInt.format(item.ratingCount || 0) + ' تقييم') : 'بدون تقييم بعد';
+    $('d-light').textContent = Math.round(light * 100) + '٪' + (light < 0.5 ? ' · نور خافت' : light < 0.8 ? ' · نور متوسط' : ' · نور قوي');
+    const img = $('room-img');
+    const shot = localAsset(item.localScreenshot);
+    img.src = shot;
+    img.alt = 'معاينة قالب ' + item.name;
+    img.hidden = !shot;
+    const params = new URLSearchParams({
+      requestType: 'wordpress',
+      items: 'WordPress site; theme: ' + item.name + '; source: ' + (safeHttps(item.sourceUrl) || 'https://wordpress.org/themes/' + encodeURIComponent(item.slug)) + '; domain and hosting review; maintenance'
+    });
+    $('room-cta').href = '/contact?' + params.toString();
+    $('room-preview').href = safeHttps(item.previewUrl) || safeHttps(item.sourceUrl) || '#';
+    $('room-source').href = safeHttps(item.sourceUrl) || '#';
+    if (!REDUCE && $('room').animate) {
+      $('room').animate([{ opacity: .82, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
+    }
+  }
+
+  function stepInterior(dir) {
+    if (openIndex < 0) return;
+    openIndex = (openIndex + dir + items.length) % items.length;
+    populateInterior();
+    goToShop(openIndex);
+  }
+
+  document.addEventListener('click', (event) => {
+    const closer = event.target.closest('[data-close]');
+    if (closer) { closeInterior(); return; }
+    if (event.target && event.target.id === 'room-prev') stepInterior(-1);
+    if (event.target && event.target.id === 'room-next') stepInterior(1);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (openIndex < 0) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeInterior(); return; }
+    if (event.key === 'Tab') {
+      const room = $('room');
+      const focusable = [...room.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+
+  // boot
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') showClosed('empty');
+  else renderStreet();
+})();
+</script>
+</body>
+</html>
