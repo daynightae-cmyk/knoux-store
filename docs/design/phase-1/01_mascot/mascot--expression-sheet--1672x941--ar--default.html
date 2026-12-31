@@ -1,0 +1,52 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>mascot--expression-sheet</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  .poses{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}
+  .pose{display:flex;flex-direction:column;gap:6px;border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);border-radius:10px;padding:8px;background:color-mix(in srgb,var(--bg-2) 55%,transparent);min-width:0}
+  .pose img{width:100%;height:auto;display:block;border-radius:8px;background:var(--bg-0)}
+  .pose b{font:600 12px 'JetBrains Mono';color:var(--violet-soft)}
+  .pose span{font:400 12px/1.45 'IBM Plex Sans Arabic';color:var(--text-3)}
+  .anger{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .anger .pose img{max-height:170px;object-fit:contain}
+</style></head>
+<body class="board" style="width:1672px;height:941px">
+<header class="b-head">
+  <div class="t">KNOuX — ورقة التعبيرات<small>Phase 1 · 9 poses حقيقية + سلم anger 0→3 — كلها من نفس الهندسة: data-pose CSS variables فقط، لا رسم بديل</small></div>
+  <div class="chips"><span class="chip">DESIGNED</span><span class="chip dim">12 رندر حقيقي من كود main</span></div>
+</header>
+<div class="b-grid" style="grid-template-rows:1fr auto auto">
+
+  <section class="panel">
+    <h3>الـposes التسعة <span class="en">mascot-state.ts — القائمة الحقيقية</span><span class="cnt">9 × 600×760</span></h3>
+    <div class="poses">
+      <div class="pose"><img src="_assets/poses/dormant.png" alt="dormant"><b>dormant</b><span>سكون عميق · عيون 0.28</span></div>
+      <div class="pose"><img src="_assets/poses/idle.png" alt="idle"><b>idle</b><span>السكون · الحالة الأساسية</span></div>
+      <div class="pose"><img src="_assets/poses/writing.png" alt="writing"><b>writing</b><span>الكتابة/الإصغاء · 0.85 · −6°</span></div>
+      <div class="pose"><img src="_assets/poses/waiting.png" alt="waiting"><b>waiting</b><span>الانتظار · عيون 1.25</span></div>
+      <div class="pose"><img src="_assets/poses/success.png" alt="success"><b>success</b><span>النجاح · 0.35 + SHARDS</span></div>
+      <div class="pose"><img src="_assets/poses/error.png" alt="error"><b>error</b><span>الخطأ · anger 3 · BOLTS</span></div>
+      <div class="pose"><img src="_assets/poses/cancelled.png" alt="cancelled"><b>cancelled</b><span>الإلغاء — جاد بلا هزار</span></div>
+      <div class="pose"><img src="_assets/poses/flying.png" alt="flying"><b>flying</b><span>الحركة/الانتقال</span></div>
+      <div class="pose"><img src="_assets/poses/cheer.png" alt="cheer"><b>cheer</b><span>الاحتفال</span></div>
+    </div>
+    <p class="small dim">من <span class="mono">mascot.module.css</span>: <span class="mono">.kx[data-pose='success']{--eye-sy:.35}</span> · <span class="mono">waiting{1.25}</span> · <span class="mono">error{--eye-sy:.7;--eye-rot:14deg;--aura-o:1}</span> · <span class="mono">writing{--eye-sy:.85;--eye-rot:-6deg}</span> · <span class="mono">dormant{--eye-sy:.28;--eye-rot:-4deg}</span> — العينان تُحوَّلان بـ transform فقط.</p>
+  </section>
+
+  <section class="panel goldt">
+    <h3>سلم الغضب <span class="en">error — anger 0 → 3</span><span class="cnt">BOLTS تظهر عند 3 فقط</span></h3>
+    <div class="anger">
+      <div class="pose"><img src="_assets/poses/error-anger0.png" alt="error anger 0"><b>anger 0</b><span>خطأ هادئ — الرسالة تحمل الحقيقة</span></div>
+      <div class="pose"><img src="_assets/poses/error-anger1.png" alt="error anger 1"><b>anger 1</b><span>توتر خفيف</span></div>
+      <div class="pose"><img src="_assets/poses/error-anger2.png" alt="error anger 2"><b>anger 2</b><span>توتر واضح</span></div>
+      <div class="pose"><img src="_assets/poses/error.png" alt="error anger 3"><b>anger 3</b><span>BOLTS بنفسجية — أقصى شدة مسموحة</span></div>
+    </div>
+  </section>
+
+  <section class="panel" style="flex-direction:row;align-items:center;gap:16px">
+    <span class="chip">خط أحمر ❄️</span>
+    <p class="small" style="flex:1">لا تعبير يُعاد رسمه — كل ما تراه أعلاه <b>نفس الـSVG</b> بمتغيرات CSS · الحركة: <span class="mono">transition .18s</span> للعيون و<span class="mono">.28s cubic-bezier(.2,.8,.2,1)</span> للجسم · <b class="gold">reduced-motion: ثبات كامل</b> (الرمشة kx-blink تُطفأ) · الخطأ دائمًا بجدية تامة — لا هزار ولا رموز.</p>
+  </section>
+
+</div>
+<footer class="b-foot"><span class="mono">M-005</span><span class="mono">mascot--expression-sheet--1672x941--ar--default</span><b>DESIGNED — تصميم فقط: التطبيق لم يتغير</b><span>المصدر: KnouxMascot.tsx + mascot.module.css + mascot-state.ts @ main 614fa948</span></footer>
+</body></html>

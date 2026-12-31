@@ -1,0 +1,91 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>foundations--master</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css"></head>
+<body class="board" style="width:1672px;height:941px">
+<header class="b-head">
+  <div class="t">KNOuX Store — الأساسات البصرية<small>Phase 1 · Visual Design First · 2026-12-31 — مرجع كل ما يُصمَّم بعدها · القيم مقروءة من البريفيو الحي 127.0.0.1:3311</small></div>
+  <div class="chips"><span class="chip">DESIGNED</span><span class="chip dim">tokens فقط — صفر hex جديد</span></div>
+</header>
+<div class="b-grid" style="grid-template-columns:470px 1fr 430px;grid-template-rows:1fr 1fr">
+
+  <section class="panel" style="grid-row:1/3">
+    <h3>الألوان <span class="en">Color Tokens</span><span class="cnt">globals.css</span></h3>
+    <div class="sw"><i style="background:rgb(8 6 17)"></i><div><b>knoux-1 — rgb(8 6 17)</b><span>أعمق خلفية → --bg-0</span></div></div>
+    <div class="sw"><i style="background:rgb(13 10 27)"></i><div><b>knoux-2 — rgb(13 10 27)</b><span>سطح → --bg-1</span></div></div>
+    <div class="sw"><i style="background:rgb(16 12 35)"></i><div><b>knoux-3 — rgb(16 12 35)</b><span>سطح مرتفع → --bg-2</span></div></div>
+    <div class="sw"><i style="background:rgb(32 20 56)"></i><div><b>knoux-4 — rgb(32 20 56)</b><span>عمق وحدود داخلية</span></div></div>
+    <div class="sw"><i style="background:rgb(25 14 44)"></i><div><b>knoux-5 — rgb(25 14 44)</b><span>ظل بنفسجي</span></div></div>
+    <div class="sw"><i style="background:rgb(40 27 73)"></i><div><b>knoux-6 — rgb(40 27 73)</b><span>بنفسجي غامق</span></div></div>
+    <div class="sw"><i style="background:rgb(138 92 243)"></i><div><b>knoux-7 — rgb(138 92 243)</b><span>--brand — الهوية والتركيز</span></div></div>
+    <div class="sw"><i style="background:rgb(206 179 250)"></i><div><b>knoux-8 — rgb(206 179 250)</b><span>--violet-soft — عناوين وتفاصيل</span></div></div>
+    <div class="sw"><i style="background:rgb(229 166 59)"></i><div><b>knoux-9 — rgb(229 166 59)</b><span>--gold — القرارات والتحذير الذهبي</span></div></div>
+    <h3 style="margin-top:4px">سلّم النص <span class="en">Text ladder</span><span class="cnt">محسوبة من البريفيو</span></h3>
+    <div class="sw"><i style="background:#f5f4f7"></i><div><b>--text-1 — #f5f4f7</b><span>النص الأساسي</span></div></div>
+    <div class="sw"><i style="background:#d6d5dd"></i><div><b>--text-2 — #d6d5dd</b><span>النص الثانوي</span></div></div>
+    <div class="sw"><i style="background:#b6b4c2"></i><div><b>--text-3 — #b6b4c2</b><span>الثالثي / التسميات</span></div></div>
+    <div class="sw"><i style="background:#908da1"></i><div><b>--text-4 — #908da1</b><span>الرابعي / الشارات</span></div></div>
+    <div class="rule">ممنوع أي hex جديد — أي حاجة لون جديدة → DECISIONS.md للمالك. الألوان من tokens فقط.</div>
+  </section>
+
+  <section class="panel">
+    <h3>الخطوط <span class="en">Typography</span><span class="cnt">layout.tsx · next/font</span></h3>
+    <div class="typ">
+      <div class="f"><span class="s" style="font-family:'IBM Plex Sans Arabic'">كلمات قليلة، بصريات كثيرة</span><b>IBM Plex Sans Arabic — الأساسي</b><span>AR/UR body · --font-arabic</span></div>
+      <div class="f"><span class="s" style="font-family:'Space Grotesk'">KNOuX Store 1672</span><b>Space Grotesk — العرض</b><span>عناوين EN وأرقام · --font-grotesk</span></div>
+      <div class="f"><span class="s" style="font-family:Alexandria">غرفة المهام والمسبك</span><b>Alexandria — الواجهات الثانوية</b><span>--font-alexandria</span></div>
+      <div class="f"><span class="s" style="font-family:'JetBrains Mono'">NEEDS KEY · 1672×941</span><b>JetBrains Mono — التلمترية</b><span>أرقام وحالات وأكواد · --mono</span></div>
+    </div>
+    <p class="small dim">الحد الأدنى للنص الجديد <b class="gold">12px</b> (دستور C1) · eyebrow القائم 10px/.19em يُحفظ كما هو · التباين ≥ 4.5:1 للنص.</p>
+  </section>
+
+  <section class="panel">
+    <h3>المسافات والأبعاد <span class="en">Spacing · R3 dims</span><span class="cnt">visual-r3.css</span></h3>
+    <div class="bar">
+      <div class="b"><i style="height:6px"></i><span>4</span></div>
+      <div class="b"><i style="height:12px"></i><span>8</span></div>
+      <div class="b"><i style="height:18px"></i><span>12</span></div>
+      <div class="b"><i style="height:24px"></i><span>16</span></div>
+      <div class="b"><i style="height:30px"></i><span>20</span></div>
+      <div class="b"><i style="height:36px"></i><span>24</span></div>
+      <div class="b"><i style="height:48px"></i><span>32</span></div>
+      <div class="b"><i style="height:72px"></i><span>48</span></div>
+    </div>
+    <p class="small">فجوات اللوحات الكبرى <b class="gold">≥16px</b> · المتراكمة في العمود 12–16px · الحشو الداخلي 18–24px · <b class="gold">لا تمرير ولا قصّ صامت</b> (C1) · لمس ≥44px.</p>
+    <dl class="kv">
+      <dt>--r3-header</dt><dd class="mono">56px</dd>
+      <dt>--r3-footer</dt><dd class="mono">28px</dd>
+      <dt>--r3-sidebar</dt><dd class="mono">248px</dd>
+      <dt>--r3-rail</dt><dd class="mono">72px</dd>
+      <dt>--r3-gap</dt><dd class="mono">clamp(16px, 1.1vw, 20px)</dd>
+      <dt>--r3-pad</dt><dd class="mono">clamp(12px, 1.2vw, 20px)</dd>
+      <dt>--r3-panel</dt><dd class="mono">color-mix(bg-1 82%)</dd>
+    </dl>
+  </section>
+
+  <section class="panel goldt">
+    <h3>دخان الحواف والارتفاع <span class="en">EdgeSmoke · Elevation</span><span class="cnt">EdgeSmoke.tsx</span></h3>
+    <div style="position:relative;height:104px;border-radius:10px;border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);overflow:hidden;background:var(--bg-0)">
+      <div style="position:absolute;inset:0;background:radial-gradient(55% 60% at 100% 0%,color-mix(in srgb,var(--brand) 30%,transparent),transparent 70%),radial-gradient(50% 55% at 0% 100%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 72%)"></div>
+      <span class="mono" style="position:absolute;bottom:8px;inset-inline-start:10px;font-size:12px;color:var(--text-3)">عينة حية بنفس الوصفة — بنفسجي أعلى · ذهبي أسفل</span>
+    </div>
+    <p class="small">تدرجات ثابتة مسبقة التركيب · grain ثابت <b class="gold">≤12%</b> · contain:paint · pointer-events:none · انجراف اختياري 24–40s · <b class="gold">reduced-motion: توقف كامل</b>.</p>
+    <p class="small">الارتفاع: حد <span class="mono">1px brand</span> · ظل <span class="mono">0 0 24px brand/35%</span> · ظل <span class="mono">0 0 80px brand/18%</span> · إبراز داخلي 10% · اللوحة الأساسية +لمسة ذهبية 30%.</p>
+  </section>
+
+  <section class="panel">
+    <h3>الحركة وحالات الصدق <span class="en">Motion · Truth states</span></h3>
+    <dl class="kv">
+      <dt>WorldGate</dt><dd class="mono">620ms cubic-bezier(.2,.8,.2,1) — تُتخطى بأي إدخال</dd>
+      <dt>Sigil Warp</dt><dd class="mono">خروج 120ms fade+98% · دخول 160ms 102%→100% · 220–320ms</dd>
+      <dt>الحياة الخفيفة</dt><dd>حركة من التفاعل فقط — <b class="gold">لا دوران لا نهائي</b> · إيقاف خارج الشاشة</dd>
+      <dt>reduced-motion</dt><dd class="mono">fade 120ms فقط — بلا أي حركة أخرى</dd>
+    </dl>
+    <h3 style="margin-top:2px">حالات تُعرض بصدق <span class="en">Honest states</span></h3>
+    <div class="tchips">
+      <span class="c gold">NEEDS KEY</span><span class="c gold">AUTH REQUIRED</span><span class="c">UNKNOWN</span><span class="c">WITHHELD</span><span class="c">NOT MEASURED</span><span class="c">—</span><span class="c brand">محاكاة توضيحية</span><span class="c gold">لقطة حقيقية</span>
+    </div>
+    <p class="small dim">كل رقم/اسم/حالة في أي لوحة له مصدر في DATA_TRUTH.md · الصفر يُعرض بصدق · لا بيانات مختلقة.</p>
+  </section>
+
+</div>
+<footer class="b-foot"><span class="mono">F-001</span><span class="mono">foundations--master--1672x941--ar--default</span><b>DESIGNED — تصميم فقط: التطبيق لم يتغير</b><span>المصادر: DATA_TRUTH.md · tokens من البريفيو الحي 127.0.0.1:3311</span></footer>
+</body></html>

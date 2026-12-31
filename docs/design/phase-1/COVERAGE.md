@@ -1,0 +1,93 @@
+# COVERAGE.md — خريطة تغطية التصميم (Phase 1)
+
+الحالة: `NOT_STARTED · BOARDED (لوحات موجودة، بانتظار مراجعة) · IN_REVIEW · APPROVED · CHANGES_REQUESTED · REDLINE (مستثنى بأمر مالك)`
+آخر تحديث: 2026-12-31 — الأساس: `main` @ `614fa948`. **التصميم فقط: لا شيء من هذا مطبَّق في التطبيق.**
+
+## ملخص المحاور
+
+| المحور | الحالة | اللوحات |
+| --- | --- | --- |
+| 00_foundations | BOARDED (جزئي — لوحة رئيسية) | foundations--master |
+| 01_mascot | BOARDED (6 من 7) | identity-sheet · state-machine · expression-sheet · presence-map · safe-zones · copy-sheet — ناقص: motion-sheet |
+| 02_homepage | NOT_STARTED | — (تحت الهيدر + الفوتر — الهيدر/السبلاش/البداية خط أحمر) |
+| 03_public_website | NOT_STARTED | products · products/[slug] · wordpress(+6) · web · creative · solutions · growth(+5) · labs · about · work · contact+composer |
+| 04_foundry | NOT_STARTED | Foundry 2.0 (فكرة → سبيكة → إصدار · 7 سبائك · البوتقة · الدرج) |
+| 05_build_core (D1) | NOT_STARTED | 12 مسار + حلول P0/P1 (§7) |
+| 06_market (D2) | NOT_STARTED | 6 + market/templates/[slug] |
+| 07_ai_providers (D3) | NOT_STARTED | ai · arena · control · models · providers · router · senshial · usage · free-ai-universe · providers |
+| 08_agents (D4) | NOT_STARTED | agents · studio · workflows · agents/[slug] |
+| 09_proof_lab (D5) | NOT_STARTED | proof-lab · new · runs · runs/[id] (+ قرار DECISIONS D1) |
+| 10_command | NOT_STARTED | command + 13 |
+| 11_store | NOT_STARTED | store (+admin) |
+| 12_signal | NOT_STARTED | signal + 10 |
+| 13_support_accounts | NOT_STARTED | engineering · vpn(+releases) · support · legal · docs · proof-lab عام · account · login · register · forgot · update-password |
+| 06_design_system | NOT_STARTED | Component Library · Responsive/RTL Matrix · Sign-off Sheet |
+
+## اللوحات الموجودة فعلًا (DESIGNED — بانتظار مراجعة المالك)
+
+### 00_foundations
+| ID | اللوحة | الحالة |
+| --- | --- | --- |
+| F-001 | `foundations--master--1672x941--ar--default` — tokens · typography · spacing/R3 · EdgeSmoke/elevation · motion/truth states | DESIGNED |
+
+**المتبقي في المحور 00 (لاحقًا ضمن 06_design_system):** Gradient Library · Iconography · Buttons · Inputs/Selects · Navigation · Cards · Panels · Drawers · Modals · Empty/Error/Loading · Motion/Reduced-motion language.
+
+### 01_mascot (الشكل خط أحمر ❄️)
+| ID | اللوحة | الحالة |
+| --- | --- | --- |
+| M-004 | `mascot--identity-sheet--1672x941--ar--default` | DESIGNED |
+| M-002 | `mascot--state-machine--1672x941--ar--default` | DESIGNED |
+| M-005 | `mascot--expression-sheet--1672x941--ar--default` | DESIGNED |
+| M-001 | `mascot--presence-map--1672x941--ar--default` | DESIGNED |
+| M-006 | `mascot--safe-zones--390x844--ar--default` | DESIGNED |
+| M-003 | `mascot--copy-sheet--1672x941--ar--default` | DESIGNED |
+| — | motion-sheet (Idle/Listening/Thinking/Writing/Flying/Success/Error/Recovery + reduced-motion) | NOT_STARTED |
+| — | لقطة الرصيف الحقيقي داخل build عبر MascotRuntime (إثبات بصري) | NOT_STARTED |
+
+## خطوط حمراء — REDLINE (مستثناة بالكامل)
+
+| العنصر | القرار |
+| --- | --- |
+| Splash (KnouxIntroV3) | كما هو حرفيًا — تحسين Skip فقط (DECISIONS D5) بلا تغيير الشكل |
+| SiteHeader | كما هو — يظهر في كل لوحة غير متغيّرًا |
+| الرئيسية `/` + الفوتر | مستثناة بالكامل — أي تعديل يحتاج أمر مالك منفصل |
+| شكل التميمة (KnouxMascot 600×760) | كما هو — التصميم = Presence / States / Copy فقط |
+| WordPress Studio الداخلي + المصادقة/الأمان/RLS/APIs | تُصمَّم الصفحات فقط بلا تغيير عقود |
+
+## المسارات المستهدفة (تُوسَّع لوحةً لوحةً — الحالة الآن NOT_STARTED)
+
+### Public (02/03)
+`/` (تحت الهيدر فقط) · `/products` · `/products/[slug]` · `/wordpress` · `/wordpress/themes` · `/wordpress/plugins` · `/wordpress/patterns` · `/wordpress/blocks` · `/wordpress/solutions` · `/wordpress/starter-sites` · `/web` · `/creative` · `/solutions` · `/growth` · `/growth/content` · `/growth/google-ads` · `/growth/meta-ads` · `/growth/seo` · `/growth/social` · `/labs` · `/about` · `/work` · `/contact`
+
+### Build (05–09)
+D1: `/build` · `/build/hub` · `/build/engineering` · `/build/apps` · `/build/platform` · `/build/pipeline` · `/build/services` · `/build/deployments` · `/build/settings` · `/build/docs` · `/build/terminal` · `/build/powershell`
+D2: `/build/market` · `catalog` · `library` · `remix` · `skills` · `studio` · `templates/[slug]`
+D3: `/build/ai` · `arena` · `control` · `models` · `providers` · `router` · `senshial` · `usage` · `/build/free-ai-universe` · `/build/providers`
+D4: `/build/agents` · `studio` · `workflows` · `[slug]`
+D5: `/build/proof-lab` · `new` · `runs` · `runs/[id]`
+
+### Command / Store / Signal (10–12)
+`/command` + analytics · automations · campaigns · clients · communities · connections · creative · google · intelligence · leads · reports · settings · social
+`/store` (+ `/store/admin`)
+`/signal` + 10 مسارات فرعية
+
+### Support / Accounts (13)
+`/engineering` · `/software/kx-private-vpn` (+ releases) · `/support/kx-private-vpn` · `/legal/...` · `/docs/kx-private-vpn` · `/proof-lab` (العام) · `/account` · `/login` · `/register` · `/forgot-password` · `/update-password`
+
+## حلول أعطال التدقيق (§7) — تُغطى عند لوحات Build
+
+| Pri | العيب المؤكد | المسار | اللوحة المطلوبة | الحالة |
+| --- | --- | --- | --- | --- |
+| P0 | تداخل Current project فوق التفضيلات (.columns 289px × أبناء 602/842) | /build/settings | settings 390 + 1672 | NOT_STARTED |
+| P0 | تكسر 390: تابات + strap + picker خارج الشاشة (552px) | /build/engineering | engineering 390 | NOT_STARTED |
+| P0 | قصّ كروت Model Routing/Deployments + `<a>` 481px@390 | /build/platform | platform × 3 مقاسات | NOT_STARTED |
+| P0 | قصّ masthead عند 400px@390 | /build/deployments | deployments 390 | NOT_STARTED |
+| P1 | قصّ شرائح آخر كارت | /build/agents/workflows | workflows 1672 | NOT_STARTED |
+| P1 | Settings إنجليزية بالكامل في AR + إنجليزي مخلوط بـ7 مسارات | عدة | سياسة لغة t() | NOT_STARTED |
+| P1 | صفحة الوكيل عربي hardcoded حتى في EN | /build/agents/[slug] | EN حقيقية | NOT_STARTED |
+| OPEN | Proof Lab بلا Build sidebar | /build/proof-lab* | DECISIONS D1 | OPEN |
+| P2 | Providers 10 vs Router 15 | ai/providers · ai/router | DECISIONS D2 | OPEN |
+| P2 | ازدواج /build/providers و /build/ai/providers | — | DECISIONS D3 | OPEN |
+| P2 | 11 CSS عالمي + 49 module + مكونات ضخمة | build-wide | Blocks/Modules | NOT_STARTED |
+| P2 | accessibility.spec يغطي /build فقط | build-wide | A11y كل شاشة | NOT_STARTED |
+| P3 | Splash لا يتخطى من أول ضغطة | /build | Skip أوضح | OPEN (D5) |

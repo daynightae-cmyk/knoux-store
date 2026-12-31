@@ -1,0 +1,95 @@
+# DATA_TRUTH.md — كل رقم/اسم/حالة في التصميم ← مصدره الحقيقي
+
+قاعدة: لا رقم ولا اسم ولا حالة في أي لوحة بلا مصدر في الكود/الـAPI. المحاكاة موسومة «محاكاة توضيحية». الناقص: — / UNKNOWN / WITHHELD / NOT MEASURED / NEEDS KEY / PENDING-VERIFICATION.
+آخر تحديث: 2026-12-31 — الأساس `main` @ `614fa948dd…` (`614fa948dfcf195f5dd73b020dc54fb45140ba88`).
+
+## 1) الألوان — محسوبة من البريفيو الحي 127.0.0.1:3311 (probe.mjs، 2026-12-31)
+
+| Token | القيمة المحسوبة | المصدر |
+| --- | --- | --- |
+| --bg-0 | #080611 | resolve لـ var(--knoux-1) |
+| --bg-1 | #0d0a1b | --knoux-2 |
+| --bg-2 | #100c23 | --knoux-3 |
+| --brand | #8a5cf3 | --knoux-7 |
+| --gold | #e5a63b | --knoux-9 |
+| --violet-soft | #ceb3fa | --knoux-8 |
+| --text-1 | #f5f4f7 | --knoux-1-50 = rgb(245 244 247) |
+| --text-2 | #d6d5dd | --knoux-1-200 = rgb(214 213 221) |
+| --text-3 | #b6b4c2 | --knoux-1-300 = rgb(182 180 194) |
+| --text-4 | #908da1 | --knoux-1-400 = rgb(144 141 161) |
+| knoux-4 | rgb(32 20 56) | globals.css |
+| knoux-5 | rgb(25 14 44) | globals.css |
+| knoux-6 | rgb(40 27 73) | globals.css |
+| --err | rgb(248 113 113) | globals.css (يُستخدم في تعبيرات الخطأ) |
+| --ok / --warn | var(--knoux-8) / var(--gold) | globals.css |
+
+## 2) الخطوط — src/app/layout.tsx (next/font/google)
+
+| الخط | المتغير | الدور |
+| --- | --- | --- |
+| IBM Plex Sans Arabic | --font-arabic | النص الأساسي AR/UR (body) |
+| Space Grotesk | --font-grotesk | العناوين اللاتينية والأرقام |
+| Alexandria | --font-alexandria | واجهات ثانوية |
+| JetBrains Mono | --mono | التلمترية والأكواد والحالات |
+
+## 3) R3 والحركة — visual-r3.css + AGENTS.md (دستور C2/C5)
+
+| القيمة | المصدر |
+| --- | --- |
+| --r3-header 56px · --r3-footer 28px · --r3-sidebar 248px · --r3-rail 72px | src/components/build/r3/visual-r3.css |
+| --r3-gap clamp(16px, 1.1vw, 20px) · --r3-pad clamp(12px, 1.2vw, 20px) | visual-r3.css |
+| --r3-panel color-mix(bg-1 82%, transparent) · glow 24px/35% + 80px/18% | visual-r3.css |
+| EdgeSmoke: تدرجات ثابتة + grain ≤12% · contain:paint · pointer-events:none · انجراف 24–40s · توقف مع reduced-motion | AGENTS.md C2 (EdgeSmoke.tsx) |
+| WorldGate 620ms cubic-bezier(.2,.8,.2,1) · يُتخطى بأي إدخال · يختفي مع reduced-motion | PLAN.md §2 + WorldGate.tsx |
+| Sigil Warp: خروج 120ms fade+98% · دخول 160ms 102%→100% · 220–320ms · reduced-motion = fade 120ms | AGENTS.md C5 |
+
+## 4) التميمة — الشكل (خط أحمر ❄️) — من كود main مباشرة
+
+| الحقيقة | المصدر |
+| --- | --- |
+| رسم SVG فيكتري 600×760: إطار ذهبي مزدوج · زجاج أسود مُكسّر · 7 أشواك (SPIKES) · كتفان ذهبيان · chevron بنواة بنفسجية · أذرع بحلقات · قفازات ذهبية · حافظة «استجابة» بحرف K chrome (<text> حقيقيان) | src/components/mascot/KnouxMascot.tsx @ main |
+| SHARDS ذهبية = success/waiting · BOLTS بنفسجية = error@anger3 | KnouxMascot.tsx (مصفوفتا SHARDS/BOLTS) |
+| الـposes التسعة: dormant · idle · writing · waiting · success · error · cancelled · flying · cheer | src/components/mascot/mascot-state.ts |
+| قيم التعبير: success sy .35 · waiting 1.25 · error sy .7 rot 14° aura 1 · writing .85 / −6° · dormant .28 / −4° | mascot.module.css `.kx[data-pose=…]` |
+| الرمشة kx-blink 5.5s · eye transition .18s · body .28s cubic-bezier(.2,.8,.2,1) | mascot.module.css |
+| 12 رندر حقيقي (9 poses + error anger 0/1/2/3) عبر SSR لكود main بلا تعديل | `tools/render-mascot.mjs` → `01_mascot/_assets/poses/*.png` |
+| KnouxMascot مستخدم في main داخل: LivingSigil.tsx · BuildStudio.tsx · SentinelCompanion.tsx · MascotDock.tsx | git grep @ main |
+
+## 5) التميمة — الواقع الحالي مقابل هدف التوحيد (صريح)
+
+| الحقيقة | المصدر |
+| --- | --- |
+| الصفحات العامة حاليًا: `[data-knoux-sentinel]` @1440×900 RTL = دبوس Sentinel القديم، 64×80px في الزاوية السفلية اليمنى — لقطة حقيقية: `_assets/sentinel-pin-current.png` + corner-right.png | probe.mjs على البريفيو الحي 2026-12-31 |
+| `KnouxMascotRoot.tsx` + `src/data/knoux-mascot-persona.ar-EG.json` **ليسا في main** — موجودان في `2ce0b366` (WIP توحيد التميمة، غير مدموج) | git cat-file -e main:<path> → غير موجود |
+| في WIP root: `if (buildWorkspace \|\| pathname === '/wordpress') return null;` — استثناء /wordpress يُلغى وقت التنفيذ | git show 2ce0b366:src/components/mascot/KnouxMascotRoot.tsx |
+| العقود المحفوظة: [data-knoux-sentinel] · [data-sentinel-launcher] · .ks-trigger · #sentinel-guide-panel · أحداث knoux:sentinel-guide / knoux:sentinel-preferences | WIP KnouxMascotRoot.tsx |
+| persona v3 (ar-EG): 282 سطرًا في 17 حالة — idle 24 · listening 22 · thinking 22 · researching 22 · reading 12 · planning 12 · coding 22 · building 22 · testing 22 · reviewing 12 · debugging 12 · waiting 10 · success 22 · warning 10 · error 8 · celebrating 20 · recovering 8 | knoux-mascot-persona.ar-EG.json @ 2ce0b366 |
+| قواعد persona: minSecondsBetweenBubbles 20 · maxAutoBubblesPerPage 4 · noRepeatLast 30 · idleAfterSeconds 60 · userCanMute true · neverCoverContent true · noJokesIn [serious, states.error, states.warning, intents.frustrated, intents.urgent] | PERSONA.rules في نفس JSON — (قيم probe الأولية غير المكتملة `userCanMute:false / noJokesIn:[]` كانت نتيجة regex خاطئ على TS وليست الحقيقة) |
+| كل سطور لوحة copy-sheet منقولة حرفيًا (idle ×12، listening ×8، thinking ×8، error ×8 كامل، success ×4، warning ×3) | نفس الملف — الأسطر 6–29، 32–53، 56–77، 280–287، 244–265، 268–277 |
+
+## 6) Foundry — من كود main
+
+| الحقيقة | المصدر |
+| --- | --- |
+| SOCKET_ANGLES = 7 زوايا (2π/7) | src/components/products/foundry/pour.ts |
+| 7 سبائك · بوتقة تصبّ أعلى اليمين · smoothstep 0.66→0.96 للتبريد · المقبض فكرة→سبيكة→إصدار · `?system=<slug>` query-only | FoundryScene.tsx · pour.ts · PROGRESS.md |
+| WorldStage: lazy بـIntersectionObserver هامش 320px · frameloop='never' خارج الشاشة · كشف WebGL/reduced-motion/saveData · بديل ثابت فوري · dispose عند الخروج | src/components/worlds/WorldStage.tsx (PLAN §2) |
+
+## 7) أعطال التدقيق (§7) — أدلة حقيقية
+
+| العيب | الدليل |
+| --- | --- |
+| Settings@390: أعمدة 332px مكدسة (901+900px) · projectPanel عند top 2113 | D:\Temp\opencode\knoux-build-audit\probe-settings.json |
+| Engineering@390: تابات/strap/picker خارج الشاشة (552px) · Platform@390 قصّ 481px · Deployments@390 masthead 400px | D:\Temp\opencode\knoux-build-audit\out\ (151 PNG) + §7 |
+| Build@1672: overflowEls مسموح بها ديكور فقط (r3-warp__beam · knoux-stage__nebula · limb) — 0 أخطاء كونسول · hOverflow=false في sweep-results.json | D:\Temp\opencode\knoux-build-audit\sweep-results.json |
+
+## 8) أعداد السجلات — الحالة PENDING-VERIFICATION (تُقرأ من الكود لحظة رسم لوحة كل قسم)
+
+| البند | الحالة |
+| --- | --- |
+| 7 أنظمة/سبائك (Foundry) | VERIFIED (SOCKET_ANGLES = 7) |
+| 18 قالبًا (market/templates) | PENDING-VERIFICATION |
+| 20 وكيلًا (agents) | PENDING-VERIFICATION |
+| 16 مزودًا (free-ai-universe) | PENDING-VERIFICATION |
+| 10 PROVIDERS (ai/providers) / 15 (ai/router) | PENDING-VERIFICATION — DECISIONS D2 |
+| Labs: HELD BACK 8 / RESEARCH 2 / CANONICAL 7 | من PLAN.md §3 (6.8) — يُعاد التحقق من السجل وقت تنفيذ عالم /labs |

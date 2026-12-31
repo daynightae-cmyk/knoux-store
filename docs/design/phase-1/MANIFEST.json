@@ -1,0 +1,102 @@
+{
+  "schema": "knoux-design-manifest-v1",
+  "updated": "2026-12-31",
+  "source_branch": "main",
+  "source_sha": "614fa948dfcf195f5dd73b020dc54fb45140ba88",
+  "phase": "PHASE 1 — VISUAL DESIGN (DESIGNED only — التطبيق لم يتغير)",
+  "preview": "http://127.0.0.1:3311",
+  "naming": "<section>--<route-slug>--<viewport>--<lang>--<state>.png",
+  "boards": [
+    {
+      "id": "F-001",
+      "path": "00_foundations/foundations--master--1672x941--ar--default.png",
+      "html": "00_foundations/foundations--master--1672x941--ar--default.html",
+      "section": "00_foundations",
+      "route": "(foundations)",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "M-001",
+      "path": "01_mascot/mascot--presence-map--1672x941--ar--default.png",
+      "html": "01_mascot/mascot--presence-map--1672x941--ar--default.html",
+      "section": "01_mascot",
+      "route": "(all public routes + /wordpress + /build*)",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "M-002",
+      "path": "01_mascot/mascot--state-machine--1672x941--ar--default.png",
+      "html": "01_mascot/mascot--state-machine--1672x941--ar--default.html",
+      "section": "01_mascot",
+      "route": "(all routes)",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "M-003",
+      "path": "01_mascot/mascot--copy-sheet--1672x941--ar--default.png",
+      "html": "01_mascot/mascot--copy-sheet--1672x941--ar--default.html",
+      "section": "01_mascot",
+      "route": "(all routes)",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "M-004",
+      "path": "01_mascot/mascot--identity-sheet--1672x941--ar--default.png",
+      "html": "01_mascot/mascot--identity-sheet--1672x941--ar--default.html",
+      "section": "01_mascot",
+      "route": "(mascot)",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "M-005",
+      "path": "01_mascot/mascot--expression-sheet--1672x941--ar--default.png",
+      "html": "01_mascot/mascot--expression-sheet--1672x941--ar--default.html",
+      "section": "01_mascot",
+      "route": "(mascot)",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "M-006",
+      "path": "01_mascot/mascot--safe-zones--390x844--ar--default.png",
+      "html": "01_mascot/mascot--safe-zones--390x844--ar--default.html",
+      "section": "01_mascot",
+      "route": "(mobile public routes)",
+      "viewport": "390x844",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    }
+  ],
+  "assets": [
+    { "path": "01_mascot/_assets/poses/idle.png", "note": "رندر حقيقي 600×760@2x من KnouxMascot.tsx @ main" },
+    { "path": "01_mascot/_assets/poses/", "note": "12 رندر: 9 poses + error anger 0/1/2/3" },
+    { "path": "01_mascot/_assets/mascot-idle.png", "note": "نسخة idle للعرض" },
+    { "path": "01_mascot/_assets/mascot-real.png", "note": "الشكل الكانوني (idle) — يُستخدم في اللوحات" },
+    { "path": "01_mascot/_assets/sentinel-pin-current.png", "note": "لقطة حقيقية للرصيف الحالي على الصفحات العامة (دبوس Sentinel القديم 64×80 @1440 RTL)" },
+    { "path": "01_mascot/_assets/corner-left.png", "note": "سياق الزاوية اليسرى @1440" },
+    { "path": "01_mascot/_assets/corner-right.png", "note": "سياق الزاوية اليمنى @1440" },
+    { "path": "01_mascot/_assets/persona-ar-EG.json", "note": "persona v3 ar-EG — git 2ce0b366 (WIP غير مدموج في main)" },
+    { "path": "01_mascot/_assets/persona-stats.json", "note": "إحصاءات persona: 17 حالة / 282 سطرًا" },
+    { "path": "01_mascot/_assets/poses-manifest.json", "note": "سجل الرندرات" },
+    { "path": "tools/", "note": "probe.mjs · render-mascot.mjs · capture.mjs · board.css · tokens.css · tokens.json" }
+  ],
+  "coverage_note": "انظر COVERAGE.md — كل المسارات غير المذكورة أعلاه حالتها NOT_STARTED. الاعتماد في SIGNOFF.md."
+}
