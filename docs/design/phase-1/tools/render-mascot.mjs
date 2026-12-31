@@ -16,8 +16,10 @@ const { chromium } = require('playwright');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS = path.resolve(HERE, '..', '01_mascot', '_assets');
 const POSES_DIR = path.join(ASSETS, 'poses');
+const POSES_T_DIR = path.join(ASSETS, 'poses-transparent');
 const SRC_DIR = path.join(ASSETS, '_render-src');
 mkdirSync(POSES_DIR, { recursive: true });
+mkdirSync(POSES_T_DIR, { recursive: true });
 mkdirSync(SRC_DIR, { recursive: true });
 
 const REPO = 'K:\\Knoux Projects\\KNOuX Store\\Base';
@@ -89,8 +91,14 @@ for (const j of jobs) {
   await page.waitForTimeout(150);
   const png = path.join(POSES_DIR, `${j.name}.png`);
   await page.screenshot({ path: png });
+  // نسخة شفافة الخلفية — للاستخدام فوق المشاهد/اللوحات (dock etc.)
+  await page.evaluate(() => {
+    document.documentElement.style.background = 'transparent';
+    document.body.style.background = 'transparent';
+  });
+  await page.screenshot({ path: path.join(POSES_T_DIR, `${j.name}.png`), omitBackground: true });
   await page.close();
-  out.push({ pose: j.pose, anger: j.anger, file: `_assets/poses/${j.name}.png`, svgLen: svg.length });
+  out.push({ pose: j.pose, anger: j.anger, file: `_assets/poses/${j.name}.png`, transparent: `_assets/poses-transparent/${j.name}.png`, svgLen: svg.length });
 }
 await browser.close();
 

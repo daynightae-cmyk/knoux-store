@@ -10,8 +10,8 @@
 | 00_foundations | BOARDED (جزئي — لوحة رئيسية) | foundations--master |
 | 01_mascot | BOARDED (6 من 7) | identity-sheet · state-machine · expression-sheet · presence-map · safe-zones · copy-sheet — ناقص: motion-sheet |
 | 02_homepage | NOT_STARTED | — (تحت الهيدر + الفوتر — الهيدر/السبلاش/البداية خط أحمر) |
-| 03_public_website | NOT_STARTED | products · products/[slug] · wordpress(+6) · web · creative · solutions · growth(+5) · labs · about · work · contact+composer |
-| 04_foundry | NOT_STARTED | Foundry 2.0 (فكرة → سبيكة → إصدار · 7 سبائك · البوتقة · الدرج) |
+| 03_public_website | NOT_STARTED | products/[slug] · wordpress(+6) · web · creative · solutions · growth(+5) · labs · about · work · contact+composer |
+| 04_foundry | BOARDED (3 — desktop · mobile · ledger-open) | Foundry 2.0: `/products` 1672×941 · 390×844 · حالة الدرج مفتوح · المتبقي: EN LTR · `?system=<slug>` deep-link · reduced-motion/fallback |
 | 05_build_core (D1) | NOT_STARTED | 12 مسار + حلول P0/P1 (§7) |
 | 06_market (D2) | NOT_STARTED | 6 + market/templates/[slug] |
 | 07_ai_providers (D3) | NOT_STARTED | ai · arena · control · models · providers · router · senshial · usage · free-ai-universe · providers |
@@ -39,10 +39,18 @@
 | M-002 | `mascot--state-machine--1672x941--ar--default` | DESIGNED |
 | M-005 | `mascot--expression-sheet--1672x941--ar--default` | DESIGNED |
 | M-001 | `mascot--presence-map--1672x941--ar--default` | DESIGNED |
-| M-006 | `mascot--safe-zones--390x844--ar--default` | DESIGNED |
+| M-006 | `mascot--safe-zones--390x844--ar--default` — مصحّحة: الرصيف 64×81 في **inline-start** (يمين RTL) = نفس قاعدة presence-map والواقع المقاس | DESIGNED |
 | M-003 | `mascot--copy-sheet--1672x941--ar--default` | DESIGNED |
 | — | motion-sheet (Idle/Listening/Thinking/Writing/Flying/Success/Error/Recovery + reduced-motion) | NOT_STARTED |
 | — | لقطة الرصيف الحقيقي داخل build عبر MascotRuntime (إثبات بصري) | NOT_STARTED |
+
+### 04_foundry — The Foundry 2.0 (`/products`)
+| ID | اللوحة | الحالة |
+| --- | --- | --- |
+| F-101 | `products--foundry-2.0--1672x941--ar--default` — مشهد FoundryFallback الحقيقي (pour=1) + 7 سبائك بأسمائها/أكوادها + لوحة تفاصيل SW-01 + دوك الصب كامل داخل 941 + زر السجل فوق الطية + رصيف الروبوت الذهبي | DESIGNED |
+| F-102 | `products--foundry-2.0--390x844--ar--default` — نفس التكوين بمقاس 390: كل شيء داخل 844 بلا قصّ، الرصيف لا يغطي أي عنصر تفاعلي | DESIGNED |
+| F-103 | `products--foundry-2.0--1672x941--ar--ledger-open` — الدرج مفتوح: 16 صفًا حقيقيًا من `softwareLedgerRows()` (9 منشور من 16) | DESIGNED |
+| — | `/products/[slug]` (صفحة النظام) · EN LTR · `?system=<slug>` deep-link · reduced-motion/fallback | NOT_STARTED |
 
 ## خطوط حمراء — REDLINE (مستثناة بالكامل)
 

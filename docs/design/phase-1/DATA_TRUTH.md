@@ -53,6 +53,9 @@
 | قيم التعبير: success sy .35 · waiting 1.25 · error sy .7 rot 14° aura 1 · writing .85 / −6° · dormant .28 / −4° | mascot.module.css `.kx[data-pose=…]` |
 | الرمشة kx-blink 5.5s · eye transition .18s · body .28s cubic-bezier(.2,.8,.2,1) | mascot.module.css |
 | 12 رندر حقيقي (9 poses + error anger 0/1/2/3) عبر SSR لكود main بلا تعديل | `tools/render-mascot.mjs` → `01_mascot/_assets/poses/*.png` |
+| 12 رندر بنفس الـposes بخلفية شفافة (Playwright omitBackground) — تُستخدم للرصيف فوق المشاهد | `01_mascot/_assets/poses-transparent/*.png` |
+| الرصيف: `KnouxMascot size={64}` → 64×81px (نسبة 600×760) — WIP root يستخدم size={64} | git show 2ce0b366:src/components/mascot/KnouxMascotRoot.tsx + KnouxMascot.tsx |
+| **قاعدة الزاوية (مُصحّحة):** الرصيف في الزاوية السفلية **inline-start** — يمين في RTL (x=1584 @1672 · x=302 @390) ويسار في LTR. لوحة safe-zones صُحّحت من inline-end إلى inline-start لتطابق presence-map والواقع المقاس | live probe: `[data-knoux-sentinel]` rect (1584,837,64,80) @1672 · (302,740,64,80) @390 → `D:\Temp\opencode\knoux-live\products-dom.json` |
 | KnouxMascot مستخدم في main داخل: LivingSigil.tsx · BuildStudio.tsx · SentinelCompanion.tsx · MascotDock.tsx | git grep @ main |
 
 ## 5) التميمة — الواقع الحالي مقابل هدف التوحيد (صريح)
@@ -74,6 +77,21 @@
 | SOCKET_ANGLES = 7 زوايا (2π/7) | src/components/products/foundry/pour.ts |
 | 7 سبائك · بوتقة تصبّ أعلى اليمين · smoothstep 0.66→0.96 للتبريد · المقبض فكرة→سبيكة→إصدار · `?system=<slug>` query-only | FoundryScene.tsx · pour.ts · PROGRESS.md |
 | WorldStage: lazy بـIntersectionObserver هامش 320px · frameloop='never' خارج الشاشة · كشف WebGL/reduced-motion/saveData · بديل ثابت فوري · dispose عند الخروج | src/components/worlds/WorldStage.tsx (PLAN §2) |
+
+## 6b) Foundry 2.0 — `/products` (لوحات F-101 · F-102 · F-103)
+
+| الحقيقة | المصدر |
+| --- | --- |
+| 7 سبائك: SW-01 KNOUX ONE (active) · SW-02 KForge (active) · SW-03 knoux-Repair (active · v2.0.2) · SW-04 Knoux-SmartOrganizer (active) · SW-05 knoux-rec (active) · SW-06 knoux-x / Player X (active · v2.0.0) · SW-07 knoux_ai_clipboard_pro / Clipboard AI (**release-candidate**) | src/data/software.ts @ 614fa948 |
+| "نشط 6 · مرشّح إصدار 1" = عدّ مباشر لحقل status للسبائك السبع | نفس الملف |
+| شريحة SW-01 في اللوحة: `SW-01 · نشط · KNOUX ONE · Windows Intelligence & Developer Suite · Tauri 2 / Rust / React 19 / TypeScript / Vite · KNOUX-ONE ↗ · معاينة معلنة ↗` | software.ts (tagline, technologies, repository, liveUrl) — نفس نصوص اللوحة الحية المقاسة |
+| تدقيق: `2026-09-28 · daynightae-cmyk` | auditDate / auditOwner في FoundryWorld props (software.ts) |
+| قرارات تصميم Foundry 2.0 في اللوحات: (1) إظهار اسم+كود تحت كل سبيكة (الحيّة icon-only) (2) حلقة ذهبية للسبيكة المختارة + متقطع للمرشّح (3) زر السجل فوق الطية بدل y=1051 (4) الدوك كامل داخل 941 بدل y=900..1000 (5) الرصيف الذهبي 64×81 inline-start | مقارنة اللوحات مع القياس الحي (`products-layout.json`) |
+| السجل: 16 صفًا · منشور 9 (YES) / غير منشور 7 (NO) · التصنيفات: CANONICAL PRODUCT 7 · LAB 2 · PLACEHOLDER 4 · DUPLICATE 2 · STORE / INFRASTRUCTURE 1 | `softwareLedgerRows()` = repositoryLedger (16) بعد استبعاد EXTERNAL/CLIENT/NON-KNOUX — لا يوجد أي صف بهذا التصنيف في main |
+| ملاحظة السجل ونصوص «سجل التدقيق / ما الذي تم تدقيقُه. / أغلق الدرج / الكتالوج العام» | src/lib/i18n/site-copy.ts (LEDGER · What was audited. · Close the drawer · RepositoryLedger) — النص الإنجليزي للجدول من RepositoryLedger.tsx كما هو |
+| القياس الحي 1672×941: هيدر 78 · h1 82px · المشهد 1672×900 · لوحة التفاصيل (70,553,336,187) · الدوك (246,900,1180,100) · شريط السجل y=1051 (تحت الطية) · سبائك 60px (المختارة 69) مراكز: ONE (836.5,500.5) · Forge (721,556) · Repair (692,681) · SmartOrganizer (772,781) · REC (900,781) · Player X (980,681) · Clipboard AI (951,556) | `D:\Temp\opencode\knoux-live\products-layout.json` |
+| القياس الحي 390×844: هيدر 68 · h1 40.56px · المشهد y=309 h=456 · التفاصيل y=771 (تمتد بعد 844) · الدوك y=950 · السجل y=1131 · Sentinel (302,740,64,80) يغطي بطاقة التفاصيل | `products-dom.json` + `products-live-390.png` |
+| لقطات الواقع الحي: `products-live-1672.png` · `products-live-1440.png` · `products-live-390.png` (بـ`?splash=off`، 0 أخطاء كونسول) | `D:\Temp\opencode\knoux-live\` (خارج Git) |
 
 ## 7) أعطال التدقيق (§7) — أدلة حقيقية
 

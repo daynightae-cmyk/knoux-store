@@ -83,11 +83,45 @@
       "lang": "ar",
       "state": "default",
       "status": "DESIGNED"
+    },
+    {
+      "id": "F-101",
+      "path": "04_foundry/products--foundry-2.0--1672x941--ar--default.png",
+      "html": "04_foundry/products--foundry-2.0--1672x941--ar--default.html",
+      "section": "04_foundry",
+      "route": "/products",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "F-102",
+      "path": "04_foundry/products--foundry-2.0--390x844--ar--default.png",
+      "html": "04_foundry/products--foundry-2.0--390x844--ar--default.html",
+      "section": "04_foundry",
+      "route": "/products",
+      "viewport": "390x844",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED"
+    },
+    {
+      "id": "F-103",
+      "path": "04_foundry/products--foundry-2.0--1672x941--ar--ledger-open.png",
+      "html": "04_foundry/products--foundry-2.0--1672x941--ar--ledger-open.html",
+      "section": "04_foundry",
+      "route": "/products",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "ledger-open",
+      "status": "DESIGNED"
     }
   ],
   "assets": [
     { "path": "01_mascot/_assets/poses/idle.png", "note": "رندر حقيقي 600×760@2x من KnouxMascot.tsx @ main" },
     { "path": "01_mascot/_assets/poses/", "note": "12 رندر: 9 poses + error anger 0/1/2/3" },
+    { "path": "01_mascot/_assets/poses-transparent/", "note": "12 رندر بنفس الـposes بخلفية شفافة (omitBackground) — تُركَّب فوق المشاهد/اللوحات (رصيف 64×81)" },
     { "path": "01_mascot/_assets/mascot-idle.png", "note": "نسخة idle للعرض" },
     { "path": "01_mascot/_assets/mascot-real.png", "note": "الشكل الكانوني (idle) — يُستخدم في اللوحات" },
     { "path": "01_mascot/_assets/sentinel-pin-current.png", "note": "لقطة حقيقية للرصيف الحالي على الصفحات العامة (دبوس Sentinel القديم 64×80 @1440 RTL)" },

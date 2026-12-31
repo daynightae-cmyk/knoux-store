@@ -41,8 +41,8 @@ docs/design/phase-1/
 | الأداة | الدور | التشغيل (من جذر Base) |
 | --- | --- | --- |
 | `probe.mjs` | يقرأ tokens المحسوبة من البريفيو الحي + لقطات الرصيف الحالي + إحصاءات persona | `node docs/design/phase-1/tools/probe.mjs` |
-| `render-mascot.mjs` | يرندر **KnouxMascot الحقيقي** من كود main (SSR بـreact-dom/server + typescript من node_modules المستودع، بلا أي تعديل على الكود) لكل pose → `01_mascot/_assets/poses/*.png` | `node docs/design/phase-1/tools/render-mascot.mjs` |
-| `capture.mjs` | يلتقط HTML اللوحات → PNG بالمقاس الدقيق (Playwright من node_modules المستودع) | `node docs/design/phase-1/tools/capture.mjs '<jobs-json>'` |
+| `render-mascot.mjs` | يرندر **KnouxMascot الحقيقي** من كود main (SSR بـreact-dom/server + typescript من node_modules المستودع، بلا أي تعديل على الكود) لكل pose → `01_mascot/_assets/poses/*.png` + نسخ شفافة `poses-transparent/*.png` | `node docs/design/phase-1/tools/render-mascot.mjs` |
+| `capture.mjs` | يلتقط HTML اللوحات → PNG بالمقاس الدقيق (Playwright من node_modules المستودع) — كل job يقبل `wait` ms اختياري | `node docs/design/phase-1/tools/capture.mjs '<jobs-json>'` |
 
 > الأدوات تستخدم Playwright/react/typescript الموجودة أصلًا في `node_modules` — **بلا تثبيت أي حزمة جديدة**.
 
@@ -58,6 +58,11 @@ docs/design/phase-1/
 - `mascot--presence-map` — أين/كيف تجلس في: الصفحات العامة · ووردبريس (إلغاء الاستثناء) · Build (MascotRuntime) · الخطوط الحمراء · القواعد المشتركة.
 - `mascot--safe-zones` (390×844) — مناطق الأمان على الموبايل بالأرقام.
 - `mascot--copy-sheet` — سطور حرفية من persona JSON v3 (282 سطرًا / 17 حالة) + القواعد الحقيقية + سياسة اللغة.
+
+### 04_foundry — The Foundry 2.0 (`/products`)
+- `products--foundry-2.0--1672x941--ar--default` — مشهد FoundryFallback الحقيقي (RTL مِرآة، pour=1 → heat .18 · cool 1) + 7 سبائك medium (logo حقيقي + اسم + كود + حلقة ذهبية للنشط · متقطع للمرشّح) + لوحة تفاصيل SW-01 من `software.ts` + دوك الصب كامل داخل 941 + زر «سجل التدقيق» فوق الطية + الرصيف الذهبي 64×81 (inline-start).
+- `products--foundry-2.0--390x844--ar--default` — نسخة الموبايل: المشهد 366px، بطاقة تفاصيل مدمجة، شريط الصب يسار مع رصيف الروبوت يمين — لا قصّ ولا تغطية لعنصر تفاعلي.
+- `products--foundry-2.0--1672x941--ar--ledger-open` — حالة الدرج المفتوح: 16 صفًا حقيقيًا (`softwareLedgerRows()`) بتصنيفاتها وأسسها وحالة النشر (9 YES / 7 NO) + شرائح عدّ محسوبة + ملاحظة السجل الحرفية.
 
 ## حقائق مهمة موثّقة (التفصيل في DATA_TRUTH.md)
 

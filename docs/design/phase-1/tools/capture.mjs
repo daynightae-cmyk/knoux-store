@@ -16,7 +16,7 @@ for (const j of jobs) {
   try {
     await page.goto(pathToFileURL(j.html).href, { waitUntil: 'networkidle', timeout: 60000 });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(j.wait ?? 150);
     await page.screenshot({ path: j.out });
     console.log('OK', j.out, `${j.w}x${j.h}`);
   } catch (e) {

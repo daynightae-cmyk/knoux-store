@@ -1,0 +1,263 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>products--foundry-2.0--1672x941--ar--default</title>
+<link rel="stylesheet" href="../tools/board.css">
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== The Foundry 2.0 — /products — DESIGN ONLY (Phase 1) =====
+     المشهد من FoundryFallback.tsx الحقيقي (pour=1 → heat .18 · cool 1) · الرقم/الاسم/الحالة من software.ts @ main 614fa948 */
+  html,body{overflow:hidden}
+  body.fx{width:1672px;height:941px;position:relative;background:var(--bg-0);color:var(--text-1);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;overflow:hidden}
+
+  /* ---------- cosmic canvas + edge smoke (tokens only) ---------- */
+  .fx-world{position:absolute;inset:0;overflow:hidden;
+    background:
+      radial-gradient(46% 42% at 86% 6%, color-mix(in srgb,var(--brand) 26%,transparent), transparent 70%),
+      radial-gradient(36% 40% at 70% 34%, color-mix(in srgb,var(--brand) 16%,transparent), transparent 72%),
+      radial-gradient(40% 34% at 8% 96%, color-mix(in srgb,var(--gold) 13%,transparent), transparent 72%),
+      radial-gradient(32% 30% at 0% 4%, color-mix(in srgb,var(--violet-soft) 10%,transparent), transparent 70%),
+      radial-gradient(44% 40% at 50% 100%, color-mix(in srgb,var(--brand) 14%,transparent), transparent 74%),
+      var(--bg-0)}
+  .fx-stars{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:
+    radial-gradient(1.6px 1.6px at 6% 14%, color-mix(in srgb,var(--text-1) 70%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 12% 38%, color-mix(in srgb,var(--text-2) 55%,transparent) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 21% 8%, color-mix(in srgb,var(--text-1) 55%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 28% 56%, color-mix(in srgb,var(--text-3) 55%,transparent) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 34% 22%, color-mix(in srgb,var(--text-2) 45%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 64% 12%, color-mix(in srgb,var(--text-2) 55%,transparent) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 79% 9%, color-mix(in srgb,var(--text-1) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 92% 30%, color-mix(in srgb,var(--text-3) 55%,transparent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 97% 62%, color-mix(in srgb,var(--text-2) 45%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 88% 84%, color-mix(in srgb,var(--text-3) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 4% 72%, color-mix(in srgb,var(--text-2) 45%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 46% 6%, color-mix(in srgb,var(--text-3) 50%,transparent) 50%, transparent 51%)}
+
+  /* ---------- SiteHeader — خط أحمر: نسخة حرفية من البريفيو الحي (78px) ---------- */
+  .ks-header{position:absolute;top:0;left:0;right:0;height:78px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.3vw,24px);border-bottom:1px solid transparent}
+  .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.075em;color:var(--text-1);text-decoration:none;white-space:nowrap}
+  .brand-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 16px color-mix(in srgb,var(--brand) 90%,transparent)}
+  .brand-end{align-self:flex-start;font-size:10px;letter-spacing:0;font-weight:600;color:var(--text-2)}
+  .desktop-nav{display:flex;gap:clamp(8px,1.1vw,20px);margin-inline-start:clamp(16px,2.5vw,40px);align-items:center}
+  .desktop-nav a{font:400 10px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.12em;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .desktop-nav a.cur{color:var(--text-1);text-shadow:0 0 14px color-mix(in srgb,var(--gold) 60%,transparent)}
+  .h-actions{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;color:var(--text-2);white-space:nowrap}
+  .wake{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:8px;color:var(--gold)}
+  .wake i{font:600 10px 'JetBrains Mono';font-style:normal;width:16px;height:16px;display:grid;place-items:center;border-radius:4px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+  .lang{display:inline-flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--text-3) 40%,transparent);border-radius:8px;color:var(--text-1)}
+  .access{color:var(--text-2)}
+  .search{display:inline-flex;align-items:center;gap:8px;color:var(--text-1)}
+  .search kbd{font:400 10px 'JetBrains Mono';color:var(--text-3);padding:4px 6px;border:1px solid color-mix(in srgb,var(--text-3) 35%,transparent);border-radius:5px;letter-spacing:0}
+
+  /* ---------- scene (FoundryFallback SVG الحقيقي) ---------- */
+  .fx-field{position:absolute;left:386px;top:0;width:900px;height:900px;z-index:1;overflow:hidden;pointer-events:none}
+  .fx-mold{position:absolute;left:762px;top:574px;width:148px;height:148px;border-radius:50%;z-index:3;display:grid;place-items:center;
+    background:radial-gradient(circle at 36% 30%, color-mix(in srgb,var(--violet-soft) 30%,transparent), transparent 62%), color-mix(in srgb,var(--bg-0) 88%,transparent);
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent), 0 0 32px color-mix(in srgb,var(--gold) 30%,transparent), inset 0 0 22px color-mix(in srgb,var(--brand) 36%,transparent)}
+  .fx-mold img{width:98px;height:98px;border-radius:50%;object-fit:contain;display:block}
+
+  /* ---------- ingots + labels ---------- */
+  .fx-node{position:absolute;width:132px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:5}
+  .fx-face{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:radial-gradient(circle at 35% 30%, color-mix(in srgb,var(--brand) 32%,transparent), transparent 62%), color-mix(in srgb,var(--bg-0) 84%,transparent);
+    border:1px solid color-mix(in srgb,var(--brand) 48%,transparent);
+    box-shadow:0 0 18px color-mix(in srgb,var(--brand) 26%,transparent), inset 0 0 14px color-mix(in srgb,var(--brand) 22%,transparent)}
+  .fx-face img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+  .fx-node.on .fx-face{width:68px;height:68px;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent), 0 0 28px color-mix(in srgb,var(--gold) 52%,transparent), inset 0 0 14px color-mix(in srgb,var(--gold) 20%,transparent)}
+  .fx-node.rc .fx-face{border-style:dashed;border-color:color-mix(in srgb,var(--violet-soft) 75%,transparent)}
+  .fx-cap{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;white-space:nowrap;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--bg-0) 62%,transparent)}
+  .fx-cap b{font:600 12.5px/1.2 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1)}
+  .fx-cap span{font:400 9.5px/1.2 'JetBrains Mono',monospace;color:var(--text-3)}
+  .fx-node.on .fx-cap{background:color-mix(in srgb,var(--bg-1) 82%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 45%,transparent)}
+  .fx-node.on .fx-cap b{color:var(--gold)}
+  .fx-node.rc .fx-cap span{color:var(--violet-soft)}
+
+  /* ---------- title block ---------- */
+  .fx-title{position:absolute;inset-inline-start:70px;top:158px;width:330px;z-index:6;display:flex;flex-direction:column;gap:14px}
+  .fx-eyebrow{display:flex;align-items:center;gap:10px;font:600 12px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.08em;color:var(--gold)}
+  .fx-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:var(--gold)}
+  .fx-title h1{margin:0;font:600 82px/1.03 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.02em;color:var(--text-1)}
+  .fx-title h1 em{display:block;font-style:normal;color:transparent;background:linear-gradient(120deg,var(--gold) 0%,var(--violet-soft) 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:6px}
+  .fx-lede{font:400 15px/1.7 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .fx-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .fx-lg{display:inline-flex;align-items:center;gap:7px;font:600 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 32%,transparent);background:color-mix(in srgb,var(--bg-1) 72%,transparent)}
+  .fx-lg i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px color-mix(in srgb,var(--gold) 70%,transparent);flex:none}
+  .fx-lg.rc i{background:transparent;border:1.5px solid var(--violet-soft);box-shadow:none}
+  .fx-lg b{font:600 11.5px 'JetBrains Mono',monospace;color:var(--text-1);margin-inline-start:2px}
+
+  /* ---------- detail plate ---------- */
+  .fx-detail{position:absolute;inset-inline-end:70px;top:492px;width:400px;z-index:6;display:flex;flex-direction:column;gap:11px;padding:18px 20px 16px;border-radius:16px;
+    border:1px solid color-mix(in srgb,var(--brand) 38%,transparent);background:color-mix(in srgb,var(--bg-1) 82%,transparent);
+    box-shadow:0 0 24px color-mix(in srgb,var(--brand) 22%,transparent), 0 0 80px color-mix(in srgb,var(--brand) 12%,transparent), inset 0 1px 0 color-mix(in srgb,var(--text-1) 10%,transparent)}
+  .fx-meta{display:flex;align-items:center;gap:8px}
+  .fx-code{font:600 12px 'JetBrains Mono',monospace;color:var(--gold);padding:3px 8px;border-radius:7px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+  .fx-st{display:inline-flex;align-items:center;gap:6px;font:600 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand) 20%,transparent);border:1px solid color-mix(in srgb,var(--brand) 40%,transparent)}
+  .fx-st i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 70%,transparent)}
+  .fx-name{font:600 34px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:var(--text-1);text-align:right}
+  .fx-tag{font:400 13.5px/1.5 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;color:var(--text-2);text-align:right}
+  .fx-stack{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+  .fx-stack span{font:400 10.5px/1.2 'JetBrains Mono',monospace;color:var(--text-2);padding:4px 8px;border-radius:7px;background:color-mix(in srgb,var(--bg-2) 82%,transparent);border:1px solid color-mix(in srgb,var(--text-3) 32%,transparent)}
+  .fx-sep{height:1px;background:color-mix(in srgb,var(--brand) 25%,transparent);margin:1px 0}
+  .fx-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .fx-cta{display:inline-flex;align-items:center;gap:8px;font:700 13.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--bg-0);background:linear-gradient(180deg,var(--gold),color-mix(in srgb,var(--gold) 78%, var(--brand)));padding:9px 16px;border-radius:10px;box-shadow:0 0 22px color-mix(in srgb,var(--gold) 35%,transparent)}
+  .fx-cta b{font:700 12px 'Space Grotesk',sans-serif}
+  .fx-sub{font:400 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);display:inline-flex;gap:5px;align-items:center}
+  .fx-sub u{text-decoration:none;font:600 11.5px 'JetBrains Mono',monospace;color:var(--violet-soft)}
+
+  /* ---------- ledger trigger (above the fold) ---------- */
+  .fx-ledgerBtn{position:absolute;inset-inline-end:70px;top:776px;z-index:6;width:400px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-radius:12px;
+    border:1px solid color-mix(in srgb,var(--gold) 38%,transparent);background:color-mix(in srgb,var(--bg-1) 70%,transparent);color:var(--text-1);font:600 13px 'IBM Plex Sans Arabic',sans-serif}
+  .fx-ledgerBtn small{font:400 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .fx-ledgerBtn i{font-style:normal;font:600 13px 'JetBrains Mono';color:var(--gold)}
+
+  /* ---------- pour dock (fully inside 941) ---------- */
+  .fx-dock{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;width:660px;z-index:7;display:flex;flex-direction:column;gap:7px}
+  .fx-dockTop{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .fx-dockLabel{font:600 12.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .fx-audit{font:400 10.5px 'JetBrains Mono',monospace;color:var(--text-3)}
+  .fx-track{position:relative;height:6px;border-radius:999px;background:color-mix(in srgb,var(--brand) 22%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 38%,transparent)}
+  .fx-fill{position:absolute;top:0;bottom:0;inset-inline-start:0;width:100%;border-radius:999px;background:linear-gradient(to left,var(--gold) 0%,var(--violet-soft) 55%,var(--brand) 100%)}
+  .fx-thumb{position:absolute;top:50%;inset-inline-start:100%;width:18px;height:18px;margin-inline-start:-9px;transform:translateY(-50%);border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 26%,transparent), 0 0 16px color-mix(in srgb,var(--gold) 65%,transparent)}
+  .fx-stops{display:flex;justify-content:space-between;font:600 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .fx-stops .on{color:var(--gold)}
+
+  /* ---------- mascot dock (الروبوت الذهبي — توحيد) ---------- */
+  .fx-mascot{position:absolute;inset-inline-start:14px;bottom:18px;width:64px;height:81px;z-index:8}
+  .fx-mascot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--gold) 38%,transparent))}
+
+  /* ---------- board stamp ---------- */
+  .fx-stamp{position:absolute;inset-inline-end:20px;bottom:14px;z-index:9;font:400 10px 'JetBrains Mono',monospace;color:var(--text-4);letter-spacing:.02em}
+</style>
+</head>
+<body class="fx">
+<main class="fx-world">
+
+  <!-- SiteHeader (RED LINE — unchanged replica of the live header) -->
+  <header class="ks-header" aria-label="رأس الموقع">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>KNOuX<span class="brand-end">r</span></a>
+    <nav class="desktop-nav" aria-label="الأقسام">
+      <a href="#">سيجنال</a><a class="cur" href="#">البرمجيات</a><a href="#">ووردپرس</a><a href="#">الويب</a><a href="#">النمو</a><a href="#">الإبداع</a><a href="#">الحلول</a><a href="#">البناء</a>
+    </nav>
+    <div class="h-actions">
+      <span class="wake"><i>K</i> استيقظ</span>
+      <span class="lang">English <b style="font-weight:400;color:var(--text-3)">⌄</b></span>
+      <span class="access">الدخول</span>
+      <span class="search">بحث <kbd>⌘K</kbd></span>
+    </div>
+  </header>
+
+  <!-- cosmic dust -->
+  <div class="fx-stars" aria-hidden="true"></div>
+
+  <!-- The Foundry scene — literal FoundryFallback.tsx tableau @ pour=1 (heat .18, cool 1), RTL mirrored -->
+  <svg class="fx-field" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <radialGradient id="fp-hot" cx="50%" cy="46%" r="52%"><stop offset="0%" stop-color="var(--text-1)" stop-opacity=".95"/><stop offset="38%" stop-color="var(--gold)" stop-opacity=".9"/><stop offset="78%" stop-color="var(--gold)" stop-opacity=".34"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fp-cool" cx="50%" cy="44%" r="52%"><stop offset="0%" stop-color="var(--violet-soft)" stop-opacity=".6"/><stop offset="46%" stop-color="var(--brand)" stop-opacity=".52"/><stop offset="82%" stop-color="var(--brand)" stop-opacity=".2"/><stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fp-halo" cx="50%" cy="50%" r="50%"><stop offset="58%" stop-color="var(--brand)" stop-opacity="0"/><stop offset="76%" stop-color="var(--gold)" stop-opacity=".36"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fp-stream" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".98"/><stop offset="55%" stop-color="var(--gold)" stop-opacity=".86"/><stop offset="100%" stop-color="var(--text-1)" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="fp-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="var(--violet-soft)" stop-opacity=".72"/><stop offset="46%" stop-color="var(--brand)" stop-opacity=".42"/><stop offset="100%" stop-color="var(--bg-0)" stop-opacity=".9"/></linearGradient>
+      <radialGradient id="fp-lglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--text-1)" stop-opacity=".9"/><stop offset="48%" stop-color="var(--gold)" stop-opacity=".7"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g transform="scale(-1 1)">
+      <g fill="none" stroke="var(--brand)">
+        <circle cx="0" cy="220" r="580" stroke-opacity=".1" stroke-width="2"/>
+        <circle cx="0" cy="220" r="460" stroke-opacity=".15" stroke-width="2"/>
+        <circle cx="0" cy="220" r="340" stroke-opacity=".2" stroke-width="2"/>
+      </g>
+      <g fill="var(--text-2)" opacity=".4">
+        <circle cx="-330" cy="-160" r="2.6"/><circle cx="-260" cy="60" r="1.8"/><circle cx="-390" cy="150" r="2.6"/><circle cx="-200" cy="-290" r="1.8"/><circle cx="-90" cy="-360" r="2.6"/><circle cx="60" cy="-220" r="1.8"/><circle cx="300" cy="-110" r="2.6"/><circle cx="360" cy="200" r="1.8"/><circle cx="280" cy="330" r="2.6"/><circle cx="-300" cy="380" r="1.8"/><circle cx="-150" cy="300" r="2.6"/><circle cx="120" cy="400" r="1.8"/>
+      </g>
+      <g transform="translate(190 -300) rotate(-30)">
+        <rect x="30" y="-232" width="17" height="240" rx="8.5" fill="url(#fp-steel)" stroke="var(--brand)" stroke-opacity=".5" stroke-width="2"/>
+        <circle cx="38.5" cy="-246" r="20" fill="none" stroke="var(--gold)" stroke-opacity=".45" stroke-width="7"/>
+        <path d="M -70 -46 L 46 -46 Q 64 -46 64 -28 L 64 28 Q 64 46 46 46 L -70 46 Z" fill="url(#fp-steel)" stroke="var(--brand)" stroke-opacity=".62" stroke-width="2.4"/>
+        <ellipse cx="-70" cy="0" rx="18" ry="46" fill="var(--bg-0)" stroke="var(--gold)" stroke-opacity=".51" stroke-width="3.4"/>
+        <ellipse cx="-68" cy="0" rx="11" ry="31" fill="var(--gold)" opacity=".326"/>
+        <ellipse cx="-70" cy="0" rx="34" ry="62" fill="url(#fp-lglow)" opacity=".326"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 150 -314 Q 118 50 0 116" stroke="var(--gold)" stroke-opacity=".18" stroke-width="30" opacity=".08"/>
+        <path d="M 150 -314 Q 118 50 0 116" stroke="url(#fp-stream)" stroke-width="4.88" opacity=".08"/>
+      </g>
+      <ellipse cx="0" cy="112" rx="46" ry="30" fill="url(#fp-lglow)" opacity=".072"/>
+      <circle cx="0" cy="220" r="152" fill="url(#fp-halo)" opacity=".467"/>
+      <circle cx="0" cy="220" r="103" fill="url(#fp-hot)" opacity=".1"/>
+      <circle cx="0" cy="220" r="103" fill="url(#fp-cool)" opacity="1"/>
+      <circle cx="0" cy="220" r="116" fill="none" stroke="var(--brand)" stroke-opacity=".9" stroke-width="6"/>
+      <circle cx="0" cy="220" r="126" fill="none" stroke="var(--gold)" stroke-opacity=".216" stroke-width="2"/>
+      <g fill="none">
+        <circle cx="0" cy="56" r="44" stroke="var(--gold)" stroke-opacity=".85" stroke-width="2.4"/>
+        <circle cx="128.2" cy="117.8" r="44" stroke="var(--brand)" stroke-opacity=".34" stroke-width="2.4"/>
+        <circle cx="159.9" cy="256.5" r="44" stroke="var(--brand)" stroke-opacity=".34" stroke-width="2.4"/>
+        <circle cx="71.2" cy="367.8" r="44" stroke="var(--brand)" stroke-opacity=".34" stroke-width="2.4"/>
+        <circle cx="-71.2" cy="367.8" r="44" stroke="var(--brand)" stroke-opacity=".34" stroke-width="2.4"/>
+        <circle cx="-159.9" cy="256.5" r="44" stroke="var(--brand)" stroke-opacity=".34" stroke-width="2.4"/>
+        <circle cx="-128.2" cy="117.8" r="44" stroke="var(--brand)" stroke-opacity=".34" stroke-width="2.4"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- mould disc with the active system's real logo -->
+  <div class="fx-mold" aria-hidden="true"><img src="../../../../public/knoux-universe/knoux-one.webp" alt=""></div>
+
+  <!-- seven ingots — real logos + real shortName/code; selected = SW-01 (KNOUX ONE) -->
+  <div class="fx-node on" style="left:836px;top:466px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-one.webp" alt=""></span><span class="fx-cap"><b>ONE</b><span>SW-01</span></span></div>
+  <div class="fx-node" style="left:721px;top:526px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-forge.webp" alt=""></span><span class="fx-cap"><b>Forge</b><span>SW-02</span></span></div>
+  <div class="fx-node" style="left:692px;top:651px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-repair.webp" alt=""></span><span class="fx-cap"><b>Repair</b><span>SW-03</span></span></div>
+  <div class="fx-node" style="left:772px;top:751px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-smartorganizer.webp" alt=""></span><span class="fx-cap"><b>Organizer</b><span>SW-04</span></span></div>
+  <div class="fx-node" style="left:901px;top:751px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-rec.webp" alt=""></span><span class="fx-cap"><b>REC</b><span>SW-05</span></span></div>
+  <div class="fx-node" style="left:981px;top:651px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-player-x.webp" alt=""></span><span class="fx-cap"><b>Player X</b><span>SW-06</span></span></div>
+  <div class="fx-node rc" style="left:952px;top:526px"><span class="fx-face"><img src="../../../../public/knoux-universe/knoux-clipboard-ai.webp" alt=""></span><span class="fx-cap"><b>Clipboard</b><span>SW-07</span></span></div>
+
+  <!-- title block -->
+  <header class="fx-title">
+    <p class="fx-eyebrow">المسبك</p>
+    <h1>سبعُ سبائك. <em>مصهورٌ واحد.</em></h1>
+    <p class="fx-lede">كل نظام يُصبّ من الفكرة إلى الإصدار.</p>
+    <div class="fx-legend">
+      <span class="fx-lg"><i></i>نشط <b>6</b></span>
+      <span class="fx-lg rc"><i></i>مرشّح إصدار <b>1</b></span>
+    </div>
+  </header>
+
+  <!-- detail plate — active: SW-01 KNOUX ONE (active) -->
+  <aside class="fx-detail">
+    <div class="fx-meta">
+      <span class="fx-code" dir="ltr">SW-01</span>
+      <span class="fx-st"><i></i>نشط</span>
+    </div>
+    <div class="fx-name" dir="ltr"><bdi>KNOUX ONE</bdi></div>
+    <div class="fx-tag" dir="ltr"><bdi>Windows Intelligence &amp; Developer Suite</bdi></div>
+    <div class="fx-stack" dir="ltr">
+      <span>Tauri 2</span><span>Rust</span><span>React 19</span><span>TypeScript</span><span>Vite</span>
+    </div>
+    <div class="fx-sep"></div>
+    <div class="fx-links">
+      <span class="fx-cta">افتح الملف <b>←</b></span>
+      <span class="fx-sub" dir="ltr"><u>KNOUX-ONE</u> ↗</span>
+      <span class="fx-sub">معاينة معلنة ↗</span>
+    </div>
+  </aside>
+
+  <!-- ledger trigger, visible above the fold -->
+  <div class="fx-ledgerBtn"><span>سجل التدقيق <small>— ماذا دُقّق؟</small></span><i>⌄</i></div>
+
+  <!-- pour dock — the time handle now fully inside 941 -->
+  <div class="fx-dock">
+    <div class="fx-dockTop">
+      <span class="fx-dockLabel">الصبّ: من الفكرة إلى الإصدار</span>
+      <span class="fx-audit">تم التدقيق <span dir="ltr">2026-09-28 · daynightae-cmyk</span></span>
+    </div>
+    <div class="fx-track"><i class="fx-fill"></i><b class="fx-thumb"></b></div>
+    <div class="fx-stops"><span>فكرة</span><span>سبيكة</span><span class="on">إصدار</span></div>
+  </div>
+
+  <!-- mascot dock — the canonical golden robot (KnouxMascot idle, transparent render), inline-start bottom -->
+  <div class="fx-mascot" aria-hidden="true"><img src="../01_mascot/_assets/poses-transparent/idle.png" alt=""></div>
+
+  <div class="fx-stamp" dir="ltr">DESIGNED · Phase 1 · /products · The Foundry 2.0 · 1672×941 · ar-RTL</div>
+</main>
+</body>
+</html>
