@@ -194,4 +194,4 @@ mobile : scroll 390x844 zeroScroll=true | small<12px 0 | escaped 0 | images 2/2 
 
 ---
 
-**الفرع:** `design/thawra-first-three` · **HEAD:** `023769ea` (origin/main وقت البناء) · **last_verified_at:** 2026-12-31T13:52Z
+**الفرع:** `design/thawra-first-three` · **current_main_sha / pr_base_sha:** `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` · **design_reference_sha:** `023769ea572e823928a6b6cd181e86f75914d71a` · **last_verified_at:** 2026-12-31T16:10:21Z

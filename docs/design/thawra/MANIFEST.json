@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31T14:27:02.755Z",
+  "generatedAt": "2026-12-31T16:10:21Z",
   "branch": "design/thawra-first-three",
   "head": "023769ea572e823928a6b6cd181e86f75914d71a",
-  "originMain": "023769ea572e823928a6b6cd181e86f75914d71a",
-  "currentMainSha": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "originMain": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "currentMainSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
   "designReferenceSha": "023769ea572e823928a6b6cd181e86f75914d71a",
-  "prBaseSha": "023769ea572e823928a6b6cd181e86f75914d71a",
-  "lastVerifiedAt": "2026-12-31T13:52:00.000Z",
+  "prBaseSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "lastVerifiedAt": "2026-12-31T16:10:21Z",
   "status": "DESIGNED",
   "pages": [
     {

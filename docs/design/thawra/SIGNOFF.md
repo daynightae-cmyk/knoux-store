@@ -54,10 +54,10 @@
 
 ### الشفافية (Transparency)
 
-- [x] `current_main_sha`: `023769ea572e823928a6b6cd181e86f75914d71a`
+- [x] `current_main_sha`: `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf`
 - [x] `design_reference_sha`: نفس `origin/main`
-- [x] `pr_base_sha`: `023769ea572e823928a6b6cd181e86f75914d71a`
-- [x] `last_verified_at`: 2026-12-31T13:52Z
+- [x] `pr_base_sha`: `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf`
+- [x] `last_verified_at`: 2026-12-31T16:10:21Z
 - [x] لا خلط بين snapshots — كل البيانات من snapshot واحدة مختومة
 
 ## النقاط المفتوحة (Owner sign-off needed)
@@ -138,4 +138,4 @@
 
 ---
 
-**status:** `DESIGNED` (مش `APPROVED` ولا `IMPLEMENTED`) · **last_verified_at:** 2026-12-31T13:52Z · **الالتزام:** owner sign-off مطلوب قبل الـ implementation
+**status:** `DESIGNED` (مش `APPROVED` ولا `IMPLEMENTED`) · **last_verified_at:** 2026-12-31T16:10:21Z · **الالتزام:** owner sign-off مطلوب قبل الـ implementation
