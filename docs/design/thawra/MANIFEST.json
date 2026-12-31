@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-31T21:57:22.030Z",
+  "generatedAt": "2026-12-31T23:57:14.662Z",
   "wave3UpdatedAt": "2026-12-31T21:57:22.030Z",
   "branch": "design/thawra-wp-remaining-2",
-  "head": "4350ace8919c4034a6c737c02562a807e619c84d",
-  "originMain": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "head": "82463df7",
+  "originMain": "1b80981a",
   "currentMainSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
   "designReferenceSha": "4350ace8919c4034a6c737c02562a807e619c84d",
   "prBaseSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
-  "lastVerifiedAt": "2026-12-31T21:57:22.030Z",
+  "lastVerifiedAt": "2026-12-31T23:57:14.662Z",
   "status": "DESIGNED",
   "pages": [
     {
@@ -542,6 +542,57 @@
         "requestTypes/options/channels/timelines/budgetBands/divisions من RequestForm.tsx + entities.ts.",
         "الختمة تجهّز mailto: + نص للنسخ فقط — مفيش إرسال؛ مكتوب صراحة في الـ overlay."
       ]
+    },
+    {
+      "id": "14_solutions_mission",
+      "title": "طاولة المهام — الحلول (8 missions, CORE/OPTIONAL branches, dossier)",
+      "files": {
+        "html": "14_solutions_mission/index.html",
+        "story": [
+          "14_solutions_mission/story/01-arrival.png",
+          "14_solutions_mission/story/02-group-filter.png",
+          "14_solutions_mission/story/03-branch-open.png",
+          "14_solutions_mission/story/04-dossier-sol08.png"
+        ],
+        "mobile": [
+          "14_solutions_mission/mobile/390x844-01-core.png",
+          "14_solutions_mission/mobile/390x844-02-branches.png",
+          "14_solutions_mission/mobile/390x844-03-dossier.png"
+        ],
+        "states": [
+          "14_solutions_mission/states/empty-1440x900.png",
+          "14_solutions_mission/states/error-1440x900.png",
+          "14_solutions_mission/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "14_solutions_mission/data/snap-solutions.json"
+        ],
+        "assets": [],
+        "shadowTest": "14_solutions_mission/shadow-test.png"
+      },
+      "data": {
+        "kind": "solutions",
+        "source": "src/data/solutions.ts (solutions, solutionGroups) + entityById (src/data/composer-rules.ts)",
+        "fetchedAt": "2026-12-31T22:48:54.777Z",
+        "file": "14_solutions_mission/data/snap-solutions.json",
+        "counts": {
+          "solutions": 8,
+          "groups": 4,
+          "layers": 47,
+          "totalRefs": 106,
+          "resolvedRefs": 85,
+          "missingRefs": 21
+        }
+      },
+      "notes": [
+        "طاولة المهام — 8 حلول على خريطة تفاعلية.",
+        "درج أسفل بـ 8 تاجات مهام + فلترة مجموعات (All/Start/Build/Operate/Reach).",
+        "3 أعمدة CORE + فروع OPTIONAL قابلة للفتح (B1/B2/B3) في درج.",
+        "دوسية يمين: objective, statement, suits, nextStep, divisions, related (resolved/unresolved).",
+        "tilt 3D على لوح خلفي زخرفي فقط (pointer-events:none) — الفورم/التاجات لا تميل.",
+        "CTA: /contact?requestType=solution&items=<title> (يطابق options.solution في 13).",
+        "84,467 bytes HTML (self-contained) — أضخم صفحة في الحزمة."
+      ]
     }
   ],
   "_assets": {
@@ -573,10 +624,11 @@
   "_evidence": {
     "audit": {
       "file": "_evidence/audit.json",
-      "bytes": 28984,
+      "bytes": 36519,
       "generatedAt": "2026-12-31T20:18:43.297Z",
       "wave2Captured": true,
       "wave3Captured": true,
+      "wave4Captured": true,
       "summary": {
         "themes": {
           "desktop": {
@@ -837,6 +889,26 @@
           "mobileFrames": 3,
           "stateErrors": 0,
           "states": 5
+        },
+        "solutions": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 3
         }
       }
     }
@@ -849,6 +921,10 @@
     {
       "file": "tools/capture-thawra-wave3.mjs",
       "bytes": 28478
+    },
+    {
+      "file": "tools/capture-thawra-wave4.mjs",
+      "bytes": 16110
     },
     {
       "file": "tools/capture-thawra.mjs",
@@ -870,5 +946,32 @@
       "file": "tools/preview-server.mjs",
       "bytes": 2914
     }
-  ]
-}
+  ],
+  "summary": {
+    "wave4": {
+      "page": "14_solutions_mission",
+      "title": "طاولة المهام — الحلول",
+      "route": "/solutions",
+      "audit": {
+        "desktop": {
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "escapedCount": 0,
+          "images": "2/2",
+          "consoleErrors": 0
+        },
+        "mobile": {
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "escapedCount": 0,
+          "images": "2/2",
+          "consoleErrors": 0
+        },
+        "storyFrames": 4,
+        "mobileFrames": 3,
+        "stateErrors": 0,
+        "states": 3
+      }
+    }
+  }
+}\n

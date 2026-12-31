@@ -977,5 +977,273 @@
       "mobileSealed": true,
       "mobileErrors": []
     }
+  },
+  "wave4": {
+    "solutions": {
+      "frames": [
+        "14_solutions_mission/story/01-arrival.png",
+        "14_solutions_mission/story/02-group-filter.png",
+        "14_solutions_mission/story/03-branch-open.png",
+        "14_solutions_mission/story/04-dossier-sol08.png"
+      ],
+      "mobile": [
+        "14_solutions_mission/mobile/390x844-01-core.png",
+        "14_solutions_mission/mobile/390x844-02-branches.png",
+        "14_solutions_mission/mobile/390x844-03-dossier.png"
+      ],
+      "states": {
+        "desktop": {
+          "arrival": {
+            "title": "Start a Business",
+            "code": "SOL-01",
+            "coreCards": 3,
+            "chips": 5,
+            "missingChips": 0,
+            "tags": 8,
+            "filters": 5,
+            "openBranch": 1,
+            "trayTitle": "Paid acquisition",
+            "plate": [
+              "8",
+              "4",
+              "85",
+              "106",
+              "21",
+              "31 Dec 2026, 22:48 UTC"
+            ],
+            "cta": "/contact?requestType=solution&items=Start%20a%20Business",
+            "build": "/build"
+          },
+          "filtered": {
+            "title": "Build an Online Store",
+            "tags": [
+              "SOL-03",
+              "SOL-05",
+              "SOL-07"
+            ],
+            "pressed": [
+              "build"
+            ],
+            "barCount": "3",
+            "barNow": "1",
+            "readout": "Build an Online Store — 3 محاور · 3 فروع · 11 من 13 مرجع مسجّل."
+          },
+          "branch": {
+            "title": "Build an Academy Platform",
+            "code": "SOL-07",
+            "expanded": [
+              "1"
+            ],
+            "trayTitle": "Interface design",
+            "trayChips": 2,
+            "trayMissing": 0,
+            "readout": "الفرع «Interface design» — 2 مرجع مسجّل."
+          },
+          "sol08": {
+            "title": "Modernise an Existing Website",
+            "code": "SOL-08",
+            "coreCards": 2,
+            "trayTitle": "Editorial system",
+            "trayMissing": "+3 غير مسجّل",
+            "unresolvedNote": "و مرجع واحد مرتبط مش مسجّل في السجل.",
+            "cta": "/contact?requestType=solution&items=Modernise%20an%20Existing%20Website",
+            "dossierOverflow": 0
+          },
+          "tilt": "perspective(1100px) rotateX(5.22deg) rotateY(4.25deg) scale(1.008)",
+          "tagStable": true
+        },
+        "reducedMotion": "14_solutions_mission/states/reduced-motion-1440x900.png",
+        "reducedMotionInfo": {
+          "title": "Digitise Operations",
+          "trayTitle": "Data protection",
+          "hitClass": false
+        },
+        "reducedMotionTilt": "",
+        "reducedMotionErrors": [],
+        "error": "14_solutions_mission/states/error-1440x900.png",
+        "errorErrors": [],
+        "errorInfo": {
+          "title": "الطاولة مقفولة",
+          "msg": "تعذّر قراءة الحلول من المصدر — مفيش بيانات نعرضها دلوقتي.",
+          "mascot": "../_assets/mascot/m-error.png",
+          "focus": "closed-retry",
+          "closedVisible": true
+        },
+        "empty": "14_solutions_mission/states/empty-1440x900.png",
+        "emptyErrors": [],
+        "emptyInfo": {
+          "title": "الطاولة فاضية",
+          "msg": "السجل رجع من غير حلول — مفيش مهام على الطاولة.",
+          "mascot": "../_assets/mascot/m-idle.png",
+          "focus": "closed-retry",
+          "closedVisible": true
+        }
+      },
+      "desktopAudit": {
+        "title": "طاولة المهام — الحلول · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": [],
+        "panels": {
+          "dossier": {
+            "client": 714,
+            "scroll": 714,
+            "overflow": 0
+          },
+          "boardInner": {
+            "client": 676,
+            "scroll": 676,
+            "overflow": 0
+          },
+          "core": {
+            "client": 421,
+            "scroll": 421,
+            "overflow": 0
+          },
+          "tray": {
+            "client": 236,
+            "scroll": 236,
+            "overflow": 0
+          }
+        }
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "طاولة المهام — الحلول · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": [],
+        "panels": {
+          "dossier": {
+            "client": 0,
+            "scroll": 0,
+            "overflow": 0
+          },
+          "boardInner": {
+            "client": 606,
+            "scroll": 606,
+            "overflow": 0
+          },
+          "core": {
+            "client": 374,
+            "scroll": 374,
+            "overflow": 0
+          },
+          "tray": {
+            "client": 0,
+            "scroll": 0,
+            "overflow": 0
+          }
+        }
+      },
+      "mobileStates": {
+        "opt": {
+          "title": "طاولة المهام — الحلول · KNOuX",
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll": [
+            390,
+            844
+          ],
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "smallTextSample": [],
+          "escapedCount": 0,
+          "escapedSample": [],
+          "images": "2/2",
+          "brokenImages": [],
+          "panels": {
+            "dossier": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "boardInner": {
+              "client": 606,
+              "scroll": 606,
+              "overflow": 0
+            },
+            "core": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "tray": {
+              "client": 200,
+              "scroll": 200,
+              "overflow": 0
+            }
+          }
+        },
+        "dossier": {
+          "title": "طاولة المهام — الحلول · KNOuX",
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll": [
+            390,
+            844
+          ],
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "smallTextSample": [],
+          "escapedCount": 0,
+          "escapedSample": [],
+          "images": "2/2",
+          "brokenImages": [],
+          "panels": {
+            "dossier": {
+              "client": 633,
+              "scroll": 633,
+              "overflow": 0
+            },
+            "boardInner": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "core": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "tray": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            }
+          }
+        },
+        "mtab": "dossier"
+      },
+      "mobileErrors": []
+    }
   }
 }

@@ -1,7 +1,21 @@
-# ثورة الصفحات — 13 صفحة: ووردبريس + الأقسام العامة (APPROVED)
+# ثورة الصفحات — 14 صفحة: ووردبريس + الأقسام العامة + الحلول (APPROVED)
 
 > **المرحلة:** التصميم فقط · **status:** `DESIGNED` · **مش IMPLEMENTED** · **APPROVED** (owner sign-off كامل 2027-01-01)
 > **المكان:** `docs/design/thawra/` · **الفرع:** `design/thawra-wp-remaining-2` (PR #248) من `origin/main @ ef35f0f2`
+
+## التحديث — الموجة الرابعة: الحلول (`/solutions`) (2027-01-01)
+
+صفحة رقم 14 وهي الأخيرة في الحزمة: **طاولة المهام** — 8 حلول من `solutions.ts` على طاولة واحدة، مع درج مهام (8 تاجات)، وخريطة بـ 3 أعمدة CORE + فروع OPTIONAL قابلة للفتح، ودوسية يمين فيها الوصف والخطوة الأولى والمراجع المرتبطة.
+
+| الصفحة | المكان | لحظة التوقيع |
+| --- | --- | --- |
+| **الحلول** `/solutions` | طاولة المهام — درج أسفل بـ 8 مهام، خريطة CORE/OPTIONAL، دوسية يمين | اختار مهمة من الدرج → تتغيّر المحاور والفروع؛ افتح فرع OPTIONAL → يبين في الدرج مع المراجع المسجّلة وغير المسجّلة |
+
+- **الأدلة:** 4 story frames + 3 mobile frames + states (error/empty/reduced-motion) + shadow-test.png + `data/snap-solutions.json` — انظر `tools/capture-thawra-wave4.mjs` و`_evidence/audit.json → wave4`.
+- **نتيجة audit الموجة الرابعة:** 0 console errors · 0 نص <12px · 0 escaped · zero scroll على 1440×900 و390×844.
+- **البيانات حقيقية:** 8 حلول من `solutions.ts`، 4 مجموعات من `solutionGroups`، 85 مرجعًا مسجّلًا من `entityById` (33 كيان فريد)، 21 مرجعًا غير مسجّل ومعلن عنه صراحة (`+N غير مسجّل`).
+- **إصلاحات مؤثرة:** الميلان 3D على لوح خلفي زخرفي (`pointer-events:none` فقط) — الفورم والتاجات والأزرار نفسها لا تميل.
+- **CTA:** `/contact?requestType=solution&items=<encodeURIComponent(title)>` يطابق بالضبط `options.solution` في صفحة 13.
 
 ## التحديث — الموجة التالتة: الأقسام العامة (2027-01-01)
 

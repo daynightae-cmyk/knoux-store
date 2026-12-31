@@ -1,0 +1,1920 @@
+{
+  "kind": "solutions",
+  "source": "src/data/solutions.ts (solutions, solutionGroups) + entityById (src/data/composer-rules.ts)",
+  "fetchedAt": "2026-12-31T22:48:54.777Z",
+  "counts": {
+    "solutions": 8,
+    "groups": 4,
+    "layers": 47,
+    "totalRefs": 106,
+    "resolvedRefs": 85,
+    "missingRefs": 21,
+    "uniqueRefs": 46,
+    "uniqueResolved": 33
+  },
+  "groups": [
+    {
+      "id": "launch",
+      "label": "Start",
+      "statement": "Something new that needs to exist publicly.",
+      "count": 2
+    },
+    {
+      "id": "build",
+      "label": "Build",
+      "statement": "A system that has to do real work.",
+      "count": 3
+    },
+    {
+      "id": "operate",
+      "label": "Operate",
+      "statement": "Something running that has to stay correct.",
+      "count": 2
+    },
+    {
+      "id": "reach",
+      "label": "Reach",
+      "statement": "A service that has to be found and chosen.",
+      "count": 1
+    }
+  ],
+  "solutions": [
+    {
+      "id": "sol-start-business",
+      "code": "SOL-01",
+      "slug": "start-a-business",
+      "group": "launch",
+      "title": "Start a Business",
+      "shortName": "Start a Business",
+      "index": "01",
+      "objective": "A new venture needs a credible public presence and a way to receive work.",
+      "statement": "The first requirement is rarely the website. It is a coherent identity, a place that states what the business does without ambiguity, and a reliable way for a stranger to make contact. Growth work before there is something to measure tends to waste money.",
+      "suits": "Founders and small teams establishing a company, offer or practice.",
+      "nextStep": "Describe the business, the offer and who it serves. Scope and sequencing are agreed before any build starts.",
+      "searchTerms": [
+        "start a business",
+        "new company website",
+        "launch a company",
+        "business setup website",
+        "founder website"
+      ],
+      "core": [
+        {
+          "label": "Identity",
+          "because": "A new entity needs a mark, a name treatment and a visual rule that can be applied without a designer present.",
+          "entityIds": [
+            "creative-brand-identity",
+            "creative-editorial"
+          ],
+          "entities": [
+            {
+              "id": "creative-brand-identity",
+              "code": "CR-01",
+              "name": "Brand Identity",
+              "shortName": "Identity",
+              "route": "/creative/brand-identity",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Marks, colour and typographic systems that survive scale"
+            },
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Public site",
+          "because": "One authoritative place describing the offer, the people and how to reach them.",
+          "entityIds": [
+            "web-corporate"
+          ],
+          "entities": [
+            {
+              "id": "web-corporate",
+              "code": "WEB-01",
+              "name": "Institutional Website",
+              "shortName": "Website",
+              "route": "/web/corporate-site",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A site that has to stay correct for years"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Measurement",
+          "because": "Events and analytics have to exist before campaigns are launched, not after.",
+          "entityIds": [
+            "growth-conversion-tracking",
+            "growth-analytics"
+          ],
+          "entities": [
+            {
+              "id": "growth-conversion-tracking",
+              "code": "G-06",
+              "name": "Conversion Tracking Setup",
+              "shortName": "Conversion Tracking Setup",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+            },
+            {
+              "id": "growth-analytics",
+              "code": "G-13",
+              "name": "Analytics",
+              "shortName": "Analytics",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Establishing a measurement baseline that survives staff changes."
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "optional": [
+        {
+          "label": "Paid acquisition",
+          "because": "Only worth committing spend once the site converts and the offer is understood by the market.",
+          "entityIds": [
+            "growth-google-ads",
+            "growth-meta-ads",
+            "growth-campaign-strategy"
+          ],
+          "entities": [
+            {
+              "id": "growth-google-ads",
+              "code": "GR-01",
+              "name": "Google Advertising",
+              "shortName": "Google Ads",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid search, shopping and demand capture"
+            },
+            {
+              "id": "growth-meta-ads",
+              "code": "GR-02",
+              "name": "Meta Advertising",
+              "shortName": "Meta Ads",
+              "route": "/growth/meta-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid social on Instagram and Facebook"
+            },
+            {
+              "id": "growth-campaign-strategy",
+              "code": "G-01",
+              "name": "Campaign Strategy",
+              "shortName": "Campaign Strategy",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Deciding what is being pursued, on what evidence, before any spend is committed."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Founding content",
+          "because": "Useful when the offer needs explaining in depth before it needs selling.",
+          "entityIds": [
+            "creative-editorial",
+            "growth-content-production"
+          ],
+          "entities": [
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            },
+            {
+              "id": "growth-content-production",
+              "code": "G-11",
+              "name": "Content Production",
+              "shortName": "Content Production",
+              "route": "/growth/content",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Producing the material that gives a campaign and a site something to point at."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Internal tooling",
+          "because": "Worth considering once a manual process becomes a repeated cost.",
+          "entityIds": [
+            "software-engineering",
+            "web-internal-tools"
+          ],
+          "entities": [],
+          "unresolved": [
+            "software-engineering",
+            "web-internal-tools"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "id": "creative-brand-identity",
+          "code": "CR-01",
+          "name": "Brand Identity",
+          "shortName": "Identity",
+          "route": "/creative/brand-identity",
+          "kind": "creative-capability",
+          "division": "creative",
+          "summary": "Marks, colour and typographic systems that survive scale"
+        },
+        {
+          "id": "web-corporate",
+          "code": "WEB-01",
+          "name": "Institutional Website",
+          "shortName": "Website",
+          "route": "/web/corporate-site",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "A site that has to stay correct for years"
+        }
+      ],
+      "relatedUnresolved": [
+        "sol-modernise-website"
+      ],
+      "divisions": [
+        "creative",
+        "web",
+        "growth"
+      ],
+      "resolvedCount": 10,
+      "refCount": 12
+    },
+    {
+      "id": "sol-launch-product",
+      "code": "SOL-02",
+      "slug": "launch-a-new-product",
+      "group": "launch",
+      "title": "Launch a New Product",
+      "shortName": "Launch a Product",
+      "index": "02",
+      "objective": "A product exists and has to be introduced to people who do not know it.",
+      "statement": "A launch is a sequence, not a campaign. The reveal has to work on a phone, in a feed, with sound off, and the destination it points at has to hold attention long enough to explain the product and take an action.",
+      "suits": "Teams releasing software, hardware, a physical product or a new service line.",
+      "nextStep": "Describe the product, who it is for, and where the launch needs to land.",
+      "searchTerms": [
+        "launch a product",
+        "product launch",
+        "product release campaign",
+        "new app launch",
+        "product reveal"
+      ],
+      "core": [
+        {
+          "label": "Destination",
+          "because": "A page that explains the product, handles the questions people actually ask, and records interest.",
+          "entityIds": [
+            "web-landing",
+            "web-corporate"
+          ],
+          "entities": [
+            {
+              "id": "web-corporate",
+              "code": "WEB-01",
+              "name": "Institutional Website",
+              "shortName": "Website",
+              "route": "/web/corporate-site",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A site that has to stay correct for years"
+            }
+          ],
+          "unresolved": [
+            "web-landing"
+          ]
+        },
+        {
+          "label": "Assets",
+          "because": "A consistent set of imagery, motion and copy that works across every placement it will appear in.",
+          "entityIds": [
+            "creative-launch-content",
+            "creative-campaign",
+            "creative-product-visuals"
+          ],
+          "entities": [
+            {
+              "id": "creative-campaign",
+              "code": "CR-04",
+              "name": "Campaign Creative",
+              "shortName": "Campaign",
+              "route": "/creative/campaign-creative",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Assets built to be tested, not admired"
+            },
+            {
+              "id": "creative-product-visuals",
+              "code": "CR-07",
+              "name": "Product Visuals",
+              "shortName": "Visuals",
+              "route": "/creative/product-visuals",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Imagery that shows the actual product"
+            }
+          ],
+          "unresolved": [
+            "creative-launch-content"
+          ]
+        },
+        {
+          "label": "Interest capture",
+          "because": "A waitlist or enquiry path that captures structured data rather than a dead link.",
+          "entityIds": [
+            "growth-conversion-tracking",
+            "web-landing"
+          ],
+          "entities": [
+            {
+              "id": "growth-conversion-tracking",
+              "code": "G-06",
+              "name": "Conversion Tracking Setup",
+              "shortName": "Conversion Tracking Setup",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+            }
+          ],
+          "unresolved": [
+            "web-landing"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "label": "Paid distribution",
+          "because": "Determined by whether the audience is addressable or has to be built first.",
+          "entityIds": [
+            "growth-meta-ads",
+            "growth-google-ads",
+            "growth-creative-preparation"
+          ],
+          "entities": [
+            {
+              "id": "growth-meta-ads",
+              "code": "GR-02",
+              "name": "Meta Advertising",
+              "shortName": "Meta Ads",
+              "route": "/growth/meta-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid social on Instagram and Facebook"
+            },
+            {
+              "id": "growth-google-ads",
+              "code": "GR-01",
+              "name": "Google Advertising",
+              "shortName": "Google Ads",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid search, shopping and demand capture"
+            },
+            {
+              "id": "growth-creative-preparation",
+              "code": "G-07",
+              "name": "Creative Preparation",
+              "shortName": "Creative Preparation",
+              "route": "/growth/meta-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Producing the assets campaigns need, with a stated variation axis per test."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Interactive demonstration",
+          "because": "Warranted when a static image cannot communicate how the product behaves.",
+          "entityIds": [
+            "web-experience",
+            "creative-motion"
+          ],
+          "entities": [
+            {
+              "id": "web-experience",
+              "code": "WEB-06",
+              "name": "Interactive & Spatial",
+              "shortName": "Experience",
+              "route": "/web/interactive-experience",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A build where the medium carries the argument"
+            },
+            {
+              "id": "creative-motion",
+              "code": "CR-06",
+              "name": "Motion & Interaction",
+              "shortName": "Motion",
+              "route": "/creative/motion",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "A shared grammar so the whole system moves the same way"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Presentation and press",
+          "because": "Where the launch needs a document rather than a feed.",
+          "entityIds": [
+            "creative-presentation",
+            "creative-editorial"
+          ],
+          "entities": [
+            {
+              "id": "creative-presentation",
+              "code": "CR-08",
+              "name": "Presentation Systems",
+              "shortName": "Presentation",
+              "route": "/creative/presentation",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Decks and documents that carry a decision"
+            },
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "related": [
+        {
+          "id": "growth-meta-ads",
+          "code": "GR-02",
+          "name": "Meta Advertising",
+          "shortName": "Meta Ads",
+          "route": "/growth/meta-ads",
+          "kind": "growth-channel",
+          "division": "growth",
+          "summary": "Paid social on Instagram and Facebook"
+        }
+      ],
+      "relatedUnresolved": [
+        "creative-launch-content",
+        "web-landing"
+      ],
+      "divisions": [
+        "web",
+        "creative",
+        "growth"
+      ],
+      "resolvedCount": 11,
+      "refCount": 14
+    },
+    {
+      "id": "sol-online-store",
+      "code": "SOL-03",
+      "slug": "build-an-online-store",
+      "group": "build",
+      "title": "Build an Online Store",
+      "shortName": "Online Store",
+      "index": "03",
+      "objective": "A business needs to take money online and know which step of the path loses people.",
+      "statement": "The catalogue, the checkout and the measurement are one system. Building the storefront without the tracking means finding out about broken paths from customers instead of from data.",
+      "suits": "Retailers, producers and service businesses selling directly.",
+      "nextStep": "Describe the catalogue, the markets it sells into and the systems that currently hold orders.",
+      "searchTerms": [
+        "online store",
+        "ecommerce website",
+        "shop website",
+        "sell products online",
+        "build a store",
+        "woocommerce"
+      ],
+      "core": [
+        {
+          "label": "Storefront",
+          "because": "Catalogue structure, product pages, cart and checkout built as one path rather than assembled from templates.",
+          "entityIds": [
+            "web-ecommerce",
+            "wordpress-starter"
+          ],
+          "entities": [
+            {
+              "id": "web-ecommerce",
+              "code": "WEB-02",
+              "name": "E-Commerce",
+              "shortName": "Store",
+              "route": "/web/ecommerce",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A storefront where the checkout is the product"
+            }
+          ],
+          "unresolved": [
+            "wordpress-starter"
+          ]
+        },
+        {
+          "label": "Payment and operations",
+          "because": "Payment provider, tax, shipping and order flow reconciled with whatever system holds the stock.",
+          "entityIds": [
+            "web-ecommerce"
+          ],
+          "entities": [
+            {
+              "id": "web-ecommerce",
+              "code": "WEB-02",
+              "name": "E-Commerce",
+              "shortName": "Store",
+              "route": "/web/ecommerce",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A storefront where the checkout is the product"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Measurement",
+          "because": "Purchase events verified against real orders, deduplicated across browser and server.",
+          "entityIds": [
+            "growth-conversion-tracking",
+            "growth-analytics"
+          ],
+          "entities": [
+            {
+              "id": "growth-conversion-tracking",
+              "code": "G-06",
+              "name": "Conversion Tracking Setup",
+              "shortName": "Conversion Tracking Setup",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+            },
+            {
+              "id": "growth-analytics",
+              "code": "G-13",
+              "name": "Analytics",
+              "shortName": "Analytics",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Establishing a measurement baseline that survives staff changes."
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "optional": [
+        {
+          "label": "Product imagery",
+          "because": "Product pages convert on imagery, and consistent treatment is cheaper to produce than to retrofit.",
+          "entityIds": [
+            "creative-product-visuals",
+            "creative-editorial"
+          ],
+          "entities": [
+            {
+              "id": "creative-product-visuals",
+              "code": "CR-07",
+              "name": "Product Visuals",
+              "shortName": "Visuals",
+              "route": "/creative/product-visuals",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Imagery that shows the actual product"
+            },
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Acquisition",
+          "because": "Only after the purchase path is known to work end to end.",
+          "entityIds": [
+            "growth-google-ads",
+            "growth-meta-ads",
+            "growth-campaign-strategy"
+          ],
+          "entities": [
+            {
+              "id": "growth-google-ads",
+              "code": "GR-01",
+              "name": "Google Advertising",
+              "shortName": "Google Ads",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid search, shopping and demand capture"
+            },
+            {
+              "id": "growth-meta-ads",
+              "code": "GR-02",
+              "name": "Meta Advertising",
+              "shortName": "Meta Ads",
+              "route": "/growth/meta-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid social on Instagram and Facebook"
+            },
+            {
+              "id": "growth-campaign-strategy",
+              "code": "G-01",
+              "name": "Campaign Strategy",
+              "shortName": "Campaign Strategy",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Deciding what is being pursued, on what evidence, before any spend is committed."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Hosting and upkeep",
+          "because": "A store that nobody maintains is an availability risk with a brand attached.",
+          "entityIds": [
+            "wordpress-maintenance",
+            "wp-svc-performance",
+            "wp-svc-backup"
+          ],
+          "entities": [
+            {
+              "id": "wp-svc-performance",
+              "code": "WPS-04",
+              "name": "Performance",
+              "shortName": "Performance",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Measurement-led removal of the specific work that makes a WordPress site slow."
+            },
+            {
+              "id": "wp-svc-backup",
+              "code": "WPS-06",
+              "name": "Backup & Recovery",
+              "shortName": "Backup & Recovery",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Backups that have been restored at least once, because an untested backup is only a hypothesis."
+            }
+          ],
+          "unresolved": [
+            "wordpress-maintenance"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "id": "web-ecommerce",
+          "code": "WEB-02",
+          "name": "E-Commerce",
+          "shortName": "Store",
+          "route": "/web/ecommerce",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "A storefront where the checkout is the product"
+        },
+        {
+          "id": "growth-conversion-tracking",
+          "code": "G-06",
+          "name": "Conversion Tracking Setup",
+          "shortName": "Conversion Tracking Setup",
+          "route": "/growth/google-ads",
+          "kind": "growth-channel",
+          "division": "growth",
+          "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+        }
+      ],
+      "relatedUnresolved": [
+        "wordpress-starter"
+      ],
+      "divisions": [
+        "web",
+        "growth",
+        "creative",
+        "wordpress"
+      ],
+      "resolvedCount": 11,
+      "refCount": 13
+    },
+    {
+      "id": "sol-operations",
+      "code": "SOL-04",
+      "slug": "digitise-operations",
+      "group": "operate",
+      "title": "Digitise Operations",
+      "shortName": "Digitise Operations",
+      "index": "04",
+      "objective": "Work is spread across spreadsheets, inboxes and desktop tools that only one person understands.",
+      "statement": "The question is rarely \"which app\" but \"what is the actual process, and where does it break\". Consolidating a process onto one system with real permissions is a larger change than adopting new software, and pretending otherwise produces fragile results.",
+      "suits": "Organisations with manual handoffs, duplicated data entry or single points of failure.",
+      "nextStep": "Describe the process, who performs it today, and what happens when it is done wrong.",
+      "searchTerms": [
+        "digitise operations",
+        "automate operations",
+        "internal portal",
+        "workflow software",
+        "custom admin system",
+        "replace spreadsheets"
+      ],
+      "core": [
+        {
+          "label": "Process and data model",
+          "because": "A written model of the process and the data it produces, before anything is built on top of it.",
+          "entityIds": [
+            "web-application",
+            "web-dashboard"
+          ],
+          "entities": [
+            {
+              "id": "web-application",
+              "code": "WEB-03",
+              "name": "Web Application",
+              "shortName": "Application",
+              "route": "/web/web-application",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Software where the user is doing work"
+            },
+            {
+              "id": "web-dashboard",
+              "code": "WEB-05",
+              "name": "Admin & Reporting",
+              "shortName": "Dashboard",
+              "route": "/web/admin-dashboard",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "An internal view over operational data"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Authenticated surface",
+          "because": "Role-scoped access so people see their own work and cannot alter someone else's.",
+          "entityIds": [
+            "web-portal",
+            "web-dashboard"
+          ],
+          "entities": [
+            {
+              "id": "web-portal",
+              "code": "WEB-04",
+              "name": "Customer Portal",
+              "shortName": "Portal",
+              "route": "/web/customer-portal",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Authenticated space for customers or members"
+            },
+            {
+              "id": "web-dashboard",
+              "code": "WEB-05",
+              "name": "Admin & Reporting",
+              "shortName": "Dashboard",
+              "route": "/web/admin-dashboard",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "An internal view over operational data"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Workstation tooling",
+          "because": "Desktop tools already maintained by KNOuX for maintenance, file organisation and file-level privacy.",
+          "entityIds": [
+            "sw-repair",
+            "sw-organizer",
+            "software-maintenance"
+          ],
+          "entities": [
+            {
+              "id": "sw-repair",
+              "code": "SW-03",
+              "name": "KNOuX Repair",
+              "shortName": "Repair",
+              "route": "/products/knoux-repair",
+              "kind": "product",
+              "division": "software",
+              "summary": "Diagnostics, repair and recovery workstation"
+            },
+            {
+              "id": "sw-organizer",
+              "code": "SW-04",
+              "name": "KNOuX SmartOrganizer",
+              "shortName": "Organizer",
+              "route": "/products/knoux-smartorganizer",
+              "kind": "product",
+              "division": "software",
+              "summary": "Local-first file organization utility"
+            }
+          ],
+          "unresolved": [
+            "software-maintenance"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "label": "Interface design",
+          "because": "Necessary when staff will use the tool for hours a day; not necessary for an occasional view.",
+          "entityIds": [
+            "creative-ui-ux",
+            "creative-motion"
+          ],
+          "entities": [
+            {
+              "id": "creative-ui-ux",
+              "code": "CR-02",
+              "name": "UI / UX Architecture",
+              "shortName": "Interface",
+              "route": "/creative/ui-ux",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The structure of how a system is understood and used"
+            },
+            {
+              "id": "creative-motion",
+              "code": "CR-06",
+              "name": "Motion & Interaction",
+              "shortName": "Motion",
+              "route": "/creative/motion",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "A shared grammar so the whole system moves the same way"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Data protection",
+          "because": "Relevant wherever the process touches records that must stay private.",
+          "entityIds": [
+            "software-security",
+            "wp-svc-security"
+          ],
+          "entities": [
+            {
+              "id": "wp-svc-security",
+              "code": "WPS-05",
+              "name": "Security",
+              "shortName": "Security",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."
+            }
+          ],
+          "unresolved": [
+            "software-security"
+          ]
+        },
+        {
+          "label": "In-house engineering tools",
+          "because": "Where a team maintains its own systems and needs verification and release tooling.",
+          "entityIds": [
+            "sw-forge",
+            "software-engineering"
+          ],
+          "entities": [
+            {
+              "id": "sw-forge",
+              "code": "SW-02",
+              "name": "KNOuX Forge",
+              "shortName": "Forge",
+              "route": "/products/kforge",
+              "kind": "product",
+              "division": "software",
+              "summary": "Local-first engineering command center"
+            }
+          ],
+          "unresolved": [
+            "software-engineering"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "id": "web-application",
+          "code": "WEB-03",
+          "name": "Web Application",
+          "shortName": "Application",
+          "route": "/web/web-application",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "Software where the user is doing work"
+        },
+        {
+          "id": "web-dashboard",
+          "code": "WEB-05",
+          "name": "Admin & Reporting",
+          "shortName": "Dashboard",
+          "route": "/web/admin-dashboard",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "An internal view over operational data"
+        },
+        {
+          "id": "sw-organizer",
+          "code": "SW-04",
+          "name": "KNOuX SmartOrganizer",
+          "shortName": "Organizer",
+          "route": "/products/knoux-smartorganizer",
+          "kind": "product",
+          "division": "software",
+          "summary": "Local-first file organization utility"
+        }
+      ],
+      "relatedUnresolved": [],
+      "divisions": [
+        "web",
+        "software",
+        "creative",
+        "wordpress"
+      ],
+      "resolvedCount": 10,
+      "refCount": 13
+    },
+    {
+      "id": "sol-portal",
+      "code": "SOL-05",
+      "slug": "create-a-customer-portal",
+      "group": "build",
+      "title": "Create a Customer Portal",
+      "shortName": "Customer Portal",
+      "index": "05",
+      "objective": "Customers should be able to see and act on their own information without contacting staff.",
+      "statement": "A portal succeeds when a support conversation stops being necessary. That means the data shown has to be correct, the actions have to be safe, and the boundary between customers has to hold.",
+      "suits": "Businesses with repeat customers, memberships, bookings, subscriptions or long-running orders.",
+      "nextStep": "Describe the customers, what they need to see, and which tasks should stop requiring staff.",
+      "searchTerms": [
+        "customer portal",
+        "client portal",
+        "member area",
+        "customer login",
+        "self service portal"
+      ],
+      "core": [
+        {
+          "label": "Portal surface",
+          "because": "Authenticated pages scoped to one person, verified server-side rather than in the interface.",
+          "entityIds": [
+            "web-portal"
+          ],
+          "entities": [
+            {
+              "id": "web-portal",
+              "code": "WEB-04",
+              "name": "Customer Portal",
+              "shortName": "Portal",
+              "route": "/web/customer-portal",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Authenticated space for customers or members"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Account and recovery",
+          "because": "Identity, session handling and account recovery, integrated with any existing system of record.",
+          "entityIds": [
+            "web-portal",
+            "web-application"
+          ],
+          "entities": [
+            {
+              "id": "web-portal",
+              "code": "WEB-04",
+              "name": "Customer Portal",
+              "shortName": "Portal",
+              "route": "/web/customer-portal",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Authenticated space for customers or members"
+            },
+            {
+              "id": "web-application",
+              "code": "WEB-03",
+              "name": "Web Application",
+              "shortName": "Application",
+              "route": "/web/web-application",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Software where the user is doing work"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Self-service actions",
+          "because": "The specific tasks staff currently handle by email or phone, moved into the portal.",
+          "entityIds": [
+            "web-portal",
+            "web-booking"
+          ],
+          "entities": [
+            {
+              "id": "web-portal",
+              "code": "WEB-04",
+              "name": "Customer Portal",
+              "shortName": "Portal",
+              "route": "/web/customer-portal",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Authenticated space for customers or members"
+            }
+          ],
+          "unresolved": [
+            "web-booking"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "label": "Payments",
+          "because": "Required only where the portal is also a billing surface.",
+          "entityIds": [
+            "web-ecommerce",
+            "growth-conversion-tracking"
+          ],
+          "entities": [
+            {
+              "id": "web-ecommerce",
+              "code": "WEB-02",
+              "name": "E-Commerce",
+              "shortName": "Store",
+              "route": "/web/ecommerce",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A storefront where the checkout is the product"
+            },
+            {
+              "id": "growth-conversion-tracking",
+              "code": "G-06",
+              "name": "Conversion Tracking Setup",
+              "shortName": "Conversion Tracking Setup",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Growth work on the public site",
+          "because": "A portal that few people reach needs the acquisition work that precedes it.",
+          "entityIds": [
+            "web-corporate",
+            "growth-technical-seo"
+          ],
+          "entities": [
+            {
+              "id": "web-corporate",
+              "code": "WEB-01",
+              "name": "Institutional Website",
+              "shortName": "Website",
+              "route": "/web/corporate-site",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A site that has to stay correct for years"
+            },
+            {
+              "id": "growth-technical-seo",
+              "code": "G-12",
+              "name": "Technical SEO",
+              "shortName": "Technical SEO",
+              "route": "/growth/seo",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Fixing the parts of a site that decide whether search engines can use it at all."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Content and onboarding",
+          "because": "Where the portal needs explanation for first-time users.",
+          "entityIds": [
+            "creative-editorial",
+            "growth-content-production"
+          ],
+          "entities": [
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            },
+            {
+              "id": "growth-content-production",
+              "code": "G-11",
+              "name": "Content Production",
+              "shortName": "Content Production",
+              "route": "/growth/content",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Producing the material that gives a campaign and a site something to point at."
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "related": [
+        {
+          "id": "web-portal",
+          "code": "WEB-04",
+          "name": "Customer Portal",
+          "shortName": "Portal",
+          "route": "/web/customer-portal",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "Authenticated space for customers or members"
+        },
+        {
+          "id": "web-application",
+          "code": "WEB-03",
+          "name": "Web Application",
+          "shortName": "Application",
+          "route": "/web/web-application",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "Software where the user is doing work"
+        },
+        {
+          "id": "growth-conversion-tracking",
+          "code": "G-06",
+          "name": "Conversion Tracking Setup",
+          "shortName": "Conversion Tracking Setup",
+          "route": "/growth/google-ads",
+          "kind": "growth-channel",
+          "division": "growth",
+          "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+        }
+      ],
+      "relatedUnresolved": [],
+      "divisions": [
+        "web",
+        "growth",
+        "creative"
+      ],
+      "resolvedCount": 10,
+      "refCount": 11
+    },
+    {
+      "id": "sol-local",
+      "code": "SOL-06",
+      "slug": "promote-a-local-business",
+      "group": "reach",
+      "title": "Promote a Local Business",
+      "shortName": "Local Business",
+      "index": "06",
+      "objective": "A business needs the people who are nearby to find it, understand it and choose it.",
+      "statement": "Local acquisition is mostly about being correct and findable: accurate listings, a page that states the practical details, and a route to contact that works on a phone. Volume is rarely the constraint.",
+      "suits": "Restaurants, clinics, trades, studios, retailers and any business with a catchment area.",
+      "nextStep": "Describe the location, the catchment, and how customers currently find and contact the business.",
+      "searchTerms": [
+        "local business marketing",
+        "restaurant website",
+        "clinic website",
+        "local seo",
+        "shop promotion",
+        "near me"
+      ],
+      "core": [
+        {
+          "label": "Local presence",
+          "because": "A page carrying the practical facts people need: what it is, where it is, when it is open, how to reach it.",
+          "entityIds": [
+            "web-corporate",
+            "creative-editorial"
+          ],
+          "entities": [
+            {
+              "id": "web-corporate",
+              "code": "WEB-01",
+              "name": "Institutional Website",
+              "shortName": "Website",
+              "route": "/web/corporate-site",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A site that has to stay correct for years"
+            },
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Local discoverability",
+          "because": "Structured data, consistent listings and a crawlable site so map and search results resolve correctly.",
+          "entityIds": [
+            "growth-local-visibility",
+            "growth-technical-seo"
+          ],
+          "entities": [
+            {
+              "id": "growth-technical-seo",
+              "code": "G-12",
+              "name": "Technical SEO",
+              "shortName": "Technical SEO",
+              "route": "/growth/seo",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Fixing the parts of a site that decide whether search engines can use it at all."
+            }
+          ],
+          "unresolved": [
+            "growth-local-visibility"
+          ]
+        },
+        {
+          "label": "Enquiry path",
+          "because": "Calls, messages and bookings recorded so the channel can be judged rather than guessed.",
+          "entityIds": [
+            "growth-conversion-tracking",
+            "web-landing"
+          ],
+          "entities": [
+            {
+              "id": "growth-conversion-tracking",
+              "code": "G-06",
+              "name": "Conversion Tracking Setup",
+              "shortName": "Conversion Tracking Setup",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+            }
+          ],
+          "unresolved": [
+            "web-landing"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "label": "Social presence",
+          "because": "Matters where the audience already spends time, and only if production is sustainable.",
+          "entityIds": [
+            "growth-social",
+            "creative-social-content"
+          ],
+          "entities": [
+            {
+              "id": "growth-social",
+              "code": "GR-03",
+              "name": "Social Media",
+              "shortName": "Social",
+              "route": "/growth/social",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Organic short-form production and publishing"
+            },
+            {
+              "id": "creative-social-content",
+              "code": "CR-05",
+              "name": "Social Content",
+              "shortName": "Social",
+              "route": "/creative/social-content",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Short-form material built on a publishing rhythm"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Paid local search",
+          "because": "Useful for time-limited promotions; less useful as a substitute for being findable.",
+          "entityIds": [
+            "growth-google-ads",
+            "growth-campaign-strategy"
+          ],
+          "entities": [
+            {
+              "id": "growth-google-ads",
+              "code": "GR-01",
+              "name": "Google Advertising",
+              "shortName": "Google Ads",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid search, shopping and demand capture"
+            },
+            {
+              "id": "growth-campaign-strategy",
+              "code": "G-01",
+              "name": "Campaign Strategy",
+              "shortName": "Campaign Strategy",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Deciding what is being pursued, on what evidence, before any spend is committed."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Menu, catalogue or booking system",
+          "because": "Where the business trades on a specific transaction that the site should handle.",
+          "entityIds": [
+            "wordpress-starter",
+            "web-booking",
+            "web-portal"
+          ],
+          "entities": [
+            {
+              "id": "web-portal",
+              "code": "WEB-04",
+              "name": "Customer Portal",
+              "shortName": "Portal",
+              "route": "/web/customer-portal",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Authenticated space for customers or members"
+            }
+          ],
+          "unresolved": [
+            "wordpress-starter",
+            "web-booking"
+          ]
+        }
+      ],
+      "related": [
+        {
+          "id": "web-corporate",
+          "code": "WEB-01",
+          "name": "Institutional Website",
+          "shortName": "Website",
+          "route": "/web/corporate-site",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "A site that has to stay correct for years"
+        },
+        {
+          "id": "creative-editorial",
+          "code": "CR-03",
+          "name": "Web Art Direction",
+          "shortName": "Art Direction",
+          "route": "/creative/art-direction",
+          "kind": "creative-capability",
+          "division": "creative",
+          "summary": "The visual standard a site holds itself to"
+        }
+      ],
+      "relatedUnresolved": [
+        "growth-local-visibility"
+      ],
+      "divisions": [
+        "web",
+        "creative",
+        "growth"
+      ],
+      "resolvedCount": 9,
+      "refCount": 13
+    },
+    {
+      "id": "sol-academy",
+      "code": "SOL-07",
+      "slug": "build-an-academy-platform",
+      "group": "build",
+      "title": "Build an Academy Platform",
+      "shortName": "Academy Platform",
+      "index": "07",
+      "objective": "Structured knowledge has to be delivered to a defined group of learners.",
+      "statement": "An academy is a delivery problem before it is a technology problem. The content hierarchy, the cohort model and the assessment decisions determine the platform; the platform is chosen afterwards to serve them.",
+      "suits": "Training providers, professional practices, membership bodies and internal learning programmes.",
+      "nextStep": "Describe the subject, the audience, the delivery format and how learners are currently supported.",
+      "searchTerms": [
+        "academy platform",
+        "online course website",
+        "learning platform",
+        "training website",
+        "lms website",
+        "sell courses"
+      ],
+      "core": [
+        {
+          "label": "Programme design",
+          "because": "The curriculum hierarchy and content production plan, established before any platform decision.",
+          "entityIds": [
+            "creative-editorial",
+            "growth-content-production"
+          ],
+          "entities": [
+            {
+              "id": "creative-editorial",
+              "code": "CR-03",
+              "name": "Web Art Direction",
+              "shortName": "Art Direction",
+              "route": "/creative/art-direction",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The visual standard a site holds itself to"
+            },
+            {
+              "id": "growth-content-production",
+              "code": "G-11",
+              "name": "Content Production",
+              "shortName": "Content Production",
+              "route": "/growth/content",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Producing the material that gives a campaign and a site something to point at."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Delivery surface",
+          "because": "A gated, authenticated surface carrying the syllabus, materials and learner state.",
+          "entityIds": [
+            "web-portal",
+            "web-application",
+            "wordpress-starter"
+          ],
+          "entities": [
+            {
+              "id": "web-portal",
+              "code": "WEB-04",
+              "name": "Customer Portal",
+              "shortName": "Portal",
+              "route": "/web/customer-portal",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Authenticated space for customers or members"
+            },
+            {
+              "id": "web-application",
+              "code": "WEB-03",
+              "name": "Web Application",
+              "shortName": "Application",
+              "route": "/web/web-application",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "Software where the user is doing work"
+            }
+          ],
+          "unresolved": [
+            "wordpress-starter"
+          ]
+        },
+        {
+          "label": "Enrolment path",
+          "because": "How a visitor becomes a registered, paying or confirmed learner, and how that is recorded.",
+          "entityIds": [
+            "web-ecommerce",
+            "growth-conversion-tracking",
+            "web-landing"
+          ],
+          "entities": [
+            {
+              "id": "web-ecommerce",
+              "code": "WEB-02",
+              "name": "E-Commerce",
+              "shortName": "Store",
+              "route": "/web/ecommerce",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A storefront where the checkout is the product"
+            },
+            {
+              "id": "growth-conversion-tracking",
+              "code": "G-06",
+              "name": "Conversion Tracking Setup",
+              "shortName": "Conversion Tracking Setup",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Making sure the numbers a decision rests on are actually measured, once, without double counting."
+            }
+          ],
+          "unresolved": [
+            "web-landing"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "label": "Enrolment campaigns",
+          "because": "Where the audience is not yet known and has to be built before enrolment is possible.",
+          "entityIds": [
+            "growth-content",
+            "growth-google-ads",
+            "creative-campaign"
+          ],
+          "entities": [
+            {
+              "id": "growth-content",
+              "code": "GR-04",
+              "name": "Content Systems",
+              "shortName": "Content",
+              "route": "/growth/content",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Material that earns attention over time"
+            },
+            {
+              "id": "growth-google-ads",
+              "code": "GR-01",
+              "name": "Google Advertising",
+              "shortName": "Google Ads",
+              "route": "/growth/google-ads",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Paid search, shopping and demand capture"
+            },
+            {
+              "id": "creative-campaign",
+              "code": "CR-04",
+              "name": "Campaign Creative",
+              "shortName": "Campaign",
+              "route": "/creative/campaign-creative",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Assets built to be tested, not admired"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Interface design",
+          "because": "A learner-facing surface is a product, and defaults are rarely appropriate for study.",
+          "entityIds": [
+            "creative-ui-ux",
+            "creative-presentation"
+          ],
+          "entities": [
+            {
+              "id": "creative-ui-ux",
+              "code": "CR-02",
+              "name": "UI / UX Architecture",
+              "shortName": "Interface",
+              "route": "/creative/ui-ux",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "The structure of how a system is understood and used"
+            },
+            {
+              "id": "creative-presentation",
+              "code": "CR-08",
+              "name": "Presentation Systems",
+              "shortName": "Presentation",
+              "route": "/creative/presentation",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Decks and documents that carry a decision"
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Media production",
+          "because": "Where the curriculum depends on recorded material that does not exist yet.",
+          "entityIds": [
+            "creative-social-content",
+            "creative-motion"
+          ],
+          "entities": [
+            {
+              "id": "creative-social-content",
+              "code": "CR-05",
+              "name": "Social Content",
+              "shortName": "Social",
+              "route": "/creative/social-content",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "Short-form material built on a publishing rhythm"
+            },
+            {
+              "id": "creative-motion",
+              "code": "CR-06",
+              "name": "Motion & Interaction",
+              "shortName": "Motion",
+              "route": "/creative/motion",
+              "kind": "creative-capability",
+              "division": "creative",
+              "summary": "A shared grammar so the whole system moves the same way"
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "related": [
+        {
+          "id": "web-portal",
+          "code": "WEB-04",
+          "name": "Customer Portal",
+          "shortName": "Portal",
+          "route": "/web/customer-portal",
+          "kind": "web-system",
+          "division": "web",
+          "summary": "Authenticated space for customers or members"
+        },
+        {
+          "id": "growth-content",
+          "code": "GR-04",
+          "name": "Content Systems",
+          "shortName": "Content",
+          "route": "/growth/content",
+          "kind": "growth-channel",
+          "division": "growth",
+          "summary": "Material that earns attention over time"
+        }
+      ],
+      "relatedUnresolved": [
+        "wordpress-starter"
+      ],
+      "divisions": [
+        "creative",
+        "growth",
+        "web"
+      ],
+      "resolvedCount": 13,
+      "refCount": 15
+    },
+    {
+      "id": "sol-modernise",
+      "code": "SOL-08",
+      "slug": "modernise-an-existing-website",
+      "group": "operate",
+      "title": "Modernise an Existing Website",
+      "shortName": "Modernise a Site",
+      "index": "08",
+      "objective": "An existing site is slow, fragile, insecure, or impossible for the team to update safely.",
+      "statement": "A rebuild is not automatically the answer. Most sites that feel broken have one or two specific causes, and identifying them is cheaper than replacing the whole thing. Where a rebuild is genuinely required, the migration has to be treated as a project of its own.",
+      "suits": "Organisations carrying an ageing site, a compromised install, or a site nobody can safely publish to.",
+      "nextStep": "Describe what is failing, when it started, and who maintains the site today.",
+      "searchTerms": [
+        "website slow",
+        "rebuild my website",
+        "website redesign",
+        "hacked website",
+        "website not working",
+        "modernise website"
+      ],
+      "core": [
+        {
+          "label": "Diagnosis",
+          "because": "Measured findings on what is actually slow, broken or unreachable, before any decision is taken.",
+          "entityIds": [
+            "web-performance-audit",
+            "wp-svc-performance",
+            "growth-technical-seo"
+          ],
+          "entities": [
+            {
+              "id": "wp-svc-performance",
+              "code": "WPS-04",
+              "name": "Performance",
+              "shortName": "Performance",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Measurement-led removal of the specific work that makes a WordPress site slow."
+            },
+            {
+              "id": "growth-technical-seo",
+              "code": "G-12",
+              "name": "Technical SEO",
+              "shortName": "Technical SEO",
+              "route": "/growth/seo",
+              "kind": "growth-channel",
+              "division": "growth",
+              "summary": "Fixing the parts of a site that decide whether search engines can use it at all."
+            }
+          ],
+          "unresolved": [
+            "web-performance-audit"
+          ]
+        },
+        {
+          "label": "Remediation",
+          "because": "Targeted repair of the identified causes, with a restore path established first.",
+          "entityIds": [
+            "wp-svc-performance",
+            "wp-svc-security",
+            "wp-svc-backup",
+            "wp-svc-maintenance"
+          ],
+          "entities": [
+            {
+              "id": "wp-svc-performance",
+              "code": "WPS-04",
+              "name": "Performance",
+              "shortName": "Performance",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Measurement-led removal of the specific work that makes a WordPress site slow."
+            },
+            {
+              "id": "wp-svc-security",
+              "code": "WPS-05",
+              "name": "Security",
+              "shortName": "Security",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."
+            },
+            {
+              "id": "wp-svc-backup",
+              "code": "WPS-06",
+              "name": "Backup & Recovery",
+              "shortName": "Backup & Recovery",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Backups that have been restored at least once, because an untested backup is only a hypothesis."
+            },
+            {
+              "id": "wp-svc-maintenance",
+              "code": "WPS-03",
+              "name": "Maintenance",
+              "shortName": "Maintenance",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Recurring work that keeps an install patched, current and reversible."
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "optional": [
+        {
+          "label": "Rebuild",
+          "because": "Where the diagnosis shows the platform itself is the constraint.",
+          "entityIds": [
+            "web-corporate",
+            "wp-svc-migration",
+            "wp-svc-headless"
+          ],
+          "entities": [
+            {
+              "id": "web-corporate",
+              "code": "WEB-01",
+              "name": "Institutional Website",
+              "shortName": "Website",
+              "route": "/web/corporate-site",
+              "kind": "web-system",
+              "division": "web",
+              "summary": "A site that has to stay correct for years"
+            },
+            {
+              "id": "wp-svc-migration",
+              "code": "WPS-02",
+              "name": "Migration",
+              "shortName": "Migration",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Moving an existing WordPress site onto a new host or architecture without losing content, URLs or behaviour."
+            },
+            {
+              "id": "wp-svc-headless",
+              "code": "WPS-07",
+              "name": "Headless & Decoupled",
+              "shortName": "Headless & Decoupled",
+              "route": "/web",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "WordPress retained as the editorial system while delivery moves to an edge-rendered frontend."
+            }
+          ],
+          "unresolved": []
+        },
+        {
+          "label": "Editorial system",
+          "because": "Where the difficulty is publishing rather than serving pages.",
+          "entityIds": [
+            "wordpress-theme",
+            "wordpress-blocks",
+            "wordpress-maintenance"
+          ],
+          "entities": [],
+          "unresolved": [
+            "wordpress-theme",
+            "wordpress-blocks",
+            "wordpress-maintenance"
+          ]
+        },
+        {
+          "label": "Recovery planning",
+          "because": "Essential where the site has already been compromised.",
+          "entityIds": [
+            "wp-svc-backup",
+            "wp-svc-security"
+          ],
+          "entities": [
+            {
+              "id": "wp-svc-backup",
+              "code": "WPS-06",
+              "name": "Backup & Recovery",
+              "shortName": "Backup & Recovery",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Backups that have been restored at least once, because an untested backup is only a hypothesis."
+            },
+            {
+              "id": "wp-svc-security",
+              "code": "WPS-05",
+              "name": "Security",
+              "shortName": "Security",
+              "route": "/wordpress",
+              "kind": "bundle",
+              "division": "wordpress",
+              "summary": "Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."
+            }
+          ],
+          "unresolved": []
+        }
+      ],
+      "related": [
+        {
+          "id": "wp-svc-performance",
+          "code": "WPS-04",
+          "name": "Performance",
+          "shortName": "Performance",
+          "route": "/wordpress",
+          "kind": "bundle",
+          "division": "wordpress",
+          "summary": "Measurement-led removal of the specific work that makes a WordPress site slow."
+        },
+        {
+          "id": "wp-svc-migration",
+          "code": "WPS-02",
+          "name": "Migration",
+          "shortName": "Migration",
+          "route": "/wordpress",
+          "kind": "bundle",
+          "division": "wordpress",
+          "summary": "Moving an existing WordPress site onto a new host or architecture without losing content, URLs or behaviour."
+        }
+      ],
+      "relatedUnresolved": [
+        "web-performance-audit"
+      ],
+      "divisions": [
+        "wordpress",
+        "growth",
+        "web"
+      ],
+      "resolvedCount": 11,
+      "refCount": 15
+    }
+  ]
+}
