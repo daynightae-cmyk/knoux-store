@@ -19,7 +19,7 @@ const LANGUAGES: Record<string, string> = {
 const LOCKFILES = [['package-lock.json', 'npm'], ['pnpm-lock.yaml', 'pnpm'], ['yarn.lock', 'yarn'], ['bun.lock', 'bun']] as const;
 /** Fixed system Git locations only; the executable is never resolved through the user PATH. */
 const GIT_BINARIES = process.platform === 'win32'
-  ? ['C:\\Program Files\\Git\\cmd\\git.exe', 'C:\\Program Files\\Git\\bin\\git.exe', 'C:\\Program Files (x86)\\Git\\cmd\\git.exe']
+  ? [String.raw`C:\Program Files\Git\cmd\git.exe`, String.raw`C:\Program Files\Git\bin\git.exe`, String.raw`C:\Program Files (x86)\Git\cmd\git.exe`]
   : ['/usr/bin/git', '/usr/local/bin/git', '/opt/homebrew/bin/git'];
 
 type ProjectFile = { path: string; bytes: number; lines: number | null; language: string; role: 'documentation' | 'manifest' | 'source' };
@@ -29,7 +29,7 @@ type WalkState = { current: string; files: ProjectFile[]; remainingReadBytes: nu
 
 export function publicRepository(input: unknown): string | null {
   if (typeof input !== 'string') return null;
-  const match = /^https:\/\/github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/([\w][\w.-]{0,99})$/.exec(input);
+  const match = /^https:\/\/github\.com\/([A-Za-z0-9][A-Za-z0-9-]{0,38})\/(\w[\w.-]{0,99})$/.exec(input);
   if (!match || ['.', '..'].includes(match[2]) || match[2].endsWith('.')) return null;
   return `https://github.com/${match[1]}/${match[2]}`;
 }
