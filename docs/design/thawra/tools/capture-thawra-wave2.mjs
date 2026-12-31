@@ -347,7 +347,6 @@ async function captureBundles(browser) {
   const suit = await page.locator('#suit').boundingBox();
   await page.mouse.move(pull.x + pull.width / 2, pull.y + pull.height / 2);
   await page.mouse.down();
-  const rtlStart = pull.x + pull.width / 2;
   const rtlEnd = suit.x + suit.width * 0.06;
   await page.mouse.move(rtlEnd, pull.y + pull.height / 2, { steps: 14 });
   await page.waitForTimeout(900);
