@@ -1,0 +1,195 @@
+[
+  {
+    "name": "health",
+    "method": "GET",
+    "url": "/v1/health",
+    "status": 200,
+    "ms": 75,
+    "summary": "status,service,version,timestamp"
+  },
+  {
+    "name": "ready",
+    "method": "GET",
+    "url": "/v1/ready",
+    "status": 200,
+    "ms": 5,
+    "summary": "status=ready chat_ready=true providers=NVIDIA NIM connection:connected"
+  },
+  {
+    "name": "models",
+    "method": "GET",
+    "url": "/v1/models",
+    "status": 200,
+    "ms": 1031,
+    "summary": "data[33]"
+  },
+  {
+    "name": "providers",
+    "method": "GET",
+    "url": "/v1/providers",
+    "status": 200,
+    "ms": 399,
+    "summary": "data[20]"
+  },
+  {
+    "name": "model-profiles",
+    "method": "GET",
+    "url": "/v1/model-profiles",
+    "status": 200,
+    "ms": 469,
+    "summary": "data[8]"
+  },
+  {
+    "name": "tools",
+    "method": "GET",
+    "url": "/v1/tools",
+    "status": 200,
+    "ms": 531,
+    "summary": "data[5]"
+  },
+  {
+    "name": "agents",
+    "method": "GET",
+    "url": "/v1/agents",
+    "status": 200,
+    "ms": 328,
+    "summary": "data[5]"
+  },
+  {
+    "name": "settings",
+    "method": "GET",
+    "url": "/v1/settings",
+    "status": 200,
+    "ms": 537,
+    "summary": "locale,theme,motion,notifications,workspace_mode"
+  },
+  {
+    "name": "marketplace-items",
+    "method": "GET",
+    "url": "/v1/marketplace/items",
+    "status": 200,
+    "ms": 435,
+    "summary": "data[113]"
+  },
+  {
+    "name": "marketplace-library",
+    "method": "GET",
+    "url": "/v1/marketplace/library",
+    "status": 200,
+    "ms": 454,
+    "summary": "data[3]"
+  },
+  {
+    "name": "connectors",
+    "method": "GET",
+    "url": "/v1/connectors",
+    "status": 200,
+    "ms": 557,
+    "summary": "data[21]"
+  },
+  {
+    "name": "keys",
+    "method": "GET",
+    "url": "/v1/keys",
+    "status": 200,
+    "ms": 2304,
+    "summary": "data[1]"
+  },
+  {
+    "name": "admin-keys",
+    "method": "GET",
+    "url": "/v1/admin/api-keys",
+    "status": 200,
+    "ms": 336,
+    "summary": "data[4]"
+  },
+  {
+    "name": "conversations",
+    "method": "GET",
+    "url": "/v1/conversations",
+    "status": 200,
+    "ms": 524,
+    "summary": "data[20]"
+  },
+  {
+    "name": "plans",
+    "method": "GET",
+    "url": "/v1/plans",
+    "status": 404,
+    "ms": 521,
+    "summary": ""
+  },
+  {
+    "name": "workspace-artifacts",
+    "method": "GET",
+    "url": "/v1/workspace/artifacts",
+    "status": 404,
+    "ms": 365,
+    "summary": ""
+  },
+  {
+    "name": "diagnostics",
+    "method": "GET",
+    "url": "/v1/diagnostics/health",
+    "status": 200,
+    "ms": 500,
+    "summary": "subsystems[5] قاعدة البيانات:ok,بوابة API:ok,مزودي الاستدلال:ok,الذاكرة والمعرفة:ok,الأدوات والوكلاء:ok"
+  },
+  {
+    "name": "usage-summary",
+    "method": "GET",
+    "url": "/v1/evaluation/usage-summary",
+    "status": 200,
+    "ms": 312,
+    "summary": "tools_used_today,change_pct,total_cost,requests"
+  },
+  {
+    "name": "no-auth-models",
+    "method": "GET",
+    "url": "/v1/models",
+    "status": 401,
+    "ms": 2,
+    "summary": "error:missing_api_key"
+  },
+  {
+    "name": "wrong-key-models",
+    "method": "GET",
+    "url": "/v1/models",
+    "status": 401,
+    "ms": 3,
+    "summary": "error:invalid_api_key"
+  },
+  {
+    "name": "unknown-route",
+    "method": "GET",
+    "url": "/v1/does-not-exist",
+    "status": 404,
+    "ms": 212,
+    "summary": ""
+  },
+  {
+    "name": "cors-5199",
+    "method": "OPTIONS",
+    "url": "/v1/models",
+    "status": 204,
+    "ms": 2,
+    "summary": "",
+    "allowOrigin": "http://127.0.0.1:5199"
+  },
+  {
+    "name": "cors-evil",
+    "method": "OPTIONS",
+    "url": "/v1/models",
+    "status": 403,
+    "ms": 9,
+    "summary": "error:cors_origin_denied"
+  },
+  {
+    "name": "api-v1-health",
+    "method": "GET",
+    "url": "/api/v1/health",
+    "status": 200,
+    "ms": 3,
+    "summary": "status,service,version,timestamp"
+  }
+]

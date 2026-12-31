@@ -1,0 +1,240 @@
+{
+ "viewport": "390x844",
+ "profiles": [
+  {
+   "slug": "3d_art_director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "3d_creator",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "architect",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "brand_director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "code_reviewer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "copy_studio",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "design_system",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "frontend_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "fullstack_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "motion_studio",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "planner",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "researcher",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "security_reviewer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "strategist",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "test_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "ui_designer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "ux_researcher",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "visual_qa",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  },
+  {
+   "slug": "web_builder",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844
+  }
+ ],
+ "surfaces": [
+  {
+   "route": "/build/agents?splash=off",
+   "title": "الوكلاء",
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844,
+   "snake": [],
+   "http": 200
+  },
+  {
+   "route": "/build/agents/studio?splash=off",
+   "title": "الوكلاء",
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844,
+   "snake": [],
+   "http": 200
+  },
+  {
+   "route": "/build/agents/workflows?splash=off",
+   "title": "الوكلاء",
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 844,
+   "vh": 844,
+   "snake": [],
+   "http": 200
+  }
+ ],
+ "copied": false,
+ "consoleErrors": [],
+ "bad": []
+}

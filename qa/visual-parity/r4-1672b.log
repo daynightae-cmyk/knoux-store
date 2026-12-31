@@ -1,0 +1,35 @@
+d01-hub 1672x941   violations=   0 exceptions=0
+d02-engineering 1672x941   violations=   0 exceptions=0
+d03-pipeline 1672x941   violations=  24 exceptions=0
+         {"out-of-frame":21,"panel-gap":2,"cta-hidden":1}
+d04-apps 1672x941   violations=  43 exceptions=0
+         {"silent-clip":15,"out-of-frame":9,"overlap":18,"cta-hidden":1}
+d05-services 1672x941   violations=  24 exceptions=0
+         {"silent-clip":3,"out-of-frame":20,"cta-hidden":1}
+d06-deployments 1672x941   violations=   5 exceptions=0
+         {"silent-clip":1,"overlap":4}
+d07-docs 1672x941   violations= 117 exceptions=0
+         {"silent-clip":4,"out-of-frame":111,"panel-gap":1,"cta-hidden":1}
+d08-terminal 1672x941   violations=   2 exceptions=0
+         {"silent-clip":2}
+d09-powershell 1672x941   violations=   2 exceptions=0
+         {"silent-clip":2}
+d10-providers 1672x941   violations=   2 exceptions=0
+         {"overlap":2}
+d11-free-ai-universe 1672x941   violations=  56 exceptions=3
+         {"silent-clip":6,"out-of-frame":42,"overlap":8}
+d12-models 1672x941   violations=   0 exceptions=0
+d13-model-routing 1672x941   violations=  25 exceptions=0
+         {"silent-clip":16,"out-of-frame":8,"cta-hidden":1}
+d14-proof-lab 1672x941   violations=   4 exceptions=0
+         {"silent-clip":2,"panel-gap":2}
+d15-settings 1672x941   violations=   7 exceptions=0
+         {"silent-clip":3,"out-of-frame":4}
+d16-market 1672x941   violations=  18 exceptions=0
+         {"silent-clip":16,"overlap":2}
+d17-agents 1672x941   violations=  49 exceptions=22
+         {"silent-clip":1,"out-of-frame":38,"overlap":9,"panel-gap":1}
+
+TOTAL VIOLATIONS: 378 | DOCUMENTED EXCEPTIONS: 25 | HARNESS ERRORS: 0
+BY RULE: {"out-of-frame":253,"panel-gap":6,"cta-hidden":5,"silent-clip":71,"overlap":43}
+PASS: false (PASS means an empty violations list on both screens at all eight sizes)

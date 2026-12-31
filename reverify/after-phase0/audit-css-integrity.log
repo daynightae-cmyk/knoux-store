@@ -1,0 +1,5 @@
+
+> knoux-digital-headquarters@0.1.0 audit:css-integrity
+> node scripts/css-integrity.mjs
+
+CSS integrity PASS: 68 emitted documents, 28 byte-matched HTTP 200 stylesheets, 15 route families; owned PID 18128, port 4469, head e77e8f76982d7d688556ae5d93fd9be4fc8747ad

@@ -1,0 +1,18 @@
+
+Running 11 tests using 1 worker
+
+
+(node:13648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/11] [mobile] › e2e\build-model-control.spec.ts:34:1 › navigator is reachable in AUTO and keyboard selection explicitly enters MANUAL
+[2/11] [mobile] › e2e\build-model-control.spec.ts:90:1 › all profiles reach the canonical request with supported, capped controls
+[3/11] [mobile] › e2e\build-model-control.spec.ts:148:1 › plan map preserves fourteen sections, one keyboard stop and verbatim evidence
+[4/11] [mobile] › e2e\build-model-control.spec.ts:186:1 › session-only plan survives native navigation and clears on reload
+[5/11] [mobile] › e2e\build-model-control.spec.ts:216:1 › auth, configuration and partial output stay blocked without a success plan
+[6/11] [mobile] › e2e\build-model-control.spec.ts:235:1 › Control preserves reported currencies, rejects malformed receipts and surfaces nested stream errors
+[7/11] [mobile] › e2e\build-model-control.spec.ts:269:1 › Arena renders each reported currency and never converts malformed costs to zero
+[8/11] [mobile] › e2e\build-model-control.spec.ts:284:1 › Senshial preserves AED and UNKNOWN receipts while EXECUTE remains blocked
+[9/11] [mobile] › e2e\engineering-plan.spec.ts:43:1 › main Build prompt calls the canonical stream and renders a reviewable proposal
+[10/11] [mobile] › e2e\engineering-plan.spec.ts:110:1 › main Build refuses to manufacture a plan when no provider is eligible
+[11/11] [mobile] › e2e\engineering-plan.spec.ts:127:1 › a provider error stream remains blocked without a success artifact
+  11 passed (1.7m)

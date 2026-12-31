@@ -1,0 +1,18 @@
+4:"$Sreact.fragment"
+5:"/_next/static/chunks/2yfx-cva1gzfy.js"
+6:"/_next/static/chunks/1ro-gjcb432av.js"
+7:"/_next/static/chunks/1vposrg8-3vn_.js"
+8:"/_next/static/chunks/2u5nso9u-yprz.js"
+9:"/_next/static/chunks/17s7onreil8-4.js"
+a:"ViewportBoundary"
+b:I[97367,["$5","$6","$7","$8","$9"],"$a"]
+d:"MetadataBoundary"
+e:I[97367,["$5","$6","$7","$8","$9"],"$d"]
+f:"$Sreact.suspense"
+3:[["children",{"s":"__PAGE__"}]]
+2:[["children",{"s":"plugins","c":"$Q3"}]]
+1:[["children",{"s":"wordpress","c":"$Q2"}]]
+0:{"q":"?sort=updated","i":false,"S":false,"r":"$undefined","b":"ipj6uOuFtR9YaTJJlUcg7","t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$Lb","rwVpqpgibn-CrfXTe7adBv",{"children":"$Lc"}],["$","$Le","rwVpqpgibn-CrfXTe7adBm",{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L10"}]}],null]}]]}],"p":false,"v":null}}}
+c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#08090a"}]]
+11:I[27201,["$5","$6","$7","$8","$9"],"IconMark"]
+10:[["$","title","0",{"children":"Plugins â€” KNOuX"}],["$","meta","1",{"name":"description","content":"Live plugin discovery from the official WordPress.org plugin directory, kept separate from the KNOuX first-party plugin registry. Official icons, ratings, install counts and compatibility as published upstream."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://knoux.store/wordpress/plugins"}],["$","meta","4",{"property":"og:title","content":"Plugins â€” KNOuX"}],["$","meta","5",{"property":"og:description","content":"Live plugin discovery from the official WordPress.org plugin directory, kept separate from the KNOuX first-party plugin registry. Official icons, ratings, install counts and compatibility as published upstream."}],["$","meta","6",{"property":"og:url","content":"https://knoux.store/wordpress/plugins"}],["$","meta","7",{"property":"og:site_name","content":"KNOuX"}],["$","meta","8",{"property":"og:image","content":"https://knoux.store/og.jpg"}],["$","meta","9",{"property":"og:image:width","content":"600"}],["$","meta","10",{"property":"og:image:height","content":"600"}],["$","meta","11",{"property":"og:image:alt","content":"KNOuX particle mark"}],["$","meta","12",{"property":"og:type","content":"website"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:title","content":"Plugins â€” KNOuX"}],["$","meta","15",{"name":"twitter:description","content":"Live plugin discovery from the official WordPress.org plugin directory, kept separate from the KNOuX first-party plugin registry. Official icons, ratings, install counts and compatibility as published upstream."}],["$","meta","16",{"name":"twitter:image","content":"https://knoux.store/og.jpg"}],["$","link","17",{"rel":"icon","href":"/icon.svg?icon.1etwrqpy523qy.svg","sizes":"any","type":"image/svg+xml"}],["$","$L11","18",{}]]

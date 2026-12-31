@@ -1,0 +1,10 @@
+import fs from "node:fs";
+const p = "src/app/globals.css";
+let s = fs.readFileSync(p, "utf8");
+const crlf = (s.match(/\r\n/g) || []).length;
+const lf = (s.match(/(?<!\r)\n/g) || []).length;
+console.log("before crlf:", crlf, "bare lf:", lf);
+s = s.replace(/\r\n/g, "\n").replace(/\n/g, "\r\n");
+fs.writeFileSync(p, s);
+const s2 = fs.readFileSync(p, "utf8");
+console.log("after crlf:", (s2.match(/\r\n/g) || []).length, "bare lf:", (s2.match(/(?<!\r)\n/g) || []).length);

@@ -1,0 +1,16 @@
+
+> knoux-assistant-backend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 E:/KNOUX/06_ASSISTANT/Backend
+
+
+ Test Files  18 passed (18)
+      Tests  216 passed (216)
+   Start at  06:01:23
+   Duration  41.03s (tests 98%, import 1%, transform 1%)
+
+    Isolate  18 workers spawned · ~413ms startup each (spawn + environment, per file)
+             at least ~2.07s faster with isolate: false — reuses workers across files instead of one per file
+

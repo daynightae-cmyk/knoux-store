@@ -1,0 +1,18 @@
+4:"$Sreact.fragment"
+5:"/_next/static/chunks/2yfx-cva1gzfy.js"
+6:"/_next/static/chunks/1ro-gjcb432av.js"
+7:"/_next/static/chunks/1vposrg8-3vn_.js"
+8:"/_next/static/chunks/2u5nso9u-yprz.js"
+9:"/_next/static/chunks/17s7onreil8-4.js"
+a:"ViewportBoundary"
+b:I[97367,["$5","$6","$7","$8","$9"],"$a"]
+d:"MetadataBoundary"
+e:I[97367,["$5","$6","$7","$8","$9"],"$d"]
+f:"$Sreact.suspense"
+3:[["children",{"s":"__PAGE__"}]]
+2:[["children",{"s":"apps","c":"$Q3"}]]
+1:[["children",{"s":"build","c":"$Q2"}]]
+0:{"q":"?product=knoux-smartorganizer","i":false,"S":false,"r":"$undefined","b":"ipj6uOuFtR9YaTJJlUcg7","t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$4","h",{"children":[null,["$","$Lb","PdV4nQe-c_YXxsdwbaZeTv",{"children":"$Lc"}],["$","$Le","PdV4nQe-c_YXxsdwbaZeTm",{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L10"}]}],null]}]]}],"p":false,"v":null}}}
+c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#08090a"}]]
+11:I[27201,["$5","$6","$7","$8","$9"],"IconMark"]
+10:[["$","title","0",{"children":"KNOuX â€” Engineering Digital Systems"}],["$","meta","1",{"name":"description","content":"KNOuX is a digital headquarters: software products, a WordPress ecosystem, web engineering, growth systems and creative work, composed into solutions."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://knoux.store"}],["$","link","4",{"rel":"icon","href":"/icon.svg?icon.1etwrqpy523qy.svg","sizes":"any","type":"image/svg+xml"}],["$","$L11","5",{}]]

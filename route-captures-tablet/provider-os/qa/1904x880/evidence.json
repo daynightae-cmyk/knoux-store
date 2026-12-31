@@ -1,0 +1,23 @@
+{
+  "kind": "EXPLICIT CONTRACT FIXTURE — UI only, no live provider proof",
+  "viewport": {
+    "width": 1904,
+    "height": 880
+  },
+  "screenshots": [
+    "references/provider-os/qa/1904x880/stage.png",
+    "references/provider-os/qa/1904x880/router-overview.png",
+    "references/provider-os/qa/1904x880/router-models.png",
+    "references/provider-os/qa/1904x880/router-configuration.png",
+    "references/provider-os/qa/1904x880/router-test.png",
+    "references/provider-os/qa/1904x880/router-limits.png",
+    "references/provider-os/qa/1904x880/profile.png",
+    "references/provider-os/qa/1904x880/profile-overview.png",
+    "references/provider-os/qa/1904x880/profile-models.png",
+    "references/provider-os/qa/1904x880/profile-credentials.png",
+    "references/provider-os/qa/1904x880/profile-routing.png",
+    "references/provider-os/qa/1904x880/profile-usage.png",
+    "references/provider-os/qa/1904x880/profile-diagnostics.png"
+  ],
+  "noHorizontalOverflow": true
+}

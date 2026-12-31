@@ -1,0 +1,90 @@
+
+Running 2 tests using 1 worker
+
+(node:17052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query
+  1) [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('.awakening-stage')
+    Expected: "explore"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.awakening-stage') with timeout 15000ms
+      - waiting for locator('.awakening-stage')
+
+
+      198 |   }).toPass({ timeout: 20000 });
+      199 |   const stage = page.locator('.awakening-stage');
+    > 200 |   await expect(stage).toHaveAttribute('data-state', 'explore');
+          |                       ^
+      201 |   await expect(stage).toHaveAttribute('data-revealed', 'true');
+      202 |   expect(await page.evaluate(() => window.location.search)).toBe('');
+      203 |
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:200:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-17052\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-17052\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-17052\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-17052\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:14312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/2] [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query
+  2) [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('.awakening-stage')
+    Expected: "explore"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.awakening-stage') with timeout 15000ms
+      - waiting for locator('.awakening-stage')
+
+
+      198 |   }).toPass({ timeout: 20000 });
+      199 |   const stage = page.locator('.awakening-stage');
+    > 200 |   await expect(stage).toHaveAttribute('data-state', 'explore');
+          |                       ^
+      201 |   await expect(stage).toHaveAttribute('data-revealed', 'true');
+      202 |   expect(await page.evaluate(() => window.location.search)).toBe('');
+      203 |
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:200:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-14312\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-14312\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop-repeat1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-14312\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop-repeat1\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-14312\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2 failed
+    [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 
+    [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 

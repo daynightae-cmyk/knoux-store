@@ -1,0 +1,698 @@
+{
+  "route": "/",
+  "viewport": {
+    "id": "laptop",
+    "label": "LAPTOP",
+    "width": 1440,
+    "height": 900
+  },
+  "at": "2026-12-30T00:22:03.757Z",
+  "branch": "HEAD",
+  "sha": "4e8291f2afd1e75349e76724cdfab1ace580fd20",
+  "document": "same-origin loaded",
+  "observations": [
+    {
+      "id": 1798590117628,
+      "kind": "warn",
+      "message": "THREE.WARNING: Multiple instances of Three.js being imported.",
+      "at": "2026-12-30T00:21:57.628Z"
+    },
+    {
+      "id": 1798590121153,
+      "kind": "warn",
+      "message": "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+      "at": "2026-12-30T00:22:00.978Z"
+    },
+    {
+      "id": 1798590122401,
+      "kind": "error",
+      "message": "Preview observation token=[REDACTED]]",
+      "at": "2026-12-30T00:22:02.358Z"
+    },
+    {
+      "id": 1798590122403,
+      "kind": "resource",
+      "message": "img failed to load: /not-a-real-preview-image.png",
+      "at": "2026-12-30T00:22:02.399Z"
+    }
+  ],
+  "inspected": {
+    "tag": "header",
+    "id": "NONE",
+    "classes": "site-header ",
+    "role": "banner",
+    "name": "Site header",
+    "box": "664×68 at 0, 0",
+    "styles": [
+      {
+        "property": "color",
+        "value": "rgb(245, 244, 247)"
+      },
+      {
+        "property": "background-color",
+        "value": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "property": "font-size",
+        "value": "16px"
+      },
+      {
+        "property": "display",
+        "value": "flex"
+      },
+      {
+        "property": "padding",
+        "value": "0px 35.192px"
+      },
+      {
+        "property": "margin",
+        "value": "0px"
+      },
+      {
+        "property": "border-width",
+        "value": "0px 0px 1px"
+      },
+      {
+        "property": "box-sizing",
+        "value": "border-box"
+      },
+      {
+        "property": "border-radius",
+        "value": "0px"
+      }
+    ]
+  },
+  "accessibility": [
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Skip to content"
+    },
+    {
+      "tag": "header",
+      "role": "banner",
+      "name": "Site header"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "KNOuXr KNOuX home"
+    },
+    {
+      "tag": "nav",
+      "role": "navigation",
+      "name": "Divisions"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Signal"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Software"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "WordPress"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Web"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Growth"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Creative"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Solutions"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Build"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Activate the KNOuX awakening — KAWAKEN"
+    },
+    {
+      "tag": "select",
+      "role": "combobox",
+      "name": "Language"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Replay film"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "ACCESS"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SEARCH⌘K Open search"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "MENU — Open navigation"
+    },
+    {
+      "tag": "main",
+      "role": "main",
+      "name": "KN / HQ — 001DIGITAL HEADQUARTERSScroll to explore ↓Sentinel—↖ K AWAKENSentinel accessThe AwakeningClick to play · Press K ENGINEERING DIGITAL SYSTEMSKNOuX.Eigh"
+    },
+    {
+      "tag": "div",
+      "role": "img",
+      "name": "KNOuX Living Mark: the KNOuX symbol drawn in white particle light"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Activate the KNOuX awakening — K AWAKEN"
+    },
+    {
+      "tag": "h1",
+      "role": "heading",
+      "name": "KNOuX."
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Explore the Universe ↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Tell us what you need ↗"
+    },
+    {
+      "tag": "select",
+      "role": "combobox",
+      "name": "Particle quality"
+    },
+    {
+      "tag": "header",
+      "role": "banner",
+      "name": "KNOuX / Original brand filmThe Awakening.Your digital headquarters.One ecosystem. One vision. A cinematic introduction to KNOuX."
+    },
+    {
+      "tag": "h2",
+      "role": "heading",
+      "name": "The Awakening."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Play the film"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Watch on YouTube ↗"
+    },
+    {
+      "tag": "footer",
+      "role": "contentinfo",
+      "name": "Playing loads YouTube. Playback and captions are available in the player.Explore Build ↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Explore Build ↗"
+    },
+    {
+      "tag": "h2",
+      "role": "heading",
+      "name": "One practice,eight wings."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Software — Desktop systems KNOuX builds and maintains under one engineering practice."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "WordPress — A structured catalogue for the open web, built to be populated from real releases."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Web — Web engineering organised by system type rather than by page layout."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Growth — Campaign architecture, tracking and measurement for businesses that need to be found."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Creative — Identity, interface and motion systems that hold a product together visually."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Solutions — Entry points by business need, composed from the divisions above."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Labs — Research, experiments and unfinished systems kept deliberately visible."
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Institution — The practice, its principles and how to reach it."
+    },
+    {
+      "tag": "h3",
+      "role": "heading",
+      "name": "Software"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Enter the wing ↗"
+    },
+    {
+      "tag": "h2",
+      "role": "heading",
+      "name": "Built to havea purpose."
+    },
+    {
+      "tag": "h3",
+      "role": "heading",
+      "name": "KNOUX ONE"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "OPEN ONE ↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "01 / SW-01KNOUX ONEACTIVEWINDOWS 10/11 X64 DESKTOP (TAURI 2) WITH A BROWSER PREVIEW THAT DECLINES DESKTOP OPERATIONSSYSTEMS / Windows Intelligence↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "02 / SW-02KNOuX ForgeACTIVENODE.JS LOCAL SERVER WITH A REACT WORKSPACE, PACKAGED AS A WINDOWS X64 DESKTOP APPLICATIONDEVELOPMENT / Engineering Tooling↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "03 / SW-03KNOuX RepairACTIVEWINDOWS WORKSTATION: WEB UI, ELECTRON DESKTOP, NATIVE DESKTOP, AND A POWERSHELL CONSOLEUTILITIES / System Maintenance↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "04 / SW-04KNOuX SmartOrganizerACTIVEWINDOWS DESKTOP (ELECTRON MAIN PROCESS WITH A REACT AND VITE RENDERER)ORGANIZATION / File Management↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "05 / SW-05KNOuX RECACTIVEWINDOWS DESKTOP (HARDENED ELECTRON SHELL WITH REACT AND TYPESCRIPT)MEDIA / Capture & Media↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "06 / SW-06KNOuX Player XACTIVEWINDOWS DESKTOP (ELECTRON 28) WITH A REACT 18 RENDERERMEDIA / Capture & Media↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "07 / SW-07KNOuX Clipboard AIRELEASE-CANDIDATEWINDOWS DESKTOP (ELECTRON 43.4.1) WITH A REACT AND VITE RENDERER; NODE.JS 22.XPRODUCTIVITY / Developer Productivity"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "OPEN THE UNIVERSE ↗"
+    },
+    {
+      "tag": "h2",
+      "role": "heading",
+      "name": "Start fromthe need."
+    },
+    {
+      "tag": "nav",
+      "role": "navigation",
+      "name": "Choose a business mission"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-01Start a Business"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-02Launch a New Product"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-03Build an Online Store"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-04Digitise Operations"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-05Create a Customer Portal"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-06Promote a Local Business"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-07Build an Academy Platform"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "SOL-08Modernise an Existing Website"
+    },
+    {
+      "tag": "h3",
+      "role": "heading",
+      "name": "Start a Business"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "EXPLORE THIS MISSION ↗"
+    },
+    {
+      "tag": "h2",
+      "role": "heading",
+      "name": "Describe it once.Assemble the stack."
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "OPEN THE COMPOSER ↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "BROWSE SOLUTIONS ↗"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "05 / LabsWhat is stillunfinished.↗"
+    },
+    {
+      "tag": "h3",
+      "role": "heading",
+      "name": "What is stillunfinished."
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "06 / WorkEvidencebefore claims.↗"
+    },
+    {
+      "tag": "h3",
+      "role": "heading",
+      "name": "Evidencebefore claims."
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "07 / InstitutionA practice builtwith intention.↗"
+    },
+    {
+      "tag": "h3",
+      "role": "heading",
+      "name": "A practice builtwith intention."
+    },
+    {
+      "tag": "footer",
+      "role": "contentinfo",
+      "name": "The work continuesLet's makewhat comes next.↗THE THREAD / FLOOR PLAN08 WINGS01Software02WordPress03Web04Growth05Creative06Solutions07Labs08InstitutionDivisions0"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Let's makewhat comes next.↗"
+    },
+    {
+      "tag": "nav",
+      "role": "navigation",
+      "name": "The Thread — eight wings"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "01Software"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "02WordPress"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "03Web"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "04Growth"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "05Creative"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "06Solutions"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "07Labs"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "08Institution"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "01 Software"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "02 WordPress"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "03 Web"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "04 Growth"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "05 Creative"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "06 Solutions"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "07 Labs"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "08 Institution"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Google Advertising"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Meta Advertising"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Social Media"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Content Systems"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "SEO & Discoverability"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Growth overview"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Ecosystem overview"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Themes"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Plugins"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Blocks"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Starter Sites"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Solutions"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Labs"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Work"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Engineering"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "About"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Contact"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "KNOuX®"
+    },
+    {
+      "tag": "nav",
+      "role": "navigation",
+      "name": "Footer navigation"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Signal"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Software"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "WordPress"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Web"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Growth"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Creative"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Solutions"
+    },
+    {
+      "tag": "a",
+      "role": "link",
+      "name": "Build"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Open the document hub"
+    },
+    {
+      "tag": "button",
+      "role": "button",
+      "name": "Open Sentinel guide"
+    }
+  ],
+  "screenshot": "unavailable"
+}

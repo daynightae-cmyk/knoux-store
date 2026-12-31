@@ -1,0 +1,243 @@
+{
+  "baseUrl": "http://127.0.0.1:3340",
+  "at": "2026-12-20T21:51:58.392Z",
+  "results": [
+    {
+      "name": "desktop-1672x941",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "duration": 21236,
+      "shots": [
+        {
+          "scene": "dark",
+          "file": "desktop-1672x941-01-dark.png",
+          "delayMs": 350,
+          "sinceSceneMs": 846,
+          "encodeMs": 286,
+          "t": 1700
+        },
+        {
+          "scene": "mystery",
+          "file": "desktop-1672x941-02-mystery.png",
+          "delayMs": 600,
+          "sinceSceneMs": 1064,
+          "encodeMs": 461,
+          "t": 3311
+        },
+        {
+          "scene": "spotlight",
+          "file": "desktop-1672x941-03-spotlight.png",
+          "delayMs": 500,
+          "sinceSceneMs": 1065,
+          "encodeMs": 551,
+          "t": 5124
+        },
+        {
+          "scene": "approach",
+          "file": "desktop-1672x941-04-approach.png",
+          "delayMs": 1900,
+          "sinceSceneMs": 3051,
+          "encodeMs": 1043,
+          "t": 8648
+        },
+        {
+          "scene": "landing",
+          "file": "desktop-1672x941-05-landing.png",
+          "delayMs": 150,
+          "sinceSceneMs": 1872,
+          "encodeMs": 1482,
+          "t": 11099
+        },
+        {
+          "scene": "walk",
+          "file": "desktop-1672x941-06-walk.png",
+          "delayMs": 900,
+          "sinceSceneMs": 2589,
+          "encodeMs": 1236,
+          "t": 13697
+        },
+        {
+          "scene": "grip",
+          "file": "desktop-1672x941-07-grip.png",
+          "delayMs": 150,
+          "sinceSceneMs": 2618,
+          "encodeMs": 1662,
+          "t": 2618
+        },
+        {
+          "scene": "open",
+          "file": "desktop-1672x941-08-open.png",
+          "delayMs": 400,
+          "sinceSceneMs": 918,
+          "encodeMs": 511,
+          "t": 918
+        },
+        {
+          "scene": "welcome",
+          "file": "desktop-1672x941-09-welcome.png",
+          "delayMs": 800,
+          "sinceSceneMs": 1667,
+          "encodeMs": 857,
+          "t": 16099
+        },
+        {
+          "scene": "cheer",
+          "file": "desktop-1672x941-10-cheer.png",
+          "delayMs": 150,
+          "sinceSceneMs": 1206,
+          "encodeMs": 1012,
+          "t": 17971
+        },
+        {
+          "scene": "hold",
+          "file": "desktop-1672x941-11-hold.png",
+          "delayMs": 150,
+          "sinceSceneMs": 1237,
+          "encodeMs": 1040,
+          "t": 19216
+        },
+        {
+          "scene": "exit",
+          "file": "desktop-1672x941-12-exit.png",
+          "delayMs": 250,
+          "sinceSceneMs": 1190,
+          "encodeMs": 866,
+          "t": 1190
+        },
+        {
+          "scene": "after",
+          "file": "desktop-1672x941-13-after.png",
+          "t": 21233
+        }
+      ],
+      "final": {
+        "splashPresent": false,
+        "htmlFlag": null,
+        "session": "seen",
+        "overflowY": "visible"
+      },
+      "errors": [],
+      "videoFile": "video/desktop-1672x941-1672x941.webm"
+    },
+    {
+      "name": "mobile-390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "duration": 20434,
+      "shots": [
+        {
+          "scene": "dark",
+          "file": "mobile-390x844-01-dark.png",
+          "delayMs": 350,
+          "sinceSceneMs": 560,
+          "encodeMs": 201,
+          "t": 1391
+        },
+        {
+          "scene": "mystery",
+          "file": "mobile-390x844-02-mystery.png",
+          "delayMs": 600,
+          "sinceSceneMs": 839,
+          "encodeMs": 144,
+          "t": 3106
+        },
+        {
+          "scene": "spotlight",
+          "file": "mobile-390x844-03-spotlight.png",
+          "delayMs": 500,
+          "sinceSceneMs": 713,
+          "encodeMs": 188,
+          "t": 4729
+        },
+        {
+          "scene": "approach",
+          "file": "mobile-390x844-04-approach.png",
+          "delayMs": 1900,
+          "sinceSceneMs": 2098,
+          "encodeMs": 170,
+          "t": 7617
+        },
+        {
+          "scene": "landing",
+          "file": "mobile-390x844-05-landing.png",
+          "delayMs": 150,
+          "sinceSceneMs": 408,
+          "encodeMs": 244,
+          "t": 9540
+        },
+        {
+          "scene": "walk",
+          "file": "mobile-390x844-06-walk.png",
+          "delayMs": 900,
+          "sinceSceneMs": 1054,
+          "encodeMs": 146,
+          "t": 11198
+        },
+        {
+          "scene": "grip",
+          "file": "mobile-390x844-07-grip.png",
+          "delayMs": 150,
+          "sinceSceneMs": 318,
+          "encodeMs": 156,
+          "t": 12466
+        },
+        {
+          "scene": "open",
+          "file": "mobile-390x844-08-open.png",
+          "delayMs": 400,
+          "sinceSceneMs": 621,
+          "encodeMs": 206,
+          "t": 13468
+        },
+        {
+          "scene": "welcome",
+          "file": "mobile-390x844-09-welcome.png",
+          "delayMs": 800,
+          "sinceSceneMs": 987,
+          "encodeMs": 165,
+          "t": 15244
+        },
+        {
+          "scene": "cheer",
+          "file": "mobile-390x844-10-cheer.png",
+          "delayMs": 150,
+          "sinceSceneMs": 333,
+          "encodeMs": 181,
+          "t": 16997
+        },
+        {
+          "scene": "hold",
+          "file": "mobile-390x844-11-hold.png",
+          "delayMs": 150,
+          "sinceSceneMs": 361,
+          "encodeMs": 204,
+          "t": 17929
+        },
+        {
+          "scene": "exit",
+          "file": "mobile-390x844-12-exit.png",
+          "delayMs": 250,
+          "sinceSceneMs": 527,
+          "encodeMs": 258,
+          "t": 527
+        },
+        {
+          "scene": "after",
+          "file": "mobile-390x844-13-after.png",
+          "t": 20432
+        }
+      ],
+      "final": {
+        "splashPresent": false,
+        "htmlFlag": null,
+        "session": "seen",
+        "overflowY": "visible"
+      },
+      "errors": []
+    }
+  ]
+}

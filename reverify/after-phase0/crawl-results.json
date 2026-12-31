@@ -1,0 +1,383 @@
+[
+  {
+    "label": "build-hub",
+    "route": "/build/hub?splash=off",
+    "viewport": {
+      "width": 1672,
+      "height": 941
+    },
+    "status": 200,
+    "loadMs": 26306,
+    "finalUrl": "/build/hub?splash=off",
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failed": [],
+    "badResponses": [],
+    "api": [
+      {
+        "m": "GET",
+        "u": "/api/build/environment",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/sentinel/catalog",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/integrations",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/git",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/providers?task=general&mode=auto",
+        "s": 200
+      }
+    ],
+    "metrics": {
+      "url": "http://127.0.0.1:3342/build/hub?splash=off",
+      "title": "غرفة القيادة — KNOuX",
+      "lang": "ar",
+      "dir": "rtl",
+      "viewport": {
+        "w": 1672,
+        "h": 941
+      },
+      "doc": {
+        "sw": 1672,
+        "sh": 941,
+        "cw": 1672,
+        "ch": 941
+      },
+      "body": {
+        "sw": 1672,
+        "sh": 941,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      "hOverflow": false,
+      "shells": {
+        ".r3-shell": {
+          "vis": true,
+          "w": 1672,
+          "h": 941,
+          "x": 0,
+          "y": 0
+        },
+        ".r3-sidebar": {
+          "vis": true,
+          "w": 248,
+          "h": 857,
+          "x": 1424,
+          "y": 56
+        },
+        ".r3-header": {
+          "vis": true,
+          "w": 1672,
+          "h": 56,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sidebar": {
+        "r3": true,
+        "dev": false,
+        "visibleNavLinks": 13
+      },
+      "main": {
+        "tag": "MAIN",
+        "cls": "r3-main",
+        "x": 0,
+        "y": 56,
+        "w": 1406,
+        "h": 857
+      },
+      "fonts": {
+        "count": 121,
+        "min": 12,
+        "tiny": 0,
+        "tinySamples": [],
+        "small": 0
+      },
+      "interactive": {
+        "count": 43,
+        "buttons": 15,
+        "disabledBtns": 1,
+        "links": 28,
+        "inputs": 0,
+        "nameless": [],
+        "deadLinks": []
+      },
+      "imgs": {
+        "total": 7,
+        "broken": [],
+        "noAlt": 0
+      },
+      "clippedCount": 0,
+      "clippedTop": [],
+      "scrollers": [],
+      "heads": [
+        {
+          "t": "H1",
+          "x": "نظام KNOuX للبناء"
+        },
+        {
+          "t": "H2",
+          "x": "غرفة قيادة KNOuX"
+        },
+        {
+          "t": "H3",
+          "x": "منتجات KNOuX المسجّلة"
+        },
+        {
+          "t": "H3",
+          "x": "المشروع الحالي"
+        },
+        {
+          "t": "H3",
+          "x": "التشغيل"
+        },
+        {
+          "t": "H3",
+          "x": "آخر نشاط"
+        },
+        {
+          "t": "H3",
+          "x": "سجل البرمجيات"
+        },
+        {
+          "t": "H3",
+          "x": "دليل الوكلاء"
+        },
+        {
+          "t": "H3",
+          "x": "كتالوج المزوّدين"
+        },
+        {
+          "t": "H3",
+          "x": "سلامة سجل السوق"
+        },
+        {
+          "t": "H2",
+          "x": "قوالب المكتبة (6 من 18)"
+        },
+        {
+          "t": "H3",
+          "x": "KNOUX 3D Artist Portfolio"
+        },
+        {
+          "t": "H3",
+          "x": "KNOUX Admin Console"
+        },
+        {
+          "t": "H3",
+          "x": "KNOUX Agency Website"
+        },
+        {
+          "t": "H3",
+          "x": "KNOUX Analytics Dashboard"
+        },
+        {
+          "t": "H3",
+          "x": "KNOUX Character Showcase"
+        },
+        {
+          "t": "H3",
+          "x": "KNOUX Creative Studio Portfolio"
+        }
+      ],
+      "regions": [
+        "header",
+        "sidebar",
+        "sentinel",
+        "content",
+        "hub",
+        "footer"
+      ],
+      "cards": 79,
+      "textLen": 1927,
+      "textHead": "انتقل إلى المحتوى K استجابة التفاصيل نظام KNOuX للبناء مساحة عمل المشاريع المشروع غير مقروء البيئة PRODUCTION الفرع main خادم التطوير · RUNNING ⌕ ♢ K تفاصيل K استجابة KNOuX BUILD جارٍ القياس… بناء جديد ↗ 01 ▣ البداية 02 ◈ الهندسة 03 ⌁ البايبلاين 04 ⬡ التطبيقات 05 ⌘ الخدمات 06 ◉ النشر 07 ▤ الوثائق والمعرفة 08 ▸ الطرفية 09 ▷ باورشل وجهات أخرى +8 المشاريع KNOUX ONE KNOuX Forge KNOuX Repair KNOuX SmartOrganizer الوثائق ▤"
+    },
+    "shot": "shots/build-hub.png",
+    "viewShot": "shots/build-hub-viewport.png",
+    "gotoErr": null
+  },
+  {
+    "label": "build-hub-mobile",
+    "route": "/build/hub?splash=off",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "status": 200,
+    "loadMs": 11828,
+    "finalUrl": "/build/hub?splash=off",
+    "consoleErrors": [],
+    "consoleWarnings": [],
+    "pageErrors": [],
+    "failed": [],
+    "badResponses": [],
+    "api": [
+      {
+        "m": "GET",
+        "u": "/api/build/environment",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/integrations",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/sentinel/catalog",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/git",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/providers?task=general&mode=auto",
+        "s": 200
+      },
+      {
+        "m": "GET",
+        "u": "/api/build/project",
+        "s": 200
+      }
+    ],
+    "metrics": {
+      "url": "http://127.0.0.1:3342/build/hub?splash=off",
+      "title": "غرفة القيادة — KNOuX",
+      "lang": "ar",
+      "dir": "rtl",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "doc": {
+        "sw": 390,
+        "sh": 844,
+        "cw": 390,
+        "ch": 844
+      },
+      "body": {
+        "sw": 390,
+        "sh": 844,
+        "overflowX": "hidden",
+        "overflowY": "hidden"
+      },
+      "hOverflow": false,
+      "shells": {
+        ".r3-shell": {
+          "vis": true,
+          "w": 390,
+          "h": 844,
+          "x": 0,
+          "y": 0
+        },
+        ".r3-sidebar": {
+          "vis": false,
+          "w": 0,
+          "h": 0,
+          "x": 0,
+          "y": 0
+        },
+        ".r3-header": {
+          "vis": true,
+          "w": 390,
+          "h": 56,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "sidebar": {
+        "r3": false,
+        "dev": false,
+        "visibleNavLinks": 0
+      },
+      "main": {
+        "tag": "MAIN",
+        "cls": "r3-main",
+        "x": 0,
+        "y": 56,
+        "w": 390,
+        "h": 760
+      },
+      "fonts": {
+        "count": 34,
+        "min": 12,
+        "tiny": 0,
+        "tinySamples": [],
+        "small": 0
+      },
+      "interactive": {
+        "count": 13,
+        "buttons": 8,
+        "disabledBtns": 0,
+        "links": 5,
+        "inputs": 0,
+        "nameless": [],
+        "deadLinks": []
+      },
+      "imgs": {
+        "total": 7,
+        "broken": [],
+        "noAlt": 0
+      },
+      "clippedCount": 0,
+      "clippedTop": [],
+      "scrollers": [],
+      "heads": [
+        {
+          "t": "H1",
+          "x": "نظام KNOuX للبناء"
+        },
+        {
+          "t": "H2",
+          "x": "غرفة قيادة KNOuX"
+        },
+        {
+          "t": "H3",
+          "x": "منتجات KNOuX المسجّلة"
+        },
+        {
+          "t": "H3",
+          "x": "المشروع الحالي"
+        },
+        {
+          "t": "H3",
+          "x": "التشغيل"
+        },
+        {
+          "t": "H3",
+          "x": "آخر نشاط"
+        }
+      ],
+      "regions": [
+        "header",
+        "sidebar",
+        "sentinel",
+        "content",
+        "hub",
+        "footer"
+      ],
+      "cards": 5,
+      "textLen": 664,
+      "textHead": "انتقل إلى المحتوى K استجابة التفاصيل نظام KNOuX للبناء القائمة 01 نظرة عامة 02 المنصات 03 القوالب KNOUX BUILD OS ◆ غرفة القيادة غرفة قيادة KNOuX حالة المشروع والتشغيل والمزوّدين وسلامة السجل وقوالب المكتبة — كل رقم مقروء من مصدره. المشروع: knoux-digital-headquarters التشغيل: يعمل — هذا النشر المحوّل: Read-only local checkout Git: main @ e77e8f7 ابدأ بناءً ← تصفّح السوق ↗ منتجات KNOuX المسجّلة 7 من سجل المنتجات الداخل"
+    },
+    "shot": "shots/build-hub-mobile.png",
+    "viewShot": "shots/build-hub-mobile-viewport.png",
+    "gotoErr": null
+  }
+]

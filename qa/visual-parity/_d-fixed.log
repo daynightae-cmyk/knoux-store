@@ -1,0 +1,137 @@
+
+Running 27 tests using 1 worker
+
+
+(node:16160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/27] [desktop] › e2e\awakening.spec.ts:45:1 › the hero dock is a large, centred installation between the wordmark and the mark
+[2/27] [desktop] › e2e\awakening.spec.ts:79:1 › the mobile hero stacks mark, dock and wordmark without collisions
+[3/27] [desktop] › e2e\awakening.spec.ts:101:1 › the hero key opens the real product reveal and returns focus
+  1) [desktop] › e2e\awakening.spec.ts:101:1 › the hero key opens the real product reveal and returns focus 
+
+    Error: locator.click: Timeout 3000ms exceeded.
+    Call log:
+      - waiting for locator('.awakening-key')
+        - locator resolved to <button type="button" class="awakening-key" data-knoux-key="hero" aria-label="Activate the KNOuX awakening — K AWAKEN">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - performing click action
+
+
+    Call Log:
+    - Timeout 20000ms exceeded while waiting on the predicate
+
+      39 |     if ((await stage.count()) === 0) await key.click({ timeout: 3000 });
+      40 |     await expect(stage).toBeVisible({ timeout: 5000 });
+    > 41 |   }).toPass({ timeout: 20000 });
+         |      ^
+      42 |   return stage;
+      43 | }
+      44 |
+        at openFromHero (K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:41:6)
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:109:17
+
+    Error Context: e2e\.artifacts-16160\awakening-the-hero-key-ope-95ea8-ct-reveal-and-returns-focus-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-16160\awakening-the-hero-key-ope-95ea8-ct-reveal-and-returns-focus-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-16160\awakening-the-hero-key-ope-95ea8-ct-reveal-and-returns-focus-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:13244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[4/27] [desktop] › e2e\awakening.spec.ts:150:1 › a product card opens the dossier the registry publishes
+[5/27] [desktop] › e2e\awakening.spec.ts:159:1 › the K shortcut and the header key share one trigger
+[6/27] [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query
+  2) [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('.awakening-stage')
+    Expected: "explore"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('.awakening-stage') with timeout 15000ms
+      - waiting for locator('.awakening-stage')
+
+
+      198 |   }).toPass({ timeout: 20000 });
+      199 |   const stage = page.locator('.awakening-stage');
+    > 200 |   await expect(stage).toHaveAttribute('data-state', 'explore');
+          |                       ^
+      201 |   await expect(stage).toHaveAttribute('data-revealed', 'true');
+      202 |   expect(await page.evaluate(() => window.location.search)).toBe('');
+      203 |
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:200:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-13244\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-13244\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-13244\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-13244\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:16676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[7/27] [desktop] › e2e\awakening.spec.ts:209:1 › the mobile panel opens the same hall and closes itself
+[8/27] [desktop] › e2e\awakening.spec.ts:222:1 › the phone conversation keeps the reply and question inside the stage
+[9/27] [desktop] › e2e\awakening.spec.ts:263:1 › the conversation speaks, answers with the registry, skips and replays
+  3) [desktop] › e2e\awakening.spec.ts:263:1 › the conversation speaks, answers with the registry, skips and replays 
+
+    Error: locator.click: Timeout 3000ms exceeded.
+    Call log:
+      - waiting for locator('.awakening-key')
+        - locator resolved to <button type="button" class="awakening-key" data-knoux-key="hero" aria-label="Activate the KNOuX awakening — K AWAKEN">…</button>
+
+
+    Call Log:
+    - Timeout 20000ms exceeded while waiting on the predicate
+
+      39 |     if ((await stage.count()) === 0) await key.click({ timeout: 3000 });
+      40 |     await expect(stage).toBeVisible({ timeout: 5000 });
+    > 41 |   }).toPass({ timeout: 20000 });
+         |      ^
+      42 |   return stage;
+      43 | }
+      44 |
+        at openFromHero (K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:41:6)
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:269:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-16676\awakening-the-conversation-17934--registry-skips-and-replays-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-16676\awakening-the-conversation-17934--registry-skips-and-replays-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-16676\awakening-the-conversation-17934--registry-skips-and-replays-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-16676\awakening-the-conversation-17934--registry-skips-and-replays-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/27] [desktop] › e2e\awakening.spec.ts:306:1 › the full cinematic reaches the reveal and breaks the real screen glass

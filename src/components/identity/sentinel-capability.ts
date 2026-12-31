@@ -225,34 +225,6 @@ export function sentinelCore(): SentinelCore {
 }
 
 /**
- * Which KNOuX subsystem the Sentinel is currently expressing. Named for real
- * behaviour rather than for a mood, and derived from the same registry the rest
- * of the site reads.
- */
-export type SentinelCapability =
-  | 'core'
-  | 'traversing'
-  | 'guarding'
-  | 'shipping'
-  | 'dormant';
-
-export function capabilityFor(mood: string): SentinelCapability {
-  if (mood === 'sleep') return 'dormant';
-  if (mood === 'critical' || mood === 'alert') return 'guarding';
-  if (mood === 'active') return 'shipping';
-  if (mood === 'focus' || mood === 'curious') return 'traversing';
-  return 'core';
-}
-
-/**
- * Aura strength from the real shipped share. A registry of promised work
- * genuinely dims the Sentinel; only shipped records light it.
- */
-export function auraFor(share: number): number {
-  return Number((0.34 + Math.max(0, Math.min(1, share)) * 0.5).toFixed(3));
-}
-
-/**
  * How many of the authored shards are lit, taken from the real active count.
  * Clamped to the seven shards that exist rather than inventing more geometry.
  */

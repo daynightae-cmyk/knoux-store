@@ -1,0 +1,410 @@
+
+===== signature-desktop =====
+
+Running 12 tests using 1 worker
+
+
+(node:16148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [desktop] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence
+[2/12] [desktop] › e2e\signature-transition.spec.ts:100:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow
+[3/12] [desktop] › e2e\signature-transition.spec.ts:117:1 › reduced motion is a static identity with no particle animation loop
+[4/12] [desktop] › e2e\signature-transition.spec.ts:134:1 › Back and Forward complete without destroying the shared shell or stranding a veil
+[5/12] [desktop] › e2e\signature-transition.spec.ts:153:1 › rapid successive navigation lets the latest destination win
+[6/12] [desktop] › e2e\signature-transition.spec.ts:169:1 › query-only and hash-only updates never start a page transition
+[7/12] [desktop] › e2e\signature-transition.spec.ts:181:1 › a failed navigation recovers without a stuck overlay
+[8/12] [desktop] › e2e\signature-transition.spec.ts:206:1 › converted internal links keep the application shell instead of full-page reloading
+[9/12] [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+  1) [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/products$/
+    Received string:  "http://127.0.0.1:3311/about"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        3 × locator resolved to <html lang="ar" dir="rtl" data-ambient="still" data-sentinel-quiet="false" data-sentinel-guide-open="false" class="oocGFW_variable uMEuAa_variable -w3scW_variable iVmFtq_variable">…</html>
+          - unexpected value "http://127.0.0.1:3311/about"
+
+
+      229 |   release();
+      230 |   await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
+    > 231 |   await expect(page).toHaveURL(/\/products$/);
+          |                      ^
+      232 | });
+      233 |
+      234 | test('tablet portrait and landscape contain the artwork without sideways scroll', async ({ page }, info) => {
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\signature-transition.spec.ts:231:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-16148\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-16148\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-16148\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-16148\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:18652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/12] [desktop] › e2e\signature-transition.spec.ts:234:1 › tablet portrait and landscape contain the artwork without sideways scroll
+[11/12] [desktop] › e2e\signature-transition.spec.ts:252:1 › landscape phone keeps the horizontal wordmark above the fold
+[12/12] [desktop] › e2e\signature-transition.spec.ts:266:1 › WordPress Studio loads on first entry and remains functional
+  1 failed
+    [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact 
+  3 skipped
+  8 passed (2.6m)
+exit(signature-desktop): 1
+===== starfield-desktop =====
+
+Running 2 tests using 1 worker
+
+
+(node:18868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/2] [desktop] › e2e\starfield-build.spec.ts:22:1 › one persistent sky follows real request boundaries and returns to ambient outside Build
+[2/2] [desktop] › e2e\starfield-build.spec.ts:59:1 › real stream boundaries drive routing then generating, and reduced motion remains static
+  2 passed (18.7s)
+exit(starfield-desktop): 0
+===== awakening-keys-desktop =====
+
+Running 2 tests using 1 worker
+
+(node:9540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] [desktop] › e2e\awakening.spec.ts:159:1 › the K shortcut and the header key share one trigger
+[2/2] [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query
+  2 passed (16.7s)
+exit(awakening-keys-desktop): 0
+===== tpl-desktop =====
+
+Running 13 tests using 1 worker
+
+(node:2032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/13] [desktop] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/templates/3d-artist-portfolio renders with a heading and a language
+[2/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1904x880 · /build/market/templates/3d-artist-portfolio
+[3/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1600x1000 · /build/market/templates/3d-artist-portfolio
+[4/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1440x900 · /build/market/templates/3d-artist-portfolio
+[5/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1366x768 · /build/market/templates/3d-artist-portfolio
+[6/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1280x800 · /build/market/templates/3d-artist-portfolio
+[7/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1024x768 · /build/market/templates/3d-artist-portfolio
+[8/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 820x1180 · /build/market/templates/3d-artist-portfolio
+[9/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 768x1024 · /build/market/templates/3d-artist-portfolio
+[10/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 430x932 · /build/market/templates/3d-artist-portfolio
+[11/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 390x844 · /build/market/templates/3d-artist-portfolio
+[12/13] [desktop] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 375x812 · /build/market/templates/3d-artist-portfolio
+[13/13] [desktop] › e2e\routes.spec.ts:353:5 › composition › desktop content uses a meaningful share of the viewport · /build/market/templates/3d-artist-portfolio
+  13 passed (51.2s)
+exit(tpl-desktop): 0
+===== tpl-tablet =====
+
+Running 13 tests using 1 worker
+
+(node:15824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/13] [tablet] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/templates/3d-artist-portfolio renders with a heading and a language
+[2/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1904x880 · /build/market/templates/3d-artist-portfolio
+[3/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1600x1000 · /build/market/templates/3d-artist-portfolio
+[4/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1440x900 · /build/market/templates/3d-artist-portfolio
+[5/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1366x768 · /build/market/templates/3d-artist-portfolio
+[6/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1280x800 · /build/market/templates/3d-artist-portfolio
+[7/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 1024x768 · /build/market/templates/3d-artist-portfolio
+[8/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 820x1180 · /build/market/templates/3d-artist-portfolio
+[9/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 768x1024 · /build/market/templates/3d-artist-portfolio
+[10/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 430x932 · /build/market/templates/3d-artist-portfolio
+[11/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 390x844 · /build/market/templates/3d-artist-portfolio
+[12/13] [tablet] › e2e\routes.spec.ts:247:7 › responsive geometry › no horizontal overflow at 375x812 · /build/market/templates/3d-artist-portfolio
+[13/13] [tablet] › e2e\routes.spec.ts:353:5 › composition › desktop content uses a meaningful share of the viewport · /build/market/templates/3d-artist-portfolio
+  13 passed (49.6s)
+exit(tpl-tablet): 0
+===== build-routes-mobile =====
+
+Running 7 tests using 1 worker
+
+(node:7136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/deployments renders with a heading and a language
+  1) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/deployments renders with a heading and a language 
+
+    Error: /build/deployments offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-7136\routes-route-rendering-bui-cd840-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-7136\routes-route-rendering-bui-cd840-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-7136\routes-route-rendering-bui-cd840-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:9840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/docs renders with a heading and a language
+  2) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/docs renders with a heading and a language 
+
+    Error: /build/docs offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-9840\routes-route-rendering-bui-d59b8-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-9840\routes-route-rendering-bui-d59b8-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-9840\routes-route-rendering-bui-d59b8-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:12740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[3/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/engineering renders with a heading and a language
+  3) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/engineering renders with a heading and a language 
+
+    Error: /build/engineering offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-12740\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-12740\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-12740\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:6564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[4/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/hub renders with a heading and a language
+  4) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/hub renders with a heading and a language 
+
+    Error: /build/hub offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-6564\routes-route-rendering-bui-5a925-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-6564\routes-route-rendering-bui-5a925-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-6564\routes-route-rendering-bui-5a925-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:13992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/pipeline renders with a heading and a language
+  5) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/pipeline renders with a heading and a language 
+
+    Error: /build/pipeline offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-13992\routes-route-rendering-bui-9b671-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-13992\routes-route-rendering-bui-9b671-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-13992\routes-route-rendering-bui-9b671-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:15056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[6/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/services renders with a heading and a language
+  6) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/services renders with a heading and a language 
+
+    Error: /build/services offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-15056\routes-route-rendering-bui-6470d-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-15056\routes-route-rendering-bui-6470d-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-15056\routes-route-rendering-bui-6470d-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:18196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/7] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/settings renders with a heading and a language
+  7) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/settings renders with a heading and a language 
+
+    Error: /build/settings offers no way to reach the navigation at 412px: no visible <nav> and no visible navigation control
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      213 |         `${route} offers no way to reach the navigation at ${page.viewportSize()?.width}px: ` +
+      214 |           `no visible <nav> and no visible navigation control`,
+    > 215 |       ).toBe(true);
+          |         ^
+      216 |     });
+      217 |   }
+      218 | });
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:215:9
+
+    Error Context: e2e\.artifacts-18196\routes-route-rendering-bui-8b994-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-18196\routes-route-rendering-bui-8b994-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-18196\routes-route-rendering-bui-8b994-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  7 failed
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/deployments renders with a heading and a language 
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/docs renders with a heading and a language 
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/engineering renders with a heading and a language 
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/hub renders with a heading and a language 
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/pipeline renders with a heading and a language 
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/services renders with a heading and a language 
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/settings renders with a heading and a language 
+exit(build-routes-mobile): 1
+===== home-wing-mobile =====
+
+Running 1 test using 1 worker
+
+(node:17668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] [mobile] › e2e\routes.spec.ts:127:1 › Home wing descriptions remain fully readable with keyboard focus at narrow widths
+  1 passed (28.5s)
+exit(home-wing-mobile): 0
+===== cinematic-desktop =====
+
+Running 3 tests using 1 worker
+
+(node:1828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/3] [desktop] › e2e\build-cinematic.spec.ts:102:1 › Refused access stays honest in the cinematic preview
+[2/3] [desktop] › e2e\build-cinematic.spec.ts:114:1 › Drawer traps focus, closes on Escape and returns focus
+[3/3] [desktop] › e2e\build-cinematic.spec.ts:187:1 › Real local preview loads, resizes, refreshes and inspects DOM facts
+  3 passed (57.7s)
+exit(cinematic-desktop): 0
+===== a11y-keyboard-desktop =====
+
+Running 3 tests using 1 worker
+
+(node:17040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/3] [desktop] › e2e\accessibility.spec.ts:67:3 › non-visual equivalents › every canvas is accompanied by the state it depicts
+[2/3] [desktop] › e2e\accessibility.spec.ts:107:3 › keyboard › the header and the main content are reachable, and focus is visible
+[3/3] [desktop] › e2e\accessibility.spec.ts:183:3 › keyboard › a skip link is the first stop and it moves focus to the content
+  3 passed (43.2s)
+exit(a11y-keyboard-desktop): 0

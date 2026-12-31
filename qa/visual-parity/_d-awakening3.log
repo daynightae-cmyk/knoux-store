@@ -1,0 +1,21 @@
+
+Running 13 tests using 1 worker
+
+
+(node:17640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/13] [desktop] › e2e\awakening.spec.ts:45:1 › the hero dock is a large, centred installation between the wordmark and the mark
+[2/13] [desktop] › e2e\awakening.spec.ts:79:1 › the mobile hero stacks mark, dock and wordmark without collisions
+[3/13] [desktop] › e2e\awakening.spec.ts:101:1 › the hero key opens the real product reveal and returns focus
+[4/13] [desktop] › e2e\awakening.spec.ts:150:1 › a product card opens the dossier the registry publishes
+[5/13] [desktop] › e2e\awakening.spec.ts:159:1 › the K shortcut and the header key share one trigger
+[6/13] [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query
+[7/13] [desktop] › e2e\awakening.spec.ts:209:1 › the mobile panel opens the same hall and closes itself
+[8/13] [desktop] › e2e\awakening.spec.ts:222:1 › the phone conversation keeps the reply and question inside the stage
+[9/13] [desktop] › e2e\awakening.spec.ts:263:1 › the conversation speaks, answers with the registry, skips and replays
+[10/13] [desktop] › e2e\awakening.spec.ts:306:1 › the full cinematic reaches the reveal and breaks the real screen glass
+[11/13] [desktop] › e2e\awakening.spec.ts:397:1 › RTL mirrors the hall without overflow and leaves product tokens intact
+[12/13] [desktop] › e2e\awakening.spec.ts:417:1 › the reveal has no blocking automated accessibility violation
+[13/13] [desktop] › e2e\awakening.spec.ts:443:1 › the open hall contains focus until it closes
+  2 skipped
+  11 passed (3.4m)

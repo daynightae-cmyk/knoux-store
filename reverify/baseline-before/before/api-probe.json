@@ -1,0 +1,985 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "status": 200,
+    "ms": 4155,
+    "bytes": 593,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "status": "ok",
+      "ready": false,
+      "environment": "local",
+      "checked": "configuration-and-reachability",
+      "services": {
+        "supabase": true,
+        "bridge": false,
+        "contact": false,
+        "providers": 1
+      },
+      "sources": {
+        "supabase": "environment",
+        "contact": "none",
+        "providers": "environment"
+      },
+      "verified": {
+        "supabase": {
+          "ok": true,
+          "latencyMs": 1037,
+          "checkedAt": "2026-12-23T00:11:40.618Z"
+        },
+        "bridge": {
+          "ok": null,
+          "reason": "not_configured"
+        },
+        "contact": {
+          "ok": null,
+          "reason": "not_configured"
+        },
+        "providers": {
+          "ok": null,
+          "reason": "provider calls are billable; presence is reported, calls are not made to find out"
+        }
+      },
+      "blockers": "[1] \"contact_transport_missing\""
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/version",
+    "status": 200,
+    "ms": 153,
+    "bytes": 61,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "commit": "unknown",
+      "branch": "unknown",
+      "buildTime": "unknown"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/context",
+    "status": 200,
+    "ms": 2909,
+    "bytes": 8139,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "measuredAt": "2026-12-23T00:11:41.001Z",
+      "source": "Current server process and read-only Git inspection",
+      "host": {
+        "name": "DESKTOP-VQKU9P8",
+        "os": "Windows_NT 10.0.19045",
+        "architecture": "x64",
+        "cpu": "Intel(R) Core(TM) i5-4570 CPU @ 3.20GHz",
+        "cores": 4,
+        "ramBytes": 12769726464,
+        "freeRamBytes": 2544046080,
+        "disk": {
+          "totalBytes": 51522826240,
+          "freeBytes": 5139329024
+        },
+        "node": "v24.21.0",
+        "root": "K:\\Knoux Projects\\KNOuX Store\\Base",
+        "kind": "Active server host"
+      },
+      "tools": "[28] {\"id\":\"opencode\",\"label\":\"OpenCode\",\"category\":\"agent\",\"available\":true,\"binary\":\"C:\\\\Users\\\\day night\\\\AppData\\\\Roaming\\\\npm\\\\opencode.cmd\",\"version\":null,\"source\":\"PATH\",\"arguments\":\"[1]\",\"state\":\"DETECTED\",\"authentica",
+      "worktrees": "[1] {\"path\":\"K:/Knoux Projects/KNOuX Store/Base\",\"head\":\"e77e8f76982d7d688556ae5d93fd9be4fc8747ad\",\"branch\":\"main\",\"detached\":false,\"locked\":false,\"prunable\":false,\"repository\":\"Base\",\"dirtyFiles\":2,\"untracked\":41,\"ahead\":76",
+      "worktreeCount": 1,
+      "worktreeBlocker": null,
+      "capabilities": {
+        "mcp": "[0]",
+        "plugins": "[0]",
+        "skills": "[0]",
+        "source": "No authenticated capability inventory adapter is connected",
+        "state": "EXECUTOR_NOT_CONNECTED"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/environment",
+    "status": 200,
+    "ms": 72,
+    "bytes": 6647,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "environment": "local",
+      "host": {
+        "name": "DESKTOP-VQKU9P8",
+        "os": "Windows_NT 10.0.19045",
+        "kind": "Active server host"
+      },
+      "signals": "[14] {\"name\":\"OPENAI_API_KEY\",\"present\":false,\"scope\":\"server-only\",\"purpose\":\"OpenAI provider\",\"sensitive\":true}",
+      "providers": "[15] {\"id\":\"openai\",\"displayName\":\"OpenAI\",\"configured\":false,\"requiredEnv\":\"[1]\",\"capabilities\":\"{…}\",\"models\":\"[0]\",\"status\":\"unconfigured\",\"reason\":\"CONFIG_REQUIRED: configure the server credential.\"}",
+      "verificationRunner": {
+        "enabled": false,
+        "allowedTasks": "[4]",
+        "reason": "Disabled on this deployment. Set KNOUX_BUILD_ALLOW_VERIFY=1 on a trusted host to enable it. Running arbitrary commands is never possible."
+      },
+      "note": "Values are never returned. Only presence is reported, and only to a signed-in operator."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/git",
+    "status": 200,
+    "ms": 442,
+    "bytes": 4480,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "git": {
+        "available": true,
+        "branch": "main",
+        "headSha": "e77e8f76982d7d688556ae5d93fd9be4fc8747ad",
+        "originMainSha": "4df88577deab5ab06529b60a9a1fb99643bfd15a",
+        "dirty": true,
+        "ahead": 76,
+        "behind": 4,
+        "files": "[43]",
+        "commits": "[8]",
+        "blocker": null
+      },
+      "writeCapability": "blocked",
+      "blocker": "The adapter runs read-only git subcommands with a fixed argument list. Writing requires a build service holding credentials."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/github",
+    "status": 400,
+    "ms": 281,
+    "bytes": 73,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Use owner/repository or an HTTPS github.com repository URL."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/integrations",
+    "status": 200,
+    "ms": 45,
+    "bytes": 2575,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "measuredAt": "2026-12-23T00:11:44.520Z",
+      "tools": "[0]",
+      "toolsAvailable": false,
+      "providerProbeAllowed": false,
+      "bridgePairAllowed": false,
+      "bridgePairBlocker": "Sign in and configure the server signing key, loopback bridge URL and owner-scoped pairing store.",
+      "toolsBlocker": "Pair a trusted local bridge and explicitly detect tools. Hosted deployments cannot probe your machine.",
+      "secrets": {
+        "mode": "environment-only",
+        "writable": false,
+        "reason": "SECRET STORAGE NOT CONFIGURED. Configure a server-side encrypted vault with owner authorization and audit before saving credentials. Existing environment creden…"
+      },
+      "deployment": {
+        "source": "unavailable",
+        "environment": null,
+        "url": null,
+        "sha": null,
+        "branch": null,
+        "deploymentId": null
+      },
+      "platforms": "[3] {\"id\":\"github\",\"label\":\"GitHub\",\"requirements\":\"[1]\",\"facts\":\"[3]\"}"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/project",
+    "status": 200,
+    "ms": 23724,
+    "bytes": 2388538,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "adapter": {
+        "id": "knoux-fs-readonly",
+        "label": "Read-only local checkout",
+        "environment": "local",
+        "capabilities": {
+          "project.read": "available",
+          "project.files": "available",
+          "project.write": "blocked",
+          "project.delete": "blocked",
+          "command.allowlisted": "blocked",
+          "command.arbitrary": "blocked",
+          "terminal.interactive": "blocked",
+          "terminal.powershell": "blocked",
+          "runtime.manage": "blocked",
+          "git.read": "available",
+          "git.write": "blocked",
+          "preview.live": "available",
+          "preview.inspect": "available",
+          "database.read": "unconfigured"
+        },
+        "blockers": {
+          "project.write": "The Build OS ships a read-only project adapter. No write method exists, so a deployed website cannot modify its own source. A separate authenticated build service is required.",
+          "project.delete": "The Build OS ships a read-only project adapter. No write method exists, so a deployed website cannot modify its own source. A separate authenticated build service is required.",
+          "command.allowlisted": "Verification execution is disabled on this deployment. Set KNOUX_BUILD_ALLOW_VERIFY=1 on a trusted host to enable the allowlisted runner.",
+          "command.arbitrary": "Arbitrary shell execution is never exposed over HTTP. It would be a remote-code-execution hole on the production site.",
+          "terminal.interactive": "TERMINAL UNAVAILABLE IN HOSTED MODE. A browser-hosted deployment has no shell. An authenticated KNOuX build bridge is required.",
+          "runtime.manage": "Process management needs a host agent. A deployed web server cannot start, stop or supervise processes.",
+          "git.write": "The adapter runs read-only git subcommands with a fixed argument list. Writing requires a build service holding credentials.",
+          "database.read": "No database connection string is configured on the server.",
+          "database.write": "Database writes are blocked in every mode until a connection and an elevated permission path both exist.",
+          "provider.execute": "No AI provider credential is configured. See the Provider Center for the exact environment variable required.",
+          "diagnostics.read": "Verification execution is disabled on this deployment. Set KNOUX_BUILD_ALLOW_VERIFY=1 on a trusted host to enable the allowlisted runner.",
+          "test.run": "Verification execution is disabled on this deployment. Set KNOUX_BUILD_ALLOW_VERIFY=1 on a trusted host to enable the allowlisted runner.",
+          "deploy.trigger": "Deployment is owned by the release pipeline, not by the website. Triggering it from a page would let any visitor ship code."
+        }
+      },
+      "snapshot": {
+        "name": "knoux-digital-headquarters",
+        "root": "K:\\Knoux Projects\\KNOuX Store\\Base",
+        "framework": "next@^16.5.0",
+        "packageManager": "npm",
+        "scripts": "[18]",
+        "dependencies": "[32]",
+        "files": "[12688]",
+        "routes": "[22]",
+        "apiRoutes": "[0]",
+        "tests": "[137]",
+        "graph": {
+          "nodes": "[584]",
+          "edges": "[2698]",
+          "unavailableDomains": "[1]"
+        },
+        "unavailableDomains": "[1]"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/providers",
+    "status": 200,
+    "ms": 11029,
+    "bytes": 8552,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "providers": "[15] {\"id\":\"openai\",\"displayName\":\"OpenAI\",\"configured\":false,\"requiredEnv\":\"[1]\",\"capabilities\":\"{…}\",\"models\":\"[0]\",\"status\":\"unconfigured\",\"reason\":\"CONFIG_REQUIRED: configure the server credential.\"}",
+      "routing": {
+        "task": "general",
+        "mode": "auto",
+        "providerId": "nvidia",
+        "modelId": "nvidia/nemotron-3-ultra-550b-a55b",
+        "reason": "[2]",
+        "status": "resolved",
+        "blocker": null
+      },
+      "executeCapability": "unconfigured",
+      "executeBlocker": "No AI provider credential is configured. See the Provider Center for the exact environment variable required.",
+      "taskClasses": "[9] \"vision\""
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/verify",
+    "status": 403,
+    "ms": 94,
+    "bytes": 150,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "enabled": false,
+      "error": "verification-forbidden",
+      "message": "Verification requires a same-origin authenticated operator in KNOUX_BUILD_OPERATOR_IDS."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/agents",
+    "status": 200,
+    "ms": 1852,
+    "bytes": 10792,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "contractVersion": "1.0.0",
+      "total": 20,
+      "registry": {
+        "parsed": 20,
+        "total": 20,
+        "rejected": "[0]"
+      },
+      "roles": "[20] \"3d_art_direction\"",
+      "items": "[20] {\"id\":\"agent_3d_art_director\",\"slug\":\"3d_art_director\",\"displayName\":\"KNOUX 3D Art Director\",\"role\":\"3d_art_direction\",\"status\":\"active\",\"summary\":\"Directs 3D composition, camera, lighting, materials, and visual style fo"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/agents/director",
+    "status": 200,
+    "ms": 1755,
+    "bytes": 2614,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "contractVersion": "1.0.0",
+      "agent": {
+        "id": "agent_director",
+        "slug": "director",
+        "displayName": "KNOUX Director",
+        "version": "1.0.0",
+        "status": "active",
+        "summary": "Coordinates multi-agent workflows, manages dependency graphs, enforces review gates, and certifies completion.",
+        "mission": "Ensure every multi-agent execution produces coherent, validated, shippable outcomes with full traceability.",
+        "role": "coordinator",
+        "capabilities": "[8]",
+        "nonGoals": "[4]",
+        "supportedTaskTypes": "[4]",
+        "toolAllowlist": "[4]",
+        "permissionLevel": "sensitive",
+        "providerRequirements": {
+          "required": true,
+          "categories": "[2]",
+          "capabilities": "[3]",
+          "localRuntimeOk": false
+        }
+      },
+      "artwork": {
+        "id": "agent-director",
+        "path": "/images/market-agents/agents/director.webp",
+        "purpose": "Card artwork for the KNOUX Director agent",
+        "format": "webp",
+        "usage": "agent",
+        "alt": "A gold conductor's baton above a circular constellation of violet nodes joined by amber threads",
+        "width": 900,
+        "height": 900,
+        "bytes": 59550,
+        "sha256": "29bc59718b7ad282735e0b4b37b28e4ff1934819c6decea4b87c8eeb05e0977c",
+        "source": "agent-director.png",
+        "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
+      },
+      "workflows": "[3] {\"slug\":\"idea-to-product\",\"name\":\"IDEA TO PRODUCT\",\"nodeCount\":5}"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/workflows",
+    "status": 200,
+    "ms": 182,
+    "bytes": 2166,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "contractVersion": "1.0.0",
+      "total": 8,
+      "registry": {
+        "parsed": 8,
+        "total": 8,
+        "rejected": "[0]"
+      },
+      "items": "[8] {\"slug\":\"3d-creative-studio\",\"name\":\"3D CREATIVE STUDIO\",\"description\":\"End-to-end 3D experience creation from art direction to animated delivery.\",\"nodeCount\":4,\"agents\":\"[4]\"}"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/market/templates",
+    "status": 200,
+    "ms": 189,
+    "bytes": 7889,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "contractVersion": "1.0.0",
+      "total": 18,
+      "registry": {
+        "parsed": 18,
+        "total": 18,
+        "rejected": "[0]"
+      },
+      "categories": "[7] {\"id\":\"cat_portfolios\",\"slug\":\"portfolios\",\"name\":\"Portfolios\",\"description\":\"Personal and professional portfolio templates\",\"icon\":\"user\",\"featured\":true,\"sortOrder\":1}",
+      "items": "[18] {\"id\":\"tpl_3d_artist_portfolio\",\"slug\":\"3d-artist-portfolio\",\"name\":\"KNOUX 3D Artist Portfolio\",\"category\":\"Portfolios\",\"categorySlug\":\"portfolios\",\"version\":\"1.0.0\",\"ownerType\":\"first_party\",\"license\":\"MIT\",\"technologie"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/market/templates/3d-artist-portfolio",
+    "status": 200,
+    "ms": 1253,
+    "bytes": 3221,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "contractVersion": "1.0.0",
+      "template": {
+        "id": "tpl_3d_artist_portfolio",
+        "slug": "3d-artist-portfolio",
+        "name": "KNOUX 3D Artist Portfolio",
+        "category": "Portfolios",
+        "version": "1.0.0",
+        "author": "KNOUX",
+        "ownerType": "first_party",
+        "license": "MIT",
+        "licenseRights": {
+          "personalUse": true,
+          "commercialUse": true,
+          "modification": true,
+          "derivativeWorks": true,
+          "redistribution": true,
+          "resale": false,
+          "attribution": true,
+          "sourceDistribution": false,
+          "sublicensing": false,
+          "aiAssistedModification": true
+        },
+        "technologies": "[6]",
+        "frameworks": "[1]",
+        "requirements": {
+          "node": ">=18"
+        },
+        "compatibility": {
+          "frameworks": "[1]"
+        },
+        "entryPoint": "src/app/page.tsx"
+      },
+      "artwork": {
+        "id": "template-3d-artist-portfolio",
+        "path": "/images/market-agents/templates/3d-artist-portfolio.webp",
+        "purpose": "Cover artwork for the KNOUX 3D Artist Portfolio template",
+        "format": "webp",
+        "usage": "template",
+        "alt": "A sculpted dark bust fragment floating above a violet gallery plinth",
+        "width": 900,
+        "height": 900,
+        "bytes": 62450,
+        "sha256": "4ec04ade54fb36d1a5ef67289dd2db57f0968a45b611de89cbc3e9aa1a5d5008",
+        "source": "tpl-3d-artist-portfolio.png",
+        "provenance": "generated · banana-image-2 · KNOUX Market + Agents art direction"
+      },
+      "related": "[3] {\"slug\":\"creative-studio-portfolio\",\"name\":\"KNOUX Creative Studio Portfolio\",\"category\":\"Portfolios\"}"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/providers",
+    "status": 200,
+    "ms": 44,
+    "bytes": 9681,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "providers": "[15] {\"providerId\":\"openai\",\"displayName\":\"OpenAI\",\"transport\":\"OpenAI\",\"configured\":false,\"auth\":\"UNCONFIGURED\",\"discovery\":\"UNCONFIGURED\",\"generation\":\"UNCONFIGURED\",\"streaming\":\"UNCONFIGURED\",\"tools\":\"UNKNOWN\",\"vision\":\"UN"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/models",
+    "status": 200,
+    "ms": 664,
+    "bytes": 30666,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "providers": "[15] {\"providerId\":\"openai\",\"models\":\"[0]\",\"source\":\"STATIC\",\"discoveredAt\":\"2026-12-23T00:12:24.710Z\",\"fromCache\":false,\"error\":null}"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/usage",
+    "status": 200,
+    "ms": 291,
+    "bytes": 164,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "records": "[0]",
+      "summary": {
+        "totalRequests": 0,
+        "totalInputTokens": 0,
+        "totalOutputTokens": 0,
+        "totalEstimatedCost": null,
+        "byProvider": {},
+        "byModel": {},
+        "costBasis": "UNKNOWN"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/free-ai-universe",
+    "status": 200,
+    "ms": 124,
+    "bytes": 26960,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "generatedAt": "2026-12-23T00:12:25.759Z",
+      "source": "CURATED_CATALOG",
+      "providers": "[16] {\"id\":\"openai\",\"name\":\"OpenAI\",\"providerType\":\"DIRECT_INFERENCE\",\"hosting\":\"CLOUD\",\"tagline\":\"Frontier models via the OpenAI platform API.\",\"websiteUrl\":\"https://openai.com\",\"docsUrl\":\"https://platform.openai.com/docs\",\"",
+      "metrics": {
+        "providers": 16,
+        "offers": 17,
+        "knownFreeProviders": 0,
+        "freeModels": 0,
+        "reviewRequired": 17,
+        "regions": 4
+      },
+      "regionRollup": "[4] {\"region\":\"Asia\",\"providers\":2,\"offers\":0}",
+      "models": "[0]",
+      "authenticated": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/free-ai-universe/trials",
+    "status": 200,
+    "ms": 73,
+    "bytes": 40,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "activations": "[0]",
+      "authenticated": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/free-ai-universe/notifications",
+    "status": 200,
+    "ms": 81,
+    "bytes": 42,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "notifications": "[0]",
+      "authenticated": false
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/free-ai-universe/providers/openai",
+    "status": 200,
+    "ms": 1173,
+    "bytes": 1700,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "provider": {
+        "id": "openai",
+        "name": "OpenAI",
+        "providerType": "DIRECT_INFERENCE",
+        "hosting": "CLOUD",
+        "tagline": "Frontier models via the OpenAI platform API.",
+        "websiteUrl": "https://openai.com",
+        "docsUrl": "https://platform.openai.com/docs",
+        "keysUrl": "https://platform.openai.com/api-keys",
+        "authMethods": "[1]",
+        "registeredAdapter": false,
+        "offers": "[1]",
+        "geo": "[1]"
+      },
+      "adapter": {
+        "registered": true,
+        "transport": "OpenAI",
+        "configured": false,
+        "requiredEnv": "[1]"
+      },
+      "generatedAt": "2026-12-23T00:12:27.086Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/proof-lab/state",
+    "status": 401,
+    "ms": 339,
+    "bytes": 36,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "Authentication required."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/provider-os",
+    "status": 401,
+    "ms": 158,
+    "bytes": 5885,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "definitions": "[15] {\"id\":\"openai\",\"name\":\"OpenAI\",\"class\":\"INTELLIGENCE\",\"transport\":\"OpenAI\",\"gateway\":false,\"detectionOnly\":false,\"authModes\":\"[3]\",\"environmentNames\":\"[1]\",\"tabs\":\"[8]\",\"docsUrl\":\"https://platform.openai.com/api-keys\"}",
+      "profiles": "[0]",
+      "credentials": "[0]",
+      "agents": "[0]",
+      "inventory": "[0]",
+      "audit": "[0]",
+      "workspaceId": null,
+      "persistence": "AUTH_REQUIRED",
+      "secretStore": {
+        "writable": false,
+        "state": "AUTH_REQUIRED"
+      },
+      "operator": false,
+      "blocker": "Sign in to manage your provider profiles. Operator environment providers remain available through the canonical runtime.",
+      "measuredAt": "2026-12-23T00:12:27.584Z"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/bridge/status",
+    "status": 401,
+    "ms": 201,
+    "bytes": 67,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "unauthorized",
+      "message": "Sign in to read bridge status."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/bridge/tools",
+    "status": 401,
+    "ms": 155,
+    "bytes": 72,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Sign in and pair your bridge before detecting local tools."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/bridge/control/status",
+    "status": 401,
+    "ms": 184,
+    "bytes": 24,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/generated-projects",
+    "status": 401,
+    "ms": 185,
+    "bytes": 73,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "enabled": false,
+      "message": "Sign in to use generated project execution."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/file",
+    "status": 400,
+    "ms": 68,
+    "bytes": 114,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "invalid-path",
+      "message": "Provide a repository-relative path. Absolute paths and traversal are refused."
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/exec",
+    "status": 405,
+    "ms": 210,
+    "bytes": 0,
+    "auth": null,
+    "body": ""
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/selection",
+    "status": 404,
+    "ms": 943,
+    "bytes": 32519,
+    "ct": "text/html",
+    "auth": null,
+    "body": "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\" class=\"ibm_plex_sans_arabic_bde61470-module__oocGFW__variable\" data-ambient=\"calm\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/%5Broot-of-the-server%5D__0t"
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/routing-mode",
+    "status": 404,
+    "ms": 98,
+    "bytes": 32522,
+    "ct": "text/html",
+    "auth": null,
+    "body": "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\" class=\"ibm_plex_sans_arabic_bde61470-module__oocGFW__variable\" data-ambient=\"calm\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/chunks/%5Broot-of-the-server%5D__0t"
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/router",
+    "status": 405,
+    "ms": 179,
+    "bytes": 0,
+    "auth": null,
+    "body": ""
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/senshial",
+    "status": 405,
+    "ms": 199,
+    "bytes": 0,
+    "auth": null,
+    "body": ""
+  },
+  {
+    "method": "GET",
+    "path": "/api/build/ai/arena",
+    "status": 405,
+    "ms": 150,
+    "bytes": 0,
+    "auth": null,
+    "body": ""
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/router",
+    "status": 200,
+    "ms": 39,
+    "bytes": 3197,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "taskClass": "general",
+      "mode": "auto",
+      "selected": {
+        "providerId": "nvidia",
+        "modelId": "nvidia/nemotron-3-ultra-550b-a55b",
+        "displayName": "nemotron-3-ultra-550b-a55b"
+      },
+      "candidates": "[18] {\"providerId\":\"nvidia\",\"modelId\":\"nvidia/nemotron-3-ultra-550b-a55b\",\"displayName\":\"nemotron-3-ultra-550b-a55b\",\"score\":5,\"accepted\":true,\"rejectionReason\":null}",
+      "fallbackChain": "[0]",
+      "estimatedCost": {
+        "amount": null,
+        "basis": "UNKNOWN",
+        "currency": "USD"
+      },
+      "health": {
+        "nvidia": "CONFIGURED_UNTESTED"
+      },
+      "contextFit": "unknown",
+      "reasons": "[2] \"Selected nvidia/nvidia/nemotron-3-ultra-550b-a55b (score: 5.0).\"",
+      "status": "resolved",
+      "blocker": null
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/prepare",
+    "status": 400,
+    "ms": 179,
+    "bytes": 81,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "A prompt of 1–16000 characters and valid routing mode are required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/senshial",
+    "status": 400,
+    "ms": 31,
+    "bytes": 33,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Prompt is required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/arena",
+    "status": 400,
+    "ms": 31,
+    "bytes": 50,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Arena requires 2-4 model selections."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/generate",
+    "status": 400,
+    "ms": 227,
+    "bytes": 61,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "providerId, modelId, and messages are required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/stream",
+    "status": 400,
+    "ms": 188,
+    "bytes": 47,
+    "ct": "text/plain",
+    "auth": null,
+    "body": "providerId, modelId, and messages are required."
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/ai/providers/probe",
+    "status": 400,
+    "ms": 182,
+    "bytes": 35,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Expected provider id."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/providers/probe",
+    "status": 403,
+    "ms": 186,
+    "bytes": 104,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Connection tests require a same-origin authenticated operator in KNOUX_BUILD_OPERATOR_IDS."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/exec",
+    "status": 400,
+    "ms": 16,
+    "bytes": 98,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "task-not-allowlisted",
+      "message": "The task must be one of lint, typecheck, test, build."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/generated-projects",
+    "status": 403,
+    "ms": 16,
+    "bytes": 75,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "cross-origin-denied",
+      "message": "This write must be same-origin."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/file",
+    "status": 405,
+    "ms": 14,
+    "bytes": 0,
+    "auth": null,
+    "body": ""
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/provider-os/credentials/validate",
+    "status": 403,
+    "ms": 135,
+    "bytes": 57,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Same-origin credential validation required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/verify",
+    "status": 403,
+    "ms": 14,
+    "bytes": 150,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "enabled": false,
+      "error": "verification-forbidden",
+      "message": "Verification requires a same-origin authenticated operator in KNOUX_BUILD_OPERATOR_IDS."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/bridge/pair",
+    "status": 403,
+    "ms": 138,
+    "bytes": 51,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Same-origin operator action required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/bridge/ticket",
+    "status": 401,
+    "ms": 146,
+    "bytes": 72,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "unauthorized",
+      "message": "Sign in to open a terminal session."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/bridge/control/enroll",
+    "status": 401,
+    "ms": 137,
+    "bytes": 24,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "error": "unauthorized"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/free-ai-universe/trials",
+    "status": 400,
+    "ms": 16,
+    "bytes": 60,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "A JSON body with a single offerId is required."
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/build/free-ai-universe/notifications",
+    "status": 401,
+    "ms": 31,
+    "bytes": 46,
+    "ct": "application/json",
+    "auth": null,
+    "body": {
+      "message": "Sign in to update notifications."
+    }
+  }
+]

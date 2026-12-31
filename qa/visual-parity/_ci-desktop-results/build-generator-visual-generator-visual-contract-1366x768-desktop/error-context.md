@@ -1,0 +1,346 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: build-generator-visual.spec.ts >> generator visual contract 1366x768
+- Location: e2e/build-generator-visual.spec.ts:31:39
+
+# Error details
+
+```
+Test timeout of 120000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e3]:
+    - generic:
+      - generic:
+        - generic [aria-hidden]:
+          - generic: اقتراح
+          - generic: أنا ماسك سياق الخطأ — اطلب مني إعادة المحاولة
+        - generic [aria-hidden]:
+          - generic: أحتاج منك
+          - generic: الخطة جاهزة للمراجعة
+        - button "فاعل التميمة" [ref=e5] [cursor=pointer]:
+          - img "KNOuX Sentinel" [ref=e6]:
+            - generic [ref=e47]:
+              - generic [ref=e48]: K
+              - generic [ref=e49]: استجابة
+        - button "التفاصيل" [ref=e88] [cursor=pointer]
+    - status [ref=e89]: "أحتاج منك: الخطة جاهزة للمراجعة"
+    - banner [ref=e90]:
+      - generic [ref=e98]:
+        - paragraph [ref=e99]: Project Hub
+        - generic [ref=e100]: Getting Started · KNOuX Build OS
+      - navigation "Build surfaces" [ref=e102]:
+        - button "BUILD" [active] [pressed] [ref=e103] [cursor=pointer]
+        - button "PREVIEW" [ref=e104] [cursor=pointer]
+        - button "CODE" [ref=e105] [cursor=pointer]
+        - button "REGISTRY" [ref=e106] [cursor=pointer]
+      - generic [ref=e107]:
+        - generic [ref=e108]:
+          - generic [ref=e109]: Project
+          - generic "UNREAD" [ref=e110]
+        - generic [ref=e111]:
+          - generic [ref=e112]: Environment
+          - generic "PRODUCTION" [ref=e113]
+      - generic [ref=e114]:
+        - button "Search" [ref=e115] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e116]: ⌕
+        - button "Notifications (11)" [ref=e117] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e118]: ♢
+          - generic [aria-hidden] [ref=e119]: "11"
+        - generic "Account" [ref=e120]: K
+        - 'status "KNOuX indicator: error" [ref=e121]'
+        - group [ref=e122]:
+          - generic "Details" [ref=e123] [cursor=pointer]
+    - generic [ref=e124]:
+      - complementary "Workspace navigation" [ref=e125]:
+        - generic [ref=e126]:
+          - img "KNOuX Sentinel" [ref=e128]:
+            - generic [ref=e163]:
+              - generic [ref=e164]: K
+              - generic [ref=e165]: استجابة
+          - strong [ref=e194]: KNOuX
+          - generic [ref=e195]: BUILD
+        - button "New build" [ref=e196] [cursor=pointer]:
+          - text: New build
+          - generic [aria-hidden] [ref=e197]: ↗
+        - navigation "Destinations" [ref=e198]:
+          - group [ref=e199]:
+            - generic "Workspace 4 ▸" [ref=e200] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e201]: ▣
+              - text: Workspace
+              - generic [ref=e202]: "4"
+              - text: ▸
+            - generic [ref=e203]:
+              - link "01 Getting Started" [ref=e204] [cursor=pointer]:
+                - /url: /build
+                - generic [ref=e205]: "01"
+                - generic [aria-hidden] [ref=e206]: ▣
+                - text: Getting Started
+              - link "02 Engineering" [ref=e207] [cursor=pointer]:
+                - /url: /build/engineering
+                - generic [ref=e208]: "02"
+                - generic [aria-hidden] [ref=e209]: ◈
+                - text: Engineering
+              - link "03 Pipeline" [ref=e210] [cursor=pointer]:
+                - /url: /build/pipeline
+                - generic [ref=e211]: "03"
+                - generic [aria-hidden] [ref=e212]: ⌁
+                - text: Pipeline
+              - link "04 Apps" [ref=e213] [cursor=pointer]:
+                - /url: /build/apps
+                - generic [ref=e214]: "04"
+                - generic [aria-hidden] [ref=e215]: ⬡
+                - text: Apps
+          - group [ref=e216]:
+            - generic "Ship & Run 5 ▸" [ref=e217] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e218]: ⌘
+              - text: Ship & Run
+              - generic [ref=e219]: "5"
+              - text: ▸
+          - group [ref=e220]:
+            - generic "AI Universe 5 ▸" [ref=e221] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e222]: ✣
+              - text: AI Universe
+              - generic [ref=e223]: "5"
+              - text: ▸
+          - group [ref=e224]:
+            - generic "Platform 3 ▸" [ref=e225] [cursor=pointer]:
+              - generic [aria-hidden] [ref=e226]: ⚙
+              - text: Platform
+              - generic [ref=e227]: "3"
+              - text: ▸
+        - generic [ref=e228]:
+          - generic [ref=e229]: PROJECTS
+          - link "KNOUX ONE" [ref=e230] [cursor=pointer]:
+            - /url: /build/apps?product=knoux-one
+          - link "KNOuX Forge" [ref=e231] [cursor=pointer]:
+            - /url: /build/apps?product=kforge
+          - link "KNOuX Repair" [ref=e232] [cursor=pointer]:
+            - /url: /build/apps?product=knoux-repair
+          - link "KNOuX SmartOrganizer" [ref=e233] [cursor=pointer]:
+            - /url: /build/apps?product=knoux-smartorganizer
+        - generic [ref=e234]:
+          - button "Open the Documents hub" [ref=e235] [cursor=pointer]: Documents ▤
+          - button "Sigil — Sentinel guide" [ref=e236] [cursor=pointer]: Sigil ◈
+      - main [ref=e237]:
+        - region "Build workspace" [ref=e239]:
+          - generic [ref=e241]:
+            - generic [ref=e242]:
+              - region "Project Hub" [ref=e243]:
+                - generic [ref=e251]:
+                  - heading "Project Hub" [level=1] [ref=e252]
+                  - paragraph [ref=e253]: Manage real projects, inspect their measured state and continue in Build Studio.
+                - generic [ref=e254]: Build. Verify. Ship.
+              - region "Workspace summary" [ref=e255]:
+                - article [ref=e256]:
+                  - generic [ref=e260]:
+                    - generic [ref=e261]: Known Projects
+                    - strong [ref=e262]: "0"
+                    - generic [ref=e263]: 0 current · 0 session
+                - article [ref=e264]:
+                  - generic [ref=e268]:
+                    - generic [ref=e269]: Current Project
+                    - strong [ref=e270]: "0"
+                    - generic "PROJECT WITHHELD" [ref=e271]
+                - article [ref=e272]:
+                  - generic [ref=e276]:
+                    - generic [ref=e277]: Runtime
+                    - strong [ref=e278]: NO RUNTIME REPORTED
+                    - generic [ref=e279]: UNKNOWN
+                - article [ref=e280]:
+                  - generic [ref=e284]:
+                    - generic [ref=e285]: Recent Activity
+                    - strong [ref=e286]: 5s ago
+                    - generic [ref=e287]: 11 recorded events
+              - region "Quick Actions" [ref=e288]:
+                - generic [ref=e289]:
+                  - heading "Quick Actions" [level=2] [ref=e294]
+                  - link "View all actions →" [ref=e295] [cursor=pointer]:
+                    - /url: /build/apps
+                - generic [ref=e296]:
+                  - button "Create New Project Project launcher" [ref=e297] [cursor=pointer]:
+                    - generic [ref=e301]:
+                      - text: Create New Project
+                      - generic [ref=e302]: Project launcher
+                  - button "Import from GitHub Existing project flow" [ref=e303] [cursor=pointer]:
+                    - generic [ref=e307]:
+                      - text: Import from GitHub
+                      - generic [ref=e308]: Existing project flow
+                  - link "Browse Templates 4 first-party" [ref=e309] [cursor=pointer]:
+                    - /url: /build/market/catalog
+                    - generic [ref=e313]:
+                      - text: Browse Templates
+                      - generic [ref=e314]: 4 first-party
+                  - link "Open Marketplace Registry and agents" [ref=e315] [cursor=pointer]:
+                    - /url: /build/market
+                    - generic [ref=e319]:
+                      - text: Open Marketplace
+                      - generic [ref=e320]: Registry and agents
+              - region "My Projects" [ref=e321]:
+                - generic [ref=e322]:
+                  - heading "My Projects" [level=2] [ref=e327]
+                  - generic [ref=e328]:
+                    - generic [ref=e329]: Search known projects
+                    - searchbox "Search known projects" [ref=e332]
+                  - group "Project filters" [ref=e333]:
+                    - button "All (0)" [pressed] [ref=e334] [cursor=pointer]
+                    - button "Current (0)" [ref=e335] [cursor=pointer]
+                    - button "Session (0)" [ref=e336] [cursor=pointer]
+                - generic [ref=e337]:
+                  - strong [ref=e343]: No readable projects yet
+                  - paragraph [ref=e344]: Create or import a project. Reference projects are never inserted into this list.
+                  - button "Create or import" [ref=e345] [cursor=pointer]
+                - generic [ref=e346]:
+                  - generic [ref=e347]: Showing 0 of 0 matching projects
+                  - generic [ref=e348]: UNKNOWN
+              - generic [ref=e351]:
+                - region "Templates Library" [ref=e352]:
+                  - generic [ref=e353]:
+                    - heading "Templates Library" [level=2] [ref=e359]
+                    - link "View all →" [ref=e360] [cursor=pointer]:
+                      - /url: /build/market/catalog
+                  - generic [ref=e361]:
+                    - link [ref=e362] [cursor=pointer]:
+                      - /url: /build/market/templates/3d-artist-portfolio
+                      - strong [ref=e365]: KNOUX 3D Artist Portfolio
+                    - link [ref=e366] [cursor=pointer]:
+                      - /url: /build/market/templates/admin-console
+                      - strong [ref=e369]: KNOUX Admin Console
+                    - link [ref=e370] [cursor=pointer]:
+                      - /url: /build/market/templates/agency-website
+                      - strong [ref=e373]: KNOUX Agency Website
+                    - link [ref=e374] [cursor=pointer]:
+                      - /url: /build/market/templates/analytics-dashboard
+                      - strong [ref=e377]: KNOUX Analytics Dashboard
+                - region "Plugins & Integrations" [ref=e378]:
+                  - generic [ref=e379]:
+                    - heading "Plugins & Integrations" [level=2] [ref=e385]
+                    - link "View all →" [ref=e386] [cursor=pointer]:
+                      - /url: /build/settings
+                  - paragraph [ref=e387]: No integration inventory is readable on this deployment.
+                - region "Deployment Status" [ref=e388]:
+                  - generic [ref=e389]:
+                    - heading "Deployment Status" [level=2] [ref=e395]
+                    - link "View all →" [ref=e396] [cursor=pointer]:
+                      - /url: /build/deployments
+                  - generic [ref=e401]:
+                    - strong [ref=e402]: UNKNOWN
+                    - generic [ref=e403]: Deployment adapter
+                  - generic [ref=e404]:
+                    - generic [ref=e405]:
+                      - term [ref=e406]: Verification
+                      - definition [ref=e407]: VERIFICATION NOT RUN
+                    - generic [ref=e408]:
+                      - term [ref=e409]: Head
+                      - definition [ref=e410]: UNKNOWN
+                  - generic [ref=e411]:
+                    - generic "No packaging adapter" [ref=e412]:
+                      - strong [ref=e413]: Windows
+                      - generic [ref=e414]: UNAVAILABLE
+                    - generic "No packaging adapter" [ref=e415]:
+                      - strong [ref=e416]: Android
+                      - generic [ref=e417]: UNAVAILABLE
+                    - generic "no artifact claimed" [ref=e418]:
+                      - strong [ref=e419]: Web
+                      - generic [ref=e420]: FRAMEWORK TARGET
+            - complementary [ref=e421]:
+              - region "Project Overview" [ref=e422]:
+                - generic [ref=e423]:
+                  - heading "Project Overview" [level=2] [ref=e428]
+                  - generic [ref=e429]: CURRENT READ
+                - generic [ref=e430]:
+                  - generic [ref=e432]:
+                    - strong [ref=e433]: 17%
+                    - generic [ref=e434]: FACTS READ
+                  - generic [ref=e435]:
+                    - generic [ref=e436]:
+                      - term [ref=e437]: Project
+                      - definition [ref=e438]: PROJECT WITHHELD
+                    - generic [ref=e439]:
+                      - term [ref=e440]: Runtime
+                      - definition [ref=e441]: NO RUNTIME REPORTED
+                    - generic [ref=e442]:
+                      - term [ref=e443]: Verification
+                      - definition [ref=e444]: VERIFICATION NOT RUN
+                    - generic [ref=e445]:
+                      - term [ref=e446]: Deployment
+                      - definition [ref=e447]: UNKNOWN
+                - list "Build journey" [ref=e448]:
+                  - listitem [ref=e449]:
+                    - generic [ref=e453]:
+                      - strong [ref=e454]: Create Project
+                      - generic [ref=e455]: NOT CONNECTED
+                  - listitem [ref=e456]:
+                    - generic [ref=e460]:
+                      - strong [ref=e461]: Develop & Enhance
+                      - generic [ref=e462]: PROPOSAL READY
+                  - listitem [ref=e463]:
+                    - generic [ref=e467]:
+                      - strong [ref=e468]: Test & Verify
+                      - generic [ref=e469]: NOT RUN
+                  - listitem [ref=e470]:
+                    - generic [ref=e474]:
+                      - strong [ref=e475]: Build & Deploy
+                      - generic [ref=e476]: UNKNOWN
+              - region "Recent Activity" [ref=e477]:
+                - generic [ref=e478]:
+                  - heading "Recent Activity" [level=2] [ref=e479]
+                  - generic [ref=e482]: 5 OF 11 EVENTS
+                - list [ref=e483]:
+                  - listitem [ref=e484]:
+                    - generic [ref=e488]:
+                      - generic [ref=e489]: "KNOUX PRO chain complete: 5/5 measured passes. No project mutations."
+                      - generic [ref=e490]: 5s ago
+                  - listitem [ref=e491]:
+                    - generic [ref=e495]:
+                      - generic [ref=e496]: KNOUX PRO Reviewer pass completed by gemini/contract-version. No project mutations.
+                      - generic [ref=e497]: 5s ago
+                  - listitem [ref=e498]:
+                    - generic [ref=e502]:
+                      - generic [ref=e503]: Engineering plan generated by gemini/contract-thinking. No project mutations.
+                      - generic [ref=e504]: 5s ago
+                  - listitem [ref=e505]:
+                    - generic [ref=e509]:
+                      - generic [ref=e510]: KNOUX PRO Debugger pass completed by gemini/contract-version. No project mutations.
+                      - generic [ref=e511]: 5s ago
+                  - listitem [ref=e512]:
+                    - generic [ref=e516]:
+                      - generic [ref=e517]: Engineering plan generated by gemini/contract-thinking. No project mutations.
+                      - generic [ref=e518]: 5s ago
+              - button "KNOuX Assistant Shared canonical planner · from idea to a build plan Open assistant" [ref=e520] [cursor=pointer]:
+                - generic [ref=e524]:
+                  - strong [ref=e525]: KNOuX Assistant
+                  - generic [ref=e526]: Shared canonical planner · from idea to a build plan
+                - generic [ref=e527]:
+                  - generic [ref=e528]: Open assistant
+                  - generic [aria-hidden] [ref=e529]: →
+          - status [ref=e530]:
+            - strong [ref=e531]: Proposal ready
+            - generic [ref=e532]: Open PREVIEW → Artifacts to review and execute the real generated project.
+            - button "Open Studio" [ref=e533] [cursor=pointer]
+          - generic [ref=e534]:
+            - generic [ref=e535]: Project, provider and environment details require an account.
+            - link "SIGN IN TO INSPECT ↗" [ref=e536] [cursor=pointer]:
+              - /url: /login?next=%2Fbuild
+    - contentinfo "Workspace status" [ref=e537]:
+      - generic [ref=e538]: NO RUNTIME REPORTED · VERIFICATION NOT RUN
+      - generic [ref=e540]: "UNKNOWN · SIGN IN REQUIRED · UNKNOWN · Access refused: sign in to inspect"
+      - generic [ref=e541]:
+        - button "Build sound" [ref=e542] [cursor=pointer]: Sound
+        - button "Activity · 11" [ref=e543] [cursor=pointer]
+        - button "Commands" [ref=e544] [cursor=pointer]
+        - button "Replay the KNOUX ARRIVAL" [ref=e545] [cursor=pointer]: Arrival ↺
+  - alert [ref=e546]
+```

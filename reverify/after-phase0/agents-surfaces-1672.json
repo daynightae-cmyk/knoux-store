@@ -1,0 +1,242 @@
+{
+ "viewport": "1672x941",
+ "profiles": [
+  {
+   "slug": "3d_art_director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "3d_creator",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "architect",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "brand_director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "code_reviewer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "copy_studio",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "design_system",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "frontend_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "fullstack_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "motion_studio",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "planner",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "researcher",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "security_reviewer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "strategist",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "test_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "ui_designer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "ux_researcher",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "visual_qa",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "web_builder",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [],
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  }
+ ],
+ "surfaces": [
+  {
+   "route": "/build/agents?splash=off",
+   "title": "الوكلاء",
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941,
+   "snake": [],
+   "http": 200
+  },
+  {
+   "route": "/build/agents/studio?splash=off",
+   "title": "الوكلاء",
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941,
+   "snake": [],
+   "http": 200
+  },
+  {
+   "route": "/build/agents/workflows?splash=off",
+   "title": "الوكلاء",
+   "clipped": [],
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941,
+   "snake": [],
+   "http": 200
+  }
+ ],
+ "copied": false,
+ "consoleErrors": [
+  "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client bran"
+ ],
+ "bad": []
+}

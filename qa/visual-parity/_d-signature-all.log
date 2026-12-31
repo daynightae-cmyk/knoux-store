@@ -1,0 +1,192 @@
+
+===== sig-desktop =====
+
+Running 12 tests using 1 worker
+
+
+(node:7916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [desktop] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence
+[2/12] [desktop] › e2e\signature-transition.spec.ts:100:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow
+[3/12] [desktop] › e2e\signature-transition.spec.ts:117:1 › reduced motion is a static identity with no particle animation loop
+[4/12] [desktop] › e2e\signature-transition.spec.ts:134:1 › Back and Forward complete without destroying the shared shell or stranding a veil
+[5/12] [desktop] › e2e\signature-transition.spec.ts:153:1 › rapid successive navigation lets the latest destination win
+[6/12] [desktop] › e2e\signature-transition.spec.ts:169:1 › query-only and hash-only updates never start a page transition
+[7/12] [desktop] › e2e\signature-transition.spec.ts:181:1 › a failed navigation recovers without a stuck overlay
+[8/12] [desktop] › e2e\signature-transition.spec.ts:206:1 › converted internal links keep the application shell instead of full-page reloading
+[9/12] [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+  1) [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-knoux-particle-wordmark]')
+    Expected: "hold"
+    Received: "reveal"
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-knoux-particle-wordmark]') with timeout 7000ms
+      - waiting for locator('[data-knoux-particle-wordmark]')
+        - locator resolved to <div aria-hidden="true" data-reduced="false" data-canvas="available" data-particle-count="720" class="e7GCsW_particleWordmark" data-knoux-particle-wordmark="true">…</div>
+        - unexpected value "null"
+        2 × locator resolved to <div aria-hidden="true" data-reduced="false" data-canvas="available" data-particle-count="720" data-motion-phase="reveal" class="e7GCsW_particleWordmark" data-knoux-particle-wordmark="true">…</div>
+          - unexpected value "reveal"
+
+
+      227 |   const release = await stallRsc(page, '/products');
+      228 |   await clickWithoutIntent(page, '/products');
+    > 229 |   await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 7_000 });
+          |                                 ^
+      230 |   expect(await particles(page).evaluate((element) => getComputedStyle(element).direction)).toBe('ltr');
+      231 |   await page.screenshot({ path: join(evidence, '09-rtl-arabic-hold.png') });
+      232 |   release();
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\signature-transition.spec.ts:229:33
+
+    Error Context: e2e\.artifacts-7916\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-7916\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-7916\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[10/12] [desktop] › e2e\signature-transition.spec.ts:237:1 › tablet portrait and landscape contain the artwork without sideways scroll
+[11/12] [desktop] › e2e\signature-transition.spec.ts:256:1 › landscape phone keeps the horizontal wordmark above the fold
+[12/12] [desktop] › e2e\signature-transition.spec.ts:271:1 › WordPress Studio loads on first entry and remains functional
+  1 failed
+    [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact 
+  3 skipped
+  8 passed (3.6m)
+exit(sig-desktop): 1
+===== sig-tablet =====
+
+Running 12 tests using 1 worker
+
+
+(node:9684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/12] [tablet] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence
+[2/12] [tablet] › e2e\signature-transition.spec.ts:100:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow
+[3/12] [tablet] › e2e\signature-transition.spec.ts:117:1 › reduced motion is a static identity with no particle animation loop
+[4/12] [tablet] › e2e\signature-transition.spec.ts:134:1 › Back and Forward complete without destroying the shared shell or stranding a veil
+[5/12] [tablet] › e2e\signature-transition.spec.ts:153:1 › rapid successive navigation lets the latest destination win
+[6/12] [tablet] › e2e\signature-transition.spec.ts:169:1 › query-only and hash-only updates never start a page transition
+[7/12] [tablet] › e2e\signature-transition.spec.ts:181:1 › a failed navigation recovers without a stuck overlay
+[8/12] [tablet] › e2e\signature-transition.spec.ts:206:1 › converted internal links keep the application shell instead of full-page reloading
+[9/12] [tablet] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+[10/12] [tablet] › e2e\signature-transition.spec.ts:237:1 › tablet portrait and landscape contain the artwork without sideways scroll
+[11/12] [tablet] › e2e\signature-transition.spec.ts:256:1 › landscape phone keeps the horizontal wordmark above the fold
+[12/12] [tablet] › e2e\signature-transition.spec.ts:271:1 › WordPress Studio loads on first entry and remains functional
+  11 skipped
+  1 passed (1.1m)
+exit(sig-tablet): 0
+===== sig-mobile =====
+
+Running 12 tests using 1 worker
+
+(node:6508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/12] [mobile] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence
+[2/12] [mobile] › e2e\signature-transition.spec.ts:100:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow
+  1) [mobile] › e2e\signature-transition.spec.ts:100:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-knoux-particle-wordmark]')
+    Expected: "hold"
+    Received: "assembly"
+    Timeout:  7000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-knoux-particle-wordmark]') with timeout 7000ms
+      - waiting for locator('[data-knoux-particle-wordmark]')
+        4 × locator resolved to <div aria-hidden="true" data-reduced="false" data-canvas="available" data-particle-count="720" data-motion-phase="reveal" class="e7GCsW_particleWordmark" data-knoux-particle-wordmark="true">…</div>
+          - unexpected value "reveal"
+        - locator resolved to <div aria-hidden="true" data-reduced="false" data-canvas="available" data-particle-count="720" data-motion-phase="assembly" class="e7GCsW_particleWordmark" data-knoux-particle-wordmark="true">…</div>
+        - unexpected value "assembly"
+
+
+      104 |   const release = await stallRsc(page, '/products');
+      105 |   await clickWithoutIntent(page, '/products');
+    > 106 |   await expect(particles(page)).toHaveAttribute('data-motion-phase', 'hold', { timeout: 7_000 });
+          |                                 ^
+      107 |   expect(Number(await particles(page).getAttribute('data-particle-count'))).toBeLessThanOrEqual(720);
+      108 |   await page.screenshot({ path: join(evidence, '06-complete-wordmark-mobile.png') });
+      109 |   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\signature-transition.spec.ts:106:33
+
+    Error Context: e2e\.artifacts-6508\signature-transition-mobil-21d59-estination-without-overflow-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-6508\signature-transition-mobil-21d59-estination-without-overflow-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-6508\signature-transition-mobil-21d59-estination-without-overflow-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:18888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[3/12] [mobile] › e2e\signature-transition.spec.ts:117:1 › reduced motion is a static identity with no particle animation loop
+[4/12] [mobile] › e2e\signature-transition.spec.ts:134:1 › Back and Forward complete without destroying the shared shell or stranding a veil
+[5/12] [mobile] › e2e\signature-transition.spec.ts:153:1 › rapid successive navigation lets the latest destination win
+[6/12] [mobile] › e2e\signature-transition.spec.ts:169:1 › query-only and hash-only updates never start a page transition
+[7/12] [mobile] › e2e\signature-transition.spec.ts:181:1 › a failed navigation recovers without a stuck overlay
+[8/12] [mobile] › e2e\signature-transition.spec.ts:206:1 › converted internal links keep the application shell instead of full-page reloading
+[9/12] [mobile] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+[10/12] [mobile] › e2e\signature-transition.spec.ts:237:1 › tablet portrait and landscape contain the artwork without sideways scroll
+[11/12] [mobile] › e2e\signature-transition.spec.ts:256:1 › landscape phone keeps the horizontal wordmark above the fold
+  2) [mobile] › e2e\signature-transition.spec.ts:256:1 › landscape phone keeps the horizontal wordmark above the fold 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-knoux-signature]')
+    Expected: 0
+    Received: 1
+    Timeout:  8000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-knoux-signature]') with timeout 8000ms
+      - waiting for locator('[data-knoux-signature]')
+        6 × locator resolved to 1 element
+          - unexpected value "1"
+
+
+      266 |   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+      267 |   release();
+    > 268 |   await expect(overlay(page)).toHaveCount(0, { timeout: 8_000 });
+          |                               ^
+      269 | });
+      270 |
+      271 | test('WordPress Studio loads on first entry and remains functional', async ({ page }, info) => {
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\signature-transition.spec.ts:268:31
+
+    Error Context: e2e\.artifacts-18888\signature-transition-lands-58524-tal-wordmark-above-the-fold-mobile\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-18888\signature-transition-lands-58524-tal-wordmark-above-the-fold-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-18888\signature-transition-lands-58524-tal-wordmark-above-the-fold-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:4344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[12/12] [mobile] › e2e\signature-transition.spec.ts:271:1 › WordPress Studio loads on first entry and remains functional
+  2 failed
+    [mobile] › e2e\signature-transition.spec.ts:100:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow 
+    [mobile] › e2e\signature-transition.spec.ts:256:1 › landscape phone keeps the horizontal wordmark above the fold 
+  10 skipped
+exit(sig-mobile): 1

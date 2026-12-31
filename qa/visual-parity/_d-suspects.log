@@ -1,0 +1,189 @@
+
+Running 30 tests using 1 worker
+
+
+(node:18844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/30] [desktop] › e2e\awakening.spec.ts:45:1 › the hero dock is a large, centred installation between the wordmark and the mark
+[2/30] [desktop] › e2e\awakening.spec.ts:79:1 › the mobile hero stacks mark, dock and wordmark without collisions
+[3/30] [desktop] › e2e\awakening.spec.ts:101:1 › the hero key opens the real product reveal and returns focus
+[4/30] [desktop] › e2e\awakening.spec.ts:150:1 › a product card opens the dossier the registry publishes
+[5/30] [desktop] › e2e\awakening.spec.ts:159:1 › the K shortcut and the header key share one trigger
+[6/30] [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query
+  1) [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/$/
+    Received string:  "http://127.0.0.1:3311/products"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 15000ms
+        32 × locator resolved to <html lang="en" dir="ltr" data-ambient="still" data-sentinel-quiet="false" data-sentinel-guide-open="false" class="oocGFW_variable uMEuAa_variable -w3scW_variable iVmFtq_variable">…</html>
+           - unexpected value "http://127.0.0.1:3311/products"
+
+
+      186 |   await page.goto('/products');
+      187 |   await page.locator('.awakening-header').click();
+    > 188 |   await expect(page).toHaveURL(/\/$/);
+          |                      ^
+      189 |   const stage = page.locator('.awakening-stage');
+      190 |   await expect(stage).toHaveAttribute('data-state', 'explore');
+      191 |   await expect(stage).toHaveAttribute('data-revealed', 'true');
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\awakening.spec.ts:188:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-18844\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-18844\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-18844\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-18844\awakening-the-header-key-o-8a549-mepage-and-cleans-the-query-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:10904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[7/30] [desktop] › e2e\awakening.spec.ts:199:1 › the mobile panel opens the same hall and closes itself
+[8/30] [desktop] › e2e\awakening.spec.ts:212:1 › the phone conversation keeps the reply and question inside the stage
+[9/30] [desktop] › e2e\awakening.spec.ts:253:1 › the conversation speaks, answers with the registry, skips and replays
+[10/30] [desktop] › e2e\awakening.spec.ts:296:1 › the full cinematic reaches the reveal and breaks the real screen glass
+[11/30] [desktop] › e2e\awakening.spec.ts:387:1 › RTL mirrors the hall without overflow and leaves product tokens intact
+[12/30] [desktop] › e2e\awakening.spec.ts:407:1 › the reveal has no blocking automated accessibility violation
+[13/30] [desktop] › e2e\awakening.spec.ts:433:1 › the open hall contains focus until it closes
+[14/30] [desktop] › e2e\production-recovery.spec.ts:25:1 › Growth uses the full content track and preserves progressive keyboard choices
+[15/30] [desktop] › e2e\production-recovery.spec.ts:43:1 › Signal is a primary destination and translates the usable search surface
+[16/30] [desktop] › e2e\production-recovery.spec.ts:64:1 › WordPress studio changes official selection, sizes the screenshot and carries the request
+[17/30] [desktop] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence
+  2) [desktop] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    Expected: ArrayContaining ["reveal", "assembly", "hold", "dissolution"]
+    Received: ["reveal", "hold", "dissolution"]
+
+      83 |   await page.screenshot({ path: join(evidence, '05-destination-desktop.png') });
+      84 |   const phases = await page.evaluate(() => (window as Window & { __knouxSignaturePhases?: string[] }).__knouxSignaturePhases ?? []);
+    > 85 |   expect(phases).toEqual(expect.arrayContaining(['reveal', 'assembly', 'hold', 'dissolution']));
+         |                  ^
+      86 |   expect(errors).toEqual([]);
+      87 | });
+      88 |
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\signature-transition.spec.ts:85:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-10904\signature-transition-cinem-1e805--and-leaves-visual-evidence-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-10904\signature-transition-cinem-1e805--and-leaves-visual-evidence-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-10904\signature-transition-cinem-1e805--and-leaves-visual-evidence-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-10904\signature-transition-cinem-1e805--and-leaves-visual-evidence-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:14340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[18/30] [desktop] › e2e\signature-transition.spec.ts:89:1 › mobile preserves the horizontal wordmark and reveals the destination without overflow
+[19/30] [desktop] › e2e\signature-transition.spec.ts:106:1 › reduced motion is a static identity with no particle animation loop
+[20/30] [desktop] › e2e\signature-transition.spec.ts:123:1 › Back and Forward complete without destroying the shared shell or stranding a veil
+[21/30] [desktop] › e2e\signature-transition.spec.ts:142:1 › rapid successive navigation lets the latest destination win
+[22/30] [desktop] › e2e\signature-transition.spec.ts:158:1 › query-only and hash-only updates never start a page transition
+[23/30] [desktop] › e2e\signature-transition.spec.ts:170:1 › a failed navigation recovers without a stuck overlay
+[24/30] [desktop] › e2e\signature-transition.spec.ts:195:1 › converted internal links keep the application shell instead of full-page reloading
+[25/30] [desktop] › e2e\signature-transition.spec.ts:207:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+[26/30] [desktop] › e2e\signature-transition.spec.ts:223:1 › tablet portrait and landscape contain the artwork without sideways scroll
+[27/30] [desktop] › e2e\signature-transition.spec.ts:241:1 › landscape phone keeps the horizontal wordmark above the fold
+[28/30] [desktop] › e2e\signature-transition.spec.ts:255:1 › WordPress Studio loads on first entry and remains functional
+[29/30] [desktop] › e2e\starfield-build.spec.ts:19:1 › one persistent sky follows real request boundaries and returns to ambient outside Build
+  3) [desktop] › e2e\starfield-build.spec.ts:19:1 › one persistent sky follows real request boundaries and returns to ambient outside Build 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('tab', { name: 'Assistant' })
+
+
+      12 |  */
+      13 | async function openAssistantComposer(page: Page) {
+    > 14 |   await page.getByRole('tab', { name: 'Assistant' }).click();
+         |                                                      ^
+      15 |   await page.locator('[data-region="hub-assistant-launcher"] button').click();
+      16 |   await expect(page.getByRole('dialog', { name: 'KNOuX Assistant' })).toBeVisible();
+      17 | }
+        at openAssistantComposer (K:\Knoux Projects\KNOuX Store\Base\e2e\starfield-build.spec.ts:14:54)
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\starfield-build.spec.ts:43:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-14340\starfield-build-one-persis-12fcc-ns-to-ambient-outside-Build-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-14340\starfield-build-one-persis-12fcc-ns-to-ambient-outside-Build-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-14340\starfield-build-one-persis-12fcc-ns-to-ambient-outside-Build-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-14340\starfield-build-one-persis-12fcc-ns-to-ambient-outside-Build-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:8140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[30/30] [desktop] › e2e\starfield-build.spec.ts:56:1 › real stream boundaries drive routing then generating, and reduced motion remains static
+  4) [desktop] › e2e\starfield-build.spec.ts:56:1 › real stream boundaries drive routing then generating, and reduced motion remains static 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('tab', { name: 'Assistant' })
+
+
+      12 |  */
+      13 | async function openAssistantComposer(page: Page) {
+    > 14 |   await page.getByRole('tab', { name: 'Assistant' }).click();
+         |                                                      ^
+      15 |   await page.locator('[data-region="hub-assistant-launcher"] button').click();
+      16 |   await expect(page.getByRole('dialog', { name: 'KNOuX Assistant' })).toBeVisible();
+      17 | }
+        at openAssistantComposer (K:\Knoux Projects\KNOuX Store\Base\e2e\starfield-build.spec.ts:14:54)
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\starfield-build.spec.ts:64:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-8140\starfield-build-real-strea-39f3f-duced-motion-remains-static-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-8140\starfield-build-real-strea-39f3f-duced-motion-remains-static-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-8140\starfield-build-real-strea-39f3f-duced-motion-remains-static-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-8140\starfield-build-real-strea-39f3f-duced-motion-remains-static-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  4 failed
+    [desktop] › e2e\awakening.spec.ts:183:1 › the header key on another route hands off to the homepage and cleans the query 
+    [desktop] › e2e\signature-transition.spec.ts:57:1 › cinematic sequence follows destination readiness and leaves visual evidence 
+    [desktop] › e2e\starfield-build.spec.ts:19:1 › one persistent sky follows real request boundaries and returns to ambient outside Build 
+    [desktop] › e2e\starfield-build.spec.ts:56:1 › real stream boundaries drive routing then generating, and reduced motion remains static 
+  5 skipped
+  21 passed (10.9m)

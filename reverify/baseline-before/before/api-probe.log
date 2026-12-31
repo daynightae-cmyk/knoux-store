@@ -1,0 +1,54 @@
+200 4155ms /api/health :: {"status":"ok","ready":false,"environment":"local","checked":"configuration-and-reachability","services":{"supabase":true,"bridge":false,"contact":false,"providers":1},"sources":{"supabase":
+200 153ms /api/version :: {"commit":"unknown","branch":"unknown","buildTime":"unknown"}
+200 2909ms /api/build/context :: {"measuredAt":"2026-12-23T00:11:41.001Z","source":"Current server process and read-only Git inspection","host":{"name":"DESKTOP-VQKU9P8","os":"Windows_NT 10.0.19045","architecture":"x64","cp
+200 72ms /api/build/environment :: {"environment":"local","host":{"name":"DESKTOP-VQKU9P8","os":"Windows_NT 10.0.19045","kind":"Active server host"},"signals":"[14] {\"name\":\"OPENAI_API_KEY\",\"present\":false,\"scope\":\"s
+200 442ms /api/build/git :: {"git":{"available":true,"branch":"main","headSha":"e77e8f76982d7d688556ae5d93fd9be4fc8747ad","originMainSha":"4df88577deab5ab06529b60a9a1fb99643bfd15a","dirty":true,"ahead":76,"behind":4,"f
+400 281ms /api/build/github :: {"message":"Use owner/repository or an HTTPS github.com repository URL."}
+200 45ms /api/build/integrations :: {"measuredAt":"2026-12-23T00:11:44.520Z","tools":"[0]","toolsAvailable":false,"providerProbeAllowed":false,"bridgePairAllowed":false,"bridgePairBlocker":"Sign in and configure the server sig
+200 23724ms /api/build/project :: {"adapter":{"id":"knoux-fs-readonly","label":"Read-only local checkout","environment":"local","capabilities":{"project.read":"available","project.files":"available","project.write":"blocked"
+200 11029ms /api/build/providers :: {"providers":"[15] {\"id\":\"openai\",\"displayName\":\"OpenAI\",\"configured\":false,\"requiredEnv\":\"[1]\",\"capabilities\":\"{ΓÇª}\",\"models\":\"[0]\",\"status\":\"unconfigured\",\"reason
+403 94ms /api/build/verify :: {"enabled":false,"error":"verification-forbidden","message":"Verification requires a same-origin authenticated operator in KNOUX_BUILD_OPERATOR_IDS."}
+200 1852ms /api/build/agents :: {"contractVersion":"1.0.0","total":20,"registry":{"parsed":20,"total":20,"rejected":"[0]"},"roles":"[20] \"3d_art_direction\"","items":"[20] {\"id\":\"agent_3d_art_director\",\"slug\":\"3d_a
+200 1755ms /api/build/agents/director :: {"contractVersion":"1.0.0","agent":{"id":"agent_director","slug":"director","displayName":"KNOUX Director","version":"1.0.0","status":"active","summary":"Coordinates multi-agent workflows, m
+200 182ms /api/build/workflows :: {"contractVersion":"1.0.0","total":8,"registry":{"parsed":8,"total":8,"rejected":"[0]"},"items":"[8] {\"slug\":\"3d-creative-studio\",\"name\":\"3D CREATIVE STUDIO\",\"description\":\"End-to
+200 189ms /api/build/market/templates :: {"contractVersion":"1.0.0","total":18,"registry":{"parsed":18,"total":18,"rejected":"[0]"},"categories":"[7] {\"id\":\"cat_portfolios\",\"slug\":\"portfolios\",\"name\":\"Portfolios\",\"desc
+200 1253ms /api/build/market/templates/3d-artist-portfolio :: {"contractVersion":"1.0.0","template":{"id":"tpl_3d_artist_portfolio","slug":"3d-artist-portfolio","name":"KNOUX 3D Artist Portfolio","category":"Portfolios","version":"1.0.0","author":"KNOU
+200 44ms /api/build/ai/providers :: {"providers":"[15] {\"providerId\":\"openai\",\"displayName\":\"OpenAI\",\"transport\":\"OpenAI\",\"configured\":false,\"auth\":\"UNCONFIGURED\",\"discovery\":\"UNCONFIGURED\",\"generation\"
+200 664ms /api/build/ai/models :: {"providers":"[15] {\"providerId\":\"openai\",\"models\":\"[0]\",\"source\":\"STATIC\",\"discoveredAt\":\"2026-12-23T00:12:24.710Z\",\"fromCache\":false,\"error\":null}"}
+200 291ms /api/build/ai/usage :: {"records":"[0]","summary":{"totalRequests":0,"totalInputTokens":0,"totalOutputTokens":0,"totalEstimatedCost":null,"byProvider":{},"byModel":{},"costBasis":"UNKNOWN"}}
+200 124ms /api/build/free-ai-universe :: {"generatedAt":"2026-12-23T00:12:25.759Z","source":"CURATED_CATALOG","providers":"[16] {\"id\":\"openai\",\"name\":\"OpenAI\",\"providerType\":\"DIRECT_INFERENCE\",\"hosting\":\"CLOUD\",\"ta
+200 73ms /api/build/free-ai-universe/trials :: {"activations":"[0]","authenticated":false}
+200 81ms /api/build/free-ai-universe/notifications :: {"notifications":"[0]","authenticated":false}
+200 1173ms /api/build/free-ai-universe/providers/openai :: {"provider":{"id":"openai","name":"OpenAI","providerType":"DIRECT_INFERENCE","hosting":"CLOUD","tagline":"Frontier models via the OpenAI platform API.","websiteUrl":"https://openai.com","doc
+401 339ms /api/build/proof-lab/state :: {"error":"Authentication required."}
+401 158ms /api/build/provider-os :: {"definitions":"[15] {\"id\":\"openai\",\"name\":\"OpenAI\",\"class\":\"INTELLIGENCE\",\"transport\":\"OpenAI\",\"gateway\":false,\"detectionOnly\":false,\"authModes\":\"[3]\",\"environmentN
+401 201ms /api/build/bridge/status :: {"error":"unauthorized","message":"Sign in to read bridge status."}
+401 155ms /api/build/bridge/tools :: {"message":"Sign in and pair your bridge before detecting local tools."}
+401 184ms /api/build/bridge/control/status :: {"error":"unauthorized"}
+401 185ms /api/build/generated-projects :: {"enabled":false,"message":"Sign in to use generated project execution."}
+400 68ms /api/build/file :: {"error":"invalid-path","message":"Provide a repository-relative path. Absolute paths and traversal are refused."}
+405 210ms /api/build/exec :: 
+404 943ms /api/build/ai/selection :: <!DOCTYPE html><html lang="ar" dir="rtl" class="ibm_plex_sans_arabic_bde61470-module__oocGFW__variable" data-ambient="calm"><head><meta charSet="utf-8
+404 98ms /api/build/ai/routing-mode :: <!DOCTYPE html><html lang="ar" dir="rtl" class="ibm_plex_sans_arabic_bde61470-module__oocGFW__variable" data-ambient="calm"><head><meta charSet="utf-8
+405 179ms /api/build/ai/router :: 
+405 199ms /api/build/ai/senshial :: 
+405 150ms /api/build/ai/arena :: 
+200 39ms POST /api/build/ai/router :: {"taskClass":"general","mode":"auto","selected":{"providerId":"nvidia","modelId":"nvidia/nemotron-3-ultra-550b-a55b","displayName":"nemotron-3-ultra-550b-a55b"},"candidates":"[18] {\"provide
+400 179ms POST /api/build/ai/prepare :: {"message":"A prompt of 1ΓÇô16000 characters and valid routing mode are required."}
+400 31ms POST /api/build/ai/senshial :: {"message":"Prompt is required."}
+400 31ms POST /api/build/ai/arena :: {"message":"Arena requires 2-4 model selections."}
+400 227ms POST /api/build/ai/generate :: {"message":"providerId, modelId, and messages are required."}
+400 188ms POST /api/build/ai/stream :: providerId, modelId, and messages are required.
+400 182ms POST /api/build/ai/providers/probe :: {"message":"Expected provider id."}
+403 186ms POST /api/build/providers/probe :: {"message":"Connection tests require a same-origin authenticated operator in KNOUX_BUILD_OPERATOR_IDS."}
+400 16ms POST /api/build/exec :: {"error":"task-not-allowlisted","message":"The task must be one of lint, typecheck, test, build."}
+403 16ms POST /api/build/generated-projects :: {"error":"cross-origin-denied","message":"This write must be same-origin."}
+405 14ms POST /api/build/file :: 
+403 135ms POST /api/build/provider-os/credentials/validate :: {"message":"Same-origin credential validation required."}
+403 14ms POST /api/build/verify :: {"enabled":false,"error":"verification-forbidden","message":"Verification requires a same-origin authenticated operator in KNOUX_BUILD_OPERATOR_IDS."}
+403 138ms POST /api/build/bridge/pair :: {"message":"Same-origin operator action required."}
+401 146ms POST /api/build/bridge/ticket :: {"error":"unauthorized","message":"Sign in to open a terminal session."}
+401 137ms POST /api/build/bridge/control/enroll :: {"error":"unauthorized"}
+400 16ms POST /api/build/free-ai-universe/trials :: {"message":"A JSON body with a single offerId is required."}
+401 31ms POST /api/build/free-ai-universe/notifications :: {"message":"Sign in to update notifications."}
+DONE 53

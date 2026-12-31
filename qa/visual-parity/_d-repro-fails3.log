@@ -1,0 +1,176 @@
+
+===== a11y-mobile =====
+
+Running 1 test using 1 worker
+
+(node:5068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] [mobile] › e2e\accessibility.spec.ts:107:3 › keyboard › the header and the main content are reachable, and focus is visible
+  1) [mobile] › e2e\accessibility.spec.ts:107:3 › keyboard › the header and the main content are reachable, and focus is visible 
+
+    Test timeout of 60000ms exceeded.
+
+    Tearing down "context" exceeded the test timeout of 60000ms.
+
+    Error: keyboard.press: Test ended.
+    Browser logs:
+
+    <launching> C:\Users\day night\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=D:\Temp\playwright_chromiumdev_profile-kHHcm2 --remote-debugging-pipe --no-startup-window
+    <launched> pid=3888
+    [pid=3888][err] [1229/050214.436:INFO:CONSOLE:1] "THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.", source: http://127.0.0.1:3311/_next/static/chunks/1ti0a1ey-q2q3.js (1)
+    [pid=3888][err] [1229/050217.515:INFO:CONSOLE:1] "THREE.WARNING: Multiple instances of Three.js being imported.", source: http://127.0.0.1:3311/vendor/knoux-identity/chunks/chunk-DXEJMPBE.js (1)
+    [pid=3888][err] [1229/050217.625:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x5da404be4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+    [pid=3888][err] [1229/050217.868:INFO:CONSOLE:0] "[.WebGL-0x5da404be4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://127.0.0.1:3311/ (0)
+    [pid=3888][err] [1229/050225.511:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x5da4016ed400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+    [pid=3888][err] [1229/050228.166:INFO:CONSOLE:0] "[.WebGL-0x5da4016ed400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://127.0.0.1:3311/ (0)
+    [pid=3888][err] [1229/050228.209:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x5da4016ed400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+    [pid=3888][err] [1229/050228.436:INFO:CONSOLE:0] "[.WebGL-0x5da4016ed400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels", source: http://127.0.0.1:3311/ (0)
+    [pid=3888][err] [1229/050228.505:ERROR:gpu\command_buffer\service\gl_utils.cc:431] [.WebGL-0x5da4016ed400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+    [pid=3888][err] [1229/050228.667:INFO:CONSOLE:0] "[.WebGL-0x5da4016ed400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)", source: http://127.0.0.1:3311/ (0)
+    [pid=3888] <gracefully close start>
+
+      176 |           if (!active.visible) withoutIndicator.push(active.marker);
+      177 |         }
+    > 178 |         await page.keyboard.press('Tab');
+          |                             ^
+      179 |       }
+      180 |
+      181 |       expect(reached.length, `${route} must expose focusable controls`).toBeGreaterThan(2);
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\accessibility.spec.ts:178:29
+
+    Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+
+    Error Context: e2e\.artifacts-5068\accessibility-keyboard-the-f1f78-chable-and-focus-is-visible-mobile\error-context.md
+
+
+  1 failed
+    [mobile] › e2e\accessibility.spec.ts:107:3 › keyboard › the header and the main content are reachable, and focus is visible 
+exit(a11y-mobile): 1
+===== genvis-1440 =====
+
+Running 1 test using 1 worker
+
+(node:1032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] [desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900
+[desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900
+[overlap] Node 0 overlaps 1: { x: 1297.140625, y: 461.140625, w: 90.25, h: 131.375 } { x: 1297.140625, y: 586.546875, w: 90.25, h: 132.5625 }
+
+[overlap] Node 1 overlaps 3: { x: 1297.140625, y: 586.546875, w: 90.25, h: 132.5625 } { x: 1297.140625, y: 713.140625, w: 90.25, h: 131.375 }
+
+[overlap] Node 2 overlaps 11: { x: 1198.671875, y: 461.140625, w: 90.25, h: 131.375 } { x: 1198.671875, y: 577.546875, w: 90.25, h: 150.5625 }
+
+[overlap] Node 3 overlaps 8: { x: 1297.140625, y: 713.140625, w: 90.25, h: 131.375 } { x: 1297.140625, y: 839.140625, w: 90.25, h: 131.375 }
+
+[overlap] Node 6 overlaps 7: { x: 1100.203125, y: 461.140625, w: 90.25, h: 131.375 } { x: 1100.203125, y: 587.140625, w: 90.25, h: 131.375 }
+
+[overlap] Node 8 overlaps 9: { x: 1297.140625, y: 839.140625, w: 90.25, h: 131.375 } { x: 1297.140625, y: 965.125, w: 90.25, h: 131.375 }
+
+[overlap] Node 9 overlaps 10: { x: 1297.140625, y: 965.125, w: 90.25, h: 131.375 } { x: 1297.140625, y: 1091.140625, w: 90.25, h: 131.375 }
+
+[overlap] Node 10 overlaps 12: { x: 1297.140625, y: 1091.140625, w: 90.25, h: 131.375 } { x: 1297.140625, y: 1217.140625, w: 90.25, h: 131.375 }
+
+[overlap] Node 12 overlaps 13: { x: 1297.140625, y: 1217.140625, w: 90.25, h: 131.375 } { x: 1297.140625, y: 1333.546875, w: 90.25, h: 150.5625 }
+
+[overlap] Node 13 overlaps 14: { x: 1297.140625, y: 1333.546875, w: 90.25, h: 150.5625 } { x: 1297.140625, y: 1469.125, w: 90.25, h: 131.375 }
+[overlap] Node 14 overlaps 15: { x: 1297.140625, y: 1469.125, w: 90.25, h: 131.375 } { x: 1297.140625, y: 1585.546875, w: 90.25, h: 150.5625 }
+
+
+  1) [desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900 ─────
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /KNOuX Assistant/ })
+        - locator resolved to <button type="button" aria-expanded="false" class="DXsGuq_assistantLaunch">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <rect x="242" y="486" rx="13" width="48" height="32" stroke-width="2.5" fill="var(--knoux-4)" stroke="url(#kx-gold-Rqqiujb)"></rect> from <div data-shy="true" class="djhP_a_dock" data-pose="waiting" data-kx-mascot="true">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div role="status" class="r3-plan-banner" data-region="plan-ready">…</div> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        22 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div role="status" class="r3-plan-banner" data-region="plan-ready">…</div> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <rect x="242" y="486" rx="13" width="48" height="32" stroke-width="2.5" fill="var(--knoux-4)" stroke="url(#kx-gold-Rqqiujb)"></rect> from <div data-shy="true" class="djhP_a_dock" data-pose="waiting" data-kx-mascot="true">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div role="status" class="r3-plan-banner" data-region="plan-ready">…</div> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div role="status" class="r3-plan-banner" data-region="plan-ready">…</div> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div role="status" class="r3-plan-banner" data-region="plan-ready">…</div> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <rect x="242" y="486" rx="13" width="48" height="32" stroke-width="2.5" fill="var(--knoux-4)" stroke="url(#kx-gold-Rqqiujb)"></rect> from <div data-shy="true" class="djhP_a_dock" data-pose="waiting" data-kx-mascot="true">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      23 |     await assistantTab.click();
+      24 |   }
+    > 25 |   await launcher.click();
+         |                  ^
+      26 |   const assistant = page.getByRole('dialog', { name: 'KNOuX Assistant' });
+      27 |   await expect(assistant).toBeVisible();
+      28 |   return assistant;
+        at openAssistant (K:\Knoux Projects\KNOuX Store\Base\e2e\build-generator-visual.spec.ts:25:18)
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\build-generator-visual.spec.ts:198:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-1032\build-generator-visual-generator-visual-contract-1440x900-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-1032\build-generator-visual-generator-visual-contract-1440x900-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-1032\build-generator-visual-generator-visual-contract-1440x900-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-1032\build-generator-visual-generator-visual-contract-1440x900-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900 ──────
+exit(genvis-1440): 1

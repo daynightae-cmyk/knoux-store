@@ -1,0 +1,9 @@
+Unused files (2)
+src/components/build/free-ai-universe/UniverseWorldMap.tsx
+src/components/cosmic/CosmosBackdrop.tsx                  
+Unused exports (5)
+freeOffersOf          function  src/components/build/free-ai-universe/derive.ts:34:17
+LumenConduit          function  src/components/build/r3/LumenFlow.tsx:112:17         
+KNOUX_BRAND_SELECTOR            src/components/identity/knoux-intro.ts:34:14         
+skillBySlug           function  src/lib/market-agents/catalog.ts:108:17              
+hasRoleLabel          function  src/lib/market-agents/roles.ts:47:17                 

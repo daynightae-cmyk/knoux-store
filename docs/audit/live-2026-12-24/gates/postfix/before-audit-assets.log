@@ -1,0 +1,6 @@
+
+> knoux-digital-headquarters@0.1.0 audit:assets
+> node scripts/public-assets.mjs
+
+public assets: 100 files, 6.57 MB, limit 500 KB per file
+OVER BUDGET: public/vendor/knoux-identity/knoux-identity.iife.js is 752.8 KB

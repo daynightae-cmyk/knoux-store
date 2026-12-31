@@ -1,0 +1,249 @@
+
+> knoux-digital-headquarters@0.1.0 build
+> node scripts/build.mjs
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.mjs took 110ms
+- Experiments (use with caution):
+  ⨯ serverSourceMaps
+  ⨯ turbopackSourceMaps
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 15.6s
+  Running TypeScript ...
+  Finished TypeScript in 12.1s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/143) ...
+  Generating static pages using 3 workers (35/143) 
+  Generating static pages using 3 workers (71/143) 
+  Generating static pages using 3 workers (107/143) 
+✓ Generating static pages using 3 workers (143/143) in 8.3s
+  Finalizing page optimization ...
+
+Route (app)                                             Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ƒ /account
+├ ƒ /api/build/agents
+├ ƒ /api/build/agents/[slug]
+├ ƒ /api/build/ai/arena
+├ ƒ /api/build/ai/generate
+├ ƒ /api/build/ai/models
+├ ƒ /api/build/ai/models/refresh
+├ ƒ /api/build/ai/prepare
+├ ƒ /api/build/ai/providers
+├ ƒ /api/build/ai/providers/probe
+├ ƒ /api/build/ai/router
+├ ƒ /api/build/ai/senshial
+├ ƒ /api/build/ai/stream
+├ ƒ /api/build/ai/usage
+├ ƒ /api/build/bridge/control/enroll
+├ ƒ /api/build/bridge/control/heartbeat
+├ ƒ /api/build/bridge/control/jobs
+├ ƒ /api/build/bridge/control/jobs/[id]
+├ ƒ /api/build/bridge/control/poll
+├ ƒ /api/build/bridge/control/register
+├ ƒ /api/build/bridge/control/result
+├ ƒ /api/build/bridge/control/status
+├ ƒ /api/build/bridge/pair
+├ ƒ /api/build/bridge/status
+├ ƒ /api/build/bridge/ticket
+├ ƒ /api/build/bridge/tools
+├ ƒ /api/build/context
+├ ƒ /api/build/environment
+├ ƒ /api/build/exec
+├ ƒ /api/build/file
+├ ƒ /api/build/free-ai-universe
+├ ƒ /api/build/free-ai-universe/notifications
+├ ƒ /api/build/free-ai-universe/providers/[providerId]
+├ ƒ /api/build/free-ai-universe/refresh
+├ ƒ /api/build/free-ai-universe/trials
+├ ƒ /api/build/generated-projects
+├ ƒ /api/build/generated-projects/[operationId]
+├ ƒ /api/build/generated-projects/[operationId]/bundle
+├ ƒ /api/build/generated-projects/[operationId]/deploy
+├ ƒ /api/build/git
+├ ƒ /api/build/github
+├ ƒ /api/build/integrations
+├ ƒ /api/build/market/templates
+├ ƒ /api/build/market/templates/[slug]
+├ ƒ /api/build/project
+├ ƒ /api/build/project/import
+├ ƒ /api/build/proof-lab/state
+├ ƒ /api/build/provider-os
+├ ƒ /api/build/provider-os/credentials/validate
+├ ƒ /api/build/providers
+├ ƒ /api/build/providers/probe
+├ ƒ /api/build/verify
+├ ƒ /api/build/workflows
+├ ƒ /api/commerce/orders
+├ ƒ /api/commerce/orders/[id]
+├ ƒ /api/commerce/products
+├ ƒ /api/commerce/products/[id]
+├ ƒ /api/contact
+├ ƒ /api/domain/registration
+├ ƒ /api/domain/search
+├ ƒ /api/domain/status
+├ ƒ /api/growth/campaigns
+├ ƒ /api/growth/campaigns/review
+├ ƒ /api/growth/capabilities
+├ ƒ /api/growth/clients
+├ ƒ /api/growth/connections/[platform]
+├ ƒ /api/growth/creatives
+├ ƒ /api/growth/intelligence/probe
+├ ƒ /api/growth/media
+├ ƒ /api/growth/oauth/[provider]/callback
+├ ƒ /api/growth/oauth/[provider]/start
+├ ƒ /api/health
+├ ƒ /api/intelligence
+├ ƒ /api/sentinel/catalog
+├ ƒ /api/sentinel/reply
+├ ƒ /api/sentinel/session
+├ ƒ /api/signal/activity
+├ ƒ /api/signal/claim
+├ ƒ /api/signal/contribute
+├ ƒ /api/signal/lookup
+├ ƒ /api/signal/profile-preferences
+├ ƒ /api/signal/report
+├ ƒ /api/signal/sources
+├ ƒ /api/signal/view
+├ ƒ /api/signal/viewer-preference
+├ ƒ /api/store/catalog
+├ ƒ /api/store/checkout
+├ ƒ /api/store/checkout/reconcile
+├ ƒ /api/store/orders/[reference]
+├ ƒ /api/store/quote
+├ ƒ /api/store/webhooks/stripe
+├ ƒ /api/version
+├ ƒ /api/wordpress/catalog
+├ ƒ /api/wordpress/drafts
+├ ƒ /api/wordpress/operations
+├ ƒ /api/wp-image
+├ ƒ /auth/callback
+├ ƒ /build
+├ ƒ /build/agents
+├ ƒ /build/agents/[slug]
+├ ƒ /build/agents/studio
+├ ƒ /build/agents/workflows
+├ ƒ /build/ai
+├ ƒ /build/ai/arena
+├ ƒ /build/ai/control
+├ ƒ /build/ai/models
+├ ƒ /build/ai/providers
+├ ƒ /build/ai/router
+├ ƒ /build/ai/senshial
+├ ƒ /build/ai/usage
+├ ƒ /build/apps
+├ ƒ /build/deployments
+├ ƒ /build/docs
+├ ƒ /build/engineering
+├ ƒ /build/free-ai-universe
+├ ƒ /build/hub
+├ ƒ /build/market
+├ ƒ /build/market/catalog
+├ ƒ /build/market/library
+├ ƒ /build/market/remix
+├ ƒ /build/market/skills
+├ ƒ /build/market/studio
+├ ƒ /build/market/templates/[slug]
+├ ƒ /build/pipeline
+├ ƒ /build/platform
+├ ƒ /build/powershell
+├ ƒ /build/proof-lab
+├ ƒ /build/proof-lab/new
+├ ƒ /build/proof-lab/runs
+├ ƒ /build/proof-lab/runs/[id]
+├ ƒ /build/providers
+├ ƒ /build/services
+├ ƒ /build/settings
+├ ƒ /build/terminal
+├ ƒ /command
+├ ƒ /command/analytics
+├ ƒ /command/automations
+├ ƒ /command/campaigns
+├ ƒ /command/clients
+├ ƒ /command/communities
+├ ƒ /command/connections
+├ ƒ /command/creative
+├ ƒ /command/google
+├ ƒ /command/intelligence
+├ ƒ /command/leads
+├ ƒ /command/reports
+├ ƒ /command/settings
+├ ƒ /command/social
+├ ○ /contact
+├ ○ /creative
+├   /creative/[slug]
+│ ├ ● /creative/brand-identity
+│ ├ ● /creative/ui-ux
+│ ├ ● /creative/art-direction
+│ └ ● [+5 more paths]
+├ ○ /docs/kx-private-vpn
+├ ○ /engineering
+├ ○ /forgot-password
+├ ○ /growth
+├   /growth/[slug]
+│ ├ ● /growth/google-ads
+│ ├ ● /growth/meta-ads
+│ ├ ● /growth/social
+│ └ ● [+2 more paths]
+├ ○ /icon.svg
+├ ○ /labs
+├ ○ /legal/kx-private-vpn/privacy
+├ ƒ /login
+├ ○ /products
+├   /products/[slug]
+│ ├ ● /products/knoux-one
+│ ├ ● /products/kforge
+│ ├ ● /products/knoux-repair
+│ └ ● [+4 more paths]
+├ ƒ /proof-lab
+├ ƒ /register
+├ ○ /robots.txt
+├ ○ /signal
+├ ○ /signal/business
+├ ○ /signal/claim
+├ ○ /signal/lookup
+├ ○ /signal/my-number
+├ ○ /signal/my-number/activity
+├ ○ /signal/my-number/labels
+├ ○ /signal/my-number/privacy
+├ ○ /signal/my-number/reputation
+├ ○ /signal/settings
+├ ○ /signal/watchlist
+├ ○ /sitemap.xml
+├ ○ /software/kx-private-vpn
+├ ○ /software/kx-private-vpn/releases
+├ ○ /solutions
+├   /solutions/[slug]
+│ ├ ● /solutions/start-a-business
+│ ├ ● /solutions/launch-a-new-product
+│ ├ ● /solutions/build-an-online-store
+│ └ ● [+5 more paths]
+├ ○ /store
+├ ○ /store/admin
+├ ƒ /store/order/[reference]
+├ ○ /support/kx-private-vpn
+├ ƒ /update-password
+├ ƒ /web
+├   /web/[slug]
+│ ├ ● /web/corporate-site
+│ ├ ● /web/ecommerce
+│ ├ ● /web/web-application
+│ └ ● [+3 more paths]
+├ ○ /wordpress                                                 15m      1y
+├ ƒ /wordpress/blocks
+├ ƒ /wordpress/patterns
+├ ƒ /wordpress/plugins
+├ ○ /wordpress/solutions
+├ ○ /wordpress/starter-sites
+├ ƒ /wordpress/themes
+└ ○ /work
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

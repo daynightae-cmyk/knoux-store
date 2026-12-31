@@ -1,0 +1,123 @@
+[desktop] /about 200 11842ms tiny=60 axe=0 errs=0
+[desktop] /account 200 7813ms tiny=29 axe=0 errs=0
+[desktop] /build 200 21225ms tiny=4 axe=0 errs=6
+[desktop] /build/agents 200 16402ms tiny=4 axe=1 errs=4
+[desktop] /build/agents/studio 200 16289ms tiny=4 axe=0 errs=4
+[desktop] /build/agents/workflows 200 16145ms tiny=4 axe=0 errs=4
+[desktop] /build/ai 200 16198ms tiny=4 axe=0 errs=4
+[desktop] /build/ai/arena 200 16322ms tiny=4 axe=0 errs=6
+[desktop] /build/ai/control 200 16156ms tiny=4 axe=0 errs=6
+[desktop] /build/ai/models 200 15910ms tiny=4 axe=0 errs=5
+[desktop] /build/ai/providers 200 16098ms tiny=4 axe=0 errs=4
+[desktop] /build/ai/router 200 15951ms tiny=4 axe=0 errs=5
+[desktop] /build/ai/senshial 200 15868ms tiny=4 axe=0 errs=4
+[desktop] /build/ai/usage 200 15832ms tiny=4 axe=0 errs=8
+[desktop] /build/apps 200 4907ms tiny=4 axe=0 errs=4
+[desktop] /build/deployments 200 15864ms tiny=4 axe=0 errs=4
+[desktop] /build/docs 200 16144ms tiny=4 axe=0 errs=5
+[desktop] /build/engineering 200 15893ms tiny=31 axe=2 errs=7
+[desktop] /build/free-ai-universe 200 15980ms tiny=4 axe=2 errs=5
+[desktop] /build/hub 200 15981ms tiny=4 axe=0 errs=5
+[desktop] /build/market 200 15905ms tiny=5 axe=1 errs=4
+[desktop] /build/market/catalog 200 15859ms tiny=4 axe=1 errs=4
+[desktop] /build/market/library 200 15864ms tiny=5 axe=0 errs=4
+[desktop] /build/market/remix 200 15874ms tiny=4 axe=3 errs=4
+[desktop] /build/market/skills 200 15877ms tiny=48 axe=1 errs=4
+[desktop] /build/market/studio 200 15855ms tiny=4 axe=2 errs=4
+[desktop] /build/pipeline 200 15880ms tiny=4 axe=0 errs=4
+[desktop] /build/platform 200 15877ms tiny=5 axe=0 errs=4
+[desktop] /build/powershell 200 15883ms tiny=4 axe=0 errs=4
+[desktop] /build/proof-lab 200 2648ms tiny=36 axe=1 errs=0
+[desktop] /build/proof-lab/new 200 4174ms tiny=12 axe=1 errs=0
+[desktop] /build/proof-lab/runs 200 2104ms tiny=12 axe=1 errs=0
+[desktop] /build/providers 200 15822ms tiny=4 axe=0 errs=4
+[desktop] /build/services 200 15887ms tiny=4 axe=0 errs=4
+[desktop] /build/settings 200 15895ms tiny=4 axe=0 errs=4
+[desktop] /build/terminal 200 15833ms tiny=4 axe=0 errs=4
+[desktop] /command 200 4335ms tiny=12 axe=0 errs=0
+[desktop] /command/analytics 200 4018ms tiny=4 axe=0 errs=0
+[desktop] /command/automations 200 4828ms tiny=7 axe=0 errs=0
+[desktop] /command/campaigns 200 4418ms tiny=119 axe=1 errs=0
+[desktop] /command/clients 200 5392ms tiny=2 axe=0 errs=0
+[desktop] /command/communities 200 4483ms tiny=7 axe=0 errs=0
+[desktop] /command/connections 200 4863ms tiny=14 axe=0 errs=0
+[desktop] /command/creative 200 5256ms tiny=2 axe=0 errs=0
+[desktop] /command/google 200 4478ms tiny=2 axe=0 errs=0
+[desktop] /command/intelligence 200 5986ms tiny=2 axe=0 errs=0
+[desktop] /command/leads 200 4068ms tiny=4 axe=0 errs=0
+[desktop] /command/reports 200 6731ms tiny=2 axe=0 errs=0
+[desktop] /command/settings 200 3711ms tiny=2 axe=0 errs=0
+[desktop] /command/social 200 3723ms tiny=55 axe=0 errs=0
+[desktop] /contact 200 9971ms tiny=51 axe=0 errs=0
+[desktop] /creative 200 5077ms tiny=29 axe=0 errs=0
+[desktop] /docs/kx-private-vpn 200 7177ms tiny=29 axe=0 errs=0
+[desktop] /engineering 200 4728ms tiny=64 axe=0 errs=0
+[desktop] /forgot-password 200 4520ms tiny=24 axe=0 errs=0
+[desktop] /growth 200 3333ms tiny=56 axe=0 errs=0
+[desktop] /labs 200 6058ms tiny=44 axe=0 errs=0
+[desktop] /legal/kx-private-vpn/privacy 200 4239ms tiny=29 axe=0 errs=0
+[desktop] /login 200 4230ms tiny=29 axe=0 errs=0
+[desktop] /products 200 6618ms tiny=288 axe=1 errs=0
+[desktop] /proof-lab 200 4359ms tiny=36 axe=1 errs=0
+[desktop] /register 200 4467ms tiny=29 axe=0 errs=0
+[desktop] /signal 200 9601ms tiny=17 axe=0 errs=0
+[desktop] /signal/business 200 7662ms tiny=23 axe=0 errs=0
+[desktop] /signal/claim 200 6399ms tiny=26 axe=0 errs=0
+[desktop] /signal/lookup 200 4244ms tiny=17 axe=0 errs=0
+[desktop] /signal/my-number 200 5985ms tiny=30 axe=0 errs=0
+[desktop] /signal/my-number/activity 200 3897ms tiny=23 axe=0 errs=0
+[desktop] /signal/my-number/labels 200 4368ms tiny=23 axe=0 errs=0
+[desktop] /signal/my-number/privacy 200 4026ms tiny=23 axe=0 errs=0
+[desktop] /signal/my-number/reputation 200 10195ms tiny=27 axe=0 errs=0
+[desktop] /signal/settings 200 4572ms tiny=23 axe=0 errs=0
+[desktop] /signal/watchlist 200 4959ms tiny=22 axe=0 errs=0
+[desktop] /software/kx-private-vpn 200 4102ms tiny=41 axe=0 errs=0
+[desktop] /software/kx-private-vpn/releases 200 5043ms tiny=29 axe=0 errs=0
+[desktop] /solutions 200 6268ms tiny=80 axe=1 errs=0
+[desktop] /store 200 5601ms tiny=20 axe=0 errs=0
+[desktop] /store/admin 200 16414ms tiny=17 axe=1 errs=2
+[desktop] /support/kx-private-vpn 200 4068ms tiny=29 axe=0 errs=0
+[desktop] /update-password 200 6243ms tiny=29 axe=0 errs=0
+[desktop] /web 200 4329ms tiny=85 axe=1 errs=0
+[desktop] /wordpress 200 1623ms tiny=25 axe=0 errs=0
+[desktop] /wordpress/blocks 200 7675ms tiny=31 axe=0 errs=0
+[desktop] /wordpress/patterns 200 5617ms tiny=111 axe=0 errs=0
+[desktop] /wordpress/plugins 200 6341ms tiny=222 axe=0 errs=0
+[desktop] /wordpress/solutions 200 3974ms tiny=37 axe=0 errs=0
+[desktop] /wordpress/starter-sites 200 3578ms tiny=29 axe=0 errs=0
+[desktop] /wordpress/themes 200 8045ms tiny=79 axe=0 errs=0
+[desktop] /work 200 3876ms tiny=126 axe=0 errs=0
+[mobile] / 200 6141ms tap<48=44 overflow=0
+[mobile] /about 200 5683ms tap<48=48 overflow=0
+[mobile] /contact 200 3969ms tap<48=45 overflow=0
+[mobile] /build 200 16192ms tap<48=26 overflow=0
+[mobile] /build/hub 200 16879ms tap<48=12 overflow=0
+[mobile] /build/free-ai-universe 200 15878ms tap<48=60 overflow=0
+[mobile] /build/market 200 16336ms tap<48=29 overflow=0
+[mobile] /build/engineering 200 16247ms tap<48=22 overflow=0
+[mobile] /build/ai 200 16317ms tap<48=18 overflow=0
+[mobile] /build/ai/models 200 16079ms tap<48=19 overflow=0
+[mobile] /build/ai/router 200 15956ms tap<48=36 overflow=0
+[mobile] /build/providers 200 16094ms tap<48=18 overflow=0
+[mobile] /build/settings 200 16325ms tap<48=15 overflow=0
+[mobile] /build/terminal 200 15999ms tap<48=6 overflow=0
+[mobile] /build/proof-lab 200 3930ms tap<48=12 overflow=0
+[mobile] /store 200 7903ms tap<48=41 overflow=16
+[mobile] /products 200 6883ms tap<48=92 overflow=0
+[mobile] /signal 200 6359ms tap<48=43 overflow=0
+[mobile] /login 200 7913ms tap<48=42 overflow=0
+[mobile] /register 200 7059ms tap<48=42 overflow=0
+[mobile] /account 200 7200ms tap<48=42 overflow=0
+[mobile] /docs/kx-private-vpn 200 5080ms tap<48=46 overflow=0
+[mobile] /wordpress 200 3789ms tap<48=7 overflow=0
+[mobile] /growth 200 16782ms tap<48=61 overflow=0
+[mobile] /solutions 200 5372ms tap<48=51 overflow=0
+[mobile] /web 200 6212ms tap<48=62 overflow=0
+[mobile] /creative 200 5953ms tap<48=85 overflow=0
+[mobile] /command 200 4969ms tap<48=2 overflow=0
+[mobile] /labs 200 6757ms tap<48=41 overflow=0
+[mobile] /engineering 200 4649ms tap<48=76 overflow=0
+[mobile] /software/kx-private-vpn 200 4727ms tap<48=47 overflow=0
+[mobile] /proof-lab 200 5712ms tap<48=12 overflow=0
+[mobile] /forgot-password 200 5594ms tap<48=40 overflow=0
+CRAWL DONE 89 desktop, 33 mobile, 4 splash runs

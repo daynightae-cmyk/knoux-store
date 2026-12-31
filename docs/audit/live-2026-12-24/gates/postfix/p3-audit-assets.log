@@ -1,0 +1,5 @@
+
+> knoux-digital-headquarters@0.1.0 audit:assets
+> node scripts/public-assets.mjs
+
+public assets: 103 files, 6.73 MB, limit 500 KB per file

@@ -1,0 +1,33 @@
+
+Running 2 tests using 1 worker
+
+
+(node:10076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/2] [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+
+(node:1468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2/2] [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact
+  1) [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact 
+
+    Test timeout of 60000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-1468\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop-repeat1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-1468\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop-repeat1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-1468\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop-repeat1\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-1468\signature-transition-Arabi-bfec4--and-the-composition-intact-desktop-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [desktop] › e2e\signature-transition.spec.ts:218:1 › Arabic RTL keeps the wordmark horizontal and the composition intact 
+  1 passed (1.5m)

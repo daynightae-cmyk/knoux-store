@@ -1,0 +1,17 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/2yfx-cva1gzfy.js"
+5:"/_next/static/chunks/1ro-gjcb432av.js"
+6:"/_next/static/chunks/1vposrg8-3vn_.js"
+7:"/_next/static/chunks/2u5nso9u-yprz.js"
+8:"/_next/static/chunks/17s7onreil8-4.js"
+9:"ViewportBoundary"
+a:I[97367,["$4","$5","$6","$7","$8"],"$9"]
+c:"MetadataBoundary"
+d:I[97367,["$4","$5","$6","$7","$8"],"$c"]
+e:"$Sreact.suspense"
+2:[["children",{"s":"__PAGE__"}]]
+1:[["children",{"s":"account","c":"$Q2"}]]
+0:{"q":"","i":false,"S":false,"r":"$undefined","b":"ipj6uOuFtR9YaTJJlUcg7","t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$La","ZT-jt8x0LtyalVPDX_IT8v",{"children":"$Lb"}],["$","$Ld","ZT-jt8x0LtyalVPDX_IT8m",{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":"$Lf"}]}],null]}]]}],"p":false,"v":null}}}
+b:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#08090a"}]]
+10:I[27201,["$4","$5","$6","$7","$8"],"IconMark"]
+f:[["$","title","0",{"children":"Account â€” KNOuX"}],["$","meta","1",{"name":"description","content":"Your KNOuX account."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://knoux.store/account"}],["$","link","4",{"rel":"icon","href":"/icon.svg?icon.1etwrqpy523qy.svg","sizes":"any","type":"image/svg+xml"}],["$","$L10","5",{}]]

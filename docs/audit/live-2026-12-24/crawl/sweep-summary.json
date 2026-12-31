@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-23",
+  "base": "http://127.0.0.1:3011 (built SPA served by backend, cleaned audit DB copy)",
+  "byViewport": [
+    {
+      "w": 1586,
+      "views": 15,
+      "found": 15,
+      "navOk": 15,
+      "overflow": 0,
+      "consoleErrors": 0
+    },
+    {
+      "w": 1280,
+      "views": 15,
+      "found": 15,
+      "navOk": 15,
+      "overflow": 0,
+      "consoleErrors": 0
+    },
+    {
+      "w": 900,
+      "views": 15,
+      "found": 15,
+      "navOk": 15,
+      "overflow": 0,
+      "consoleErrors": 0
+    },
+    {
+      "w": 390,
+      "views": 15,
+      "found": 15,
+      "navOk": 15,
+      "overflow": 0,
+      "consoleErrors": 0
+    }
+  ],
+  "total": {
+    "views": 60,
+    "found": 60,
+    "navOk": 60,
+    "overflow": 0,
+    "consoleErrors": 0
+  }
+}

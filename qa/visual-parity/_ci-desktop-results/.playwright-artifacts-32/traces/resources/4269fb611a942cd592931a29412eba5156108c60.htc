@@ -1,0 +1,20 @@
+6:"$Sreact.fragment"
+7:"/_next/static/chunks/2yfx-cva1gzfy.js"
+8:"/_next/static/chunks/1ro-gjcb432av.js"
+9:"/_next/static/chunks/1vposrg8-3vn_.js"
+a:"/_next/static/chunks/2u5nso9u-yprz.js"
+b:"/_next/static/chunks/17s7onreil8-4.js"
+c:"ViewportBoundary"
+d:I[97367,["$7","$8","$9","$a","$b"],"$c"]
+f:"MetadataBoundary"
+10:I[97367,["$7","$8","$9","$a","$b"],"$f"]
+11:"$Sreact.suspense"
+5:[["children",{"s":"__PAGE__"}]]
+4:[["children",{"s":{"n":"slug","t":"d","k":"analytics-dashboard","s":[]},"c":"$Q5"}]]
+3:[["children",{"s":"templates","c":"$Q4"}]]
+2:[["children",{"s":"market","c":"$Q3"}]]
+1:[["children",{"s":"build","c":"$Q2"}]]
+0:{"q":"","i":false,"S":false,"r":"$undefined","b":"ipj6uOuFtR9YaTJJlUcg7","t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$6","h",{"children":[null,["$","$Ld","3ZGVIy0yM1OOhJXYoIkPHv",{"children":"$Le"}],["$","$L10","3ZGVIy0yM1OOhJXYoIkPHm",{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}]]}],"p":false,"v":null}}}
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#08090a"}]]
+13:I[27201,["$7","$8","$9","$a","$b"],"IconMark"]
+12:[["$","title","0",{"children":"KNOUX Analytics Dashboard â€” KNOUX Market â€” KNOuX"}],["$","meta","1",{"name":"description","content":"Full documentation in docs/README.md. Includes Recharts configuration, TanStack Table setup, synthetic data schema, and real-time integration guide."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","link","3",{"rel":"canonical","href":"https://knoux.store"}],["$","link","4",{"rel":"icon","href":"/icon.svg?icon.1etwrqpy523qy.svg","sizes":"any","type":"image/svg+xml"}],["$","$L13","5",{}]]

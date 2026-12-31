@@ -1,0 +1,339 @@
+{
+  "generatedAt": "2026-12-20T11:11:22.771Z",
+  "instrument": "qa/visual-parity/audit-r3.mjs",
+  "base": "http://127.0.0.1:3337",
+  "viewports": [
+    {
+      "name": "1672x941",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "name": "1440x900",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "1366x768",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "name": "1280x800",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "1024x768",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "390x844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "360x800",
+      "width": 360,
+      "height": 800
+    }
+  ],
+  "screens": [
+    {
+      "name": "d02-engineering",
+      "url": "http://127.0.0.1:3337/build/engineering"
+    }
+  ],
+  "rules": [
+    "page-scroll",
+    "silent-clip",
+    "out-of-frame",
+    "overlap",
+    "tiny-font",
+    "panel-gap",
+    "duplicate-nav",
+    "cta-hidden"
+  ],
+  "summary": {
+    "screens": 8,
+    "violations": 0,
+    "exceptions": 0,
+    "byRule": {},
+    "pass": true
+  },
+  "violations": [],
+  "exceptions": [],
+  "errors": [],
+  "results": [
+    {
+      "screen": "d02-engineering",
+      "vp": "1672x941",
+      "viewport": {
+        "width": 1672,
+        "height": 941
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 1672,
+          "h": 941
+        },
+        "document": {
+          "w": 1672,
+          "h": 941
+        },
+        "visibleElements": 405,
+        "importantElements": 59,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 32,
+            "y": 707,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 1440,
+          "h": 900
+        },
+        "document": {
+          "w": 1440,
+          "h": 900
+        },
+        "visibleElements": 403,
+        "importantElements": 59,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 29.3,
+            "y": 652.7,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "1366x768",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 1366,
+          "h": 768
+        },
+        "document": {
+          "w": 1366,
+          "h": 768
+        },
+        "visibleElements": 400,
+        "importantElements": 59,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 28.4,
+            "y": 541.6,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "1280x800",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 1280,
+          "h": 800
+        },
+        "document": {
+          "w": 1280,
+          "h": 800
+        },
+        "visibleElements": 400,
+        "importantElements": 59,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 27.4,
+            "y": 574.6,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "1024x768",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "document": {
+          "w": 1024,
+          "h": 768
+        },
+        "visibleElements": 235,
+        "importantElements": 45,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 24.3,
+            "y": 601.7,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 768,
+          "h": 1024
+        },
+        "document": {
+          "w": 768,
+          "h": 1024
+        },
+        "visibleElements": 233,
+        "importantElements": 45,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 21,
+            "y": 864.2,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "document": {
+          "w": 390,
+          "h": 844
+        },
+        "visibleElements": 177,
+        "importantElements": 31,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 19,
+            "y": 692,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d02-engineering",
+      "vp": "360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3337/build/engineering",
+      "metrics": {
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "document": {
+          "w": 360,
+          "h": 800
+        },
+        "visibleElements": 175,
+        "importantElements": 31,
+        "cta": {
+          "selector": "button.engineering-workspace-module__OlaD0q__run",
+          "rect": {
+            "x": 19,
+            "y": 648,
+            "w": 126.3,
+            "h": 38
+          }
+        },
+        "tabSets": []
+      },
+      "violationCount": 0,
+      "exceptionCount": 0
+    }
+  ]
+}

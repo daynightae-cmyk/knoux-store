@@ -1,0 +1,296 @@
+[
+  {
+    "name": "hub",
+    "ok": false,
+    "ms": 91822,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "steps": [],
+    "error": "page.waitForSelector: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-region=\"hub\"]') to be visible\u001b[22m\n"
+  },
+  {
+    "name": "market-filter",
+    "ok": true,
+    "ms": 19504,
+    "consoleErrors": [],
+    "steps": [
+      {
+        "step": "catalog-filter",
+        "linksBefore": 4,
+        "before": 18,
+        "afterSearch": 4,
+        "chipText": "Portfolios · 4",
+        "afterChip": 4,
+        "emptyVisible": 0
+      }
+    ]
+  },
+  {
+    "name": "agents-filter",
+    "ok": true,
+    "ms": 10124,
+    "consoleErrors": [],
+    "steps": [
+      {
+        "step": "agents-filter",
+        "before": 20,
+        "afterSearch": 3,
+        "roleChips": [
+          "All roles · 20",
+          "3d art direction · 1",
+          "3d asset creation · 1",
+          "brand identity · 1",
+          "Code review · 1",
+          "content writing · 1",
+          "coordinator · 1",
+          "design system engineering · 1",
+          "Frontend · 1",
+          "Full-stack · 1",
+          "Motion · 1",
+          "Strategy · 1",
+          "Research · 1",
+          "Security · 1",
+          "task planning · 1",
+          "Architecture · 1",
+          "Testing · 1",
+          "Research · 1",
+          "Design · 1",
+          "visual quality assurance · 1",
+          "web assembly · 1"
+        ],
+        "chipText": "3d art direction · 1",
+        "chip3dLabel": "3d art direction · 1",
+        "afterRole": 1
+      }
+    ]
+  },
+  {
+    "name": "agents-workflows",
+    "ok": true,
+    "ms": 8333,
+    "consoleErrors": [],
+    "steps": [
+      {
+        "step": "workflows-clean",
+        "data": {
+          "finalUrl": "/build/agents/workflows?splash=off",
+          "title": "KNOUX Agents — workflow graphs — KNOuX",
+          "h1": [
+            "الوكلاء",
+            "Workflow graphs"
+          ],
+          "links": [
+            "/build",
+            "/build/engineering",
+            "/build/pipeline",
+            "/build/apps",
+            "/build/services",
+            "/build/deployments",
+            "/build/docs",
+            "/build/terminal",
+            "/build/powershell",
+            "/build/providers",
+            "/build/free-ai-universe",
+            "/build/ai/models",
+            "/build/ai/router",
+            "/build/proof-lab",
+            "/build/settings",
+            "/build/market",
+            "/build/agents",
+            "/build/apps?product=knoux-one",
+            "/build/apps?product=kforge",
+            "/build/apps?product=knoux-repair",
+            "/build/apps?product=knoux-smartorganizer",
+            "/build/agents",
+            "/build/agents/studio",
+            "/build/agents/workflows",
+            "/build/agents/studio",
+            "/build/agents/3d_art_director",
+            "/build/agents/3d_creator",
+            "/build/agents/motion_studio",
+            "/build/agents/visual_qa",
+            "/build/agents/brand_director"
+          ],
+          "sidebar": false,
+          "main": {
+            "w": 1406,
+            "h": 857,
+            "sh": 3740,
+            "ch": 857
+          },
+          "t": "انتقل إلى المحتوى\nK\nاستجابة\nالتفاصيل\nالوكلاء\nAgents\nالمشروع\nغير مقروء\nالبيئة\nPRODUCTION\nالفرع\nغير مقروء\nخادم التطوير · UNAVAILABLE\n⌕\n♢\nK\nتفاصيل\nK\nاستجابة\nKNOuX\nBUILD\nجارٍ القياس…\nبناء جديد\n↗\n01\n▣\nالبداية\n02\n◈\nالهندسة\n03\n⌁\nالبايبلاين\n04\n⬡\nالتطبيقات\n05\n⌘\nالخدمات\n06\n◉\nالنشر\n07\n▤\nالوثائق والمعرفة\n08\n▸\nالطرفية\n09\n▷\nباورشل\nوجهات أخرى +8\nالمشاريع\nKNOUX ONE\nKNOuX Forge\nKNOuX Repair\nKNOuX SmartOrganizer\nالوثائق ▤\nالشعار ◈\nKNOUX Agents\nAUTONOMOUS AGENT SYSTEM\nDirectory\nAgent Studio\nWorkflows\nWorkflow graphs\n\n8 registered DAGs and 46 nodes. Edges come from each node's dependsOn; a cyan node is an approval gate. Nothing executes from this page — the orchestration runtime is not connected.\n\nAgent Studio "
+        }
+      }
+    ]
+  },
+  {
+    "name": "free-ai-universe",
+    "ok": true,
+    "ms": 8385,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "steps": [
+      {
+        "step": "overview-settle",
+        "settled": true,
+        "bodyHead": "KNOUX FREE AI UNIVERSE 16 providers · 0 with confirmed free access Notifications Sync evidence Free AI Universe 01 Overview 02 Provider discovery 03 Model explorer 04 Connection 05 Coding agents 06 Create KNOUX FREE AI UNIVERSE Discover · Connect · Explore the world of free AI Free providers, hosted models, trials, credits and self-hosted runtimes — every claim cites an official source, and its verification state is shown rather than assumed. Providers 16 in the source-backed catalogue Free 0 weakest evidence VERIFIED Offers 17 free-access records Review 17 curated or stale, not confirmed Check 12-13 latest source date 2026-12-13 Regions 4 headquarters facts only WORLDWIDE DISCOVERY Explore "
+      },
+      {
+        "step": "tab-provider-discovery",
+        "tabOk": true,
+        "afterTab": "KNOUX FREE AI UNIVERSE 16 providers · 0 with confirmed free access Notifications Sync evidence Free AI Universe 01 Overview 02 Provider discovery 03 Model explorer 04 Connection 05 Coding agents 06 Create ← ›Free AI Universe Provider Discovery KNOUX Provider Discovery Discover providers with a confirmed free path where one is verified, and see every claim's review state where it is not. Providers 16 Confirmed free 0 Offers 17 All providers 16 Forever Free tier Trial Credits Self-hosted Community"
+      },
+      {
+        "step": "connection-tab",
+        "text": "KNOUX FREE AI UNIVERSE 16 providers · 0 with confirmed free access Notifications Sync evidence Free AI Universe 01 Overview 02 Provider discovery 03 Model explorer 04 Connection 05 Coding agents 06 Create ← ›Free AI Universe ›Providers OpenAI Op OpenAI Review required Frontier models via the OpenAI platform API. US · North America Paid only Registered adapter Offers 1 Sources 1 Overview Free plan Setup guide Document"
+      }
+    ]
+  },
+  {
+    "name": "providers-stage",
+    "ok": true,
+    "ms": 10444,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "steps": [
+      {
+        "step": "stage",
+        "stageText": "KNOUX / BUILD / PROVIDERS KNOUX Providers Connect, manage, and route real AI providers in one unified stage. Sign in to manage your provider profiles. Operator environment providers remain available through the canonical runtime. Sign in ＋ Add Provider 10 PROVIDERS 0 CONNECTED 10 NEEDS KEY 0 VERIFICATION 0 UNAVAILABLE ‹ Select OpenAI NEEDS KEY Select Anthropic NEEDS KEY Select Google Gemini NEEDS KEY Select OpenRoute",
+        "tabs": [
+          "Overview",
+          "Models",
+          "Configuration",
+          "Test",
+          "Limits"
+        ],
+        "catalogOpened": true,
+        "catalogInfo": "KNOUX / BUILD / PROVIDERS / CATALOG Provider Catalog The complete KNOUX provider catalog assembled from the canonical runtime registry, prepared vendor definitions and curated documentation. Sign in to manage your provider profiles. Operator environment providers remain available through the canonical runtime. Sign in 33 of 33 Back to stage SEARCH CATEGORY All categories Intelligence Gateway Local runtime Coding agent Custom endpoint PROVIDER TYPE All types Custom endpoint Gateway Intelligence p",
+        "modelsTabText": "Discovered catalog 0 models · discovery UNTESTED · last NOT MEASURED Nothing discovered. Model discovery never returns a fabricated catalog. Synchronize models"
+      }
+    ]
+  },
+  {
+    "name": "ai-providers-center",
+    "ok": true,
+    "ms": 8849,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "steps": [
+      {
+        "step": "center",
+        "head": "KNOUX / BUILD / PROVIDERS KNOUX Providers Connect, manage, and route real AI providers in one unified stage. Sign in to manage your provider profiles. Operator environment providers remain available through the canonical runtime. Sign in ＋ Add Provider 10 PROVIDERS 0 CONNECTED 10 NEEDS KEY 0 VERIFICATION 0 UNAVAILABLE ‹ Select OpenAI NEEDS KEY Select Anthropic NEEDS KEY Select Google Gemini NEEDS KEY Select OpenRouter NEEDS KEY Select NN NVIDIA NIM NEEDS KEY KNOUX MODEL ROUTER One Router · Multiple Providers · Real Models Overview Models Configuration Test Limits OpenAI INTELLIGENCE · OpenAI NEEDS KEY Provider endpoint https://api.openai.com/v1 API key Not configured Status NOT_CONFIGURED Profiles NONE Last check NOT MEASURED Create a profile, bind its source and test the connection. Model",
+        "cards": [
+          "KNOUX MODEL ROUTER One Router · Multiple Providers · Real Models Overview Models"
+        ],
+        "cardCount": 1
+      },
+      {
+        "step": "click-provider",
+        "clicked": true,
+        "afterClick": "KNOUX / BUILD / PROVIDERS KNOUX Providers Connect, manage, and route real AI providers in one unified stage. Sign in to manage your provider profiles. Operator environment providers remain available through the canonical runtime. Sign in ＋ Add Provider 10 PROVIDERS 0 CONNECTED 10 NEEDS KEY 0 VERIFICATION 0 UNAVAILABLE ‹ Select OpenAI NEEDS KEY Select Anthropic NEEDS KEY Select Google Gemini NEEDS KEY Select OpenRouter NEEDS KEY Select NN NVIDIA NIM NEEDS KEY KNOUX MODEL ROUTER One Router · Multiple Providers · Real Models Overview Models Configuration Test Limits OpenAI INTELLIGENCE · OpenAI N"
+      }
+    ]
+  },
+  {
+    "name": "ai-router-route",
+    "ok": true,
+    "ms": 6412,
+    "consoleErrors": [],
+    "steps": [
+      {
+        "step": "route",
+        "clicked": true,
+        "outcomeAria": "false",
+        "outcome": "ROUTING DECISION SELECTED nvidia / nvidia/nemotron-3-ultra-550b-a55b Context: unknown Cost: UNKNOWN WHY Selected nvidia/nvidia/nemotron-3-ultra-550b-a55b (score: 5.0). Weak match: selected as the only available option. Routing decision only · no model inference, generation or task execution is implied. Health evidence: nvidia CONFIGURED_UNTESTED. CANDIDATES (18) PROVIDER MODEL SCORE ACCEPTED REASON nvidia nvidia/nemotron-3-ultra-550b-a55b 5.0 YES — nvidia google/gemma-3-12b-it 5.0 YES — nvidia google/gemma-3-4b-it 5.0 YES — nvidia minimaxai/minimax-m3.1-flash 5.0 YES — nvidia moonshotai/kimi-k3.1-pro 5.0 YES — nvidia nvidia/cosmos-reason2-8b "
+      }
+    ]
+  },
+  {
+    "name": "ai-senshial-ask",
+    "ok": true,
+    "ms": 6717,
+    "consoleErrors": [],
+    "steps": [
+      {
+        "step": "initial",
+        "hasTextarea": 1,
+        "tail": "KNOuX AI RUNTIME / PHASE B AI Command Center Real provider adapters, live model discovery, generation, streaming, and structured output. Every capability state is measured — never assumed. ✣ Providers ◇ Models ⚙ Control ⇄ Router ◈ Senshial ⊗ Arena ▣ Usage AI RUNTIME / SENSHIAL Senshial — Real Inference ASK and PLAN use real AI inference. EXECUTE is blocked until the agent write runtime is security-verified. ✣Mode ASK PLAN EXECUTE READ-ONLY · Real inference · Answer questions and summarize context ✣Request RUN ASK STREAM جارٍ قياس حقائق مساحة العمل…",
+        "disabledExec": [
+          {
+            "t": "EXECUTE",
+            "disabled": false,
+            "title": "",
+            "aria": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "settings-bridge",
+    "ok": true,
+    "ms": 12972,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "steps": [
+      {
+        "step": "bridge-body",
+        "snippet": "WORKSPACE / SETTINGS Settings Non-secret display preferences in this browser, and authenticated bridge setup. BROWSER-LOCAL PREFERENCES ✦ Workspace preferences Compact lists & rail Reduce navigation and list spacing. Show evidence detail Show application provenance rows. Motion level System reduced-motion is always respected. System preference Stable composed mark Particle density Quality remains capped by device capability. Balanced Low Default viewport Used when the next workspace session opens. Laptop · 1440 Tablet · 768 Mobile · 390 Wrap document text Read long source and documentation lines without scrolling. Allow evidence exports Enable explicit Preview metadata downloads. Only these display preferences are persisted. Credentials and project contents are never stored here. ✦ Trusted local bridge Bridge connectivity This workspace needs an identified account. Sign in to KNOuX ↗ CHE"
+      },
+      {
+        "step": "check-bridge",
+        "clicked": true,
+        "statusBefore": [
+          "Kاستجابة",
+          "Kاستجابة",
+          "",
+          "خادم التطوير · UNAVAILABLE",
+          "",
+          "جارٍ القياس…",
+          "Bridge connectivity\n\nNot checked yet. Verify the bridge before opening Terminal or PowerShell.\n\nCHECK BRIDGE CONNECTION",
+          "جارٍ قياس حقائق مساحة العمل…",
+          ""
+        ],
+        "statusAfter": [
+          "Kاستجابة",
+          "Kاستجابة",
+          "",
+          "خادم التطوير · UNAVAILABLE",
+          "",
+          "جارٍ القياس…",
+          "Bridge connectivity\n\nThis workspace needs an identified account. Sign in to KNOuX ↗\n\nCHECK BRIDGE CONNECTION",
+          "جارٍ قياس حقائق مساحة العمل…",
+          ""
+        ]
+      }
+    ]
+  },
+  {
+    "name": "docs",
+    "ok": true,
+    "ms": 6994,
+    "consoleErrors": [],
+    "steps": [
+      {
+        "step": "docs",
+        "files": [],
+        "text": "DOCS / KNOWLEDGE Documentation Read the current project's Markdown files through the read-only adapter. 9 indexed documents · BUILT-IN REFERENCE INDEX ✣Document index Search index All 9 SETUP 1 EVIDENCE 3 PROJECT 1 DEV WORKSPACE 1 BUILD OS 3 Integration setup SETUP ↗ Interaction matrix EVIDENCE ↗ Project README PROJECT ↗ KNOuX DEV reference map DEV WORKSPACE ↗ Build OS architecture BUILD OS ↗ Build OS capability matrix BUILD OS ↗ Build OS verification BUILD OS ↗ Reference implementation audit EVIDENCE ↗ QA closure EVIDENCE ↗ ✣Integration setup docs/build/INTEGRATION_SETUP.md Read only BUILT-IN REFERENCE INDEX Reader Source Integration setup and boundaries All Build APIs retain guardBuildApi. Hosted reads require a verified KNOuX account. Private GitHub data and provider probes additionally require a verified account ID in KNOUX_BUILD_OPERATOR_IDS (comma-separated server environment varia"
+      }
+    ]
+  },
+  {
+    "name": "portal-links",
+    "ok": false,
+    "ms": 91212,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "steps": [],
+    "error": "page.waitForSelector: Timeout 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#dev-sidebar') to be visible\u001b[22m\n"
+  }
+]

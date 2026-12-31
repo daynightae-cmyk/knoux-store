@@ -1,0 +1,99 @@
+
+Running 55 tests using 1 worker
+
+
+(node:14284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /about renders with a heading and a language
+[2/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build renders with a heading and a language
+[3/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/agents renders with a heading and a language
+[4/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/agents/3d_art_director renders with a heading and a language
+[5/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/agents/studio renders with a heading and a language
+[6/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/agents/workflows renders with a heading and a language
+[7/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai renders with a heading and a language
+[8/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/arena renders with a heading and a language
+[9/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/control renders with a heading and a language
+[10/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/models renders with a heading and a language
+[11/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/providers renders with a heading and a language
+[12/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/router renders with a heading and a language
+[13/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/senshial renders with a heading and a language
+[14/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/ai/usage renders with a heading and a language
+[15/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/apps renders with a heading and a language
+[16/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/deployments renders with a heading and a language
+[17/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/docs renders with a heading and a language
+[18/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/engineering renders with a heading and a language
+  1) [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/engineering renders with a heading and a language 
+
+    Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+    Call log:
+      - navigating to "http://127.0.0.1:3311/build/engineering", waiting until "domcontentloaded"
+
+
+      111 |   for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      112 |     try {
+    > 113 |       return await page.goto(route, { waitUntil: 'domcontentloaded' });
+          |                         ^
+      114 |     } catch (error) {
+      115 |       const message = String(error);
+      116 |       const transportFault = CONNECTION_LEVEL_ERRORS.some((code) => message.includes(code));
+        at gotoRoute (K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:113:25)
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\routes.spec.ts:156:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-14284\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-14284\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-14284\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-14284\routes-route-rendering-bui-80aec-th-a-heading-and-a-language-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:19028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[19/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/free-ai-universe renders with a heading and a language
+[20/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/hub renders with a heading and a language
+[21/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market renders with a heading and a language
+[22/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/catalog renders with a heading and a language
+[23/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/library renders with a heading and a language
+[24/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/remix renders with a heading and a language
+[25/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/skills renders with a heading and a language
+[26/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/studio renders with a heading and a language
+[27/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/market/templates/3d-artist-portfolio renders with a heading and a language
+[28/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/pipeline renders with a heading and a language
+[29/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/platform renders with a heading and a language
+[30/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/powershell renders with a heading and a language
+[31/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/providers renders with a heading and a language
+[32/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/services renders with a heading and a language
+[33/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/settings renders with a heading and a language
+[34/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/terminal renders with a heading and a language
+[35/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /contact renders with a heading and a language
+[36/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /creative renders with a heading and a language
+[37/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /creative/brand-identity renders with a heading and a language
+[38/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /engineering renders with a heading and a language
+[39/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /growth renders with a heading and a language
+[40/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /growth/google-ads renders with a heading and a language
+[41/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /labs renders with a heading and a language
+[42/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /products renders with a heading and a language
+[43/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /products/knoux-one renders with a heading and a language
+[44/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /solutions renders with a heading and a language
+[45/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /solutions/start-a-business renders with a heading and a language
+[46/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /web renders with a heading and a language
+[47/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /web/corporate-site renders with a heading and a language
+[48/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress renders with a heading and a language
+[49/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress/blocks renders with a heading and a language
+[50/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress/patterns renders with a heading and a language
+[51/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress/plugins renders with a heading and a language
+[52/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress/solutions renders with a heading and a language
+[53/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress/starter-sites renders with a heading and a language
+[54/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /wordpress/themes renders with a heading and a language
+[55/55] [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /work renders with a heading and a language
+  1 failed
+    [mobile] › e2e\routes.spec.ts:155:5 › route rendering › /build/engineering renders with a heading and a language 
+  54 passed (9.1m)

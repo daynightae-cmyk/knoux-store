@@ -1,0 +1,5836 @@
+{
+ "startedAt": "2026-12-24T07:43:37.683Z",
+ "base": "http://127.0.0.1:3457",
+ "routes": {
+  "all": 89,
+  "dynamicSkipped": 9
+ },
+ "desktop": [
+  {
+   "route": "/about",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 11842,
+   "finalUrl": "/about",
+   "metrics": {
+    "url": "/about",
+    "title": "About — KNOuX",
+    "bodyLen": 3155,
+    "h1": [
+     "The Origin Room."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 1
+    },
+    "leafCount": 212,
+    "tiny": 60,
+    "ultra": 40,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 57,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 1,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 5,
+    "internalLinks": 61,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/account",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 7813,
+   "finalUrl": "/login",
+   "metrics": {
+    "url": "/login",
+    "title": "Sign In — KNOuX",
+    "bodyLen": 997,
+    "h1": [
+     "Access KNOuX"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 95,
+    "tiny": 29,
+    "ultra": 27,
+    "smallest": {
+     "fs": 7.5,
+     "t": "Connected"
+    },
+    "tapSmall": 51,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 10,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/build",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 21225,
+   "finalUrl": "/build",
+   "metrics": {
+    "url": "/build",
+    "title": "Welcome to KNOUX STORE — KNOuX",
+    "bodyLen": 2046,
+    "h1": [
+     "مركز المشاريع",
+     "مركز المشاريع"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 7
+    },
+    "leafCount": 203,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 46,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 4,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 4,
+    "buttons": 32,
+    "canvases": 8,
+    "internalLinks": 67,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 6
+  },
+  {
+   "route": "/build/agents",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16402,
+   "finalUrl": "/build/agents",
+   "metrics": {
+    "url": "/build/agents",
+    "title": "وكلاء KNOuX — السجل المعتمد — KNOuX",
+    "bodyLen": 2621,
+    "h1": [
+     "الوكلاء",
+     "وكلاء KNOuX منظومة الجيل القادم."
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H3": 9
+    },
+    "leafCount": 215,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 50,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 10,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 1,
+    "buttons": 18,
+    "canvases": 8,
+    "internalLinks": 78,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "moderate": 1
+    },
+    "top": [
+     {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Heading levels should only increase by one"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/agents/studio",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16289,
+   "finalUrl": "/build/agents/studio",
+   "metrics": {
+    "url": "/build/agents/studio",
+    "title": "استوديو وكلاء KNOuX — KNOuX",
+    "bodyLen": 1828,
+    "h1": [
+     "الوكلاء",
+     "استوديو الوكلاء"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 4
+    },
+    "leafCount": 173,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 38,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 16,
+    "canvases": 8,
+    "internalLinks": 62,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/agents/workflows",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16145,
+   "finalUrl": "/build/agents/workflows",
+   "metrics": {
+    "url": "/build/agents/workflows",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1906,
+    "h1": [
+     "الوكلاء",
+     "مخططات سير العمل"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 4
+    },
+    "leafCount": 203,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 49,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 18,
+    "canvases": 8,
+    "internalLinks": 71,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/ai",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16198,
+   "finalUrl": "/build/providers",
+   "metrics": {
+    "url": "/build/providers",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1831,
+    "h1": [
+     "المزودون",
+     "KNOUX Providers"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 2
+    },
+    "leafCount": 207,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 46,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 8,
+    "buttons": 39,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/ai/arena",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16322,
+   "finalUrl": "/build/ai/arena",
+   "metrics": {
+    "url": "/build/ai/arena",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1100,
+    "h1": [
+     "نظام KNOuX للبناء",
+     "AI Command Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 136,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 40,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 16,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 6
+  },
+  {
+   "route": "/build/ai/control",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16156,
+   "finalUrl": "/build/ai/control",
+   "metrics": {
+    "url": "/build/ai/control",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1149,
+    "h1": [
+     "نظام KNOuX للبناء",
+     "AI Command Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 2
+    },
+    "leafCount": 139,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 38,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 16,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 6
+  },
+  {
+   "route": "/build/ai/models",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15910,
+   "finalUrl": "/build/ai/models",
+   "metrics": {
+    "url": "/build/ai/models",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 943,
+    "h1": [
+     "النماذج",
+     "Model Discovery"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1
+    },
+    "leafCount": 145,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 45,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 19,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/ai/providers",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16098,
+   "finalUrl": "/build/providers",
+   "metrics": {
+    "url": "/build/providers",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1831,
+    "h1": [
+     "المزودون",
+     "KNOUX Providers"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 2
+    },
+    "leafCount": 207,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 46,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 8,
+    "buttons": 39,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/ai/router",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15951,
+   "finalUrl": "/build/ai/router",
+   "metrics": {
+    "url": "/build/ai/router",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1651,
+    "h1": [
+     "توجيه النماذج",
+     "AI Command Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 1
+    },
+    "leafCount": 199,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 62,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 10,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 10,
+    "buttons": 34,
+    "canvases": 8,
+    "internalLinks": 64,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/ai/senshial",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15868,
+   "finalUrl": "/build/ai/senshial",
+   "metrics": {
+    "url": "/build/ai/senshial",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1047,
+    "h1": [
+     "نظام KNOuX للبناء",
+     "AI Command Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 140,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 43,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 20,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/ai/usage",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15832,
+   "finalUrl": "/build/ai/usage",
+   "metrics": {
+    "url": "/build/ai/usage",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1229,
+    "h1": [
+     "نظام KNOuX للبناء",
+     "AI Command Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 2
+    },
+    "leafCount": 137,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 38,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 8
+  },
+  {
+   "route": "/build/apps",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4907,
+   "finalUrl": "/build/apps",
+   "metrics": {
+    "url": "/build/apps",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 3594,
+    "h1": [
+     "التطبيقات",
+     "Application Hub"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3,
+     "H3": 1
+    },
+    "leafCount": 270,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 48,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 36,
+    "canvases": 8,
+    "internalLinks": 66,
+    "externalLinks": [
+     "github.com",
+     "knoux-one.vercel.app"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/deployments",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15864,
+   "finalUrl": "/build/deployments",
+   "metrics": {
+    "url": "/build/deployments",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1613,
+    "h1": [
+     "النشر",
+     "Live Release Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 181,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 42,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 25,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/docs",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16144,
+   "finalUrl": "/build/docs",
+   "metrics": {
+    "url": "/build/docs",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1532,
+    "h1": [
+     "الوثائق والمعرفة",
+     "Documentation"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 2
+    },
+    "leafCount": 166,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 39,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 30,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/engineering",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15893,
+   "finalUrl": "/build/engineering",
+   "metrics": {
+    "url": "/build/engineering",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1630,
+    "h1": [
+     "الهندسة"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 7
+    },
+    "leafCount": 191,
+    "tiny": 31,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 50,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 51,
+    "canvases": 9,
+    "internalLinks": 68,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 2,
+    "byImpact": {
+     "serious": 2
+    },
+    "top": [
+     {
+      "id": "definition-list",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements"
+     },
+     {
+      "id": "dlitem",
+      "impact": "serious",
+      "nodes": 10,
+      "help": "<dt> and <dd> elements must be contained by a <dl>"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 7
+  },
+  {
+   "route": "/build/free-ai-universe",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15980,
+   "finalUrl": "/build/free-ai-universe",
+   "metrics": {
+    "url": "/build/free-ai-universe",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 2162,
+    "h1": [
+     "كون الذكاء الحر",
+     "Discover · Connect · Explore the world of free AI"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 4
+    },
+    "leafCount": 254,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 85,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 54,
+    "canvases": 9,
+    "internalLinks": 56,
+    "externalLinks": [
+     "openai.com",
+     "ai.google.dev",
+     "openrouter.ai",
+     "console.groq.com",
+     "docs.mistral.ai",
+     "api-docs.deepseek.com"
+    ]
+   },
+   "axe": {
+    "violations": 2,
+    "byImpact": {
+     "serious": 2
+    },
+    "top": [
+     {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 2,
+      "help": "Elements must have their visible text as part of their accessible name"
+     },
+     {
+      "id": "nested-interactive",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Interactive controls must not be nested"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/hub",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15981,
+   "finalUrl": "/build/hub",
+   "metrics": {
+    "url": "/build/hub",
+    "title": "غرفة القيادة — KNOuX",
+    "bodyLen": 1860,
+    "h1": [
+     "نظام KNOuX للبناء"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 14
+    },
+    "leafCount": 206,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 51,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 7,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 1,
+    "buttons": 21,
+    "canvases": 8,
+    "internalLinks": 70,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/market",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15905,
+   "finalUrl": "/build/market",
+   "metrics": {
+    "url": "/build/market",
+    "title": "KNOUX Market — create, discover, build — KNOuX",
+    "bodyLen": 1729,
+    "h1": [
+     "السوق",
+     "Create. Discover.\nBuild something extraordinary."
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 4
+    },
+    "leafCount": 165,
+    "tiny": 5,
+    "ultra": 1,
+    "smallest": {
+     "fs": 9.5,
+     "t": "KNOUX MARKET"
+    },
+    "tapSmall": 47,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 3,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 79,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "minor": 1
+    },
+    "top": [
+     {
+      "id": "aria-allowed-role",
+      "impact": "minor",
+      "nodes": 8,
+      "help": "ARIA role should be appropriate for the element"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/market/catalog",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15859,
+   "finalUrl": "/build/market/catalog",
+   "metrics": {
+    "url": "/build/market/catalog",
+    "title": "KNOUX Market — storefront catalogue — KNOuX",
+    "bodyLen": 2761,
+    "h1": [
+     "السوق",
+     "Storefront"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H3": 19
+    },
+    "leafCount": 244,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 67,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 18,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 23,
+    "canvases": 8,
+    "internalLinks": 81,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "moderate": 1
+    },
+    "top": [
+     {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Heading levels should only increase by one"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/market/library",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15864,
+   "finalUrl": "/build/market/library",
+   "metrics": {
+    "url": "/build/market/library",
+    "title": "KNOUX Market — my library — KNOuX",
+    "bodyLen": 1543,
+    "h1": [
+     "السوق",
+     "Everything you own,\nin one place."
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 2
+    },
+    "leafCount": 165,
+    "tiny": 5,
+    "ultra": 1,
+    "smallest": {
+     "fs": 9.5,
+     "t": "MY LIBRARY"
+    },
+    "tapSmall": 39,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 71,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/market/remix",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15874,
+   "finalUrl": "/build/market/remix",
+   "metrics": {
+    "url": "/build/market/remix",
+    "title": "KNOUX Market — remix lab — KNOuX",
+    "bodyLen": 2993,
+    "h1": [
+     "السوق",
+     "Remix Lab"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H3": 4
+    },
+    "leafCount": 209,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 63,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 1,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 35,
+    "canvases": 8,
+    "internalLinks": 68,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 3,
+    "byImpact": {
+     "moderate": 2,
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Heading levels should only increase by one"
+     },
+     {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Scrollable region must have keyboard access"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/market/skills",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15877,
+   "finalUrl": "/build/market/skills",
+   "metrics": {
+    "url": "/build/market/skills",
+    "title": "KNOuX Skills — exclusive skill packs — KNOuX",
+    "bodyLen": 2204,
+    "h1": [
+     "السوق",
+     "KNOuX Skills"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H3": 1,
+     "H2": 6
+    },
+    "leafCount": 192,
+    "tiny": 48,
+    "ultra": 0,
+    "smallest": {
+     "fs": 10.5,
+     "t": "KNOuX Original"
+    },
+    "tapSmall": 39,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "moderate": 1
+    },
+    "top": [
+     {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Heading levels should only increase by one"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/market/studio",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15855,
+   "finalUrl": "/build/market/studio",
+   "metrics": {
+    "url": "/build/market/studio",
+    "title": "KNOUX Market — creator studio — KNOuX",
+    "bodyLen": 2419,
+    "h1": [
+     "السوق",
+     "Creator Studio"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H3": 3
+    },
+    "leafCount": 188,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 63,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 1,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 35,
+    "canvases": 8,
+    "internalLinks": 68,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 2,
+    "byImpact": {
+     "moderate": 1,
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Heading levels should only increase by one"
+     },
+     {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Scrollable region must have keyboard access"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/pipeline",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15880,
+   "finalUrl": "/build/pipeline",
+   "metrics": {
+    "url": "/build/pipeline",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 2763,
+    "h1": [
+     "البايبلاين",
+     "Live Build Orchestration"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 9
+    },
+    "leafCount": 262,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 42,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 29,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/platform",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15877,
+   "finalUrl": "/build/platform",
+   "metrics": {
+    "url": "/build/platform",
+    "title": "One Platform — KNOuX",
+    "bodyLen": 1529,
+    "h1": [
+     "نظام KNOuX للبناء",
+     "One Platform"
+    ],
+    "headingCounts": {
+     "H1": 2
+    },
+    "leafCount": 166,
+    "tiny": 5,
+    "ultra": 0,
+    "smallest": {
+     "fs": 10.6272,
+     "t": "STORE"
+    },
+    "tapSmall": 36,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 71,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/powershell",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15883,
+   "finalUrl": "/build/powershell",
+   "metrics": {
+    "url": "/build/powershell",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1021,
+    "h1": [
+     "باورشل",
+     "KNOUX Runtime · PowerShell"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 2
+    },
+    "leafCount": 136,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 34,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 9,
+    "internalLinks": 60,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/proof-lab",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 2648,
+   "finalUrl": "/build/proof-lab",
+   "metrics": {
+    "url": "/build/proof-lab",
+    "title": "Proof Lab — KNOuX",
+    "bodyLen": 1824,
+    "h1": [
+     "مختبر الإثبات",
+     "KNOUX PROOF LAB"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 6,
+     "H3": 1
+    },
+    "leafCount": 158,
+    "tiny": 36,
+    "ultra": 10,
+    "smallest": {
+     "fs": 8,
+     "t": "PROOF LAB ENGINE"
+    },
+    "tapSmall": 38,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "Elements must have their visible text as part of their accessible name"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/build/proof-lab/new",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4174,
+   "finalUrl": "/proof-lab?sign-in=1&next=%2Fbuild%2Fproof-lab%2Fnew",
+   "metrics": {
+    "url": "/proof-lab?sign-in=1&next=%2Fbuild%2Fproof-lab%2Fnew",
+    "title": "Proof Lab Sign In — KNOuX",
+    "bodyLen": 618,
+    "h1": [
+     "Proof begins\nwith identity."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 28,
+    "tiny": 12,
+    "ultra": 7,
+    "smallest": {
+     "fs": 8.5,
+     "t": "BUILD"
+    },
+    "tapSmall": 2,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 3,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Elements must have their visible text as part of their accessible name"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/build/proof-lab/runs",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 2104,
+   "finalUrl": "/proof-lab?sign-in=1&next=%2Fbuild%2Fproof-lab%2Fruns",
+   "metrics": {
+    "url": "/proof-lab?sign-in=1&next=%2Fbuild%2Fproof-lab%2Fruns",
+    "title": "Proof Lab Sign In — KNOuX",
+    "bodyLen": 618,
+    "h1": [
+     "Proof begins\nwith identity."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 28,
+    "tiny": 12,
+    "ultra": 7,
+    "smallest": {
+     "fs": 8.5,
+     "t": "BUILD"
+    },
+    "tapSmall": 2,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 3,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Elements must have their visible text as part of their accessible name"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/build/providers",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15822,
+   "finalUrl": "/build/providers",
+   "metrics": {
+    "url": "/build/providers",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1831,
+    "h1": [
+     "المزودون",
+     "KNOUX Providers"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 2
+    },
+    "leafCount": 207,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 46,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 8,
+    "buttons": 39,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/services",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15887,
+   "finalUrl": "/build/services",
+   "metrics": {
+    "url": "/build/services",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 3893,
+    "h1": [
+     "الخدمات",
+     "Services"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 6
+    },
+    "leafCount": 235,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 50,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 19,
+    "canvases": 8,
+    "internalLinks": 69,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/settings",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15895,
+   "finalUrl": "/build/settings",
+   "metrics": {
+    "url": "/build/settings",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 2205,
+    "h1": [
+     "الإعدادات",
+     "Settings"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 158,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 41,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 8,
+    "internalLinks": 56,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/terminal",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 15833,
+   "finalUrl": "/build/terminal",
+   "metrics": {
+    "url": "/build/terminal",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1007,
+    "h1": [
+     "الطرفية",
+     "KNOUX Runtime · Terminal"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 140,
+    "tiny": 4,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "4"
+    },
+    "tapSmall": 35,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 9,
+    "internalLinks": 60,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/command",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4335,
+   "finalUrl": "/command",
+   "metrics": {
+    "url": "/command",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 2705,
+    "h1": [
+     "نظرة عامة"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 1
+    },
+    "leafCount": 142,
+    "tiny": 12,
+    "ultra": 3,
+    "smallest": {
+     "fs": 9.5,
+     "t": "2026-10-03"
+    },
+    "tapSmall": 21,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 3,
+    "internalLinks": 76,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/analytics",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4018,
+   "finalUrl": "/command/analytics",
+   "metrics": {
+    "url": "/command/analytics",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 2958,
+    "h1": [
+     "التحليلات"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 5
+    },
+    "leafCount": 171,
+    "tiny": 4,
+    "ultra": 2,
+    "smallest": {
+     "fs": 8.5,
+     "t": "Provider"
+    },
+    "tapSmall": 22,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/automations",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4828,
+   "finalUrl": "/command/automations",
+   "metrics": {
+    "url": "/command/automations",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 3404,
+    "h1": [
+     "الأتمتة"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 7
+    },
+    "leafCount": 155,
+    "tiny": 7,
+    "ultra": 5,
+    "smallest": {
+     "fs": 8.5,
+     "t": "Trigger"
+    },
+    "tapSmall": 29,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 23,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/campaigns",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4418,
+   "finalUrl": "/command/campaigns",
+   "metrics": {
+    "url": "/command/campaigns",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 5124,
+    "h1": [
+     "إنتاج الحملات"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 7,
+     "H3": 14
+    },
+    "leafCount": 271,
+    "tiny": 119,
+    "ultra": 11,
+    "smallest": {
+     "fs": 8,
+     "t": "f"
+    },
+    "tapSmall": 21,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 57,
+    "canvases": 3,
+    "internalLinks": 64,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 1,
+      "help": "Elements must have their visible text as part of their accessible name"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/clients",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5392,
+   "finalUrl": "/command/clients",
+   "metrics": {
+    "url": "/command/clients",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 3515,
+    "h1": [
+     "العملاء"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 6,
+     "H3": 5
+    },
+    "leafCount": 181,
+    "tiny": 2,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "SwimFit Academy · swimming · abu-dhabi"
+    },
+    "tapSmall": 20,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 21,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/communities",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4483,
+   "finalUrl": "/command/communities",
+   "metrics": {
+    "url": "/command/communities",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 6251,
+    "h1": [
+     "المجتمعات"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 12
+    },
+    "leafCount": 356,
+    "tiny": 7,
+    "ultra": 5,
+    "smallest": {
+     "fs": 8.5,
+     "t": "Search"
+    },
+    "tapSmall": 60,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 52,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/connections",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4863,
+   "finalUrl": "/command/connections",
+   "metrics": {
+    "url": "/command/connections",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 8389,
+    "h1": [
+     "الاتصالات"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 8
+    },
+    "leafCount": 463,
+    "tiny": 14,
+    "ultra": 12,
+    "smallest": {
+     "fs": 8,
+     "t": "f"
+    },
+    "tapSmall": 43,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 40,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/creative",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5256,
+   "finalUrl": "/command/creative",
+   "metrics": {
+    "url": "/command/creative",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 3229,
+    "h1": [
+     "استوديو الإبداع"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 5
+    },
+    "leafCount": 173,
+    "tiny": 2,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "SwimFit Academy · 3 مسودات · 2 مولّدة با"
+    },
+    "tapSmall": 48,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 40,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/google",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4478,
+   "finalUrl": "/command/google",
+   "metrics": {
+    "url": "/command/google",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 2609,
+    "h1": [
+     "الحضور على Google"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3,
+     "H3": 5
+    },
+    "leafCount": 144,
+    "tiny": 2,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "SwimFit Academy · 1 location(s) · 5 Goog"
+    },
+    "tapSmall": 25,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 22,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/intelligence",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5986,
+   "finalUrl": "/command/intelligence",
+   "metrics": {
+    "url": "/command/intelligence",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 8915,
+    "h1": [
+     "ذكاء KNOuX"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 6,
+     "H3": 13
+    },
+    "leafCount": 328,
+    "tiny": 2,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "KNOuX · 6 intelligence families · SwimFi"
+    },
+    "tapSmall": 20,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/leads",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4068,
+   "finalUrl": "/command/leads",
+   "metrics": {
+    "url": "/command/leads",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 2011,
+    "h1": [
+     "العملاء المحتملون"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3
+    },
+    "leafCount": 141,
+    "tiny": 4,
+    "ultra": 2,
+    "smallest": {
+     "fs": 8.5,
+     "t": "Status"
+    },
+    "tapSmall": 22,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/reports",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6731,
+   "finalUrl": "/command/reports",
+   "metrics": {
+    "url": "/command/reports",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 2598,
+    "h1": [
+     "التقارير"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 6
+    },
+    "leafCount": 155,
+    "tiny": 2,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "SwimFit Academy · abu-dhabi · reporting "
+    },
+    "tapSmall": 21,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 18,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/settings",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3711,
+   "finalUrl": "/command/settings",
+   "metrics": {
+    "url": "/command/settings",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 4732,
+    "h1": [
+     "الإعدادات"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 5,
+     "H3": 7
+    },
+    "leafCount": 162,
+    "tiny": 2,
+    "ultra": 0,
+    "smallest": {
+     "fs": 11,
+     "t": "SwimFit Academy · 7 roles · default auto"
+    },
+    "tapSmall": 20,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command/social",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3723,
+   "finalUrl": "/command/social",
+   "metrics": {
+    "url": "/command/social",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 5498,
+    "h1": [
+     "التواصل الاجتماعي"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 5,
+     "H3": 9
+    },
+    "leafCount": 290,
+    "tiny": 55,
+    "ultra": 53,
+    "smallest": {
+     "fs": 8.5,
+     "t": "Client"
+    },
+    "tapSmall": 54,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 46,
+    "canvases": 3,
+    "internalLinks": 75,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/contact",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 9971,
+   "finalUrl": "/contact",
+   "metrics": {
+    "url": "/contact",
+    "title": "Contact — KNOuX",
+    "bodyLen": 1957,
+    "h1": [
+     "ابدأ\nمحادثة."
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 141,
+    "tiny": 51,
+    "ultra": 43,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 55,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 3,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/creative",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5077,
+   "finalUrl": "/creative",
+   "metrics": {
+    "url": "/creative",
+    "title": "Creative — KNOuX",
+    "bodyLen": 8334,
+    "h1": [
+     "أنظمة\nتتكامل."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 11,
+     "H3": 21
+    },
+    "leafCount": 377,
+    "tiny": 29,
+    "ultra": 28,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 95,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 1,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 14,
+    "canvases": 4,
+    "internalLinks": 105,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/docs/kx-private-vpn",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 7177,
+   "finalUrl": "/docs/kx-private-vpn",
+   "metrics": {
+    "url": "/docs/kx-private-vpn",
+    "title": "KX Private VPN Documentation — KNOuX",
+    "bodyLen": 2484,
+    "h1": [
+     "افهم النظام.\nقبل الاتصال."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 8
+    },
+    "leafCount": 122,
+    "tiny": 29,
+    "ultra": 24,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 56,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/engineering",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4728,
+   "finalUrl": "/engineering",
+   "metrics": {
+    "url": "/engineering",
+    "title": "Engineering — KNOuX",
+    "bodyLen": 15202,
+    "h1": [
+     "Systems are\nrelationships."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 10,
+     "H3": 15
+    },
+    "leafCount": 537,
+    "tiny": 64,
+    "ultra": 38,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 86,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 10,
+    "canvases": 3,
+    "internalLinks": 69,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/forgot-password",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4520,
+   "finalUrl": "/forgot-password",
+   "metrics": {
+    "url": "/forgot-password",
+    "title": "Reset Password — KNOuX",
+    "bodyLen": 876,
+    "h1": [
+     "Reset your password"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 85,
+    "tiny": 24,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 49,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 7,
+    "canvases": 4,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/growth",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3333,
+   "finalUrl": "/growth",
+   "metrics": {
+    "url": "/growth",
+    "title": "Growth — KNOuX",
+    "bodyLen": 7438,
+    "h1": [
+     "حوّل الاهتمام إلى\nخطوة واضحة."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 8,
+     "H3": 6
+    },
+    "leafCount": 389,
+    "tiny": 56,
+    "ultra": 36,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 74,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 38,
+    "canvases": 3,
+    "internalLinks": 71,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/labs",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6058,
+   "finalUrl": "/labs",
+   "metrics": {
+    "url": "/labs",
+    "title": "Labs — KNOuX",
+    "bodyLen": 2117,
+    "h1": [
+     "ما يزال\nقيد الإنجاز."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3,
+     "H3": 3
+    },
+    "leafCount": 176,
+    "tiny": 44,
+    "ultra": 41,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 50,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 4,
+    "internalLinks": 48,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/legal/kx-private-vpn/privacy",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4239,
+   "finalUrl": "/legal/kx-private-vpn/privacy",
+   "metrics": {
+    "url": "/legal/kx-private-vpn/privacy",
+    "title": "KX Private VPN Privacy Policy — KNOuX",
+    "bodyLen": 3251,
+    "h1": [
+     "الخصوصية في التصميم.\nوالحدود بوضوح."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 9
+    },
+    "leafCount": 124,
+    "tiny": 29,
+    "ultra": 24,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 56,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/login",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4230,
+   "finalUrl": "/login",
+   "metrics": {
+    "url": "/login",
+    "title": "Sign In — KNOuX",
+    "bodyLen": 997,
+    "h1": [
+     "Access KNOuX"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 95,
+    "tiny": 29,
+    "ultra": 27,
+    "smallest": {
+     "fs": 7.5,
+     "t": "Connected"
+    },
+    "tapSmall": 51,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 10,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/products",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6618,
+   "finalUrl": "/products",
+   "metrics": {
+    "url": "/products",
+    "title": "Software Universe — KNOuX",
+    "bodyLen": 13216,
+    "h1": [
+     "المنتج\nالكون."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 13,
+     "H3": 2,
+     "H4": 7
+    },
+    "leafCount": 587,
+    "tiny": 288,
+    "ultra": 186,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 100,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 19,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 19,
+    "buttons": 60,
+    "canvases": 5,
+    "internalLinks": 77,
+    "externalLinks": [
+     "github.com",
+     "knoux-one.vercel.app",
+     "knoux-x.vercel.app",
+     "knoux-ai-clipboard-pro.vercel.app"
+    ]
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "Elements must meet minimum color contrast ratio thresholds"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/proof-lab",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4359,
+   "finalUrl": "/build/proof-lab",
+   "metrics": {
+    "url": "/build/proof-lab",
+    "title": "Proof Lab — KNOuX",
+    "bodyLen": 1824,
+    "h1": [
+     "مختبر الإثبات",
+     "KNOUX PROOF LAB"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 6,
+     "H3": 1
+    },
+    "leafCount": 158,
+    "tiny": 36,
+    "ultra": 10,
+    "smallest": {
+     "fs": 8,
+     "t": "PROOF LAB ENGINE"
+    },
+    "tapSmall": 38,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "serious": 1
+    },
+    "top": [
+     {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "nodes": 3,
+      "help": "Elements must have their visible text as part of their accessible name"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/register",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4467,
+   "finalUrl": "/register",
+   "metrics": {
+    "url": "/register",
+    "title": "Create Account — KNOuX",
+    "bodyLen": 1006,
+    "h1": [
+     "Open an account"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 95,
+    "tiny": 29,
+    "ultra": 27,
+    "smallest": {
+     "fs": 7.5,
+     "t": "Connected"
+    },
+    "tapSmall": 51,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 11,
+    "canvases": 4,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 9601,
+   "finalUrl": "/signal",
+   "metrics": {
+    "url": "/signal",
+    "title": "Signal — KNOuX",
+    "bodyLen": 1172,
+    "h1": [
+     "KNOuX SIGNAL"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 94,
+    "tiny": 17,
+    "ultra": 16,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 52,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/business",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 7662,
+   "finalUrl": "/signal/business",
+   "metrics": {
+    "url": "/signal/business",
+    "title": "Signal Business — KNOuX",
+    "bodyLen": 893,
+    "h1": [
+     "Business"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 84,
+    "tiny": 23,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 53,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/claim",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6399,
+   "finalUrl": "/signal/claim",
+   "metrics": {
+    "url": "/signal/claim",
+    "title": "Claim Number — Signal — KNOuX",
+    "bodyLen": 1158,
+    "h1": [
+     "Claim Number"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 89,
+    "tiny": 26,
+    "ultra": 25,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 56,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 7,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/lookup",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4244,
+   "finalUrl": "/signal/lookup",
+   "metrics": {
+    "url": "/signal/lookup",
+    "title": "Signal Lookup — KNOuX",
+    "bodyLen": 1175,
+    "h1": [
+     "KNOuX SIGNAL"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 94,
+    "tiny": 17,
+    "ultra": 16,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 52,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/my-number",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5985,
+   "finalUrl": "/signal/my-number",
+   "metrics": {
+    "url": "/signal/my-number",
+    "title": "My Number — Signal — KNOuX",
+    "bodyLen": 1000,
+    "h1": [
+     "My Number"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 97,
+    "tiny": 30,
+    "ultra": 26,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 54,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 10,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/my-number/activity",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3897,
+   "finalUrl": "/signal/my-number/activity",
+   "metrics": {
+    "url": "/signal/my-number/activity",
+    "title": "Signal Activity — KNOuX",
+    "bodyLen": 891,
+    "h1": [
+     "Activity"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 84,
+    "tiny": 23,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 53,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/my-number/labels",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4368,
+   "finalUrl": "/signal/my-number/labels",
+   "metrics": {
+    "url": "/signal/my-number/labels",
+    "title": "Signal Labels — KNOuX",
+    "bodyLen": 864,
+    "h1": [
+     "Labels"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 84,
+    "tiny": 23,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 53,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/my-number/privacy",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4026,
+   "finalUrl": "/signal/my-number/privacy",
+   "metrics": {
+    "url": "/signal/my-number/privacy",
+    "title": "Signal Privacy — KNOuX",
+    "bodyLen": 883,
+    "h1": [
+     "Privacy"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 84,
+    "tiny": 23,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 53,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/my-number/reputation",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 10195,
+   "finalUrl": "/signal/my-number/reputation",
+   "metrics": {
+    "url": "/signal/my-number/reputation",
+    "title": "Signal Reputation — KNOuX",
+    "bodyLen": 1176,
+    "h1": [
+     "Reputation"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 90,
+    "tiny": 27,
+    "ultra": 26,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 57,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 7,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/settings",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4572,
+   "finalUrl": "/signal/settings",
+   "metrics": {
+    "url": "/signal/settings",
+    "title": "Signal Settings — KNOuX",
+    "bodyLen": 892,
+    "h1": [
+     "Settings"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 84,
+    "tiny": 23,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 53,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal/watchlist",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4959,
+   "finalUrl": "/signal/watchlist",
+   "metrics": {
+    "url": "/signal/watchlist",
+    "title": "Signal Watchlist — KNOuX",
+    "bodyLen": 1047,
+    "h1": [
+     "Watchlist"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 93,
+    "tiny": 22,
+    "ultra": 21,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 57,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 51,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/software/kx-private-vpn",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4102,
+   "finalUrl": "/software/kx-private-vpn",
+   "metrics": {
+    "url": "/software/kx-private-vpn",
+    "title": "KX Private VPN — Android WireGuard client — KNOuX",
+    "bodyLen": 2867,
+    "h1": [
+     "اتصال خاص.\nمدعوم بالأدلة."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 9
+    },
+    "leafCount": 152,
+    "tiny": 41,
+    "ultra": 30,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 57,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 56,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/software/kx-private-vpn/releases",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5043,
+   "finalUrl": "/software/kx-private-vpn/releases",
+   "metrics": {
+    "url": "/software/kx-private-vpn/releases",
+    "title": "KX Private VPN Releases & Verification — KNOuX",
+    "bodyLen": 1961,
+    "h1": [
+     "سجل الإصدارات.\nالإثبات قبل التحميل."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 6
+    },
+    "leafCount": 130,
+    "tiny": 29,
+    "ultra": 24,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 56,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/solutions",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6268,
+   "finalUrl": "/solutions",
+   "metrics": {
+    "url": "/solutions",
+    "title": "Solutions — KNOuX",
+    "bodyLen": 3433,
+    "h1": [
+     "Solutions mission control."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H4": 4
+    },
+    "leafCount": 220,
+    "tiny": 80,
+    "ultra": 68,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 61,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 3,
+    "internalLinks": 68,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "moderate": 1
+    },
+    "top": [
+     {
+      "id": "heading-order",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Heading levels should only increase by one"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/store",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5601,
+   "finalUrl": "/store",
+   "metrics": {
+    "url": "/store",
+    "title": "Store — KNOuX",
+    "bodyLen": 1156,
+    "h1": [
+     "Systems made to be owned."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 89,
+    "tiny": 20,
+    "ultra": 16,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 51,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 9,
+    "canvases": 3,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/store/admin",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 16414,
+   "finalUrl": "/store/admin",
+   "metrics": {
+    "url": "/store/admin",
+    "title": "Store back office — KNOuX",
+    "bodyLen": 783,
+    "h1": [],
+    "headingCounts": {},
+    "leafCount": 76,
+    "tiny": 17,
+    "ultra": 16,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 47,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 45,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "moderate": 1
+    },
+    "top": [
+     {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "nodes": 1,
+      "help": "Page should contain a level-one heading"
+     }
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 2
+  },
+  {
+   "route": "/support/kx-private-vpn",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4068,
+   "finalUrl": "/support/kx-private-vpn",
+   "metrics": {
+    "url": "/support/kx-private-vpn",
+    "title": "KX Private VPN Support — KNOuX",
+    "bodyLen": 1602,
+    "h1": [
+     "مساعدة حقيقية.\nبدون مشاركة أسرارك."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1,
+     "H3": 4
+    },
+    "leafCount": 123,
+    "tiny": 29,
+    "ultra": 24,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 56,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/update-password",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6243,
+   "finalUrl": "/login",
+   "metrics": {
+    "url": "/login",
+    "title": "Sign In — KNOuX",
+    "bodyLen": 997,
+    "h1": [
+     "Access KNOuX"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 95,
+    "tiny": 29,
+    "ultra": 27,
+    "smallest": {
+     "fs": 7.5,
+     "t": "Connected"
+    },
+    "tapSmall": 51,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 10,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/web",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 4329,
+   "finalUrl": "/web",
+   "metrics": {
+    "url": "/web",
+    "title": "Web Engineering — KNOuX",
+    "bodyLen": 5327,
+    "h1": [
+     "أنظمة، لا مجرد\nصفحات."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 6,
+     "H3": 2
+    },
+    "leafCount": 418,
+    "tiny": 85,
+    "ultra": 32,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 71,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 29,
+    "canvases": 3,
+    "internalLinks": 66,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 1,
+    "byImpact": {
+     "moderate": 1
+    },
+    "top": [
+     {
+      "id": "landmark-unique",
+      "impact": "moderate",
+      "nodes": 3,
+      "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination"
+     }
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 1623,
+   "finalUrl": "/wordpress",
+   "metrics": {
+    "url": "/wordpress",
+    "title": "WordPress Ecosystem — KNOuX",
+    "bodyLen": 814,
+    "h1": [
+     "01\nARRIVAL EXPERIENCE"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2
+    },
+    "leafCount": 65,
+    "tiny": 25,
+    "ultra": 9,
+    "smallest": {
+     "fs": 8.75,
+     "t": "غير متصل"
+    },
+    "tapSmall": 13,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 4,
+    "internalLinks": 60,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress/blocks",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 7675,
+   "finalUrl": "/wordpress/blocks",
+   "metrics": {
+    "url": "/wordpress/blocks",
+    "title": "Blocks — KNOuX",
+    "bodyLen": 3051,
+    "h1": [
+     "الكتل"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 2
+    },
+    "leafCount": 156,
+    "tiny": 31,
+    "ultra": 22,
+    "smallest": {
+     "fs": 8,
+     "t": "®"
+    },
+    "tapSmall": 66,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 4,
+    "internalLinks": 77,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress/patterns",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 5617,
+   "finalUrl": "/wordpress/patterns",
+   "metrics": {
+    "url": "/wordpress/patterns",
+    "title": "Patterns — KNOuX",
+    "bodyLen": 7105,
+    "h1": [
+     "الأنماط\nالدليل."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 12
+    },
+    "leafCount": 239,
+    "tiny": 111,
+    "ultra": 78,
+    "smallest": {
+     "fs": 7.5,
+     "t": "Source: WordPress.org"
+    },
+    "tapSmall": 77,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 4,
+    "internalLinks": 75,
+    "externalLinks": [
+     "wordpress.org"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress/plugins",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 6341,
+   "finalUrl": "/wordpress/plugins",
+   "metrics": {
+    "url": "/wordpress/plugins",
+    "title": "Plugins — KNOuX",
+    "bodyLen": 6127,
+    "h1": [
+     "Plugin Intelligence"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3,
+     "H3": 2,
+     "H4": 1
+    },
+    "leafCount": 386,
+    "tiny": 222,
+    "ultra": 27,
+    "smallest": {
+     "fs": 8,
+     "t": "®"
+    },
+    "tapSmall": 91,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 8,
+    "buttons": 44,
+    "canvases": 4,
+    "internalLinks": 78,
+    "externalLinks": [
+     "wordpress.org"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress/solutions",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3974,
+   "finalUrl": "/wordpress/solutions",
+   "metrics": {
+    "url": "/wordpress/solutions",
+    "title": "Bundles — KNOuX",
+    "bodyLen": 4817,
+    "h1": [
+     "الحزم\ncatalogue."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 5
+    },
+    "leafCount": 210,
+    "tiny": 37,
+    "ultra": 18,
+    "smallest": {
+     "fs": 8,
+     "t": "®"
+    },
+    "tapSmall": 52,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 7,
+    "canvases": 4,
+    "internalLinks": 72,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress/starter-sites",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3578,
+   "finalUrl": "/wordpress/starter-sites",
+   "metrics": {
+    "url": "/wordpress/starter-sites",
+    "title": "Starter Sites — KNOuX",
+    "bodyLen": 2095,
+    "h1": [
+     "المواقع المبدئية"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3,
+     "H3": 2
+    },
+    "leafCount": 122,
+    "tiny": 29,
+    "ultra": 18,
+    "smallest": {
+     "fs": 8,
+     "t": "®"
+    },
+    "tapSmall": 57,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 11,
+    "canvases": 4,
+    "internalLinks": 67,
+    "externalLinks": []
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress/themes",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 8045,
+   "finalUrl": "/wordpress/themes",
+   "metrics": {
+    "url": "/wordpress/themes",
+    "title": "Themes — KNOuX",
+    "bodyLen": 3839,
+    "h1": [
+     "Theme Explorer"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3,
+     "H3": 1,
+     "H4": 1
+    },
+    "leafCount": 221,
+    "tiny": 79,
+    "ultra": 27,
+    "smallest": {
+     "fs": 8,
+     "t": "®"
+    },
+    "tapSmall": 80,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 13,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 12,
+    "buttons": 31,
+    "canvases": 4,
+    "internalLinks": 78,
+    "externalLinks": [
+     "wp-themes.com",
+     "wordpress.org"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/work",
+   "viewport": "desktop",
+   "httpStatus": 200,
+   "elapsedMs": 3876,
+   "finalUrl": "/work",
+   "metrics": {
+    "url": "/work",
+    "title": "Work — KNOuX",
+    "bodyLen": 4585,
+    "h1": [
+     "الأعمال\nتبقى قابلة للتحقق."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 7
+    },
+    "leafCount": 226,
+    "tiny": 126,
+    "ultra": 120,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 49,
+    "scrollW": 1440,
+    "clientW": 1440,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "axe": {
+    "violations": 0,
+    "byImpact": {},
+    "top": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  }
+ ],
+ "mobile": [
+  {
+   "route": "/",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 6141,
+   "finalUrl": "/",
+   "metrics": {
+    "url": "/",
+    "title": "Digital Headquarters — KNOuX",
+    "bodyLen": 4588,
+    "h1": [
+     "KNOuX."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 5,
+     "H3": 5
+    },
+    "leafCount": 306,
+    "tiny": 131,
+    "ultra": 110,
+    "smallest": {
+     "fs": 0,
+     "t": "ENTER ↗"
+    },
+    "tapSmall": 44,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 4,
+    "internalLinks": 71,
+    "externalLinks": [
+     "youtu.be"
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/about",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 5683,
+   "finalUrl": "/about",
+   "metrics": {
+    "url": "/about",
+    "title": "About — KNOuX",
+    "bodyLen": 3019,
+    "h1": [
+     "The Origin Room."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 1
+    },
+    "leafCount": 182,
+    "tiny": 46,
+    "ultra": 35,
+    "smallest": {
+     "fs": 6,
+     "t": "INSTITUTION / 001"
+    },
+    "tapSmall": 48,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 1,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 5,
+    "internalLinks": 61,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/contact",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 3969,
+   "finalUrl": "/contact",
+   "metrics": {
+    "url": "/contact",
+    "title": "Contact — KNOuX",
+    "bodyLen": 1864,
+    "h1": [
+     "ابدأ\nمحادثة."
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 127,
+    "tiny": 46,
+    "ultra": 39,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 45,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 7,
+    "canvases": 3,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/build",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16192,
+   "finalUrl": "/build",
+   "metrics": {
+    "url": "/build",
+    "title": "Welcome to KNOUX STORE — KNOuX",
+    "bodyLen": 761,
+    "h1": [
+     "مركز المشاريع",
+     "مركز المشاريع"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 7
+    },
+    "leafCount": 62,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "المشاريع المعروفة"
+    },
+    "tapSmall": 26,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 4,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 4,
+    "buttons": 32,
+    "canvases": 8,
+    "internalLinks": 67,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 6
+  },
+  {
+   "route": "/build/hub",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16879,
+   "finalUrl": "/build/hub",
+   "metrics": {
+    "url": "/build/hub",
+    "title": "غرفة القيادة — KNOuX",
+    "bodyLen": 650,
+    "h1": [
+     "نظام KNOuX للبناء"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 14
+    },
+    "leafCount": 49,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "01"
+    },
+    "tapSmall": 12,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 7,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 1,
+    "buttons": 21,
+    "canvases": 8,
+    "internalLinks": 70,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/free-ai-universe",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 15878,
+   "finalUrl": "/build/free-ai-universe",
+   "metrics": {
+    "url": "/build/free-ai-universe",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1763,
+    "h1": [
+     "كون الذكاء الحر",
+     "Discover · Connect · Explore the world of free AI"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 4
+    },
+    "leafCount": 162,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "KNOUX"
+    },
+    "tapSmall": 60,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 54,
+    "canvases": 9,
+    "internalLinks": 56,
+    "externalLinks": [
+     "openai.com",
+     "ai.google.dev",
+     "openrouter.ai",
+     "console.groq.com",
+     "docs.mistral.ai",
+     "api-docs.deepseek.com"
+    ]
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/market",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16336,
+   "finalUrl": "/build/market",
+   "metrics": {
+    "url": "/build/market",
+    "title": "KNOUX Market — create, discover, build — KNOuX",
+    "bodyLen": 1320,
+    "h1": [
+     "السوق",
+     "Create. Discover.\nBuild something extraordinary."
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 4
+    },
+    "leafCount": 68,
+    "tiny": 1,
+    "ultra": 1,
+    "smallest": {
+     "fs": 9.5,
+     "t": "KNOUX MARKET"
+    },
+    "tapSmall": 29,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 3,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 79,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/engineering",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16247,
+   "finalUrl": "/build/engineering",
+   "metrics": {
+    "url": "/build/engineering",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 813,
+    "h1": [
+     "الهندسة"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 7
+    },
+    "leafCount": 65,
+    "tiny": 11,
+    "ultra": 5,
+    "smallest": {
+     "fs": 9,
+     "t": "PLAN"
+    },
+    "tapSmall": 22,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 51,
+    "canvases": 9,
+    "internalLinks": 68,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 7
+  },
+  {
+   "route": "/build/ai",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16317,
+   "finalUrl": "/build/providers",
+   "metrics": {
+    "url": "/build/providers",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1368,
+    "h1": [
+     "المزودون",
+     "KNOUX Providers"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 2
+    },
+    "leafCount": 110,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "KNOuX / BUILD / Providers"
+    },
+    "tapSmall": 18,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 8,
+    "buttons": 39,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/ai/models",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16079,
+   "finalUrl": "/build/ai/models",
+   "metrics": {
+    "url": "/build/ai/models",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 433,
+    "h1": [
+     "النماذج",
+     "Model Discovery"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1
+    },
+    "leafCount": 46,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "Catalog unavailable"
+    },
+    "tapSmall": 19,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 19,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/ai/router",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 15956,
+   "finalUrl": "/build/ai/router",
+   "metrics": {
+    "url": "/build/ai/router",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 721,
+    "h1": [
+     "توجيه النماذج",
+     "AI Command Center"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 1
+    },
+    "leafCount": 68,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "✣"
+    },
+    "tapSmall": 36,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 10,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 10,
+    "buttons": 34,
+    "canvases": 8,
+    "internalLinks": 64,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 5
+  },
+  {
+   "route": "/build/providers",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16094,
+   "finalUrl": "/build/providers",
+   "metrics": {
+    "url": "/build/providers",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1368,
+    "h1": [
+     "المزودون",
+     "KNOUX Providers"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 1,
+     "H3": 2
+    },
+    "leafCount": 110,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "KNOuX / BUILD / Providers"
+    },
+    "tapSmall": 18,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 8,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 8,
+    "buttons": 39,
+    "canvases": 8,
+    "internalLinks": 57,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/settings",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16325,
+   "finalUrl": "/build/settings",
+   "metrics": {
+    "url": "/build/settings",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 1794,
+    "h1": [
+     "الإعدادات",
+     "Settings"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 63,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "WORKSPACE / SETTINGS"
+    },
+    "tapSmall": 15,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 17,
+    "canvases": 8,
+    "internalLinks": 56,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/terminal",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 15999,
+   "finalUrl": "/build/terminal",
+   "metrics": {
+    "url": "/build/terminal",
+    "title": "KNOuX — Engineering Digital Systems",
+    "bodyLen": 564,
+    "h1": [
+     "الطرفية",
+     "KNOUX Runtime · Terminal"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 3
+    },
+    "leafCount": 45,
+    "tiny": 0,
+    "ultra": 0,
+    "smallest": {
+     "fs": 12,
+     "t": "RUNTIME"
+    },
+    "tapSmall": 6,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 9,
+    "internalLinks": 60,
+    "externalLinks": []
+   },
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "consoleErrorCount": 4
+  },
+  {
+   "route": "/build/proof-lab",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 3930,
+   "finalUrl": "/build/proof-lab",
+   "metrics": {
+    "url": "/build/proof-lab",
+    "title": "Proof Lab — KNOuX",
+    "bodyLen": 1394,
+    "h1": [
+     "مختبر الإثبات",
+     "KNOUX PROOF LAB"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 6,
+     "H3": 1
+    },
+    "leafCount": 64,
+    "tiny": 34,
+    "ultra": 10,
+    "smallest": {
+     "fs": 7,
+     "t": "PROOF LAB ENGINE"
+    },
+    "tapSmall": 12,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/store",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 7903,
+   "finalUrl": "/store",
+   "metrics": {
+    "url": "/store",
+    "title": "Store — KNOuX",
+    "bodyLen": 1063,
+    "h1": [
+     "Systems made to be owned."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 1
+    },
+    "leafCount": 75,
+    "tiny": 15,
+    "ultra": 12,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 41,
+    "scrollW": 406,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 8,
+    "canvases": 3,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/products",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 6883,
+   "finalUrl": "/products",
+   "metrics": {
+    "url": "/products",
+    "title": "Software Universe — KNOuX",
+    "bodyLen": 13567,
+    "h1": [
+     "المنتج\nالكون."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 13,
+     "H3": 2,
+     "H4": 7
+    },
+    "leafCount": 593,
+    "tiny": 286,
+    "ultra": 193,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 92,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 19,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 19,
+    "buttons": 59,
+    "canvases": 5,
+    "internalLinks": 77,
+    "externalLinks": [
+     "github.com",
+     "knoux-one.vercel.app",
+     "knoux-x.vercel.app",
+     "knoux-ai-clipboard-pro.vercel.app"
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/signal",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 6359,
+   "finalUrl": "/signal",
+   "metrics": {
+    "url": "/signal",
+    "title": "Signal — KNOuX",
+    "bodyLen": 1141,
+    "h1": [
+     "KNOuX SIGNAL"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 84,
+    "tiny": 15,
+    "ultra": 12,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 43,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 11,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/login",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 7913,
+   "finalUrl": "/login",
+   "metrics": {
+    "url": "/login",
+    "title": "Sign In — KNOuX",
+    "bodyLen": 829,
+    "h1": [
+     "Access KNOuX"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 76,
+    "tiny": 19,
+    "ultra": 18,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 42,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 9,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/register",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 7059,
+   "finalUrl": "/register",
+   "metrics": {
+    "url": "/register",
+    "title": "Create Account — KNOuX",
+    "bodyLen": 835,
+    "h1": [
+     "Open an account"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 76,
+    "tiny": 19,
+    "ultra": 18,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 42,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 10,
+    "canvases": 4,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/account",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 7200,
+   "finalUrl": "/login",
+   "metrics": {
+    "url": "/login",
+    "title": "Sign In — KNOuX",
+    "bodyLen": 829,
+    "h1": [
+     "Access KNOuX"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 76,
+    "tiny": 19,
+    "ultra": 18,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 42,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 9,
+    "canvases": 4,
+    "internalLinks": 47,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/docs/kx-private-vpn",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 5080,
+   "finalUrl": "/docs/kx-private-vpn",
+   "metrics": {
+    "url": "/docs/kx-private-vpn",
+    "title": "KX Private VPN Documentation — KNOuX",
+    "bodyLen": 2391,
+    "h1": [
+     "افهم النظام.\nقبل الاتصال."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 8
+    },
+    "leafCount": 108,
+    "tiny": 29,
+    "ultra": 20,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 46,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 5,
+    "canvases": 3,
+    "internalLinks": 55,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/wordpress",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 3789,
+   "finalUrl": "/wordpress",
+   "metrics": {
+    "url": "/wordpress",
+    "title": "WordPress Ecosystem — KNOuX",
+    "bodyLen": 609,
+    "h1": [
+     "01\nARRIVAL EXPERIENCE"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2
+    },
+    "leafCount": 44,
+    "tiny": 21,
+    "ultra": 15,
+    "smallest": {
+     "fs": 0,
+     "t": "KNOuX"
+    },
+    "tapSmall": 7,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 5,
+    "canvases": 4,
+    "internalLinks": 60,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/growth",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 16782,
+   "finalUrl": "/growth",
+   "metrics": {
+    "url": "/growth",
+    "title": "Growth — KNOuX",
+    "bodyLen": 7072,
+    "h1": [
+     "حوّل الاهتمام إلى\nخطوة واضحة."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 8,
+     "H3": 6
+    },
+    "leafCount": 336,
+    "tiny": 44,
+    "ultra": 30,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 61,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 37,
+    "canvases": 3,
+    "internalLinks": 71,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/solutions",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 5372,
+   "finalUrl": "/solutions",
+   "metrics": {
+    "url": "/solutions",
+    "title": "Solutions — KNOuX",
+    "bodyLen": 3188,
+    "h1": [
+     "Solutions mission control."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H4": 4
+    },
+    "leafCount": 178,
+    "tiny": 47,
+    "ultra": 29,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 51,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 16,
+    "canvases": 3,
+    "internalLinks": 68,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/web",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 6212,
+   "finalUrl": "/web",
+   "metrics": {
+    "url": "/web",
+    "title": "Web Engineering — KNOuX",
+    "bodyLen": 4197,
+    "h1": [
+     "أنظمة، لا مجرد\nصفحات."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 6,
+     "H3": 2
+    },
+    "leafCount": 382,
+    "tiny": 74,
+    "ultra": 28,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 62,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 28,
+    "canvases": 3,
+    "internalLinks": 66,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/creative",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 5953,
+   "finalUrl": "/creative",
+   "metrics": {
+    "url": "/creative",
+    "title": "Creative — KNOuX",
+    "bodyLen": 8226,
+    "h1": [
+     "أنظمة\nتتكامل."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 11,
+     "H3": 21
+    },
+    "leafCount": 362,
+    "tiny": 24,
+    "ultra": 24,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 85,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 1,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 13,
+    "canvases": 4,
+    "internalLinks": 105,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/command",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 4969,
+   "finalUrl": "/command",
+   "metrics": {
+    "url": "/command",
+    "title": "Social Command Center — KNOuX",
+    "bodyLen": 2305,
+    "h1": [
+     "نظرة عامة"
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 4,
+     "H3": 1
+    },
+    "leafCount": 103,
+    "tiny": 13,
+    "ultra": 4,
+    "smallest": {
+     "fs": 9.5,
+     "t": "2026-10-03"
+    },
+    "tapSmall": 2,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 16,
+    "canvases": 3,
+    "internalLinks": 76,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/labs",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 6757,
+   "finalUrl": "/labs",
+   "metrics": {
+    "url": "/labs",
+    "title": "Labs — KNOuX",
+    "bodyLen": 2104,
+    "h1": [
+     "ما يزال\nقيد الإنجاز."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 3,
+     "H3": 3
+    },
+    "leafCount": 151,
+    "tiny": 42,
+    "ultra": 37,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 41,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 11,
+    "canvases": 4,
+    "internalLinks": 48,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/engineering",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 4649,
+   "finalUrl": "/engineering",
+   "metrics": {
+    "url": "/engineering",
+    "title": "Engineering — KNOuX",
+    "bodyLen": 14965,
+    "h1": [
+     "Systems are\nrelationships."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 10,
+     "H3": 15
+    },
+    "leafCount": 502,
+    "tiny": 38,
+    "ultra": 13,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 76,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 9,
+    "canvases": 3,
+    "internalLinks": 69,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/software/kx-private-vpn",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 4727,
+   "finalUrl": "/software/kx-private-vpn",
+   "metrics": {
+    "url": "/software/kx-private-vpn",
+    "title": "KX Private VPN — Android WireGuard client — KNOuX",
+    "bodyLen": 2774,
+    "h1": [
+     "اتصال خاص.\nمدعوم بالأدلة."
+    ],
+    "headingCounts": {
+     "H1": 1,
+     "H2": 2,
+     "H3": 9
+    },
+    "leafCount": 138,
+    "tiny": 41,
+    "ultra": 30,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 47,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 5,
+    "canvases": 3,
+    "internalLinks": 56,
+    "externalLinks": [
+     "github.com"
+    ]
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/proof-lab",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 5712,
+   "finalUrl": "/build/proof-lab",
+   "metrics": {
+    "url": "/build/proof-lab",
+    "title": "Proof Lab — KNOuX",
+    "bodyLen": 1394,
+    "h1": [
+     "مختبر الإثبات",
+     "KNOUX PROOF LAB"
+    ],
+    "headingCounts": {
+     "H1": 2,
+     "H2": 6,
+     "H3": 1
+    },
+    "leafCount": 64,
+    "tiny": 34,
+    "ultra": 10,
+    "smallest": {
+     "fs": 7,
+     "t": "PROOF LAB ENGINE"
+    },
+    "tapSmall": 12,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 15,
+    "canvases": 8,
+    "internalLinks": 63,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  },
+  {
+   "route": "/forgot-password",
+   "viewport": "mobile",
+   "httpStatus": 200,
+   "elapsedMs": 5594,
+   "finalUrl": "/forgot-password",
+   "metrics": {
+    "url": "/forgot-password",
+    "title": "Reset Password — KNOuX",
+    "bodyLen": 718,
+    "h1": [
+     "Reset your password"
+    ],
+    "headingCounts": {
+     "H1": 1
+    },
+    "leafCount": 68,
+    "tiny": 16,
+    "ultra": 15,
+    "smallest": {
+     "fs": 8,
+     "t": "r"
+    },
+    "tapSmall": 40,
+    "scrollW": 390,
+    "clientW": 390,
+    "imgs": 0,
+    "imgsBroken": 0,
+    "imgsEmptyAlt": 0,
+    "buttons": 6,
+    "canvases": 4,
+    "internalLinks": 46,
+    "externalLinks": []
+   },
+   "consoleErrors": [],
+   "consoleErrorCount": 0
+  }
+ ],
+ "splash": [
+  {
+   "name": "desktop-first-visit",
+   "states": [
+    {
+     "at": 670,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 4340,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 9976,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 10643,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mobile-first-visit",
+   "states": [
+    {
+     "at": 835,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4588,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 4436,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4588,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 6743,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4588,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 7248,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4588,
+     "h1": [
+      "KNOuX."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "build-route-no-splash",
+   "states": [
+    {
+     "at": 344,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 642,
+     "h1": [
+      "مركز المشاريع"
+     ]
+    },
+    {
+     "at": 4095,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 671,
+     "h1": [
+      "مركز المشاريع"
+     ]
+    },
+    {
+     "at": 8887,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 2046,
+     "h1": [
+      "مركز المشاريع",
+      "مركز المشاريع"
+     ]
+    },
+    {
+     "at": 9547,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 2046,
+     "h1": [
+      "مركز المشاريع",
+      "مركز المشاريع"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reduced-motion",
+   "states": [
+    {
+     "at": 734,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 4312,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 5309,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    },
+    {
+     "at": 5766,
+     "hasSplashEl": false,
+     "visible": false,
+     "bodyLen": 4740,
+     "h1": [
+      "KNOuX."
+     ]
+    }
+   ]
+  }
+ ],
+ "api": [
+  {
+   "path": "/api/health",
+   "status": 200,
+   "body": "{\"status\":\"ok\",\"ready\":false,\"environment\":\"local\",\"checked\":\"configuration-and-reachability\",\"services\":{\"supabase\":true,\"bridge\":false,\"contact\":false,\"providers\":1},\"sources\":{\"supabase\":\"environment\",\"contact\":\"none\",\"providers\":\"environment\"},\"verified\":{\"supabase\":{\"ok\":true,\"latencyMs\":1070,\"checkedAt\":\"2026-12-24T07:43:38.776Z\"},\"bridge\":{\"ok\":null,\"reason\":\"not_configured\"},\"contact\":{\"ok"
+  },
+  {
+   "path": "/api/version",
+   "status": 200,
+   "body": "{\"commit\":\"7e851a7a968724df85bcba5789d82faf57ce62b5\",\"branch\":\"main\",\"buildTime\":\"2026-12-24T07:25:18.583Z\"}"
+  }
+ ],
+ "serverReadyAfterMs": 1103,
+ "finishedAt": "2026-12-24T08:15:40.055Z"
+}

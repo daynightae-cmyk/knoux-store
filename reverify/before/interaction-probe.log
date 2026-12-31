@@ -1,0 +1,19 @@
+FAIL hub 91822ms :: page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-region="hub"]') to be visible[22m
+
+OK   market-filter 19504ms
+OK   agents-filter 10124ms
+OK   agents-workflows 8333ms
+OK   free-ai-universe 8385ms
+OK   providers-stage 10444ms
+OK   ai-providers-center 8849ms
+OK   ai-router-route 6412ms
+OK   ai-senshial-ask 6717ms
+OK   settings-bridge 12972ms
+OK   docs 6994ms
+FAIL portal-links 91212ms :: page.waitForSelector: Timeout 90000ms exceeded.
+Call log:
+[2m  - waiting for locator('#dev-sidebar') to be visible[22m
+
+WROTE interaction-probe.json (12 cases)

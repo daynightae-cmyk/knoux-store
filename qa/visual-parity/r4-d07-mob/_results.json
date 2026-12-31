@@ -1,0 +1,5733 @@
+{
+  "generatedAt": "2026-12-20T11:22:57.939Z",
+  "instrument": "qa/visual-parity/audit-r3.mjs",
+  "base": "http://127.0.0.1:3337",
+  "viewports": [
+    {
+      "name": "768x1024",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "390x844",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "360x800",
+      "width": 360,
+      "height": 800
+    }
+  ],
+  "screens": [
+    {
+      "name": "d07-docs",
+      "url": "http://127.0.0.1:3337/build/docs"
+    }
+  ],
+  "rules": [
+    "page-scroll",
+    "silent-clip",
+    "out-of-frame",
+    "overlap",
+    "tiny-font",
+    "panel-gap",
+    "duplicate-nav",
+    "cta-hidden"
+  ],
+  "summary": {
+    "screens": 3,
+    "violations": 432,
+    "exceptions": 0,
+    "byRule": {
+      "silent-clip": 9,
+      "out-of-frame": 368,
+      "overlap": 49,
+      "panel-gap": 3,
+      "cta-hidden": 3
+    },
+    "pass": false
+  },
+  "violations": [
+    {
+      "rule": "silent-clip",
+      "selector": "div.knoux-stage__atmosphere",
+      "rect": {
+        "x": 12,
+        "y": 93,
+        "w": 656,
+        "h": 9104.8
+      },
+      "detail": "scroll 748x12200 vs client 656x9105; overflow hidden/hidden",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "div.dev-list.dev-list--select",
+      "rect": {
+        "x": 463.5,
+        "y": 475.2,
+        "w": 166,
+        "h": 593.9
+      },
+      "detail": "scroll 166x10099 vs client 166x594; overflow auto/auto",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "nav.docs-reader-module__NMku4a__outline",
+      "rect": {
+        "x": 50.5,
+        "y": 418.2,
+        "w": 365,
+        "h": 130
+      },
+      "detail": "scroll 364x290 vs client 364x130; overflow auto/auto",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1110.4,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1198.8,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1269.1,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1339.5,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1409.9,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1480.3,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1550.7,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1621.1,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1691.5,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1761.9,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1832.3,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1902.7,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 1973,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2043.4,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2113.8,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2184.2,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2272.6,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2361,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2449.4,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2519.8,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2608.2,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2696.6,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2785,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2891.3,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 2979.7,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3068.1,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3156.5,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3226.9,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3315.3,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3403.7,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3474.1,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3544.5,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3614.9,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3685.3,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3755.6,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3826,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3896.4,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 3966.8,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4037.2,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4107.6,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4178,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4248.4,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4318.8,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4389.2,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4477.5,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4565.9,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4636.3,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4706.7,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4795.1,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4883.5,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 4971.9,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5060.3,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5166.7,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5255.1,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5343.5,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5431.8,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5520.2,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5590.6,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5679,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5749.4,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5855.8,
+        "w": 166,
+        "h": 124.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 5980.2,
+        "w": 166,
+        "h": 124.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6104.6,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6211,
+        "w": 166,
+        "h": 124.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6335.4,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6423.8,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6584.1,
+        "w": 166,
+        "h": 178.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6762.5,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 6922.9,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7083.3,
+        "w": 166,
+        "h": 142.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7225.7,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7386.1,
+        "w": 166,
+        "h": 142.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7528.5,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7688.9,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7849.3,
+        "w": 166,
+        "h": 124.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 7973.7,
+        "w": 166,
+        "h": 142.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8116,
+        "w": 166,
+        "h": 160.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8276.4,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8382.8,
+        "w": 166,
+        "h": 142.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8525.2,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8595.6,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8684,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8772.4,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8842.8,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 8913.2,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9001.6,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9090,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9178.3,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9284.7,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9355.1,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9425.5,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9531.9,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9638.3,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9744.7,
+        "w": 166,
+        "h": 124.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9869.1,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 9975.5,
+        "w": 166,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10081.9,
+        "w": 166,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10170.3,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10240.6,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10311,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10381.4,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10451.8,
+        "w": 166,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 463.5,
+        "y": 10522.2,
+        "w": 166,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 464,475 → 630,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-3",
+      "rect": {
+        "x": 66.9,
+        "y": 1281.6,
+        "w": 332.3,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-7",
+      "rect": {
+        "x": 66.9,
+        "y": 1687,
+        "w": 332.3,
+        "h": 39.3
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-14",
+      "rect": {
+        "x": 66.9,
+        "y": 2829.8,
+        "w": 332.3,
+        "h": 58.9
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-18",
+      "rect": {
+        "x": 66.9,
+        "y": 4704.3,
+        "w": 332.3,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-20",
+      "rect": {
+        "x": 66.9,
+        "y": 5149.4,
+        "w": 332.3,
+        "h": 58.9
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-22",
+      "rect": {
+        "x": 66.9,
+        "y": 6375.7,
+        "w": 332.3,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-25",
+      "rect": {
+        "x": 66.9,
+        "y": 7021.2,
+        "w": 332.3,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-28",
+      "rect": {
+        "x": 66.9,
+        "y": 7248.9,
+        "w": 332.3,
+        "h": 39.3
+      },
+      "detail": "frame div.dev-panel__body 35,293 → 432,1024",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 50.5,
+        "y": 570.2,
+        "w": 354,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 51,418 → 416,548",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 50.5,
+        "y": 616.2,
+        "w": 354,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 51,418 → 416,548",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 50.5,
+        "y": 642.7,
+        "w": 354,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 51,418 → 416,548",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 50.5,
+        "y": 669.2,
+        "w": 354,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 51,418 → 416,548",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "overlap",
+      "selector": "h3#doc-section-0 ↔ a",
+      "rect": {
+        "x": 50.5,
+        "y": 570.2,
+        "w": 354,
+        "h": 39
+      },
+      "detail": "intersection 6526px²",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "panel-gap",
+      "selector": "section.dev-panel ↔ section.dev-panel",
+      "rect": {
+        "x": 33.5,
+        "y": 247.2,
+        "w": 399,
+        "h": 8924
+      },
+      "detail": "gap 14.0px < 16px",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "cta-hidden",
+      "selector": "[data-primary-cta]",
+      "rect": null,
+      "detail": "no primary CTA found",
+      "screen": "d07-docs",
+      "vp": "768x1024"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "div.knoux-stage__atmosphere",
+      "rect": {
+        "x": 10,
+        "y": 91,
+        "w": 370,
+        "h": 11142.8
+      },
+      "detail": "scroll 422x14931 vs client 370x11143; overflow hidden/hidden",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "div.dev-list.dev-list--select",
+      "rect": {
+        "x": 45,
+        "y": 460.5,
+        "w": 300,
+        "h": 190
+      },
+      "detail": "scroll 300x7435 vs client 300x190; overflow auto/auto",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "nav.docs-reader-module__NMku4a__outline",
+      "rect": {
+        "x": 45,
+        "y": 852.5,
+        "w": 300,
+        "h": 130
+      },
+      "detail": "scroll 299x329 vs client 299x130; overflow auto/auto",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 688,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 740.4,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 792.8,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 863.2,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 933.6,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1004,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1056.4,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1108.8,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1161.2,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1213.6,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1266,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1318.3,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1370.7,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1423.1,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1475.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1527.9,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1580.3,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1650.7,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1703.1,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1755.5,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1825.9,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1896.3,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1966.6,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2019,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2089.4,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2159.8,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2230.2,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2318.6,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2389,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2459.4,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2529.8,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2582.2,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2652.5,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2722.9,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2775.3,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2827.7,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2880.1,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2932.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2984.9,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3037.3,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3089.7,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3142.1,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3194.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3246.8,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3299.2,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3351.6,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3404,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3456.4,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3508.8,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3579.2,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3631.6,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3684,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3754.4,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3824.8,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3895.1,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3965.5,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4035.9,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4106.3,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4176.7,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4247.1,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4317.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4369.9,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4422.3,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4474.7,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4545,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4615.4,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4703.8,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4774.2,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4862.6,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4933,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5039.4,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5145.8,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5252.2,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5358.6,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5447,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5553.3,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5641.7,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5748.1,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5854.5,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5942.9,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6031.3,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6119.7,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6190.1,
+        "w": 300,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6296.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6348.9,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6419.3,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6489.6,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6542,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6612.4,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6664.8,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6735.2,
+        "w": 300,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6805.6,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6894,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6946.4,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6998.8,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7087.2,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7175.5,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7263.9,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7352.3,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7440.7,
+        "w": 300,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7529.1,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7581.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7633.9,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7686.3,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7738.7,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7791.1,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7843.5,
+        "w": 300,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,460 → 345,650",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-0",
+      "rect": {
+        "x": 59,
+        "y": 1008.5,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-3",
+      "rect": {
+        "x": 59,
+        "y": 1921.3,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-7",
+      "rect": {
+        "x": 59,
+        "y": 2397,
+        "w": 272,
+        "h": 39.3
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-14",
+      "rect": {
+        "x": 59,
+        "y": 3774.8,
+        "w": 272,
+        "h": 78.6
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-18",
+      "rect": {
+        "x": 59,
+        "y": 6084.6,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-20",
+      "rect": {
+        "x": 59,
+        "y": 6622,
+        "w": 272,
+        "h": 58.9
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-22",
+      "rect": {
+        "x": 59,
+        "y": 8102.4,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-25",
+      "rect": {
+        "x": 59,
+        "y": 8793,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-28",
+      "rect": {
+        "x": 59,
+        "y": 9043.9,
+        "w": 272,
+        "h": 58.9
+      },
+      "detail": "frame div.dev-panel__body 29,727 → 361,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 852.5,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 879,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 905.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 951.5,
+        "w": 289,
+        "h": 58.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1017,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1043.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1089.5,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1116,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1142.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,852 → 345,844",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h2",
+      "rect": {
+        "x": 252.3,
+        "y": 695.5,
+        "w": 91.7,
+        "h": 18
+      },
+      "detail": "intersection 1651px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 280.5,
+        "y": 802.5,
+        "w": 64.5,
+        "h": 42
+      },
+      "detail": "intersection 2707px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 212.1,
+        "y": 802.5,
+        "w": 63.4,
+        "h": 42
+      },
+      "detail": "intersection 2663px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 852.5,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "intersection 3102px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 103.4,
+        "y": 820.5,
+        "w": 49,
+        "h": 20
+      },
+      "detail": "intersection 979px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 66.7,
+        "y": 820.5,
+        "w": 26.7,
+        "h": 20
+      },
+      "detail": "intersection 534px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 10,
+        "y": 820.5,
+        "w": 46.7,
+        "h": 20
+      },
+      "detail": "intersection 234px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 852.5,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "intersection 2533px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 879,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "intersection 5636px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 905.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "intersection 8128px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 905.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "intersection 3143px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 951.5,
+        "w": 289,
+        "h": 58.5
+      },
+      "detail": "intersection 15177px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-0",
+      "rect": {
+        "x": 59,
+        "y": 1008.5,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "intersection 5342px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 951.5,
+        "w": 289,
+        "h": 58.5
+      },
+      "detail": "intersection 1729px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1017,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "intersection 5636px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1043.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "intersection 3730px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1043.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "intersection 7541px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1089.5,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "intersection 5577px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1116,
+        "w": 289,
+        "h": 19.5
+      },
+      "detail": "intersection 5636px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1142.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "intersection 5401px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1142.5,
+        "w": 289,
+        "h": 39
+      },
+      "detail": "intersection 5870px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-3",
+      "rect": {
+        "x": 59,
+        "y": 1921.3,
+        "w": 272,
+        "h": 19.6
+      },
+      "detail": "intersection 5342px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-7",
+      "rect": {
+        "x": 59,
+        "y": 2397,
+        "w": 272,
+        "h": 39.3
+      },
+      "detail": "intersection 10685px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-14",
+      "rect": {
+        "x": 59,
+        "y": 3774.8,
+        "w": 272,
+        "h": 78.6
+      },
+      "detail": "intersection 13600px²",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "panel-gap",
+      "selector": "section.dev-panel ↔ section.dev-panel",
+      "rect": {
+        "x": 28,
+        "y": 681.5,
+        "w": 334,
+        "h": 10530.4
+      },
+      "detail": "gap 14.0px < 16px",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "cta-hidden",
+      "selector": "[data-primary-cta]",
+      "rect": null,
+      "detail": "no primary CTA found",
+      "screen": "d07-docs",
+      "vp": "390x844"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "div.knoux-stage__atmosphere",
+      "rect": {
+        "x": 10,
+        "y": 91,
+        "w": 340,
+        "h": 12850.5
+      },
+      "detail": "scroll 388x17220 vs client 340x12851; overflow hidden/hidden",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "div.dev-list.dev-list--select",
+      "rect": {
+        "x": 45,
+        "y": 458.9,
+        "w": 270,
+        "h": 190
+      },
+      "detail": "scroll 270x7849 vs client 270x190; overflow auto/auto",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "silent-clip",
+      "selector": "nav.docs-reader-module__NMku4a__outline",
+      "rect": {
+        "x": 45,
+        "y": 883.9,
+        "w": 270,
+        "h": 130
+      },
+      "detail": "scroll 269x349 vs client 269x130; overflow auto/auto",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 652,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 722.4,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 774.8,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 827.2,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 897.6,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 968,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1038.4,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1108.8,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1161.2,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1213.5,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1265.9,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1336.3,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1388.7,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1441.1,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1511.5,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1581.9,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1634.3,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1686.7,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1757.1,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1809.5,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1861.8,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 1932.2,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2002.6,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2073,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2125.4,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2195.8,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2266.2,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2354.6,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2443,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2513.4,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2583.8,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2654.1,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2706.5,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2776.9,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2847.3,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2917.7,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 2970.1,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3040.5,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3092.9,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3145.3,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3197.7,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3268,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3338.4,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3390.8,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3443.2,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3495.6,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3548,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3618.4,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3688.8,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3759.2,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3829.6,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3882,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 3934.3,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4004.7,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4075.1,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4145.5,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4215.9,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4286.3,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4356.7,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4427.1,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4497.5,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4567.9,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4638.3,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4708.6,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4779,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4849.4,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 4937.8,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5026.2,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5096.6,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5185,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5255.4,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5361.8,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5468.2,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5574.5,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5680.9,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5787.3,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5893.7,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 5982.1,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6088.5,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6194.9,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6283.3,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6371.7,
+        "w": 270,
+        "h": 124.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6496.1,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6566.5,
+        "w": 270,
+        "h": 106.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6672.8,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6743.2,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6813.6,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6884,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 6954.4,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7024.8,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7077.2,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7147.6,
+        "w": 270,
+        "h": 70.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7218,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7306.4,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7358.8,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7411.1,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7499.5,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7587.9,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7676.3,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7764.7,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7853.1,
+        "w": 270,
+        "h": 88.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7941.5,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 7993.9,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 8046.3,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 8098.7,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 8151,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 8203.4,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 45,
+        "y": 8255.8,
+        "w": 270,
+        "h": 52.4
+      },
+      "detail": "frame div.dev-list.dev-list--select 45,459 → 315,649",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 250.5,
+        "y": 833.9,
+        "w": 64.5,
+        "h": 42
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "button",
+      "rect": {
+        "x": 182.1,
+        "y": 833.9,
+        "w": 63.4,
+        "h": 42
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-0",
+      "rect": {
+        "x": 59,
+        "y": 1039.9,
+        "w": 242,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-3",
+      "rect": {
+        "x": 59,
+        "y": 2046.1,
+        "w": 242,
+        "h": 39.3
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-7",
+      "rect": {
+        "x": 59,
+        "y": 2587.6,
+        "w": 242,
+        "h": 39.3
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-14",
+      "rect": {
+        "x": 59,
+        "y": 4104.9,
+        "w": 242,
+        "h": 78.6
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-18",
+      "rect": {
+        "x": 59,
+        "y": 6737,
+        "w": 242,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-20",
+      "rect": {
+        "x": 59,
+        "y": 7366.9,
+        "w": 242,
+        "h": 78.6
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-22",
+      "rect": {
+        "x": 59,
+        "y": 9097.8,
+        "w": 242,
+        "h": 39.3
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-25",
+      "rect": {
+        "x": 59,
+        "y": 10015.9,
+        "w": 242,
+        "h": 19.6
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "h3#doc-section-28",
+      "rect": {
+        "x": 59,
+        "y": 10265.8,
+        "w": 242,
+        "h": 58.9
+      },
+      "detail": "frame div.dev-panel__body 29,726 → 331,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 883.9,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 910.4,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 936.9,
+        "w": 259,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 982.9,
+        "w": 259,
+        "h": 58.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1048.4,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1074.9,
+        "w": 259,
+        "h": 58.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1140.4,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1166.9,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "out-of-frame",
+      "selector": "a",
+      "rect": {
+        "x": 45,
+        "y": 1193.4,
+        "w": 259,
+        "h": 39
+      },
+      "detail": "frame nav.docs-reader-module__NMku4a__outline 45,884 → 315,800",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h2",
+      "rect": {
+        "x": 222.3,
+        "y": 693.9,
+        "w": 91.7,
+        "h": 18
+      },
+      "detail": "intersection 1651px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 103.4,
+        "y": 776.5,
+        "w": 49,
+        "h": 20
+      },
+      "detail": "intersection 979px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 66.7,
+        "y": 776.5,
+        "w": 26.7,
+        "h": 20
+      },
+      "detail": "intersection 534px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 10,
+        "y": 776.5,
+        "w": 46.7,
+        "h": 20
+      },
+      "detail": "intersection 234px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 250.5,
+        "y": 833.9,
+        "w": 64.5,
+        "h": 42
+      },
+      "detail": "intersection 2707px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ button",
+      "rect": {
+        "x": 182.1,
+        "y": 833.9,
+        "w": 63.4,
+        "h": 42
+      },
+      "detail": "intersection 2663px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 883.9,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "intersection 3557px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 883.9,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "intersection 1493px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 910.4,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "intersection 5051px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 936.9,
+        "w": 259,
+        "h": 39
+      },
+      "detail": "intersection 8061px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 936.9,
+        "w": 259,
+        "h": 39
+      },
+      "detail": "intersection 2040px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 982.9,
+        "w": 259,
+        "h": 58.5
+      },
+      "detail": "intersection 14379px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-0",
+      "rect": {
+        "x": 59,
+        "y": 1039.9,
+        "w": 242,
+        "h": 19.6
+      },
+      "detail": "intersection 4753px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1048.4,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "intersection 5051px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1074.9,
+        "w": 259,
+        "h": 58.5
+      },
+      "detail": "intersection 8782px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1074.9,
+        "w": 259,
+        "h": 58.5
+      },
+      "detail": "intersection 6370px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1140.4,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "intersection 5051px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1166.9,
+        "w": 259,
+        "h": 19.5
+      },
+      "detail": "intersection 5051px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1193.4,
+        "w": 259,
+        "h": 39
+      },
+      "detail": "intersection 5229px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ a",
+      "rect": {
+        "x": 45,
+        "y": 1193.4,
+        "w": 259,
+        "h": 39
+      },
+      "detail": "intersection 4872px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-3",
+      "rect": {
+        "x": 59,
+        "y": 2046.1,
+        "w": 242,
+        "h": 39.3
+      },
+      "detail": "intersection 6519px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-3",
+      "rect": {
+        "x": 59,
+        "y": 2046.1,
+        "w": 242,
+        "h": 39.3
+      },
+      "detail": "intersection 2987px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-7",
+      "rect": {
+        "x": 59,
+        "y": 2587.6,
+        "w": 242,
+        "h": 39.3
+      },
+      "detail": "intersection 9506px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "overlap",
+      "selector": "button ↔ h3#doc-section-14",
+      "rect": {
+        "x": 59,
+        "y": 4104.9,
+        "w": 242,
+        "h": 78.6
+      },
+      "detail": "intersection 9831px²",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "panel-gap",
+      "selector": "section.dev-panel ↔ section.dev-panel",
+      "rect": {
+        "x": 28,
+        "y": 679.9,
+        "w": 304,
+        "h": 12240.9
+      },
+      "detail": "gap 14.0px < 16px",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    },
+    {
+      "rule": "cta-hidden",
+      "selector": "[data-primary-cta]",
+      "rect": null,
+      "detail": "no primary CTA found",
+      "screen": "d07-docs",
+      "vp": "360x800"
+    }
+  ],
+  "exceptions": [],
+  "errors": [],
+  "results": [
+    {
+      "screen": "d07-docs",
+      "vp": "768x1024",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "url": "http://127.0.0.1:3337/build/docs",
+      "metrics": {
+        "viewport": {
+          "w": 768,
+          "h": 1024
+        },
+        "document": {
+          "w": 768,
+          "h": 1024
+        },
+        "visibleElements": 839,
+        "importantElements": 158,
+        "cta": null,
+        "tabSets": []
+      },
+      "violationCount": 121,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d07-docs",
+      "vp": "390x844",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "url": "http://127.0.0.1:3337/build/docs",
+      "metrics": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "document": {
+          "w": 390,
+          "h": 844
+        },
+        "visibleElements": 817,
+        "importantElements": 145,
+        "cta": null,
+        "tabSets": []
+      },
+      "violationCount": 154,
+      "exceptionCount": 0
+    },
+    {
+      "screen": "d07-docs",
+      "vp": "360x800",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "url": "http://127.0.0.1:3337/build/docs",
+      "metrics": {
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "document": {
+          "w": 360,
+          "h": 800
+        },
+        "visibleElements": 816,
+        "importantElements": 145,
+        "cta": null,
+        "tabSets": []
+      },
+      "violationCount": 157,
+      "exceptionCount": 0
+    }
+  ]
+}

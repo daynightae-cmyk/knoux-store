@@ -1,0 +1,374 @@
+{
+ "apiStatus": 200,
+ "apiCount": 0,
+ "profiles": [
+  {
+   "slug": "3d_art_director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "creative_lead",
+    "scene_spec",
+    "camera_specs",
+    "lighting_rig",
+    "material_library",
+    "style_guide",
+    "asset_list"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "3d_creator",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "art_director",
+    "validation_reports",
+    "optimized_assets"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "architect",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "lead_engineer",
+    "architecture_spec",
+    "api_contracts",
+    "data_models",
+    "infrastructure_plan",
+    "adr_records"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "brand_director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "brand_owner",
+    "brand_guidelines",
+    "logo_system",
+    "color_palette",
+    "typography_system",
+    "asset_library"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "code_reviewer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "review_report",
+    "findings_list",
+    "approval_decision"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "copy_studio",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "copy_documents",
+    "localization_files"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "design_system",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "design_lead",
+    "engineering_lead",
+    "token_packages",
+    "component_library",
+    "documentation_site",
+    "test_suite",
+    "migration_tools"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "director",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "certification_report",
+    "handoff_audit"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "frontend_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "tool_typecheck",
+    "tool_lint",
+    "structured_output",
+    "long_context",
+    "component_code"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "fullstack_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "tool_typecheck",
+    "structured_output",
+    "long_context",
+    "engineering_lead",
+    "security_reviewer",
+    "api_code",
+    "auth_code",
+    "integration_code",
+    "observability_config"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "motion_studio",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "animation_specs",
+    "transition_specs",
+    "easing_system",
+    "implementation_code",
+    "performance_report"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "planner",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "tool_estimation",
+    "structured_output",
+    "long_context",
+    "project_plan",
+    "task_board",
+    "milestone_calendar",
+    "dependency_graph"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "researcher",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "research_report",
+    "annotated_bibliography",
+    "evidence_matrix"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "security_reviewer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "security_lead",
+    "security_report",
+    "remediation_plan",
+    "compliance_certificate"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "strategist",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "audience_personas"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "test_engineer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "test_files",
+    "test_plan",
+    "ci_config",
+    "coverage_report"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "ui_designer",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "design_lead",
+    "screen_specs",
+    "component_specs",
+    "design_tokens",
+    "responsive_specs",
+    "interaction_specs",
+    "motion_specs"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "ux_researcher",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "journey_maps",
+    "site_maps",
+    "persona_documents",
+    "accessibility_spec",
+    "test_protocols"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "visual_qa",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "comparison_report",
+    "discrepancy_list",
+    "diff_images"
+   ],
+   "clipped": 2,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  },
+  {
+   "slug": "web_builder",
+   "http": 200,
+   "title": "الوكلاء",
+   "snake": [
+    "structured_output",
+    "long_context",
+    "engineering_lead",
+    "web_project",
+    "build_artifacts",
+    "deployment_package",
+    "performance_report"
+   ],
+   "clipped": 1,
+   "hOv": false,
+   "bodyScroll": 941,
+   "vh": 941
+  }
+ ],
+ "copied": false,
+ "extra": [
+  {
+   "route": "/build/agents/studio?splash=off",
+   "http": 200,
+   "title": "الوكلاء",
+   "bodyScroll": 941,
+   "vh": 941,
+   "hOv": false,
+   "clipped": 0,
+   "snake": []
+  },
+  {
+   "route": "/build/agents/workflows?splash=off",
+   "http": 200,
+   "title": "الوكلاء",
+   "bodyScroll": 941,
+   "vh": 941,
+   "hOv": false,
+   "clipped": 0,
+   "snake": []
+  }
+ ],
+ "consoleErrors": [],
+ "bad": []
+}

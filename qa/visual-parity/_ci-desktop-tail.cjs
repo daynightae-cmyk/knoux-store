@@ -1,0 +1,10 @@
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const log = execFileSync('gh', ['run', 'view', '52250611512', '--job', '161580771537', '--log'], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+fs.writeFileSync('D:/Temp/opencode/_ci-desktop-cancelled.log', log);
+const lines = log.split(/\r?\n/);
+console.log('lines', lines.length);
+for (const l of lines.slice(0, 4)) console.log('HEAD', l.slice(0, 180));
+for (const l of lines.slice(-25)) console.log('TAIL', l.slice(0, 200));
+const stepLines = lines.filter(l => /##\[group\]|Run npx playwright|End-to-end|Cancelled|cancel/i.test(l)).slice(0, 20);
+for (const l of stepLines) console.log('STEP', l.slice(0, 200));

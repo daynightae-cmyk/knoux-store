@@ -1,0 +1,49 @@
+
+Running 1 test using 1 worker
+
+
+(node:11864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/1] [desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900
+  1) [desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900 ─────
+
+    Error: expect(locator).toHaveAccessibleName(expected) failed
+
+    Locator: getByRole('dialog', { name: 'KNOuX Assistant' }).getByRole('button', { name: /^Choose model/ })
+    Expected pattern: /gemini \/ Thinking/
+    Received string:  "Choose model · AUTO · eligible runtime"
+    Timeout: 15000ms
+
+    Call log:
+      - Expect "toHaveAccessibleName" getByRole('dialog', { name: 'KNOuX Assistant' }).getByRole('button', { name: /^Choose model/ }) with timeout 15000ms
+      - waiting for getByRole('dialog', { name: 'KNOuX Assistant' }).getByRole('button', { name: /^Choose model/ })
+        33 × locator resolved to <button type="button" aria-expanded="true" aria-haspopup="dialog" aria-controls="_r_0_-popover" class="_8eVbha_composerPickerTrigger" aria-label="Choose model · AUTO · eligible runtime">…</button>
+           - unexpected value "Choose model · AUTO · eligible runtime"
+
+
+      79 |   await search.press('ArrowDown');
+      80 |   await search.press('Enter');
+    > 81 |   await expect(modelPicker).toHaveAccessibleName(/gemini \/ Thinking/);
+         |                             ^
+      82 |
+      83 |   // Cycle through profiles via the native R3 select.
+      84 |   for (const profile of ['FAST', 'BALANCED', 'DEEP', 'MAX']) {
+        at K:\Knoux Projects\KNOuX Store\Base\e2e\build-generator-visual.spec.ts:81:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    e2e\.artifacts-11864\build-generator-visual-generator-visual-contract-1440x900-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: e2e\.artifacts-11864\build-generator-visual-generator-visual-contract-1440x900-desktop\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    e2e\.artifacts-11864\build-generator-visual-generator-visual-contract-1440x900-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace e2e\.artifacts-11864\build-generator-visual-generator-visual-contract-1440x900-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [desktop] › e2e\build-generator-visual.spec.ts:31:39 › generator visual contract 1440x900 ──────
