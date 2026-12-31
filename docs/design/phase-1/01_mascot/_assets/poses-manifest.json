@@ -1,0 +1,90 @@
+{
+  "source": "git show HEAD:src/components/mascot/KnouxMascot.tsx + mascot.module.css",
+  "generated": "2026-12-31T06:43:05.463Z",
+  "poses": [
+    {
+      "pose": "dormant",
+      "anger": 0,
+      "file": "_assets/poses/dormant.png",
+      "transparent": "_assets/poses-transparent/dormant.png",
+      "svgLen": 10476
+    },
+    {
+      "pose": "idle",
+      "anger": 0,
+      "file": "_assets/poses/idle.png",
+      "transparent": "_assets/poses-transparent/idle.png",
+      "svgLen": 10473
+    },
+    {
+      "pose": "writing",
+      "anger": 0,
+      "file": "_assets/poses/writing.png",
+      "transparent": "_assets/poses-transparent/writing.png",
+      "svgLen": 10507
+    },
+    {
+      "pose": "waiting",
+      "anger": 0,
+      "file": "_assets/poses/waiting.png",
+      "transparent": "_assets/poses-transparent/waiting.png",
+      "svgLen": 10476
+    },
+    {
+      "pose": "success",
+      "anger": 0,
+      "file": "_assets/poses/success.png",
+      "transparent": "_assets/poses-transparent/success.png",
+      "svgLen": 10476
+    },
+    {
+      "pose": "error",
+      "anger": 3,
+      "file": "_assets/poses/error.png",
+      "transparent": "_assets/poses-transparent/error.png",
+      "svgLen": 10474
+    },
+    {
+      "pose": "error",
+      "anger": 0,
+      "file": "_assets/poses/error-anger0.png",
+      "transparent": "_assets/poses-transparent/error-anger0.png",
+      "svgLen": 10474
+    },
+    {
+      "pose": "error",
+      "anger": 1,
+      "file": "_assets/poses/error-anger1.png",
+      "transparent": "_assets/poses-transparent/error-anger1.png",
+      "svgLen": 10474
+    },
+    {
+      "pose": "error",
+      "anger": 2,
+      "file": "_assets/poses/error-anger2.png",
+      "transparent": "_assets/poses-transparent/error-anger2.png",
+      "svgLen": 10474
+    },
+    {
+      "pose": "cancelled",
+      "anger": 0,
+      "file": "_assets/poses/cancelled.png",
+      "transparent": "_assets/poses-transparent/cancelled.png",
+      "svgLen": 10478
+    },
+    {
+      "pose": "flying",
+      "anger": 0,
+      "file": "_assets/poses/flying.png",
+      "transparent": "_assets/poses-transparent/flying.png",
+      "svgLen": 10475
+    },
+    {
+      "pose": "cheer",
+      "anger": 0,
+      "file": "_assets/poses/cheer.png",
+      "transparent": "_assets/poses-transparent/cheer.png",
+      "svgLen": 10474
+    }
+  ]
+}

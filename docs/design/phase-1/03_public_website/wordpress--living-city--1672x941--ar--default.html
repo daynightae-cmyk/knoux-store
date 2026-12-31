@@ -1,0 +1,414 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>wordpress--living-city--1672x941--ar--default</title>
+<link rel="stylesheet" href="../tools/board.css">
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== The Living City — /wordpress — DESIGN ONLY (Phase 1) =====
+     العالم: registry.ts row ['city','02',['/wordpress'],['The Living City','المدينة الحية','زندہ شہر'],GOLD]
+     البيانات: 6 قوالب + 6 إضافات من استجابة /wordpress الحيّة (queryThemes/queryPlugins perPage=6 → دليل WordPress.org)
+     سجل إصدارات KNOuX: 0 (data/wordpress.ts — الكتالوج فارغ عمدًا) → «أرض البناء» */
+  html,body{overflow:hidden}
+  body.wc{width:1672px;height:941px;position:relative;background:var(--bg-0);color:var(--text-1);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;overflow:hidden}
+  .wc-world{position:absolute;inset:0;overflow:hidden;
+    background:
+      radial-gradient(44% 40% at 88% 4%, color-mix(in srgb,var(--brand) 24%,transparent), transparent 70%),
+      radial-gradient(40% 34% at 60% 44%, color-mix(in srgb,var(--brand) 13%,transparent), transparent 72%),
+      radial-gradient(46% 36% at 4% 98%, color-mix(in srgb,var(--gold) 12%,transparent), transparent 72%),
+      radial-gradient(34% 30% at 0% 6%, color-mix(in srgb,var(--violet-soft) 9%,transparent), transparent 70%),
+      var(--bg-0)}
+  .wc-stars{position:absolute;inset:0;pointer-events:none;opacity:.75;background-image:
+    radial-gradient(1.6px 1.6px at 7% 15%, color-mix(in srgb,var(--text-1) 65%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 14% 42%, color-mix(in srgb,var(--text-2) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 24% 9%, color-mix(in srgb,var(--text-1) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 36% 30%, color-mix(in srgb,var(--text-3) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 12%, color-mix(in srgb,var(--text-2) 45%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 8%, color-mix(in srgb,var(--text-2) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 81% 18%, color-mix(in srgb,var(--text-1) 45%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 93% 44%, color-mix(in srgb,var(--text-3) 50%,transparent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 97% 74%, color-mix(in srgb,var(--text-2) 40%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 4% 70%, color-mix(in srgb,var(--text-2) 42%,transparent) 50%, transparent 51%)}
+
+  /* ---------- SiteHeader — RED LINE (replica of the live canonical header) ---------- */
+  .ks-header{position:absolute;top:0;left:0;right:0;height:78px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.3vw,24px);border-bottom:1px solid transparent;background:linear-gradient(180deg, color-mix(in srgb,var(--bg-0) 70%,transparent), transparent)}
+  .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.075em;color:var(--text-1);text-decoration:none;white-space:nowrap}
+  .brand-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 16px color-mix(in srgb,var(--brand) 90%,transparent)}
+  .brand-end{align-self:flex-start;font-size:10px;letter-spacing:0;font-weight:600;color:var(--text-2)}
+  .desktop-nav{display:flex;gap:clamp(8px,1.1vw,20px);margin-inline-start:clamp(16px,2.5vw,40px);align-items:center}
+  .desktop-nav a{font:400 10px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.12em;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .desktop-nav a.cur{color:var(--text-1);text-shadow:0 0 14px color-mix(in srgb,var(--gold) 60%,transparent)}
+  .h-actions{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;color:var(--text-2);white-space:nowrap}
+  .wake{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:8px;color:var(--gold)}
+  .wake i{font:600 10px 'JetBrains Mono';font-style:normal;width:16px;height:16px;display:grid;place-items:center;border-radius:4px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+  .lang{display:inline-flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--text-3) 40%,transparent);border-radius:8px;color:var(--text-1)}
+  .search{display:inline-flex;align-items:center;gap:8px;color:var(--text-1)}
+  .search kbd{font:400 10px 'JetBrains Mono';color:var(--text-3);padding:4px 6px;border:1px solid color-mix(in srgb,var(--text-3) 35%,transparent);border-radius:5px;letter-spacing:0}
+
+  /* ---------- title block (inline-start = right in RTL) ---------- */
+  .wc-title{position:absolute;inset-inline-start:70px;top:138px;width:356px;z-index:6;display:flex;flex-direction:column;gap:12px}
+  .wc-eyebrow{display:flex;align-items:center;gap:9px;font:600 12px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.06em;color:var(--gold);white-space:nowrap}
+  .wc-eyebrow::before{content:'';width:22px;height:2px;border-radius:2px;background:var(--gold);flex:none}
+  .wc-eyebrow em{font:600 9.5px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.2em;color:color-mix(in srgb,var(--gold) 70%, var(--text-3))}
+  .wc-title h1{margin:0;font:600 50px/1.06 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.02em;color:var(--text-1)}
+  .wc-title h1 em{display:block;font-style:normal;color:transparent;background:linear-gradient(120deg,var(--gold) 0%,var(--violet-soft) 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:5px}
+  .wc-lede{font:400 14.5px/1.7 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .wc-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .wc-fact{display:inline-flex;align-items:center;gap:6px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 34%,transparent);background:color-mix(in srgb,var(--bg-1) 72%,transparent);white-space:nowrap}
+  .wc-fact i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 70%,transparent);flex:none}
+  .wc-fact b{font:600 11px 'JetBrains Mono',monospace;color:var(--text-1)}
+  .wc-fact.zero{border-color:color-mix(in srgb,var(--gold) 50%,transparent);border-style:dashed}
+  .wc-fact.zero i{background:transparent;border:1.5px solid var(--gold);box-shadow:none}
+
+  /* ---------- stage (760×620 SVG, 1:1 coords) ---------- */
+  .wc-stage{position:absolute;left:460px;top:126px;width:760px;height:620px;z-index:2}
+  .wc-stage svg{position:absolute;inset:0;width:760px;height:620px;display:block;overflow:visible}
+  .wc-cap{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--bg-0) 66%,transparent);z-index:4;line-height:1.15}
+  .wc-cap b{font:600 12.5px/1.2 'Space Grotesk',sans-serif;color:var(--text-1)}
+  .wc-cap span{font:400 9.5px/1.2 'JetBrains Mono',monospace;color:var(--text-3)}
+  .wc-cap.plot b{color:var(--gold)}
+  .wc-cap.plot span{color:var(--violet-soft)}
+  .wc-coreCap{position:absolute;left:376px;top:556px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;z-index:5;white-space:nowrap;font:600 12.5px 'Space Grotesk',sans-serif;color:var(--text-1)}
+  .wc-coreCap i{font-style:normal;color:var(--gold);font-size:13px;line-height:1}
+  .wc-coreCap span{font:400 9.5px 'JetBrains Mono',monospace;color:var(--gold)}
+
+  /* ---------- power grid panel (inline-end = left in RTL) ---------- */
+  .wc-grid{position:absolute;inset-inline-end:60px;top:110px;width:380px;z-index:6;display:flex;flex-direction:column;gap:9px;padding:15px 16px 13px;border-radius:18px;
+    border:1px solid color-mix(in srgb,var(--brand) 38%,transparent);background:color-mix(in srgb,var(--bg-1) 84%,transparent);
+    box-shadow:0 0 24px color-mix(in srgb,var(--brand) 22%,transparent), 0 0 80px color-mix(in srgb,var(--brand) 12%,transparent), inset 0 1px 0 color-mix(in srgb,var(--text-1) 10%,transparent)}
+  .wc-kicker{display:flex;align-items:center;gap:8px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.06em;color:var(--gold)}
+  .wc-kicker::before{content:'';width:16px;height:2px;border-radius:2px;background:var(--gold);flex:none}
+  .wc-kicker em{font:600 9px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.2em;color:color-mix(in srgb,var(--gold) 68%, var(--text-3))}
+  .wc-gridHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .wc-gridHead h2{margin:0;font:700 22px/1.2 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1)}
+  .wc-src{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .wc-list{list-style:none;display:flex;flex-direction:column;gap:4px;margin:0;padding:0}
+  .wc-item{display:grid;grid-template-columns:24px 1fr auto;grid-template-rows:auto auto;column-gap:8px;row-gap:1px;align-items:center;padding:6px 9px;border-radius:12px;border:1px solid color-mix(in srgb,var(--brand) 16%,transparent);background:color-mix(in srgb,var(--bg-2) 36%,transparent)}
+  .wc-idx{grid-row:1 / span 2;font:600 10px 'JetBrains Mono',monospace;color:var(--text-4);width:22px;height:22px;display:grid;place-items:center;border-radius:7px;border:1px solid color-mix(in srgb,var(--text-3) 30%,transparent)}
+  .wc-nm{grid-column:2;direction:ltr;text-align:right;font:600 12px/1.3 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wc-meta{grid-column:2;direction:ltr;text-align:right;font:400 9.5px/1.3 'JetBrains Mono',monospace;color:var(--text-3);white-space:nowrap}
+  .wc-meta b{color:var(--text-2);font-weight:600}
+  .wc-on{grid-column:3;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:5px;font:600 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--gold);white-space:nowrap;padding:3px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+  .wc-on i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px color-mix(in srgb,var(--gold) 75%,transparent)}
+  .wc-item.sel{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 8%, color-mix(in srgb,var(--bg-2) 60%,transparent));box-shadow:0 0 18px color-mix(in srgb,var(--gold) 16%,transparent)}
+  .wc-item.sel .wc-idx{color:var(--bg-0);background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px color-mix(in srgb,var(--gold) 55%,transparent)}
+  .wc-sel{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--bg-0) 42%,transparent)}
+  .wc-selTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .wc-selTop b{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--gold)}
+  .wc-selTop span{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .wc-selName{direction:ltr;text-align:right;font:600 13px/1.3 'Space Grotesk',sans-serif;color:var(--text-1)}
+  .wc-selLine{direction:ltr;text-align:right;font:400 10px/1.4 'JetBrains Mono',monospace;color:var(--text-2)}
+  .wc-badges{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+  .wc-b{display:inline-flex;align-items:center;gap:4px;font:400 10px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--bg-2) 70%,transparent);border:1px solid color-mix(in srgb,var(--text-3) 26%,transparent);white-space:nowrap}
+  .wc-b b{font:600 10px 'JetBrains Mono',monospace;color:var(--gold)}
+  .wc-hint{font:400 11px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3)}
+  .wc-hint b{color:var(--violet-soft);font-weight:600}
+  .wc-gridFoot{font:400 9.5px/1.5 'IBM Plex Sans Arabic',sans-serif;color:var(--text-4);display:flex;justify-content:space-between;gap:8px}
+  .wc-gridFoot span{white-space:nowrap}
+
+  /* ---------- districts dock (inside 941) ---------- */
+  .wc-dock{position:absolute;left:60px;right:110px;bottom:16px;z-index:6;display:flex;flex-direction:column;gap:8px;padding:11px 16px 10px;border-radius:16px;
+    border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-1) 74%,transparent);
+    box-shadow:0 0 22px color-mix(in srgb,var(--brand) 16%,transparent), inset 0 1px 0 color-mix(in srgb,var(--text-1) 8%,transparent)}
+  .wc-dockTop{display:flex;align-items:center;gap:10px}
+  .wc-dockLbl{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--gold);white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+  .wc-dockLbl::before{content:'';width:14px;height:2px;border-radius:2px;background:var(--gold)}
+  .wc-dockLbl em{font:600 9px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.18em;color:color-mix(in srgb,var(--gold) 64%, var(--text-3))}
+  .wc-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex:1}
+  .wc-tile{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:11px;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);background:color-mix(in srgb,var(--bg-2) 44%,transparent);text-decoration:none;min-width:0}
+  .wc-tile i{font:600 9.5px 'JetBrains Mono',monospace;font-style:normal;color:var(--gold);flex:none}
+  .wc-tile b{display:flex;flex-direction:column;gap:1px;min-width:0;text-align:right}
+  .wc-tile b em{font:600 12.5px/1.2 'IBM Plex Sans Arabic',sans-serif;font-style:normal;color:var(--text-1);white-space:nowrap}
+  .wc-tile b span{font:400 9px/1.2 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wc-tile u{margin-inline-start:auto;font:400 12px 'JetBrains Mono',monospace;text-decoration:none;color:var(--violet-soft);flex:none}
+  .wc-dockBot{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid color-mix(in srgb,var(--brand) 18%,transparent);padding-top:7px}
+  .wc-land{display:inline-flex;align-items:center;gap:8px;font:400 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);white-space:nowrap}
+  .wc-land i{width:9px;height:9px;border-radius:3px;border:1.5px dashed var(--gold);flex:none}
+  .wc-land b{font:600 11px 'JetBrains Mono',monospace;color:var(--gold)}
+  .wc-next{display:inline-flex;align-items:center;gap:7px;font:600 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);white-space:nowrap}
+  .wc-next span{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .wc-next u{text-decoration:none;color:var(--gold);font:600 12px 'JetBrains Mono',monospace}
+  .wc-stamp{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-4);letter-spacing:.02em;white-space:nowrap}
+
+  /* ---------- mascot dock (64×81, inline-start = right in RTL) ---------- */
+  .wc-mascot{position:absolute;inset-inline-start:14px;bottom:18px;width:64px;height:81px;z-index:8}
+  .wc-mascot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--gold) 38%,transparent))}
+</style>
+</head>
+<body class="wc">
+<div class="wc-world">
+  <header class="ks-header" aria-label="رأس الموقع">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>KNOuX<span class="brand-end">r</span></a>
+    <nav class="desktop-nav" aria-label="الأقسام">
+      <a href="#">سيجنال</a><a href="#">البرمجيات</a><a class="cur" href="#">ووردپرس</a><a href="#">الويب</a><a href="#">النمو</a><a href="#">الإبداع</a><a href="#">الحلول</a><a href="#">البناء</a>
+    </nav>
+    <div class="h-actions">
+      <span class="wake"><i>K</i> استيقظ</span>
+      <span class="lang">English <b style="font-weight:400;color:var(--text-3)">⌄</b></span>
+      <span>الدخول</span>
+      <span class="search">بحث <kbd>⌘K</kbd></span>
+    </div>
+  </header>
+
+  <div class="wc-stars" aria-hidden="true"></div>
+
+  <!-- title block -->
+  <header class="wc-title">
+    <p class="wc-eyebrow">العالم 02 · المدينة الحية <em>THE LIVING CITY</em></p>
+    <h1>المدينةُ الحيّة. <em>تُضاءُ بإضافة.</em></h1>
+    <p class="wc-lede">القوالب مبانٍ، والإضافات شبكة كهرباء، والمكوّنات طوب، والمواقع الأولية أحياء. اختر إضافةً فيُضاء حيُّها.</p>
+    <div class="wc-facts">
+      <span class="wc-fact"><i></i>القوالب <b>6</b> مبانٍ</span>
+      <span class="wc-fact"><i></i>الإضافات <b>6</b> شبكة</span>
+      <span class="wc-fact zero"><i></i>إصدارات KNOuX <b>0</b> أرض</span>
+    </div>
+  </header>
+
+  <!-- ============ CITY STAGE 760×620 ============ -->
+  <div class="wc-stage">
+    <svg viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="wc-nebula" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="var(--brand)" stop-opacity=".30"/><stop offset="55%" stop-color="var(--brand)" stop-opacity=".12"/><stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="wc-floor" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".20"/><stop offset="55%" stop-color="var(--gold)" stop-opacity=".07"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+        <radialGradient id="wc-core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".42"/><stop offset="60%" stop-color="var(--gold)" stop-opacity=".12"/><stop offset="100%" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wc-cable" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".85"/><stop offset="45%" stop-color="var(--violet-soft)" stop-opacity=".5"/><stop offset="100%" stop-color="var(--brand)" stop-opacity=".35"/></linearGradient>
+        <!-- brick-windows: every building is built from blocks (الطوب) -->
+        <pattern id="wc-pw-a" width="24" height="30" patternUnits="userSpaceOnUse">
+          <rect x="3" y="6" width="8" height="12" rx="1" fill="var(--gold)" opacity=".68"/>
+          <rect x="14" y="6" width="8" height="12" rx="1" fill="var(--violet-soft)" opacity=".2"/>
+          <rect x="3" y="21" width="8" height="4" rx="1" fill="var(--violet-soft)" opacity=".18"/>
+          <rect x="14" y="21" width="8" height="4" rx="1" fill="var(--gold)" opacity=".32"/>
+        </pattern>
+        <pattern id="wc-pw-b" width="24" height="30" patternUnits="userSpaceOnUse">
+          <rect x="3" y="6" width="8" height="12" rx="1" fill="var(--violet-soft)" opacity=".22"/>
+          <rect x="14" y="6" width="8" height="12" rx="1" fill="var(--gold)" opacity=".55"/>
+          <rect x="3" y="21" width="8" height="4" rx="1" fill="var(--gold)" opacity=".3"/>
+          <rect x="14" y="21" width="8" height="4" rx="1" fill="var(--violet-soft)" opacity=".16"/>
+        </pattern>
+        <pattern id="wc-pw-c" width="24" height="30" patternUnits="userSpaceOnUse">
+          <rect x="3" y="6" width="8" height="12" rx="1" fill="var(--violet-soft)" opacity=".2"/>
+          <rect x="14" y="6" width="8" height="12" rx="1" fill="var(--violet-soft)" opacity=".14"/>
+          <rect x="3" y="21" width="8" height="4" rx="1" fill="var(--gold)" opacity=".42"/>
+          <rect x="14" y="21" width="8" height="4" rx="1" fill="var(--gold)" opacity=".25"/>
+        </pattern>
+      </defs>
+
+      <!-- nebula + far skyline haze -->
+      <ellipse cx="380" cy="400" rx="380" ry="236" fill="url(#wc-nebula)" opacity=".6"/>
+      <g fill="var(--text-2)" opacity=".5">
+        <circle cx="40" cy="70" r="1.6"/><circle cx="120" cy="36" r="1.2"/><circle cx="212" cy="84" r="1.4"/><circle cx="300" cy="40" r="1.2"/><circle cx="386" cy="96" r="1.6"/><circle cx="470" cy="52" r="1.2"/><circle cx="560" cy="80" r="1.4"/><circle cx="640" cy="38" r="1.2"/><circle cx="710" cy="92" r="1.6"/><circle cx="736" cy="200" r="1.2"/><circle cx="22" cy="180" r="1.2"/>
+      </g>
+      <!-- faint far towers (depth layer 1) -->
+      <g fill="var(--brand)" opacity=".1">
+        <rect x="0" y="400" width="34" height="80"/><rect x="128" y="372" width="18" height="108"/><rect x="322" y="356" width="16" height="124"/><rect x="546" y="384" width="14" height="96"/><rect x="742" y="410" width="18" height="70"/>
+      </g>
+
+      <!-- perspective floor -->
+      <ellipse cx="376" cy="560" rx="372" ry="66" fill="url(#wc-floor)"/>
+      <g stroke="var(--brand)" stroke-width="1">
+        <line x1="376" y1="380" x2="-90" y2="620" stroke-opacity=".14"/><line x1="376" y1="380" x2="30" y2="620" stroke-opacity=".14"/>
+        <line x1="376" y1="380" x2="140" y2="620" stroke-opacity=".15"/><line x1="376" y1="380" x2="250" y2="620" stroke-opacity=".16"/>
+        <line x1="376" y1="380" x2="330" y2="620" stroke-opacity=".16"/><line x1="376" y1="380" x2="376" y2="620" stroke-opacity=".16"/>
+        <line x1="376" y1="380" x2="422" y2="620" stroke-opacity=".16"/><line x1="376" y1="380" x2="500" y2="620" stroke-opacity=".16"/>
+        <line x1="376" y1="380" x2="610" y2="620" stroke-opacity=".15"/><line x1="376" y1="380" x2="720" y2="620" stroke-opacity=".14"/>
+        <line x1="376" y1="380" x2="840" y2="620" stroke-opacity=".14"/>
+        <line x1="0" y1="494" x2="760" y2="494" stroke-opacity=".12"/><line x1="0" y1="512" x2="760" y2="512" stroke-opacity=".10"/>
+        <line x1="0" y1="536" x2="760" y2="536" stroke-opacity=".09"/><line x1="0" y1="566" x2="760" y2="566" stroke-opacity=".07"/><line x1="0" y1="602" x2="760" y2="602" stroke-opacity=".05"/>
+      </g>
+
+      <!-- power cables from the grid core up behind the buildings -->
+      <g fill="none" stroke-linecap="round">
+        <g stroke="var(--gold)" stroke-opacity=".10" stroke-width="9">
+          <path d="M 376 536 Q 376 300 82.5 214"/><path d="M 376 536 Q 177 440 177 302"/><path d="M 376 536 Q 273 360 273 166"/><path d="M 376 536 L 376 240"/><path d="M 376 536 Q 474 340 474 138"/><path d="M 376 536 Q 603 380 603 194"/>
+        </g>
+        <g stroke="url(#wc-cable)" stroke-width="1.8">
+          <path d="M 376 536 Q 376 300 82.5 214"/><path d="M 376 536 Q 177 440 177 302"/><path d="M 376 536 Q 273 360 273 166"/><path d="M 376 536 L 376 240"/><path d="M 376 536 Q 474 340 474 138"/><path d="M 376 536 Q 603 380 603 194"/>
+        </g>
+        <!-- pulse beads on visible cable segments -->
+        <g fill="var(--gold)">
+          <circle cx="358" cy="470" r="2.2"/><circle cx="196" cy="252" r="2.2"/><circle cx="556" cy="470" r="2.2"/><circle cx="590" cy="470" r="2.2"/>
+        </g>
+      </g>
+
+      <!-- ===== BUILDINGS (the 6 themes: newest 6 from WordPress.org, loaded by the live route) ===== -->
+      <!-- 1 · NewsBlogs Narya · v1.4.8 · ↓5 -->
+      <g>
+        <rect x="40" y="260" width="85" height="220" rx="3" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".62" stroke-width="1.5"/>
+        <rect x="46" y="268" width="73" height="206" fill="url(#wc-pw-a)"/>
+        <g stroke="var(--brand)" stroke-opacity=".2" stroke-width="1"><line x1="40" y1="298" x2="125" y2="298"/><line x1="40" y1="328" x2="125" y2="328"/><line x1="40" y1="358" x2="125" y2="358"/><line x1="40" y1="388" x2="125" y2="388"/><line x1="40" y1="418" x2="125" y2="418"/><line x1="40" y1="448" x2="125" y2="448"/></g>
+        <line x1="40" y1="260" x2="125" y2="260" stroke="var(--gold)" stroke-opacity=".85" stroke-width="2"/>
+        <rect x="58" y="240" width="48" height="20" rx="2" fill="var(--bg-2)" stroke="var(--brand)" stroke-opacity=".55" stroke-width="1.2"/>
+        <line x1="82.5" y1="240" x2="82.5" y2="218" stroke="var(--gold)" stroke-opacity=".7" stroke-width="1.5"/>
+        <circle cx="82.5" cy="214" r="3" fill="var(--gold)"/>
+      </g>
+      <!-- 2 · LYNO Lite · v0.19.6 · ↓4 -->
+      <g>
+        <rect x="142" y="315" width="70" height="165" rx="3" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".55" stroke-width="1.5"/>
+        <rect x="148" y="323" width="58" height="151" fill="url(#wc-pw-c)"/>
+        <g stroke="var(--brand)" stroke-opacity=".18" stroke-width="1"><line x1="142" y1="345" x2="212" y2="345"/><line x1="142" y1="375" x2="212" y2="375"/><line x1="142" y1="405" x2="212" y2="405"/><line x1="142" y1="435" x2="212" y2="435"/><line x1="142" y1="465" x2="212" y2="465"/></g>
+        <line x1="142" y1="315" x2="212" y2="315" stroke="var(--gold)" stroke-opacity=".8" stroke-width="2"/>
+        <line x1="163" y1="315" x2="163" y2="308" stroke="var(--brand)" stroke-opacity=".6" stroke-width="1.5"/><line x1="191" y1="315" x2="191" y2="308" stroke="var(--brand)" stroke-opacity=".6" stroke-width="1.5"/>
+        <rect x="158" y="300" width="38" height="10" rx="3" fill="var(--bg-2)" stroke="var(--gold)" stroke-opacity=".6" stroke-width="1.2"/>
+      </g>
+      <!-- 3 · NVS Forge Learning · v1.1.29 · ↓18 -->
+      <g>
+        <rect x="228" y="200" width="90" height="280" rx="3" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".66" stroke-width="1.5"/>
+        <rect x="234" y="208" width="78" height="266" fill="url(#wc-pw-b)"/>
+        <g stroke="var(--brand)" stroke-opacity=".2" stroke-width="1"><line x1="228" y1="230" x2="318" y2="230"/><line x1="228" y1="260" x2="318" y2="260"/><line x1="228" y1="290" x2="318" y2="290"/><line x1="228" y1="320" x2="318" y2="320"/><line x1="228" y1="350" x2="318" y2="350"/><line x1="228" y1="380" x2="318" y2="380"/><line x1="228" y1="410" x2="318" y2="410"/><line x1="228" y1="440" x2="318" y2="440"/><line x1="228" y1="470" x2="318" y2="470"/></g>
+        <line x1="228" y1="200" x2="318" y2="200" stroke="var(--gold)" stroke-opacity=".85" stroke-width="2"/>
+        <path d="M 256 200 L 290 200 L 273 168 Z" fill="var(--bg-2)" stroke="var(--gold)" stroke-opacity=".65" stroke-width="1.4"/>
+        <line x1="273" y1="168" x2="273" y2="166" stroke="var(--gold)" stroke-width="1.6"/>
+        <circle cx="273" cy="165" r="3.2" fill="var(--gold)"/>
+      </g>
+      <!-- 4 · AT Broadsheet · v1.0.0 · ↓34 -->
+      <g>
+        <rect x="334" y="270" width="84" height="210" rx="3" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".58" stroke-width="1.5"/>
+        <rect x="340" y="278" width="72" height="196" fill="url(#wc-pw-a)"/>
+        <g stroke="var(--brand)" stroke-opacity=".2" stroke-width="1"><line x1="334" y1="300" x2="418" y2="300"/><line x1="334" y1="330" x2="418" y2="330"/><line x1="334" y1="360" x2="418" y2="360"/><line x1="334" y1="390" x2="418" y2="390"/><line x1="334" y1="420" x2="418" y2="420"/><line x1="334" y1="450" x2="418" y2="450"/></g>
+        <line x1="334" y1="270" x2="418" y2="270" stroke="var(--gold)" stroke-opacity=".85" stroke-width="2"/>
+        <line x1="352" y1="270" x2="352" y2="246" stroke="var(--brand)" stroke-opacity=".6" stroke-width="1.5"/><line x1="400" y1="270" x2="400" y2="246" stroke="var(--brand)" stroke-opacity=".6" stroke-width="1.5"/>
+        <rect x="342" y="242" width="68" height="24" rx="2" fill="var(--bg-0)" stroke="var(--gold)" stroke-opacity=".65" stroke-width="1.4"/>
+        <line x1="349" y1="250" x2="381" y2="250" stroke="var(--gold)" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+        <line x1="349" y1="257" x2="395" y2="257" stroke="var(--violet-soft)" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+        <line x1="349" y1="262" x2="372" y2="262" stroke="var(--violet-soft)" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- 5 · Devexis Premium MPT · v3.7.7 · ↓29 -->
+      <g>
+        <rect x="432" y="155" width="84" height="325" rx="3" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".7" stroke-width="1.5"/>
+        <rect x="438" y="163" width="72" height="311" fill="url(#wc-pw-b)"/>
+        <g stroke="var(--brand)" stroke-opacity=".22" stroke-width="1"><line x1="432" y1="185" x2="516" y2="185"/><line x1="432" y1="215" x2="516" y2="215"/><line x1="432" y1="245" x2="516" y2="245"/><line x1="432" y1="275" x2="516" y2="275"/><line x1="432" y1="305" x2="516" y2="305"/><line x1="432" y1="335" x2="516" y2="335"/><line x1="432" y1="365" x2="516" y2="365"/><line x1="432" y1="395" x2="516" y2="395"/><line x1="432" y1="425" x2="516" y2="425"/><line x1="432" y1="455" x2="516" y2="455"/></g>
+        <rect x="516" y="240" width="24" height="240" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".45" stroke-width="1.4"/>
+        <rect x="521" y="247" width="14" height="226" fill="url(#wc-pw-c)"/>
+        <line x1="432" y1="155" x2="540" y2="155" stroke="var(--gold)" stroke-opacity=".9" stroke-width="2"/>
+        <line x1="516" y1="240" x2="540" y2="240" stroke="var(--gold)" stroke-opacity=".6" stroke-width="2"/>
+        <line x1="474" y1="155" x2="474" y2="142" stroke="var(--gold)" stroke-opacity=".8" stroke-width="1.6"/>
+        <circle cx="474" cy="148" r="5" fill="none" stroke="var(--gold)" stroke-opacity=".5" stroke-width="1.2"/>
+        <circle cx="474" cy="137" r="3.4" fill="var(--gold)"/>
+      </g>
+      <!-- 6 · Craftvyn Lite · v1.0.2 · ↓27 -->
+      <g>
+        <rect x="556" y="230" width="94" height="250" rx="3" fill="var(--bg-1)" fill-opacity=".95" stroke="var(--brand)" stroke-opacity=".58" stroke-width="1.5"/>
+        <rect x="562" y="238" width="82" height="236" fill="url(#wc-pw-c)"/>
+        <g stroke="var(--brand)" stroke-opacity=".2" stroke-width="1"><line x1="556" y1="260" x2="650" y2="260"/><line x1="556" y1="290" x2="650" y2="290"/><line x1="556" y1="320" x2="650" y2="320"/><line x1="556" y1="350" x2="650" y2="350"/><line x1="556" y1="380" x2="650" y2="380"/><line x1="556" y1="410" x2="650" y2="410"/><line x1="556" y1="440" x2="650" y2="440"/><line x1="556" y1="470" x2="650" y2="470"/></g>
+        <path d="M 556 230 Q 603 182 650 230 Z" fill="var(--bg-2)" stroke="var(--gold)" stroke-opacity=".62" stroke-width="1.5"/>
+        <line x1="603" y1="206" x2="603" y2="194" stroke="var(--gold)" stroke-opacity=".8" stroke-width="1.5"/>
+        <circle cx="603" cy="192" r="3.2" fill="var(--gold)"/>
+      </g>
+      <!-- empty plot · KNOuX releases registry: 0 published -->
+      <g>
+        <rect x="668" y="330" width="76" height="150" rx="4" fill="var(--bg-0)" fill-opacity=".42" stroke="var(--gold)" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <g stroke="var(--gold)" stroke-opacity=".22" stroke-width="1"><line x1="672" y1="368" x2="740" y2="368"/><line x1="672" y1="405" x2="740" y2="405"/><line x1="672" y1="442" x2="740" y2="442"/></g>
+        <path d="M 700 398 H 712 M 706 392 V 404" stroke="var(--gold)" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+
+      <!-- ground bus + junction nodes at building bases -->
+      <line x1="24" y1="480" x2="736" y2="480" stroke="var(--brand)" stroke-opacity=".4" stroke-width="1.5"/>
+      <g>
+        <circle cx="82.5" cy="480" r="4" fill="var(--bg-0)" stroke="var(--violet-soft)" stroke-opacity=".8" stroke-width="1.5"/>
+        <circle cx="177" cy="480" r="4" fill="var(--bg-0)" stroke="var(--violet-soft)" stroke-opacity=".8" stroke-width="1.5"/>
+        <circle cx="273" cy="480" r="4" fill="var(--bg-0)" stroke="var(--violet-soft)" stroke-opacity=".8" stroke-width="1.5"/>
+        <circle cx="376" cy="480" r="4.5" fill="var(--bg-0)" stroke="var(--gold)" stroke-width="1.6"/>
+        <circle cx="486" cy="480" r="4" fill="var(--bg-0)" stroke="var(--violet-soft)" stroke-opacity=".8" stroke-width="1.5"/>
+        <circle cx="603" cy="480" r="4" fill="var(--bg-0)" stroke="var(--violet-soft)" stroke-opacity=".8" stroke-width="1.5"/>
+      </g>
+
+      <!-- grid core (selected plugin: Elementor) -->
+      <ellipse cx="376" cy="556" rx="150" ry="30" fill="url(#wc-core)"/>
+      <rect x="306" y="536" width="140" height="40" rx="14" fill="var(--bg-1)" fill-opacity=".96" stroke="var(--gold)" stroke-opacity=".85" stroke-width="1.6"/>
+      <rect x="314" y="542" width="124" height="1" fill="var(--text-1)" opacity=".14"/>
+    </svg>
+
+    <!-- building captions (theme name + version + downloads) -->
+    <div class="wc-cap" style="left:82.5px;top:203px"><b>NewsBlogs Narya</b><span dir="ltr">v1.4.8 · ↓ 5</span></div>
+    <div class="wc-cap" style="left:177px;top:292px"><b>LYNO Lite</b><span dir="ltr">v0.19.6 · ↓ 4</span></div>
+    <div class="wc-cap" style="left:273px;top:157px"><b>NVS Forge Learning</b><span dir="ltr">v1.1.29 · ↓ 18</span></div>
+    <div class="wc-cap" style="left:376px;top:232px"><b>AT Broadsheet</b><span dir="ltr">v1.0.0 · ↓ 34</span></div>
+    <div class="wc-cap" style="left:486px;top:128px"><b>Devexis Premium MPT</b><span dir="ltr">v3.7.7 · ↓ 29</span></div>
+    <div class="wc-cap" style="left:603px;top:192px"><b>Craftvyn Lite</b><span dir="ltr">v1.0.2 · ↓ 27</span></div>
+    <div class="wc-cap plot" style="left:706px;top:322px"><b>أرض البناء</b><span dir="ltr">KNOuX · 0 إصدار</span></div>
+
+    <div class="wc-coreCap"><i>⚡</i> Elementor <span dir="ltr">10M+</span></div>
+  </div>
+
+  <!-- ============ POWER GRID PANEL (plugins) ============ -->
+  <aside class="wc-grid" aria-label="شبكة الكهرباء — الإضافات">
+    <div class="wc-kicker">شبكة الكهرباء <em>POWER GRID</em></div>
+    <div class="wc-gridHead">
+      <h2>الإضافات</h2>
+      <span class="wc-src">WordPress.org · 6 loaded</span>
+    </div>
+    <ol class="wc-list">
+      <li class="wc-item sel">
+        <span class="wc-idx">01</span>
+        <span class="wc-nm" dir="ltr" title="Elementor Agent Ready Website Builder"><bdi>Elementor Agent Ready Website Builder</bdi></span>
+        <span class="wc-meta" dir="ltr"><b>10M+</b> · 90/100 · v4.4.6</span>
+        <span class="wc-on"><i></i>مختارة</span>
+      </li>
+      <li class="wc-item">
+        <span class="wc-idx">02</span>
+        <span class="wc-nm" dir="ltr" title="Yoast SEO – Advanced SEO with real-time guidance and built-in AI"><bdi>Yoast SEO – Advanced SEO with real-time guidance and built-in AI</bdi></span>
+        <span class="wc-meta" dir="ltr"><b>10M+</b> · 96/100 · v29.1</span>
+      </li>
+      <li class="wc-item">
+        <span class="wc-idx">03</span>
+        <span class="wc-nm" dir="ltr"><bdi>Contact Form 7</bdi></span>
+        <span class="wc-meta" dir="ltr"><b>10M+</b> · 80/100 · v6.2.7</span>
+      </li>
+      <li class="wc-item">
+        <span class="wc-idx">04</span>
+        <span class="wc-nm" dir="ltr"><bdi>Classic Editor</bdi></span>
+        <span class="wc-meta" dir="ltr"><b>8M+</b> · 98/100 · v1.7.0</span>
+      </li>
+      <li class="wc-item">
+        <span class="wc-idx">05</span>
+        <span class="wc-nm" dir="ltr"><bdi>LiteSpeed Cache</bdi></span>
+        <span class="wc-meta" dir="ltr"><b>7M+</b> · 96/100 · v7.9.6</span>
+      </li>
+      <li class="wc-item">
+        <span class="wc-idx">06</span>
+        <span class="wc-nm" dir="ltr"><bdi>WooCommerce</bdi></span>
+        <span class="wc-meta" dir="ltr"><b>7M+</b> · 90/100 · v11.4.2</span>
+      </li>
+    </ol>
+    <div class="wc-sel">
+      <div class="wc-selTop"><b>الإضافة المختارة</b><span dir="ltr">slug: elementor</span></div>
+      <div class="wc-selName" dir="ltr"><bdi>Elementor Agent Ready Website Builder</bdi></div>
+      <div class="wc-selLine" dir="ltr">by Elementor · v4.4.6 · WP 6.8 → 7.2</div>
+      <div class="wc-badges">
+        <span class="wc-b"><b>10,000,000</b> تركيب نشط</span>
+        <span class="wc-b"><b>90</b>/100 · 7,347 تقييمًا</span>
+      </div>
+      <p class="wc-hint">اختيار إضافة يُضيء <b>شبكة المدينة</b> كلها؛ والتثبيت الفعلي يحدث داخل WordPress Studio.</p>
+    </div>
+    <div class="wc-gridFoot">
+      <span>دليل WordPress.org الرسمي — بيانات حيّة</span>
+      <span dir="ltr">revalidate 900s</span>
+    </div>
+  </aside>
+
+  <!-- ============ DISTRICTS DOCK ============ -->
+  <section class="wc-dock" aria-label="أحياء المدينة">
+    <div class="wc-dockTop">
+      <span class="wc-dockLbl">أحياء المدينة <em>DISTRICTS</em></span>
+      <div class="wc-tiles">
+        <a class="wc-tile" href="#"><i>01</i><b><em>القوالب</em><span>/wordpress/themes</span></b><u>↗</u></a>
+        <a class="wc-tile" href="#"><i>02</i><b><em>الإضافات</em><span>/wordpress/plugins</span></b><u>↗</u></a>
+        <a class="wc-tile" href="#"><i>03</i><b><em>الأنماط</em><span>/wordpress/patterns</span></b><u>↗</u></a>
+        <a class="wc-tile" href="#"><i>04</i><b><em>المكوّنات</em><span>/wordpress/blocks</span></b><u>↗</u></a>
+        <a class="wc-tile" href="#"><i>05</i><b><em>الحلول</em><span>/wordpress/solutions</span></b><u>↗</u></a>
+        <a class="wc-tile" href="#"><i>06</i><b><em>المواقع الأولية</em><span>/wordpress/starter-sites</span></b><u>↗</u></a>
+      </div>
+    </div>
+    <div class="wc-dockBot">
+      <span class="wc-land"><i></i>الأرض — إصدارات KNOuX: <b>0</b> منشورة · السجل فارغ عمدًا حتى أول إصدار</span>
+      <span class="wc-stamp" dir="ltr">DESIGNED · Phase 1 · /wordpress · The Living City · 1672×941 · ar-RTL</span>
+      <span class="wc-next">العالم التالي: ورشة التركيب <span>/wordpress/patterns</span> <u>←</u></span>
+    </div>
+  </section>
+
+  <!-- mascot dock — canonical golden robot, inline-start bottom -->
+  <div class="wc-mascot" aria-hidden="true"><img src="../01_mascot/_assets/poses-transparent/idle.png" alt=""></div>
+</div>
+</body>
+</html>

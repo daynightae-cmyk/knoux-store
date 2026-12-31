@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './helpers.mjs';
-import { startServer, waitForServer } from './server.mjs';
+import { freePort, startServer, waitForServer } from './server.mjs';
 
-const port = Number(process.env.KNOUX_TEST_PORT ?? 32219);
+// Each run asks for its own free port; KNOUX_TEST_PORT still pins one.
+const port = Number(process.env.KNOUX_TEST_PORT ?? (await freePort()));
 const origin = `http://127.0.0.1:${port}`;
 const server = startServer({ port });
 after(() => server.kill());

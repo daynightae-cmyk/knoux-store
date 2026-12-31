@@ -1,0 +1,77 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>mascot--state-machine</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css"></head>
+<body class="board" style="width:1672px;height:941px">
+<header class="b-head">
+  <div class="t">KNOuX — آلة حالات التميمة<small>Phase 1 · نفس الشخصية، سلوك موحّد: ظهور · اختفاء · سحب · تصغير · كتم · فقاعة · تركيز · خطأ · القيم الحقيقية من mascot-state.ts وpersona JSON v3</small></div>
+  <div class="chips"><span class="chip">DESIGNED</span><span class="chip dim">حركة من التفاعل فقط</span></div>
+</header>
+<div class="b-grid" style="grid-template-columns:1fr 400px;grid-template-rows:1fr 1fr 1fr">
+
+  <section class="node arrow" style="grid-column:1;grid-row:1">
+    <h4>① Entrance — الدخول</h4><p class="tr">عند أول ظهور للصفحة — مرة واحدة/جلسة</p><p class="mo">fade + rise 320ms · ثم pose idle</p><p class="mo">reduced-motion: fade 120ms فقط</p>
+  </section>
+  <section class="node arrow" style="grid-column:2;grid-row:1">
+    <h4>② Idle — السكون</h4><p class="tr">بعد الظهور / انتهاء أي حدث · idleAfterSeconds: 60</p><p class="mo">تنفس خفيف ≤2% scale · pose: idle (24 سطرًا)</p><p class="mo">تتوقف خارج الشاشة (frameloop/رسم)</p>
+  </section>
+  <section class="node arrow" style="grid-column:3;grid-row:1">
+    <h4>③ Listening — الإصغاء</h4><p class="tr">تركيز حقل إدخال / فتح البحث</p><p class="mo">pose: writing · بلا حركة كبيرة · لا فقاعات أثناء الكتابة</p><p class="mo">التركيز يعيدها للظهور إن كانت مصغّرة</p>
+  </section>
+  <section class="node arrow" style="grid-column:4;grid-row:1">
+    <h4>④ Thinking — التفكير</h4><p class="tr">طلب/عملية جارية فعليًا (لا تمثيل)</p><p class="mo">نبضة نواة الصدر البنفسجية · pose: thinking</p><p class="mo">تنتهي بنجاح/خطأ/إلغاء — لا حالة معلّقة</p>
+  </section>
+  <section class="node down" style="grid-column:5;grid-row:1">
+    <h4>⑤ Bubble — الفقاعة</h4><p class="tr">حدث سياق مؤهل فقط · ≤4 تلقائية/صفحة · ≥20s بينها · لا تكرار في آخر 30 سطرًا</p><p class="mo">تُغلق: نقر · ESC · تمرير · z أقل من modals</p><p class="mo">reduced-motion: ظهور فوري بلا حركة</p>
+  </section>
+
+  <section class="node arrow" style="grid-column:1;grid-row:2">
+    <h4>⑥ Drag — السحب</h4><p class="tr">سحب بالمؤشر أو اللمس</p><p class="mo">pointer capture · يلتصق لأقرب رصيف · لا يخرج عن الإطار أبدًا</p><p class="mo">لا يُسقط فوق عناصر تفاعلية</p>
+  </section>
+  <section class="node arrow" style="grid-column:2;grid-row:2">
+    <h4>⑦ Minimized — التصغير</h4><p class="tr">زر التصغير (مساحة لمس ≥44px)</p><p class="mo">يتقلص لدائرة 40px · النقر يعيده · الحالة محفوظة localStorage</p><p class="mo">reduced-motion: تبديل فوري</p>
+  </section>
+  <section class="node arrow" style="grid-column:3;grid-row:2">
+    <h4>⑧ Muted — الكتم</h4><p class="tr">زر الكتم · userCanMute: true</p><p class="mo">الشارة تُخمد · كل الفقاعات تُمنع · الحالة محفوظة</p><p class="mo">لا يختفي — يبقى رصيفًا صامتًا</p>
+  </section>
+  <section class="node arrow" style="grid-column:4;grid-row:2">
+    <h4>⑨ Error — الخطأ <span class="gold">جاد</span></h4><p class="tr">فشل/تحذير حقيقي</p><p class="mo">anger 0–3 · برق بنفسجي عند anger=3 فقط · pose: error</p><p class="mo gold">لا هزار في: error · warning · إحباط · استعجال</p>
+  </section>
+  <section class="node" style="grid-column:5;grid-row:2">
+    <h4>⑩ Exit — الخروج</h4><p class="tr">مغادرة المسار / تفكيك الرصيف</p><p class="mo">fade 160ms · dispose موارد GPU · لا بقايا مستمعين</p><p class="mo">Sigil Warp للسطح التالي 220–320ms</p>
+  </section>
+
+  <section class="panel" style="grid-column:1/6;grid-row:3;flex-direction:row;gap:16px;align-items:stretch">
+    <div style="flex:1.1;min-width:0">
+      <h3>الـposes التسعة الحقيقية <span class="en">mascot-state.ts</span></h3>
+      <div class="tchips" style="margin-top:8px">
+        <span class="c mono">dormant</span><span class="c mono">idle</span><span class="c mono">writing</span><span class="c mono">waiting</span><span class="c mono">success</span><span class="c mono">error</span><span class="c mono">cancelled</span><span class="c mono">flying</span><span class="c mono">cheer</span>
+      </div>
+      <p class="small" style="margin-top:10px">كل pose = متغير CSS على <b>نفس هندسة 600×760</b> — لا شخصية ثانية ولا رسم بديل. anger <span class="mono">0|1|2|3</span> يضبط شدة الخطأ على نفس الجسم.</p>
+    </div>
+    <div style="flex:1;min-width:0;border-inline-start:1px solid color-mix(in srgb,var(--brand) 30%,transparent);padding-inline-start:16px">
+      <h3>قواعد الصوت <span class="en">persona v3</span><span class="cnt">JSON حقيقي</span></h3>
+      <dl class="kv" style="margin-top:8px">
+        <dt>بين الفقاعات</dt><dd class="mono">≥ 20s (minSecondsBetweenBubbles)</dd>
+        <dt>تلقائي/صفحة</dt><dd class="mono">≤ 4 (maxAutoBubblesPerPage)</dd>
+        <dt>لا تكرار</dt><dd class="mono">آخر 30 سطرًا (noRepeatLast)</dd>
+        <dt>الخمول</dt><dd class="mono">idleAfterSeconds = 60</dd>
+        <dt>كتم يدوي</dt><dd class="mono">userCanMute = true</dd>
+        <dt>لا تغطية محتوى</dt><dd class="mono">neverCoverContent = true</dd>
+        <dt>لا هزار في</dt><dd>error · warning · إحباط · استعجال — الجدّية مطلقة</dd>
+      </dl>
+    </div>
+    <div style="flex:1;min-width:0;border-inline-start:1px solid color-mix(in srgb,var(--brand) 30%,transparent);padding-inline-start:16px">
+      <h3>طبقات الرصيف <span class="en">Dock layers</span></h3>
+      <dl class="kv" style="margin-top:8px">
+        <dt>التميمة</dt><dd class="mono">z: فوق المحتوى، تحت drawers/modals</dd>
+        <dt>الفقاعة</dt><dd>فوق الرصيف فقط · ≤2 سطرًا افتراضيًا</dd>
+        <dt>السحب</dt><dd>يلتصق: الزاوية السفلية inline-start/inline-end</dd>
+        <dt>اللوحة (Guide)</dt><dd>#sentinel-guide-panel — تُفتح من الرصيف نفسه</dd>
+        <dt>الـspotlight</dt><dd>SentinelSpotlight — يوجّه دون حجب دائم</dd>
+        <dt>reduced-motion</dt><dd class="mono">كل الحالات: fade 120ms أو فوري</dd>
+      </dl>
+    </div>
+  </section>
+
+</div>
+<footer class="b-foot"><span class="mono">M-002</span><span class="mono">mascot--state-machine--1672x941--ar--default</span><b>DESIGNED — تصميم فقط: التطبيق لم يتغير</b><span>المصادر: mascot-state.ts · mascot-persona.ts · knoux-mascot-persona.ar-EG.json v3</span></footer>
+</body></html>
