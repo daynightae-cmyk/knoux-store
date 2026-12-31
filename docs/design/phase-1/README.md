@@ -79,3 +79,8 @@ docs/design/phase-1/
 3. Public Website (Homepage → Foundry 2.0 → WordPress → Web → Creative → Solutions → Growth → Labs → About/Work → Contact) مع «قبل/بعد».
 4. Build (D1→D5) بحلول §7 · Command · Store · Signal · Support · Accounts.
 5. Design System الكامل + Responsive/RTL Matrix + Sign-off → ثم تنتظر المرحلة الثانية (Coding).
+
+### 03_public_website — WordPress (D7 owner 2026-12-31)
+- `wordpress--living-city--1672x941` / `--390x844` (W-101/W-102) — مرجع تصميم/بيانات المحور (6 قوالب + 6 إضافات من الاستجابة الحيّة · 0 إصدارات KNOuX). **ليس بديلًا للبوابة المحفوظة.**
+- `wordpress--arrival-polish--1672x941--ar--motion` (W-201) — البوابة المحفوظة: 8 نقاط موشن/ضوء فوق لقطة إنتاج حقيقية (knoux.store/wordpress) بقياسات DOM حقيقية من preserved-geometry.json.
+- `wordpress--studio-polish--1672x941--ar--motion` (W-202) — الستوديو المحفوظ (dialog[open]): 8 نقاط موشن/ضوء فوق لقطة إنتاج حقيقية بقياسات studio-regions.json.

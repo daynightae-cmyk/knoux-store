@@ -93,6 +93,30 @@
 | القياس الحي 390×844: هيدر 68 · h1 40.56px · المشهد y=309 h=456 · التفاصيل y=771 (تمتد بعد 844) · الدوك y=950 · السجل y=1131 · Sentinel (302,740,64,80) يغطي بطاقة التفاصيل | `products-dom.json` + `products-live-390.png` |
 | لقطات الواقع الحي: `products-live-1672.png` · `products-live-1440.png` · `products-live-390.png` (بـ`?splash=off`، 0 أخطاء كونسول) | `D:\Temp\opencode\knoux-live\` (خارج Git) |
 
+## 6c) WordPress — `/wordpress` + `/wordpress#studio` (لوحات W-101 · W-102 · W-201 · W-202)
+
+**قرار المالك D7 (2026-12-31):** البوابة (`/wordpress` — ARRIVAL EXPERIENCE) والستوديو (`/wordpress#studio`) **محفوظان كما هما** — بولش موشن/ضوء فقط؛ إعادة الهيكلة تنحصر في باقي صفحات الووردبريس (themes/plugins/patterns/blocks/solutions/starter-sites).
+
+| الحقيقة | المصدر |
+| --- | --- |
+| `/wordpress` = `WordPressExperience` (client) بحالتين: `arrival` → `WordPressWelcome`، و`studio` → `WordPressStudio` داخل `<dialog id="studio">` (modal)؛ الهاش `#studio` يفتح الستوديو، و`HASH_JOURNEYS` يربط 17 هاشًا بعشر رحلات | src/components/wordpress/WordPressExperience.tsx (main) |
+| 10 رحلات (01 بوابة الوصول → 10 مركز عمليات القيادة) · `STUDIO_JOURNEY_COUNT` | src/components/wordpress/WordPressJourneys.ts + WordPressStudio.tsx |
+| بيانات حيّة: `queryThemes({ perPage: 6 })` + `queryPlugins({ perPage: 6 })` عبر WordPress.org API (`revalidate 900s`) — المسار يعرض `themes.items`/`plugins.items` و`directoryState = themes.state` | src/app/wordpress/page.tsx + src/lib/wordpress/wordpress-org.ts |
+| سجل إصدارات KNOuX للووردبريس فارغ عمدًا (0 theme/plugin/block/starter/باقة) — `src/data/wordpress.ts` | ملف الكود (تعليق صريح) |
+| **الواقع الحيّ على الإنتاج** (knoux.store/wordpress?splash=off @1672×941): `h1 "01 ARRIVAL EXPERIENCE"` · scrollHeight 973 · `.site-header` مخفي بواسطة `body:has(.wp-cosmos) .site-header{display:none}` لصالح `WordPressMasthead` (88px) · 0 أخطاء كونسول | probe إنتاج: `D:\Temp\opencode\knoux-live\wp-preserved-probe.json` + `wp-arrival-prod-1672.png` |
+| **الستوديو الحيّ** (knoux.store/wordpress#studio): `dialog#studio[open]` يغطي 1672×941 · h1 "01ARRIVAL EXPERIENCE" (تحت الـdialog) · 10 أزرار رحلة في `railList 180×396` عند (1351,297) · 0 أخطاء كونسول | `D:\Temp\opencode\knoux-live\studio-regions.json` + `wp-studio-prod-1672.png` |
+| هندسة البوابة المقيسة @1672×941: title (504,114,664×59) · gateway (615,244,442×442) · gateBody (622,244,429×429) · orbit ×2 (555,300,562×268) و(491,303,689×262) · enter (652,698,368×51) · library card (1301,178,291×346) · status card (75,187,286×338) · pillars (366/684/1002, 775, 304×64) · equalizer (97,465,242×38) · features (366,883,940×62) · cardShine ×2 | `D:\Temp\opencode\knoux-live\preserved-geometry.json` |
+| هندسة الستوديو المقيسة @1672×941: `studioTitle` (126,79,1420×68) · `wordmark` (126,56) · `toolbar` (126,155,1420×38) · `statusStrip` (126,205,1420×34) · `asideCard` (126,253,250×144) · `railList` (1351,297,180×396) · `cockpit` (392,267,928×680) · `themesPanel` (1102,305,222×526) · `deviceSwitch` (705,888,302×46) · `back` (1357,10,189×44) | `D:\Temp\opencode\knoux-live\studio-regions.json` |
+| حركة البوابة الحقيقية: `wpWelcomeDust 30s/36s ease-in-out infinite alternate(-reverse)` (nebula) · `wpEq 1.6s ease-in-out infinite alternate` (equalizer) · `--px/--py` يدير `translate ≤10–12px` · `enter` transition 220ms · `enter i` transition 220ms · `libraryNav a` 180ms · `features a` 180ms · `pillar` 180ms · `.cardShine` تدرج ثابت 118° (بلا حركة حاليًا) · `@media (prefers-reduced-motion: reduce)` يلغي الكل (L1177–1180) | src/components/wordpress/wordpress-welcome.module.css (main) |
+| حركة الستوديو الحقيقية: `cockpitSwap 420ms cubic-bezier(.2,.78,.2,1)` · `panelIn 240ms` · `travel 12s linear infinite` · `moveToCenter/moveToEdge 550ms` · `cockpitOrbit 14s linear infinite` · `studioRailOrbit 16s linear infinite` · `prefers-reduced-motion` يلغيها (L226 · L1095 · L1349) | src/components/wordpress/WordPressStudio.module.css (main) |
+| **بولش W-201 (8 نقاط)** فوق اللقطة الحقيقية — لا تغيير بنية/محتوى: نبضة gateBody (scale 1→1.03 · 3.2s) · انزياح المدارين مع `--px/--py` · هالة CTA (0→14px · 8%) · cardShine sweep (900ms ثم كل 9s) · توهج بطاقة الحالة · لمعة العنوان (1.4s مرة) · رفع/توهج الأعمدة + hover −2px (العدّاد يبقى 6) · equalizer + drop-shadow لكل عمود + طبقة screen 12% تتنفس 6s | اللوحة W-201 + QEMA من CSS الحقيقي أعلاه |
+| **بولش W-202 (8 نقاط)** فوق اللقطة الحقيقية — لا تغيير بنية/محتوى: تنفّس عنوان (4.8s) · توهج+انزياح عنصر السكة النشط · نبض نقطة «متصل» (2.4s) · توهج حافة cockpit عند الدخول · hover بطاقتي المعاينة + fade 320ms لصورة القالب · shimmer أثناء التحديث الفعلي فقط · انزلاق deviceSwitch 260ms + scale .98→1 · hover + focus-visible حلقة 2px ذهبية لزر العودة | اللوحة W-202 + QEMA من CSS الحقيقي أعلاه |
+| **فروقات حيّة موثقة (لا تُصلح في التصميم — تُسجَّل):** `.site-header` القانوني مخفي على مسارات /wordpress لصالح `WordPressMasthead`؛ و`body:has(.wp-experience) .knoux-sentinel{display:none}` يخفي الرصيف على البوابة/الستوديو (في WIP root استثناء `pathname === '/wordpress'`) | src/app/wordpress/wordpress-cosmos.css L9/L16 · [data-knoux-sentinel] غير موجود في قياس الإنتاج |
+| اللوحات الخلفية الحقيقية: `_assets/wp-arrival-live-1672.png` (1528KB) · `_assets/wp-arrival-live-390.png` (351KB) · `_assets/wp-studio-live-1672.png` (1119KB) | نسخ من `D:\Temp\opencode\knoux-live\wp-arrival-prod-1672.png` · `wp-arrival-prod-390.png` · `wp-studio-prod-1672.png` |
+| قياس 390×844 للبوابة: scrollHeight 1069 (>844) · 0 أخطاء كونسول | `wp-preserved-probe.json` |
+
+**المتبقي في محور الووردبريس (NOT_STARTED):** إعادة هيكلة الستة مسارات الفرعية + لوحة بولش موبايل (390×844) للبوابة/الستوديو + لقطات «قبل» لكل مسار فرعي (تُقاس الآن من الإنتاج لأن البريفيو المحلي 3311 متوقف).
+
 ## 7) أعطال التدقيق (§7) — أدلة حقيقية
 
 | العيب | الدليل |

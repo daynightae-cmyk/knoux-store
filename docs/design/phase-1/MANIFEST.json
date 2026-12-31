@@ -116,6 +116,54 @@
       "lang": "ar",
       "state": "ledger-open",
       "status": "DESIGNED"
+    },
+    {
+      "id": "W-101",
+      "path": "03_public_website/wordpress--living-city--1672x941--ar--default.png",
+      "html": "03_public_website/wordpress--living-city--1672x941--ar--default.html",
+      "section": "03_public_website",
+      "route": "/wordpress",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED",
+      "note": "Living City — design reference for the WordPress division (real data: 6 themes + 6 plugins loaded, 0 KNOuX releases). Per D7 (owner 2026-12-31) NOT a replacement of /wordpress: arrival + studio stay. Retained as the division's city metaphor / data reference."
+    },
+    {
+      "id": "W-102",
+      "path": "03_public_website/wordpress--living-city--390x844--ar--default.png",
+      "html": "03_public_website/wordpress--living-city--390x844--ar--default.html",
+      "section": "03_public_website",
+      "route": "/wordpress",
+      "viewport": "390x844",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED",
+      "note": "Living City mobile — same data as W-101; dock 64×81 inline-start clear of the plugin list; everything inside 844."
+    },
+    {
+      "id": "W-201",
+      "path": "03_public_website/wordpress--arrival-polish--1672x941--ar--motion.png",
+      "html": "03_public_website/wordpress--arrival-polish--1672x941--ar--motion.html",
+      "section": "03_public_website",
+      "route": "/wordpress",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "polish-motion",
+      "status": "DESIGNED",
+      "note": "D7 — page PRESERVED. 8-point motion/light polish layer over the real production shot (knoux.store/wordpress @1672×941). Zones measured from DOM (preserved-geometry.json); timings from wordpress-welcome.module.css in main. No structure/content/route change."
+    },
+    {
+      "id": "W-202",
+      "path": "03_public_website/wordpress--studio-polish--1672x941--ar--motion.png",
+      "html": "03_public_website/wordpress--studio-polish--1672x941--ar--motion.html",
+      "section": "03_public_website",
+      "route": "/wordpress#studio",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "polish-motion",
+      "status": "DESIGNED",
+      "note": "D7 — Studio PRESERVED (dialog[open]). 8-point motion/light polish layer over the real production shot; zones measured from DOM (studio-regions.json); timings from WordPressStudio.module.css in main. No structure/content/route change."
     }
   ],
   "assets": [
@@ -130,6 +178,9 @@
     { "path": "01_mascot/_assets/persona-ar-EG.json", "note": "persona v3 ar-EG — git 2ce0b366 (WIP غير مدموج في main)" },
     { "path": "01_mascot/_assets/persona-stats.json", "note": "إحصاءات persona: 17 حالة / 282 سطرًا" },
     { "path": "01_mascot/_assets/poses-manifest.json", "note": "سجل الرندرات" },
+    { "path": "03_public_website/_assets/wp-arrival-live-1672.png", "note": "لقطة إنتاج حقيقية لبوابة /wordpress @1672×941 (خلفية W-201) — knoux.store/wordpress?splash=off" },
+    { "path": "03_public_website/_assets/wp-arrival-live-390.png", "note": "لقطة إنتاج حقيقية @390×844 (مرجع الموبايل — لا لوحة بولش موبايل بعد)" },
+    { "path": "03_public_website/_assets/wp-studio-live-1672.png", "note": "لقطة إنتاج حقيقية لستوديو /wordpress#studio @1672×941 (خلفية W-202) — الحالة dialog[open]" },
     { "path": "tools/", "note": "probe.mjs · render-mascot.mjs · capture.mjs · board.css · tokens.css · tokens.json" }
   ],
   "coverage_note": "انظر COVERAGE.md — كل المسارات غير المذكورة أعلاه حالتها NOT_STARTED. الاعتماد في SIGNOFF.md."
