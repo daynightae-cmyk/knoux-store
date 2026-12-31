@@ -1,0 +1,52 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>mascot--safe-zones</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  body.board{width:390px;height:844px}
+  .sz-head{position:relative;z-index:3;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-1) 60%,transparent)}
+  .sz-head b{font:600 13px 'Space Grotesk'}
+  .sz-content{position:relative;z-index:1;height:calc(844px - 44px - 190px);padding:14px;display:flex;flex-direction:column;gap:12px}
+  .sz-title{font:700 20px/1.35 'IBM Plex Sans Arabic';color:var(--text-1)}
+  .sz-line{height:12px;border-radius:6px;background:color-mix(in srgb,var(--brand) 14%,transparent)}
+  .sz-btn{position:relative;height:44px;border-radius:10px;border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);background:color-mix(in srgb,var(--brand) 18%,transparent);display:flex;align-items:center;justify-content:center;font:600 13px 'IBM Plex Sans Arabic';color:var(--text-1)}
+  .sz-card{position:relative;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);border-radius:12px;padding:12px;background:color-mix(in srgb,var(--bg-1) 70%,transparent)}
+  .sz-dock{position:absolute;bottom:18px;inset-inline-start:14px;width:64px;height:81px;z-index:5}
+  .sz-dock img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--gold) 35%,transparent))}
+  .sz-excl{position:absolute;bottom:8px;inset-inline-start:6px;width:232px;height:196px;border:2px dashed color-mix(in srgb,var(--gold) 55%,transparent);border-radius:16px;pointer-events:none}
+  .sz-bubble{position:absolute;bottom:112px;inset-inline-start:24px;max-width:220px;background:color-mix(in srgb,var(--bg-1) 92%,transparent);border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);border-radius:12px 12px 12px 4px;padding:9px 12px;font:400 12px/1.6 'IBM Plex Sans Arabic';color:var(--text-2);box-shadow:0 0 18px color-mix(in srgb,var(--brand) 25%,transparent)}
+  .sz-bubble::after{content:'';position:absolute;bottom:-7px;inset-inline-start:26px;width:12px;height:12px;background:inherit;border-inline-start:1px solid color-mix(in srgb,var(--brand) 45%,transparent);border-bottom:1px solid color-mix(in srgb,var(--brand) 45%,transparent);transform:rotate(45deg)}
+  .sz-legend{position:relative;z-index:3;height:190px;border-top:1px solid color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-1) 78%,transparent);padding:10px 14px;display:flex;flex-direction:column;gap:7px}
+  .sz-legend p{font:400 11.5px/1.5 'IBM Plex Sans Arabic';color:var(--text-2);display:flex;gap:7px;align-items:baseline}
+  .sz-legend .pin{flex:none;width:16px;height:16px;font-size:10px}
+  .ring{position:absolute;border:2px dashed color-mix(in srgb,var(--violet-soft) 70%,transparent);border-radius:50%;width:56px;height:56px;pointer-events:none}
+  .tag{position:absolute;top:-22px;inset-inline-start:10px;font:600 12px 'JetBrains Mono';color:var(--violet-soft)}
+</style></head>
+<body class="board">
+<header class="sz-head"><b>KNOuX — مناطق الأمان 390</b><span class="chip" style="font-size:12px;padding:2px 8px">DESIGNED</span></header>
+
+<div class="sz-content">
+  <div class="sz-title">ورشة التركيب</div>
+  <div class="sz-line" style="width:88%"></div>
+  <div class="sz-line" style="width:72%"></div>
+  <div class="sz-card">
+    <span class="pin" style="position:absolute;top:-9px;inset-inline-start:-9px">②</span>
+    <div class="sz-line" style="width:60%;margin-bottom:10px"></div>
+    <div class="sz-btn" style="max-width:200px"><span class="ring" style="inset-inline-start:-6px;top:-6px"></span>جرّب النمط الآن</div>
+  </div>
+  <div class="sz-card"><div class="sz-line" style="width:75%;margin-bottom:10px"></div><div class="sz-line" style="width:55%"></div></div>
+  <div class="sz-card"><div class="sz-line" style="width:68%;margin-bottom:10px"></div><div class="sz-line" style="width:48%"></div></div>
+
+  <div class="sz-excl"><span class="tag">③ منطقة استبعاد — لا عناصر تفاعلية</span></div>
+  <div class="sz-bubble"><span class="pin" style="position:absolute;top:-9px;inset-inline-start:-9px">④</span>جاهز يا ريس — اختار نمط وأنا أركّبه لك</div>
+  <div class="sz-dock"><span class="pin" style="position:absolute;top:-9px;inset-inline-start:-9px;z-index:6">①</span><img src="_assets/mascot-real.png" alt="التميمة" onerror="this.remove()"></div>
+</div>
+
+<div class="sz-legend">
+  <p><span class="pin">①</span><span>رصيف التميمة 64×81 (<span class="mono">size=64</span>) — الزاوية السفلية <b class="mono">inline-start</b> (يمين RTL / يسار LTR) · يطفو ولا يزاح المحتوى.</span></p>
+  <p><span class="pin">②</span>كل عنصر تفاعلي مساحة لمس <b class="mono gold">≥44px</b> — لا شيء يُخفى خلف الرصيف أو الفقاعة.</p>
+  <p><span class="pin">③</span>منطقة الاستبعاد 232×196px حول الرصيف: ممنوع أزرار/روابط/حقول داخلها — المحتوى يُحسب فوقها في التخطيط.</p>
+  <p><span class="pin">④</span>الفقاعة فوق الرصيف مباشرة · ≤2 سطرًا · تُغلق بالنقر/التمرير · z أقل من الـmodals · reduced-motion: ظهور فوري.</p>
+  <p class="dim mono" style="font-size:12px">env(safe-area-inset-*) يُحترم · bdi للأرقام · منطقية الاتجاه بالكامل</p>
+</div>
+</body></html>
+
+

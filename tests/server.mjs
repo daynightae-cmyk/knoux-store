@@ -59,9 +59,38 @@ export function startServer({ port, env = {} }) {
      exits, and the `exit` event fires before a later `.then` on that promise,
      so deleting it there would remove the reason before it could be quoted. */
   process.once('exit', () => {
+    /* A server that outlives its test process keeps the port bound, so the
+       next run of the suite in the same job (npm test, then test:coverage)
+       loses the bind with EADDRINUSE. SIGTERM from the `after` hook is the
+       polite request; this is the guarantee. */
+    if (child.exitCode === null && child.signalCode === null) {
+      try { child.kill('SIGKILL'); } catch { /* already gone */ }
+    }
     try { rmSync(logDirectory, { recursive: true, force: true }); } catch { /* already gone */ }
   });
   return child;
+}
+
+/**
+ * A port the operating system has just confirmed is free.
+ *
+ * The coverage job runs the suite twice in one job: `npm test`, then
+ * `npm run test:coverage`, seconds apart. With a fixed port the first run's
+ * server can still be shutting down when the second one tries to bind; the new
+ * child exits with EADDRINUSE and every test in the file fails against a
+ * process that was never the one it started. A port the kernel hands out for
+ * this run is not one the previous run was using, so the race cannot be
+ * inherited across runs.
+ */
+export async function freePort() {
+  return new Promise((done, fail) => {
+    const probe = createServer();
+    probe.once('error', fail);
+    probe.listen(0, '127.0.0.1', () => {
+      const { port } = probe.address();
+      probe.close(() => done(port));
+    });
+  });
 }
 
 /** The last lines a server wrote before it exited, or an empty string. */

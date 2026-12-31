@@ -1,0 +1,337 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<title>wordpress--themes-explorer--1672x941--ar--default</title>
+<link rel="stylesheet" href="../tools/board.css">
+<link rel="stylesheet" href="../tools/tokens.css">
+<style>
+  /* ===== معرض القوالب — The Theme Explorer — /wordpress/themes — DESIGN ONLY (Phase 1) =====
+     العالم: /wordpress/* = العالم 02 (بنفسجي) · WP-01 THEMES.
+     البيانات (حيّة من WordPress.org Themes API — fetchedAt 2026-12-31T11:24:40Z، صفحة 1، 12 قالبًا، 9,227 إجمالًا، 769 صفحة):
+       01 Inkfold (intellectsight · 1.0.0 · 4 تنزيل · WP 6.6) ← المختار
+       02 NewsBlogs Narya (alivurun · 1.4.8 · 26) · 03 LYNO Lite (presents111 · 0.19.7 · 6) · 04 NVS Forge Learning (nvsforge · 1.1.29 · 21)
+       05 AT Broadsheet (agethemes · 1.0.0 · 37) · 06 Devexis Premium MPT (devexis · 3.7.7 · 33) · 07 Craftvyn Lite (technicalspeaks · 1.0.2 · 29)
+       08 Eco Nature Lite (wpelemento · 0.0.3 · 57) · 09 Malta Gold (bitbirds · 1.20.10 · 33) · 10 Mine Export Master (995525477-1 · 1.2.2 · 23)
+       11 Courteous Lite (themeshawk · 1.0.3 · 18) · 12 NexusForge (mostafijemon · 1.0.6 · 23)
+     اللقطات: 12 لقطة رسمية 1200×900 من ts.w.org (منسوخة في _assets/themes) — لقطة المؤلف الرسمية وليست موقعًا حيًّا.
+     KNOuX themes المنشورة: 0 (firstPartyCount) → حالة صفرية صادقة.
+     ملاحظة: عرض prod وقت الرصد 12:24Z أظهر 9,226 قالبًا (كاش) — اللوحة تستشهد برقم الـ API وقت الجلب وتفصيل الفرق في DATA_TRUTH §6c-ter. */
+  html,body{overflow:hidden}
+  body.th{width:1672px;height:941px;position:relative;background:var(--bg-0);color:var(--text-1);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;overflow:hidden}
+  .th-world{position:absolute;inset:0;overflow:hidden;
+    background:
+      radial-gradient(44% 40% at 88% 4%, color-mix(in srgb,var(--brand) 24%,transparent), transparent 70%),
+      radial-gradient(40% 34% at 46% 50%, color-mix(in srgb,var(--brand) 14%,transparent), transparent 72%),
+      radial-gradient(42% 32% at 2% 96%, color-mix(in srgb,var(--gold) 10%,transparent), transparent 72%),
+      radial-gradient(30% 26% at 0% 6%, color-mix(in srgb,var(--violet-soft) 9%,transparent), transparent 70%),
+      var(--bg-0)}
+  .th-stars{position:absolute;inset:0;pointer-events:none;opacity:.75;background-image:
+    radial-gradient(1.6px 1.6px at 6% 14%, color-mix(in srgb,var(--text-1) 60%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 13% 44%, color-mix(in srgb,var(--text-2) 46%,transparent) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 22% 9%, color-mix(in srgb,var(--text-1) 48%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 34% 28%, color-mix(in srgb,var(--text-3) 48%,transparent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 45% 12%, color-mix(in srgb,var(--text-2) 44%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 62% 7%, color-mix(in srgb,var(--text-2) 48%,transparent) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 80% 16%, color-mix(in srgb,var(--text-1) 44%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 93% 42%, color-mix(in srgb,var(--text-3) 46%,transparent) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 97% 72%, color-mix(in srgb,var(--text-2) 38%,transparent) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 5% 70%, color-mix(in srgb,var(--text-2) 40%,transparent) 50%, transparent 51%)}
+
+  /* ---------- SiteHeader — RED LINE (نفس نسخة لوحة ورشة التركيب / المدينة الحية) ---------- */
+  .ks-header{position:absolute;top:0;left:0;right:0;height:78px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.3vw,24px);border-bottom:1px solid transparent;background:linear-gradient(180deg, color-mix(in srgb,var(--bg-0) 70%,transparent), transparent)}
+  .brand{display:flex;align-items:center;gap:10px;font:800 20px/1 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.075em;color:var(--text-1);text-decoration:none;white-space:nowrap}
+  .brand-dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 16px color-mix(in srgb,var(--brand) 90%,transparent)}
+  .brand-end{align-self:flex-start;font-size:10px;letter-spacing:0;font-weight:600;color:var(--text-2)}
+  .desktop-nav{display:flex;gap:clamp(8px,1.1vw,20px);margin-inline-start:clamp(16px,2.5vw,40px);align-items:center}
+  .desktop-nav a{font:400 10px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.12em;color:var(--text-2);text-decoration:none;white-space:nowrap}
+  .desktop-nav a.cur{color:var(--text-1);text-shadow:0 0 14px color-mix(in srgb,var(--gold) 60%,transparent)}
+  .h-actions{display:flex;align-items:center;gap:16px;font-size:10px;letter-spacing:.1em;color:var(--text-2);white-space:nowrap}
+  .wake{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:8px;color:var(--gold)}
+  .wake i{font:600 10px 'JetBrains Mono';font-style:normal;width:16px;height:16px;display:grid;place-items:center;border-radius:4px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+  .lang{display:inline-flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--text-3) 40%,transparent);border-radius:8px;color:var(--text-1)}
+  .search{display:inline-flex;align-items:center;gap:8px;color:var(--text-1)}
+  .search kbd{font:400 10px 'JetBrains Mono';color:var(--text-3);padding:4px 6px;border:1px solid color-mix(in srgb,var(--text-3) 35%,transparent);border-radius:5px;letter-spacing:0}
+
+  /* ---------- WP index rail (prod WP-01 … WP-05) ---------- */
+  .th-rail{position:absolute;inset-inline-start:70px;top:84px;height:24px;z-index:8;display:flex;align-items:center;gap:15px;direction:rtl;white-space:nowrap}
+  .th-railLbl{display:inline-flex;align-items:center;gap:8px;font:600 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft)}
+  .th-railLbl::before{content:'';width:14px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .th-rail a{display:inline-flex;align-items:baseline;gap:5px;font:500 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);text-decoration:none}
+  .th-rail a b{font:600 8.5px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--text-4);direction:ltr}
+  .th-rail a.cur{color:var(--text-1);text-shadow:0 0 12px color-mix(in srgb,var(--gold) 46%,transparent)}
+  .th-rail a.cur b{color:var(--gold)}
+
+  /* ---------- title block (inline-start = right in RTL) ---------- */
+  .th-title{position:absolute;inset-inline-start:70px;top:126px;width:352px;z-index:6;display:flex;flex-direction:column;gap:11px}
+  .th-eyebrow{display:flex;align-items:center;gap:9px;font:600 12px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.05em;color:var(--violet-soft);white-space:nowrap}
+  .th-eyebrow::before{content:'';width:20px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .th-eyebrow em{font:600 9.5px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.14em;color:color-mix(in srgb,var(--violet-soft) 62%, var(--text-3))}
+  .th-title h1{margin:0;font:600 50px/1.06 'Space Grotesk','IBM Plex Sans Arabic',sans-serif;letter-spacing:-.02em;color:var(--text-1)}
+  .th-title h1 em{display:block;font-style:normal;color:transparent;background:linear-gradient(120deg,var(--violet-soft) 0%,var(--brand) 55%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;padding-bottom:5px}
+  .th-lede{font:400 14px/1.7 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2)}
+  .th-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:1px}
+  .th-fact{display:inline-flex;align-items:center;gap:6px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--brand) 36%,transparent);background:color-mix(in srgb,var(--bg-1) 72%,transparent);white-space:nowrap}
+  .th-fact b{font:600 11px 'JetBrains Mono',monospace;color:var(--text-1);direction:ltr}
+  .th-fact.zero{border-color:color-mix(in srgb,var(--gold) 52%,transparent);border-style:dashed}
+  .th-fact.zero i{width:7px;height:7px;border-radius:2px;border:1.4px dashed var(--gold);flex:none}
+
+  /* ---------- middle column: search + filters, 4×3 real mosaic, provenance line ---------- */
+  .th-main{position:absolute;left:420px;top:116px;width:800px;z-index:6}
+  .th-tools{display:flex;align-items:center;gap:7px;height:28px}
+  .th-search{display:inline-flex;align-items:center;gap:6px;width:186px;height:28px;padding:0 9px;border-radius:9px;border:1px solid color-mix(in srgb,var(--brand) 32%,transparent);background:color-mix(in srgb,var(--bg-1) 80%,transparent);font:400 10px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-4);white-space:nowrap;flex:none}
+  .th-search svg{width:11px;height:11px;flex:none;color:var(--violet-soft)}
+  .th-search span{overflow:hidden;text-overflow:ellipsis}
+  .th-search kbd{margin-inline-start:auto;font:400 8.5px 'JetBrains Mono',monospace;color:var(--text-4);padding:1px 4px;border:1px solid color-mix(in srgb,var(--text-3) 30%,transparent);border-radius:4px;letter-spacing:0}
+  .th-filters{display:flex;align-items:center;gap:5px}
+  .th-chip{font:500 10px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);padding:4px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text-3) 26%,transparent);background:color-mix(in srgb,var(--bg-1) 58%,transparent);white-space:nowrap;line-height:1.4}
+  .th-chip.on{font-weight:700;color:var(--bg-0);background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 36%,transparent)}
+  .th-per{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;font:500 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap;flex:none}
+  .th-per b{font:600 9.5px 'JetBrains Mono',monospace;padding:3px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--text-3) 26%,transparent);color:var(--text-3)}
+  .th-per b.on{color:var(--bg-0);background:var(--gold);border-color:var(--gold)}
+
+  .th-grid{position:absolute;left:420px;top:160px;width:800px;direction:ltr;display:grid;grid-template-columns:repeat(4,188px);gap:16px;z-index:5}
+  .th-card{display:flex;flex-direction:column;border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--bg-1) 88%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--bg-0) 50%,transparent)}
+  .th-shot{position:relative;height:150px;background:var(--bg-2);overflow:hidden}
+  .th-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .th-idx{position:absolute;top:7px;left:7px;font:600 8.5px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--text-1);padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--bg-0) 74%,transparent);border:1px solid color-mix(in srgb,var(--text-1) 16%,transparent)}
+  .th-sel{position:absolute;top:7px;right:7px;font:600 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--bg-0);background:var(--gold);padding:2px 7px;border-radius:6px;box-shadow:0 0 12px color-mix(in srgb,var(--gold) 50%,transparent)}
+  .th-cap{padding:7px 9px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .th-name{font:600 12.5px/1.25 'Space Grotesk',sans-serif;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .th-sub{display:flex;align-items:baseline;justify-content:space-between;gap:4px;font:400 9px/1.3 'JetBrains Mono',monospace;color:var(--text-3);white-space:nowrap}
+  .th-sub i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+  .th-sub b{font:400 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);flex:none;direction:rtl;unicode-bidi:isolate}
+  .th-sub b u{text-decoration:none;font:600 8.5px 'JetBrains Mono',monospace;color:var(--text-4)}
+  .th-card.sel{border-color:var(--gold);background:color-mix(in srgb,var(--bg-1) 96%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent), 0 0 22px color-mix(in srgb,var(--gold) 30%,transparent)}
+  .th-card.sel .th-name{color:var(--gold)}
+
+  .th-status{position:absolute;left:420px;top:800px;width:800px;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;font:400 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap}
+  .th-status b{font-weight:600;color:var(--violet-soft)}
+  .th-status .mono{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text-4);direction:ltr;letter-spacing:.02em}
+
+  /* ---------- selected theme panel (inline-end = left in RTL) ---------- */
+  .th-panel{position:absolute;inset-inline-end:60px;top:110px;width:344px;z-index:6;display:flex;flex-direction:column;gap:8px;padding:14px 15px 12px;border-radius:18px;
+    border:1px solid color-mix(in srgb,var(--brand) 40%,transparent);background:color-mix(in srgb,var(--bg-1) 89%,transparent);
+    box-shadow:0 0 24px color-mix(in srgb,var(--brand) 22%,transparent), 0 0 80px color-mix(in srgb,var(--brand) 12%,transparent), inset 0 1px 0 color-mix(in srgb,var(--text-1) 10%,transparent)}
+  .th-kicker{display:flex;align-items:center;gap:8px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.05em;color:var(--violet-soft);white-space:nowrap}
+  .th-kicker::before{content:'';width:16px;height:2px;border-radius:2px;background:var(--brand);flex:none}
+  .th-kicker em{font:600 9px 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.18em;color:color-mix(in srgb,var(--violet-soft) 62%, var(--text-3))}
+  .th-kicker span{margin-inline-start:auto;font:600 9px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .th-prev{position:relative;width:314px;height:236px;border-radius:12px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--gold) 64%,transparent);
+    box-shadow:0 0 24px color-mix(in srgb,var(--gold) 24%,transparent), 0 12px 28px color-mix(in srgb,var(--bg-0) 60%,transparent)}
+  .th-prev img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .th-prev::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, color-mix(in srgb,var(--bg-0) 0%,transparent) 68%, color-mix(in srgb,var(--bg-0) 46%,transparent))}
+  .th-frameCap{display:inline-flex;align-items:center;gap:6px;font:400 9.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-4);white-space:nowrap}
+  .th-frameCap::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+  .th-nameRow{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr;margin-top:1px}
+  .th-nameRow h2{font:700 21px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:var(--text-1)}
+  .th-ver{font:600 9.5px 'JetBrains Mono',monospace;color:var(--violet-soft);padding:3px 7px;border-radius:6px;border:1px solid color-mix(in srgb,var(--brand) 42%,transparent);background:color-mix(in srgb,var(--brand) 12%,transparent);white-space:nowrap}
+  .th-by{display:flex;align-items:center;gap:6px;font:400 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap}
+  .th-by b{font:600 10px 'JetBrains Mono',monospace;color:var(--text-2);direction:ltr}
+  .th-by i{font-style:normal;color:var(--text-4)}
+  .th-facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .th-stat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 6px 6px;border-radius:10px;border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);background:color-mix(in srgb,var(--bg-2) 62%,transparent)}
+  .th-stat span{font:500 9px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);white-space:nowrap}
+  .th-stat b{font:600 13px/1.2 'JetBrains Mono',monospace;color:var(--text-1);white-space:nowrap}
+  .th-stat b small{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-3)}
+  .th-desc{direction:ltr;text-align:left;font:400 10.5px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:49px}
+  .th-acts{display:flex;flex-direction:column;gap:6px}
+  .th-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;border-radius:10px;font:700 12px 'IBM Plex Sans Arabic',sans-serif;color:var(--bg-0);
+    background:linear-gradient(120deg, var(--gold) 0%, color-mix(in srgb,var(--gold) 78%, var(--violet-soft)) 100%);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 34%,transparent)}
+  .th-primary u{text-decoration:none;font:600 13px 'JetBrains Mono',monospace}
+  .th-linkRow{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .th-linkBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;border-radius:10px;border:1px solid color-mix(in srgb,var(--text-3) 34%,transparent);background:color-mix(in srgb,var(--bg-2) 48%,transparent);font:600 10.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);white-space:nowrap}
+  .th-linkBtn u{text-decoration:none;color:var(--violet-soft);font:600 10.5px 'JetBrains Mono',monospace}
+  .th-note{font:400 9.5px/1.55 'IBM Plex Sans Arabic',sans-serif;color:var(--text-4)}
+
+  /* ---------- dock (inside 941) ---------- */
+  .th-dock{position:absolute;left:60px;right:110px;bottom:16px;z-index:6;display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:16px;
+    border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);background:color-mix(in srgb,var(--bg-1) 76%,transparent);
+    box-shadow:0 0 22px color-mix(in srgb,var(--brand) 16%,transparent), inset 0 1px 0 color-mix(in srgb,var(--text-1) 8%,transparent)}
+  .th-vp{display:flex;align-items:center;gap:4px;padding:3px;border-radius:11px;border:1px solid color-mix(in srgb,var(--brand) 28%,transparent);background:color-mix(in srgb,var(--bg-2) 56%,transparent)}
+  .th-vp span{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-3);padding:6px 12px;border-radius:8px;white-space:nowrap}
+  .th-vp span.on{color:var(--bg-0);background:var(--gold);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 40%,transparent)}
+  .th-btn{display:inline-flex;align-items:center;gap:7px;font:600 11.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);padding:8px 13px;border-radius:10px;border:1px solid color-mix(in srgb,var(--violet-soft) 46%,transparent);background:color-mix(in srgb,var(--brand) 20%,transparent);white-space:nowrap}
+  .th-btn.ghost{border-color:color-mix(in srgb,var(--text-3) 32%,transparent);background:transparent;color:var(--text-2)}
+  .th-btn u{text-decoration:none;font:600 10px 'JetBrains Mono',monospace;color:var(--text-3)}
+  .th-dockMid{display:flex;align-items:center;gap:8px}
+  .th-dockLbl{font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--violet-soft);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .th-dockLbl::before{content:'';width:12px;height:2px;border-radius:2px;background:var(--violet-soft)}
+  .th-zero{font:400 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-2);white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+  .th-zero i{width:9px;height:9px;border-radius:2px;border:1.5px dashed var(--gold);flex:none}
+  .th-zero b{font:600 11px 'JetBrains Mono',monospace;color:var(--gold)}
+  .th-next{display:inline-flex;align-items:center;gap:7px;font:600 11px 'IBM Plex Sans Arabic',sans-serif;color:var(--text-1);white-space:nowrap;margin-inline-start:auto}
+  .th-next span{font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-3);direction:ltr}
+  .th-next u{text-decoration:none;color:var(--gold);font:600 12px 'JetBrains Mono',monospace}
+
+  /* ---------- mascot dock (64×81, inline-start = right in RTL) ---------- */
+  .th-mascot{position:absolute;inset-inline-start:14px;bottom:18px;width:64px;height:81px;z-index:8}
+  .th-mascot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 16px color-mix(in srgb,var(--gold) 38%,transparent))}
+  .th-stamp{position:absolute;left:60px;bottom:104px;z-index:5;font:400 9.5px 'JetBrains Mono',monospace;color:var(--text-4);letter-spacing:.02em;white-space:nowrap;direction:ltr}
+</style>
+</head>
+<body class="th">
+<div class="th-world">
+  <header class="ks-header" aria-label="رأس الموقع">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>KNOuX<span class="brand-end">r</span></a>
+    <nav class="desktop-nav" aria-label="الأقسام">
+      <a href="#">سيجنال</a><a href="#">البرمجيات</a><a class="cur" href="#">ووردپرس</a><a href="#">الويب</a><a href="#">النمو</a><a href="#">الإبداع</a><a href="#">الحلول</a><a href="#">البناء</a>
+    </nav>
+    <div class="h-actions">
+      <span class="wake"><i>K</i> استيقظ</span>
+      <span class="lang">English <b style="font-weight:400;color:var(--text-3)">⌄</b></span>
+      <span>الدخول</span>
+      <span class="search">بحث <kbd>⌘K</kbd></span>
+    </div>
+  </header>
+
+  <div class="th-stars" aria-hidden="true"></div>
+
+  <!-- WP index rail -->
+  <nav class="th-rail" aria-label="فهرس ووردپرس">
+    <span class="th-railLbl">فهرس ووردپرس</span>
+    <a href="#"><b>WP</b>نظرة عامة</a>
+    <a class="cur" href="#"><b>WP-01</b>القوالب</a>
+    <a href="#"><b>WP-02</b>الإضافات</a>
+    <a href="#"><b>WP-03</b>الكتل</a>
+    <a href="#"><b>WP-04</b>المواقع الجاهزة</a>
+    <a href="#"><b>WP-05</b>الحزم</a>
+  </nav>
+
+  <!-- title block -->
+  <header class="th-title">
+    <p class="th-eyebrow">العالم 02 · المدينة الحية <em>WP-01 · THEMES</em></p>
+    <h1>معرضُ القوالب. <em>دليلٌ حيّ.</em></h1>
+    <p class="th-lede">اثنا عشر قالبًا من الصفحة الأولى في دليل WordPress.org الرسمي، بلقطاتها وبياناتها كما نشرها مؤلفوها. اختر قالبًا فتُقرأ تفاصيله، والفلاتر تضيّق النتائج.</p>
+    <div class="th-facts">
+      <span class="th-fact"><b>9,227</b> قالبًا في الدليل</span>
+      <span class="th-fact">معروضة الآن <b>12</b></span>
+      <span class="th-fact">صفحة <b>1</b> من <b>769</b></span>
+      <span class="th-fact zero"><i></i>قوالب KNOuX <b>0</b></span>
+    </div>
+  </header>
+
+  <!-- ============ MIDDLE — toolbar ============ -->
+  <section class="th-main" aria-label="أدوات المعرض">
+    <div class="th-tools">
+      <span class="th-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8" stroke-linecap="round"/></svg>
+        <span>ابحث باسم القالب أو المؤلف</span>
+        <kbd>/</kbd>
+      </span>
+      <div class="th-filters" role="group" aria-label="تصفية حسب النمط">
+        <span class="th-chip on">الكل</span>
+        <span class="th-chip">مدوّنة</span>
+        <span class="th-chip">تجارة إلكترونية</span>
+        <span class="th-chip">معرض أعمال</span>
+        <span class="th-chip">أعمال</span>
+        <span class="th-chip">مجلة</span>
+      </div>
+      <span class="th-per">لكل صفحة <b class="on">12</b><b>24</b></span>
+    </div>
+  </section>
+
+  <!-- ============ MOSAIC — 12 real author screenshots, page 1 ============ -->
+  <ul class="th-grid" dir="ltr" aria-label="القوالب المحمّلة — صفحة 1">
+    <li class="th-card sel">
+      <div class="th-shot"><img src="_assets/themes/inkfold.png" alt="لقطة قالب Inkfold الرسمية"><span class="th-idx">01</span><span class="th-sel">المختار</span></div>
+      <div class="th-cap"><b class="th-name">Inkfold</b><span class="th-sub"><i>intellectsight v1.0.0</i><b>4 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/newsblogs-narya.jpg" alt="لقطة قالب NewsBlogs Narya الرسمية"><span class="th-idx">02</span></div>
+      <div class="th-cap"><b class="th-name">NewsBlogs Narya</b><span class="th-sub"><i>alivurun v1.4.8</i><b>26 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/lyno-lite.png" alt="لقطة قالب LYNO Lite الرسمية"><span class="th-idx">03</span></div>
+      <div class="th-cap"><b class="th-name">LYNO Lite</b><span class="th-sub"><i>presents111 v0.19.7</i><b>6 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/nvs-forge-learning.png" alt="لقطة قالب NVS Forge Learning الرسمية"><span class="th-idx">04</span></div>
+      <div class="th-cap"><b class="th-name">NVS Forge Learning</b><span class="th-sub"><i>nvsforge v1.1.29</i><b>21 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/at-broadsheet.jpg" alt="لقطة قالب AT Broadsheet الرسمية"><span class="th-idx">05</span></div>
+      <div class="th-cap"><b class="th-name">AT Broadsheet</b><span class="th-sub"><i>agethemes v1.0.0</i><b>37 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/devexis-premium-mpt.png" alt="لقطة قالب Devexis Premium MPT الرسمية"><span class="th-idx">06</span></div>
+      <div class="th-cap"><b class="th-name">Devexis Premium MPT</b><span class="th-sub"><i>devexis v3.7.7</i><b>33 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/craftvyn-lite.png" alt="لقطة قالب Craftvyn Lite الرسمية"><span class="th-idx">07</span></div>
+      <div class="th-cap"><b class="th-name">Craftvyn Lite</b><span class="th-sub"><i>technicalspeaks v1.0.2</i><b>29 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/eco-nature-lite.png" alt="لقطة قالب Eco Nature Lite الرسمية"><span class="th-idx">08</span></div>
+      <div class="th-cap"><b class="th-name">Eco Nature Lite</b><span class="th-sub"><i>wpelemento v0.0.3</i><b>57 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/malta-gold.png" alt="لقطة قالب Malta Gold الرسمية"><span class="th-idx">09</span></div>
+      <div class="th-cap"><b class="th-name">Malta Gold</b><span class="th-sub"><i>bitbirds v1.20.10</i><b>33 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/mine-export-master.png" alt="لقطة قالب Mine Export Master الرسمية"><span class="th-idx">10</span></div>
+      <div class="th-cap"><b class="th-name">Mine Export Master</b><span class="th-sub"><i>995525477-1 v1.2.2</i><b>23 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/courteous-lite.png" alt="لقطة قالب Courteous Lite الرسمية"><span class="th-idx">11</span></div>
+      <div class="th-cap"><b class="th-name">Courteous Lite</b><span class="th-sub"><i>themeshawk v1.0.3</i><b>18 <u>تنزيل</u></b></span></div>
+    </li>
+    <li class="th-card">
+      <div class="th-shot"><img src="_assets/themes/nexusforge.png" alt="لقطة قالب NexusForge الرسمية"><span class="th-idx">12</span></div>
+      <div class="th-cap"><b class="th-name">NexusForge</b><span class="th-sub"><i>mostafijemon v1.0.6</i><b>23 <u>تنزيل</u></b></span></div>
+    </li>
+  </ul>
+
+  <div class="th-status">
+    <span><b>12</b> من <b>9,227</b> قالبًا · صفحة <b>1</b> من <b>769</b> · المصدر WordPress.org Themes API</span>
+    <span class="mono" dir="ltr">fetchedAt 2026-12-31T11:24:40Z · page 1 · 12/page</span>
+  </div>
+
+  <span class="th-stamp" dir="ltr">DESIGNED · Phase 1 · /wordpress/themes · The Theme Explorer · 1672×941 · ar-RTL</span>
+
+  <!-- ============ SELECTED THEME PANEL ============ -->
+  <aside class="th-panel" aria-label="القالب المختار">
+    <div class="th-kicker">القالب المختار <em>SELECTED THEME</em><span>WP-01</span></div>
+    <figure class="th-prev"><img src="_assets/themes/inkfold.png" alt="لقطة قالب Inkfold الرسمية"></figure>
+    <span class="th-frameCap">لقطة المؤلف الرسمية — ليست موقعًا حيًّا</span>
+
+    <div class="th-nameRow"><h2>Inkfold</h2><span class="th-ver">v1.0.0</span></div>
+    <p class="th-by">بقلم <b>intellectsight</b> <i>·</i> WordPress.org</p>
+
+    <div class="th-facts3">
+      <div class="th-stat"><span>التحميلات</span><b>4</b></div>
+      <div class="th-stat"><span>التقييمات</span><b>0</b></div>
+      <div class="th-stat"><span>يتطلب</span><b><small>WP</small> 6.6</b></div>
+    </div>
+
+    <p class="th-desc" lang="en">Inkfold is an editorial block theme for fashion and apparel shops, laid out like a lookbook: a centred wordmark header, a full-width hero with a large serif headline, an uneven edit grid and tall port</p>
+
+    <div class="th-acts">
+      <span class="th-primary">استخدم هذا القالب <u>←</u></span>
+      <div class="th-linkRow">
+        <span class="th-linkBtn">المعاينة الحيّة <u>↗</u></span>
+        <span class="th-linkBtn">الصفحة الرسمية <u>↗</u></span>
+      </div>
+    </div>
+    <p class="th-note">حقائق الدليل الرسمي كما وردت. KNOuX يثبّت ويهيّئ بعد الاتفاق على النطاق — لا شيء يُنفَّذ من هذه المعاينة.</p>
+  </aside>
+
+  <!-- ============ DOCK ============ -->
+  <section class="th-dock" aria-label="أدوات المعرض">
+    <span class="th-dockLbl">المعرض</span>
+    <div class="th-vp">
+      <span class="on">سطح المكتب</span><span>جهاز لوحي</span><span>هاتف</span>
+    </div>
+    <div class="th-dockMid">
+      <span class="th-btn ghost">الترتيب: ترتيب الدليل <u>⌄</u></span>
+    </div>
+    <span class="th-zero"><i></i>منشور من KNOuX: <b>0</b> قالب · الدليل حيّ من WordPress.org</span>
+    <span class="th-next">التالي: دليل الإضافات <span>/wordpress/plugins</span> <u>←</u></span>
+  </section>
+
+  <!-- mascot dock — canonical golden robot, inline-start bottom -->
+  <div class="th-mascot" aria-hidden="true"><img src="../01_mascot/_assets/poses-transparent/idle.png" alt=""></div>
+</div>
+</body>
+</html>

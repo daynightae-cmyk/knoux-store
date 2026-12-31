@@ -1,0 +1,35 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>mascot--identity-sheet</title>
+<link rel="stylesheet" href="../tools/board.css"><link rel="stylesheet" href="../tools/tokens.css"></head>
+<body class="board" style="width:1672px;height:941px">
+<header class="b-head">
+  <div class="t">KNOuX — ورقة هوية التميمة<small>Phase 1 · الشكل خط أحمر ❄️ — هذه الورقة توثّق الشكل القائم فقط: الرندر حرفي من كود main بدون أي تعديل</small></div>
+  <div class="chips"><span class="chip">DESIGNED</span><span class="chip dim">لا إعادة تصميم</span></div>
+</header>
+<div class="b-grid" style="grid-template-columns:1fr 560px;grid-template-rows:1fr">
+
+  <section class="panel" style="gap:12px">
+    <h3>التشريح الكانوني <span class="en">Anatomy — كما في الكود بالحرف</span><span class="cnt">KnouxMascot.tsx · 600×760</span></h3>
+    <dl class="kv" style="font-size:13px;line-height:1.75">
+      <dt>الجسم</dt><dd>رسم SVG فيكتري واحد <span class="mono">viewBox 600×760</span> — <b>لا يوجد جسم ثانٍ في أي مكان</b> · الأبعاد في الاستخدام: 64×80 رصيف · 96–120 واجهة · 600×760 مرجع.</dd>
+      <dt>الإطار</dt><dd>حافة ذهبية مزدوجة (double bezel) + <b class="gold">7 أشواك ذهبية</b>: قرنان علويان كبيران + تاج وسطي + شوكتان لكل جناح — من <span class="mono">SPIKES</span> الثابتة في الكود.</dd>
+      <dt>الزجاج</dt><dd>قناع أسود مُكسّر (faceted glass) بلمعات مائلة · العينان بيضاوان متوهجتان (<span class="mono">--text-1</span> + <span class="mono">drop-shadow --knoux-7</span>) — تُحرَّكان بـ transform فقط.</dd>
+      <dt>الصدر</dt><dd>Chevron ذهبي بنواة بيضاوية بنفسجية (<span class="mono">--knoux-7</span>) — مركز الطاقة.</dd>
+      <dt>الكتفان</dt><dd>غطاءان ذهبيان دائريان + ذراعان مفصليتان بحلقات ذهبية + قفازات بأطراف ذهبية · الذراع اليمنى تحمل الحافظة.</dd>
+      <dt>الحافظة</dt><dd>حافظة «استجابة»: حرف <b class="mono">K</b> chrome + كلمة <b>«استجابة»</b> — عقدتا <span class="mono">&lt;text&gt;</span> حقيقيتان في SVG (لا صورة).</dd>
+      <dt>الجزيئات</dt><dd><span class="gold">SHARDS</span> ذهبية تطفو (success/waiting) · <span style="color:var(--violet-soft)">BOLTS</span> برق بنفسجي (error عند anger 3 فقط) — من المصفوفتين الثابتتين <span class="mono">SHARDS · BOLTS</span>.</dd>
+      <dt>المادة</dt><dd>تدرجات ذهبية دافئة من tokens فقط + زجاج أسود عميق · مصدر ضوء واحد أعلى (اتساق مع قاعدة المشاهد).</dd>
+    </dl>
+    <h3 style="margin-top:2px">قواعد الاستخدام <span class="en">Non-negotiables</span></h3>
+    <div class="rule">❄️ ممنوع إعادة تصميم الشكل أو تغيير الوجه أو النسب أو الألوان — التعبيرات كلها <span class="mono">CSS variables</span> على نفس الهندسة (<span class="mono">data-pose</span>) ولا يُعاد رسم شيء.</div>
+    <p class="small dim">المصدر: <span class="mono">git show HEAD:src/components/mascot/KnouxMascot.tsx</span> + <span class="mono">mascot.module.css</span> · الرندر عبر <span class="mono">tools/render-mascot.mjs</span> (SSR — react-dom/server بكود المستودع نفسه) · 12 لقطة في <span class="mono">_assets/poses/</span>.</p>
+  </section>
+
+  <section class="panel goldt" style="align-items:center;justify-content:center;gap:10px">
+    <h3 style="align-self:flex-start">الشكل المرجعي <span class="en">Reference render — idle</span></h3>
+    <img src="_assets/poses/idle.png" alt="KNOuX golden robot — idle" style="height:660px;width:auto;max-width:100%;object-fit:contain;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:var(--bg-0)">
+    <span class="mono dim" style="font-size:12px">600×760 · idle · anger 0 · من الكود مباشرة</span>
+  </section>
+
+</div>
+<footer class="b-foot"><span class="mono">M-004</span><span class="mono">mascot--identity-sheet--1672x941--ar--default</span><b>DESIGNED — تصميم فقط: التطبيق لم يتغير</b><span>المصدر: KnouxMascot.tsx @ main 614fa948 · DATA_TRUTH.md</span></footer>
+</body></html>
