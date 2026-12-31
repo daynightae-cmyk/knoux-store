@@ -46,7 +46,7 @@ const decodeHtml = (value) => String(value ?? '')
 
 const toExcerpt = (value) => decodeHtml(value).replace(/\s+/g, ' ').trim().slice(0, 180);
 
-function extensionFor(contentType, slug) {
+function extensionFor(contentType) {
   const type = String(contentType || '').toLowerCase();
   if (type.includes('png')) return 'png';
   if (type.includes('jpeg') || type.includes('jpg')) return 'jpg';
