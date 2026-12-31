@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root } from './helpers.mjs';
-import { startServer, waitForServer } from './server.mjs';
+import { freePort, startServer, waitForServer } from './server.mjs';
 
 /**
  * The Arrival Chamber and its Supabase Auth boundary.
@@ -14,7 +14,8 @@ import { startServer, waitForServer } from './server.mjs';
  * in browser storage.
  */
 
-const port = Number(process.env.KNOUX_AUTH_TEST_PORT ?? 32231);
+// Each run asks for its own free port; KNOUX_AUTH_TEST_PORT still pins one.
+const port = Number(process.env.KNOUX_AUTH_TEST_PORT ?? (await freePort()));
 const origin = `http://127.0.0.1:${port}`;
 const server = startServer({ port });
 after(() => server.kill());
