@@ -6,8 +6,9 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { CommandPalette } from '@/components/CommandPalette';
 import { DocumentCenter } from '@/components/documents/DocumentCenter';
 import { RevealObserver } from '@/components/blocks';
-import { KnouxMascotRoot } from '@/components/mascot/KnouxMascotRoot';
+import { SentinelGuideLauncher } from '@/components/identity/SentinelGuideLauncher';
 import { KnouxIntroV3 } from '@/components/identity/KnouxIntroV3';
+import { sentinelRegistry } from '@/components/identity/sentinel-registry';
 import { SiteLanguageDocument } from '@/components/i18n/SiteLanguage';
 import { StoreStarfield } from '@/components/identity/StoreStarfield';
 import { StoreStarfieldProvider } from '@/components/identity/StoreStarfieldProvider';
@@ -141,11 +142,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <WorldGate />
         <CommandPalette />
         <DocumentCenter />
-        {/* KNOUX — the one mascot of the platform (owner directive
-            2026-12-31): one golden robot, one persona voice, mounted once. It
-            steps aside on the Build workspace, where the same character is
-            mounted by the shell with the real generation facts. */}
-        <KnouxMascotRoot />
+        <SentinelGuideLauncher registry={sentinelRegistry()} />
         {process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production' && <Analytics />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         </StoreStarfieldProvider>

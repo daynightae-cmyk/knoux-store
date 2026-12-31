@@ -1,9 +1,0 @@
-
-Running 2 tests using 1 worker
-
-
-(node:17240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-[1/2] [desktop] › e2e\starfield-build.spec.ts:22:1 › one persistent sky follows real request boundaries and returns to ambient outside Build
-[2/2] [desktop] › e2e\starfield-build.spec.ts:59:1 › real stream boundaries drive routing then generating, and reduced motion remains static
-  2 passed (21.5s)

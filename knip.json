@@ -24,6 +24,7 @@
     "src/lib/universeGraph.ts",
     "src/lib/universePalette.ts",
     "src/components/motion/KnouxField.tsx",
+    "src/components/motion/PointerField.tsx",
     "src/components/products/ProductSceneBase.tsx",
     "src/components/ProductUniverse.tsx",
     "src/components/KnouxSoftwareUniverse.tsx",

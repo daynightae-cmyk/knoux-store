@@ -1,5 +1,0 @@
-PASS explicit browser contract 1440px: real cancel, no fallback, five-pass proposal, Studio panel switching, plan review, 44px cancel targets, no overflow
-PASS explicit browser contract 820px: real cancel, no fallback, five-pass proposal, Studio panel switching, plan review, 44px cancel targets, no overflow
-PASS explicit browser contract 390px: real cancel, no fallback, five-pass proposal, Studio panel switching, plan review, 44px cancel targets, no overflow
-PASS explicit browser contract 360px: real cancel, no fallback, five-pass proposal, Studio panel switching, plan review, 44px cancel targets, no overflow
-PASS generated-project review, exact confirmation, preview receipt and operator stop at 1440px

@@ -1,5 +1,0 @@
-
-> knoux-digital-headquarters@0.1.0 audit:controls
-> node scripts/build-controls.mjs
-
-411 control declarations inventoried with source-truth status, blocker and auth metadata.
