@@ -10,7 +10,7 @@
 | 00_foundations | BOARDED (جزئي — لوحة رئيسية) | foundations--master |
 | 01_mascot | BOARDED (6 من 7) | identity-sheet · state-machine · expression-sheet · presence-map · safe-zones · copy-sheet — ناقص: motion-sheet |
 | 02_homepage | NOT_STARTED | — (تحت الهيدر + الفوتر — الهيدر/السبلاش/البداية خط أحمر) |
-| 03_public_website | BOARDED (جزئي — محور ووردبريس) | Living City W-101/W-102 (مرجع) · بولش البوابة+الستوديو W-201/W-202 · المتبقي: restructure themes/plugins/patterns/blocks/solutions/starter-sites · products/[slug] · web · creative · solutions · growth(+5) · labs · about · work · contact+composer |
+| 03_public_website | BOARDED (جزئي — محور ووردبريس) | Living City W-101/W-102 (مرجع) · بولش البوابة+الستوديو W-201/W-202 · Theme Explorer T-101/T-102 · ورشة التركيب A-101/A-102 · المتبقي: plugins/blocks/solutions/starter-sites · products/[slug] · web · creative · solutions · growth(+5) · labs · about · work · contact+composer |
 | 04_foundry | BOARDED (3 — desktop · mobile · ledger-open) | Foundry 2.0: `/products` 1672×941 · 390×844 · حالة الدرج مفتوح · المتبقي: EN LTR · `?system=<slug>` deep-link · reduced-motion/fallback |
 | 05_build_core (D1) | NOT_STARTED | 12 مسار + حلول P0/P1 (§7) |
 | 06_market (D2) | NOT_STARTED | 6 + market/templates/[slug] |
@@ -62,8 +62,10 @@
 | W-202 | `wordpress--studio-polish--1672x941--ar--motion` — **الستوديو المحفوظ** (dialog[open]): 8 نقاط موشن/ضوء فوق لقطة الإنتاج | DESIGNED (بولش فقط) |
 | A-101 | `wordpress--patterns-assembly--1672x941--ar--default` — **ورشة التركيب** (عالم 02): النمط 1776690 ملتحمًا (7 بلاطات من 30 كتلة: group 14 · paragraph 9 · heading 5 · buttons 1 · button 1) + 12 نمطًا محمّلًا + 0 أنماط KNOuX | DESIGNED (إعادة هيكلة) |
 | A-102 | `wordpress--patterns-assembly--390x844--ar--default` — ورشة التركيب موبايل: مشهد 7 بلاطات مضغوط + بطاقة النمط + 5 من 12 + دوك | DESIGNED (إعادة هيكلة) |
+| T-101 | `wordpress--themes-explorer--1672x941--ar--default` — 12 لقطة مؤلف رسمية 1200×900 من WordPress.org، شبكة 4×3 + لوحة Inkfold المختار؛ قيم API مؤرخة، 0 قالب KNOuX، header + WP rail + أرقام الصفحات | DESIGNED (إعادة هيكلة) |
+| T-102 | `wordpress--themes-explorer--390x844--ar--default` — بطاقة القالب المختار + فلاتر موبايل + شبكة 2×3 تعرض 6 من 12 بوضوح؛ الحقيقة 0 قالب KNOuX؛ الرصيف/التميمة بلا تداخل | DESIGNED (إعادة هيكلة) |
 | — | لوحة بولش الموبايل للبوابة/الستوديو (390×844) — اللقطة المرجعية `_assets/wp-arrival-live-390.png` جاهزة | NOT_STARTED |
-| — | إعادة هيكلة `/wordpress/themes` · `/plugins` · `/blocks` · `/solutions` · `/starter-sites` | NOT_STARTED |
+| — | إعادة هيكلة `/wordpress/plugins` · `/blocks` · `/solutions` · `/starter-sites` | NOT_STARTED |
 
 ## خطوط حمراء — REDLINE (مستثناة بالكامل)
 

@@ -131,6 +131,28 @@
 | أنماط KNOuX المنشورة: **0** — `data/wordpress.ts` فارغ عمدًا + `FirstPartyRail type="block"` (+ `firstPartyCount={0}` في الصفحة) | src/app/wordpress/patterns/page.tsx + src/data/wordpress.ts |
 | قرار إعادة الهيكلة: العالم يحمل المشهد (7 بلاطات = التخطيط الملتحم + قطع تسبح + نبضات لحام + «فكّكه») بدل البطاقات النصية وحدها؛ الـSiteHeader القانوني (78px) بدل WordPressMasthead المخفي؛ لوحة «النمط المختار» + قائمة 12 + دوك (سطح مكتب/لوحي/هاتف · فكّكه · أعد التركيب) | اللوحتان A-101/A-102 |
 
+### 6c-ter) معرض القوالب — `/wordpress/themes` (لوحتا T-101 · T-102)
+
+| الحقيقة | المصدر |
+| --- | --- |
+| API snapshot: `fetchedAt 2026-12-31T11:24:40.425Z` · `total=9227` · `pages=769` · `per_page=12` · 12 نتيجة في الصفحة الأولى | `D:\Temp\opencode\knoux-live\themes-12.json` (WordPress.org Themes API) |
+| 01 Inkfold · intellectsight · v1.0.0 · 4 downloads · requires WP 6.6 · rating 0 / 0 ratings; اختير كحالة بدء للوحة لأنه أول عنصر في snapshot — لا يدّعي أنه الاختيار الحالي في الإنتاج | نفس الـsnapshot؛ `screenshot.png?ver=1.0.0` من `ts.w.org` |
+| 02 NewsBlogs Narya · alivurun · v1.4.8 · 26 downloads · WP 6.6 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.jpg?ver=1.4.8` |
+| 03 LYNO Lite · presents111 · v0.19.7 · 6 downloads · WP 7.1 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=0.19.7` |
+| 04 NVS Forge Learning · nvsforge · v1.1.29 · 21 downloads · WP 6.2 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=1.1.29` |
+| 05 AT Broadsheet · agethemes · v1.0.0 · 37 downloads · WP 6.6 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.jpg?ver=1.0.0` |
+| 06 Devexis Premium MPT · devexis · v3.7.7 · 33 downloads · WP 5.8 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=3.7.7` |
+| 07 Craftvyn Lite · technicalspeaks · v1.0.2 · 29 downloads · WP 6.6 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=1.0.2` |
+| 08 Eco Nature Lite · wpelemento · v0.0.3 · 57 downloads · WP 5.0 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=0.0.3` |
+| 09 Malta Gold · bitbirds · v1.20.10 · 33 downloads · WP 6.3 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=1.20.10` |
+| 10 Mine Export Master · 995525477-1 · v1.2.2 · 23 downloads · WP 7.1 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=1.2.2` |
+| 11 Courteous Lite · themeshawk · v1.0.3 · 18 downloads · WP 5.8 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=1.0.3` |
+| 12 NexusForge · mostafijemon · v1.0.6 · 23 downloads · WP 6.4 · rating 0 / 0 ratings | نفس الـsnapshot؛ `screenshot.png?ver=1.0.6` |
+| كل 12 صورة 1200×900 أصلية من `ts.w.org`, منسوخة بلا تعديل إلى `03_public_website/_assets/themes/`; صور المؤلف إلهام/معاينة رسمية وليست مواقع حيّة؛ لوحة الهاتف تعرض 6 من 12 محمّلة وتصرّح بالقصّ للصفحة الأولى | قياس الملفات + اللوحتان T-101/T-102 |
+| إجمالي القوالب المنشورة من KNOuX = **0**؛ مصدر أول طرف فارغ/العدد `firstPartyCount` | `src/data/wordpress.ts` + `src/components/wordpress/ExternalMarketplace.tsx` (main) |
+| انجراف مخبأ الإنتاج: لقطة `/wordpress/themes` عند probe سابق تعرض `SHOWING 12 OF 9,226` وNewsBlogs Narya كالمختار؛ API snapshot أعلاه أعاد 9,227 واختير Inkfold للحالة التصميمية. ورد أيضًا اختلاف downloads بين لقطة الإنتاج وsnapshot (NewsBlogs: 6 ثم 26). لا ندمج الرقمين ولا نعرض اختيار Inkfold كحقيقة إنتاجية | `D:\Temp\opencode\knoux-live\wp-subpages-geometry.json` + `wordpress-themes-1672.png` مقابل `themes-12.json` المؤرخ |
+| قرارات التكوين: WP-01…WP-05 كما في rail الإنتاجي · canonical SiteHeader (78px؛ production WordPressMasthead deviation مسجل §6c) · world-02 violet · desktop 4×3 + لوحة Inkfold · mobile 2×3/6 ظاهرة + حالة عددية · mascot 64×81 عند inline-start؛ لا تداخل (DOM audit آلي للـHTML board) | T-101/T-102 + `audit-themes-1672.json` و`audit-themes-390.json` في `D:\Temp\opencode\` |
+
 ## 7) أعطال التدقيق (§7) — أدلة حقيقية
 
 | العيب | الدليل |

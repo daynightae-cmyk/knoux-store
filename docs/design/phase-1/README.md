@@ -88,3 +88,8 @@ docs/design/phase-1/
 ### 03_public_website — ورشة التركيب The Assembly Workshop (`/wordpress/patterns` — عالم 02)
 - `wordpress--patterns-assembly--1672x941` (A-101) — المشهد: 30 كتلة حقيقية للنمط 1776690 (group 14 · paragraph 9 · heading 5 · buttons 1 · button 1) تسبح ثم تلتحم في 7 بلاطات bento + نبضات لحام ذهبية + «فكّكه» + لوحة النمط المختار + 12 نمطًا محمّلًا + 0 KNOuX + دوك (سطح مكتب/لوحي/هاتف).
 - `wordpress--patterns-assembly--390x844` (A-102) — نسخة الموبايل: مشهد 370×176 مضغوط، بطاقة النمط، 5 من 12 صفًا، دوك، الرصيف خارج منطقة التفاعل.
+
+### 03_public_website — معرض القوالب The Theme Explorer (`/wordpress/themes` — WP-01)
+- `wordpress--themes-explorer--1672x941` (T-101) — 12 لقطة مؤلف رسمية حقيقية من WordPress.org، شبكة 4×3 + لوحة Inkfold المختار؛ قيم API مؤرخة، فلاتر/بحث/ترتيب، صفر إصدارات KNOuX، header + WP rail + صفحة الدليل.
+- `wordpress--themes-explorer--390x844` (T-102) — تجربة موبايل محرّرة: بطاقة مختار + أدوات بحث/فلاتر + 2×3 يقرأ 6 من 12؛ الرقم الكلي وصفحات الدليل وصفر KNOuX واضحة، والرصيف لا يغطي الأزرار أو الحالة.
+- لقطات القوالب الأصلية (12 × 1200×900) موجودة في `03_public_website/_assets/themes/`. الـAPI snapshot وقت الالتقاط `2026-12-31T11:24:40.425Z`; يختلف total عن كاش الإنتاج بتصميم صادق، موضح في `DATA_TRUTH.md` §6c-ter.

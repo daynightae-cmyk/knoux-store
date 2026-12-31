@@ -188,6 +188,30 @@
       "state": "default",
       "status": "DESIGNED",
       "note": "Assembly Workshop mobile — same data; compact 7-tile bento scene, selected-pattern card, 5 of 12 loaded rows, dock; mascot dock 64×81 inline-start clear of interactive controls."
+    },
+    {
+      "id": "T-101",
+      "path": "03_public_website/wordpress--themes-explorer--1672x941--ar--default.png",
+      "html": "03_public_website/wordpress--themes-explorer--1672x941--ar--default.html",
+      "section": "03_public_website",
+      "route": "/wordpress/themes",
+      "viewport": "1672x941",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED",
+      "note": "The Theme Explorer: 12 real WordPress.org author screenshots in a 4×3 mosaic + selected Inkfold detail, live API values, 0 first-party KNOuX themes; canonical header, WP rail, search/filter/order controls, source timestamp and responsive mascot dock. API snapshot 2026-12-31T11:24:40.425Z; production cached count differed by one (9,226 vs 9,227)."
+    },
+    {
+      "id": "T-102",
+      "path": "03_public_website/wordpress--themes-explorer--390x844--ar--default.png",
+      "html": "03_public_website/wordpress--themes-explorer--390x844--ar--default.html",
+      "section": "03_public_website",
+      "route": "/wordpress/themes",
+      "viewport": "390x844",
+      "lang": "ar",
+      "state": "default",
+      "status": "DESIGNED",
+      "note": "Mobile Theme Explorer: editorial selected-theme strip, compact category controls, 2×3 readable preview grid showing 6 of 12 loaded, honest 0 KNOuX state; mascot clear of status, controls and source stamp."
     }
   ],
   "assets": [
@@ -205,6 +229,7 @@
     { "path": "03_public_website/_assets/wp-arrival-live-1672.png", "note": "لقطة إنتاج حقيقية لبوابة /wordpress @1672×941 (خلفية W-201) — knoux.store/wordpress?splash=off" },
     { "path": "03_public_website/_assets/wp-arrival-live-390.png", "note": "لقطة إنتاج حقيقية @390×844 (مرجع الموبايل — لا لوحة بولش موبايل بعد)" },
     { "path": "03_public_website/_assets/wp-studio-live-1672.png", "note": "لقطة إنتاج حقيقية لستوديو /wordpress#studio @1672×941 (خلفية W-202) — الحالة dialog[open]" },
+    { "path": "03_public_website/_assets/themes/", "note": "12 لقطة رسمية لمؤلفي WordPress.org، أصلية 1200×900، من ts.w.org — مستخدمة في لوحتي Theme Explorer T-101/T-102؛ ليست مواقع حيّة، الأسماء/الإصدارات/التنزيلات من API snapshot المؤرخ في DATA_TRUTH §6c-ter." },
     { "path": "tools/", "note": "probe.mjs · render-mascot.mjs · capture.mjs · board.css · tokens.css · tokens.json" }
   ],
   "coverage_note": "انظر COVERAGE.md — كل المسارات غير المذكورة أعلاه حالتها NOT_STARTED. الاعتماد في SIGNOFF.md."
