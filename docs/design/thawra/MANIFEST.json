@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-12-31T14:27:02.755Z",
+  "branch": "design/thawra-first-three",
+  "head": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "originMain": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "currentMainSha": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "designReferenceSha": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "prBaseSha": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "lastVerifiedAt": "2026-12-31T13:52:00.000Z",
+  "status": "DESIGNED",
+  "pages": [
+    {
+      "id": "01_themes_street",
+      "title": "القوالب — شارع الفتارين",
+      "files": {
+        "html": "01_themes_street/index.html",
+        "story": [
+          "01_themes_street/story/01-arrival.png",
+          "01_themes_street/story/02-touch.png",
+          "01_themes_street/story/03-enter.png",
+          "01_themes_street/story/04-old-shop.png"
+        ],
+        "mobile": [
+          "01_themes_street/mobile/390x844-01-alley.png",
+          "01_themes_street/mobile/390x844-02-interior.png",
+          "01_themes_street/mobile/390x844-03-old-shop.png"
+        ],
+        "states": [
+          "01_themes_street/states/empty-1440x900.png",
+          "01_themes_street/states/error-1440x900.png",
+          "01_themes_street/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "01_themes_street/data/themes.json"
+        ],
+        "assets": [
+          {
+            "file": "01_themes_street/assets/shops/astra.jpg",
+            "bytes": 366434
+          },
+          {
+            "file": "01_themes_street/assets/shops/blocksy.jpg",
+            "bytes": 366028
+          },
+          {
+            "file": "01_themes_street/assets/shops/extendable.png",
+            "bytes": 341138
+          },
+          {
+            "file": "01_themes_street/assets/shops/generatepress.png",
+            "bytes": 70674
+          },
+          {
+            "file": "01_themes_street/assets/shops/hello-biz.png",
+            "bytes": 185239
+          },
+          {
+            "file": "01_themes_street/assets/shops/hello-elementor.png",
+            "bytes": 110816
+          },
+          {
+            "file": "01_themes_street/assets/shops/ipsum.jpg",
+            "bytes": 28143
+          },
+          {
+            "file": "01_themes_street/assets/shops/kadence.png",
+            "bytes": 285277
+          },
+          {
+            "file": "01_themes_street/assets/shops/oceanwp.png",
+            "bytes": 84869
+          },
+          {
+            "file": "01_themes_street/assets/shops/twentytwentyfive.png",
+            "bytes": 216683
+          },
+          {
+            "file": "01_themes_street/assets/shops/twentytwentyfour.png",
+            "bytes": 721059
+          },
+          {
+            "file": "01_themes_street/assets/shops/twentytwentythree.png",
+            "bytes": 81654
+          }
+        ],
+        "shadowTest": "01_themes_street/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "02_plugins_patchbay",
+      "title": "الإضافات — جهاز التوصيلات",
+      "files": {
+        "html": "02_plugins_patchbay/index.html",
+        "story": [
+          "02_plugins_patchbay/story/01-arrival.png",
+          "02_plugins_patchbay/story/02-cable.png",
+          "02_plugins_patchbay/story/03-connected.png",
+          "02_plugins_patchbay/story/04-legacy.png"
+        ],
+        "mobile": [
+          "02_plugins_patchbay/mobile/390x844-01-rack.png",
+          "02_plugins_patchbay/mobile/390x844-02-connected.png",
+          "02_plugins_patchbay/mobile/390x844-03-rack-scrolled.png"
+        ],
+        "states": [
+          "02_plugins_patchbay/states/empty-1440x900.png",
+          "02_plugins_patchbay/states/error-1440x900.png",
+          "02_plugins_patchbay/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "02_plugins_patchbay/data/plugins.json",
+          "02_plugins_patchbay/data/plugins.raw.json"
+        ],
+        "assets": [
+          {
+            "file": "02_plugins_patchbay/assets/plugins/akismet.png",
+            "bytes": 1967
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/all-in-one-wp-migration.png",
+            "bytes": 19245
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/classic-editor.png",
+            "bytes": 1382
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/contact-form-7.svg",
+            "bytes": 1536
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/elementor.gif",
+            "bytes": 17170
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/google-site-kit.png",
+            "bytes": 7397
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/litespeed-cache.png",
+            "bytes": 2946
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/woocommerce.svg",
+            "bytes": 1775
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/wordfence.svg",
+            "bytes": 12291
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/wordpress-seo.gif",
+            "bytes": 33427
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/wp-mail-smtp.png",
+            "bytes": 4710
+          },
+          {
+            "file": "02_plugins_patchbay/assets/plugins/wpforms-lite.svg",
+            "bytes": 111210
+          }
+        ],
+        "shadowTest": "02_plugins_patchbay/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "03_creativity_shadow",
+      "title": "الإبداع — منحوتة الظلال",
+      "files": {
+        "html": "03_creativity_shadow/index.html",
+        "story": [
+          "03_creativity_shadow/story/01-arrival.png",
+          "03_creativity_shadow/story/02-turn.png",
+          "03_creativity_shadow/story/03-campaign.png",
+          "03_creativity_shadow/story/04-motion.png"
+        ],
+        "mobile": [
+          "03_creativity_shadow/mobile/390x844-01-wall.png",
+          "03_creativity_shadow/mobile/390x844-02-motion.png",
+          "03_creativity_shadow/mobile/390x844-03-presentation.png"
+        ],
+        "states": [
+          "03_creativity_shadow/states/error-1440x900.png",
+          "03_creativity_shadow/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "03_creativity_shadow/data/disciplines.json"
+        ],
+        "assets": [],
+        "shadowTest": "03_creativity_shadow/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    }
+  ],
+  "_assets": {
+    "mascot": {
+      "files": [
+        {
+          "file": "_assets/mascot/m-error.png",
+          "bytes": 213541
+        },
+        {
+          "file": "_assets/mascot/m-idle.png",
+          "bytes": 140826
+        },
+        {
+          "file": "_assets/mascot/m-success.png",
+          "bytes": 143566
+        },
+        {
+          "file": "_assets/mascot/m-waiting.png",
+          "bytes": 148124
+        },
+        {
+          "file": "_assets/mascot/m-writing.png",
+          "bytes": 139434
+        }
+      ]
+    }
+  },
+  "_evidence": {
+    "audit": {
+      "file": "_evidence/audit.json",
+      "bytes": 7276,
+      "generatedAt": "2026-12-31T14:09:13.946Z"
+    }
+  },
+  "tools": [
+    {
+      "file": "tools/capture-thawra.mjs",
+      "bytes": 18173
+    },
+    {
+      "file": "tools/fetch-theme-snapshot.mjs",
+      "bytes": 5579
+    },
+    {
+      "file": "tools/inline-snapshot.mjs",
+      "bytes": 941
+    },
+    {
+      "file": "tools/normalize-plugins-snapshot.mjs",
+      "bytes": 3519
+    }
+  ]
+}

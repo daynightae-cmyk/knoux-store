@@ -1,0 +1,340 @@
+{
+  "fetchedAt": "2026-12-31T12:06:20.184Z",
+  "endpoint": "https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[per_page]=12&request[page]=1",
+  "total": 81124,
+  "pages": 6761,
+  "plugins": [
+    {
+      "rank": 1,
+      "name": "Elementor Agent Ready Website Builder",
+      "slug": "elementor",
+      "version": "4.4.6",
+      "author": "<a href=\"https://profiles.wordpress.org/elemntor/\">Elementor</a>",
+      "description": "Build WordPress sites visually or with AI. Atomic Editor, design systems, MCP for Claude, Codex and Cursor, and Agent Ready tools.",
+      "activeInstalls": 10000000,
+      "downloaded": 939691517,
+      "rating": 90,
+      "ratingCount": 7347,
+      "requires": "6.8",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-30 11:40am GMT",
+      "homepage": "https://elementor.com/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash",
+      "sourceUrl": "https://elementor.com/?utm_source=wp-plugins&utm_campaign=plugin-uri&utm_medium=wp-dash",
+      "icons": {
+        "1x": "https://ps.w.org/elementor/assets/icon-128x128.gif?rev=3444228",
+        "2x": "https://ps.w.org/elementor/assets/icon-256x256.gif?rev=3444228"
+      },
+      "tags": {
+        "ai": "AI",
+        "editor": "editor",
+        "mcp": "mcp",
+        "page-builder": "page builder",
+        "website-builder": "website builder"
+      }
+    },
+    {
+      "rank": 2,
+      "name": "Yoast SEO &#8211; Advanced SEO with real-time guidance and built-in AI",
+      "slug": "wordpress-seo",
+      "version": "29.1",
+      "author": "<a href=\"https://profiles.wordpress.org/yoast/\">Yoast</a>",
+      "description": "Real-time SEO guidance, schema, and AI built in. Help search engines and AI systems understand your content. All AI tools included, no hidden fees.",
+      "activeInstalls": 10000000,
+      "downloaded": 1036671063,
+      "rating": 96,
+      "ratingCount": 27829,
+      "requires": "7.0",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-14 8:50am GMT",
+      "homepage": "https://yoa.st/1uj",
+      "sourceUrl": "https://yoa.st/1uj",
+      "icons": {
+        "1x": "https://ps.w.org/wordpress-seo/assets/icon-128x128.gif?rev=3419908",
+        "2x": "https://ps.w.org/wordpress-seo/assets/icon-256x256.gif?rev=3419908"
+      },
+      "tags": {
+        "llms-txt": "llms.txt",
+        "readability": "Readability",
+        "schema": "schema",
+        "seo": "seo",
+        "xml-sitemap": "xml sitemap"
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Contact Form 7",
+      "slug": "contact-form-7",
+      "version": "6.2.7",
+      "author": "<a href=\"https://profiles.wordpress.org/rocklobsterinc/\">Rock Lobster Inc.</a>",
+      "description": "Just another contact form plugin. Simple but flexible.",
+      "activeInstalls": 10000000,
+      "downloaded": 439151828,
+      "rating": 80,
+      "ratingCount": 2197,
+      "requires": "7.1",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-27 7:39am GMT",
+      "homepage": "https://contactform7.com/",
+      "sourceUrl": "https://contactform7.com/",
+      "icons": {
+        "1x": "https://ps.w.org/contact-form-7/assets/icon.svg?rev=2339255",
+        "svg": "https://ps.w.org/contact-form-7/assets/icon.svg?rev=2339255"
+      },
+      "tags": {
+        "contact-form": "contact form",
+        "schema-woven-validation": "schema-woven validation"
+      }
+    },
+    {
+      "rank": 4,
+      "name": "Classic Editor",
+      "slug": "classic-editor",
+      "version": "1.7.0",
+      "author": "<a href=\"https://profiles.wordpress.org/wordpressdotorg/\">WordPress.org</a>",
+      "description": "Enables the previous &quot;classic&quot; editor and the old-style Edit Post screen with TinyMCE, Meta Boxes, etc. Supports all plugins that extend this screen.",
+      "activeInstalls": 8000000,
+      "downloaded": 95295945,
+      "rating": 98,
+      "ratingCount": 1255,
+      "requires": "4.9",
+      "tested": "7.0.9",
+      "lastUpdated": "2026-05-28 1:51am GMT",
+      "homepage": "https://wordpress.org/plugins/classic-editor/",
+      "sourceUrl": "https://wordpress.org/plugins/classic-editor/",
+      "icons": {
+        "1x": "https://ps.w.org/classic-editor/assets/icon-128x128.png?rev=1998671",
+        "2x": "https://ps.w.org/classic-editor/assets/icon-256x256.png?rev=1998671"
+      },
+      "tags": {
+        "block-editor": "block-editor",
+        "classic-editor": "classic editor",
+        "editor": "editor",
+        "gutenberg": "gutenberg"
+      }
+    },
+    {
+      "rank": 5,
+      "name": "LiteSpeed Cache",
+      "slug": "litespeed-cache",
+      "version": "7.9.6",
+      "author": "<a href=\"https://profiles.wordpress.org/litespeedtech/\">LiteSpeed Technologies</a>",
+      "description": "All-in-one unbeatable acceleration &amp; PageSpeed improvement: caching, image/CSS/JS optimization...",
+      "activeInstalls": 7000000,
+      "downloaded": 147184593,
+      "rating": 96,
+      "ratingCount": 2787,
+      "requires": "6.0",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-28 2:34pm GMT",
+      "homepage": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
+      "sourceUrl": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
+      "icons": {
+        "1x": "https://ps.w.org/litespeed-cache/assets/icon-128x128.png?rev=2554181",
+        "2x": "https://ps.w.org/litespeed-cache/assets/icon-256x256.png?rev=2554181"
+      },
+      "tags": {
+        "caching": "caching",
+        "optimize": "Optimize",
+        "pagespeed": "pagespeed",
+        "performance": "performance",
+        "seo": "seo"
+      }
+    },
+    {
+      "rank": 6,
+      "name": "WooCommerce",
+      "slug": "woocommerce",
+      "version": "11.4.2",
+      "author": "<a href=\"https://profiles.wordpress.org/automattic/\">Automattic</a>",
+      "description": "Everything you need to launch an online store in days and keep it growing for years. From your first sale to millions in revenue, Woo is with you.",
+      "activeInstalls": 7000000,
+      "downloaded": 483326600,
+      "rating": 90,
+      "ratingCount": 4844,
+      "requires": "7.1",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-29 2:24pm GMT",
+      "homepage": "https://woocommerce.com/",
+      "sourceUrl": "https://woocommerce.com/",
+      "icons": {
+        "1x": "https://ps.w.org/woocommerce/assets/icon.svg?rev=3640790",
+        "svg": "https://ps.w.org/woocommerce/assets/icon.svg?rev=3640790"
+      },
+      "tags": {
+        "ecommerce": "ecommerce",
+        "online-store": "online store",
+        "sell-online": "sell online",
+        "shop": "shop",
+        "shopping-cart": "shopping cart"
+      }
+    },
+    {
+      "rank": 7,
+      "name": "Site Kit by Google &#8211; Analytics, Search Console, AdSense, Speed",
+      "slug": "google-site-kit",
+      "version": "1.194.0",
+      "author": "<a href=\"https://profiles.wordpress.org/google/\">Google</a>",
+      "description": "Site Kit is a one-stop solution for WordPress users to use everything Google has to offer to make them successful on the web.",
+      "activeInstalls": 5000000,
+      "downloaded": 301961161,
+      "rating": 84,
+      "ratingCount": 1022,
+      "requires": "5.2",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-15 9:51pm GMT",
+      "homepage": "https://sitekit.withgoogle.com",
+      "sourceUrl": "https://sitekit.withgoogle.com",
+      "icons": {
+        "1x": "https://ps.w.org/google-site-kit/assets/icon-128x128.png?rev=3606666",
+        "2x": "https://ps.w.org/google-site-kit/assets/icon-256x256.png?rev=3606666"
+      },
+      "tags": {
+        "adsense": "adsense",
+        "analytics": "analytics",
+        "google": "google",
+        "pagespeed-insights": "pagespeed insights",
+        "search-console": "Search Console"
+      }
+    },
+    {
+      "rank": 8,
+      "name": "Akismet Anti-spam: Spam Protection",
+      "slug": "akismet",
+      "version": "5.7.2",
+      "author": "<a href=\"https://profiles.wordpress.org/automattic/\">Automattic</a>",
+      "description": "The best anti-spam protection to block spam comments and spam in a contact form. The most trusted antispam solution for WordPress and WooCommerce.",
+      "activeInstalls": 5000000,
+      "downloaded": 410185032,
+      "rating": 94,
+      "ratingCount": 1187,
+      "requires": "5.8",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-08 11:33am GMT",
+      "homepage": "https://akismet.com/",
+      "sourceUrl": "https://akismet.com/",
+      "icons": {
+        "1x": "https://ps.w.org/akismet/assets/icon-128x128.png?rev=2818463",
+        "2x": "https://ps.w.org/akismet/assets/icon-256x256.png?rev=2818463"
+      },
+      "tags": {
+        "anti-spam": "anti-spam",
+        "antispam": "antispam",
+        "comments": "comments",
+        "contact-form": "contact form",
+        "spam": "spam"
+      }
+    },
+    {
+      "rank": 9,
+      "name": "WPForms &#8211; AI Form Builder for WordPress &#8211; Contact Forms, Payment Forms, Survey Form, Quiz &amp; More",
+      "slug": "wpforms-lite",
+      "version": "2.0.6",
+      "author": "<a href=\"https://profiles.wordpress.org/smub/\">Syed Balkhi</a>",
+      "description": "The best WordPress contact form plugin. Drag &amp; Drop form builder to create beautiful contact forms, payment forms, &amp; other custom forms.",
+      "activeInstalls": 5000000,
+      "downloaded": 379676773,
+      "rating": 96,
+      "ratingCount": 14413,
+      "requires": "5.5",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-17 12:04pm GMT",
+      "homepage": "https://wpforms.com",
+      "sourceUrl": "https://wpforms.com",
+      "icons": {
+        "1x": "https://ps.w.org/wpforms-lite/assets/icon.svg?rev=3254748",
+        "svg": "https://ps.w.org/wpforms-lite/assets/icon.svg?rev=3254748"
+      },
+      "tags": {
+        "contact-form": "contact form",
+        "contact-form-plugin": "contact form plugin",
+        "custom-form": "custom form",
+        "form-builder": "form builder",
+        "forms": "forms"
+      }
+    },
+    {
+      "rank": 10,
+      "name": "Wordfence Security &#8211; Firewall, Malware Scan, and Login Security",
+      "slug": "wordfence",
+      "version": "9.2.1",
+      "author": "<a href=\"https://profiles.wordpress.org/mmaunder/\">Mark Maunder</a>",
+      "description": "Firewall, Malware Scanner, Two Factor Auth, and Comprehensive Security Features, powered by our 24-hour team. Make security a priority with Wordfence.",
+      "activeInstalls": 5000000,
+      "downloaded": 446088313,
+      "rating": 94,
+      "ratingCount": 5084,
+      "requires": "4.7",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-09 4:30pm GMT",
+      "homepage": "https://www.wordfence.com/",
+      "sourceUrl": "https://www.wordfence.com/",
+      "icons": {
+        "1x": "https://ps.w.org/wordfence/assets/icon.svg?rev=2070865",
+        "svg": "https://ps.w.org/wordfence/assets/icon.svg?rev=2070865"
+      },
+      "tags": {
+        "2fa": "2FA",
+        "firewall": "firewall",
+        "malware": "malware",
+        "scanner": "scanner",
+        "security": "security"
+      }
+    },
+    {
+      "rank": 11,
+      "name": "All-in-One WP Migration and Backup",
+      "slug": "all-in-one-wp-migration",
+      "version": "7.115",
+      "author": "<a href=\"https://profiles.wordpress.org/servmask/\">ServMask</a>",
+      "description": "Trusted by 60M+ sites: The gold standard for WordPress migration and backup. Migrate, backup, and restore your WordPress site with one click.",
+      "activeInstalls": 4000000,
+      "downloaded": 197414114,
+      "rating": 90,
+      "ratingCount": 7685,
+      "requires": "3.3",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-23 12:53pm GMT",
+      "homepage": "https://servmask.com/",
+      "sourceUrl": "https://servmask.com/",
+      "icons": {
+        "1x": "https://ps.w.org/all-in-one-wp-migration/assets/icon-128x128.png?rev=2458334",
+        "2x": "https://ps.w.org/all-in-one-wp-migration/assets/icon-256x256.png?rev=2458334"
+      },
+      "tags": {
+        "backup": "backup",
+        "clone": "clone",
+        "export-import": "export-import",
+        "migrate": "migrate",
+        "move-wordpress": "move wordpress"
+      }
+    },
+    {
+      "rank": 12,
+      "name": "WP Mail SMTP by WPForms &#8211; SMTP for Reliable Email Delivery with Gmail, Outlook, Amazon SES, Brevo, Other SMTP &amp; More",
+      "slug": "wp-mail-smtp",
+      "version": "4.11.0",
+      "author": "<a href=\"https://profiles.wordpress.org/smub/\">Syed Balkhi</a>",
+      "description": "Make email delivery easy for WordPress. Connect with SMTP, Gmail, Brevo, SendGrid, Amazon SES + more, with powerful WordPress SMTP Email plugin.",
+      "activeInstalls": 4000000,
+      "downloaded": 97662588,
+      "rating": 96,
+      "ratingCount": 5243,
+      "requires": "5.5",
+      "tested": "7.2",
+      "lastUpdated": "2026-12-10 9:17am GMT",
+      "homepage": "https://wpmailsmtp.com/",
+      "sourceUrl": "https://wpmailsmtp.com/",
+      "icons": {
+        "1x": "https://ps.w.org/wp-mail-smtp/assets/icon-128x128.png?rev=1755440",
+        "2x": "https://ps.w.org/wp-mail-smtp/assets/icon-256x256.png?rev=1755440"
+      },
+      "tags": {
+        "brevo": "brevo",
+        "email": "email",
+        "gmail": "gmail",
+        "outlook": "outlook",
+        "smtp": "smtp"
+      }
+    }
+  ]
+}

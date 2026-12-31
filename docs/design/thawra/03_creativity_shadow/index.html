@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="creativity-shadow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منحوتة الظلال — الإبداع · KNOuX</title>
+<meta name="description" content="نموذج تصميم تفاعلي: منحوتة الظلال — الإبداع. منحوتة واحدة وضوء واحد، وثمانية ظلال لتخصصات الإبداع الثمانية.">
+<style>
+:root{
+  --bg-0:#080611; --bg-1:#0d0a1b; --bg-2:#100c23;
+  --brand:#8a5cf3; --gold:#e5a63b; --violet-soft:#ceb3fa;
+  --text-1:#f5f1ff; --text-2:#d3c9ea; --text-3:#a99fc5; --text-4:#877d9f;
+  --line:rgba(206,179,250,.18);
+  --brass:#e5a63b; --brass-dim:rgba(229,166,59,.45);
+  --sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- the dark studio ---------- */
+.studio{position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(52% 46% at 74% 44%, rgba(229,166,59,.13), transparent 70%),
+    radial-gradient(46% 52% at 14% 78%, rgba(138,92,243,.18), transparent 72%),
+    linear-gradient(180deg,#05040c 0%,#090714 52%,#06040e 100%);
+}
+.studio::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(206,179,250,.13) 1px, transparent 1.2px);background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(80% 70% at 40% 55%, #000 20%, transparent 100%);
+  mask-image:radial-gradient(80% 70% at 40% 55%, #000 20%, transparent 100%)}
+.floor{position:absolute;inset-inline:0;bottom:0;height:210px;pointer-events:none;
+  background:linear-gradient(180deg,transparent, rgba(4,3,10,.72) 46%, rgba(3,2,8,.96));}
+.floor::before{content:"";position:absolute;inset-inline:0;top:52%;height:1px;background:linear-gradient(90deg,transparent,rgba(206,179,250,.16),transparent)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:18px 34px 26px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,3,10,.94),rgba(4,3,10,.6) 60%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#fbf7ff;text-shadow:0 2px 24px rgba(138,92,243,.35)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:600px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:430px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);
+  background:rgba(10,7,22,.74);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+/* ---------- stage ---------- */
+.stage{position:absolute;inset:96px 0 92px 0;z-index:5}
+
+/* the wall + its shadow (right side) */
+.wall-wrap{position:absolute;top:26px;bottom:0;inset-inline-start:3%;width:56%;display:flex;flex-direction:column;gap:12px;min-height:0}
+.wall{position:relative;flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;border:1px solid rgba(229,166,59,.3);
+  background:
+    radial-gradient(62% 70% at 52% 46%, #f7e8c6 0%, #eedab0 32%, #c9ad7d 54%, #63503a 75%, #1d1626 92%, #0d0a18 100%);
+  box-shadow:0 30px 80px rgba(0,0,0,.62), inset 0 0 0 1px rgba(255,255,255,.05), 0 0 90px rgba(229,166,59,.10)}
+.wall::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(118% 104% at 50% 48%, transparent 52%, rgba(6,4,14,.62) 100%)}
+.wall::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background:
+    repeating-linear-gradient(0deg, rgba(72,50,24,.10) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(72,50,24,.07) 0 1px, transparent 1px 5px)}
+.shadow-svg{position:absolute;inset:6% 7% 8% 7%;width:86%;height:86%;z-index:2;overflow:visible}
+.wall-corner{position:absolute;bottom:12px;inset-inline-end:14px;z-index:4;font-size:12px;letter-spacing:.2em;color:#f0d9a8;direction:ltr;unicode-bidi:isolate;pointer-events:none;
+  padding:4px 10px;border-radius:6px;background:rgba(8,6,17,.6);border:1px solid rgba(229,166,59,.32);backdrop-filter:blur(4px)}
+.wall-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(40% 44% at 52% 46%, rgba(255,246,222,.55), transparent 72%);mix-blend-mode:screen}
+
+.plaque{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 18px;border-radius:14px;
+  background:linear-gradient(180deg,#18112b,#0c0819);border:1px solid rgba(229,166,59,.32);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.plaque-main{min-width:0}
+.plaque-code{margin:0 0 2px;font-size:12.5px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.plaque-code .lat{letter-spacing:.18em;font-size:12px}
+.plaque-code .sep{opacity:.5}
+.plaque h2{margin:0;font-size:clamp(22px,2vw,29px);line-height:1.2;font-weight:800;color:#fbf5ff}
+.plaque-en{margin:3px 0 0;font-size:13px;color:var(--text-2);direction:ltr;unicode-bidi:isolate;text-align:right}
+.plaque-en .sub{color:var(--text-3)}
+.plaque-src{display:none;margin:5px 0 0;font-size:12px;color:var(--text-4)}
+.plaque-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.plaque-hint{margin:0;font-size:12px;color:var(--text-3);max-width:190px;text-align:end;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid rgba(206,179,250,.3);
+  background:rgba(13,10,27,.72);color:#f1e9ff;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.7);box-shadow:0 12px 28px rgba(229,166,59,.3), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{background:linear-gradient(180deg,#f7c166,#e1a033)}
+
+/* the rig: sculpture + arc + lamp (left side) */
+.rig{position:absolute;top:26px;bottom:0;inset-inline-end:2%;width:38%}
+.rig-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
+.sculpture{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(188px,50%);display:flex;flex-direction:column;align-items:center;z-index:2;pointer-events:none}
+.sculpture svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 28px rgba(138,92,243,.35)) drop-shadow(0 12px 20px rgba(0,0,0,.6))}
+.plinth{display:flex;align-items:center;justify-content:center;width:214px;max-width:none;height:38px;margin-top:-6px;border-radius:4px 4px 8px 8px;
+  background:linear-gradient(180deg,#261c48,#0d0a1d);border:1px solid rgba(229,166,59,.35);box-shadow:0 22px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07)}
+.plinth i{font-style:normal;font-size:12px;letter-spacing:.34em;color:#e8c98e;direction:ltr;unicode-bidi:isolate}
+.lamp{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;padding:0;z-index:4;cursor:grab;touch-action:none;
+  border:1px solid rgba(229,166,59,.75);background:radial-gradient(circle at 38% 32%, #ffeec4, #e5a63b 46%, #7c4d14 100%);
+  box-shadow:0 0 0 5px rgba(13,10,28,.92), 0 0 0 6px rgba(229,166,59,.38), 0 0 44px rgba(229,166,59,.55);
+  transform:translate(-50%,-50%);transition:box-shadow .2s}
+.lamp:hover{box-shadow:0 0 0 5px rgba(13,10,28,.92), 0 0 0 6px rgba(255,226,160,.7), 0 0 60px rgba(229,166,59,.75)}
+.lamp:active{cursor:grabbing}
+.lamp::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle, rgba(255,226,160,.32), transparent 68%);z-index:-1;pointer-events:none}
+.lamp::after{content:"";position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 40% 36%, #fffaf0, #ffe2a6 55%, #d99a33 100%);box-shadow:inset 0 0 8px rgba(120,70,10,.5)}
+.rig .walker{position:absolute;left:0;bottom:0;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:none}
+.rig .walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.62)) drop-shadow(0 0 20px rgba(229,166,59,.2))}
+.bubble{position:relative;margin:0;max-width:168px;padding:7px 11px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;
+  background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 14px 4px;
+  box-shadow:0 14px 30px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07)}
+.bubble[hidden]{display:none}
+.bubble::after{content:"";position:absolute;bottom:-6px;inset-inline-start:18px;width:11px;height:11px;background:#140e2a;border-inline-end:1px solid rgba(229,166,59,.45);border-bottom:1px solid rgba(229,166,59,.45);transform:rotate(45deg)}
+
+/* ---------- light bar ---------- */
+.lightbar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:88px;display:flex;align-items:center;gap:22px;padding:0 34px;
+  background:linear-gradient(180deg,rgba(5,4,12,.55),rgba(5,4,12,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.lb-info{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.lb-info b{font-size:16px;color:#f8e8c2;font-weight:700}
+.rail{position:relative;flex:1 1 auto;height:58px;min-width:0}
+.rail-track{position:absolute;inset-inline:4%;top:50%;height:4px;margin-top:-2px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(229,166,59,.5),rgba(206,179,250,.3));box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.stop{position:absolute;top:50%;width:30px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:2;
+  transform:translate(50%,-50%);border-radius:8px}
+.stop::before{content:"";width:3px;height:12px;border-radius:2px;background:rgba(206,179,250,.32);transition:height .2s,background .2s,box-shadow .2s}
+.stop:hover::before{background:rgba(206,179,250,.7)}
+.stop[aria-current="true"]::before{height:22px;background:var(--gold);box-shadow:0 0 12px rgba(229,166,59,.9)}
+.rail-knob{position:absolute;top:50%;width:46px;height:46px;padding:0;border-radius:50%;cursor:grab;z-index:3;touch-action:none;transform:translate(50%,-50%);
+  border:1px solid rgba(229,166,59,.8);background:radial-gradient(circle at 38% 32%, #ffeec4, #e5a63b 46%, #7c4d14 100%);
+  box-shadow:0 0 0 4px rgba(13,10,28,.92), 0 0 0 5px rgba(229,166,59,.38), 0 0 28px rgba(229,166,59,.55)}
+.rail-knob::after{content:"";position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 40% 36%, #fffaf0, #ffe2a6 55%, #d99a33 100%)}
+.rail-knob:active{cursor:grabbing}
+.lb-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+/* ---------- closed / error ---------- */
+.closed{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;
+  background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%), rgba(4,3,11,.9)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2;color:#fbf5ff}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+/* ---------- mobile: wall + light rail, redesigned ---------- */
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:104px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px}
+  .source-plate{display:none}
+  .stage{inset:132px 0 104px 0}
+  .wall-wrap{position:absolute;inset:0 10px 0 10px;width:auto;gap:10px}
+  .wall{border-radius:12px}
+  .wall-corner{bottom:8px;inset-inline-end:8px;font-size:12px;letter-spacing:.12em}
+  .shadow-svg{inset:5% 5% 5% 5%;width:90%;height:90%}
+  .plaque{padding:12px 14px;flex-direction:column;align-items:stretch;gap:10px}
+  .plaque h2{font-size:24px}
+  .plaque-en{font-size:12.5px;text-align:start}
+  .plaque-src{display:block}
+  .plaque-side{flex-direction:row;align-items:center;justify-content:space-between}
+  .plaque-hint{display:none}
+  .btn{min-height:44px;padding:9px 16px;font-size:13.5px}
+  .rig{position:static;width:auto}
+  .rig-svg,.sculpture,.lamp{display:none}
+  .rig .walker{position:fixed;left:8px;top:8px;bottom:auto;z-index:60;flex-direction:column}
+  .rig .walker img{height:86px}
+  .rig .bubble{display:none}
+  .lightbar{height:104px;flex-direction:column;justify-content:center;gap:2px;padding:8px 14px 10px}
+  .lb-info{font-size:12.5px}
+  .lb-info b{font-size:15px}
+  .rail{width:100%;flex:0 0 50px;height:50px}
+  .rail-knob{width:44px;height:44px}
+  .stop{width:40px;height:44px}
+  .lb-hint{font-size:12px;white-space:normal;text-align:center;line-height:1.4}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="studio" id="studio">
+  <div class="floor" aria-hidden="true"></div>
+
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">CREATIVE</span> · العالم 05 — <span class="lat">THE EIGHT-FACED PRISM</span></p>
+      <h1>منحوتة الظلال</h1>
+      <p class="lede">منحوتة واحدة وضوء واحد. لفّ الضوء، فيلقي الشكل نفسه <b>ثمانية ظلال</b> — كل ظل تخصص حقيقي من غرف الإبداع الثمانية.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span>creativeDisciplines · <span class="lat">src/data/services.ts</span></span>
+      <span><b>8</b> تخصصات</span>
+      <span>لا أرقام خارجية</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="wall-wrap" aria-label="جدار الظل">
+      <div class="wall" id="wall">
+        <div class="wall-glow" aria-hidden="true"></div>
+        <span class="wall-corner" aria-hidden="true">THE EIGHT-FACED PRISM · SHADOW NO. <span id="wall-no">1</span></span>
+        <svg class="shadow-svg" viewBox="-1.3 -1.3 2.6 2.6" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="shadow-title">
+          <title id="shadow-title">ظل التخصص الحالي</title>
+          <defs>
+            <filter id="penumbra" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="0.05"></feGaussianBlur>
+            </filter>
+          </defs>
+          <path id="sh-pen" filter="url(#penumbra)" fill="#0a0716" opacity=".42" transform="translate(0.035 0.05) scale(1.035)"></path>
+          <path id="sh-core" fill="#070510"></path>
+        </svg>
+      </div>
+      <div class="plaque">
+        <div class="plaque-main">
+          <p class="plaque-code"><span class="lat" id="pl-code">CR-01</span><span class="sep">·</span><span><span id="pl-count">1</span> من 8</span><span class="sep">·</span><span id="pl-shadow">ختم رباعي — علامة</span></p>
+          <h2 id="pl-title">الهوية البصرية</h2>
+          <p class="plaque-en"><span class="lat" id="pl-en">Brand Identity</span> — <span class="sub" id="pl-sub">Marks, colour and typographic systems that survive scale</span></p>
+          <p class="plaque-src">المصدر: <span class="lat">creativeDisciplines</span> في <span class="lat">src/data/services.ts</span> · 8 تخصصات</p>
+        </div>
+        <div class="plaque-side">
+          <a class="btn btn-primary" id="pl-link" href="/creative/brand-identity">افتح الغرفة</a>
+          <p class="plaque-hint">لفّ الضوء تشوف الظل اللي بعده</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rig" id="rig" aria-label="المنحوتة والكشاف">
+      <svg class="rig-svg" id="rig-svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe6b0" stop-opacity=".40"></stop>
+            <stop offset=".65" stop-color="#f4cf8a" stop-opacity=".10"></stop>
+            <stop offset="1" stop-color="#f4cf8a" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <path id="rail-path" fill="none" stroke="rgba(206,179,250,.30)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"></path>
+        <path id="beam-path" fill="url(#beamGrad)"></path>
+      </svg>
+
+      <div class="sculpture" id="sculpture" aria-hidden="true">
+        <svg viewBox="0 0 220 340" focusable="false">
+          <defs>
+            <linearGradient id="sc-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2b70"></stop><stop offset="1" stop-color="#120c28"></stop></linearGradient>
+            <linearGradient id="sc-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1440"></stop><stop offset="1" stop-color="#0a0718"></stop></linearGradient>
+            <linearGradient id="sc-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".9"></stop><stop offset=".55" stop-color="#ceb3fa" stop-opacity=".28"></stop><stop offset="1" stop-color="#8a5cf3" stop-opacity="0"></stop></linearGradient>
+          </defs>
+          <polygon points="110,8 168,84 150,286 70,286 52,84" fill="url(#sc-a)"></polygon>
+          <polygon points="110,8 168,84 110,120" fill="#4a3690" opacity=".85"></polygon>
+          <polygon points="110,8 52,84 110,120" fill="#2b1f5a" opacity=".92"></polygon>
+          <polygon points="52,84 110,120 70,286" fill="#1a1238"></polygon>
+          <polygon points="168,84 110,120 150,286" fill="url(#sc-b)"></polygon>
+          <polyline points="52,84 110,8 168,84" fill="none" stroke="url(#sc-rim)" stroke-width="3"></polyline>
+          <line x1="110" y1="120" x2="110" y2="286" stroke="rgba(206,179,250,.22)" stroke-width="1.5"></line>
+          <line x1="110" y1="8" x2="110" y2="120" stroke="rgba(206,179,250,.18)" stroke-width="1.5"></line>
+        </svg>
+        <span class="plinth"><i>PRISM</i></span>
+      </div>
+
+      <button type="button" class="lamp" id="lamp" role="slider" aria-label="زاوية الضوء" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="الهوية البصرية"></button>
+
+      <div class="walker">
+        <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+        <img src="../_assets/mascot/m-idle.png" alt="KNOUX" width="420" height="532">
+      </div>
+    </section>
+  </main>
+
+  <footer class="lightbar">
+    <div class="lb-info"><span>الظل</span><b id="lb-now">1</b><span>من</span><b>8</b></div>
+    <div class="rail" id="rail">
+      <div class="rail-track" aria-hidden="true"></div>
+      <div class="stops" id="stops"></div>
+      <button type="button" class="rail-knob" id="rail-knob" role="slider" aria-label="مؤشر الضوء — ثمانية ظلال" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="الهوية البصرية"></button>
+    </div>
+    <p class="lb-hint" id="lb-hint">اسحب المؤشر · أو اسحب الكشاف على القوس · الأسهم بتلف الضوء</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOuX واقف جنب الستارة" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">CREATIVE</span> · منحوتة الظلال</p>
+      <h2 id="closed-title">الستارة اتقفلت</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة تخصصات الإبداع من المصدر. مفيش ظلال نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions">
+        <button type="button" class="btn btn-primary" id="closed-retry">حاول تاني</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:99;margin:0;padding:16px;text-align:center;background:#0d0a1b;color:#f5f1ff">النموذج ده محتاج JavaScript علشان يعرض المنحوتة والظل.</p></noscript>
+
+<script type="application/json" id="snapshot-data">{
+  "kind": "creative-disciplines",
+  "source": "src/data/services.ts -> creativeDisciplines (8 entries, lines ~232-338)",
+  "sourceRef": "origin/main @ 023769ea572e823928a6b6cd181e86f75914d71a",
+  "copiedAt": "2026-12-31T13:05:00.000Z",
+  "note": "code, slug, title, shortName and subtitle are copied verbatim from the source. The Arabic label and the shadow glyph name are draft prototype copy: the source has no Arabic field for these entries, so they need owner sign-off.",
+  "firstParty": 8,
+  "items": [
+    {
+      "code": "CR-01",
+      "slug": "brand-identity",
+      "title": "Brand Identity",
+      "shortName": "Identity",
+      "subtitle": "Marks, colour and typographic systems that survive scale",
+      "arabic": "الهوية البصرية",
+      "shadow": "ختم رباعي — علامة"
+    },
+    {
+      "code": "CR-02",
+      "slug": "ui-ux",
+      "title": "UI / UX Architecture",
+      "shortName": "Interface",
+      "subtitle": "The structure of how a system is understood and used",
+      "arabic": "هندسة الواجهة والتجربة",
+      "shadow": "مؤشر — واجهة"
+    },
+    {
+      "code": "CR-03",
+      "slug": "art-direction",
+      "title": "Web Art Direction",
+      "shortName": "Art Direction",
+      "subtitle": "The visual standard a site holds itself to",
+      "arabic": "الإخراج الفني للويب",
+      "shadow": "عين — رؤية"
+    },
+    {
+      "code": "CR-04",
+      "slug": "campaign-creative",
+      "title": "Campaign Creative",
+      "shortName": "Campaign",
+      "subtitle": "Assets built to be tested, not admired",
+      "arabic": "إبداعات الحملات",
+      "shadow": "مكبر صوت — حملة"
+    },
+    {
+      "code": "CR-05",
+      "slug": "social-content",
+      "title": "Social Content",
+      "shortName": "Social",
+      "subtitle": "Short-form material built on a publishing rhythm",
+      "arabic": "محتوى السوشيال",
+      "shadow": "فقاعة كلام — محتوى"
+    },
+    {
+      "code": "CR-06",
+      "slug": "motion",
+      "title": "Motion & Interaction",
+      "shortName": "Motion",
+      "subtitle": "A shared grammar so the whole system moves the same way",
+      "arabic": "الحركة والتفاعل",
+      "shadow": "طائرة ورق — حركة"
+    },
+    {
+      "code": "CR-07",
+      "slug": "product-visuals",
+      "title": "Product Visuals",
+      "shortName": "Visuals",
+      "subtitle": "Imagery that shows the actual product",
+      "arabic": "صور المنتجات",
+      "shadow": "مكعب — منتج"
+    },
+    {
+      "code": "CR-08",
+      "slug": "presentation",
+      "title": "Presentation Systems",
+      "shortName": "Presentation",
+      "subtitle": "Decks and documents that carry a decision",
+      "arabic": "أنظمة العروض",
+      "shadow": "رسم بياني — عرض"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOBILE_Q = window.matchMedia('(max-width: 760px)');
+  const $ = (id) => document.getElementById(id);
+
+  // KNOUX lines quoted from the recorded persona (persona-ar-EG.json, pages.creative / serious)
+  const PERSONA = {
+    enter: ['أهلًا في المنشور، شعاع يدخل وثمانية يطلعوا'],
+    act: ['غيّرت التخصص، البلورة داخت', 'الهوية الأول وبعدين الزغاريط', 'الحركة هنا ليها لازمة', 'مفيش معرض مزيف هنا، دغري', 'يا فنان', 'دي حملة من غير دوشة', 'عينك فنانة وإيدك كمان'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+
+  const DATA = (() => {
+    try { return JSON.parse(document.getElementById('snapshot-data').textContent); } catch (error) { return null; }
+  })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+
+  /* ---------- eight shadows, one shape language ---------- */
+  const N = 96;
+
+  function centroid(poly) {
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length];
+      const f = p[0] * q[1] - q[0] * p[1];
+      a += f; cx += (p[0] + q[0]) * f; cy += (p[1] + q[1]) * f;
+    }
+    a *= 0.5;
+    if (Math.abs(a) < 1e-6) {
+      let sx = 0, sy = 0;
+      poly.forEach((p) => { sx += p[0]; sy += p[1]; });
+      return [sx / poly.length, sy / poly.length];
+    }
+    return [cx / (6 * a), cy / (6 * a)];
+  }
+
+  function samplePolygon(poly) {
+    const c = centroid(poly);
+    const pts = new Array(N);
+    for (let k = 0; k < N; k++) {
+      const th = -Math.PI / 2 + (k / N) * Math.PI * 2;
+      const dx = Math.cos(th), dy = Math.sin(th);
+      let best = Infinity;
+      for (let i = 0; i < poly.length; i++) {
+        const p = poly[i], q = poly[(i + 1) % poly.length];
+        const ex = q[0] - p[0], ey = q[1] - p[1];
+        const den = dx * ey - dy * ex;
+        if (Math.abs(den) < 1e-9) continue;
+        const t = ((p[0] - c[0]) * ey - (p[1] - c[1]) * ex) / den;
+        const u = ((p[0] - c[0]) * dy - (p[1] - c[1]) * dx) / den;
+        if (t > 0.0001 && u >= -0.0001 && u <= 1.0001 && t < best) best = t;
+      }
+      const r = Number.isFinite(best) ? best : 0.25;
+      pts[k] = [c[0] + dx * r, c[1] + dy * r];
+    }
+    return pts;
+  }
+
+  function bubbleShape() {
+    const cx = 0, cy = -0.1, rx = 0.86, ry = 0.64;
+    const pts = new Array(N);
+    for (let k = 0; k < N; k++) {
+      const th = -Math.PI / 2 + (k / N) * Math.PI * 2;
+      const dx = Math.cos(th), dy = Math.sin(th);
+      let r = 1 / Math.sqrt((dx / rx) * (dx / rx) + (dy / ry) * (dy / ry));
+      let deg = (th * 180 / Math.PI + 360) % 360;
+      if (deg >= 118 && deg <= 152) r *= 1 + 0.7 * Math.sin(Math.PI * (deg - 118) / 34);
+      pts[k] = [cx + dx * r, cy + dy * r];
+    }
+    return pts;
+  }
+
+  function pieShape() {
+    const poly = [[0, 0]];
+    for (let a = -22; a <= 282; a += 6) {
+      const r = a * Math.PI / 180;
+      poly.push([0.94 * Math.cos(r), 0.94 * Math.sin(r)]);
+    }
+    return samplePolygon(poly);
+  }
+
+  const SHAPES = [
+    // CR-01 Identity — four-point seal
+    samplePolygon([[0, -1], [0.27, -0.27], [1, 0], [0.27, 0.27], [0, 1], [-0.27, 0.27], [-1, 0], [-0.27, -0.27]]),
+    // CR-02 Interface — cursor arrow
+    samplePolygon([[-0.59, -1.02], [-0.59, 0.61], [-0.16, 0.22], [0.18, 0.98], [0.49, 0.84], [0.14, 0.08], [0.67, 0.08]]),
+    // CR-03 Art direction — eye
+    samplePolygon([[-1, 0], [-0.52, -0.4], [0, -0.5], [0.52, -0.4], [1, 0], [0.52, 0.4], [0, 0.5], [-0.52, 0.4]]),
+    // CR-04 Campaign — megaphone
+    samplePolygon([[-0.86, -0.22], [0.86, -0.64], [0.98, -0.64], [0.98, 0.64], [0.86, 0.64], [-0.12, 0.40], [-0.12, 0.80], [-0.45, 0.80], [-0.45, 0.45], [-0.86, 0.22]]),
+    // CR-05 Social — speech bubble
+    bubbleShape(),
+    // CR-06 Motion — paper plane
+    samplePolygon([[1, 0.02], [-0.86, -0.78], [-0.34, -0.02], [-0.86, 0.62]]),
+    // CR-07 Product visuals — cube
+    samplePolygon([[0, -1], [0.87, -0.5], [0.87, 0.5], [0, 1], [-0.87, 0.5], [-0.87, -0.5]]),
+    // CR-08 Presentation — pie chart with one slice cut
+    pieShape()
+  ];
+
+  let items = [];
+  let t = 0;            // continuous light position 0..7
+  let animId = 0;
+  let nearest = 0;
+  let bubbleCount = 0;
+  let dragging = null;
+  let stops = [];
+  let knob, lamp, rail;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble');
+    if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+    bubble.hidden = false;
+  }
+
+  function showClosed() {
+    $('closed').hidden = false;
+    $('stage').style.visibility = 'hidden';
+    $('lightbar').style.visibility = 'hidden';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed-retry').onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('state');
+      history.replaceState(null, '', url.toString());
+      location.reload();
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  /* ---------- geometry ---------- */
+  function rigBox() {
+    const r = $('rig').getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom };
+  }
+  // lamp track: a parabola arc; u = 0 sits at the right end (RTL start), u = 1 at the left end
+  function lampPoint(u, box) {
+    const x = box.width * (0.90 - 0.80 * u);
+    const y = box.height * 0.14 + box.height * 0.26 * Math.pow(2 * u - 1, 2);
+    return { x, y };
+  }
+
+  function shadowPath(tv) {
+    const i0 = Math.max(0, Math.min(7, Math.floor(tv)));
+    const i1 = Math.min(7, i0 + 1);
+    let f = tv - i0;
+    f = f * f * (3 - 2 * f);
+    const a = SHAPES[i0], b = SHAPES[i1];
+    let d = '';
+    for (let k = 0; k < N; k++) {
+      const x = a[k][0] + (b[k][0] - a[k][0]) * f;
+      const y = a[k][1] + (b[k][1] - a[k][1]) * f;
+      d += (k === 0 ? 'M' : 'L') + x.toFixed(3) + ' ' + y.toFixed(3);
+    }
+    return d + 'Z';
+  }
+
+  function drawRig() {
+    const box = rigBox();
+    if (!box.width || !box.height) return;
+    // rail arc
+    let d = '';
+    for (let i = 0; i <= 40; i++) {
+      const p = lampPoint(i / 40, box);
+      d += (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+    }
+    $('rail-path').setAttribute('d', d);
+    placeLamp();
+  }
+
+  function placeLamp() {
+    const box = rigBox();
+    if (!box.width || !box.height) return;
+    const u = t / 7;
+    const p = lampPoint(u, box);
+    lamp.style.left = p.x.toFixed(1) + 'px';
+    lamp.style.top = p.y.toFixed(1) + 'px';
+
+    // beam: lamp -> sculpture shoulders/base
+    const sc = $('sculpture').getBoundingClientRect();
+    const blx = sc.left - box.left + sc.width * 0.30;
+    const brx = sc.left - box.left + sc.width * 0.70;
+    const bly = sc.bottom - box.top - 18;
+    $('beam-path').setAttribute('d',
+      'M ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' L ' + blx.toFixed(1) + ' ' + bly.toFixed(1) + ' L ' + brx.toFixed(1) + ' ' + bly.toFixed(1) + ' Z');
+  }
+
+  function applyState(tv, { announce = false } = {}) {
+    t = Math.max(0, Math.min(7, tv));
+    const d = shadowPath(t);
+    $('sh-core').setAttribute('d', d);
+    $('sh-pen').setAttribute('d', d);
+    placeLamp();
+
+    // rail knob (RTL: inset-inline-start = right; u = 0 at right)
+    knob.style.insetInlineStart = (4 + 92 * (t / 7)).toFixed(2) + '%';
+
+    const next = Math.max(0, Math.min(7, Math.round(t)));
+    if (next !== nearest || announce) {
+      nearest = next;
+      updateLabel(next, announce);
+    }
+  }
+
+  function updateLabel(index, announce) {
+    const item = items[index];
+    if (!item) return;
+    $('pl-code').textContent = item.code;
+    $('pl-count').textContent = String(index + 1);
+    $('pl-shadow').textContent = item.shadow;
+    $('pl-title').textContent = item.arabic;
+    $('pl-en').textContent = item.title;
+    $('pl-sub').textContent = item.subtitle;
+    $('pl-link').href = '/creative/' + item.slug;
+    $('pl-link').textContent = 'افتح الغرفة ←';
+    $('pl-link').setAttribute('aria-label', 'افتح غرفة ' + item.title + ' على /creative/' + item.slug);
+    $('lb-now').textContent = String(index + 1);
+    $('wall-no').textContent = String(index + 1);
+    $('shadow-title').textContent = 'ظل ' + item.title + ' — ' + item.shadow;
+    lamp.setAttribute('aria-valuenow', String(index + 1));
+    lamp.setAttribute('aria-valuetext', item.arabic + ' — ' + item.title);
+    knob.setAttribute('aria-valuenow', String(index + 1));
+    knob.setAttribute('aria-valuetext', item.arabic + ' — ' + item.title);
+    for (let i = 0; i < stops.length; i++) stops[i].setAttribute('aria-current', i === index ? 'true' : 'false');
+    if (announce && bubbleCount < 4) say('act');
+  }
+
+  function animateTo(target) {
+    target = Math.max(0, Math.min(7, target));
+    if (REDUCE) { cancelAnimationFrame(animId); applyState(target, { announce: true }); return; }
+    cancelAnimationFrame(animId);
+    const step = () => {
+      const diff = target - t;
+      if (Math.abs(diff) < 0.004) { applyState(target, { announce: true }); return; }
+      applyState(t + diff * 0.18);
+      animId = requestAnimationFrame(step);
+    };
+    animId = requestAnimationFrame(step);
+  }
+
+  function tFromRailX(clientX) {
+    const r = rail.getBoundingClientRect();
+    const pad = r.width * 0.04;
+    const u = (r.right - pad - clientX) / (r.width - 2 * pad); // RTL: right = 0
+    return Math.max(0, Math.min(1, u)) * 7;
+  }
+  function tFromRigX(clientX) {
+    const box = rigBox();
+    const u = (box.width * 0.90 - (clientX - box.left)) / (box.width * 0.80);
+    return Math.max(0, Math.min(1, u)) * 7;
+  }
+
+  function bindDrag(el, mapper) {
+    el.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (event.target.closest && event.target.closest('.stop')) return;
+      cancelAnimationFrame(animId);
+      dragging = { id: event.pointerId, el };
+      try { el.setPointerCapture(event.pointerId); } catch (error) {}
+      applyState(mapper(event.clientX));
+      event.preventDefault();
+    });
+    el.addEventListener('pointermove', (event) => {
+      if (!dragging || dragging.id !== event.pointerId) return;
+      applyState(mapper(event.clientX));
+    });
+    const end = (event) => {
+      if (!dragging || (event && event.pointerId !== dragging.id)) return;
+      try { el.releasePointerCapture(dragging.id); } catch (error) {}
+      dragging = null;
+      animateTo(Math.round(t));
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
+  function bindKeys(el) {
+    el.addEventListener('keydown', (event) => {
+      let target = null;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = Math.round(t) + 1;
+      else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = Math.round(t) - 1;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = 7;
+      else if (event.key === 'PageUp') target = Math.round(t) + 2;
+      else if (event.key === 'PageDown') target = Math.round(t) - 2;
+      if (target === null) return;
+      event.preventDefault();
+      animateTo(target);
+    });
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.items) || DATA.items.length !== 8) { showClosed(); return; }
+    items = DATA.items;
+
+    knob = $('rail-knob');
+    lamp = $('lamp');
+    rail = $('rail');
+
+    // stops
+    const stopsWrap = $('stops');
+    items.forEach((item, index) => {
+      const stop = document.createElement('button');
+      stop.type = 'button';
+      stop.className = 'stop';
+      stop.style.insetInlineStart = (4 + 92 * (index / 7)).toFixed(2) + '%';
+      stop.setAttribute('aria-label', 'الظل ' + (index + 1) + ': ' + item.arabic + ' — ' + item.shadow);
+      stop.addEventListener('click', () => animateTo(index));
+      stopsWrap.appendChild(stop);
+      stops.push(stop);
+    });
+
+    bindDrag(lamp, tFromRigX);
+    bindDrag(knob, tFromRailX);
+    bindDrag(rail, tFromRailX);
+    bindKeys(lamp);
+    bindKeys(knob);
+
+    window.addEventListener('resize', () => { drawRig(); applyState(t); });
+    if (MOBILE_Q.addEventListener) MOBILE_Q.addEventListener('change', () => { drawRig(); applyState(t); });
+
+    say('enter', { rotate: false });
+    drawRig();
+    applyState(0, { announce: false });
+  }
+
+  if (forcedState === 'error') showClosed();
+  else render();
+})();
+</script>
+</body>
+</html>

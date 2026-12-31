@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-31T14:09:13.946Z",
+  "pages": {
+    "themes": {
+      "frames": [
+        "01_themes_street/story/01-arrival.png",
+        "01_themes_street/story/02-touch.png",
+        "01_themes_street/story/03-enter.png",
+        "01_themes_street/story/04-old-shop.png"
+      ],
+      "mobile": [
+        "01_themes_street/mobile/390x844-01-alley.png",
+        "01_themes_street/mobile/390x844-02-interior.png",
+        "01_themes_street/mobile/390x844-03-old-shop.png"
+      ],
+      "states": {
+        "error": "01_themes_street/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "01_themes_street/states/empty-1440x900.png",
+        "emptyErrors": [],
+        "reducedMotion": "01_themes_street/states/reduced-motion-1440x900.png",
+        "reducedMotionOpened": true,
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "شارع الفتارين — القوالب · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "16/27",
+        "brokenImages": [
+          "assets/shops/extendable.png",
+          "assets/shops/extendable.png",
+          "assets/shops/blocksy.jpg",
+          "assets/shops/blocksy.jpg",
+          "assets/shops/oceanwp.png",
+          "assets/shops/oceanwp.png",
+          "assets/shops/hello-biz.png",
+          "assets/shops/hello-biz.png",
+          "assets/shops/generatepress.png",
+          "assets/shops/generatepress.png",
+          null
+        ]
+      },
+      "interior": {
+        "name": "GeneratePress",
+        "updated": "1 ديسمبر 2025",
+        "age": "منذ 395 يومًا",
+        "light": "34٪ · نور خافت",
+        "cta": "/contact?requestType=wordpress&items=WordPress+site%3B+theme%3A+GeneratePress%3B+source%3A+https%3A%2F%2Fwordpress.org%2Fthemes%2Fgeneratepress%2F%3B+domain+and+hosting+review%3B+maintenance"
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "شارع الفتارين — القوالب · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "13/27",
+        "brokenImages": [
+          "assets/shops/kadence.png",
+          "assets/shops/twentytwentythree.png",
+          "assets/shops/twentytwentythree.png",
+          "assets/shops/extendable.png",
+          "assets/shops/extendable.png",
+          "assets/shops/blocksy.jpg",
+          "assets/shops/blocksy.jpg",
+          "assets/shops/oceanwp.png",
+          "assets/shops/oceanwp.png",
+          "assets/shops/hello-biz.png",
+          "assets/shops/hello-biz.png",
+          "assets/shops/generatepress.png",
+          "assets/shops/generatepress.png",
+          null
+        ]
+      },
+      "mobileErrors": []
+    },
+    "plugins": {
+      "frames": [
+        "02_plugins_patchbay/story/01-arrival.png",
+        "02_plugins_patchbay/story/02-cable.png",
+        "02_plugins_patchbay/story/03-connected.png",
+        "02_plugins_patchbay/story/04-legacy.png"
+      ],
+      "mobile": [
+        "02_plugins_patchbay/mobile/390x844-01-rack.png",
+        "02_plugins_patchbay/mobile/390x844-02-connected.png",
+        "02_plugins_patchbay/mobile/390x844-03-rack-scrolled.png"
+      ],
+      "states": {
+        "error": "02_plugins_patchbay/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "02_plugins_patchbay/states/empty-1440x900.png",
+        "emptyErrors": [],
+        "reducedMotion": "02_plugins_patchbay/states/reduced-motion-1440x900.png",
+        "reducedMotionConnected": "1",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "جهاز التوصيلات — الإضافات · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "14/14",
+        "brokenImages": []
+      },
+      "connected": {
+        "count": "2",
+        "connected": [
+          "elementor",
+          "classic-editor"
+        ],
+        "readout": "Classic Editor",
+        "meta": "v1.7.0 · تقييم 98/100 (1,255) · 8,000,000 تنصيب · مُختبر 7.0.9 · يتطلب 4.9+ · آخر تحديث 2026-05-28 1:51am GMT"
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "جهاز التوصيلات — الإضافات · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "14/14",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "creativity": {
+      "frames": [
+        "03_creativity_shadow/story/01-arrival.png",
+        "03_creativity_shadow/story/02-turn.png",
+        "03_creativity_shadow/story/03-campaign.png",
+        "03_creativity_shadow/story/04-motion.png"
+      ],
+      "mobile": [
+        "03_creativity_shadow/mobile/390x844-01-wall.png",
+        "03_creativity_shadow/mobile/390x844-02-motion.png",
+        "03_creativity_shadow/mobile/390x844-03-presentation.png"
+      ],
+      "states": {
+        "error": "03_creativity_shadow/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "03_creativity_shadow/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "إبداعات الحملات",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "منحوتة الظلال — الإبداع · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopState": {
+        "code": "CR-06",
+        "title": "الحركة والتفاعل",
+        "en": "Motion & Interaction",
+        "link": "/creative/motion",
+        "valueText": "الحركة والتفاعل — Motion & Interaction"
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "منحوتة الظلال — الإبداع · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    }
+  }
+}
