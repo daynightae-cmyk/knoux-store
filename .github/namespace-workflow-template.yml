@@ -1,0 +1,25 @@
+# KNOUX GitHub Actions workflow template
+#
+# Copy this file into .github/workflows/<name>.yml when adding a workflow.
+# Every executable job must use the Namespace runner profile.
+
+name: KNOUX Workflow
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    name: Example job
+    runs-on: namespace-profile-knoux-
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run task
+        run: echo "This job runs on a Namespace runner."
