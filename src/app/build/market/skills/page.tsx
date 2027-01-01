@@ -54,7 +54,7 @@ export default function MarketSkillsPage() {
               <span className={styles.skillSealLabel}>{skill.seal.label}</span>
             </span>
             <h2 className={styles.skillTitle}>{skill.displayName}</h2>
-            <p className={styles.skillSummary}>{skill.summary}</p>
+            <p className={styles.skillSummary} dir="auto">{skill.summary}</p>
             <div className={styles.skillMeta}>
               <span className={styles.skillTag}>{skill.kind}</span>
               <span className={styles.skillTag}>{skill.steps.length} steps</span>

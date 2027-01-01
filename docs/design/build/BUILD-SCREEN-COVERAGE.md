@@ -12,6 +12,14 @@
 - **VERIFIED:** screenshot قبل/بعد + تفاعل حقيقي + 0 console errors + responsive.
 - **INTEGRATED:** commit + push + دمج محلي في main + دفع origin/main (أو PR مدموج).
 
+## قرارات عرضية (cross-cutting)
+
+| القرار | الحالة | الدليل |
+|---|---|---|
+| اتجاه محتوى الـ Build: منطقة المحتوى `.r3-warp` تتبع لغة الصفحة (`dir="ltr"` لكل الوجهات الإنجليزية و`dir="rtl"` لـ `/build`, `/build/hub`, `/build/agents*`) بينما الشل (header/sidebar/footer) يفضل بلغة الواجهة. أُصلح بيدي بادج في نصوص إنجليزية كانت بتتقلب (`.state is measured`) | VERIFIED محليًا | قبل: `Temp/baseline-build/*.png` (ai-control, apps, services…) — بعد: `Temp/after-dir/*.png` (34 مسار: 200/0 errors) · `e2e/build-content-direction.spec.ts` 4/4 desktop pass · tsc+eslint exit 0 |
+| `SectionMasthead` (متجر/وكلاء) بيتثبّت `dir="rtl"` لأنه عربي داخل محتوى المتجر الإنجليزي LTR | VERIFIED محليًا | `Temp/after-dir/market.png` + اختبار `The Arabic market masthead keeps its RTL order` |
+| ملخّص المهارة العربي في `/build/market/skills` عليه `dir="auto"` عشان ياخد اتجاهه الطبيعي جوه محتوى LTR | VERIFIED محليًا | `Temp/after-dir/market-skills.png` |
+
 ## GROUP 01 — WORKSPACE
 
 | المسار | الحالة | الدليل |

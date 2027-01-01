@@ -41,6 +41,21 @@ const VIEW_LABELS: Record<R3View, readonly [string, string]> = {
   registry: ['REGISTRY', 'السجل'],
 };
 
+/**
+ * Content reading direction, per real route.
+ *
+ * The shell chrome (header, sidebar, footer) is Arabic RTL. The content region
+ * follows the language the page is actually written in: the Project Hub
+ * (/build), /build/hub and the agent surfaces are Arabic RTL; every other
+ * Build destination is authored in English and is laid out LTR so English
+ * sentences, punctuation and LTR fields are not reordered by bidi.
+ */
+function contentDirection(pathname: string): 'ltr' | 'rtl' {
+  if (pathname === '/build' || pathname === '/build/hub') return 'rtl';
+  if (pathname === '/build/agents' || pathname.startsWith('/build/agents/')) return 'rtl';
+  return 'ltr';
+}
+
 /** Header facts are real reads. No value is invented for an unread field. */
 function Pill({ label, value, tone }: { label: string; value: string; tone?: 'ok' | 'dim' }) {
   return <span className="r3-pill" data-tone={tone ?? 'default'}><span className="r3-pill__k">{label}</span><span className="r3-pill__v" title={value}>{value}</span></span>;
@@ -51,7 +66,9 @@ function Pill({ label, value, tone }: { label: string; value: string; tone?: 'ok
  * Every child carries min-height:0 and min-width:0, so no descendant can force
  * the frame to grow; content has to be *distributed*, never hidden.
  *
- * It is mounted only on `/build`; the other Build routes keep their legacy shell.
+ * `src/app/build/layout.tsx` mounts it for every Build route: `/build` keeps
+ * the fixed one-viewport hub stage (`data-scroll="stage"`) while the other
+ * destinations scroll inside the content region (`data-scroll="page"`).
  */
 export function R3Shell({ children, projects = [], registryCount }: { children: ReactNode; projects?: readonly { id: string; slug: string; name: string }[]; registryCount?: number }) {
   const pathname = usePathname();
@@ -255,7 +272,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
             The hub keeps the fixed one-viewport stage (VISUAL_R3 C1); every
             other route scrolls inside the content region instead of being
             silently clipped by the fixed frame. */}
-        <div className="r3-warp" data-warp="enter" data-scroll={hub ? 'stage' : 'page'} key={`${pathname}:${view}`}>
+        <div className="r3-warp" dir={contentDirection(pathname)} data-warp="enter" data-scroll={hub ? 'stage' : 'page'} key={`${pathname}:${view}`}>
           <span className="r3-warp__beam" aria-hidden="true" />
           {displayed}
         </div>
