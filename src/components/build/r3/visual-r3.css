@@ -644,7 +644,7 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-1) 20%, transparent), transparent);
   transform: translateX(-100%);
   transition: transform 600ms ease;
 }

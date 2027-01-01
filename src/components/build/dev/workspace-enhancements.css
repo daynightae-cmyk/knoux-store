@@ -1,0 +1,271 @@
+/* Workspace Routes — Visual Enhancements
+ * Engineering, Pipeline, Apps pages
+ */
+
+/* Engineering Console — Refinements */
+.engineering-workspace {
+  --eng-accent: var(--knoux-9);
+  --eng-glow: color-mix(in srgb, var(--knoux-9) 30%, transparent);
+}
+
+.engineering-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-1) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--text-3) 15%, transparent);
+}
+
+.engineering-tabs a {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all 180ms ease;
+}
+
+.engineering-tabs a:hover {
+  background: color-mix(in srgb, var(--text-2) 8%, transparent);
+}
+
+.engineering-tabs a[aria-current="page"] {
+  background: linear-gradient(135deg, var(--eng-accent), color-mix(in srgb, var(--eng-accent) 80%, var(--knoux-8)));
+  color: white;
+  box-shadow: 0 4px 16px var(--eng-glow);
+}
+
+/* Pipeline — Stage Visualization */
+.pipeline-stage {
+  position: relative;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 80%, transparent), color-mix(in srgb, var(--bg-0) 90%, transparent));
+  border: 1px solid color-mix(in srgb, var(--text-3) 20%, transparent);
+  transition: all 220ms ease;
+}
+
+.pipeline-stage:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--bg-0) 40%, transparent);
+  border-color: color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+.pipeline-stage[data-state="active"] {
+  border-color: var(--knoux-9);
+  box-shadow: 0 0 0 1px var(--knoux-9), 0 8px 32px color-mix(in srgb, var(--knoux-9) 25%, transparent);
+}
+
+.pipeline-stage[data-state="completed"] {
+  border-color: var(--knoux-8);
+}
+
+.pipeline-stage[data-state="error"] {
+  border-color: var(--warm-7);
+  box-shadow: 0 0 0 1px var(--warm-7), 0 8px 32px color-mix(in srgb, var(--warm-7) 20%, transparent);
+}
+
+.pipeline-connector {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(90deg, var(--text-3), var(--brand), var(--knoux-9));
+  opacity: 0.4;
+}
+
+.pipeline-connector::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--knoux-9);
+  box-shadow: 0 0 12px var(--knoux-9);
+}
+
+/* Apps Grid — Product Cards */
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.app-card {
+  position: relative;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--bg-2) 85%, transparent), color-mix(in srgb, var(--bg-0) 92%, transparent));
+  border: 1px solid color-mix(in srgb, var(--text-3) 18%, transparent);
+  overflow: hidden;
+  transition: all 260ms ease;
+}
+
+.app-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.app-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  box-shadow: 
+    0 16px 48px color-mix(in srgb, var(--bg-0) 50%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.app-card:hover::before {
+  opacity: 1;
+}
+
+.app-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 70%, var(--knoux-6)));
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.app-card__title {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-card__desc {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.app-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--brand) 15%, transparent);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 180ms ease;
+}
+
+.app-card:hover .app-card__cta {
+  background: var(--brand);
+  color: white;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.status-badge--live {
+  background: color-mix(in srgb, var(--knoux-9) 15%, transparent);
+  color: var(--knoux-9);
+}
+
+.status-badge--live::before {
+  background: var(--knoux-9);
+  box-shadow: 0 0 8px var(--knoux-9);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-badge--beta {
+  background: color-mix(in srgb, var(--warm-5) 15%, transparent);
+  color: var(--warm-5);
+}
+
+.status-badge--beta::before {
+  background: var(--warm-5);
+  box-shadow: 0 0 6px var(--warm-5);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+/* Terminal / PowerShell — Enhanced */
+.terminal-window {
+  border-radius: 14px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg-0) 95%, var(--text-1) 5%);
+  border: 1px solid color-mix(in srgb, var(--text-3) 15%, transparent);
+  box-shadow: 
+    0 20px 60px color-mix(in srgb, var(--bg-0) 70%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-1) 5%, transparent) inset;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--bg-1) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-3) 10%, transparent);
+}
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-dot--red { background: var(--warm-7, var(--gold)); }
+.terminal-dot--yellow { background: var(--gold); }
+.terminal-dot--green { background: var(--knoux-9, var(--teal)); }
+
+.terminal-body {
+  padding: 16px;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-1);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-stage,
+  .app-card,
+  .engineering-tabs a {
+    transition: none;
+  }
+  
+  .status-badge--live::before {
+    animation: none;
+  }
+  
+  .app-card:hover,
+  .pipeline-stage:hover {
+    transform: none;
+  }
+}
