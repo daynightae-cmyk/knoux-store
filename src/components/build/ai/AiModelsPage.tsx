@@ -288,7 +288,7 @@ export function AiModelsPage() {
           </details>
         ) : null}
 
-        <section className={styles.results} aria-labelledby="model-results-heading" aria-busy={shownPending}>
+        <section className={`model-discovery-results ${styles.results}`} aria-labelledby="model-results-heading" aria-busy={shownPending}>
           <div className={styles.resultsHead}>
             <h2 id="model-results-heading">Models <span>({filtered.length.toLocaleString()})</span></h2>
             <div className={styles.pager} role="group" aria-label="Model pages">

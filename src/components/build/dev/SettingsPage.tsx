@@ -107,10 +107,10 @@ export function SettingsPage() {
         lede="Non-secret display preferences in this browser, and authenticated bridge setup."
         stamp="BROWSER-LOCAL PREFERENCES"
       >
-      <div className={styles.columns}>
+      <div className={`settings-columns ${styles.columns}`}>
         <section aria-labelledby="settings-preferences">
           <h2 className={styles.columnHead} id="settings-preferences"><span aria-hidden="true">✦</span>Workspace preferences</h2>
-          <div className={styles.prefList}>
+          <div className={`settings-pref-list ${styles.prefList}`}>
             <label><span><strong>Compact lists &amp; rail</strong><small>Reduce navigation and list spacing.</small></span><input type="checkbox" checked={prefs.compact} onChange={(e) => update({ ...prefs, compact: e.target.checked })} /></label>
             <label><span><strong>Show evidence detail</strong><small>Show application provenance rows.</small></span><input type="checkbox" checked={prefs.showEvidence} onChange={(e) => update({ ...prefs, showEvidence: e.target.checked })} /></label>
             <label><span><strong>Motion level</strong><small>System reduced-motion is always respected.</small></span><select value={prefs.motion} onChange={(e) => update({ ...prefs, motion: e.target.value === 'reduced' ? 'reduced' : 'auto' })}><option value="auto">System preference</option><option value="reduced">Stable composed mark</option></select></label>
@@ -124,7 +124,7 @@ export function SettingsPage() {
 
         <section aria-labelledby="settings-bridge">
           <h2 className={styles.columnHead} id="settings-bridge"><span aria-hidden="true">✦</span>Trusted local bridge</h2>
-          <div className={styles.bridgePanel}>
+          <div className={`settings-bridge-panel ${styles.bridgePanel}`}>
             <div className={styles.crystalScene} aria-hidden="true">
               <svg viewBox="0 0 340 128" fill="none">
                 <ellipse cx="170" cy="102" rx="128" ry="14" stroke="var(--brand)" strokeOpacity=".4" strokeWidth="1" />
@@ -195,7 +195,7 @@ export function SettingsPage() {
         </section>
       </div>
 
-      <section className={styles.projectPanel} aria-labelledby="settings-project">
+      <section className={`settings-project-panel ${styles.projectPanel}`} aria-labelledby="settings-project">
         <h2 className={styles.columnHead} id="settings-project"><span aria-hidden="true">✦</span>Current project</h2>
         <dl className="dev-kv"><dt>Adapter</dt><dd>{state.adapter.label}</dd><dt>Project</dt><dd>{state.project?.name ?? 'UNKNOWN / WITHHELD'}</dd><dt>Root</dt><dd>{state.project?.root ?? 'UNKNOWN / WITHHELD'}</dd><dt>Framework</dt><dd>{state.project?.framework ?? 'UNDETECTED'}</dd><dt>Branch / HEAD</dt><dd>{state.git?.branch ?? 'UNKNOWN'} / {state.git?.headSha ?? 'UNKNOWN'}</dd><dt>Dirty state</dt><dd>{state.git?.available ? state.git.dirty ? 'DIRTY' : 'CLEAN' : 'UNKNOWN'}</dd></dl>
       </section>

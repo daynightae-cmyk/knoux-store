@@ -309,17 +309,20 @@
 @media (min-width: 981px) {
   /* Docs — the index and the reader are two panes of one desk that fills the stage. */
   .knoux-stage[data-stage='docs'] .knoux-stage__hud { grid-template-rows: minmax(0, 1fr); }
-  .knoux-stage[data-stage='docs'] .knoux-stage__hud > [class*='__desk'] { height: 100%; min-height: 0; align-items: stretch; }
-  .knoux-stage[data-stage='docs'] .knoux-stage__hud > [class*='__desk'] > .dev-panel { height: 100%; min-height: 0; }
+  /* Stable structural hooks: production CSS-Modules hashes make the generated
+     class single-underscore (`aB__desk` → hash probe `[class*='__desk']` dead),
+     so build-stage.css pins layout via these plain markers instead. */
+  .knoux-stage[data-stage='docs'] .knoux-stage__hud > .docs-desk { height: 100%; min-height: 0; align-items: stretch; }
+  .knoux-stage[data-stage='docs'] .knoux-stage__hud > .docs-desk > .dev-panel { height: 100%; min-height: 0; }
 
   /* Settings — two columns fill the stage and each column scrolls inside itself. */
   .knoux-stage[data-stage='settings'] .knoux-stage__hud { grid-template-rows: minmax(0, 1fr) auto; }
-  .knoux-stage[data-stage='settings'] .knoux-stage__hud > [class*='__columns'] { height: 100%; min-height: 0; align-items: stretch; margin-bottom: 0; }
-  .knoux-stage[data-stage='settings'] [class*='__columns'] > section { min-height: 0; display: flex; flex-direction: column; }
-  .knoux-stage[data-stage='settings'] [class*='__prefList'] { flex: 0 1 auto; min-height: 0; overflow: auto; }
-  .knoux-stage[data-stage='settings'] [class*='__bridgePanel'] { flex: 1 1 auto; min-height: 0; overflow: auto; }
-  .knoux-stage[data-stage='settings'] [class*='__projectPanel'] { padding-top: 12px; }
-  .knoux-stage[data-stage='settings'] [class*='__projectPanel'] .dev-kv {
+  .knoux-stage[data-stage='settings'] .knoux-stage__hud > .settings-columns { height: 100%; min-height: 0; align-items: stretch; margin-bottom: 0; }
+  .knoux-stage[data-stage='settings'] .settings-columns > section { min-height: 0; display: flex; flex-direction: column; }
+  .knoux-stage[data-stage='settings'] .settings-pref-list { flex: 0 1 auto; min-height: 0; overflow: auto; }
+  .knoux-stage[data-stage='settings'] .settings-bridge-panel { flex: 1 1 auto; min-height: 0; overflow: auto; }
+  .knoux-stage[data-stage='settings'] .settings-project-panel { padding-top: 12px; }
+  .knoux-stage[data-stage='settings'] .settings-project-panel .dev-kv {
     display: grid; grid-template-columns: repeat(4, auto minmax(0, 1fr)); gap: 4px 14px; align-items: baseline;
   }
 
@@ -339,9 +342,12 @@
   /* Services — the masthead and the operations deck keep the reference width and
      stack, and the registry rows continue inside the HUD's own scroll. */
 
-  /* AI model discovery — the catalog pane takes whatever the stage leaves it. */
+  /* AI model discovery — the catalog pane takes whatever the stage leaves it.
+     (`styles.results` hashes to a single-underscore class, so the stable global
+     hook does the pinning; the hash probe here is retained for safety.) */
   .knoux-stage[data-stage='ai'] .knoux-stage__hud { grid-template-rows: minmax(0, 1fr); }
   .knoux-stage[data-stage='ai'] .knoux-stage__hud > [class*='__content'] { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+  .knoux-stage[data-stage='ai'] .knoux-stage__hud .model-discovery-results,
   .knoux-stage[data-stage='ai'] .knoux-stage__hud [class*='__results'] { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   .knoux-stage[data-stage='ai'] .knoux-stage__hud .knoux-table-frame { flex: 1 1 auto; min-height: 0; max-height: none; }
 }
