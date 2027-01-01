@@ -59,6 +59,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      # Enforce the Namespace runner profile across every workflow in this repository.
+      # New workflows using another runner fail this required verification job.
+      - name: Enforce Namespace runner policy across all workflows
+        run: node scripts/ci/check-namespace-runners.mjs
+
       - run: npm ci
 
       - name: Lint
