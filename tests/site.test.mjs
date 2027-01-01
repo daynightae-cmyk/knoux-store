@@ -170,8 +170,9 @@ test('production routes, deep links, sitemap and honest contact delivery', async
   const build = await (await fetch(origin + '/build')).text();
   // R3 shell: the workspace toggle is `r3-menu` (the legacy dev-menu-button
   // stays on the other Build routes). Either control must keep a
-  // label-in-name aria-label that leads with the visible MENU wording.
-  assert.match(build, /(?:dev-menu-button|r3-menu)[\s\S]{0,300}?aria-label="MENU — فتح تنقل مساحة العمل"/, 'the workspace navigation toggle must keep a labelled control');
+  // label-in-name aria-label that leads with the visible wording (MENU / القائمة).
+  // SSR defaults to Arabic, so the rendered label is "القائمة — فتح تنقل مساحة العمل".
+  assert.match(build, /(?:dev-menu-button|r3-menu)[\s\S]{0,300}?aria-label="القائمة — فتح تنقل مساحة العمل"/, 'the workspace navigation toggle must keep a labelled control');
 
   // Signal-rail links are inside a horizontally scrolling rail. Their hidden
   // label spans must be positioned against the link itself, otherwise the

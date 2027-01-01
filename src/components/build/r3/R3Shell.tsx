@@ -148,7 +148,6 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const surfaceLabel = current ? copy(current.label, current.ar) : copy('Workspace', 'مساحة العمل');
   const devServer = state.runtime.status === 'running';
   const notifications = state.activity.length;
-
   /** Reserved grid slots replace the old fixed floating buttons. */
   const openDocuments = () => window.dispatchEvent(new CustomEvent('knoux:document-hub', { detail: { open: true } }));
   const openGuide = () => window.dispatchEvent(new CustomEvent('knoux:sentinel-guide', { detail: { open: true } }));
@@ -156,6 +155,9 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
      like the legacy shell (DevWorkspaceShell:169-173). cueAtmosphere coalesces
      wakes inside ACTIVATION_DURATION_MS, so repeated gestures never stack. */
   const openLauncher = () => { cueAtmosphere('wake'); setNavOpen(false); setLauncherOpen(true); };
+
+  const menuLabel = copy('MENU', 'القائمة');
+  const menuAriaLabel = `${menuLabel} — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`;
 
   return <div className="r3-shell" data-r3-view={view}>
     {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
@@ -212,7 +214,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
         {/* OWNER DIRECTIVE (R9): persistent small system indicator. */}
         <LivingSigil context="indicator" className="r3-indicator" />
-        <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
+        <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={menuAriaLabel} onClick={() => setNavOpen((v) => !v)}>{menuLabel}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>{copy('Details', 'تفاصيل')}</summary>
           <div className="r3-details__pop" role="group" aria-label={copy('Workspace details', 'تفاصيل مساحة العمل')}>
