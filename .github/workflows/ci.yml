@@ -216,9 +216,9 @@ jobs:
       - name: Emitted and served stylesheet integrity before browser capture
         run: npm run audit:css-integrity
 
-      # GitHub's Ubuntu image already includes stable Google Chrome. Using
-      # Playwright's supported channel avoids a stalled CDN/apt install while
-      # retaining the complete three-profile browser suite.
+      # The Namespace knoux- profile must provide stable Google Chrome in its
+      # base image. The preflight below verifies this before the browser suite.
+      # Playwright's supported channel avoids a stalled CDN/apt install.
       - name: Verify the runner browser
         timeout-minutes: 2
         run: google-chrome --version
