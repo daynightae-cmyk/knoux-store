@@ -77,7 +77,7 @@
 .pipeline-connector::after {
   content: '';
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 50%;
   transform: translateY(-50%);
   width: 8px;

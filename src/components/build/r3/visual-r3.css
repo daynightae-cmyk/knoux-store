@@ -656,13 +656,13 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
 /* Status indicators with glow */
 .r3-status-glow {
   position: relative;
-  padding-left: 20px;
+  padding-inline-start: 20px;
 }
 
 .r3-status-glow::before {
   content: '';
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 50%;
   transform: translateY(-50%);
   width: 10px;
@@ -726,7 +726,7 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
 .r3-tab[aria-current="true"]::after,
 .r3-tab[aria-current="page"]::after {
   width: 100%;
-  left: 0;
+  inset-inline-start: 0;
 }
 
 /* Focus ring enhancements */
