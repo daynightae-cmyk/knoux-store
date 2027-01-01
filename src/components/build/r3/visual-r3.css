@@ -594,6 +594,208 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
 
 .r3-main .r3-warp[data-scroll='page'] :focus-visible { outline-offset: 3px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .r3-main .r3-warp[data-scroll='page'] { scroll-behavior: auto; }
+/* ==========================================================================
+   VISUAL_ENHANCEMENTS — polished interactions, animations, and effects
+   ========================================================================== */
+
+/* ---- Enhanced hover states and micro-interactions ----------------------- */
+.r3-main a:not([data-no-hover]):hover,
+.r3-main button:not(:disabled):hover {
+  transform: translateY(-1px);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
+
+.r3-main a:not([data-no-hover]):active,
+.r3-main button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Glass morphism enhancement for panels */
+.r3-panel--glass {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--bg-1) 90%, transparent) 0%,
+    color-mix(in srgb, var(--bg-0) 95%, transparent) 50%,
+    color-mix(in srgb, var(--bg-1) 88%, transparent) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--text-3) 30%, transparent);
+  box-shadow: 
+    0 8px 32px color-mix(in srgb, var(--bg-0) 60%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--text-1) 5%, transparent) inset;
+}
+
+/* Enhanced button styles */
+.r3-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 80%, var(--knoux-6)) 100%);
+  border: none;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 
+    0 4px 16px color-mix(in srgb, var(--brand) 40%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent) inset;
+}
+
+.r3-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%);
+  transition: transform 600ms ease;
+}
+
+.r3-btn-primary:hover::before {
+  transform: translateX(100%);
+}
+
+/* Status indicators with glow */
+.r3-status-glow {
+  position: relative;
+  padding-left: 20px;
+}
+
+.r3-status-glow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+}
+
+[data-status="active"] { color: var(--knoux-9); }
+[data-status="ready"] { color: var(--knoux-8); }
+[data-status="warning"] { color: var(--warm-5); }
+[data-status="error"] { color: var(--warm-7); }
+
+/* Loading shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.r3-loading {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg-1) 60%, transparent) 25%,
+    color-mix(in srgb, var(--bg-2) 80%, transparent) 50%,
+    color-mix(in srgb, var(--bg-1) 60%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Enhanced card hover */
+.r3-card-hover {
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.r3-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 12px 40px color-mix(in srgb, var(--bg-0) 50%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+/* Tab highlight animation */
+.r3-tab {
+  position: relative;
+}
+
+.r3-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand), var(--gold));
+  transition: width 200ms ease, left 200ms ease;
+}
+
+.r3-tab:hover::after,
+.r3-tab[aria-current="true"]::after,
+.r3-tab[aria-current="page"]::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Focus ring enhancements */
+.r3-focus:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+/* Code block styling */
+.r3-code {
+  background: color-mix(in srgb, var(--bg-0) 95%, var(--text-1) 5%);
+  border: 1px solid color-mix(in srgb, var(--text-3) 20%, transparent);
+  border-radius: 8px;
+  padding: 1em;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+  overflow-x: auto;
+}
+
+.r3-code-inline {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  color: var(--brand);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9em;
+}
+
+/* Tooltip styles */
+.r3-tooltip {
+  position: relative;
+}
+
+.r3-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 8px 12px;
+  background: var(--bg-1);
+  border: 1px solid color-mix(in srgb, var(--text-3) 20%, transparent);
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 200ms ease, transform 200ms ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.r3-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .r3-btn-primary::before {
+    display: none;
+  }
+}
+
