@@ -149,6 +149,10 @@ test('plan map preserves fourteen sections, one keyboard stop and verbatim evide
   await planFixture(page); await page.goto('/build');
   await openAssistant(page);
   await generateContract(page);
+  // The default KNOUX PRO mode runs five sequential role passes. Intermediate
+  // role plans are not ready to review; wait for the final PLANNED transition
+  // before leaving the keyed Build surface (which cancels any active request).
+  await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'PLANNED', { timeout: 120000 });
   await page.getByRole('button', { name: 'Close assistant', exact: true }).click();
   await expect(page.locator('[data-region="plan-ready"]')).toBeVisible();
   await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW', exact: true }).click();
