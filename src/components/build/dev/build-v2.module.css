@@ -4,14 +4,13 @@
    No raw hex, no numeric rgb()/rgba(): the colour-token guard must pass. */
 
 .dash {
-  min-height: 100dvh;
-  background: var(--bg-0);
+  width: 100%;
   color: var(--text-1);
-  padding: 24px 28px 40px;
+  padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.8vw, 24px) 32px;
 }
 
-.dashHead { margin-bottom: 22px; }
-.dashTitle { margin: 0 0 6px; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; }
+.dashHead { margin-bottom: 18px; }
+.dashTitle { margin: 0 0 6px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; }
 .dashLede { margin: 0; font-size: 15px; color: var(--text-3); }
 
 .searchWrap { position: relative; width: 100%; max-width: 600px; }
@@ -162,7 +161,7 @@
 .emptyTitle { margin: 0 0 6px; font-size: 16px; color: var(--text-2); }
 .emptyBody { margin: 0; font-size: 13px; }
 
-.previewSticky { position: sticky; top: 16px; }
+.previewSticky { position: sticky; top: 8px; }
 
 .previewEmpty {
   display: grid;

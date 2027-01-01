@@ -163,14 +163,11 @@ export function BuildDashboardV2({ registryCount = 0, templates = [] }: BuildDas
     [router],
   );
 
-  const registrySuffix = registryCount ? ` · ${registryCount} registry entries` : '';
-
-  return (
-    <div className={s.dash}>
+    <div className={s.dash} dir="ltr">
       <header className={s.dashHead}>
         <h1 className={s.dashTitle}>Build Workspace</h1>
         <p className={s.dashLede}>
-          {`${templates.length} first-party templates from the KNOUX registry${registrySuffix}`}
+          {`${templates.length} first-party templates · ${registryCount} registry entries`}
         </p>
       </header>
 
