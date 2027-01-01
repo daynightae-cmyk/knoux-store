@@ -233,15 +233,15 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-header__pills { display: none; }
   .r3-header { grid-template-columns: minmax(0, 1fr) auto auto; }
   .r3-menu { display: inline-flex; }
-  .r3-sidebar.is-open { position: fixed; inset-block: var(--r3-header) var(--r3-footer); inset-inline-start: 0; width: 220px; z-index: 1000 !important; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; overflow-y: auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
+  .r3-sidebar.is-open { position: fixed; inset-block: var(--r3-header) var(--r3-footer); inset-inline-start: 0; width: min(260px, 86vw); z-index: 1000 !important; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; overflow-y: auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
   /* Touch targets: the drawer is the only navigation surface at this width,
      so every destination row it presents is at least 44px tall. */
   .r3-sidebar.is-open .r3-nav-link { min-height: 44px; }
   .r3-sidebar.is-open > * { display: revert; }
   /* Restore the nav's column layout after the broad display:revert above. The
      desktop rail compacts to icon-only links, while the open drawer restores
-     full labels; those labels must wrap inside its fixed 220px width rather
-     than creating horizontal scroll on narrow viewports. */
+     full labels; those labels must wrap inside the drawer width rather than
+     creating horizontal scroll on narrow viewports. */
   .r3-sidebar.is-open .r3-sidebar__nav { display: flex; min-width: 0; width: 100%; }
   .r3-sidebar.is-open .r3-nav-group,
   .r3-sidebar.is-open .r3-nav-group > summary,
@@ -265,9 +265,9 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
      contract asserts the sidebar is present on every Build destination, and
      hiding it with display:none made the landmark disappear from the
      accessibility tree at phone widths (CI mobile failure on /build/apps).
-     The drawer (is-open) still expands it to 220px above. */
+     The drawer (is-open) expands it to a responsive width above. */
   .r3-sidebar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .r3-sidebar.is-open { position: fixed; inset-block: var(--r3-header) var(--r3-footer); inset-inline-start: 0; width: 220px; height: auto; z-index: 50; overflow-y: auto; clip-path: none; white-space: normal; }
+  .r3-sidebar.is-open { position: fixed; inset-block: var(--r3-header) var(--r3-footer); inset-inline-start: 0; width: min(260px, 86vw); height: auto; z-index: 50; overflow-y: auto; clip-path: none; white-space: normal; }
   .r3-header { gap: 6px; padding-inline: 8px; grid-template-columns: minmax(0, 1fr) auto; }
   .r3-header__identity .r3-mark { width: 22px; height: 22px; }
   .r3-header__title { font-size: 13px; }
