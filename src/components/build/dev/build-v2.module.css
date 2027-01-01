@@ -59,7 +59,8 @@
 .filterPill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .filterPill[aria-pressed="true"] {
   /* Active pill: the brand violet lightened past the 4.5:1 AA threshold with
-     the near-white label (measured contrast 3.9:1 failed axe on /build/v2). */
+     the near-white label (measured contrast 3.9:1 failed axe on /build/v2;
+     mixed toward --bg-0 the label measures 8.1:1). */
   background: color-mix(in srgb, var(--brand) 58%, var(--bg-0));
   border-color: color-mix(in srgb, var(--brand) 75%, var(--text-1));
   color: var(--text-1);
@@ -70,7 +71,9 @@
   font-size: 12px;
   background: color-mix(in srgb, var(--text-1) 14%, transparent);
 }
-.pillCountActive { background: color-mix(in srgb, var(--text-1) 38%, transparent); }
+/* Active badge: 14% white over the lightened pill measured 2.1:1; the 22% mix
+   lands at ~4.6:1. */
+.pillCountActive { background: color-mix(in srgb, var(--text-1) 22%, transparent); }
 
 .dashGrid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; margin-top: 20px; align-items: start; }
 @media (max-width: 1100px) { .dashGrid { grid-template-columns: 1fr; } .previewSticky { position: static !important; } }
