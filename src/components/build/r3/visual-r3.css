@@ -248,8 +248,14 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 @media (max-width: 600px) {
   .r3-shell { --r3-sidebar: 0px; --r3-gap: 10px; --r3-pad: 10px; --r3-header: 56px; --r3-footer: 28px; }
   .r3-body { grid-template-columns: minmax(0, 1fr); }
-  .r3-sidebar { display: none; }
-  .r3-sidebar.is-open { display: grid; }
+  /* The sidebar collapses to the navigation drawer at this width, but it must
+     stay a real (if visually collapsed) landmark: the content-direction
+     contract asserts the sidebar is present on every Build destination, and
+     hiding it with display:none made the landmark disappear from the
+     accessibility tree at phone widths (CI mobile failure on /build/apps).
+     The drawer (is-open) still expands it to 220px above. */
+  .r3-sidebar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; height: auto; overflow-y: auto; clip-path: none; white-space: normal; }
   .r3-header { gap: 6px; padding-inline: 8px; grid-template-columns: minmax(0, 1fr) auto; }
   .r3-header__identity .r3-mark { width: 22px; height: 22px; }
   .r3-header__title { font-size: 13px; }
@@ -279,8 +285,13 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-main .dev-plan-error {
   /* The hub stage above this row owns assistant/rail cards that can paint past
      its own box; the banner must sit above them so its one action ("Open
-     Studio") stays a real pointer target instead of being intercepted. */
+     Studio") stays a real pointer target instead of being intercepted. The
+     banner itself must NOT swallow pointer events aimed at the stage beneath
+     it (the CI generator contract caught the banner intercepting the
+     Assistant launch click), so the container is pointer-transparent and only
+     its own interactive children opt back in. */
   position: relative; z-index: 6;
+  pointer-events: none;
   display: flex; align-items: center; gap: 10px;
   padding: 8px 12px; border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
@@ -289,8 +300,10 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 22%, transparent);
 }
 .r3-plan-banner strong { color: var(--text-1); font-size: 12px; }
-.r3-plan-banner button { margin-inline-start: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; }
+.r3-plan-banner button { margin-inline-start: auto; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--gold); color: var(--gold); font-size: 12px; pointer-events: auto; }
 .r3-main .dev-access-note { color: var(--text-2); }
+.r3-main .dev-access-note a,
+.r3-main .dev-plan-error a { pointer-events: auto; }
 .r3-main .dev-plan-error { color: var(--err); }
 
 /* In the two-column desktop hub (container > 900px, which maps to these
