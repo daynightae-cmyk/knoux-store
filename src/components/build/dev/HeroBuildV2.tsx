@@ -17,8 +17,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useAfterFirstPaint } from '@/lib/motion/use-after-first-paint';
 import { BuildStatusBar } from './BuildCommandRails';
 import { KnouxLivingSignature } from './KnouxLivingSignature';
-import { OrbitRings } from './OrbitRings';
-import s from './build-hero.module.css';
 
 // Surface definitions
 const SURFACES = [
@@ -119,19 +117,23 @@ function SurfaceButton({
 }
 
 export function HeroBuildV2() {
-  const [activeSurface, setActiveSurface] = useState<string | null>(null);
+  const [activeSurface, setActiveSurface] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const hash = window.location.hash;
+    const surface = SURFACES.find((entry) => entry.href === hash);
+    return surface ? surface.id : null;
+  });
   const hasPainted = useAfterFirstPaint();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Handle hash changes
+  // Keep hash navigation in sync after mount (state derived lazily above).
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) {
-      const surface = SURFACES.find(s => s.href === hash);
-      if (surface) {
-        setActiveSurface(surface.id);
-      }
-    }
+    const applyHash = () => {
+      const surface = SURFACES.find((entry) => entry.href === window.location.hash);
+      if (surface) setActiveSurface((current) => (current === surface.id ? current : surface.id));
+    };
+    window.addEventListener('hashchange', applyHash);
+    return () => window.removeEventListener('hashchange', applyHash);
   }, []);
 
   // Optimized star rendering
@@ -221,14 +223,9 @@ export function HeroBuildV2() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <KnouxLivingSignature
-            style={{
-              width: '48px',
-              height: '48px',
-              filter: 'drop-shadow(0 0 4px rgba(229,166,59,0.5))',
-              animation: 'pulse 2s ease-in-out infinite'
-            }}
-          />
+          <div style={{ width: '48px', height: '48px', filter: 'drop-shadow(0 0 4px rgba(229,166,59,0.5))' }}>
+            <KnouxLivingSignature />
+          </div>
           <div>
             <h1
               style={{
@@ -304,14 +301,9 @@ export function HeroBuildV2() {
             zIndex: 20
           }}
         >
-          <KnouxLivingSignature
-            style={{
-              width: '120px',
-              height: '120px',
-              filter: 'drop-shadow(0 0 8px rgba(229,166,59,0.8))',
-              animation: 'scale 3s ease-in-out infinite'
-            }}
-          />
+          <div style={{ width: '120px', height: '120px', filter: 'drop-shadow(0 0 8px rgba(229,166,59,0.8))' }}>
+            <KnouxLivingSignature />
+          </div>
           <div
             style={{
               background: 'rgba(16,12,36,0.95)',
@@ -415,7 +407,8 @@ export function HeroBuildV2() {
                   
                   tutorial.querySelector('button')?.addEventListener('click', close);
                   document.addEventListener('click', (e) => {
-                    if (e.target === tutorial || tutorial.contains(e.target)) return;
+                    const target = e.target instanceof Node ? e.target : null;
+                    if (target && (target === tutorial || tutorial.contains(target))) return;
                     close();
                   });
                 }}

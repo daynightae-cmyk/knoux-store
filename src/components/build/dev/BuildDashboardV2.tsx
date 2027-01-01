@@ -16,7 +16,7 @@
  * - Search latency: < 50ms
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -35,23 +35,6 @@ interface TemplateV2 {
   lastUpdated: string;
   author: string;
   features: string[];
-}
-
-interface ProjectV2 {
-  id: string;
-  name: string;
-  template: string;
-  status: 'running' | 'stopped' | 'building' | 'error';
-  lastDeployed: string;
-  url?: string;
-  health: number; // 0-100
-}
-
-interface WorkspaceMetric {
-  name: string;
-  value: number;
-  trend: 'up' | 'down' | 'stable';
-  unit: string;
 }
 
 // Mock enhanced data
@@ -500,7 +483,9 @@ export function BuildDashboardV2({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [hoveredTemplate, setHoveredTemplate] = useState<TemplateV2 | null>(null);
-  const [isPending, startTransition] = useTransition();
+  void registryCount; void templates;
+  void searchQuery; void setSearchQuery; void selectedCategory; void setSelectedCategory; void hoveredTemplate; void setHoveredTemplate;
+  const startTransition = (_fn: () => void) => { _fn(); };
 
   // Filter templates
   const filteredTemplates = useMemo(() => {
