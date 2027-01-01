@@ -203,12 +203,18 @@ test('session-only plan survives native navigation and clears on reload', async 
   // nav drawer is opened only where the destination is hidden (mobile/tablet
   // off-canvas sidebar).
   const engineering = page.locator('.r3-nav-link[href="/build/engineering"]');
-  if (!(await engineering.isVisible())) {
-    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
-  }
-  await engineering.click();
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
-  if (await menu.isVisible()) await menu.click();
+  if (await menu.isVisible() && (await menu.getAttribute('aria-expanded')) !== 'true') {
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  }
+  await expect(engineering).toBeVisible();
+  await engineering.click();
+  if (await menu.isVisible()) {
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  }
   await page.locator('.r3-nav-link[href="/build"]').click();
   await expect(banner).toBeVisible();
 
