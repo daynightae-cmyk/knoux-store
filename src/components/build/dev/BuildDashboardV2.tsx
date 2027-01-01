@@ -36,28 +36,19 @@ function categoryTone(categorySlug: string): CategoryTone {
   return 'web';
 }
 
-function CategoryBadge({ template }: { template: BuildV2Template }) {
+function CategoryBadge({ template }: Readonly<{ template: BuildV2Template }>) {
   const tone = categoryTone(template.categorySlug);
-  return <span className={`${s.badge} ${s[`badge_${tone}`] ?? ''}`}>{template.category}</span>;
+  const toneClass = s[`badge_${tone}`] ?? '';
+  return <span className={[s.badge, toneClass].filter(Boolean).join(' ')}>{template.category}</span>;
 }
 
-function TemplateCard({
-  template,
-  onHover,
-  onCreate,
-}: {
+type TemplateCardProps = Readonly<{
   template: BuildV2Template;
-  onHover: (t: BuildV2Template | null) => void;
-  onCreate: (t: BuildV2Template) => void;
-}) {
-  const [isCreating, setIsCreating] = useState(false);
+  onHover: (template: BuildV2Template | null) => void;
+  onCreate: (template: BuildV2Template) => void;
+}>;
 
-  const handleCreate = useCallback(() => {
-    setIsCreating(true);
-    onCreate(template);
-    setIsCreating(false);
-  }, [template, onCreate]);
-
+function TemplateCard({ template, onHover, onCreate }: TemplateCardProps) {
   return (
     <article
       className={s.card}
@@ -88,8 +79,8 @@ function TemplateCard({
       </p>
 
       <div className={s.cardActions}>
-        <button type="button" className={s.btnPrimary} onClick={handleCreate} disabled={isCreating}>
-          {isCreating ? 'Opening…' : 'Use template'}
+        <button type="button" className={s.btnPrimary} onClick={() => onCreate(template)}>
+          Use template
         </button>
         <Link className={s.btnGhost} href={`/build/market/templates/${template.slug}`}>
           Details
@@ -99,7 +90,7 @@ function TemplateCard({
   );
 }
 
-function LivePreview({ template }: { template: BuildV2Template | null }) {
+function LivePreview({ template }: Readonly<{ template: BuildV2Template | null }>) {
   if (!template) {
     return <div className={s.previewEmpty}>Hover or focus a template to preview its record.</div>;
   }
@@ -123,13 +114,12 @@ function LivePreview({ template }: { template: BuildV2Template | null }) {
   );
 }
 
-export function BuildDashboardV2({
-  registryCount = 0,
-  templates = [],
-}: {
+type BuildDashboardV2Props = Readonly<{
   registryCount?: number;
   templates?: BuildV2Template[];
-}) {
+}>;
+
+export function BuildDashboardV2({ registryCount = 0, templates = [] }: BuildDashboardV2Props) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -173,12 +163,14 @@ export function BuildDashboardV2({
     [router],
   );
 
+  const registrySuffix = registryCount ? ` · ${registryCount} registry entries` : '';
+
   return (
     <div className={s.dash}>
       <header className={s.dashHead}>
         <h1 className={s.dashTitle}>Build Workspace</h1>
         <p className={s.dashLede}>
-          {templates.length} first-party templates from the KNOUX registry{registryCount ? ` · ${registryCount} registry entries` : ''}
+          {`${templates.length} first-party templates from the KNOUX registry${registrySuffix}`}
         </p>
       </header>
 
@@ -202,7 +194,7 @@ export function BuildDashboardV2({
         )}
       </div>
 
-      <div className={s.filterRow} role="group" aria-label="Template categories">
+      <section className={s.filterRow} aria-label="Template categories">
         {categories.map((cat) => {
           const active = selectedCategory === cat.id;
           return (
@@ -214,11 +206,11 @@ export function BuildDashboardV2({
               onClick={() => setSelectedCategory(cat.id)}
             >
               {cat.label}
-              <span className={`${s.pillCount} ${active ? s.pillCountActive : ''}`}>{cat.count}</span>
+              <span className={[s.pillCount, active ? s.pillCountActive : ''].filter(Boolean).join(' ')}>{cat.count}</span>
             </button>
           );
         })}
-      </div>
+      </section>
 
       <div className={s.dashGrid}>
         <div>
@@ -251,15 +243,15 @@ export function BuildDashboardV2({
         <div className={s.quickRow}>
           <Link href="/build/terminal" className={s.quickLink}>
             <span aria-hidden="true">⌘</span>
-            Open Terminal
+            <span>Open Terminal</span>
           </Link>
           <Link href="/build/deployments" className={s.quickLink}>
             <span aria-hidden="true">↑</span>
-            View Deployments
+            <span>View Deployments</span>
           </Link>
           <Link href="/build/docs" className={s.quickLink}>
             <span aria-hidden="true">?</span>
-            Documentation
+            <span>Documentation</span>
           </Link>
         </div>
       </section>

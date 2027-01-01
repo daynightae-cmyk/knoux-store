@@ -1,208 +1,8 @@
-/* Build V2 — token-only styling for HeroBuildV2 + BuildDashboardV2.
+/* Build V2 — token-only styling for BuildDashboardV2 (/build/v2).
    Every colour resolves through the canonical KNOUX tokens (globals.css),
    colour-mix derivatives of those tokens, or inherited currentColor.
    No raw hex, no numeric rgb()/rgba(): the colour-token guard must pass. */
 
-/* ------------------------------------------------------------ hero entry */
-.hero {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  overflow: hidden;
-  background:
-    radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%),
-    radial-gradient(50% 40% at 88% 100%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 52%, var(--bg-0) 100%);
-  color: var(--text-1);
-}
-
-.starfield { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-
-.star {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--text-1);
-  animation: twinkle 6s linear infinite;
-  will-change: opacity, transform;
-}
-.starDim { opacity: .55; }
-
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--violet-soft);
-  filter: blur(8px);
-  animation: float 24s linear infinite;
-  will-change: opacity, transform;
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: .3; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.18); }
-}
-@keyframes float {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: .35; }
-  50% { transform: translate(2px, -2px) scale(1.08); opacity: .7; }
-}
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.heroHeader {
-  position: relative;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding: 12px 24px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-0) 94%, transparent), color-mix(in srgb, var(--bg-0) 66%, transparent));
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(6px);
-}
-
-.brandRow { display: flex; align-items: center; gap: 14px; min-width: 0; }
-
-.brandMark {
-  flex: 0 0 auto;
-  width: 48px;
-  height: 48px;
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 50%, transparent));
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.brandTitle { margin: 0; font-size: 24px; font-weight: 800; color: var(--text-1); letter-spacing: .02em; }
-.brandSub { margin: 3px 0 0; font-size: 12px; color: var(--text-3); letter-spacing: .04em; text-transform: uppercase; }
-
-.headerTools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-.surfaceRow { display: flex; gap: 6px; flex-wrap: wrap; }
-
-.surfaceBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 13px;
-  border-radius: var(--r-sm, 8px);
-  border: 1px solid var(--line-strong, var(--line));
-  background: color-mix(in srgb, var(--brand) 12%, transparent);
-  color: var(--violet-soft);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  cursor: pointer;
-  transition: transform .18s ease, border-color .18s ease, background .18s ease;
-}
-.surfaceBtn:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
-.surfaceBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.surfaceBtnActive {
-  background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 70%, var(--gold)));
-  border-color: color-mix(in srgb, var(--brand) 80%, var(--text-1));
-  color: var(--text-1);
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--brand) 35%, transparent);
-}
-.surfaceGlyph { width: 16px; height: 16px; flex: 0 0 auto; }
-
-.heroMain {
-  position: relative;
-  z-index: 5;
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding: 24px 28px;
-}
-
-.signatureCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 20px;
-  max-width: 640px;
-  padding: 28px 32px;
-  border-radius: var(--r-xl, 16px);
-  background: color-mix(in srgb, var(--surface-2, var(--bg-2)) 88%, transparent);
-  border: 1px solid var(--line);
-  box-shadow: 0 18px 48px color-mix(in srgb, var(--bg-0) 70%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent);
-  backdrop-filter: blur(10px);
-}
-
-.signatureMark {
-  width: 120px;
-  height: 120px;
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--gold) 70%, transparent));
-}
-
-.heroTitle { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: var(--text-1); }
-.heroLede { margin: 0; max-width: 54ch; font-size: 15px; line-height: 1.7; color: var(--text-2); }
-
-.heroActions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-
-.primaryLink,
-.ghostBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 11px 22px;
-  border-radius: var(--r-sm, 8px);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform .18s ease, filter .18s ease, border-color .18s ease;
-}
-.primaryLink {
-  background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 65%, var(--bg-0)));
-  color: var(--bg-0);
-  border: 1px solid color-mix(in srgb, var(--gold) 75%, var(--text-1));
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--gold) 30%, transparent);
-}
-.ghostBtn {
-  background: color-mix(in srgb, var(--brand) 14%, transparent);
-  color: var(--violet-soft);
-  border: 1px solid var(--line-strong, var(--line));
-}
-.primaryLink:hover, .ghostBtn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-.primaryLink:focus-visible, .ghostBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-
-.heroFooter {
-  position: relative;
-  z-index: 10;
-  padding: 10px 24px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--text-3);
-  border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg-0) 70%, transparent);
-}
-
-/* quick tour dialog */
-.tourDialog {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
-}
-.tourCard {
-  width: min(400px, 100%);
-  padding: 22px 24px;
-  border-radius: var(--r-lg, 12px);
-  border: 1px solid var(--line-strong, var(--line));
-  background: var(--surface-3, var(--bg-2));
-  box-shadow: 0 20px 48px color-mix(in srgb, var(--bg-0) 75%, transparent);
-  text-align: center;
-}
-.tourCard h3 { margin: 0 0 10px; font-size: 17px; color: var(--text-1); }
-.tourCard p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.7; color: var(--text-2); }
-
-/* ------------------------------------------------------- dashboard v2 */
 .dash {
   min-height: 100dvh;
   background: var(--bg-0);
@@ -291,7 +91,6 @@
 
 .cardTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .cardTitle { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--text-1); }
-.cardDesc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .badge {
   display: inline-flex;
@@ -401,15 +200,6 @@
 .previewArt img { width: 100%; height: 100%; object-fit: cover; }
 .previewTitle { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-1); }
 .previewDesc { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text-2); }
-.previewSection { margin: 4px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--gold); }
-.featureRow { display: flex; flex-wrap: wrap; gap: 6px; }
-.featureChip {
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 12px;
-  background: color-mix(in srgb, var(--gold) 15%, transparent);
-  color: var(--text-1);
-}
 .previewMeta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-4); border-top: 1px solid var(--line); padding-top: 10px; }
 
 .quickPanel {
@@ -440,14 +230,10 @@
 .quickLink:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .star, .orb, .brandMark { animation: none; }
-  .surfaceBtn, .card, .primaryLink, .ghostBtn, .btnPrimary, .btnGhost, .filterPill, .quickLink { transition: none; }
+  .card, .btnPrimary, .btnGhost, .filterPill, .quickLink { transition: none; }
 }
 
 @media (max-width: 760px) {
-  .heroHeader { padding: 10px 14px; }
-  .heroMain { padding: 18px 14px; }
-  .signatureCard { padding: 20px 16px; }
   .dash { padding: 16px 14px 32px; }
   .dashGrid { gap: 16px; }
 }
