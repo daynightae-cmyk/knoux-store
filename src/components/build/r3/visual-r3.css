@@ -221,6 +221,7 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-header__pills .r3-pill:nth-child(3) { display: none; }
 }
 @media (max-width: 1024px) {
+  .r3-body { z-index: 40; }
   .r3-shell { --r3-sidebar: var(--r3-rail); }
   .r3-sidebar { padding: 8px 6px; }
   .r3-sidebar__brand, .r3-sidebar__new, .r3-sidebar__projects, .r3-sidebar__dock, .r3-nav-more, .r3-nav-link__code { display: none; }
@@ -232,7 +233,7 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-header__pills { display: none; }
   .r3-header { grid-template-columns: minmax(0, 1fr) auto auto; }
   .r3-menu { display: inline-flex; }
-  .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; z-index: 30; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; overflow-y: auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
+  .r3-sidebar.is-open { position: fixed; inset-block: var(--r3-header) var(--r3-footer); inset-inline-start: 0; width: 220px; z-index: 1000 !important; padding: 12px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; overflow-y: auto; box-shadow: var(--r3-glow-near), var(--r3-glow-far); background: color-mix(in srgb, var(--bg-1) 96%, var(--brand)); }
   /* Touch targets: the drawer is the only navigation surface at this width,
      so every destination row it presents is at least 44px tall. */
   .r3-sidebar.is-open .r3-nav-link { min-height: 44px; }
@@ -243,7 +244,7 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
   .r3-sidebar.is-open .r3-nav-link__code { display: inline; }
   .r3-sidebar.is-open .r3-nav-link { justify-content: flex-start; font-size: 12px; }
   .r3-sidebar.is-open .r3-nav-link > :last-child { display: revert; }
-  .r3-backdrop { display: block; position: absolute; inset: 0; z-index: 29; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
+  .r3-backdrop { display: block; position: fixed; inset: var(--r3-header) 0 var(--r3-footer); z-index: 49; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
 }
 @media (max-width: 600px) {
   .r3-shell { --r3-sidebar: 0px; --r3-gap: 10px; --r3-pad: 10px; --r3-header: 56px; --r3-footer: 28px; }
@@ -255,7 +256,7 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
      accessibility tree at phone widths (CI mobile failure on /build/apps).
      The drawer (is-open) still expands it to 220px above. */
   .r3-sidebar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .r3-sidebar.is-open { position: absolute; inset-block: 0; inset-inline-start: 0; width: 220px; height: auto; overflow-y: auto; clip-path: none; white-space: normal; }
+  .r3-sidebar.is-open { position: fixed; inset-block: var(--r3-header) var(--r3-footer); inset-inline-start: 0; width: 220px; height: auto; z-index: 50; overflow-y: auto; clip-path: none; white-space: normal; }
   .r3-header { gap: 6px; padding-inline: 8px; grid-template-columns: minmax(0, 1fr) auto; }
   .r3-header__identity .r3-mark { width: 22px; height: 22px; }
   .r3-header__title { font-size: 13px; }
