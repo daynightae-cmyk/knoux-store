@@ -21,13 +21,13 @@
 }
 
 /* ---- atmosphere ---------------------------------------------------------- */
-/* The decorative field is its own clipping layer: the limb, nebula and orbit
-   intentionally bleed past the stage, and this layer keeps that bleed inside
-   the stage box at every width — the stage itself stays `overflow: visible` on
-   narrow viewports so real content can flow. */
-.knoux-stage__atmosphere {
-  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-}
+/* OWNER DIRECTIVE 2027-01-01: the Build section has ONE living sky — the
+   CosmicSky canvas mounted by R3Shell (planets, stars, lightning storms).
+   The per-section fake sky (opaque linear-gradient, nebula blur, star dots,
+   orbit rings and planetary limb) painted over it and hid the real one, so
+   the stage atmosphere layer is now fully transparent/inert. Content sits
+   directly on the shared cosmic field. */
+.knoux-stage__atmosphere { display: none; }
 .knoux-stage__sky {
   position: absolute; inset: 0; z-index: -4; pointer-events: none;
   background:
@@ -109,11 +109,14 @@
 /* Glass instrument modules — one system for every stage. */
 .knoux-stage .dev-panel {
   margin: 0; padding: 0;
-  border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent);
   border-radius: 14px;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 86%, transparent), color-mix(in srgb, var(--bg-0) 95%, transparent) 68%);
-  box-shadow: 0 14px 38px color-mix(in srgb, var(--bg-0) 50%, transparent), inset 0 0 20px color-mix(in srgb, var(--text-3) 11%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
-  backdrop-filter: blur(10px);
+  /* Owner directive 2027-01-01: instrument glass, not opaque lids — the shared
+     CosmicSky stays perceptible through every stage panel while the blur keeps
+     dense text readable. */
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 58%, transparent), color-mix(in srgb, var(--bg-0) 72%, transparent) 68%);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--bg-0) 42%, transparent), inset 0 0 20px color-mix(in srgb, var(--text-3) 9%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 10%, transparent);
+  backdrop-filter: blur(12px);
   min-height: 0; overflow: hidden;
 }
 .knoux-stage .dev-panel__head {

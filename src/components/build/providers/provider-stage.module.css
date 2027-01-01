@@ -90,9 +90,12 @@
   pointer-events: none;
 }
 
+/* Owner directive 2027-01-01: the provider stage no longer paints its own
+   opaque sky lid — the shared CosmicSky (planets, stars, lightning) is the one
+   background across every Build route. The element stays mounted (the stage
+   composition references it) but paints nothing. */
 .sky {
-  background:
-    radial-gradient(120% 90% at 50% 0%, var(--bg-2) 0%, var(--bg-0) 45%, var(--bg-0) 100%);
+  background: none;
 }
 
 .nebula {
@@ -102,18 +105,11 @@
     radial-gradient(90% 30% at 50% 108%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%);
 }
 
+/* The stage's private star dots are retired with its private sky: the shared
+   CosmicSky carries the starfield now, so two star layers never compete. */
 .stars {
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, color-mix(in srgb, var(--text-1) 80%, transparent), transparent),
-    radial-gradient(1px 1px at 28% 62%, color-mix(in srgb, var(--text-1) 55%, transparent), transparent),
-    radial-gradient(1.5px 1.5px at 44% 30%, color-mix(in srgb, var(--text-2) 80%, transparent), transparent),
-    radial-gradient(1px 1px at 61% 74%, color-mix(in srgb, var(--text-1) 60%, transparent), transparent),
-    radial-gradient(1.5px 1.5px at 77% 22%, color-mix(in srgb, var(--brand) 75%, transparent), transparent),
-    radial-gradient(1px 1px at 88% 58%, color-mix(in srgb, var(--text-1) 50%, transparent), transparent),
-    radial-gradient(1px 1px at 19% 88%, color-mix(in srgb, var(--text-1) 45%, transparent), transparent),
-    radial-gradient(1px 1px at 93% 86%, color-mix(in srgb, var(--text-2) 60%, transparent), transparent);
-  background-size: 100% 100%;
-  opacity: 0.85;
+  background-image: none;
+  opacity: 0;
 }
 
 .orbitField {

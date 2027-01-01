@@ -36,7 +36,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 
 function ServiceCard({ service, compact }: { service: WebSystem; compact?: boolean }) {
   return (
-    <article className={compact ? `${styles.card} ${styles.cardCompact}` : styles.card}>
+    <article className={compact ? `${styles.card} ${styles.cardCompact}` : styles.card} data-category={service.category}>
       <header>
         <span className={styles.cardIcon} aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={CATEGORY_ICONS[service.category]} /></svg>
@@ -150,7 +150,7 @@ export function ServicesPage() {
             ) : view === 'overview' ? (
               <div className={styles.rows}>
                 {grouped.map((group) => (
-                  <section key={group.id} className={styles.row} aria-label={`${group.label} services`}>
+                  <section key={group.id} className={styles.row} data-category={group.id} aria-label={`${group.label} services`}>
                     <div className={styles.rail}>
                       <span className={styles.railIcon} aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d={CATEGORY_ICONS[group.id]} /></svg>

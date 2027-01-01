@@ -19,6 +19,9 @@ import '@/components/build/dev/workspace-enhancements.css';
 /* VISUAL_R3 is loaded last: the 100dvh grid shell, compact header and edge
    smoke are the measured composition for /build (Hub + Build Studio). */
 import '@/components/build/r3/visual-r3.css';
+/* The creative crest pass layers ambient washes, edge light and hover depth
+   over the R3 grammar; it must load after it so its refinements win. */
+import '@/components/build/r3/visual-crest.css';
 
 export const dynamic = 'force-dynamic';
 

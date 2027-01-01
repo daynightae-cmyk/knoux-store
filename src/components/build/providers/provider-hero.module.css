@@ -22,7 +22,9 @@
   min-height: max(100%, 640px);
   overflow: hidden;
   color: var(--text-1);
-  background: var(--bg-0);
+  /* Owner directive 2027-01-01: the section paints NO opaque background — the
+     shared CosmicSky (planets, stars, lightning) is the one sky behind it. */
+  background: transparent;
   font-family: var(--sans, Arial, Helvetica, sans-serif);
   --line: color-mix(in srgb, var(--brand) 22%, transparent);
   --panel: color-mix(in srgb, var(--bg-2) 78%, transparent);
@@ -44,57 +46,14 @@
   pointer-events: none;
 }
 
-.sky {
-  background:
-    radial-gradient(ellipse 58% 44% at 50% 106%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 64%),
-    radial-gradient(ellipse 44% 40% at 16% 6%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 68%),
-    radial-gradient(ellipse 50% 42% at 88% 10%, color-mix(in srgb, var(--bg-2) 52%, transparent), transparent 66%),
-    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-0) 44%, var(--bg-0) 100%);
-}
-
-.nebula {
-  inset: -14%;
-  background:
-    radial-gradient(ellipse 32% 24% at 28% 62%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 72%),
-    radial-gradient(ellipse 28% 22% at 76% 40%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 74%),
-    radial-gradient(ellipse 48% 28% at 50% 98%, color-mix(in srgb, var(--brand) 34%, transparent), transparent 72%);
-  filter: blur(18px);
-}
-
-.stars {
-  opacity: .62;
-  background-image:
-    radial-gradient(color-mix(in srgb, var(--text-1) 65%, transparent) .7px, transparent .8px),
-    radial-gradient(color-mix(in srgb, var(--text-2) 48%, transparent) .6px, transparent .7px);
-  background-size: 54px 54px, 31px 31px;
-  background-position: 0 0, 17px 23px;
-  animation: providerTwinkle 7s ease-in-out infinite alternate;
-}
-
+/* Owner directive 2027-01-01: the provider hero no longer paints its own sky
+   (opaque gradient, nebula blur, star dots, orbit field). The shared
+   CosmicSky behind the Build shell is the one visible background. */
+.sky,
+.nebula,
+.stars,
 .orbitField {
-  inset: auto;
-  left: 50%;
-  top: 52%;
-  translate: -50% -50%;
-  width: min(1280px, 97%);
-  aspect-ratio: 2.4 / 1;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--text-2) 42%, transparent);
-  box-shadow: 0 0 80px color-mix(in srgb, var(--brand) 34%, transparent), inset 0 0 90px color-mix(in srgb, var(--brand) 16%, transparent), 0 0 18px color-mix(in srgb, var(--brand) 20%, transparent);
-}
-
-.orbitField::before,
-.orbitField::after {
-  content: '';
-  position: absolute;
-  inset: 9%;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--text-2) 20%, transparent);
-}
-
-.orbitField::after {
-  inset: 21%;
-  border-color: color-mix(in srgb, var(--text-2) 15%, transparent);
+  display: none;
 }
 
 /* The reference orbit rotates continuously and slowly. It pauses on hover of a

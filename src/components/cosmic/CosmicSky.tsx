@@ -44,6 +44,8 @@ type Sky = {
   pendingWake: boolean; cloudX: number; cloudY: number; branches: LightningPoint[][];
   trail: number; nextTrail: number; trailX: number; trailY: number; offsetX: number; offsetY: number;
   pulses: Pulse[]; vapor: Vapor[]; lastVaporSpawn: number; phase: PhaseTone; phaseAt: number;
+  /** Owner directive 2027-01-01: the Build section runs a stormier sky so lightning and thunder are a constant presence. */
+  stormy: boolean;
 };
 
 /** Device-clock phase of day, 0..1 from local hours. */
@@ -271,7 +273,7 @@ function advanceEvents(sky: Sky, random: () => number, visibleSeconds: number, w
   if (activationStrike || (!sky.pendingWake && visibleSeconds >= sky.nextStorm)) {
     sky.storm = visibleSeconds; sky.cloudX = .63 + random() * .26; sky.cloudY = .12 + random() * .24;
     sky.branches = lightningBranches(random); sky.pendingWake = false;
-    sky.nextStorm = visibleSeconds + 18 + random() * 23;
+    sky.nextStorm = visibleSeconds + (sky.stormy ? 7 + random() * 9 : 18 + random() * 23);
     // The same event paints the bolt and starts its thunder. No audio storm timer exists.
     cueAtmosphere(activationStrike ? 'activation-storm' : 'ambient-storm');
   }
@@ -285,7 +287,7 @@ const PULSE_CUES: Partial<Record<AtmosphereCue, Pulse['kind']>> = {
   error: 'error', cancel: 'error', confirm: 'confirm', settle: 'confirm',
 };
 
-export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: boolean; className?: string }>) {
+export function CosmicSky({ reduced = false, className, nightOnly = false }: Readonly<{ reduced?: boolean; className?: string; /** Keep the deep violet-black palette at every hour (owner directive 2027-01-01: the Build section keeps the dark Home-header palette all day). */ nightOnly?: boolean }>) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const surface = canvas.current, stage = surface?.parentElement, ctx = surface?.getContext('2d');
@@ -303,7 +305,8 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
     for (let i = 0; i < vaporCount; i++) vapor.push(newVapor(i, random));
     const sky: Sky = { width: 0, height: 0, time: 0, storm: -100, nextStorm: 12 + random() * 8,
       pendingWake: false, cloudX: .83, cloudY: .22, branches: [], trail: -100, nextTrail: 6 + random() * 5,
-      trailX: .7, trailY: .13, offsetX: 0, offsetY: 0, pulses: [], vapor, lastVaporSpawn: 0, phase: NIGHT, phaseAt: 0 };
+      trailX: .7, trailY: .13, offsetX: 0, offsetY: 0, pulses: [], vapor, lastVaporSpawn: 0, phase: NIGHT, phaseAt: 0,
+      stormy: nightOnly };
     let frame = 0, previous = 0, pointerX = 0, pointerY = 0, decay: number | undefined;
     let pulseOrigin: LightningPoint | null = null;
     let wakeStarted = -Infinity, paints = 0, paintTotal = 0;
@@ -324,8 +327,12 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
 
     function updatePhase() {
       const fraction = dayFraction();
-      sky.phase = phaseTone(fraction); sky.phaseAt = fraction;
-      surface!.dataset.dayPhase = dayLabel(fraction);
+      // Owner directive 2027-01-01: Build keeps the deep violet-black Home
+      // header palette at every hour — the same night sky that anchors the
+      // homepage. Other surfaces keep the real-clock phase.
+      sky.phase = nightOnly ? NIGHT : phaseTone(fraction);
+      sky.phaseAt = fraction;
+      surface!.dataset.dayPhase = nightOnly ? 'night' : dayLabel(fraction);
       // The painted CSS layers (drawn sky, limbs, banks) tint with the same
       // real clock through one variable on the host.
       stage!.style.setProperty('--cosmic-glow', sky.phase.glow.toFixed(3));
@@ -524,7 +531,7 @@ export function CosmicSky({ reduced = false, className }: Readonly<{ reduced?: b
       document.documentElement.removeEventListener('pointerleave', settle);
       stopAmbient();
     };
-  }, [reduced]);
+  }, [reduced, nightOnly]);
   // Nebulae, stars, planets and interaction pulses share one bounded canvas.
   return <canvas ref={canvas} className={className ?? 'dev-cosmic-field'} aria-hidden="true" />;
 }
