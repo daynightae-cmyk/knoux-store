@@ -163,6 +163,7 @@ export function BuildDashboardV2({ registryCount = 0, templates = [] }: BuildDas
     [router],
   );
 
+  return (
     <div className={s.dash} dir="ltr">
       <header className={s.dashHead}>
         <h1 className={s.dashTitle}>Build Workspace</h1>
