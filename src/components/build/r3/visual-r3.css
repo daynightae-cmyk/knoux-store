@@ -530,6 +530,44 @@ html[dir='ltr'] .sigil-warp.is-active .sigil-warp__trail { animation-name: sigil
   min-height: 100%;
 }
 
+/* Market home: the legacy one-viewport grid (`.homeFit` height:100% with
+   fractional rows) was authored for the retired full-height stage. Inside the
+   R3 region (817px at 1672×941) it squeezed the featured template cards to
+   ~49px while their body is 94px tall, so `overflow:hidden` on the card cut
+   the title, version and the «View details» link; the hero was cut the same
+   way (lede clipped, CTA below the fold). The region already scrolls non-hub
+   destinations honestly, so inside the shell the home is a normal flow column:
+   every block takes its natural height at the real column width (a fitted
+   grid resolved its auto tracks from intrinsic heights measured with narrower
+   text, which is what clipped the cards and the category tiles). */
+.r3-main .r3-warp[data-scroll='page'] > [class*='homeFit'] {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+}
+.r3-main .r3-warp[data-scroll='page'] > [class*='homeFit'] > [class*='hero'] {
+  height: auto;
+  min-height: clamp(250px, 33vh, 360px);
+}
+.r3-main .r3-warp[data-scroll='page'] > [class*='homeFit'] > [class*='hero'] [class*='heroArtWrap'] {
+  height: auto;
+  min-height: 190px;
+  max-height: none;
+  aspect-ratio: auto;
+  align-self: stretch;
+}
+.r3-main .r3-warp[data-scroll='page'] > [class*='homeFit'] [class*='card'] {
+  grid-template-rows: auto auto;
+  height: auto;
+  min-height: 0;
+}
+.r3-main .r3-warp[data-scroll='page'] > [class*='homeFit'] [class*='cardArt'] {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 0;
+}
+
 /* --- AI Arena inputs: the retired `.dev-cinematic` scope dropped their
    surface, leaving raw white browser controls. Restore the dark field. --- */
 .r3-main .r3-warp textarea.dev-field,
