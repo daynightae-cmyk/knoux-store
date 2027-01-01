@@ -149,6 +149,10 @@ test('plan map preserves fourteen sections, one keyboard stop and verbatim evide
   await planFixture(page); await page.goto('/build');
   await openAssistant(page);
   await generateContract(page);
+  // The default KNOUX PRO mode runs five sequential role passes. Intermediate
+  // role plans are not ready to review; wait for the final PLANNED transition
+  // before leaving the keyed Build surface (which cancels any active request).
+  await expect(page.locator('#build-workspace')).toHaveAttribute('data-stage', 'PLANNED', { timeout: 120000 });
   await page.getByRole('button', { name: 'Close assistant', exact: true }).click();
   await expect(page.locator('[data-region="plan-ready"]')).toBeVisible();
   await page.getByRole('navigation', { name: 'Build surfaces' }).getByRole('button', { name: 'PREVIEW', exact: true }).click();
@@ -199,12 +203,18 @@ test('session-only plan survives native navigation and clears on reload', async 
   // nav drawer is opened only where the destination is hidden (mobile/tablet
   // off-canvas sidebar).
   const engineering = page.locator('.r3-nav-link[href="/build/engineering"]');
-  if (!(await engineering.isVisible())) {
-    await page.getByRole('button', { name: 'Open workspace navigation' }).click();
-  }
-  await engineering.click();
   const menu = page.getByRole('button', { name: 'Open workspace navigation' });
-  if (await menu.isVisible()) await menu.click();
+  if (await menu.isVisible() && (await menu.getAttribute('aria-expanded')) !== 'true') {
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  }
+  await expect(engineering).toBeVisible();
+  await engineering.click();
+  if (await menu.isVisible()) {
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  }
   await page.locator('.r3-nav-link[href="/build"]').click();
   await expect(banner).toBeVisible();
 

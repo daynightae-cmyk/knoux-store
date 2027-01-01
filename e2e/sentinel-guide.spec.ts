@@ -166,6 +166,7 @@ test('motion is bounded, pauses when hidden, honors reduced motion and leaves la
     const position = await sentinel.boundingBox(); await motion.mouse.move(100, 200); expect(await sentinel.boundingBox()).toEqual(position);
   }
   await motion.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => motion.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
   await expect(sentinel).toHaveAttribute('data-guide-docked', 'true');
   await expect(sentinel).toBeVisible();
   expect(await sentinel.locator('.ks-shell').evaluate(element => getComputedStyle(element).animationName)).toBe('none');

@@ -949,6 +949,10 @@
 }
 
 @media (max-width: 900px) {
+  .tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
   .stage,
   .catalog,
   .profile {
