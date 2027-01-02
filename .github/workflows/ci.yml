@@ -44,7 +44,7 @@ defaults:
 jobs:
   verify:
     name: Lint, types, build, tests, coverage, audit
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-knoux-
     timeout-minutes: 20
     permissions:
       contents: read
@@ -58,6 +58,11 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+
+      # Enforce the Namespace runner profile across every workflow in this repository.
+      # New workflows using another runner fail this required verification job.
+      - name: Enforce Namespace runner policy across all workflows
+        run: node scripts/ci/check-namespace-runners.mjs
 
       - run: npm ci
 
@@ -154,7 +159,7 @@ jobs:
 
   browser:
     name: Browser (${{ matrix.project }})
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-knoux-
     # One project per job, in parallel, instead of three projects in series.
     #
     # The single-job version measured 51.8 minutes on a real PR: the three
@@ -216,9 +221,9 @@ jobs:
       - name: Emitted and served stylesheet integrity before browser capture
         run: npm run audit:css-integrity
 
-      # GitHub's Ubuntu image already includes stable Google Chrome. Using
-      # Playwright's supported channel avoids a stalled CDN/apt install while
-      # retaining the complete three-profile browser suite.
+      # The Namespace knoux- profile must provide stable Google Chrome in its
+      # base image. The preflight below verifies this before the browser suite.
+      # Playwright's supported channel avoids a stalled CDN/apt install.
       - name: Verify the runner browser
         timeout-minutes: 2
         run: google-chrome --version
@@ -266,7 +271,7 @@ jobs:
 
   visual-v4:
     name: V4 exact-build visual matrix and server provenance
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-knoux-
     timeout-minutes: 45
     permissions:
       contents: read
@@ -292,7 +297,7 @@ jobs:
 
   bridge:
     name: Local bridge tests
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-knoux-
     timeout-minutes: 20
     permissions:
       contents: read
@@ -312,7 +317,7 @@ jobs:
 
   gateway:
     name: MCP gateway tests
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-knoux-
     timeout-minutes: 15
     permissions:
       contents: read
@@ -332,7 +337,7 @@ jobs:
 
   sast:
     name: CodeQL static analysis
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-knoux-
     timeout-minutes: 30
     permissions:
       contents: read
