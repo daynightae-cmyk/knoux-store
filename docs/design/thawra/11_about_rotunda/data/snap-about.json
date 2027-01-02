@@ -1,0 +1,142 @@
+{
+  "kind": "about",
+  "source": "src/lib/entities.ts (divisions) + src/data/* counts",
+  "fetchedAt": "2026-12-31T21:30:34.334Z",
+  "auditDate": "2026-09-28",
+  "divisions": [
+    {
+      "id": "software",
+      "label": "Software",
+      "index": "01",
+      "route": "/products",
+      "statement": "Desktop systems KNOuX builds and maintains under one engineering practice.",
+      "count": 7,
+      "countLabel": "PRODUCTS"
+    },
+    {
+      "id": "wordpress",
+      "label": "WordPress",
+      "index": "02",
+      "route": "/wordpress",
+      "statement": "A structured catalogue for the open web, built to be populated from real releases.",
+      "count": 7,
+      "countLabel": "SERVICES / 0 RELEASES"
+    },
+    {
+      "id": "web",
+      "label": "Web",
+      "index": "03",
+      "route": "/web",
+      "statement": "Web engineering organised by system type rather than by page layout.",
+      "count": 6,
+      "countLabel": "SYSTEM TYPES"
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "index": "04",
+      "route": "/growth",
+      "statement": "Campaign architecture, tracking and measurement for businesses that need to be found.",
+      "count": 5,
+      "countLabel": "CHANNELS / 13 MODULES"
+    },
+    {
+      "id": "creative",
+      "label": "Creative",
+      "index": "05",
+      "route": "/creative",
+      "statement": "Identity, interface and motion systems that hold a product together visually.",
+      "count": 8,
+      "countLabel": "SYSTEMS"
+    },
+    {
+      "id": "solutions",
+      "label": "Solutions",
+      "index": "06",
+      "route": "/solutions",
+      "statement": "Entry points by business need, composed from the divisions above.",
+      "count": 8,
+      "countLabel": "ENTRIES"
+    },
+    {
+      "id": "labs",
+      "label": "Labs",
+      "index": "07",
+      "route": "/labs",
+      "statement": "Research, experiments and unfinished systems kept deliberately visible.",
+      "count": 2,
+      "countLabel": "EXPERIMENTS"
+    },
+    {
+      "id": "institution",
+      "label": "Institution",
+      "index": "08",
+      "route": "/about",
+      "statement": "The practice, its principles and how to reach it.",
+      "count": null,
+      "countLabel": "PRACTICE"
+    }
+  ],
+  "countable": [
+    {
+      "key": "divisions",
+      "label": "Divisions",
+      "value": 8
+    },
+    {
+      "key": "products",
+      "label": "Canonical products",
+      "value": 7
+    },
+    {
+      "key": "webSystems",
+      "label": "Web system types",
+      "value": 6
+    },
+    {
+      "key": "growthChannels",
+      "label": "Growth channels",
+      "value": 5
+    },
+    {
+      "key": "growthModules",
+      "label": "Growth modules",
+      "value": 13
+    },
+    {
+      "key": "creativeSystems",
+      "label": "Creative systems",
+      "value": 8
+    },
+    {
+      "key": "wpServices",
+      "label": "WordPress services",
+      "value": 7
+    },
+    {
+      "key": "wpReleases",
+      "label": "WordPress releases",
+      "value": 0
+    },
+    {
+      "key": "solutions",
+      "label": "Solutions",
+      "value": 8
+    },
+    {
+      "key": "capabilities",
+      "label": "Capabilities",
+      "value": 42
+    },
+    {
+      "key": "repositoriesAudited",
+      "label": "Repositories audited",
+      "value": 16
+    },
+    {
+      "key": "auditDate",
+      "label": "Audit date",
+      "value": "2026-09-28"
+    }
+  ]
+}

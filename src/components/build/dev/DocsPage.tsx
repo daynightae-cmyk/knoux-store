@@ -91,7 +91,7 @@ export function DocsPage() {  const { state } = useBuildWorkspace();
         lede="Read the current project's Markdown files through the read-only adapter."
         stamp={`${docs.length} indexed documents · ${indexSource.label}`}
       >
-      <div className={reader.desk}>
+      <div className={`docs-desk ${reader.desk}`}>
         <DevPanel title="Document index">
           <label className="dev-search-label" htmlFor="dev-doc-search">Search index</label>
           <input id="dev-doc-search" className="dev-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a document…" />

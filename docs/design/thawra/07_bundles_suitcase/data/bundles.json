@@ -1,0 +1,122 @@
+{
+  "kind": "bundles",
+  "source": "src/data/wordpress.ts (wordPressGoals, wordPressServices)",
+  "fetchedAt": "2026-12-31T18:27:33.847Z",
+  "sourceRef": "origin/main @ ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "firstParty": 0,
+  "goals": [
+    {
+      "code": "WPG-01",
+      "label": "Corporate",
+      "needs": [
+        "wp-svc-install",
+        "wp-svc-maintenance",
+        "wp-svc-security"
+      ],
+      "verticals": [
+        "corporate",
+        "professional-services"
+      ]
+    },
+    {
+      "code": "WPG-02",
+      "label": "Store",
+      "needs": [
+        "wp-svc-install",
+        "wp-svc-performance",
+        "wp-svc-maintenance"
+      ],
+      "verticals": [
+        "store"
+      ]
+    },
+    {
+      "code": "WPG-03",
+      "label": "Academy",
+      "needs": [
+        "wp-svc-install",
+        "wp-svc-maintenance",
+        "wp-svc-performance"
+      ],
+      "verticals": [
+        "academy",
+        "education"
+      ]
+    },
+    {
+      "code": "WPG-04",
+      "label": "Local Business",
+      "needs": [
+        "wp-svc-install",
+        "wp-svc-backup",
+        "wp-svc-maintenance"
+      ],
+      "verticals": [
+        "restaurant",
+        "delivery",
+        "real-estate",
+        "healthcare"
+      ]
+    },
+    {
+      "code": "WPG-05",
+      "label": "Modernise",
+      "needs": [
+        "wp-svc-performance",
+        "wp-svc-security",
+        "wp-svc-migration",
+        "wp-svc-backup"
+      ],
+      "verticals": [
+        "corporate",
+        "portfolio",
+        "professional-services"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "wp-svc-install",
+      "code": "WPS-01",
+      "name": "Install & Configuration",
+      "summary": "A working WordPress environment configured to the requirements of the project, with a documented baseline."
+    },
+    {
+      "id": "wp-svc-migration",
+      "code": "WPS-02",
+      "name": "Migration",
+      "summary": "Moving an existing WordPress site onto a new host or architecture without losing content, URLs or behaviour."
+    },
+    {
+      "id": "wp-svc-maintenance",
+      "code": "WPS-03",
+      "name": "Maintenance",
+      "summary": "Recurring work that keeps an install patched, current and reversible."
+    },
+    {
+      "id": "wp-svc-performance",
+      "code": "WPS-04",
+      "name": "Performance",
+      "summary": "Measurement-led removal of the specific work that makes a WordPress site slow."
+    },
+    {
+      "id": "wp-svc-security",
+      "code": "WPS-05",
+      "name": "Security",
+      "summary": "Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."
+    },
+    {
+      "id": "wp-svc-backup",
+      "code": "WPS-06",
+      "name": "Backup & Recovery",
+      "summary": "Backups that have been restored at least once, because an untested backup is only a hypothesis."
+    },
+    {
+      "id": "wp-svc-headless",
+      "code": "WPS-07",
+      "name": "Headless & Decoupled",
+      "summary": "WordPress retained as the editorial system while delivery moves to an edge-rendered frontend."
+    }
+  ],
+  "note": "No KNOuX bundle has been released (wordPressItems is empty); bundle needs are the real goal -> service mapping from the source."
+}

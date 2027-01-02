@@ -1,0 +1,172 @@
+{
+  "kind": "starter-sites",
+  "source": "src/data/wordpress.ts (starterSiteVerticals, wordPressGoals)",
+  "fetchedAt": "2026-12-31T18:27:33.847Z",
+  "sourceRef": "origin/main @ ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "firstParty": 0,
+  "verticals": [
+    {
+      "id": "corporate",
+      "label": "Corporate"
+    },
+    {
+      "id": "academy",
+      "label": "Academy"
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery"
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurant"
+    },
+    {
+      "id": "real-estate",
+      "label": "Real Estate"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio"
+    },
+    {
+      "id": "store",
+      "label": "Store"
+    },
+    {
+      "id": "professional-services",
+      "label": "Professional Services"
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare"
+    },
+    {
+      "id": "education",
+      "label": "Education"
+    }
+  ],
+  "goals": [
+    {
+      "id": "wp-goal-corporate",
+      "code": "WPG-01",
+      "label": "Corporate",
+      "statement": "A controlled institutional site with governance, roles and review built into the editorial model.",
+      "verticals": [
+        "corporate",
+        "professional-services"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-maintenance",
+        "wp-svc-security"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-store",
+      "code": "WPG-02",
+      "label": "Store",
+      "statement": "A commerce site with a deliberate catalogue model, checkout behaviour and measurement in place.",
+      "verticals": [
+        "store"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-performance",
+        "wp-svc-maintenance"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-academy",
+      "code": "WPG-03",
+      "label": "Academy",
+      "statement": "A learning destination with a content hierarchy, enrolment path and a clear student experience.",
+      "verticals": [
+        "academy",
+        "education"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-maintenance",
+        "wp-svc-performance"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-local",
+      "code": "WPG-04",
+      "label": "Local Business",
+      "statement": "A site for a business that depends on being found and contacted from nearby.",
+      "verticals": [
+        "restaurant",
+        "delivery",
+        "real-estate",
+        "healthcare"
+      ],
+      "serviceIds": [
+        "wp-svc-install",
+        "wp-svc-backup",
+        "wp-svc-maintenance"
+      ],
+      "itemCount": 0
+    },
+    {
+      "id": "wp-goal-modernise",
+      "code": "WPG-05",
+      "label": "Modernise",
+      "statement": "Replacing or repairing an install that has become slow, fragile or impossible to edit safely.",
+      "verticals": [
+        "corporate",
+        "portfolio",
+        "professional-services"
+      ],
+      "serviceIds": [
+        "wp-svc-performance",
+        "wp-svc-security",
+        "wp-svc-migration",
+        "wp-svc-backup"
+      ],
+      "itemCount": 0
+    }
+  ],
+  "note": "No KNOuX starter site has been released (wordPressItems is empty); the vertical filters and goal rows are the real product schema.",
+  "services": [
+    {
+      "id": "wp-svc-install",
+      "code": "WPS-01",
+      "name": "Install & Configuration"
+    },
+    {
+      "id": "wp-svc-migration",
+      "code": "WPS-02",
+      "name": "Migration"
+    },
+    {
+      "id": "wp-svc-maintenance",
+      "code": "WPS-03",
+      "name": "Maintenance"
+    },
+    {
+      "id": "wp-svc-performance",
+      "code": "WPS-04",
+      "name": "Performance"
+    },
+    {
+      "id": "wp-svc-security",
+      "code": "WPS-05",
+      "name": "Security"
+    },
+    {
+      "id": "wp-svc-backup",
+      "code": "WPS-06",
+      "name": "Backup & Recovery"
+    },
+    {
+      "id": "wp-svc-headless",
+      "code": "WPS-07",
+      "name": "Headless & Decoupled"
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 {
-  "generatedAt": "2026-12-31T18:22:09Z",
-  "branch": "design/thawra-first-three",
-  "head": "023769ea572e823928a6b6cd181e86f75914d71a",
-  "originMain": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "generatedAt": "2026-12-31T23:57:14.662Z",
+  "wave3UpdatedAt": "2026-12-31T21:57:22.030Z",
+  "branch": "design/thawra-wp-remaining-2",
+  "head": "82463df7",
+  "originMain": "1b80981a",
   "currentMainSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
-  "designReferenceSha": "023769ea572e823928a6b6cd181e86f75914d71a",
+  "designReferenceSha": "4350ace8919c4034a6c737c02562a807e619c84d",
   "prBaseSha": "ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
-  "lastVerifiedAt": "2026-12-31T18:22:09Z",
+  "lastVerifiedAt": "2026-12-31T23:57:14.662Z",
   "status": "DESIGNED",
   "pages": [
     {
@@ -196,6 +197,402 @@
       },
       "data": null,
       "notes": []
+    },
+    {
+      "id": "04_patterns_origami",
+      "title": "الأنماط — طيّات الأنماط (ورقة أوريجامي تطوى لتخطيط النمط)",
+      "files": {
+        "html": "04_patterns_origami/index.html",
+        "story": [
+          "04_patterns_origami/story/01-arrival.png",
+          "04_patterns_origami/story/02-unfold.png",
+          "04_patterns_origami/story/03-second-pattern.png",
+          "04_patterns_origami/story/04-folded-again.png"
+        ],
+        "mobile": [
+          "04_patterns_origami/mobile/390x844-01-notebook.png",
+          "04_patterns_origami/mobile/390x844-02-unfolded.png",
+          "04_patterns_origami/mobile/390x844-03-selected.png"
+        ],
+        "states": [
+          "04_patterns_origami/states/empty-1440x900.png",
+          "04_patterns_origami/states/error-1440x900.png",
+          "04_patterns_origami/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "04_patterns_origami/data/patterns.json"
+        ],
+        "assets": [],
+        "shadowTest": "04_patterns_origami/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "05_components_sandbox",
+      "title": "المكوّنات — صندوق الرمل (جاذبية وتراص لكتل Studio)",
+      "files": {
+        "html": "05_components_sandbox/index.html",
+        "story": [
+          "05_components_sandbox/story/01-arrival.png",
+          "05_components_sandbox/story/02-dropped.png",
+          "05_components_sandbox/story/03-dragged.png",
+          "05_components_sandbox/story/04-shake.png"
+        ],
+        "mobile": [
+          "05_components_sandbox/mobile/390x844-01-box.png",
+          "05_components_sandbox/mobile/390x844-02-dropped.png",
+          "05_components_sandbox/mobile/390x844-03-stack.png"
+        ],
+        "states": [
+          "05_components_sandbox/states/error-1440x900.png",
+          "05_components_sandbox/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "05_components_sandbox/data/components.json"
+        ],
+        "assets": [],
+        "shadowTest": "05_components_sandbox/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "06_starter_sites_popup",
+      "title": "المواقع الأولية — كتاب المجسمات (البوب-أب يقوم من الورق)",
+      "files": {
+        "html": "06_starter_sites_popup/index.html",
+        "story": [
+          "06_starter_sites_popup/story/01-arrival.png",
+          "06_starter_sites_popup/story/02-store-turn.png",
+          "06_starter_sites_popup/story/03-no-goal.png",
+          "06_starter_sites_popup/story/04-back-turn.png"
+        ],
+        "mobile": [
+          "06_starter_sites_popup/mobile/390x844-01-book.png",
+          "06_starter_sites_popup/mobile/390x844-02-academy.png",
+          "06_starter_sites_popup/mobile/390x844-03-next.png"
+        ],
+        "states": [
+          "06_starter_sites_popup/states/error-1440x900.png",
+          "06_starter_sites_popup/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "06_starter_sites_popup/data/starter-sites.json"
+        ],
+        "assets": [],
+        "shadowTest": "06_starter_sites_popup/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "07_bundles_suitcase",
+      "title": "الباقات — حقيبة الباقات (السحّاب يقفل الحقيبة لما اللستة تكتمل)",
+      "files": {
+        "html": "07_bundles_suitcase/index.html",
+        "story": [
+          "07_bundles_suitcase/story/01-arrival.png",
+          "07_bundles_suitcase/story/02-packing.png",
+          "07_bundles_suitcase/story/03-shut.png",
+          "07_bundles_suitcase/story/04-incomplete.png"
+        ],
+        "mobile": [
+          "07_bundles_suitcase/mobile/390x844-01-table.png",
+          "07_bundles_suitcase/mobile/390x844-02-store-case.png",
+          "07_bundles_suitcase/mobile/390x844-03-modernise.png"
+        ],
+        "states": [
+          "07_bundles_suitcase/states/error-1440x900.png",
+          "07_bundles_suitcase/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "07_bundles_suitcase/data/bundles.json"
+        ],
+        "assets": [],
+        "shadowTest": "07_bundles_suitcase/shadow-test.png"
+      },
+      "data": null,
+      "notes": []
+    },
+    {
+      "id": "08_web_blueprint",
+      "title": "الويب — مكتبة المخططات (مخطط ملفوف يتفرد على أربع طبقات)",
+      "files": {
+        "html": "08_web_blueprint/index.html",
+        "story": [
+          "08_web_blueprint/story/01-arrival.png",
+          "08_web_blueprint/story/02-system-selected.png",
+          "08_web_blueprint/story/03-layer-open.png",
+          "08_web_blueprint/story/04-category-filter.png"
+        ],
+        "mobile": [
+          "08_web_blueprint/mobile/390x844-01-blueprint.png",
+          "08_web_blueprint/mobile/390x844-02-system.png",
+          "08_web_blueprint/mobile/390x844-03-layer.png"
+        ],
+        "states": [
+          "08_web_blueprint/states/empty-1440x900.png",
+          "08_web_blueprint/states/error-1440x900.png",
+          "08_web_blueprint/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "08_web_blueprint/data/snap-web.json"
+        ],
+        "assets": [],
+        "shadowTest": "08_web_blueprint/shadow-test.png"
+      },
+      "data": {
+        "kind": "web",
+        "source": "src/data/services.ts (webSystems, webSystemCategories)",
+        "fetchedAt": "2026-12-31T21:01:41.237Z",
+        "file": "08_web_blueprint/data/snap-web.json"
+      },
+      "notes": [
+        "6 webSystems + 5 webSystemCategories من src/data/services.ts؛ 4 طبقات لكل نظام من webBlueprint.",
+        "فلترة بالفئة + فرد/لف المخطط."
+      ]
+    },
+    {
+      "id": "09_growth_greenhouse",
+      "title": "النمو — البيت الزجاجي (هدف يعلّم القنوات، وسقي يطلع الموديولات)",
+      "files": {
+        "html": "09_growth_greenhouse/index.html",
+        "story": [
+          "09_growth_greenhouse/story/01-arrival.png",
+          "09_growth_greenhouse/story/02-target-marked.png",
+          "09_growth_greenhouse/story/03-watered.png",
+          "09_growth_greenhouse/story/04-module-band.png"
+        ],
+        "mobile": [
+          "09_growth_greenhouse/mobile/390x844-01-greenhouse.png",
+          "09_growth_greenhouse/mobile/390x844-02-watered.png",
+          "09_growth_greenhouse/mobile/390x844-03-target.png"
+        ],
+        "states": [
+          "09_growth_greenhouse/states/empty-1440x900.png",
+          "09_growth_greenhouse/states/error-1440x900.png",
+          "09_growth_greenhouse/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "09_growth_greenhouse/data/snap-growth.json"
+        ],
+        "assets": [],
+        "shadowTest": "09_growth_greenhouse/shadow-test.png"
+      },
+      "data": {
+        "kind": "growth",
+        "source": "src/data/growth.ts (growthTargets, growthObjectives, growthChannelsDetail, growthModules, growthReaches, budgetBands)",
+        "fetchedAt": "2026-12-31T21:01:41.237Z",
+        "file": "09_growth_greenhouse/data/snap-growth.json"
+      },
+      "notes": [
+        "growthTargets/growthChannelsDetail/growthModules/growthReaches/budgetBands من src/data/growth.ts.",
+        "الهدف يعلّم القنوات المرشّحة، والسقي يطلع موديولات القناة."
+      ]
+    },
+    {
+      "id": "10_labs_chamber",
+      "title": "المختبر — حجرة المختبر (جرار التجارب على طاولة واحدة)",
+      "files": {
+        "html": "10_labs_chamber/index.html",
+        "story": [
+          "10_labs_chamber/story/01-arrival.png",
+          "10_labs_chamber/story/02-both-jars.png",
+          "10_labs_chamber/story/03-second-stays.png",
+          "10_labs_chamber/story/04-quill-raised.png"
+        ],
+        "mobile": [
+          "10_labs_chamber/mobile/390x844-01-bench.png",
+          "10_labs_chamber/mobile/390x844-02-both.png",
+          "10_labs_chamber/mobile/390x844-03-one-stays.png"
+        ],
+        "states": [
+          "10_labs_chamber/states/empty-1440x900.png",
+          "10_labs_chamber/states/error-1440x900.png",
+          "10_labs_chamber/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "10_labs_chamber/data/snap-labs.json"
+        ],
+        "assets": [],
+        "shadowTest": "10_labs_chamber/shadow-test.png"
+      },
+      "data": {
+        "kind": "labs",
+        "source": "src/data/software.ts (labExperiments, repositoryLedger)",
+        "fetchedAt": "2026-12-31T21:01:41.237Z",
+        "file": "10_labs_chamber/data/snap-labs.json"
+      },
+      "notes": [
+        "labExperiments + repositoryLedger (nonCanonical) من src/data/software.ts؛ الجرسة المرفوعة مش منتج.",
+        "أول جرسة مرفوعة افتراضيًا؛ الرفع/التنزيل toggle."
+      ]
+    },
+    {
+      "id": "11_about_rotunda",
+      "title": "المؤسسة — قاعة الأجنحة (حلقة ثلاثية الأبعاد + الأعداد الصادقة)",
+      "files": {
+        "html": "11_about_rotunda/index.html",
+        "story": [
+          "11_about_rotunda/story/01-arrival.png",
+          "11_about_rotunda/story/02-wing-selected.png",
+          "11_about_rotunda/story/03-next-wing.png",
+          "11_about_rotunda/story/04-honest-numbers.png"
+        ],
+        "mobile": [
+          "11_about_rotunda/mobile/390x844-01-rotunda.png",
+          "11_about_rotunda/mobile/390x844-02-wing.png",
+          "11_about_rotunda/mobile/390x844-03-numbers.png"
+        ],
+        "states": [
+          "11_about_rotunda/states/empty-1440x900.png",
+          "11_about_rotunda/states/error-1440x900.png",
+          "11_about_rotunda/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "11_about_rotunda/data/snap-about.json"
+        ],
+        "assets": [],
+        "shadowTest": "11_about_rotunda/shadow-test.png"
+      },
+      "data": {
+        "kind": "about",
+        "source": "src/lib/entities.ts (divisions) + src/data/* counts",
+        "fetchedAt": "2026-12-31T21:30:34.334Z",
+        "file": "11_about_rotunda/data/snap-about.json"
+      },
+      "notes": [
+        "divisions الثمانية من src/lib/entities.ts + 12 رقم قابل للعد من src/data/*.",
+        "حلقة نقش/سحب + أسهم + Home/End؛ تاب «الأعداد الصادقة»."
+      ]
+    },
+    {
+      "id": "12_work_archive",
+      "title": "الأعمال — أرشيف الملفات (غلاف دوسية يتفتح على أوراق الدليل)",
+      "files": {
+        "html": "12_work_archive/index.html",
+        "story": [
+          "12_work_archive/story/01-arrival.png",
+          "12_work_archive/story/02-file-selected.png",
+          "12_work_archive/story/03-file-open.png",
+          "12_work_archive/story/04-second-file.png"
+        ],
+        "mobile": [
+          "12_work_archive/mobile/390x844-01-cover.png",
+          "12_work_archive/mobile/390x844-02-open.png",
+          "12_work_archive/mobile/390x844-03-other-cover.png"
+        ],
+        "states": [
+          "12_work_archive/states/empty-1440x900.png",
+          "12_work_archive/states/error-1440x900.png",
+          "12_work_archive/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "12_work_archive/data/snap-work.json"
+        ],
+        "assets": [],
+        "shadowTest": "12_work_archive/shadow-test.png"
+      },
+      "data": {
+        "kind": "work",
+        "source": "src/data/software.ts (softwareProducts)",
+        "fetchedAt": "2026-12-31T21:01:41.237Z",
+        "file": "12_work_archive/data/snap-work.json"
+      },
+      "notes": [
+        "softwareProducts من src/data/software.ts؛ الغلاف يفتح ويقفل، والأوراق = مصدر + ملاحظة + قدرات/حدود.",
+        "CTA للطلب /contact?requestType=software&items=..."
+      ]
+    },
+    {
+      "id": "13_contact_dispatch",
+      "title": "تواصل — مكتب البرقيات (برقية تتختم وتجهّز mailto: — مش بتبعت)",
+      "files": {
+        "html": "13_contact_dispatch/index.html",
+        "story": [
+          "13_contact_dispatch/story/01-arrival.png",
+          "13_contact_dispatch/story/02-growth-picked.png",
+          "13_contact_dispatch/story/03-sheet-filled.png",
+          "13_contact_dispatch/story/04-sealed.png"
+        ],
+        "mobile": [
+          "13_contact_dispatch/mobile/390x844-01-sheet.png",
+          "13_contact_dispatch/mobile/390x844-02-office.png",
+          "13_contact_dispatch/mobile/390x844-03-sealed.png"
+        ],
+        "states": [
+          "13_contact_dispatch/states/empty-1440x900.png",
+          "13_contact_dispatch/states/error-1440x900.png",
+          "13_contact_dispatch/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "13_contact_dispatch/data/snap-contact.json"
+        ],
+        "assets": [],
+        "shadowTest": "13_contact_dispatch/shadow-test.png"
+      },
+      "data": {
+        "kind": "contact",
+        "source": "src/app/contact/page.tsx + src/components/RequestForm.tsx + src/lib/entities.ts",
+        "fetchedAt": "2026-12-31T21:30:34.334Z",
+        "file": "13_contact_dispatch/data/snap-contact.json"
+      },
+      "notes": [
+        "requestTypes/options/channels/timelines/budgetBands/divisions من RequestForm.tsx + entities.ts.",
+        "الختمة تجهّز mailto: + نص للنسخ فقط — مفيش إرسال؛ مكتوب صراحة في الـ overlay."
+      ]
+    },
+    {
+      "id": "14_solutions_mission",
+      "title": "طاولة المهام — الحلول (8 missions, CORE/OPTIONAL branches, dossier)",
+      "files": {
+        "html": "14_solutions_mission/index.html",
+        "story": [
+          "14_solutions_mission/story/01-arrival.png",
+          "14_solutions_mission/story/02-group-filter.png",
+          "14_solutions_mission/story/03-branch-open.png",
+          "14_solutions_mission/story/04-dossier-sol08.png"
+        ],
+        "mobile": [
+          "14_solutions_mission/mobile/390x844-01-core.png",
+          "14_solutions_mission/mobile/390x844-02-branches.png",
+          "14_solutions_mission/mobile/390x844-03-dossier.png"
+        ],
+        "states": [
+          "14_solutions_mission/states/empty-1440x900.png",
+          "14_solutions_mission/states/error-1440x900.png",
+          "14_solutions_mission/states/reduced-motion-1440x900.png"
+        ],
+        "data": [
+          "14_solutions_mission/data/snap-solutions.json"
+        ],
+        "assets": [],
+        "shadowTest": "14_solutions_mission/shadow-test.png"
+      },
+      "data": {
+        "kind": "solutions",
+        "source": "src/data/solutions.ts (solutions, solutionGroups) + entityById (src/data/composer-rules.ts)",
+        "fetchedAt": "2026-12-31T22:48:54.777Z",
+        "file": "14_solutions_mission/data/snap-solutions.json",
+        "counts": {
+          "solutions": 8,
+          "groups": 4,
+          "layers": 47,
+          "totalRefs": 106,
+          "resolvedRefs": 85,
+          "missingRefs": 21
+        }
+      },
+      "notes": [
+        "طاولة المهام — 8 حلول على خريطة تفاعلية.",
+        "درج أسفل بـ 8 تاجات مهام + فلترة مجموعات (All/Start/Build/Operate/Reach).",
+        "3 أعمدة CORE + فروع OPTIONAL قابلة للفتح (B1/B2/B3) في درج.",
+        "دوسية يمين: objective, statement, suits, nextStep, divisions, related (resolved/unresolved).",
+        "tilt 3D على لوح خلفي زخرفي فقط (pointer-events:none) — الفورم/التاجات لا تميل.",
+        "CTA: /contact?requestType=solution&items=<title> (يطابق options.solution في 13).",
+        "84,467 bytes HTML (self-contained) — أضخم صفحة في الحزمة."
+      ]
     }
   ],
   "_assets": {
@@ -227,8 +624,11 @@
   "_evidence": {
     "audit": {
       "file": "_evidence/audit.json",
-      "bytes": 7276,
-      "generatedAt": "2026-12-31T18:20:42.797Z",
+      "bytes": 36519,
+      "generatedAt": "2026-12-31T20:18:43.297Z",
+      "wave2Captured": true,
+      "wave3Captured": true,
+      "wave4Captured": true,
       "summary": {
         "themes": {
           "desktop": {
@@ -246,7 +646,9 @@
             "consoleErrors": 0
           },
           "storyFrames": 4,
-          "mobileFrames": 3
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
         },
         "plugins": {
           "desktop": {
@@ -264,7 +666,9 @@
             "consoleErrors": 0
           },
           "storyFrames": 4,
-          "mobileFrames": 3
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
         },
         "creativity": {
           "desktop": {
@@ -282,27 +686,292 @@
             "consoleErrors": 0
           },
           "storyFrames": 4,
-          "mobileFrames": 3
+          "mobileFrames": 3,
+          "stateErrors": 1,
+          "states": 3
+        },
+        "patterns": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
+        },
+        "components": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 1,
+          "states": 3
+        },
+        "starter": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 1,
+          "states": 3
+        },
+        "bundles": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 1,
+          "states": 3
+        },
+        "web": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
+        },
+        "growth": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
+        },
+        "labs": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
+        },
+        "about": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
+        },
+        "work": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 4
+        },
+        "contact": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 5
+        },
+        "solutions": {
+          "desktop": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "mobile": {
+            "zeroScroll": true,
+            "smallTextCount": 0,
+            "escapedCount": 0,
+            "images": "2/2",
+            "consoleErrors": 0
+          },
+          "storyFrames": 4,
+          "mobileFrames": 3,
+          "stateErrors": 0,
+          "states": 3
         }
       }
     }
   },
   "tools": [
     {
+      "file": "tools/capture-thawra-wave2.mjs",
+      "bytes": 20549
+    },
+    {
+      "file": "tools/capture-thawra-wave3.mjs",
+      "bytes": 28478
+    },
+    {
+      "file": "tools/capture-thawra-wave4.mjs",
+      "bytes": 16110
+    },
+    {
       "file": "tools/capture-thawra.mjs",
-      "bytes": 18173
+      "bytes": 18562
     },
     {
       "file": "tools/fetch-theme-snapshot.mjs",
-      "bytes": 5579
+      "bytes": 5381
     },
     {
       "file": "tools/inline-snapshot.mjs",
-      "bytes": 941
+      "bytes": 1501
     },
     {
       "file": "tools/normalize-plugins-snapshot.mjs",
-      "bytes": 3519
+      "bytes": 4172
+    },
+    {
+      "file": "tools/preview-server.mjs",
+      "bytes": 2914
     }
-  ]
-}
+  ],
+  "summary": {
+    "wave4": {
+      "page": "14_solutions_mission",
+      "title": "طاولة المهام — الحلول",
+      "route": "/solutions",
+      "audit": {
+        "desktop": {
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "escapedCount": 0,
+          "images": "2/2",
+          "consoleErrors": 0
+        },
+        "mobile": {
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "escapedCount": 0,
+          "images": "2/2",
+          "consoleErrors": 0
+        },
+        "storyFrames": 4,
+        "mobileFrames": 3,
+        "stateErrors": 0,
+        "states": 3
+      }
+    }
+  }
+}\n

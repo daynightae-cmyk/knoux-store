@@ -1,7 +1,57 @@
-# ثورة الصفحات — أول ثلاث صفحات (DESIGNED)
+# ثورة الصفحات — 14 صفحة: ووردبريس + الأقسام العامة + الحلول (APPROVED)
 
-> **المرحلة:** التصميم فقط · **status:** `DESIGNED` · **مش IMPLEMENTED** · **مش APPROVED**
-> **المكان:** `docs/design/thawra/` · **الفرع:** `design/thawra-first-three` من `origin/main @ 023769ea`
+> **المرحلة:** التصميم فقط · **status:** `DESIGNED` · **مش IMPLEMENTED** · **APPROVED** (owner sign-off كامل 2027-01-01)
+> **المكان:** `docs/design/thawra/` · **الفرع:** `design/thawra-wp-remaining-2` (PR #248) من `origin/main @ ef35f0f2`
+
+## التحديث — الموجة الرابعة: الحلول (`/solutions`) (2027-01-01)
+
+صفحة رقم 14 وهي الأخيرة في الحزمة: **طاولة المهام** — 8 حلول من `solutions.ts` على طاولة واحدة، مع درج مهام (8 تاجات)، وخريطة بـ 3 أعمدة CORE + فروع OPTIONAL قابلة للفتح، ودوسية يمين فيها الوصف والخطوة الأولى والمراجع المرتبطة.
+
+| الصفحة | المكان | لحظة التوقيع |
+| --- | --- | --- |
+| **الحلول** `/solutions` | طاولة المهام — درج أسفل بـ 8 مهام، خريطة CORE/OPTIONAL، دوسية يمين | اختار مهمة من الدرج → تتغيّر المحاور والفروع؛ افتح فرع OPTIONAL → يبين في الدرج مع المراجع المسجّلة وغير المسجّلة |
+
+- **الأدلة:** 4 story frames + 3 mobile frames + states (error/empty/reduced-motion) + shadow-test.png + `data/snap-solutions.json` — انظر `tools/capture-thawra-wave4.mjs` و`_evidence/audit.json → wave4`.
+- **نتيجة audit الموجة الرابعة:** 0 console errors · 0 نص <12px · 0 escaped · zero scroll على 1440×900 و390×844.
+- **البيانات حقيقية:** 8 حلول من `solutions.ts`، 4 مجموعات من `solutionGroups`، 85 مرجعًا مسجّلًا من `entityById` (33 كيان فريد)، 21 مرجعًا غير مسجّل ومعلن عنه صراحة (`+N غير مسجّل`).
+- **إصلاحات مؤثرة:** الميلان 3D على لوح خلفي زخرفي (`pointer-events:none` فقط) — الفورم والتاجات والأزرار نفسها لا تميل.
+- **CTA:** `/contact?requestType=solution&items=<encodeURIComponent(title)>` يطابق بالضبط `options.solution` في صفحة 13.
+
+## التحديث — الموجة التالتة: الأقسام العامة (2027-01-01)
+
+ست صفحات للأقسام العامة كمّلت الحزمة (13 صفحة إجمالًا) بنفس القوانين الخمسة:
+
+| الصفحة | المكان | لحظة التوقيع |
+| --- | --- | --- |
+| **الويب** `/web` | مكتبة المخططات — رف مخططات ملفوفة | اختار نظام يتفرد المخطط على أربع طبقات، وكل طبقة تفتح تفصيلها |
+| **النمو** `/growth` | البيت الزجاجي — صفوف زجاج وأعمدة قنوات | اختار هدف فتتعلّم القنوات المرشّحة بالدهبي، واسقي قناة فتطلع موديولاتها على الساق |
+| **المختبر** `/labs` | حجرة المختبر — جرسّتان زجاجيتان على طاولة | ارفع الجرسة أو نزّلها — التجربة مش منتج ومكتوب ده على كل جرسة |
+| **المؤسسة** `/about` | قاعة الأجنحة — حلقة ثلاثية الأبعاد بثمانية أجنحة | لفّ الحلقة بإيدك (أو بالأسهم) فيطلع الجناح الأمامي وبيانه؛ وتاب «الأعداد الصادقة» فيه 12 رقم قابل للعد |
+| **الأعمال** `/work` | أرشيف الملفات — غلاف دوسية على طاولة القراءة | افتح الغلاف تتكشّف أوراق الدليل (المصدر/الملاحظة/القدرات/الحدود)، واقفله ترجع للرفّ |
+| **تواصل** `/contact` | مكتب البرقيات — برقية من سبعة أنواع | املأ البرقية **واختمها** — الختمة تجهّز `mailto:` بس، **مفيش إرسال من الصفحة** |
+
+- **الأدلة:** كل صفحة فيها 4 story frames (1440×900) + 3 mobile frames (390×844) + states (error/empty/reduced-motion) + shadow-test.png + `data/snap-*.json` — انظر `tools/capture-thawra-wave3.mjs` و`_evidence/audit.json → wave3`.
+- **نتيجة audit الموجة التالتة:** 0 console errors · 0 نص <12px · 0 escaped · zero scroll على 1440×900 و390×844 للست صفحات، وحالات error/empty من غير أي أخطاء.
+- **البيانات حقيقية:** web/growth/labs/work من `src/data/services.ts` · `src/data/growth.ts` · `src/data/software.ts`؛ about من `src/lib/entities.ts` + عدّادات `src/data/*`؛ contact من `RequestForm.tsx` + `contact/page.tsx` (نفس السلوك: reset عند تغيير النوع، الميزانية لـ 4 أنواع، القنوات لـ 3، برامج بتنزل كمصدر).
+- **إصلاحات مؤثرة أثناء التحقق:** في 08–10 كانت `showClosed` بتلمس عنصر `bar` غير موجود فكانت حالات error/empty بترمي pageerror — اتصلحت وبقت error وempty بشكلين مختلفين (`m-error` / `m-idle`). في 13 كان الميلان على الفورم نفسه فبيحرّك زر الإرسال تحت المؤشر — الميلان اتنقل على لوح خلفي زخرفي وزاد العمق (9°/11°).
+- **بريفيو محلي:** `node docs/design/thawra/tools/preview-server.mjs` → `http://127.0.0.1:4173/` (zero-dependency، GET/HEAD فقط).
+
+## التحديث — الموجة التانية (2027-01-01)
+
+أربع صفحات ووردبريس إضافية انضمّت للحزمة بنفس القوانين الخمسة:
+
+| الصفحة | المكان | لحظة التوقيع |
+| --- | --- | --- |
+| **الأنماط** `/wordpress/patterns` | مكتب ورق دافئ — ورقة أوريجامي واحدة | اختيار نمط فيطوي الورقة لتخطيطه، و«افردها» يكشف خطوط الكتل |
+| **المكوّنات** `/wordpress/blocks` | صندوق رمل — كتل Studio بتقع بجاذبية وتراص | ارمِ كتلة فتهبط وتتراص، أو هزّ الصندوق فتتبعثر |
+| **المواقع الأولية** `/wordpress/starter-sites` | كتاب مجسمات ورقي | اقلب الصفحة فيقوم موقع المجال واقفًا من الورق |
+| **الباقات** `/wordpress/solutions` | طاولة تجهيز حقائب | حط الخدمات في الحقيبة، ولما اللستة تكتمل اقفل السحّاب فتسافر |
+
+- **الأدلة:** كل صفحة فيها 4 story frames (1440×900) + 3 mobile frames (390×844) + states + shadow-test.png — انظر `tools/capture-thawra-wave2.mjs` و`_evidence/audit.json → wave2`.
+- **نتيجة الـ audit للموجة التانية:** 0 console errors · 0 نص <12px · 0 escaped · zero scroll على 1440×900 و 390×844 للصفحات الأربعة.
+- **البيانات حقيقية:** patterns من WordPress.org Patterns API (snapshot 2026-12-31)، components من `ComposerDocument.tsx`، starter-sites وbundles من `wordPressGoals`/`wordPressServices`/`starterSiteVerticals` في `src/data/wordpress.ts` — و«0 منشور من KNOuX» ثابت في كل صفحة.
+- **إصلاح مؤثر أثناء التحقق:** في `06_starter_sites_popup` كان عنصر البوب-أب عليه class خاطئ (`pop-in` بدل `pop`) فالمجسم ما كان بيطلع من الورق أبدًا — اتصلح واتأكدت بلقطة قصة حقيقية.
+
 
 ## الملخص
 
@@ -194,4 +244,4 @@ mobile : scroll 390x844 zeroScroll=true | small<12px 0 | escaped 0 | images 2/2 
 
 ---
 
-**الفرع:** `design/thawra-first-three` · **current_main_sha / pr_base_sha:** `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` · **design_reference_sha:** `023769ea572e823928a6b6cd181e86f75914d71a` · **last_verified_at:** 2026-12-31T16:10:21Z
+**الفرع:** `design/thawra-wp-remaining-2` (PR #248) · **current_main_sha / pr_base_sha:** `ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf` · **design_reference_sha:** `4350ace8919c4034a6c737c02562a807e619c84d` · **last_verified_at:** 2027-01-01

@@ -1,0 +1,577 @@
+{
+  "kind": "growth",
+  "source": "src/data/growth.ts (growthTargets, growthObjectives, growthChannelsDetail, growthModules, growthReaches, budgetBands)",
+  "fetchedAt": "2026-12-31T21:01:41.237Z",
+  "targets": [
+    {
+      "id": "brand",
+      "label": "Brand",
+      "statement": "A name or offer that has to become recognisable in a specific market.",
+      "capabilityIds": [
+        "creative-brand-identity",
+        "creative-campaign"
+      ],
+      "defaultChannelSlugs": [
+        "social",
+        "meta-ads"
+      ]
+    },
+    {
+      "id": "website",
+      "label": "Website",
+      "statement": "A site that needs qualified attention rather than raw volume.",
+      "capabilityIds": [
+        "web-corporate",
+        "growth-google-ads"
+      ],
+      "defaultChannelSlugs": [
+        "google-ads",
+        "seo"
+      ]
+    },
+    {
+      "id": "store",
+      "label": "Store",
+      "statement": "A catalogue that needs demand pointed at it and the purchase path measured.",
+      "capabilityIds": [
+        "web-ecommerce",
+        "growth-google-ads"
+      ],
+      "defaultChannelSlugs": [
+        "google-ads",
+        "meta-ads"
+      ]
+    },
+    {
+      "id": "application",
+      "label": "Application",
+      "statement": "A product where the goal is installs or signups rather than page views.",
+      "capabilityIds": [
+        "web-application",
+        "growth-conversion-tracking"
+      ],
+      "defaultChannelSlugs": [
+        "meta-ads",
+        "google-ads"
+      ]
+    },
+    {
+      "id": "local",
+      "label": "Local Business",
+      "statement": "A business whose customers are physically nearby.",
+      "capabilityIds": [
+        "growth-local-visibility",
+        "web-corporate"
+      ],
+      "defaultChannelSlugs": [
+        "google-ads",
+        "seo",
+        "social"
+      ]
+    },
+    {
+      "id": "product",
+      "label": "New Product",
+      "statement": "A launch that needs an audience before it has a sales history.",
+      "capabilityIds": [
+        "creative-launch-content",
+        "growth-campaign-strategy"
+      ],
+      "defaultChannelSlugs": [
+        "meta-ads",
+        "social",
+        "content"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "sales",
+      "label": "Sales",
+      "statement": "Completed purchases.",
+      "measuredBy": [
+        "Completed transactions",
+        "Revenue by channel and product",
+        "Checkout completion rate"
+      ],
+      "capabilityIds": [
+        "web-ecommerce",
+        "growth-conversion-tracking"
+      ]
+    },
+    {
+      "id": "leads",
+      "label": "Leads",
+      "statement": "Qualified enquiries, with a definition agreed before campaigns start.",
+      "measuredBy": [
+        "Form submissions by source",
+        "Qualified rate after sales review",
+        "Cost per qualified enquiry"
+      ],
+      "capabilityIds": [
+        "growth-conversion-tracking",
+        "web-landing"
+      ]
+    },
+    {
+      "id": "messages",
+      "label": "Messages",
+      "statement": "Inbound conversations that need a response.",
+      "measuredBy": [
+        "Message volume by channel",
+        "Response time",
+        "Conversation to enquiry rate"
+      ],
+      "capabilityIds": [
+        "growth-local-visibility",
+        "creative-social-content"
+      ]
+    },
+    {
+      "id": "traffic",
+      "label": "Traffic",
+      "statement": "Qualified visits to something that matters.",
+      "measuredBy": [
+        "Sessions by landing page",
+        "Engagement with key content",
+        "Assisted conversions"
+      ],
+      "capabilityIds": [
+        "growth-technical-seo",
+        "growth-content"
+      ]
+    },
+    {
+      "id": "awareness",
+      "label": "Awareness",
+      "statement": "Reach and recall in a defined audience.",
+      "measuredBy": [
+        "Reach within the target audience",
+        "Video completion",
+        "Branded search growth"
+      ],
+      "capabilityIds": [
+        "creative-campaign",
+        "growth-social"
+      ]
+    },
+    {
+      "id": "installs",
+      "label": "App Installs",
+      "statement": "Product adoption on a specific platform.",
+      "measuredBy": [
+        "Installs by source",
+        "First-run completion",
+        "Retention by cohort"
+      ],
+      "capabilityIds": [
+        "web-application",
+        "growth-conversion-tracking"
+      ]
+    }
+  ],
+  "reaches": [
+    {
+      "id": "google-search",
+      "label": "Google Search",
+      "channelSlug": "google-ads",
+      "note": "Paid search and shopping, plus organic search work."
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "channelSlug": null,
+      "note": "Handled as a destination for video assets produced for social and campaign work."
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "channelSlug": "social",
+      "note": "Organic short-form production and paid placement through Meta."
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "channelSlug": "meta-ads",
+      "note": "Paid placement through Meta, including retargeting audiences."
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "channelSlug": "social",
+      "note": "Short-form production for organic distribution."
+    },
+    {
+      "id": "organic-search",
+      "label": "Organic Search",
+      "channelSlug": "seo",
+      "note": "Technical and content work rather than paid placement."
+    }
+  ],
+  "channels": [
+    {
+      "id": "growth-google-ads",
+      "code": "GR-01",
+      "slug": "google-ads",
+      "name": "Google Advertising",
+      "shortName": "Google Ads",
+      "index": "01",
+      "tagline": "Paid search, shopping and demand capture",
+      "moduleIds": [
+        "growth-campaign-strategy",
+        "growth-account-setup",
+        "growth-search-campaign",
+        "growth-audience-architecture",
+        "growth-conversion-tracking",
+        "growth-landing-integration",
+        "growth-optimization",
+        "growth-reporting",
+        "growth-analytics"
+      ]
+    },
+    {
+      "id": "growth-meta-ads",
+      "code": "GR-02",
+      "slug": "meta-ads",
+      "name": "Meta Advertising",
+      "shortName": "Meta Ads",
+      "index": "02",
+      "tagline": "Paid social on Instagram and Facebook",
+      "moduleIds": [
+        "growth-campaign-strategy",
+        "growth-account-setup",
+        "growth-social-campaign",
+        "growth-audience-architecture",
+        "growth-creative-preparation",
+        "growth-conversion-tracking",
+        "growth-optimization",
+        "growth-reporting"
+      ]
+    },
+    {
+      "id": "growth-social",
+      "code": "GR-03",
+      "slug": "social",
+      "name": "Social Media",
+      "shortName": "Social",
+      "index": "03",
+      "tagline": "Organic short-form production and publishing",
+      "moduleIds": [
+        "growth-campaign-strategy",
+        "growth-social-campaign",
+        "growth-creative-preparation",
+        "growth-content-production",
+        "growth-reporting"
+      ]
+    },
+    {
+      "id": "growth-content",
+      "code": "GR-04",
+      "slug": "content",
+      "name": "Content Systems",
+      "shortName": "Content",
+      "index": "04",
+      "tagline": "Material that earns attention over time",
+      "moduleIds": [
+        "growth-campaign-strategy",
+        "growth-content-production",
+        "growth-technical-seo",
+        "growth-reporting"
+      ]
+    },
+    {
+      "id": "growth-technical-seo",
+      "code": "GR-05",
+      "slug": "seo",
+      "name": "SEO & Discoverability",
+      "shortName": "SEO",
+      "index": "05",
+      "tagline": "Making a site legible to search engines",
+      "moduleIds": [
+        "growth-campaign-strategy",
+        "growth-technical-seo",
+        "growth-content-production",
+        "growth-analytics",
+        "growth-reporting"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "growth-campaign-strategy",
+      "code": "G-01",
+      "name": "Campaign Strategy",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads",
+        "social",
+        "content",
+        "seo"
+      ],
+      "setup": true,
+      "statement": "Deciding what is being pursued, on what evidence, before any spend is committed.",
+      "activities": [
+        "Objective and success definition agreed in writing",
+        "Market and competitor review",
+        "Channel selection and sequencing",
+        "Measurement plan and tracking requirements",
+        "Budget allocation logic and review points"
+      ]
+    },
+    {
+      "id": "growth-account-setup",
+      "code": "G-02",
+      "name": "Account & Campaign Setup",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads"
+      ],
+      "setup": true,
+      "statement": "Structuring accounts, campaigns and ad groups so performance can be read later.",
+      "activities": [
+        "Account structure and naming",
+        "Campaign and ad group architecture",
+        "Bid and budget configuration",
+        "Ad scheduling and geo rules",
+        "Launch review"
+      ]
+    },
+    {
+      "id": "growth-search-campaign",
+      "code": "G-03",
+      "name": "Search Campaign Setup",
+      "channelSlugs": [
+        "google-ads"
+      ],
+      "setup": true,
+      "statement": "Search campaigns built around what people are actually typing, and what to refuse to pay for.",
+      "activities": [
+        "Keyword research and intent grouping",
+        "Negative keyword architecture",
+        "Responsive search ad copy",
+        "Landing page alignment",
+        "Search term review process"
+      ]
+    },
+    {
+      "id": "growth-social-campaign",
+      "code": "G-04",
+      "name": "Social Campaign Setup",
+      "channelSlugs": [
+        "meta-ads",
+        "social"
+      ],
+      "setup": true,
+      "statement": "Paid social built on audience structure rather than a single broad blast.",
+      "activities": [
+        "Audience architecture and exclusions",
+        "Placement and device configuration",
+        "Creative specification and asset requirements",
+        "Retargeting windows agreed in advance",
+        "Launch review"
+      ]
+    },
+    {
+      "id": "growth-audience-architecture",
+      "code": "G-05",
+      "name": "Audience Architecture",
+      "channelSlugs": [
+        "meta-ads",
+        "google-ads"
+      ],
+      "setup": true,
+      "statement": "Deciding who is addressed, in what order, and who is deliberately excluded.",
+      "activities": [
+        "Audience segment definition",
+        "Exclusion and suppression rules",
+        "Retargeting window design",
+        "Lookalike and interest structure where justified",
+        "Privacy and consent review"
+      ]
+    },
+    {
+      "id": "growth-conversion-tracking",
+      "code": "G-06",
+      "name": "Conversion Tracking Setup",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads",
+        "social",
+        "seo"
+      ],
+      "setup": true,
+      "statement": "Making sure the numbers a decision rests on are actually measured, once, without double counting.",
+      "activities": [
+        "Event definition and naming",
+        "Tag and server-side implementation",
+        "Deduplication setup",
+        "Consent handling",
+        "Verification against a back office or database"
+      ]
+    },
+    {
+      "id": "growth-creative-preparation",
+      "code": "G-07",
+      "name": "Creative Preparation",
+      "channelSlugs": [
+        "meta-ads",
+        "google-ads",
+        "social"
+      ],
+      "setup": false,
+      "statement": "Producing the assets campaigns need, with a stated variation axis per test.",
+      "activities": [
+        "Asset specification per placement",
+        "Variant production with one variable each",
+        "Copy drafting and localisation",
+        "Adaptation across formats and aspect ratios",
+        "Creative performance review"
+      ]
+    },
+    {
+      "id": "growth-landing-integration",
+      "code": "G-08",
+      "name": "Landing Experience Integration",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads"
+      ],
+      "setup": true,
+      "statement": "Connecting the destination to the campaign so measurement and message survive the click.",
+      "activities": [
+        "Landing page message alignment",
+        "Tracking and event wiring",
+        "Form or checkout path review",
+        "Mobile path verification",
+        "Post-click analytics review"
+      ]
+    },
+    {
+      "id": "growth-optimization",
+      "code": "G-09",
+      "name": "Optimization",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads"
+      ],
+      "setup": false,
+      "statement": "Recurring work that reallocates effort based on what the data actually shows.",
+      "activities": [
+        "Search term and placement review",
+        "Bid and budget reallocation",
+        "Creative rotation decisions",
+        "Audience refresh",
+        "Change log with reasoning"
+      ]
+    },
+    {
+      "id": "growth-reporting",
+      "code": "G-10",
+      "name": "Reporting",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads",
+        "social",
+        "content",
+        "seo"
+      ],
+      "setup": false,
+      "statement": "A readable account of what happened and what it implies for the next decision.",
+      "activities": [
+        "Reporting format agreed with the client",
+        "Source-separated performance view",
+        "Annotation of every change made",
+        "Written recommendation per period",
+        "Raw data access for the client"
+      ]
+    },
+    {
+      "id": "growth-content-production",
+      "code": "G-11",
+      "name": "Content Production",
+      "channelSlugs": [
+        "content",
+        "social"
+      ],
+      "setup": false,
+      "statement": "Producing the material that gives a campaign and a site something to point at.",
+      "activities": [
+        "Editorial direction and topic selection",
+        "Drafting and editing",
+        "Subject-matter input sessions",
+        "Publication and repurposing",
+        "Content performance review"
+      ]
+    },
+    {
+      "id": "growth-technical-seo",
+      "code": "G-12",
+      "name": "Technical SEO",
+      "channelSlugs": [
+        "seo"
+      ],
+      "setup": false,
+      "statement": "Fixing the parts of a site that decide whether search engines can use it at all.",
+      "activities": [
+        "Crawl and indexation review",
+        "Core Web Vitals remediation",
+        "Structured data implementation",
+        "Internal linking and URL architecture",
+        "Search Console monitoring"
+      ]
+    },
+    {
+      "id": "growth-analytics",
+      "code": "G-13",
+      "name": "Analytics",
+      "channelSlugs": [
+        "google-ads",
+        "meta-ads",
+        "social",
+        "content",
+        "seo"
+      ],
+      "setup": true,
+      "statement": "Establishing a measurement baseline that survives staff changes.",
+      "activities": [
+        "Property and container configuration",
+        "Event and dimension design",
+        "Reporting built for the decisions in question",
+        "Access and ownership handover",
+        "Documentation for the client team"
+      ]
+    }
+  ],
+  "budgetBands": [
+    {
+      "id": "unstated",
+      "label": "Not yet decided",
+      "description": "A range is useful but not required to start a conversation."
+    },
+    {
+      "id": "under-5k",
+      "label": "Under 5,000",
+      "description": "Usually enough to establish a focused single channel with correct measurement."
+    },
+    {
+      "id": "5k-15k",
+      "label": "5,000 to 15,000",
+      "description": "Allows a second channel and a creative production line alongside measurement."
+    },
+    {
+      "id": "15k-50k",
+      "label": "15,000 to 50,000",
+      "description": "Suits multi-channel work where creative and audience testing are the constraint rather than budget."
+    },
+    {
+      "id": "over-50k",
+      "label": "Over 50,000",
+      "description": "Indicates a scope where strategy, tracking and production are all required before spend is committed."
+    },
+    {
+      "id": "not-media",
+      "label": "Project budget, not media spend",
+      "description": "The figure refers to build cost for web, WordPress or creative work rather than to advertising."
+    }
+  ]
+}

@@ -82,6 +82,7 @@
   font-weight: 700;
   letter-spacing: .04em;
   cursor: pointer;
+  text-decoration: none;
   box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 34%, transparent);
   transition: box-shadow 180ms ease, transform 180ms ease;
 }

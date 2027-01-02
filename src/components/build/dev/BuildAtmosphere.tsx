@@ -12,5 +12,8 @@
 import { CosmicSky } from '@/components/cosmic/CosmicSky';
 
 export function BuildAtmosphere({ reduced }: Readonly<{ reduced: boolean }>) {
-  return <CosmicSky reduced={reduced} className="dev-cosmic-field" />;
+  // Owner directive 2027-01-01: Build keeps the deep violet-black Home-header
+  // night palette at every hour and runs a stormier sky (lightning + thunder
+  // present across all destinations).
+  return <CosmicSky reduced={reduced} nightOnly className="dev-cosmic-field" />;
 }

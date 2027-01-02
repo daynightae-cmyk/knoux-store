@@ -29,7 +29,7 @@ export function SectionMasthead({
 }: Readonly<{ area: 'market' | 'agents'; active: string; searchAction?: string }>) {
   const tabs = area === 'market' ? MARKET_TABS : AGENT_TABS;
   return (
-    <header className={styles.masthead}>
+    <header className={styles.masthead} dir="rtl">
       <div className={styles.mastheadLeft}>
         <span className={styles.mastheadMark} aria-hidden="true">
           <MgIcon name={area === 'market' ? 'store' : 'bot'} size={19} />

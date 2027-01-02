@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="about-rotunda">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاعة الأجنحة — المؤسسة · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.04em}
+.en{direction:ltr;unicode-bidi:isolate;text-align:start}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(58% 52% at 18% 14%, rgba(138,92,243,.20), transparent 66%),
+  radial-gradient(46% 42% at 84% 86%, rgba(229,166,59,.12), transparent 70%),
+  radial-gradient(40% 34% at 62% 2%, rgba(206,179,250,.10), transparent 70%),
+  linear-gradient(180deg,#07051a 0%,#0c0920 50%,#07051a 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(rgba(206,179,250,.12) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,14,.94),rgba(5,4,14,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#f8f4ff;text-shadow:0 2px 24px rgba(138,92,243,.32)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:640px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:480px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(9,7,20,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+.stage{position:absolute;inset:112px 0 64px 0;z-index:5;display:grid;grid-template-columns:242px minmax(0,1fr) 300px;gap:22px;padding:4px 32px 0}
+.rail{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.rail h2{margin:0;font-size:16px;font-weight:800;color:#f6f2ff}
+.rail p{margin:0 0 2px;font-size:12.5px;color:var(--text-3);line-height:1.5}
+.wings-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.wchip{display:flex;align-items:center;gap:9px;width:100%;min-height:47px;padding:7px 10px;text-align:start;cursor:pointer;border-radius:11px;border:1px solid rgba(206,179,250,.18);background:linear-gradient(180deg,rgba(26,20,54,.92),rgba(11,9,26,.94));box-shadow:0 8px 18px rgba(0,0,0,.38);transition:border-color .2s,transform .2s}
+.wchip:hover{border-color:rgba(138,92,243,.65);transform:translateY(-1px)}
+.wchip[aria-current="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(50,36,88,.96),rgba(22,15,44,.96));box-shadow:0 0 0 1px rgba(229,166,59,.32) inset}
+.wc-idx{flex:0 0 auto;font-size:12px;color:var(--gold)}
+.wc-name{flex:1 1 auto;font-size:13px;font-weight:700;color:#f4efff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc-count{flex:0 0 auto;font-size:12px;color:var(--text-3)}
+.wchip[aria-current="true"] .wc-count{color:#f0d9a8}
+
+/* rotunda */
+.rotunda{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(206,179,250,.24);
+  background:linear-gradient(180deg,rgba(17,12,40,.86),rgba(7,5,18,.94));
+  box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,0,0,.45);overflow:hidden}
+.rot-head{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 0;pointer-events:none}
+.rot-head span{font-size:12.5px;color:#e2d8f8;background:rgba(7,5,18,.72);border:1px solid rgba(206,179,250,.3);border-radius:8px;padding:5px 11px}
+.rot-head b{color:#ffe2a6}
+.rot-body{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1400px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.rot-body.dragging{cursor:grabbing}
+.floor{position:absolute;left:50%;top:61%;width:min(74%,500px);height:150px;transform:translate(-50%,-50%) rotateX(74deg);border-radius:50%;
+  background:radial-gradient(closest-side, rgba(229,166,59,.26), rgba(138,92,243,.14) 56%, transparent 78%);pointer-events:none;filter:blur(2px)}
+.ring-wrap{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;pointer-events:none}
+.ring-tilt{position:relative;width:0;height:0;transform-style:preserve-3d;transition:transform .25s ease-out;pointer-events:none}
+.ring{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ring.dragging{transition:none}
+.wing{position:absolute;left:-73px;top:-118px;width:146px;height:236px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 10px 14px;text-align:center;cursor:pointer;pointer-events:auto;
+  border-radius:14px;border:1px solid rgba(206,179,250,.24);
+  background:linear-gradient(180deg,rgba(30,22,62,.95),rgba(11,8,26,.97));
+  box-shadow:0 18px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transition:border-color .3s,box-shadow .3s,opacity .3s;opacity:.72}
+.wing:hover{opacity:1}
+.wing.front{opacity:1;border-color:rgba(255,226,160,.9);background:linear-gradient(180deg,rgba(62,42,98,.97),rgba(22,14,46,.98));box-shadow:0 0 0 1px rgba(229,166,59,.35) inset, 0 24px 50px rgba(0,0,0,.55), 0 0 46px rgba(229,166,59,.22)}
+.w-idx{font-size:13px;color:var(--gold);font-weight:700}
+.w-name{font-size:17px;font-weight:800;color:#f7f3ff;line-height:1.2}
+.w-ar{font-size:12px;color:var(--text-2)}
+.w-count{font-size:12px;color:#cfc3ea;line-height:1.35}
+.wing.front .w-count{color:#f0d9a8}
+.w-route{font-size:12px;color:var(--text-3);margin-top:2px}
+.rot-btn{position:absolute;inset-inline-start:14px;bottom:12px;z-index:7;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,226,160,.7);cursor:pointer;font-size:13px;font-weight:700;background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;box-shadow:0 12px 26px rgba(229,166,59,.3), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.rot-btn:hover{transform:translateY(-1px)}
+
+/* note column */
+.note{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:12px;overflow:hidden}
+.tabs{display:flex;gap:6px;flex:0 0 auto}
+.tab{flex:1 1 0;min-height:38px;padding:7px 8px;border-radius:10px;border:1px solid rgba(206,179,250,.2);background:rgba(12,9,28,.8);color:var(--text-2);font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .2s,color .2s}
+.tab[aria-selected="true"]{border-color:rgba(255,226,160,.85);color:#ffe2a6;background:linear-gradient(180deg,rgba(46,33,82,.92),rgba(18,12,38,.95))}
+.panel{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,rgba(20,15,44,.92),rgba(9,7,22,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 5px;font-size:12.5px;color:var(--gold);font-weight:700}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.wing-card .big{display:flex;align-items:baseline;gap:9px}
+.wing-card .idx{font-size:22px;font-weight:800;color:var(--gold)}
+.wing-card h4{margin:0;font-size:18px;font-weight:800;color:#f7f3ff}
+.wing-card .gloss{margin:2px 0 8px;font-size:12.5px;color:var(--text-2)}
+.wing-card .stmt{margin:0 0 9px;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.statline{display:flex;align-items:baseline;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.statline b{font-size:20px;color:#ffe2a6}
+.statline span{font-size:12px;color:var(--text-3)}
+.quote .q{margin:0 0 6px;font-size:15px;font-weight:700;color:#f3e7cd;line-height:1.4}
+.quote .qa{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(229,166,59,.28), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn .r{font-size:12px;font-weight:600;opacity:.8}
+.crow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid rgba(206,179,250,.12)}
+.crow:last-child{border-bottom:0}
+.crow .cl{font-size:12.5px;color:var(--text-2)}
+.crow .cv{font-size:14px;font-weight:800;color:#ffe2a6}
+.note-foot{margin:0 2px;font-size:12px;color:var(--text-3);line-height:1.55}
+
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,4,14,.7),rgba(5,4,14,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+.walker{position:absolute;z-index:30;inset-inline-end:10px;bottom:10px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(138,92,243,.28))}
+.bubble{margin:0 0 2px;max-width:206px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:212px minmax(0,1fr) 252px;gap:14px;padding-inline:20px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .rotunda{order:1;flex:0 0 42%;min-height:0;border-radius:16px}
+  .rot-head{inset-inline:10px;top:8px;padding:0}
+  .rot-head span{font-size:12px;padding:4px 9px}
+  .ring-wrap{transform:scale(.56)}
+  .rot-btn{inset-inline-start:8px;bottom:8px;min-height:34px;padding:5px 11px;font-size:12px}
+  .rail{order:2;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 4px;gap:8px}
+  .rail h2,.rail p{display:none}
+  .wings-list{flex-direction:row;gap:8px;margin-top:0}
+  .wchip{flex:0 0 auto;width:auto;min-height:40px;padding:6px 10px}
+  .wc-count{display:none}
+  .note{order:3;flex:1 1 auto;min-height:0;display:flex;padding-top:0;padding-bottom:0}
+  .tab{min-height:34px;font-size:12px}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;bottom:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">ABOUT</span> · قاعة الأجنحة</p>
+      <h1>قاعة الأجنحة</h1>
+      <p class="lede">ثمانية أجنحة حقيقية من <span class="lat">divisions</span> واقفة على حلقة واحدة — <b>لفّ القاعة</b> بإيدك فيطلع الجناح الأمامي وتقرأ بيانه، وفي التاب التاني «الأعداد الصادقة»: كل رقم فيها قابل للعد من المصدر.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">divisions</span> · <span class="lat">src/lib/entities.ts</span> + عدّادات <span class="lat">src/data/*</span></span>
+      <span><b id="sp-count">—</b> أجنحة</span>
+      <span><b id="sp-numbers">—</b> رقم قابل للعد</span>
+      <span>تدقيق <bdi><b id="sp-audit" class="lat">—</b></bdi></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="rail" aria-label="الأجنحة">
+      <h2>الأجنحة</h2>
+      <p>ثمانية أقسام — دوس على جناح تلفّ الحلقة عليه.</p>
+      <div id="wings-list" class="wings-list" data-rail></div>
+    </aside>
+
+    <section class="rotunda" id="rotunda" aria-label="قاعة الأجنحة">
+      <div class="rot-head">
+        <span>الجناح الأمامي: <b id="rh-name" class="lat">—</b></span>
+        <span><b id="rh-num">—</b> من <b id="rh-count">—</b></span>
+      </div>
+      <div class="rot-body" id="rotBody">
+        <div class="floor" aria-hidden="true"></div>
+        <div class="ring-wrap">
+          <div class="ring-tilt" id="ringTilt">
+            <div class="ring" id="ring" role="listbox" aria-label="حلقة الأجنحة — اسحب بالفأرة أو استخدم الأسهم" tabindex="0"></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="rot-btn" id="next-btn">لفّ للجناح اللي بعده</button>
+      <div class="walker">
+        <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+        <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="note" aria-label="لوحة القاعة">
+      <div class="tabs" role="tablist" aria-label="لوحة القاعة">
+        <button type="button" class="tab" id="tab-wing" role="tab" aria-selected="true" aria-controls="panel-wing" tabindex="0">الجناح</button>
+        <button type="button" class="tab" id="tab-numbers" role="tab" aria-selected="false" aria-controls="panel-numbers" tabindex="-1">الأعداد الصادقة</button>
+      </div>
+      <div class="panel" id="panel-wing" role="tabpanel" aria-labelledby="tab-wing"></div>
+      <div class="panel" id="panel-numbers" role="tabpanel" aria-labelledby="tab-numbers" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="bar" id="bar">
+    <div class="bar-info"><span>الجناح</span><b id="bar-now">—</b><span>من</span><b id="bar-count">—</b></div>
+    <p class="bar-readout" id="bar-readout">لفّ الحلقة — كل جناح له بيانه وسجله.</p>
+    <p class="bar-hint">اسحب الحلقة · الأسهم للتنقل · تاب «الأعداد الصادقة»</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" id="closed-img" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند باب القاعة" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">ABOUT</span> · قاعة الأجنحة</p>
+      <h2 id="closed-title">القاعة مقفولة</h2>
+      <p class="closed-msg" id="closed-msg"></p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"about","source":"src/lib/entities.ts (divisions) + src/data/* counts","fetchedAt":"2026-12-31T21:30:34.334Z","auditDate":"2026-09-28","divisions":[{"id":"software","label":"Software","index":"01","route":"/products","statement":"Desktop systems KNOuX builds and maintains under one engineering practice.","count":7,"countLabel":"PRODUCTS"},{"id":"wordpress","label":"WordPress","index":"02","route":"/wordpress","statement":"A structured catalogue for the open web, built to be populated from real releases.","count":7,"countLabel":"SERVICES / 0 RELEASES"},{"id":"web","label":"Web","index":"03","route":"/web","statement":"Web engineering organised by system type rather than by page layout.","count":6,"countLabel":"SYSTEM TYPES"},{"id":"growth","label":"Growth","index":"04","route":"/growth","statement":"Campaign architecture, tracking and measurement for businesses that need to be found.","count":5,"countLabel":"CHANNELS / 13 MODULES"},{"id":"creative","label":"Creative","index":"05","route":"/creative","statement":"Identity, interface and motion systems that hold a product together visually.","count":8,"countLabel":"SYSTEMS"},{"id":"solutions","label":"Solutions","index":"06","route":"/solutions","statement":"Entry points by business need, composed from the divisions above.","count":8,"countLabel":"ENTRIES"},{"id":"labs","label":"Labs","index":"07","route":"/labs","statement":"Research, experiments and unfinished systems kept deliberately visible.","count":2,"countLabel":"EXPERIMENTS"},{"id":"institution","label":"Institution","index":"08","route":"/about","statement":"The practice, its principles and how to reach it.","count":null,"countLabel":"PRACTICE"}],"countable":[{"key":"divisions","label":"Divisions","value":8},{"key":"products","label":"Canonical products","value":7},{"key":"webSystems","label":"Web system types","value":6},{"key":"growthChannels","label":"Growth channels","value":5},{"key":"growthModules","label":"Growth modules","value":13},{"key":"creativeSystems","label":"Creative systems","value":8},{"key":"wpServices","label":"WordPress services","value":7},{"key":"wpReleases","label":"WordPress releases","value":0},{"key":"solutions","label":"Solutions","value":8},{"key":"capabilities","label":"Capabilities","value":42},{"key":"repositoriesAudited","label":"Repositories audited","value":16},{"key":"auditDate","label":"Audit date","value":"2026-09-28"}]};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['ثمانية أجنحة على حلقة واحدة — لفّها بإيدك وشوف'],
+    act: ['الجناح ده واقف في النور دلوقتي', 'كل جناح له سجله وعدّاداته', 'لفّ القاعة بإيدك مش بالزرار بس', 'البيان ده من السجل نفسه', 'الأرقام في التاب التاني كلها قابلة للعد'],
+    serious: ['القاعة مش راضية تفتح دلوقتي، جرّب بعد شوية']
+  };
+  const GLOSS = {
+    software: 'أنظمة سطح المكتب', wordpress: 'كتالوج الويب المفتوح', web: 'هندسة مواقع', growth: 'النمو والقياس',
+    creative: 'الهوية والحركة', solutions: 'حلول من عدة أقسام', labs: 'أبحاث وتجارب مكشوفة', institution: 'الممارسة والمبادئ'
+  };
+  const COUNT_AR = {
+    divisions: 'الأقسام', products: 'منتجات قانونية', webSystems: 'أنواع أنظمة الويب', growthChannels: 'قنوات النمو',
+    growthModules: 'موديولات النمو', creativeSystems: 'أنظمة الإبداع', wpServices: 'خدمات ووردبريس', wpReleases: 'إصدارات ووردبريس',
+    solutions: 'حلول', capabilities: 'قدرات', repositoriesAudited: 'مستودعات مدقّقة', auditDate: 'تاريخ التدقيق'
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+
+  let divisions = [];
+  let countable = [];
+  let current = 0;
+  let rotTarget = 0;
+  let previewK = -1;
+  let dragging = false, startX = 0, startRot = 0, moved = 0, justDragged = false;
+  let bubbleCount = 0;
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+    bubble.hidden = false;
+  }
+  function setReadout(t) { $('bar-readout').textContent = t; }
+
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = $('closed-img');
+    img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png';
+    img.alt = empty ? 'KNOUx واقف مستني عند القاعة' : 'KNOUx واقف عند باب القاعة';
+    $('closed-title').textContent = empty ? 'مفيش أجنحة على الحلقة' : 'القاعة مقفولة';
+    $('closed-msg').textContent = empty
+      ? 'السجل رجع من غير أقسام — مفيش حاجة نلفّ عليها دلوقتي.'
+      : 'تعذّر قراءة بيانات الأقسام من المصدر. مفيش بيانات محفوظة نعرضها.';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed').hidden = false;
+    $('stage').style.visibility = 'hidden';
+    $('bar').style.visibility = 'hidden';
+    $('closed-retry').onclick = () => {
+      const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload();
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  function signedDiff(from, to) {
+    const n = divisions.length;
+    return ((to - from + n / 2 + n) % n) - n / 2;
+  }
+
+  function buildWings() {
+    const ring = $('ring'); ring.textContent = '';
+    const n = divisions.length, step = 360 / n, R = Math.round((n * 140) / (2 * Math.PI));
+    divisions.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'wing'; b.id = 'wing-' + i;
+      b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1;
+      b.style.transform = 'rotateY(' + (i * step).toFixed(2) + 'deg) translateZ(' + R + 'px)';
+      b.append(
+        el('span', 'w-idx lat', d.index || String(i + 1).padStart(2, '0')),
+        el('span', 'w-name lat', d.label || ''),
+        el('span', 'w-ar', GLOSS[d.id] || ''),
+        el('span', 'w-count lat', (d.count != null ? d.count + ' ' : '') + (d.countLabel || '')),
+        el('span', 'w-route lat', d.route || '')
+      );
+      b.setAttribute('aria-label', (d.label || '') + ' — ' + (GLOSS[d.id] || '') + ' — ' + (d.route || ''));
+      b.addEventListener('click', () => selectWing(i, { announce: true }));
+      ring.appendChild(b);
+    });
+  }
+
+  function buildRail() {
+    const host = $('wings-list'); host.textContent = '';
+    divisions.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'wchip'; b.dataset.i = String(i);
+      if (d.countLabel) b.title = d.countLabel;
+      b.append(
+        el('span', 'wc-idx lat', d.index || ''),
+        el('span', 'wc-name lat', d.label || ''),
+        el('span', 'wc-count lat', d.count != null ? String(d.count) : '')
+      );
+      b.addEventListener('click', () => selectWing(i, { announce: true }));
+      host.appendChild(b);
+    });
+  }
+
+  function updateFront(k) {
+    const wings = $('ring').children;
+    for (let i = 0; i < wings.length; i++) {
+      const on = i === k;
+      wings[i].classList.toggle('front', on);
+      wings[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    const ring = $('ring');
+    if (k >= 0) ring.setAttribute('aria-activedescendant', 'wing-' + k);
+    const chips = $('wings-list').children;
+    for (let i = 0; i < chips.length; i++) {
+      if (i === k) chips[i].setAttribute('aria-current', 'true'); else chips[i].removeAttribute('aria-current');
+    }
+    const d = divisions[k];
+    if (d) {
+      $('rh-name').textContent = d.label || '';
+      $('rh-num').textContent = d.index || String(k + 1);
+      $('bar-now').textContent = String(k + 1);
+    }
+  }
+
+  function applyRing(animate) {
+    const ring = $('ring');
+    ring.classList.toggle('dragging', !animate);
+    ring.style.transform = 'rotateY(' + rotTarget.toFixed(2) + 'deg)';
+  }
+
+  function selectWing(i, opts = {}) {
+    const n = divisions.length; if (!n) return;
+    const target = ((i % n) + n) % n;
+    if (!opts.keepRot) {
+      const d = signedDiff(current, target);
+      rotTarget += -d * (360 / n);
+    }
+    current = target;
+    previewK = current;
+    applyRing(true);
+    updateFront(current);
+    renderWingPanel();
+    $('rh-name').textContent = divisions[current].label || '';
+    if (opts.announce !== false) {
+      const dv = divisions[current];
+      setReadout('الجناح الأمامي: ' + (dv.label || '') + (GLOSS[dv.id] ? ' — ' + GLOSS[dv.id] : '') + (dv.count != null ? ' · ' + dv.count + ' ' + (dv.countLabel || '') : ''));
+      say('act');
+    }
+  }
+
+  function renderWingPanel() {
+    const host = $('panel-wing'); host.textContent = '';
+    const d = divisions[current]; if (!d) return;
+    const card = el('div', 'card wing-card');
+    const big = el('div', 'big');
+    big.append(el('span', 'idx lat', d.index || ''), el('h4', 'lat', d.label || ''));
+    card.append(big, el('p', 'gloss', GLOSS[d.id] || ''), el('p', 'stmt en', d.statement || ''));
+    if (d.count != null || d.countLabel) {
+      const sl = el('div', 'statline');
+      sl.append(el('b', 'lat', d.count != null ? String(d.count) : '—'), el('span', 'lat', d.countLabel || ''));
+      card.appendChild(sl);
+    }
+    if (d.route) {
+      const a = document.createElement('a'); a.className = 'btn'; a.href = d.route;
+      a.style.marginTop = '10px';
+      a.append(el('span', '', 'افتح الجناح'), el('span', 'r lat', d.route));
+      card.appendChild(a);
+    }
+    host.appendChild(card);
+
+    const q = el('div', 'card quote');
+    q.append(
+      el('p', 'q en', '“Make the complex feel considered.”'),
+      el('p', 'qa', 'ده بيت القصيد من صفحة About: جودة النظام الرقمي في القرارات اللي ماسكاه — إيه اللي بيقوله، وإيه اللي بيسيبه، وهل الاتنين فضلوا متسقين مع النمو.')
+    );
+    host.appendChild(q);
+
+    const note = el('p', 'note-foot', 'البيانات من divisions في src/lib/entities.ts — البيان والعدّاد زي ما هما مسجّلين، من غير أي زيادة.');
+    host.appendChild(note);
+  }
+
+  function renderNumbers() {
+    const host = $('panel-numbers'); host.textContent = '';
+    const intro = el('div', 'card');
+    intro.append(
+      el('h3', '', 'الأعداد الصادقة'),
+      el('p', '', 'مفيش عدد عملاء ولا إيراد ولا تحميلات ولا حجم فريق — دي بس الكميات اللي بتتعدّ من المصدر.')
+    );
+    host.appendChild(intro);
+    const list = el('div', 'card');
+    countable.forEach((c) => {
+      const row = el('div', 'crow');
+      row.append(el('span', 'cl', COUNT_AR[c.key] || c.label || c.key), el('b', 'cv lat', String(c.value)));
+      list.appendChild(row);
+    });
+    host.appendChild(list);
+    host.appendChild(el('p', 'note-foot', 'تاريخ التدقيق من softwareAuditDate — العدّادات محسوبة من ملفات src/data/*، مش أرقام تسويق.'));
+  }
+
+  function setTab(which, opts = {}) {
+    const wingSel = which === 'wing';
+    $('tab-wing').setAttribute('aria-selected', wingSel ? 'true' : 'false');
+    $('tab-numbers').setAttribute('aria-selected', wingSel ? 'false' : 'true');
+    $('tab-wing').tabIndex = wingSel ? 0 : -1;
+    $('tab-numbers').tabIndex = wingSel ? -1 : 0;
+    $('panel-wing').hidden = !wingSel;
+    $('panel-numbers').hidden = wingSel;
+    if (opts.announce !== false) {
+      setReadout(wingSel ? 'رجعت لبطاقة الجناح.' : 'الأعداد الصادقة: ' + countable.length + ' رقم قابل للعد من المصدر — مفيش أرقام مختلقة.');
+      say('act');
+    }
+  }
+
+  function bindTabs() {
+    $('tab-wing').addEventListener('click', () => setTab('wing'));
+    $('tab-numbers').addEventListener('click', () => setTab('numbers'));
+    const tabs = [$('tab-wing'), $('tab-numbers')];
+    tabs.forEach((tab) => {
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tab === $('tab-wing') ? 'numbers' : 'wing';
+          setTab(next);
+          (next === 'wing' ? $('tab-wing') : $('tab-numbers')).focus();
+        }
+      });
+    });
+  }
+
+  function bindInteractions() {
+    $('next-btn').addEventListener('click', () => selectWing(current + 1, { announce: true }));
+
+    const ring = $('ring');
+    ring.addEventListener('keydown', (e) => {
+      const n = divisions.length; if (!n) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); selectWing(current + 1, { announce: true }); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); selectWing(current - 1, { announce: true }); }
+      else if (e.key === 'Home') { e.preventDefault(); selectWing(0, { announce: true }); }
+      else if (e.key === 'End') { e.preventDefault(); selectWing(n - 1, { announce: true }); }
+    });
+
+    const body = $('rotBody');
+    body.addEventListener('pointerdown', (e) => {
+      if (e.button != null && e.button !== 0) return;
+      dragging = true; moved = 0; justDragged = false;
+      startX = e.clientX; startRot = rotTarget;
+      try { body.setPointerCapture(e.pointerId); } catch (error) {}
+      body.classList.add('dragging');
+      ring.classList.add('dragging');
+    });
+    body.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      rotTarget = startRot + dx * 0.45;
+      ring.style.transform = 'rotateY(' + rotTarget.toFixed(2) + 'deg)';
+      const n = divisions.length, step = 360 / n;
+      const k = ((Math.round(-rotTarget / step) % n) + n) % n;
+      if (k !== previewK) { previewK = k; updateFront(k); }
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false; body.classList.remove('dragging'); ring.classList.remove('dragging');
+      if (!divisions.length) return;
+      if (moved > 6) {
+        justDragged = true;
+        const n = divisions.length, step = 360 / n;
+        const q = Math.round(-rotTarget / step);
+        const k = ((q % n) + n) % n;
+        rotTarget = -q * step;
+        selectWing(k, { keepRot: true, announce: true });
+        window.setTimeout(() => { justDragged = false; }, 80);
+      } else {
+        previewK = current;
+        applyRing(true);
+        updateFront(current);
+      }
+    }
+    body.addEventListener('pointerup', endDrag);
+    body.addEventListener('pointercancel', endDrag);
+    body.addEventListener('click', (e) => {
+      if (justDragged) { e.stopPropagation(); e.preventDefault(); justDragged = false; }
+    }, true);
+
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      const host = $('rotunda'), tilt = $('ringTilt');
+      host.addEventListener('pointermove', (e) => {
+        if (dragging) return;
+        const r = host.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = 'rotateX(' + (-ny * 7).toFixed(2) + 'deg) rotateY(' + (nx * 9).toFixed(2) + 'deg)';
+      });
+      host.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+    }
+  }
+
+  function init() {
+    divisions = DATA.divisions.filter((d) => d && d.label);
+    countable = Array.isArray(DATA.countable) ? DATA.countable.filter((c) => c && c.key) : [];
+    $('src-at').textContent = DATA.fetchedAt ? fmtStamp.format(new Date(DATA.fetchedAt)) : '—';
+    $('sp-count').textContent = String(divisions.length);
+    $('sp-numbers').textContent = String(countable.length);
+    $('sp-audit').textContent = DATA.auditDate || '—';
+    $('rh-count').textContent = String(divisions.length);
+    $('bar-count').textContent = String(divisions.length);
+    buildWings();
+    buildRail();
+    renderNumbers();
+    bindTabs();
+    bindInteractions();
+    selectWing(0, { announce: false });
+    setTab('wing', { announce: false });
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') { divisions = []; countable = []; showClosed('empty'); }
+  else if (!DATA || !Array.isArray(DATA.divisions) || !DATA.divisions.length) showClosed('error');
+  else init();
+})();
+</script>
+</body>
+</html>

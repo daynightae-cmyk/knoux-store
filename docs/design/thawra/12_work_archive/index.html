@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="work-archive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرشيف الملفات — الأعمال · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.03em}
+.en{direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(56% 50% at 20% 16%, rgba(229,166,59,.10), transparent 66%),
+  radial-gradient(52% 52% at 84% 86%, rgba(138,92,243,.18), transparent 70%),
+  radial-gradient(40% 34% at 58% 2%, rgba(206,179,250,.09), transparent 70%),
+  linear-gradient(180deg,#070514 0%,#0c081d 50%,#070514 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(rgba(206,179,250,.12) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,13,.94),rgba(5,4,13,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#f8f4ff;text-shadow:0 2px 24px rgba(229,166,59,.24)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:640px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:480px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(9,7,20,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+.stage{position:absolute;inset:112px 0 64px 0;z-index:5;display:grid;grid-template-columns:242px minmax(0,1fr) 300px;gap:22px;padding:4px 32px 0}
+.rail{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.rail h2{margin:0;font-size:16px;font-weight:800;color:#f6f2ff}
+.rail p{margin:0 0 2px;font-size:12.5px;color:var(--text-3);line-height:1.5}
+.files-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.fchip{display:flex;align-items:center;gap:8px;width:100%;min-height:47px;padding:7px 10px;text-align:start;cursor:pointer;border-radius:11px;border:1px solid rgba(206,179,250,.18);background:linear-gradient(180deg,rgba(26,20,54,.92),rgba(11,9,26,.94));box-shadow:0 8px 18px rgba(0,0,0,.38);transition:border-color .2s,transform .2s}
+.fchip:hover{border-color:rgba(229,166,59,.6);transform:translateY(-1px)}
+.fchip[aria-current="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(52,38,84,.96),rgba(22,15,40,.96));box-shadow:0 0 0 1px rgba(229,166,59,.32) inset}
+.fc-code{flex:0 0 auto;font-size:12px;color:var(--gold)}
+.fc-name{flex:1 1 auto;font-size:13px;font-weight:700;color:#f4efff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:isolate;text-align:start}
+.fc-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#7ddc9a;box-shadow:0 0 8px rgba(125,220,154,.7)}
+.fc-dot[data-status="release-candidate"]{background:#e5a63b;box-shadow:0 0 8px rgba(229,166,59,.7)}
+
+/* archive */
+.archive{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;border-radius:20px;border:1px solid rgba(229,166,59,.26);
+  background:linear-gradient(180deg,rgba(16,12,36,.88),rgba(7,6,18,.95));
+  box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,0,0,.45);overflow:hidden;padding:12px 14px}
+.arch-head{position:relative;z-index:6;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.arch-head span{font-size:12.5px;color:#e2d8f8;background:rgba(7,5,18,.72);border:1px solid rgba(206,179,250,.3);border-radius:8px;padding:5px 11px}
+.arch-head b{color:#ffe2a6}
+.desk{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:8px 0 0}
+.dossier-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d;transition:transform .18s ease-out}
+.dossier{position:relative;width:min(100%,670px);height:100%;max-height:600px;border-radius:16px;overflow:hidden;perspective:900px;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(20,15,44,.97),rgba(9,7,22,.98));border:1px solid rgba(206,179,250,.24);
+  box-shadow:0 26px 64px rgba(0,0,0,.55), inset 0 0 70px rgba(0,0,0,.4)}
+.doss-body{position:relative;flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:6px 14px;padding:10px 16px 4px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.d-main{min-width:0;display:flex;flex-direction:column;gap:6px}
+.d-evidence{min-width:0;display:flex;flex-direction:column;gap:4px;padding-bottom:0}
+.dossier-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 14px 10px;pointer-events:none}
+.d-head-row{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.d-code{font-size:12px;color:#1a1005;background:linear-gradient(180deg,#f0b654,#d8942a);border-radius:7px;padding:3px 9px;font-weight:800}
+.d-stat{font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid rgba(206,179,250,.3);color:#e2d8f8;background:rgba(12,9,28,.6)}
+.d-stat[data-s="active"]{border-color:rgba(125,220,154,.55);color:#c9f3d5}
+.d-stat[data-s="release-candidate"]{border-color:rgba(229,166,59,.6);color:#ffe2a6}
+.d-name{margin:0;font-size:21px;font-weight:800;color:#fbf6ff;line-height:1.15;direction:ltr;unicode-bidi:isolate;text-align:start}
+.d-tag{margin:0;font-size:13px;color:#efe6ff;line-height:1.45}
+.d-meta{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12.5px;color:var(--text-2);line-height:1.55}
+.mi{min-width:0;display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.mi b{font-size:12px;color:var(--gold);font-weight:700;flex:0 0 auto}
+.mi.full{flex:1 1 100%}
+.mi a{color:#cfd6ff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.d-tech{display:flex;flex-wrap:wrap;gap:5px}
+.tech{font-size:12px;color:#d9ccf7;background:rgba(138,92,243,.14);border:1px solid rgba(138,92,243,.35);border-radius:999px;padding:2px 9px}
+.d-stats{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.dstat{flex:1 1 0;min-width:92px;display:flex;align-items:baseline;gap:6px;padding:6px 10px;border-radius:10px;background:rgba(8,6,20,.5);border:1px solid rgba(229,166,59,.22)}
+.dstat b{font-size:18px;color:#ffe2a6}
+.dstat span{font-size:12px;color:var(--text-3)}
+.d-evidence h3{margin:0;font-size:12.5px;color:var(--gold);font-weight:700}
+.sheets{display:flex;flex-direction:column;gap:4px}
+.sheet{padding:5px 9px;border-radius:9px;background:rgba(8,6,20,.55);border:1px solid rgba(229,166,59,.16);opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.dossier.open .sheet{opacity:1;transform:none}
+.sh-top{display:flex;align-items:baseline;gap:7px}
+.sh-no{flex:0 0 auto;font-size:12px;color:var(--gold)}
+.sh-src{font-size:12px;color:#f0d9a8;line-height:1.4;overflow-wrap:anywhere}
+.sh-note{margin:1px 0 0;font-size:12px;color:var(--text-2);line-height:1.4}
+
+.stamp{position:static;z-index:5;display:flex;flex-direction:column;gap:1px;padding:5px 10px;border:2px solid rgba(229,166,59,.78);border-radius:9px;background:rgba(10,7,22,.72);color:#f0c27a;line-height:1.25;
+  opacity:0;transform:scale(2.2) rotate(-16deg);transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.35,.3,1)}
+.dossier.open .stamp{opacity:.95;transform:scale(1) rotate(-7deg);transition-delay:.55s}
+.stamp b{font-size:12px;letter-spacing:.14em}
+.stamp span{font-size:12px}
+
+.cover{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;gap:8px;padding:16px 18px 16px;border-radius:16px;
+  background:linear-gradient(155deg,#3a2a6e 0%,#221747 46%,#120c2b 100%);
+  border:1px solid rgba(255,226,160,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 90px rgba(0,0,0,.35);
+  transform-origin:right center;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease .28s,visibility 0s linear 0s}
+.cover::before{content:"";position:absolute;inset-inline:14px;top:0;height:6px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(90deg, rgba(229,166,59,.55) 0 14px, transparent 14px 28px);opacity:.55;pointer-events:none}
+.cover::after{content:"";position:absolute;top:10px;bottom:10px;left:44px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.16) 18%,rgba(255,255,255,.16) 82%,transparent);pointer-events:none}
+.dossier.open .cover{transform:rotateY(64deg);opacity:0;visibility:hidden;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease .28s,visibility 0s linear .8s}
+.cover-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cover-tab{font-size:12px;letter-spacing:.12em;color:#ffe2a6;background:rgba(8,6,20,.55);border:1px solid rgba(255,226,160,.4);border-radius:8px;padding:4px 10px}
+.cover-tab b{color:#fff3d8}
+.cover-status{font-size:12px;color:#e2d8f8;border:1px solid rgba(206,179,250,.3);border-radius:999px;padding:3px 10px;background:rgba(8,6,20,.45)}
+.cover-mid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.cover-idx{font-size:clamp(38px,4.4vw,56px);font-weight:800;color:#ffd98f;line-height:1;letter-spacing:.04em;text-shadow:0 8px 30px rgba(229,166,59,.3)}
+.cover-name{margin:0;font-size:clamp(22px,2.3vw,30px);line-height:1.15;font-weight:800;color:#fbf6ff;text-shadow:0 2px 20px rgba(138,92,243,.4)}
+.cover-tag{margin:0;font-size:14px;color:#e6dcf8;line-height:1.45;max-width:540px}
+.cover-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.cover-meta span{font-size:12px;color:#ffe2a6;background:rgba(8,6,20,.5);border:1px solid rgba(255,226,160,.28);border-radius:999px;padding:3px 10px}
+.cover-hint{margin:0;font-size:12.5px;color:#cbbcec;line-height:1.5}
+.cover-open{align-self:flex-start;min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,226,160,.7);cursor:pointer;font-size:14px;font-weight:800;background:linear-gradient(180deg,#f6be60,#d8942a);color:#1a1005;box-shadow:0 12px 28px rgba(229,166,59,.35), inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s}
+.cover-open:hover{transform:translateY(-1px)}
+.arch-btn{position:static;pointer-events:auto;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,226,160,.7);cursor:pointer;font-size:13px;font-weight:700;background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;box-shadow:0 12px 26px rgba(229,166,59,.3), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.arch-btn:hover{transform:translateY(-1px)}
+
+/* note column */
+.note{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:150px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,rgba(20,15,44,.92),rgba(9,7,22,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 5px;font-size:12.5px;color:var(--gold);font-weight:700}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.crow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px solid rgba(206,179,250,.12)}
+.crow:last-child{border-bottom:0}
+.crow .cl{font-size:12.5px;color:var(--text-3)}
+.crow .cv{font-size:13px;font-weight:700;color:#ffe2a6;text-align:end;overflow-wrap:anywhere}
+.crow .cv.lat{text-align:end}
+.repo-link{display:block;font-size:12px;color:#cfd6ff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;line-height:1.5;margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(229,166,59,.28), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s;align-self:flex-start}
+.btn:hover{transform:translateY(-1px)}
+.btn .r{font-size:12px;font-weight:600;opacity:.8}
+
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,4,13,.7),rgba(5,4,13,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+.walker{position:absolute;z-index:30;left:32px;bottom:8px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:104px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.24))}
+.bubble{margin:0 0 2px;max-width:172px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:212px minmax(0,1fr) 252px;gap:14px;padding-inline:20px}
+  .walker{left:18px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .archive{order:1;flex:1 1 auto;min-height:0;border-radius:16px;padding:10px 10px}
+  .arch-head span{font-size:12px;padding:4px 9px}
+  .desk{padding-top:6px}
+  .dossier{max-height:none;height:100%}
+  .doss-body{grid-template-columns:1fr;gap:10px;padding:12px 12px 4px}
+  .d-evidence{padding-bottom:0}
+  .dossier-foot{padding:0 10px 8px}
+  .dossier-foot{border-top:1px solid rgba(206,179,250,.14);padding-top:6px}
+  .stamp{display:none}
+  .cover{padding:13px 14px}
+  .cover-hint{display:none}
+  .arch-btn{min-height:34px;padding:5px 11px;font-size:12px}
+  .rail{order:2;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 4px;gap:8px}
+  .rail h2,.rail p{display:none}
+  .files-list{flex-direction:row;gap:8px;margin-top:0}
+  .fchip{flex:0 0 auto;width:auto;min-height:40px;padding:6px 10px}
+  .fc-dot{display:none}
+  .note{order:3;flex:0 0 auto;max-height:30%;padding-top:0;padding-bottom:0}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;bottom:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WORK</span> · أرشيف الملفات</p>
+      <h1>أرشيف الملفات</h1>
+      <p class="lede">سبع حالات هندسية حقيقية من <span class="lat">softwareProducts</span> — كل ملف غلاف بيتفتح على أوراق دليله: المصدر والملاحظة زي ما هما مسجّلين، المنصّة والتقنيات، وعدد القدرات والحدود المعلنة. مفيش قصة عميل ولا أرقام أداء مش موجودة في السجل.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">softwareProducts</span> · <span class="lat">src/data/software.ts</span></span>
+      <span><b id="sp-count">—</b> ملفات</span>
+      <span>تدقيق <bdi><b id="sp-audit" class="lat">—</b></bdi></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="rail" aria-label="ملفات الأرشيف">
+      <h2>الرفّ</h2>
+      <p>سبعة ملفات — دوس على ملف يتسحب لطاولة القراءة.</p>
+      <div id="files-list" class="files-list" data-rail></div>
+    </aside>
+
+    <section class="archive" id="archive" aria-label="أرشيف الملفات">
+      <div class="arch-head">
+        <span>الملف: <b id="ah-name" class="lat">—</b></span>
+        <span><b id="ah-num">—</b> من <b id="ah-count">—</b> · <b id="ah-status" class="lat">—</b></span>
+      </div>
+      <div class="desk">
+        <div class="dossier-wrap" id="dossierWrap">
+          <article class="dossier" id="dossier">
+            <div class="doss-body" id="dossBody"></div>
+            <div class="dossier-foot">
+              <div class="stamp" id="stamp" aria-hidden="true">
+                <b class="lat">CASE FILE</b>
+                <span class="lat" id="stamp-code">—</span>
+                <span class="lat" id="stamp-date">AUDITED —</span>
+              </div>
+              <button type="button" class="arch-btn" id="open-btn" aria-expanded="false" hidden>افتح الملف</button>
+            </div>
+            <div class="cover" id="cover">
+              <div class="cover-top">
+                <span class="cover-tab lat">CASE FILE · <b id="cv-code">—</b></span>
+                <span class="cover-status lat" id="cv-status">—</span>
+              </div>
+              <div class="cover-mid">
+                <div class="cover-idx lat" id="cv-idx">—</div>
+                <h2 class="cover-name lat" id="cv-name">—</h2>
+                <p class="cover-tag en" id="cv-tagline">—</p>
+                <div class="cover-meta">
+                  <span class="lat" id="cv-family"></span>
+                  <span class="lat" id="cv-disc"></span>
+                  <span class="lat" id="cv-counts"></span>
+                </div>
+              </div>
+              <p class="cover-hint" id="cv-hint">الغلاف مقفول — افتح الملف تشوف أوراق الدليل.</p>
+              <button type="button" class="cover-open" id="cover-open">افتح الملف</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <aside class="note" id="note" aria-label="تفاصيل الملف"></aside>
+
+    <div class="walker">
+      <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+      <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="bar" id="bar">
+    <div class="bar-info"><span>الملف</span><b id="bar-now">—</b><span>من</span><b id="bar-count">—</b></div>
+    <p class="bar-readout" id="bar-readout">اختار ملف من الرفّ — الغلاف بيتفتح على أوراق الدليل.</p>
+    <p class="bar-hint">اسحب ملفًا · افتح الغلاف · اقفل وارجع للرفّ</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" id="closed-img" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند الأرشيف" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">WORK</span> · أرشيف الملفات</p>
+      <h2 id="closed-title">الأرشيف مقفول</h2>
+      <p class="closed-msg" id="closed-msg"></p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"work","source":"src/data/software.ts (softwareProducts)","fetchedAt":"2026-12-31T21:01:41.237Z","auditDate":"2026-09-28","auditOwner":"daynightae-cmyk","products":[{"id":"sw-one","code":"SW-01","slug":"knoux-one","name":"KNOUX ONE","shortName":"ONE","index":"01","family":"Windows Intelligence","discipline":"Systems","status":"active","tagline":"Windows Intelligence & Developer Suite","repository":"https://github.com/daynightae-cmyk/KNOUX-ONE","platform":"Windows 10/11 x64 desktop (Tauri 2) with a browser preview that declines desktop operations","capabilitiesCount":5,"limitationsCount":3,"evidence":[{"source":"README.md","note":"Product title, stack, module and service evidence matrix, safety boundaries"},{"source":"REAL_IMPLEMENTATION_MATRIX.md","note":"Referenced as the service evidence authority"},{"source":"docs/services/service-reality-baseline.md","note":"Generated evidence baseline referenced by the README"},{"source":".github/workflows/m03-native-validation.yml","note":"Windows Rust formatting, Clippy and native test workflow"},{"source":"repository homepage field","note":"https://knoux-one.vercel.app"}],"technologies":["Tauri 2","Rust","React 19","TypeScript","Vite"]},{"id":"sw-forge","code":"SW-02","slug":"kforge","name":"KNOuX Forge","shortName":"Forge","index":"02","family":"Engineering Tooling","discipline":"Development","status":"active","tagline":"Local-first engineering command center","repository":"https://github.com/daynightae-cmyk/KForge","platform":"Node.js local server with a React workspace, packaged as a Windows x64 desktop application","capabilitiesCount":6,"limitationsCount":4,"evidence":[{"source":"README.md","note":"Product description, reference verification baseline, architecture map, truthful limitations"},{"source":"docs/KFORGE-CAPABILITY-MATRIX.md","note":"Capability-level status evidence"},{"source":"docs/DESKTOP_ARCHITECTURE_DECISION.md","note":"Architecture and trust boundaries"},{"source":"docs/SIGNING.md","note":"Release modes and the CI signing contract"},{"source":"repository metadata","note":"License MIT"}],"technologies":["React 18","Express","TypeScript","Zod","Vite","Vitest","Playwright"]},{"id":"sw-repair","code":"SW-03","slug":"knoux-repair","name":"KNOuX Repair","shortName":"Repair","index":"03","family":"System Maintenance","discipline":"Utilities","status":"active","tagline":"Diagnostics, repair and recovery workstation","repository":"https://github.com/daynightae-cmyk/knoux-Repair","platform":"Windows workstation: web UI, Electron desktop, native desktop, and a PowerShell console","capabilitiesCount":5,"limitationsCount":2,"evidence":[{"source":"README-EN.md","note":"Product surfaces, service map, safety model, authentication, CI gate"},{"source":"VERSION","note":"Version 2.0.2"},{"source":"Docs/SERVICE-INVENTORY.md","note":"Authoritative current service and tool maturity matrix"},{"source":"Docs/SAFETY-MODEL.md","note":"Execution, UAC, quarantine and protection boundaries"},{"source":"Docs/TOOLS-MANIFEST.json","note":"Registered execution inventory"},{"source":".github/workflows/ci.yml","note":"Windows quality gate"}],"technologies":["TypeScript","React 18","Vite","Electron","PowerShell",".NET"]},{"id":"sw-organizer","code":"SW-04","slug":"knoux-smartorganizer","name":"KNOuX SmartOrganizer","shortName":"Organizer","index":"04","family":"File Management","discipline":"Organization","status":"active","tagline":"Local-first file organization utility","repository":"https://github.com/daynightae-cmyk/Knoux-SmartOrganizer","platform":"Windows desktop (Electron main process with a React and Vite renderer)","capabilitiesCount":6,"limitationsCount":3,"evidence":[{"source":"README.md","note":"Implemented-capability table, intentionally-unavailable list, privacy model, architecture"},{"source":"docs/FORENSIC_BASELINE_AUDIT.md","note":"Detailed baseline findings referenced by the README"}],"technologies":["Electron","React","TypeScript","Vite","NSIS"]},{"id":"sw-rec","code":"SW-05","slug":"knoux-rec","name":"KNOuX REC","shortName":"REC","index":"05","family":"Capture & Media","discipline":"Media","status":"active","tagline":"Local screen recorder and non-destructive recording workspace","repository":"https://github.com/daynightae-cmyk/knoux-rec","platform":"Windows desktop (hardened Electron shell with React and TypeScript)","capabilitiesCount":5,"limitationsCount":1,"evidence":[{"source":"README.md","note":"Current product reality, security boundaries, verification commands"},{"source":"docs/CURRENT_BASELINE.md","note":"Declared current authority for product behaviour"},{"source":"docs/PRODUCTION_STATUS.md","note":"Detailed status matrix"},{"source":"docs/PROJECT_FORMAT.md","note":".knouxrec project format"}],"technologies":["Electron","React","TypeScript","FFmpeg","FFprobe","WASAPI"]},{"id":"sw-player-x","code":"SW-06","slug":"knoux-x","name":"KNOuX Player X","shortName":"Player X","index":"06","family":"Capture & Media","discipline":"Media","status":"active","tagline":"Desktop media player with FFmpeg inspection and OpenRouter models","repository":"https://github.com/daynightae-cmyk/knoux-x","platform":"Windows desktop (Electron 28) with a React 18 renderer","capabilitiesCount":6,"limitationsCount":2,"evidence":[{"source":"README.md","note":"Feature set, tech stack table, project structure, keyboard shortcuts, version badge"},{"source":"LICENSE","note":"MIT"},{"source":"repository homepage field","note":"https://knoux-x.vercel.app"}],"technologies":["Electron 28","React 18","TypeScript","FFmpeg Static","Zustand","Framer Motion"]},{"id":"sw-clipboard","code":"SW-07","slug":"knoux-clipboard-ai","name":"KNOuX Clipboard AI","shortName":"Clipboard","index":"07","family":"Developer Productivity","discipline":"Productivity","status":"release-candidate","tagline":"Clipboard workspace with guarded AI actions","repository":"https://github.com/daynightae-cmyk/knoux_ai_clipboard_pro","platform":"Windows desktop (Electron 43.4.1) with a React and Vite renderer; Node.js 22.x","capabilitiesCount":5,"limitationsCount":3,"evidence":[{"source":"README.md","note":"Status, runtime baseline table, security boundaries, CI gates, service truth model"},{"source":".nvmrc","note":"Node.js 22.x baseline"},{"source":"docs/audit/FINAL-RELEASE-GATE.md","note":"Named as the release evidence record"},{"source":"LICENSE","note":"MIT"},{"source":"repository homepage field","note":"https://knoux-ai-clipboard-pro.vercel.app"}],"technologies":["Electron 43.4.1","React","TypeScript","Vite","Vitest","NSIS"]}]};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['كل ملف هنا غلافه مقفول — افتح وشوف أوراق الدليل'],
+    act: ['الورق ده من السجل نفسه', 'الدليل مكتوب بمصدره وملاحظته', 'الغلاف اتفتح — والمصادر زي ما هي', 'مفيش قصة عميل هنا، ملفات هندسية بس', 'جرّب ملف تاني من الرفّ'],
+    serious: ['مش قادرين نفتح الأرشيف دلوقتي، جرّب بعد شوية']
+  };
+  const STATUS_AR = { active: 'نشط', 'release-candidate': 'مرشّح إصدار' };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+
+  let products = [];
+  let current = 0;
+  let isOpen = false;
+  let bubbleCount = 0;
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function setReadout(t) { $('bar-readout').textContent = t; }
+
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = $('closed-img');
+    img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png';
+    img.alt = empty ? 'KNOUx واقف مستني عند الأرشيف' : 'KNOUx واقف عند الأرشيف';
+    $('closed-title').textContent = empty ? 'مفيش ملفات على الرفّ' : 'الأرشيف مقفول';
+    $('closed-msg').textContent = empty
+      ? 'السجل رجع من غير ملفات — مفيش حاجة نفتحها دلوقتي.'
+      : 'تعذّر قراءة سجل المنتجات من المصدر. مفيش بيانات محفوظة نعرضها.';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed').hidden = false;
+    $('stage').style.visibility = 'hidden';
+    $('bar').style.visibility = 'hidden';
+    $('closed-retry').onclick = () => {
+      const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload();
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  function buildRail() {
+    const host = $('files-list'); host.textContent = '';
+    products.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'fchip'; b.dataset.i = String(i);
+      b.title = p.tagline || '';
+      const dot = el('span', 'fc-dot'); dot.dataset.status = p.status || '';
+      b.append(el('span', 'fc-code lat', p.code || ''), el('span', 'fc-name', p.name || ''), dot);
+      b.addEventListener('click', () => renderFile(i, { announce: true }));
+      host.appendChild(b);
+    });
+  }
+
+  function renderBody(p) {
+    const host = $('dossBody'); host.textContent = '';
+    const main = el('div', 'd-main');
+
+    const headRow = el('div', 'd-head-row');
+    if (p.code) headRow.appendChild(el('span', 'd-code lat', p.code));
+    headRow.appendChild(el('h2', 'd-name', p.name || ''));
+    const badge = el('span', 'd-stat lat', p.status || '—'); badge.dataset.s = p.status || '';
+    headRow.appendChild(badge);
+    main.appendChild(headRow);
+
+    main.appendChild(el('p', 'd-tag en', p.tagline || ''));
+
+    const meta = el('div', 'd-meta');
+    const mi = (label, value, cls) => {
+      const s = el('span', 'mi' + (cls ? ' ' + cls : ''));
+      s.append(el('b', '', label), el('span', cls === 'full' ? 'en' : 'lat', value));
+      return s;
+    };
+    if (p.family) meta.appendChild(mi('العائلة', p.family));
+    if (p.discipline) meta.appendChild(mi('التخصص', p.discipline));
+    if (p.platform) meta.appendChild(mi('المنصّة', p.platform, 'full'));
+    if (p.repository) {
+      const s = el('span', 'mi full');
+      s.appendChild(el('b', '', 'المستودع'));
+      const a = document.createElement('a'); a.className = 'en'; a.href = p.repository; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = String(p.repository).replace(/^https?:\/\//, '');
+      s.appendChild(a);
+      meta.appendChild(s);
+    }
+    main.appendChild(meta);
+
+    if (Array.isArray(p.technologies) && p.technologies.length) {
+      const tech = el('div', 'd-tech');
+      p.technologies.forEach((t) => tech.appendChild(el('span', 'tech lat', t)));
+      main.appendChild(tech);
+    }
+
+    const stats = el('div', 'd-stats');
+    const stat = (value, label) => {
+      const s = el('div', 'dstat');
+      s.append(el('b', 'lat', value != null ? String(value) : '—'), el('span', '', label));
+      return s;
+    };
+    stats.append(stat(p.capabilitiesCount, 'قدرة مسجّلة'), stat(p.limitationsCount, 'حدّ معلن'), stat(Array.isArray(p.evidence) ? p.evidence.length : 0, 'مصدر دليل'));
+    main.appendChild(stats);
+    host.appendChild(main);
+
+    const ev = el('div', 'd-evidence');
+    const evidence = Array.isArray(p.evidence) ? p.evidence : [];
+    ev.appendChild(el('h3', '', 'أوراق الدليل (' + evidence.length + ')'));
+    const sheets = el('div', 'sheets');
+    evidence.forEach((item, idx) => {
+      const sh = el('div', 'sheet');
+      sh.style.transitionDelay = (0.12 + idx * 0.07) + 's';
+      const top = el('div', 'sh-top');
+      top.append(el('span', 'sh-no lat', String(idx + 1).padStart(2, '0')), el('span', 'sh-src lat', item.source || ''));
+      sh.append(top, el('p', 'sh-note en', item.note || ''));
+      sheets.appendChild(sh);
+    });
+    ev.appendChild(sheets);
+    host.appendChild(ev);
+  }
+
+  function renderNote(p) {
+    const host = $('note'); host.textContent = '';
+
+    const c1 = el('div', 'card');
+    c1.appendChild(el('h3', '', 'وضع الملف'));
+    const row = (label, value, lat) => {
+      const r = el('div', 'crow');
+      r.append(el('span', 'cl', label), el('b', 'cv' + (lat ? ' lat' : ''), value == null ? '—' : String(value)));
+      return r;
+    };
+    c1.append(
+      row('الحالة', (STATUS_AR[p.status] || p.status || '—') + (p.status ? ' · ' + p.status : '')),
+      row('العائلة', p.family || '—', true),
+      row('التخصص', p.discipline || '—', true)
+    );
+    host.appendChild(c1);
+
+    const c2 = el('div', 'card');
+    c2.appendChild(el('h3', '', 'المستودع'));
+    if (p.repository) {
+      const a = document.createElement('a'); a.className = 'repo-link lat'; a.href = p.repository; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = p.repository;
+      c2.appendChild(a);
+    }
+    c2.appendChild(el('p', '', 'المنصّة: ' + (p.platform || '—')));
+    host.appendChild(c2);
+
+    const params = new URLSearchParams({ requestType: 'software', items: p.name || '' });
+    const a = document.createElement('a'); a.className = 'btn'; a.href = '/contact?' + params.toString();
+    a.append(el('span', '', 'اطلب المنتج ده'), el('span', 'r', 'contact'));
+    host.appendChild(a);
+
+    const c3 = el('div', 'card');
+    c3.append(
+      el('h3', '', 'من السجل'),
+      el('p', '', 'المصادر والملاحظات والحدود زي ما softwareProducts مسجّلها. تدقيق السجل بتاريخ ' + (DATA.auditDate || '—') + (DATA.auditOwner ? ' — ' + DATA.auditOwner : '') + '.')
+    );
+    host.appendChild(c3);
+  }
+
+  function setOpen(open, opts = {}) {
+    isOpen = !!open;
+    const p = products[current]; if (!p) return;
+    $('dossier').classList.toggle('open', isOpen);
+    $('open-btn').hidden = !isOpen;
+    $('open-btn').textContent = isOpen ? 'اقفل الملف' : 'افتح الملف';
+    $('open-btn').setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (opts.silent) return;
+    if (isOpen) {
+      setReadout('فتحت ملف ' + p.code + ' · ' + p.name + ' — ' + ((p.evidence || []).length) + ' مصدر دليل، ' + p.capabilitiesCount + ' قدرة مسجّلة، ' + p.limitationsCount + ' حدّ معلن.');
+      say('act');
+    } else {
+      setReadout('قفلت ملف ' + p.code + ' — الغلاف رجع مكانه.');
+    }
+  }
+
+  function renderFile(i, opts = {}) {
+    const n = products.length; if (!n) return;
+    current = ((i % n) + n) % n;
+    const p = products[current];
+    $('dossier').classList.remove('open'); isOpen = false;
+    $('open-btn').hidden = true;
+    $('open-btn').textContent = 'افتح الملف';
+    $('open-btn').setAttribute('aria-expanded', 'false');
+
+    $('cv-code').textContent = p.code || '—';
+    $('cv-status').textContent = p.status || '—';
+    $('cv-idx').textContent = p.index || String(current + 1).padStart(2, '0');
+    $('cv-name').textContent = p.name || '—';
+    $('cv-tagline').textContent = p.tagline || '';
+    $('cv-family').textContent = p.family || '';
+    $('cv-disc').textContent = p.discipline || '';
+    $('cv-counts').textContent = (p.capabilitiesCount != null ? p.capabilitiesCount + ' CAPABILITIES · ' : '') + (p.limitationsCount != null ? p.limitationsCount + ' LIMITS' : '');
+    $('cv-hint').textContent = 'الغلاف مقفول — افتح الملف تشوف أوراق الدليل.';
+
+    $('stamp-code').textContent = p.code || '';
+    $('stamp-date').textContent = 'AUDITED ' + (DATA.auditDate || '—');
+    $('ah-name').textContent = p.name || '—';
+    $('ah-num').textContent = String(current + 1);
+    $('ah-status').textContent = p.status || '—';
+    $('bar-now').textContent = String(current + 1);
+
+    const chips = $('files-list').children;
+    for (let k = 0; k < chips.length; k++) {
+      if (k === current) chips[k].setAttribute('aria-current', 'true'); else chips[k].removeAttribute('aria-current');
+    }
+
+    renderBody(p);
+    renderNote(p);
+    if (opts.announce !== false) {
+      setReadout('سحبت ملف ' + p.code + ' · ' + p.name + ' لطاولة القراءة — الغلاف مقفول.');
+      say('act');
+    }
+  }
+
+  function bindInteractions() {
+    $('open-btn').addEventListener('click', () => setOpen(!isOpen));
+    $('cover-open').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(true);
+      $('open-btn').focus({ preventScroll: true });
+    });
+    $('cover').addEventListener('click', () => { setOpen(true); $('open-btn').focus({ preventScroll: true }); });
+
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      const host = $('archive'), wrap = $('dossierWrap');
+      host.addEventListener('pointermove', (e) => {
+        const r = host.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        wrap.style.transform = 'rotateX(' + (-ny * 7).toFixed(2) + 'deg) rotateY(' + (nx * 9).toFixed(2) + 'deg)';
+      });
+      host.addEventListener('pointerleave', () => { wrap.style.transform = ''; });
+    }
+  }
+
+  function init() {
+    products = DATA.products.filter((p) => p && p.name);
+    $('src-at').textContent = DATA.fetchedAt ? fmtStamp.format(new Date(DATA.fetchedAt)) : '—';
+    $('sp-count').textContent = String(products.length);
+    $('sp-audit').textContent = DATA.auditDate || '—';
+    $('ah-count').textContent = String(products.length);
+    $('bar-count').textContent = String(products.length);
+    buildRail();
+    bindInteractions();
+    renderFile(0, { announce: false });
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') { products = []; showClosed('empty'); }
+  else if (!DATA || !Array.isArray(DATA.products) || !DATA.products.length) showClosed('error');
+  else init();
+})();
+</script>
+</body>
+</html>

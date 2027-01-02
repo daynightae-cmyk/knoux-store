@@ -1,0 +1,145 @@
+/* ==========================================================================
+   BUILD VISUAL CREST — the creative pass over every Build destination.
+   Loaded after visual-r3.css from src/app/build/layout.tsx.
+
+   Design language (owner directive 2027-01-01):
+   - Every destination gets a layered ambient wash anchored to its group:
+     violet for the workspace, gold for commerce, teal-cyan for AI/runtime.
+   - Surfaces keep the R3 panel grammar; this layer adds depth (edge light,
+     inner glow, hover lift) without touching layout or content.
+   - All colors are canonical tokens or color-mix derivatives (color-tokens
+     guard). All motion respects prefers-reduced-motion. No new scrollbars.
+   ========================================================================== */
+
+/* ---- ONE living sky for every Build destination ------------------------- */
+/* Owner directive 2027-01-01: the Build section uses the SAME dark palette
+   as the Home header — the shared CosmicSky canvas (planets, stars, lightning
+   storms) painted behind every route. No section paints its own sky, wash or
+   orbital field over it. The canvas is opacity 1 so the dark violet-black
+   with nebula, stars and worlds reads identically on /build, /build/apps,
+   /build/services and every other destination. */
+.r3-shell > .dev-cosmic-field {
+  opacity: 1;
+}
+/* The crest used to add a violet/gold wash above the content region; that
+   wash tinted over the sky. Removed — the sky is the only atmosphere. */
+.r3-main .r3-warp::before { content: none; }
+
+/* ---- Strip every section-level background that hides the shared sky ----- */
+/* Anything painting an opaque or near-opaque page background over the content
+   region is flattened so the CosmicSky shows through. Per-panel glass
+   surfaces remain — only route-level wrappers are cleared. */
+.r3-main .r3-warp,
+.r3-main .r3-warp > *,
+.r3-main .knoux-stage,
+.r3-main .knoux-stage__hud,
+.r3-main .dev-route,
+.r3-main .dev-route--wide,
+.r3-main .dev-observatory,
+.r3-main .dev-stage-surface {
+  background: transparent !important;
+  background-image: none !important;
+}
+/* Legacy per-section imitation skies: off. */
+.r3-main .knoux-stage__atmosphere,
+.r3-main .dev-operational-sky > *,
+.r3-main .dev-operational-sky::after { display: none !important; }
+/* Provider hero atmosphere (sky / nebula / stars / orbitField) off. */
+.r3-main [class*='provider-hero'] [class*='_sky'],
+.r3-main [class*='provider-hero'] [class*='_nebula'],
+.r3-main [class*='provider-hero'] [class*='_stars'],
+.r3-main [class*='provider-hero'] [class*='_orbitField'] { display: none !important; }
+
+/* ---- Panel edge light: a single warm hairline on the top edge ----------- */
+.r3-main [class*='dev-panel'],
+.r3-main .r3-panel {
+  position: relative;
+}
+.r3-main [class*='dev-panel']::before,
+.r3-main .r3-panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  top: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-1) 34%, transparent), transparent);
+  opacity: .5;
+}
+
+/* ---- Interactive lift: cards and rows breathe on hover ------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .r3-main [class*='dev-panel'],
+  .r3-main .r3-panel {
+    transition: box-shadow 220ms ease, border-color 220ms ease;
+  }
+  .r3-main [class*='dev-panel']:hover,
+  .r3-main .r3-panel:hover {
+    box-shadow:
+      0 14px 40px color-mix(in srgb, var(--bg-0) 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent);
+  }
+}
+
+/* ---- Section headings carry a gold tick -------------------------------- */
+.r3-main [class*='dev-page-heading'] h1,
+.r3-main h2[class*='title'],
+.r3-main [class*='panelTitle'] {
+  position: relative;
+}
+.r3-main [class*='dev-page-heading'] h1::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -14px;
+  top: .35em;
+  bottom: .3em;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--brand) 70%, var(--gold)));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+/* ---- Buttons: consistent gold hover bloom ------------------------------- */
+.r3-main button:not(:disabled):hover,
+.r3-main a[class*='button']:hover {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 20%, transparent);
+}
+
+/* ---- Tables / lists: row hover wash ------------------------------------ */
+.r3-main [class*='dev-list'] > *:hover,
+.r3-main table tbody tr:hover {
+  background: color-mix(in srgb, var(--brand) 7%, transparent);
+}
+
+/* ---- Scrollbars: thin, violet, unobtrusive ------------------------------ */
+.r3-main .r3-warp {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--brand) 45%, transparent) transparent;
+}
+.r3-main .r3-warp::-webkit-scrollbar { width: 8px; height: 8px; }
+.r3-main .r3-warp::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--brand) 40%, transparent);
+}
+.r3-main .r3-warp::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Status pills: gentle pulse for live states ------------------------- */
+@keyframes crest-pulse {
+  0%, 100% { box-shadow: 0 0 6px color-mix(in srgb, var(--gold) 40%, transparent); }
+  50% { box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 65%, transparent); }
+}
+.r3-main [data-status='active'] i,
+.r3-main [data-tone='ok'] i,
+.r3-main [data-tone='live'] i {
+  animation: crest-pulse 2.4s ease-in-out infinite;
+}
+
+/* ---- Reduced motion: everything settles -------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .r3-main [data-status='active'] i,
+  .r3-main [data-tone='ok'] i,
+  .r3-main [data-tone='live'] i { animation: none; }
+  .r3-main [class*='dev-panel'],
+  .r3-main .r3-panel { transition: none; }
+}

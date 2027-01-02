@@ -213,6 +213,11 @@ body:has(.dev-cinematic) .knoux-sentinel[data-knoux-sentinel][data-ready='true']
   contain: paint;
   pointer-events: none;
 }
+/* Owner directive 2027-01-01: the engineering route keeps the illustration DOM
+   attached (tests assert it) but paints nothing — the shared CosmicSky is the
+   one background on every Build destination, including engineering. */
+.dev-operational-sky > *,
+.dev-operational-sky::after { display: none !important; }
 
 .dev-engineering-figure {
   position: absolute;

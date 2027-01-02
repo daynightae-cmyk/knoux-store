@@ -4,14 +4,14 @@
    on luminous connector paths. Every value comes from the published registry. */
 .page { --svc-glow: color-mix(in srgb, var(--brand) 39.61%, transparent); min-width: 0; }
 
-.operationsDeck { position: relative; display: grid; gap: 16px; margin: 8px 0 26px; padding: clamp(16px, 2.4vw, 28px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--text-2) 35.29%, transparent); border-radius: 26px; background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--brand) 20.78%, transparent), transparent 50%), linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 90.98%, transparent), color-mix(in srgb, var(--bg-0) 94.9%, transparent) 72%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 15.29%, transparent), 0 20px 55px color-mix(in srgb, var(--bg-0) 43.92%, transparent); }
+.operationsDeck { position: relative; display: grid; gap: 16px; margin: 8px 0 26px; padding: clamp(16px, 2.4vw, 28px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent); border-radius: 26px; background: radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 50%), linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 28%, transparent), color-mix(in srgb, var(--bg-0) 44%, transparent) 72%); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent), 0 20px 55px color-mix(in srgb, var(--bg-0) 34%, transparent); backdrop-filter: blur(8px); }
 .operationsDeck::after { content: ''; position: absolute; z-index: 0; inset-inline-start: -8%; inset-inline-end: -8%; bottom: -190px; height: 260px; border: 1px solid color-mix(in srgb, var(--text-2) 50.98%, transparent); border-radius: 50%; box-shadow: 0 -14px 40px color-mix(in srgb, var(--brand) 26.67%, transparent); pointer-events: none; }
 .operationsDeck > * { position: relative; z-index: 1; }
 .operationsDeck > header { text-align: center; }
 .operationsDeck h2 { margin: 7px 0; color: var(--text-1); font-size: clamp(22px, 3vw, 34px); }
 .operationsDeck header p { margin: 0; color: var(--text-2); }
 .operationsMetrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.operationsMetrics article, .operationsModules article { display: grid; gap: 8px; min-width: 0; padding: 16px; border: 1px solid color-mix(in srgb, var(--text-2) 29.02%, transparent); border-radius: 20px; background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 68.63%, transparent), color-mix(in srgb, var(--bg-1) 90.98%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 10.98%, transparent), 0 10px 25px color-mix(in srgb, var(--bg-0) 31.37%, transparent); }
+.operationsMetrics article, .operationsModules article { display: grid; gap: 8px; min-width: 0; padding: 16px; border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent); border-radius: 20px; background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 36%, transparent), color-mix(in srgb, var(--bg-1) 44%, transparent)); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 10.98%, transparent), 0 10px 25px color-mix(in srgb, var(--bg-0) 28%, transparent); }
 .operationsMetrics span, .operationsModules span { color: var(--text-2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .operationsMetrics strong { color: var(--text-1); font-size: clamp(15px, 1.5vw, 22px); overflow-wrap: anywhere; }
 .operationsMetrics small { color: var(--text-2); font-size: 12px; }
@@ -72,10 +72,11 @@
   inset-inline-end: 0;
   width: min(300px, 42%);
   padding: 14px 16px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 45.1%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);
   border-radius: 14px;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 90.2%, transparent), color-mix(in srgb, var(--bg-1) 94.9%, transparent) 74%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 18.04%, transparent), 0 14px 34px color-mix(in srgb, var(--bg-0) 50.2%, transparent), 0 0 22px color-mix(in srgb, var(--brand) 21.96%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 40%, transparent), color-mix(in srgb, var(--bg-1) 46%, transparent) 74%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 18.04%, transparent), 0 14px 34px color-mix(in srgb, var(--bg-0) 36%, transparent), 0 0 22px color-mix(in srgb, var(--brand) 21.96%, transparent);
+  backdrop-filter: blur(10px);
 }
 .registry header { display: flex; align-items: center; gap: 9px; color: var(--text-1); font-size: 14px; font-weight: 600; }
 .registryPulse { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--brand) 66.67%, transparent); }
@@ -156,10 +157,13 @@
   align-content: start;
   min-width: 0;
   padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--text-2) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, transparent);
   border-radius: 14px;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 90.2%, transparent), color-mix(in srgb, var(--bg-1) 94.9%, transparent) 72%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 14.12%, transparent), inset 0 0 18px color-mix(in srgb, var(--brand) 12.16%, transparent), 0 12px 28px color-mix(in srgb, var(--bg-0) 45.1%, transparent);
+  /* Owner directive 2027-01-01: frosted glass — the shared cosmic sky shows
+     through every service card. */
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 40%, transparent), color-mix(in srgb, var(--bg-1) 48%, transparent) 72%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 14.12%, transparent), inset 0 0 18px color-mix(in srgb, var(--brand) 12.16%, transparent), 0 12px 28px color-mix(in srgb, var(--bg-0) 30%, transparent);
+  backdrop-filter: blur(10px);
   transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
 }
 .card:hover, .card:focus-within { border-color: var(--warm-4); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 21.96%, transparent), inset 0 0 24px color-mix(in srgb, var(--warm-4) 18.82%, transparent), 0 0 26px color-mix(in srgb, var(--warm-4) 34.9%, transparent), 0 12px 28px color-mix(in srgb, var(--bg-0) 45.1%, transparent); transform: translateY(-2px); }
@@ -233,4 +237,226 @@
   .select select { width: 100%; }
   .register { flex: 1; justify-content: center; }
   .card footer { gap: 8px; }
+}
+
+/* ==========================================================================
+   OPERATIONS CONSTELLATION CREST — owner revolution 2027-01-01.
+   Services stops being a stack of opaque boxes: the Operations Command
+   Center lid is lifted into an open cockpit grid (title rail + telemetry
+   tiles + module chips), the view tabs become a segmented glass control,
+   every service category owns an accent light, and the request action is the
+   one gold signal. All hooks (tabs, registry aside, NOT MEASURED honesty,
+   region name) are untouched.
+   ========================================================================== */
+
+/* ---- Command center: open cockpit, not a lid ---------------------------- */
+.operationsDeck {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 2.18fr);
+  align-items: center;
+  gap: 18px 22px;
+  margin: 6px 0 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+}
+.operationsDeck::after { display: none; }
+.operationsDeck > header {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: start;
+  align-self: center;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--gold) 70%, transparent);
+}
+.operationsDeck > header .dev-mini-label { color: var(--gold); letter-spacing: .28em; }
+.operationsDeck h2 {
+  margin: 8px 0 6px;
+  font-size: clamp(24px, 2.4vw, 38px);
+  line-height: 1.05;
+  text-shadow: 0 0 30px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+.operationsDeck header p { font-size: 12.5px; line-height: 1.6; }
+.operationsMetrics { grid-column: 2; grid-row: 1; }
+.operationsModules { grid-column: 1 / -1; grid-row: 2; }
+
+/* Telemetry tiles get a lit top edge and gentle lift. */
+.operationsMetrics article {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--brand) 30%, transparent);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 34%, transparent), color-mix(in srgb, var(--bg-1) 42%, transparent) 78%);
+  backdrop-filter: blur(10px);
+  transition: translate .2s cubic-bezier(.22, .8, .3, 1), border-color .2s ease, box-shadow .2s ease;
+}
+.operationsMetrics article::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--brand) 80%, transparent), color-mix(in srgb, var(--gold) 70%, transparent), transparent);
+  opacity: .8;
+}
+.operationsMetrics article:nth-child(2)::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 85%, transparent), transparent); }
+.operationsMetrics article:nth-child(3)::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--err) 75%, transparent), transparent); }
+.operationsMetrics article:nth-child(4)::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-2) 70%, transparent), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .operationsMetrics article:hover { translate: 0 -3px; border-color: color-mix(in srgb, var(--brand) 55%, transparent); box-shadow: 0 16px 34px color-mix(in srgb, var(--bg-0) 40%, transparent), 0 0 24px color-mix(in srgb, var(--brand) 18%, transparent); }
+}
+.operationsModules article {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 26%, transparent), color-mix(in srgb, var(--bg-1) 34%, transparent));
+  transition: border-color .2s ease, background .2s ease, translate .2s cubic-bezier(.22, .8, .3, 1);
+}
+.operationsModules article::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 55%, transparent), transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .operationsModules article:hover { translate: 0 -2px; border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
+}
+
+/* ---- View tabs: segmented glass control --------------------------------- */
+.tabs {
+  gap: 4px;
+  margin-top: 18px;
+  padding: 5px;
+  width: fit-content;
+  max-width: 100%;
+  border-bottom: 0;
+  border: 1px solid color-mix(in srgb, var(--brand) 26%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--bg-2) 42%, transparent), color-mix(in srgb, var(--bg-0) 52%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text-1) 8%, transparent), 0 12px 30px color-mix(in srgb, var(--bg-0) 28%, transparent);
+  backdrop-filter: blur(10px);
+}
+.tabs button {
+  padding: 9px 18px 10px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.tabs button[aria-selected='true'] {
+  color: var(--text-1);
+  font-weight: 650;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 88%, var(--bg-2)), color-mix(in srgb, var(--brand) 58%, var(--bg-1)));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 42%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 22%, transparent);
+}
+.tabs button[aria-selected='true']::after { content: none; }
+.tabs button:hover:not([aria-selected='true']) { background: color-mix(in srgb, var(--brand) 14%, transparent); }
+
+/* ---- Toolbar: glass inputs + the one gold request action ---------------- */
+.search {
+  background: color-mix(in srgb, var(--bg-2) 34%, transparent);
+  backdrop-filter: blur(8px);
+}
+.select select {
+  background: color-mix(in srgb, var(--bg-2) 42%, transparent);
+  backdrop-filter: blur(8px);
+}
+.register {
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 62%, var(--err)));
+  color: var(--bg-0) !important;
+  font-weight: 700;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--gold) 28%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 45%, transparent);
+  transition: translate .2s cubic-bezier(.22, .8, .3, 1), box-shadow .2s ease;
+}
+.register:hover, .register:focus-visible {
+  translate: 0 -2px;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--gold) 40%, transparent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 55%, transparent);
+}
+
+/* ---- Category accent light for rails + cards ---------------------------- */
+.row, .card { --cat: var(--brand); }
+.row[data-category='site'], .card[data-category='site'] { --cat: color-mix(in srgb, var(--text-1) 58%, var(--brand)); }
+.row[data-category='commerce'], .card[data-category='commerce'] { --cat: var(--gold); }
+.row[data-category='application'], .card[data-category='application'] { --cat: var(--brand); }
+.row[data-category='platform'], .card[data-category='platform'] { --cat: var(--ok); }
+.row[data-category='experience'], .card[data-category='experience'] { --cat: var(--warm-4); }
+
+.railIcon {
+  border-color: color-mix(in srgb, var(--cat) 52%, transparent);
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--cat) 32%, transparent), color-mix(in srgb, var(--bg-1) 78%, transparent) 76%);
+  color: var(--cat);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--cat) 22%, transparent), 0 0 18px color-mix(in srgb, var(--cat) 24%, transparent);
+}
+.railCount { border-color: color-mix(in srgb, var(--cat) 40%, transparent); color: color-mix(in srgb, var(--text-1) 82%, var(--cat)); }
+.cardIcon {
+  border-color: color-mix(in srgb, var(--cat) 48%, transparent);
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--cat) 30%, transparent), color-mix(in srgb, var(--bg-1) 80%, transparent) 76%);
+  color: var(--cat);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--cat) 18%, transparent), 0 0 16px color-mix(in srgb, var(--cat) 20%, transparent);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cat) 75%, transparent), transparent);
+  opacity: .75;
+  pointer-events: none;
+}
+.cardState {
+  border-color: color-mix(in srgb, var(--ok) 42%, transparent);
+  color: color-mix(in srgb, var(--ok) 80%, var(--text-1));
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+.card:hover, .card:focus-within {
+  border-color: color-mix(in srgb, var(--cat) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 20%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--cat) 12%, transparent),
+    0 18px 38px color-mix(in srgb, var(--bg-0) 42%, transparent),
+    0 0 28px color-mix(in srgb, var(--cat) 22%, transparent);
+}
+.open {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--cat) 92%, var(--bg-2)), color-mix(in srgb, var(--cat) 55%, var(--bg-1)));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--cat) 30%, transparent);
+}
+
+/* ---- Registry aside: a brighter HUD chip -------------------------------- */
+.registry {
+  border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--bg-2) 34%, transparent), color-mix(in srgb, var(--bg-1) 42%, transparent) 74%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--text-1) 16%, transparent),
+    0 18px 44px color-mix(in srgb, var(--bg-0) 34%, transparent),
+    0 0 30px color-mix(in srgb, var(--brand) 24%, transparent);
+}
+.registry header { letter-spacing: .02em; }
+
+/* ---- Running / Policies panels: glass, not lids ------------------------- */
+.runningPanel {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--bg-2) 42%, transparent), color-mix(in srgb, var(--bg-0) 54%, transparent) 72%);
+  backdrop-filter: blur(12px);
+}
+
+/* ---- Responsive: the cockpit stacks cleanly ----------------------------- */
+@media (max-width: 1100px) {
+  .operationsDeck { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .operationsDeck > header, .operationsMetrics, .operationsModules { grid-column: 1 / -1; grid-row: auto; }
+  .operationsDeck > header { padding-inline-start: 14px; }
+}
+@media (max-width: 600px) {
+  .tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { padding: 8px 14px 9px; font-size: 12.5px; flex: none; }
+  .operationsDeck h2 { font-size: 23px; }
 }
