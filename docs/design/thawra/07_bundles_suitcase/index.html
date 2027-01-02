@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="bundles-suitcase">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حقيبة الباقات — الباقات · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--bg-1:#0d0a1b;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* the packing table: violet dusk over warm leather */
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(64% 56% at 24% 20%, rgba(229,166,59,.13), transparent 64%),
+  radial-gradient(56% 56% at 86% 90%, rgba(138,92,243,.20), transparent 70%),
+  linear-gradient(180deg,#0a0714 0%,#140d24 46%,#0a0714 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(rgba(206,179,250,.13) 1px,transparent 1.2px);background-size:27px 27px;-webkit-mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(5,3,12,.94),rgba(5,3,12,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#fbf7ff;text-shadow:0 2px 24px rgba(229,166,59,.26)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:640px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:470px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(10,7,22,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+/* stage: cases rail | the suitcase itself | packing note */
+.stage{position:absolute;inset:104px 0 76px 0;z-index:5;display:grid;grid-template-columns:270px minmax(0,1fr) 300px;gap:22px;padding:4px 32px 0}
+.rail{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:10px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.rail h2{margin:0 0 2px;font-size:16px;font-weight:800;color:#fbf5ff}
+.rail p{margin:0 0 4px;font-size:12.5px;color:var(--text-3);line-height:1.55}
+.case{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 12px;text-align:start;cursor:pointer;border-radius:12px;border:1px solid rgba(206,179,250,.18);
+  background:linear-gradient(180deg,rgba(28,19,52,.92),rgba(14,10,28,.94));box-shadow:0 8px 20px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .2s,transform .2s}
+.case:hover{border-color:rgba(229,166,59,.6);transform:translateY(-1px)}
+.case[aria-pressed="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(64,43,19,.94),rgba(24,16,9,.96));box-shadow:0 0 0 1px rgba(229,166,59,.3) inset,0 10px 26px rgba(0,0,0,.45)}
+.case .tag{flex:0 0 44px;text-align:center;font-size:12px;font-weight:700;color:#f3d28f;background:rgba(8,6,17,.74);border:1px solid rgba(229,166,59,.34);border-radius:7px;padding:5px 0;direction:ltr;unicode-bidi:isolate}
+.case .c-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.case .c-name{font-size:13.5px;font-weight:700;color:#f6eeff;line-height:1.25;direction:ltr;unicode-bidi:isolate;text-align:start}
+.case .c-vert{font-size:12px;color:var(--text-3);direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.3}
+
+/* the suitcase */
+.luggage{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:20px;border:1px solid rgba(229,166,59,.30);
+  background:linear-gradient(180deg,rgba(22,15,40,.86),rgba(9,7,18,.92));box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 80px rgba(0,0,0,.45);overflow:hidden}
+.luggage::before{content:"";position:absolute;inset-inline:0;top:0;height:46px;background:linear-gradient(180deg,rgba(229,166,59,.14),transparent);pointer-events:none}
+.luggage-head{position:absolute;inset-inline:14px;top:12px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.luggage-head span{font-size:12.5px;color:#e8d6b0;background:rgba(8,6,17,.7);border:1px solid rgba(229,166,59,.32);border-radius:8px;padding:5px 11px}
+.luggage-head b{color:#ffe2a6}
+
+.suit{position:relative;width:min(72%,520px);aspect-ratio:1.5/1;transform-style:preserve-3d;
+  perspective:1100px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.suit.hover3d{transform:rotateX(8deg) rotateY(-10deg) translateZ(14px)}
+.suit-shadow{position:absolute;inset-inline:-8%;bottom:-9%;height:16%;background:rgba(0,0,0,.55);filter:blur(24px);border-radius:50%}
+.body-open,.body-closed{position:absolute;inset:0;border-radius:18px;transition:opacity .5s .1s;transform-style:preserve-3d}
+.body-open{background:
+  linear-gradient(90deg,rgba(0,0,0,.28),transparent 12%,transparent 88%,rgba(0,0,0,.28)),
+  linear-gradient(180deg,#4a3418 0%,#3a2812 46%,#2c1e0c 100%);
+  border:1px solid rgba(120,86,36,.5);box-shadow:inset 0 3px 0 rgba(255,222,150,.22), inset 0 -18px 30px rgba(0,0,0,.4)}
+/* side walls: the case gains real depth when tilted */
+.wall{position:absolute;inset-block:0;width:16px;transform-style:preserve-3d;opacity:0;transition:opacity .4s}
+.wall-r{right:-16px;transform-origin:left center;background:linear-gradient(90deg,#2c1e0c,#1a1108);border-radius:0 10px 10px 0}
+.wall-l{left:-16px;transform-origin:right center;background:linear-gradient(270deg,#2c1e0c,#1a1108);border-radius:10px 0 0 10px}
+.suit.hover3d .wall{opacity:1}
+.suit.packed .wall{opacity:1}
+.body-closed{background:
+  linear-gradient(90deg,rgba(0,0,0,.26),transparent 10%,transparent 90%,rgba(0,0,0,.26)),
+  repeating-linear-gradient(90deg,rgba(255,222,150,.06) 0 34px,rgba(0,0,0,.10) 34px 36px),
+  linear-gradient(180deg,#5d4220 0%,#4a3418 52%,#33240f 100%);
+  border:1px solid rgba(150,110,48,.6);box-shadow:inset 0 3px 0 rgba(255,222,150,.3), inset 0 -20px 34px rgba(0,0,0,.42)}
+.body-closed::before{content:"";position:absolute;inset-inline:0;top:38%;height:7px;background:linear-gradient(180deg,#6b4c20,#4a3418);border-block:1px solid rgba(255,222,150,.25);opacity:0;transition:opacity .4s .65s}
+.suit.packed .body-closed::before{opacity:1}
+.body-closed::after{content:"";position:absolute;inset-inline:0;top:0;height:50%;border-radius:18px 18px 8px 8px;
+  background:linear-gradient(180deg,rgba(255,222,150,.12),transparent 58%);opacity:0;transition:opacity .4s .65s}
+.suit.packed .body-closed::after{opacity:1}
+.suit.packed .body-open{opacity:0;transition-delay:0s}
+.suit.packed .body-closed{opacity:1;transition-delay:.55s}
+/* open lid: upper half visible when open */
+.lid{position:absolute;inset-inline:0;top:0;height:50%;border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,#63471f,#4a3418 70%,#3a2812);
+  border:1px solid rgba(150,110,48,.55);box-shadow:inset 0 3px 0 rgba(255,222,150,.26);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,.9,.2,1)}
+.suit.packed .lid{transform:rotateX(0deg)}
+.suit:not(.packed) .lid{transform:rotateX(0deg)}
+/* pockets stitched inside the open case */
+.pocket{position:absolute;border:1.5px dashed rgba(229,166,59,.4);border-radius:9px;background:rgba(20,13,5,.5)}
+.pocket.filled{border-style:solid;border-color:rgba(255,222,150,.55);background:linear-gradient(180deg,rgba(229,166,59,.16),rgba(229,166,59,.05))}
+.pocket-label{position:absolute;inset-inline:0;top:calc(100% + 3px);text-align:center;font-size:12px;color:#d8c290;white-space:nowrap}
+.suit.packed .pocket{opacity:0;transition:opacity .3s}
+/* corner protectors + handle */
+.corner{position:absolute;width:13%;aspect-ratio:1;pointer-events:none}
+.corner svg{display:block;width:100%;height:100%}
+.handle{position:absolute;inset-inline:0;top:-9%;display:flex;justify-content:center;pointer-events:none}
+.handle i{display:block;width:26%;height:20px;border:6px solid #6b4c20;border-bottom:none;border-radius:12px 12px 0 0;box-shadow:inset 0 2px 0 rgba(255,222,150,.25)}
+/* zipper: the signature moment */
+.zipper{position:absolute;inset-inline:0;top:50%;height:0;z-index:6}
+.zipper .teeth{position:absolute;inset-inline:2%;top:-3px;height:6px;border-radius:3px;background:
+  repeating-linear-gradient(90deg,#caa050 0 7px,#8a6a30 7px 10px);box-shadow:0 1px 3px rgba(0,0,0,.5);opacity:0;transition:opacity .3s}
+.suit.packed .zipper .teeth{opacity:1;transition-delay:.5s}
+.zipper .pull{position:absolute;top:50%;inset-inline-start:6%;width:26px;height:26px;margin-top:-13px;border-radius:50% 50% 50% 4px;
+  background:linear-gradient(180deg,#f0c56a,#c89136);border:1px solid rgba(255,232,170,.8);box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.4);
+  cursor:grab;touch-action:none;transition:inset-inline-start .12s linear;pointer-events:auto}
+.suit.packed .zipper .pull{transition:inset-inline-start .55s cubic-bezier(.2,.8,.2,1);inset-inline-start:88%}
+.zipper .pull::after{content:"";position:absolute;inset:8px 9px 8px 11px;border-radius:3px;background:rgba(58,40,12,.55)}
+.suit.packed .zipper .pull{cursor:grabbing}
+/* packing list inside the open case */
+.packed-list{position:absolute;inset-inline:10%;top:12%;z-index:5;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;pointer-events:none;transition:opacity .3s}
+.suit.packed .packed-list{opacity:0}
+.packed-list i{font-style:normal;font-size:12px;color:#f3dfae;background:rgba(10,7,4,.72);border:1px solid rgba(229,166,59,.4);border-radius:999px;padding:3px 9px;direction:ltr;unicode-bidi:isolate}
+/* luggage tag with the goal code */
+.tag-plate{position:absolute;inset-inline-end:6%;bottom:-6%;z-index:7;padding:6px 11px;border-radius:9px;font-size:12.5px;color:#f6e4ba;background:rgba(14,9,6,.86);border:1px solid rgba(229,166,59,.42);transform:rotate(-2deg);box-shadow:0 10px 22px rgba(0,0,0,.45);transition:transform .5s}
+.suit.packed .tag-plate{transform:rotate(-2deg) translateY(-10px)}
+.tag-plate b{color:#ffe2a6;direction:ltr;unicode-bidi:isolate}
+
+/* right column: packing note */
+.note{min-width:0;display:flex;flex-direction:column;gap:10px;padding-top:10px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:12px 14px;border-radius:13px;background:linear-gradient(180deg,rgba(23,16,45,.92),rgba(11,8,23,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 5px;font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.65}
+.card h4{margin:0 0 4px;font-size:13.5px;font-weight:800;color:#f8f2ff}
+.svc-line{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:9px;background:rgba(8,6,17,.55);border:1px solid rgba(206,179,250,.14)}
+.svc-line .s-name{font-size:12.5px;font-weight:700;color:#f2e9dc;direction:ltr;unicode-bidi:isolate;text-align:start}
+.svc-line .s-code{font-size:12px;color:var(--text-3);direction:ltr;unicode-bidi:isolate}
+.svc-line p{margin:3px 0 0;font-size:12px;color:var(--text-3);line-height:1.55;text-align:start}
+.svc-line button{flex:0 0 auto;min-height:30px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+  border:1px solid rgba(229,166,59,.45);background:rgba(20,14,8,.6);color:#f3d28f;transition:background .2s,border-color .2s,color .2s}
+.svc-line button.on{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.8)}
+.stash{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.cases-host{flex-direction:column;flex-wrap:nowrap;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid rgba(206,179,250,.3);background:rgba(17,12,32,.78);color:#f4ecff;font-size:13px;font-weight:600;cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(229,166,59,.55)}
+.btn-primary{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.7);box-shadow:0 12px 26px rgba(229,166,59,.3), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.companion{font-size:12px;color:var(--text-3);line-height:1.6}
+.companion b{color:#e9d9b0}
+
+/* bottom bar */
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,3,12,.7),rgba(5,3,12,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+/* walker */
+.walker{position:absolute;z-index:30;inset-inline-start:18px;bottom:70px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:116px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.2))}
+.bubble{margin:0 0 2px;max-width:214px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 14px 4px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+/* closed */
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+/* responsive */
+@media (max-width:1080px){
+  .stage{grid-template-columns:230px minmax(0,1fr) 250px;gap:14px;padding-inline:20px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .luggage{order:1;flex:1 1 auto;min-height:0;border-radius:16px}
+  .suit{width:min(92%,400px)}
+  .rail{order:2;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 4px;gap:8px}
+  .cases-host{flex-direction:row;flex-wrap:nowrap;gap:8px;width:max-content}
+  .rail h2,.rail p{display:none}
+  .case{flex:0 0 auto;min-height:40px;padding:5px 10px;gap:7px;width:auto}
+  .case .c-vert{display:none}
+  .case .c-name{font-size:12.5px}
+  .case .tag{flex-basis:34px;padding:3px 0;font-size:12px}
+  .note{display:none}
+  .pocket{height:30px !important}
+  .pocket-label{display:none}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-start:auto;inset-inline-end:8px;top:8px;bottom:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">WORDPRESS</span> · الباقات</p>
+      <h1>حقيبة الباقات</h1>
+      <p class="lede">خمس حقائب على الطاولة — واحدة لكل هدف حقيقي من <span class="lat">wordPressGoals</span>. اختار الخدمات فتحط جوّا الحقيبة، ولما تكتمل <b>اقفل السحّاب</b> — الحقيبة تتقفل وتسافر لموقعك. مفيش ولا باقة منشورة من KNOuX، فالحقايب بتتحزم من الخدمات الهندسية الحقيقية.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">wordPressGoals · wordPressServices</span> · <span class="lat">src/data/wordpress.ts</span></span>
+      <span><b>5</b> أهداف</span>
+      <span><b>7</b> خدمات</span>
+      <span><b>0</b> باقة منشورة من KNOuX</span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="rail" aria-label="حقائب الأهداف">
+      <h2>الحقايب الخمسة</h2>
+      <p>من <span class="lat">wordPressGoals</span> في <span class="lat">wordpress.ts</span> — مفيش باقة منشورة لحد الآن.</p>
+      <div id="cases" class="stash cases-host" data-rail></div>
+    </aside>
+
+    <section class="luggage" aria-label="الحقيبة المختارة">
+      <div class="luggage-head">
+        <span>الحقيبة: <b id="lug-goal">—</b></span>
+        <span><b id="lug-count">0</b> من <b id="lug-need">0</b> خدمة محطوطة</span>
+      </div>
+      <div class="suit" id="suit">
+        <div class="suit-shadow" aria-hidden="true"></div>
+        <div class="handle" aria-hidden="true"><i></i></div>
+        <div class="body-closed" aria-hidden="true"></div>
+        <div class="wall wall-l" aria-hidden="true"></div>
+        <div class="wall wall-r" aria-hidden="true"></div>
+        <div class="body-open">
+          <div class="packed-list" id="packed-list" aria-hidden="true"></div>
+          <div id="pockets" aria-hidden="true"></div>
+        </div>
+        <div class="zipper">
+          <div class="teeth" aria-hidden="true"></div>
+          <div class="pull" id="pull" role="slider" aria-label="سحّاب الحقيبة — اسحب لإقفال الحقيبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="الحقيبة مفتوحة" tabindex="0"></div>
+        </div>
+        <div class="tag-plate">هدف <b id="tag-code">—</b></div>
+      </div>
+    </section>
+
+    <aside class="note" aria-label="لستة التجهيز">
+      <div class="card">
+        <h3>لستة التجهيز</h3>
+        <h4 id="note-goal">—</h4>
+        <p id="note-statement">—</p>
+        <div class="stack" id="svc-list" style="display:flex;flex-direction:column;gap:6px;margin-top:9px"></div>
+      </div>
+      <div class="card">
+        <h3>بين عسك</h3>
+        <p id="note-first">الباقة مش ملف بينزّل — دي مجموعة خدمات هندسية بتتضافر مع بعض لمرة واحدة. مفيش ولا باقة منشورة من KNOuX لحد الآن؛ اللي بتحزمه هنا هو الالتزام الحقيقي بالخدمات.</p>
+      </div>
+      <div class="stash">
+        <button type="button" class="btn btn-primary" id="reset">افضى الحقيبة</button>
+        <a class="btn" id="order-cta" href="#">اطلب الحقيبة دي ←</a>
+      </div>
+    </aside>
+  </main>
+
+  <div class="walker">
+    <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+    <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+  </div>
+
+  <footer class="bar">
+    <div class="bar-info"><span>محطوط</span><b id="bar-count">0</b><span>من</span><b id="bar-need">0</b><span>خدمة</span></div>
+    <p class="bar-readout" id="bar-readout">اختار هدف، وحط الخدمات المطلوبة جوّا الحقيبة.</p>
+    <p class="bar-hint">اسحب السحّاب لما اللستة تكتمل · أو اضغط Enter عليه</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند الطاولة" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">BUNDLES</span> · حقيبة الباقات</p>
+      <h2 id="closed-title">الطاولة فاضية</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة أهداف وخدمات WordPress من المصدر. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {
+  "kind": "bundles",
+  "source": "src/data/wordpress.ts (wordPressGoals, wordPressServices)",
+  "fetchedAt": "2026-12-31T18:27:33.847Z",
+  "sourceRef": "origin/main @ ef35f0f22f9a08d17799d2c0fc86e17f40b3fabf",
+  "firstParty": 0,
+  "goals": [
+    {
+      "id": "wp-goal-corporate",
+      "code": "WPG-01",
+      "label": "Corporate",
+      "statement": "A controlled institutional site with governance, roles and review built into the editorial model.",
+      "verticals": ["corporate", "professional-services"],
+      "serviceIds": ["wp-svc-install", "wp-svc-maintenance", "wp-svc-security"],
+      "companionEntityIds": ["web-corporate", "creative-brand-identity", "growth-technical-seo"]
+    },
+    {
+      "id": "wp-goal-store",
+      "code": "WPG-02",
+      "label": "Store",
+      "statement": "A commerce site with a deliberate catalogue model, checkout behaviour and measurement in place.",
+      "verticals": ["store"],
+      "serviceIds": ["wp-svc-install", "wp-svc-performance", "wp-svc-maintenance"],
+      "companionEntityIds": ["web-ecommerce", "growth-google-ads", "growth-meta-ads", "growth-conversion-tracking"]
+    },
+    {
+      "id": "wp-goal-academy",
+      "code": "WPG-03",
+      "label": "Academy",
+      "statement": "A learning destination with a content hierarchy, enrolment path and a clear student experience.",
+      "verticals": ["academy", "education"],
+      "serviceIds": ["wp-svc-install", "wp-svc-maintenance", "wp-svc-performance"],
+      "companionEntityIds": ["web-portal", "growth-content", "creative-editorial"]
+    },
+    {
+      "id": "wp-goal-local",
+      "code": "WPG-04",
+      "label": "Local Business",
+      "statement": "A site for a business that depends on being found and contacted from nearby.",
+      "verticals": ["restaurant", "delivery", "real-estate", "healthcare"],
+      "serviceIds": ["wp-svc-install", "wp-svc-backup", "wp-svc-maintenance"],
+      "companionEntityIds": ["web-corporate", "growth-local-visibility", "creative-launch-content"]
+    },
+    {
+      "id": "wp-goal-modernise",
+      "code": "WPG-05",
+      "label": "Modernise",
+      "statement": "Replacing or repairing an install that has become slow, fragile or impossible to edit safely.",
+      "verticals": ["corporate", "portfolio", "professional-services"],
+      "serviceIds": ["wp-svc-performance", "wp-svc-security", "wp-svc-migration", "wp-svc-backup"],
+      "companionEntityIds": ["web-performance-audit", "growth-technical-seo"]
+    }
+  ],
+  "services": [
+    { "id": "wp-svc-install", "code": "WPS-01", "name": "Install & Configuration", "summary": "A working WordPress environment configured to the requirements of the project, with a documented baseline." },
+    { "id": "wp-svc-migration", "code": "WPS-02", "name": "Migration", "summary": "Moving an existing WordPress site onto a new host or architecture without losing content, URLs or behaviour." },
+    { "id": "wp-svc-maintenance", "code": "WPS-03", "name": "Maintenance", "summary": "Recurring work that keeps an install patched, current and reversible." },
+    { "id": "wp-svc-performance", "code": "WPS-04", "name": "Performance", "summary": "Measurement-led removal of the specific work that makes a WordPress site slow." },
+    { "id": "wp-svc-security", "code": "WPS-05", "name": "Security", "summary": "Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response." },
+    { "id": "wp-svc-backup", "code": "WPS-06", "name": "Backup & Recovery", "summary": "Backups that have been restored at least once, because an untested backup is only a hypothesis." },
+    { "id": "wp-svc-headless", "code": "WPS-07", "name": "Headless & Decoupled", "summary": "WordPress retained as the editorial system while delivery moves to an edge-rendered frontend." }
+  ],
+  "note": "No KNOuX bundle has been released (wordPressItems is empty); goals and services are the real source mapping. companionEntityIds come from the real goals."
+};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['الحقايب بتحتزم واحدة واحدة، بلا استعجال'],
+    act: ['الحقيبة دي هتاخد شكلها الصح', 'خدمة كمان والسحّاب يستنى', 'لستة التجهيز مكملة — اقفل بسكوت', 'السحّاب بيسمع كلامك', 'حقيبة مرتبة، سفر مبسوط'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+
+  let goals = [];
+  let services = [];
+  let current = 0;
+  let packed = new Set();
+  let isShut = false;
+  let bubbleCount = 0;
+  let drag = null;
+
+  const COMPANION_AR = {
+    'web-corporate': 'ويب — مواقع شركات',
+    'creative-brand-identity': 'إبداع — هوية بصرية',
+    'growth-technical-seo': 'نمو — سيو تقني',
+    'web-ecommerce': 'ويب — متاجر',
+    'growth-google-ads': 'نمو — إعلانات Google',
+    'growth-meta-ads': 'نمو — إعلانات Meta',
+    'growth-conversion-tracking': 'نمو — تتبع التحويلات',
+    'web-portal': 'ويب — بورتال',
+    'growth-content': 'نمو — محتوى',
+    'creative-editorial': 'إبداع — تحرير',
+    'growth-local-visibility': 'نمو — ظهور محلي',
+    'creative-launch-content': 'إبداع — محتوى إطلاق',
+    'web-performance-audit': 'ويب — تدقيق أداء'
+  };
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function showClosed() {
+    $('closed').hidden = false; $('stage').style.visibility = 'hidden'; $('bar').style.visibility = 'hidden';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed-retry').onclick = () => { const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload(); };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  const serviceById = (id) => services.find((s) => s.id === id);
+  const goalServices = (goal) => (goal.serviceIds || []).map(serviceById).filter(Boolean);
+  const fmtInt = new Intl.NumberFormat('en-US');
+
+  function contactHref(goal) {
+    const names = goalServices(goal).map((s) => s.name);
+    const params = new URLSearchParams({ requestType: 'wordpress', items: [goal.label + ' bundle', ...names].join(', ') });
+    return '/contact?' + params.toString();
+  }
+
+  function renderCases() {
+    const host = $('cases'); host.textContent = '';
+    goals.forEach((goal, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'case'; btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'حقيبة ' + goal.label + ' — ' + goal.serviceIds.length + ' خدمات مطلوبة');
+      const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = goal.code;
+      const text = document.createElement('span'); text.className = 'c-text';
+      const name = document.createElement('span'); name.className = 'c-name'; name.textContent = goal.label;
+      const vert = document.createElement('span'); vert.className = 'c-vert'; vert.textContent = goal.verticals.join(' · ');
+      text.append(name, vert); btn.append(tag, text);
+      btn.addEventListener('click', () => selectGoal(i));
+      host.appendChild(btn);
+    });
+  }
+
+  function renderNote(goal) {
+    $('note-goal').textContent = goal.label + ' — ' + goal.code;
+    $('note-statement').textContent = goal.statement;
+    const list = $('svc-list'); list.textContent = '';
+    goalServices(goal).forEach((svc) => {
+      const line = document.createElement('div'); line.className = 'svc-line';
+      const wrap = document.createElement('div'); wrap.style.minWidth = '0';
+      const name = document.createElement('div'); name.className = 's-name'; name.textContent = svc.name;
+      const sum = document.createElement('p'); sum.textContent = svc.summary;
+      wrap.append(name, sum);
+      const code = document.createElement('span'); code.className = 's-code'; code.textContent = svc.code;
+      const btn = document.createElement('button'); btn.type = 'button';
+      btn.setAttribute('aria-label', (packed.has(svc.id) ? 'شيل ' : 'حط ') + svc.name + ' في الحقيبة');
+      btn.classList.toggle('on', packed.has(svc.id));
+      btn.textContent = packed.has(svc.id) ? 'في الحقيبة ✓' : 'حط في الحقيبة';
+      btn.addEventListener('click', () => { toggleService(svc.id); });
+      line.append(wrap, btn);
+      list.appendChild(line);
+    });
+  }
+
+  function renderPockets(goal) {
+    const host = $('pockets'); host.textContent = '';
+    const need = goalServices(goal);
+    const suit = $('suit').getBoundingClientRect();
+    const n = Math.max(need.length, 1);
+    const w = Math.min(46, (suit.width - 60) / n - 10);
+    need.forEach((svc, i) => {
+      const p = document.createElement('div');
+      p.className = 'pocket' + (packed.has(svc.id) ? ' filled' : '');
+      p.style.width = w + 'px'; p.style.height = '44px';
+      p.style.left = (12 + i * (w + 12)) + 'px'; p.style.bottom = '14px';
+      const label = document.createElement('span'); label.className = 'pocket-label'; label.textContent = svc.code;
+      p.appendChild(label);
+      host.appendChild(p);
+    });
+  }
+
+  function updateProgress() {
+    const goal = goals[current];
+    const need = goalServices(goal);
+    const count = need.filter((s) => packed.has(s.id)).length;
+    const done = count === need.length && need.length > 0;
+    $('lug-goal').textContent = goal.label;
+    $('lug-count').textContent = String(count);
+    $('lug-need').textContent = String(need.length);
+    $('bar-count').textContent = String(count);
+    $('bar-need').textContent = String(need.length);
+    $('tag-code').textContent = goal.code;
+    $('order-cta').href = contactHref(goal);
+    const pct = need.length ? Math.round(count / need.length * 100) : 0;
+    $('pull').setAttribute('aria-valuenow', String(pct));
+    $('pull').setAttribute('aria-valuetext', done ? 'الحقيبة كاملة — جاهزة للإقفال' : 'محطوط ' + count + ' من ' + need.length + ' خدمة');
+    if (done && !isShut) setReadout('اللستة اكتملت — اسحب السحّاب واقفل الحقيبة.');
+    else if (!isShut) setReadout('محطوط ' + count + ' من ' + need.length + ' — كمّل اللستة الأول.');
+  }
+
+  function setReadout(text) { $('bar-readout').textContent = text; }
+
+  function toggleService(id) {
+    if (isShut) unshut();
+    if (packed.has(id)) { packed.delete(id); setReadout('شيلت ' + (serviceById(id) || {}).name + ' من الحقيبة.'); }
+    else { packed.add(id); setReadout('حطيت ' + (serviceById(id) || {}).name + ' في الحقيبة.'); say('act'); }
+    renderNote(goals[current]); renderPockets(goals[current]); updateProgress();
+  }
+
+  function selectGoal(i) {
+    if (!goals[i]) return;
+    current = i; packed = new Set(); unshut(true);
+    const goal = goals[current];
+    renderNote(goal); renderPockets(goal); updateProgress();
+    const cases = $('cases').children;
+    for (let k = 0; k < cases.length; k++) cases[k].setAttribute('aria-pressed', k === current ? 'true' : 'false');
+    if (bubbleCount < 4) say('act');
+  }
+
+  function shut() {
+    const goal = goals[current];
+    const need = goalServices(goal);
+    if (need.some((s) => !packed.has(s.id))) { setReadout('الحقيبة ناقصة — أكمل اللستة الأول.'); return; }
+    isShut = true;
+    $('suit').classList.add('packed');
+    $('pull').setAttribute('aria-valuetext', 'الحقيبة اتقفلت وسافرت');
+    setReadout('الحقيبة اتقفلت — باقة ' + goal.label + ' جاهزة تتسلم. CTA تحت يوصل للنموذج.');
+    say('act');
+  }
+  function unshut(silent) {
+    if (!isShut) return;
+    isShut = false;
+    $('suit').classList.remove('packed');
+    if (!silent) setReadout('فتحت الحقيبة تاني.');
+    updateProgress();
+  }
+
+  /* zipper drag + keyboard */
+  function bindPull() {
+    const pull = $('pull');
+    // 3D tilt follows the pointer over the suitcase (desktop, fine pointer only)
+    const suitEl = $('suit');
+    const luggage = suitEl.parentElement;
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      luggage.addEventListener('pointermove', (e) => {
+        if (drag) return;
+        const r = luggage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        suitEl.classList.add('hover3d');
+        suitEl.style.transform = 'rotateX(' + (8 - ny * 14).toFixed(2) + 'deg) rotateY(' + (-10 + nx * 18).toFixed(2) + 'deg) translateZ(14px)';
+      });
+      luggage.addEventListener('pointerleave', () => {
+        suitEl.classList.remove('hover3d');
+        suitEl.style.transform = '';
+      });
+    }
+    pull.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      try { pull.setPointerCapture(e.pointerId); } catch (error) {}
+      drag = { id: e.pointerId };
+      e.preventDefault();
+    });
+    pull.addEventListener('pointermove', (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const suit = $('suit').getBoundingClientRect();
+      const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+      const along = rtl ? (suit.right - e.clientX) / suit.width : (e.clientX - suit.left) / suit.width;
+      const t = Math.max(0, Math.min(1, along));
+      pull.style.insetInlineStart = (6 + t * 82) + '%';
+      if (t > 0.86) { drag = null; pull.style.insetInlineStart = ''; shut(); }
+    });
+    const end = (e) => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (!isShut) { pull.style.insetInlineStart = ''; updateProgress(); }
+    };
+    pull.addEventListener('pointerup', end);
+    pull.addEventListener('pointercancel', end);
+    pull.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shut(); }
+    });
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.goals) || !Array.isArray(DATA.services) || !DATA.goals.length) { showClosed(); return; }
+    goals = DATA.goals;
+    services = DATA.services;
+    $('src-at').textContent = fmtStamp.format(new Date(DATA.fetchedAt)) + ' UTC';
+    renderCases();
+    bindPull();
+    $('reset').addEventListener('click', () => { packed = new Set(); unshut(true); renderNote(goals[current]); renderPockets(goals[current]); updateProgress(); setReadout('افضيت الحقيبة — ابدأ تجهيز جديد.'); });
+    $('order-cta').addEventListener('click', (e) => {
+      const goal = goals[current];
+      const need = goalServices(goal);
+      if (need.some((s) => !packed.has(s.id))) { e.preventDefault(); setReadout('اكمل لستة التجهيز الأول — وبعدين اطلب.'); return; }
+    });
+    selectGoal(0);
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed();
+  else if (forcedState === 'empty') { goals = []; services = []; showClosed(); }
+  else render();
+})();
+</script>
+</body>
+</html>
