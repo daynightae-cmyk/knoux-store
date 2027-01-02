@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="contact-dispatch">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب البرقيات — تواصل · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.03em}
+.en{direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(56% 50% at 18% 14%, rgba(138,92,243,.20), transparent 66%),
+  radial-gradient(46% 42% at 84% 86%, rgba(229,166,59,.12), transparent 70%),
+  radial-gradient(40% 34% at 60% 2%, rgba(206,179,250,.10), transparent 70%),
+  linear-gradient(180deg,#07051a 0%,#0c0920 50%,#07051a 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;background-image:radial-gradient(rgba(206,179,250,.12) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,14,.94),rgba(5,4,14,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#f8f4ff;text-shadow:0 2px 24px rgba(138,92,243,.32)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:660px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:500px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(9,7,20,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+.stage{position:absolute;inset:112px 0 64px 0;z-index:5;display:grid;grid-template-columns:242px minmax(0,1fr) 300px;gap:22px;padding:4px 32px 0}
+.rail{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.rail h2{margin:0;font-size:16px;font-weight:800;color:#f6f2ff}
+.rail p{margin:0 0 2px;font-size:12.5px;color:var(--text-3);line-height:1.5}
+.types{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.tchip{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:6px 10px;text-align:start;cursor:pointer;border-radius:11px;border:1px solid rgba(206,179,250,.18);background:linear-gradient(180deg,rgba(26,20,54,.92),rgba(11,9,26,.94));box-shadow:0 8px 18px rgba(0,0,0,.38);transition:border-color .2s,transform .2s}
+.tchip:hover{border-color:rgba(229,166,59,.6);transform:translateY(-1px)}
+.tchip[aria-checked="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(52,38,84,.96),rgba(22,15,40,.96));box-shadow:0 0 0 1px rgba(229,166,59,.32) inset}
+.tc-idx{flex:0 0 auto;font-size:12px;color:var(--gold)}
+.tc-name{flex:1 1 auto;font-size:13px;font-weight:700;color:#f4efff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:start}
+.tc-n{flex:0 0 auto;font-size:12px;color:var(--text-3)}
+.tchip[aria-checked="true"] .tc-n{color:#f0d9a8}
+
+/* desk + sheet */
+.desk{min-width:0;min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;perspective:1400px}
+.desk-back{position:absolute;inset:-4px -10px -10px -10px;z-index:0;pointer-events:none;border-radius:26px;background:linear-gradient(160deg,rgba(64,44,110,.6),rgba(16,11,40,.72) 60%,rgba(229,166,59,.14));border:1px solid rgba(255,226,160,.34);box-shadow:0 34px 80px rgba(0,0,0,.5), 0 0 46px rgba(229,166,59,.14);transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.desk-back::before{content:"";position:absolute;inset:7px;border-radius:20px;border:1px dashed rgba(206,179,250,.22)}
+.desk-back::after{content:"";position:absolute;inset-inline-start:26px;bottom:-5px;width:96px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(229,166,59,.75),transparent)}
+.sheet-tilt{position:relative;z-index:1;flex:1 1 auto;min-width:0;min-height:0;display:flex}
+.sheet{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent;
+  background:linear-gradient(180deg,rgba(17,12,40,.9),rgba(7,5,18,.96));border:1px solid rgba(229,166,59,.28);
+  box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,0,0,.4)}
+.sheet-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sh-kicker{margin:0;font-size:12.5px;color:#e2d8f8}
+.sh-kicker b{color:#ffe2a6;font-weight:700}
+.sh-state{font-size:12px;border-radius:999px;padding:3px 10px;border:1px solid rgba(206,179,250,.34);color:#e2d8f8;background:rgba(8,6,20,.55);white-space:nowrap}
+.sh-state[data-s="sealed"]{border-color:rgba(229,166,59,.7);color:#ffe2a6;background:rgba(46,33,18,.6)}
+.blurb{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.5;text-align:start}
+.fset{display:flex;flex-direction:column;gap:5px}
+.fset legend{padding:0;font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:2px}
+.cnt{font-weight:600;color:var(--text-3);margin-inline-start:6px}
+.fhint{margin:0;font-size:12px;color:var(--text-3);line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:34px;max-width:100%;padding:5px 11px 5px 10px;border-radius:10px;border:1px solid rgba(206,179,250,.22);background:rgba(14,10,32,.85);color:#e7dff8;font-size:12.5px;cursor:pointer;transition:border-color .18s,background .18s}
+.opt:hover{border-color:rgba(138,92,243,.65)}
+.opt.ch{border-radius:999px}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opt .tick{flex:0 0 auto;width:14px;height:14px;border-radius:4px;border:1px solid rgba(206,179,250,.5);display:grid;place-items:center;background:rgba(6,5,16,.6)}
+.opt.ch .tick{border-radius:50%}
+.opt .tick::after{content:"";width:7px;height:7px;border-radius:2px;background:transparent;transition:background .15s}
+.opt.ch .tick::after{border-radius:50%}
+.opt:has(input:checked){border-color:rgba(255,226,160,.9);background:linear-gradient(180deg,rgba(62,44,96,.96),rgba(24,16,46,.96));color:#fff3d8}
+.opt:has(input:checked) .tick{border-color:rgba(255,226,160,.9)}
+.opt:has(input:checked) .tick::after{background:linear-gradient(180deg,#f6be60,#d8942a)}
+.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+.opt-t{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+.field{min-width:0;display:flex;flex-direction:column;gap:4px}
+.field.wide{grid-column:1 / -1}
+.field.msg{flex:1 1 auto;min-height:104px}
+.field.msg textarea{flex:1 1 auto;min-height:70px;height:auto}
+.field label{font-size:12.5px;color:#ecd9b4;font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.req{color:var(--gold);font-weight:700}
+.opt-tag{font-size:12px;font-weight:500;color:var(--text-3)}
+.field input,.field select,.field textarea{width:100%;min-width:0;min-height:38px;padding:7px 10px;border-radius:10px;border:1px solid rgba(206,179,250,.26);background:rgba(8,6,20,.82);color:#f7f3ff;font:inherit;font-size:13px;outline:none;transition:border-color .18s,box-shadow .18s}
+.field textarea{min-height:70px;resize:none;line-height:1.55}
+.field select{padding-inline-end:8px}
+.field select option{background:#120c2b;color:#f5f1ff}
+.field input::placeholder,.field textarea::placeholder{color:#8f84ae}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{border-color:rgba(255,226,160,.9);box-shadow:0 0 0 2px rgba(229,166,59,.22);outline:none}
+.field input:user-invalid,.field textarea:user-invalid{border-color:rgba(224,112,112,.9)}
+.sheet-foot{margin-top:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:0 0 auto;padding-top:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 17px;border-radius:999px;border:1px solid rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(229,166,59,.28), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(206,179,250,.4);background:rgba(12,9,28,.7);color:#efe6ff;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .2s,transform .2s}
+.btn-ghost:hover{border-color:rgba(255,226,160,.7);transform:translateY(-1px)}
+.seal-ico{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff0c9,#c7852a 70%);border:1px solid rgba(90,52,8,.55);box-shadow:inset 0 0 0 2px rgba(90,52,8,.25)}
+.foot-hint{margin:0;flex:1 1 220px;min-width:0;font-size:12px;color:var(--text-3);line-height:1.55}
+.foot-hint b{color:#f0d9a8;font-weight:600}
+.mailto{font-size:12.5px;color:#cfd6ff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+/* note column */
+.note{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:150px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,rgba(20,15,44,.92),rgba(9,7,22,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 6px;font-size:12.5px;color:var(--gold);font-weight:700}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.mail-big{display:block;font-size:13px;font-weight:700;color:#e6ebff;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;margin-bottom:7px}
+.mail-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mini{min-height:32px;padding:4px 11px;border-radius:999px;border:1px solid rgba(206,179,250,.38);background:rgba(12,9,28,.7);color:#efe6ff;font-size:12px;font-weight:700;cursor:pointer}
+.mini:hover{border-color:rgba(255,226,160,.7)}
+.mini-status{font-size:12px;color:#f0d9a8;line-height:1.4;overflow-wrap:anywhere}
+.divs{display:flex;flex-wrap:wrap;gap:5px}
+.div-chip{display:inline-flex;align-items:baseline;gap:5px;padding:3px 8px;border-radius:8px;border:1px solid rgba(206,179,250,.2);background:rgba(10,8,24,.6);font-size:12px;color:#e4dbf6}
+.div-chip b{font-size:12px;color:var(--gold);font-weight:700}
+.steps{margin:0;padding-inline-start:16px;display:flex;flex-direction:column;gap:5px}
+.steps li{font-size:12.5px;color:var(--text-2);line-height:1.55}
+.steps li::marker{color:var(--gold);font-weight:700}
+.note-foot{margin:0 2px;font-size:12px;color:var(--text-3);line-height:1.55}
+
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,4,14,.7),rgba(5,4,14,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+.walker{position:absolute;z-index:30;left:32px;bottom:8px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:104px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.24))}
+.bubble{margin:0 0 2px;max-width:172px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+.btn-inline{display:inline-flex}
+
+/* sealed overlay */
+.mtabs{display:none}
+.sealed{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;outline:none;background:radial-gradient(70% 60% at 50% 30%, rgba(138,92,243,.16), transparent 70%),rgba(4,3,11,.93);backdrop-filter:blur(4px)}
+.seal-card{width:min(100%,780px);max-height:calc(100vh - 40px);overflow-y:auto;display:flex;gap:20px;align-items:flex-start;padding:22px 24px;border-radius:20px;border:1px solid rgba(229,166,59,.4);background:linear-gradient(160deg,rgba(34,24,62,.98),rgba(10,8,24,.99));box-shadow:0 34px 80px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08);scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.seal-mark{flex:0 0 auto;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 34% 28%, #ffd98f 0%, #e5a63b 46%, #a86a18 100%);box-shadow:0 14px 30px rgba(229,166,59,.38), inset 0 2px 4px rgba(255,255,255,.45), inset 0 -6px 12px rgba(80,40,4,.55);border:3px solid rgba(90,52,8,.55);transform:rotate(-10deg)}
+.seal-mark::before{content:"";position:absolute;inset:8px;border-radius:50%;border:2px dashed rgba(68,38,4,.55)}
+.seal-mark span{font-size:34px;font-weight:900;color:#40240a;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,232,180,.6)}
+.seal-mark.stamp{animation:sealStamp .6s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes sealStamp{0%{transform:scale(1.9) rotate(-24deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+.seal-main{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:8px}
+.sealed-kicker{margin:0;font-size:12.5px;color:var(--violet-soft)}
+.sealed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.seal-main h2{margin:0;font-size:clamp(23px,2.4vw,30px);line-height:1.2;color:#fbf6ff}
+.sealed-lead{margin:0;font-size:13.5px;line-height:1.65;color:var(--text-2)}
+.sealed-lead b{color:#f0d9a8;font-weight:600}
+.seal-summary{margin:2px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.srow{display:flex;gap:7px;min-width:0;padding:4px 0;border-bottom:1px solid rgba(206,179,250,.12);align-items:baseline}
+.srow.wide{grid-column:1 / -1}
+.srow dt{flex:0 0 auto;font-size:12px;color:var(--text-3)}
+.srow dd{margin:0;min-width:0;font-size:12.5px;color:#f4edff;overflow-wrap:anywhere;line-height:1.45}
+.s-msg{max-height:72px;overflow-y:auto;white-space:pre-wrap;scrollbar-width:thin;padding-inline-end:4px}
+.seal-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
+.seal-status{margin:0;min-height:18px;font-size:12.5px;color:#f0d9a8;line-height:1.5}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:212px minmax(0,1fr) 252px;gap:14px;padding-inline:20px}
+  .walker{left:18px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .rail{order:1;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 2px;gap:8px}
+  .rail h2,.rail p{display:none}
+  .types{flex-direction:row;gap:8px;margin-top:0}
+  .tchip{flex:0 0 auto;width:auto;min-height:38px;padding:6px 10px}
+  .tc-n{display:none}
+  .mtabs{order:2;display:flex;gap:6px;flex:0 0 auto}
+  .mtab{flex:1 1 0;min-height:36px;border-radius:10px;border:1px solid rgba(206,179,250,.22);background:rgba(12,9,28,.82);color:var(--text-2);font-size:12.5px;font-weight:700;cursor:pointer}
+  .mtab[aria-selected="true"]{border-color:rgba(255,226,160,.85);color:#ffe2a6;background:linear-gradient(180deg,rgba(46,33,82,.92),rgba(18,12,38,.95))}
+  .desk{order:3;flex:1 1 auto;min-height:0;perspective:none}
+  .desk-back{display:none}
+  .sheet{padding:10px 11px;border-radius:16px}
+  .frow{grid-template-columns:1fr}
+  .sheet-foot{flex-direction:column;align-items:stretch;gap:8px}
+  .note{order:4;flex:1 1 auto;min-height:0;padding-top:0;padding-bottom:8px}
+  .stage:not(.show-office) .note{display:none}
+  .stage.show-office .desk{display:none}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;bottom:auto;left:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+  .sealed{padding:12px;align-items:flex-start}
+  .seal-card{flex-direction:column;align-items:center;text-align:center;padding:16px 14px;gap:12px;max-height:calc(100vh - 24px)}
+  .seal-summary{grid-template-columns:1fr;text-align:start;width:100%}
+  .seal-mark{width:72px;height:72px}
+  .seal-mark span{font-size:27px}
+  .seal-actions{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}.seal-mark.stamp{animation:none}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">CONTACT</span> · مكتب البرقيات</p>
+      <h1>مكتب البرقيات</h1>
+      <p class="lede">برقية واحدة لكل طلب: اختار النوع، حدّد البنود، اكتب الموقف، وبعدها <b>اختم البرقية</b> — الختمة بتجهّز <span class="lat">mailto:</span> وانت اللي بتدوس إرسال. البروتوتايب مش بيبعت أي حاجة لوحده.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">RequestForm.tsx</span> · <span class="lat">src/app/contact/page.tsx</span></span>
+      <span><b id="sp-types">—</b> أنواع طلبات</span>
+      <span><b id="sp-divs">—</b> أقسام</span>
+      <span>البريد <bdi><b id="sp-email" class="lat">—</b></bdi></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="rail" aria-label="نوع الطلب">
+      <h2>نوع الطلب</h2>
+      <p>سبعة أنواع — دوس على نوع تفتح بنوده وشرائحه.</p>
+      <div id="type-list" class="types" role="radiogroup" aria-label="نوع الطلب" data-rail></div>
+    </aside>
+
+    <div class="mtabs" role="tablist" aria-label="لوحة المكتب">
+      <button type="button" class="mtab" id="mtab-form" role="tab" aria-selected="true" aria-controls="desk" tabindex="0">البرقية</button>
+      <button type="button" class="mtab" id="mtab-office" role="tab" aria-selected="false" aria-controls="note" tabindex="-1">المكتب</button>
+    </div>
+
+    <section class="desk" id="desk" aria-label="البرقية">
+      <div class="desk-back" id="deskBack" aria-hidden="true"></div>
+      <div class="sheet-tilt" id="sheetTilt">
+        <form class="sheet" id="form" novalidate>
+          <div class="sheet-head">
+            <p class="sh-kicker">نص البرقية · <b id="sheet-type" class="lat">—</b></p>
+            <span class="sh-state" id="sheet-state">مسوّدة</span>
+          </div>
+          <p class="blurb en" id="type-blurb"></p>
+
+          <fieldset class="fset" id="fs-items">
+            <legend>البنود المناسبة للطلب <span class="cnt" id="items-count">0 من 0</span></legend>
+            <div class="opts" id="opt-list"></div>
+          </fieldset>
+          <p class="fhint" id="no-items" hidden>النوع ده مالوش بنود جاهزة — اكتب التفاصيل في خانة الموقف تحت.</p>
+          <p class="fhint" id="soft-hint" hidden>برامج KNOuX بتنزل كمصدر — الوصول والتنفيذ المخصص بيتناقشوا هنا، ومفيش دفع على الموقع ده.</p>
+
+          <fieldset class="fset" id="fs-channels" hidden>
+            <legend>القنوات المفضّلة <span class="cnt">اختياري</span></legend>
+            <div class="opts" id="ch-list"></div>
+          </fieldset>
+
+          <div class="frow">
+            <div class="field" id="f-budget" hidden>
+              <label for="budgetBand">شريحة الميزانية <span class="opt-tag">اختياري · مش تسعير</span></label>
+              <select id="budgetBand" name="budgetBand"></select>
+            </div>
+            <div class="field" id="f-timeline">
+              <label for="timeline">الميعاد</label>
+              <select id="timeline" name="timeline"></select>
+            </div>
+          </div>
+
+          <div class="frow">
+            <div class="field">
+              <label for="name">الاسم <span class="req" aria-hidden="true">*</span></label>
+              <input id="name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="اسمك">
+            </div>
+            <div class="field">
+              <label for="email">الإيميل <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" required maxlength="254" dir="ltr" lang="en" autocomplete="email" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div class="field wide">
+            <label for="organisation">الجهة أو الشركة <span class="opt-tag">اختياري</span></label>
+            <input id="organisation" name="organisation" maxlength="160" autocomplete="organization" placeholder="لو موجودة">
+          </div>
+
+          <div class="field wide msg">
+            <label for="message">الموقف <span class="req" aria-hidden="true">*</span><span class="cnt" id="msg-count">0 / 4000</span></label>
+            <textarea id="message" name="message" required minlength="10" maxlength="4000" rows="3" placeholder="اللي موجود دلوقتي، إيه اللي مش ماشي، والنتيجة الحلوة من نظرك."></textarea>
+          </div>
+
+          <div class="sheet-foot">
+            <button type="submit" class="btn" id="submit-btn"><span class="seal-ico" aria-hidden="true"></span>اختم البرقية</button>
+            <p class="foot-hint">الختمة بتجهّز <span class="lat">mailto:</span> — <b>مفيش إرسال من هنا</b>. أو اكتب لـ <a class="mailto" id="mail-link" href="mailto:knouxio@zohomail.com">—</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="note" id="note" aria-label="المكتب">
+      <div class="card">
+        <h3>البريد المباشر</h3>
+        <a class="mail-big lat" id="mail-direct" href="mailto:knouxio@zohomail.com">—</a>
+        <div class="mail-row">
+          <button type="button" class="mini" id="copy-mail">انسخ العنوان</button>
+          <span class="mini-status" id="mail-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>ثمانية أقسام</h3>
+        <div class="divs" id="divs"></div>
+      </div>
+      <div class="card">
+        <h3>اللي يحصل بعد الختمة</h3>
+        <ol class="steps">
+          <li>بتراجع البرقية وتدوس «اختم البرقية».</li>
+          <li>الختمة بتجهّز نص الطلب وتفتح بريدك بـ <span class="lat">mailto:</span> — مفيش حاجة اتبعتت لوحدها.</li>
+          <li>بتدوس إرسال من برنامج البريد، والرد بيرجع على إيميلك من <span class="lat">knouxio@zohomail.com</span>.</li>
+        </ol>
+      </div>
+      <p class="note-foot">الحقول والقوائم من src/components/RequestForm.tsx — نفس الأنواع والبنود والمواعيد والشرائح، من غير أي إضافة.</p>
+    </aside>
+
+    <div class="walker">
+      <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+      <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="bar" id="bar">
+    <div class="bar-info"><span>النوع</span><b id="bar-type" class="lat">—</b><span>·</span><b id="bar-items">0</b><span>بند</span></div>
+    <p class="bar-readout" id="bar-readout">برقية فاضية — اختار النوع واملأ الاسم والموقف.</p>
+    <p class="bar-hint">الأسهم تتنقل بين الأنواع · * حقول مطلوبة</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" id="closed-img" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند مكتب البرقيات" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">CONTACT</span> · مكتب البرقيات</p>
+      <h2 id="closed-title">مكتب البرقيات مقفول</h2>
+      <p class="closed-msg" id="closed-msg"></p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+
+  <section class="sealed" id="sealed" hidden role="dialog" aria-modal="true" aria-labelledby="sealed-title" tabindex="-1">
+    <div class="seal-card">
+      <div class="seal-mark" id="seal-mark" aria-hidden="true"><span>K</span></div>
+      <div class="seal-main">
+        <p class="sealed-kicker"><span class="lat">CONTACT</span> · مكتب البرقيات</p>
+        <h2 id="sealed-title">البرقية اتختمت</h2>
+        <p class="sealed-lead">لسه <b>مفيش حاجة اتبعتت</b>. الختمة جهّزت بريد جاهز لـ <bdi><b class="lat">knouxio@zohomail.com</b></bdi> — افتحه من الزر وانت اللي بتدوس إرسال.</p>
+        <dl class="seal-summary" id="seal-summary"></dl>
+        <div class="seal-actions">
+          <a class="btn" id="mailto-link" href="mailto:knouxio@zohomail.com">افتح البريد بالطلب</a>
+          <button type="button" class="btn-ghost" id="copy-btn">انسخ نص الطلب</button>
+          <button type="button" class="btn-ghost" id="edit-btn">عدّل الطلب</button>
+        </div>
+        <p class="seal-status" id="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"contact","source":"src/app/contact/page.tsx + src/components/RequestForm.tsx + src/lib/entities.ts","fetchedAt":"2026-12-31T21:30:34.334Z","email":"knouxio@zohomail.com","divisions":[{"id":"software","label":"Software","index":"01"},{"id":"wordpress","label":"WordPress","index":"02"},{"id":"web","label":"Web","index":"03"},{"id":"growth","label":"Growth","index":"04"},{"id":"creative","label":"Creative","index":"05"},{"id":"solutions","label":"Solutions","index":"06"},{"id":"labs","label":"Labs","index":"07"},{"id":"institution","label":"Institution","index":"08"}],"requestTypes":[{"id":"software","label":"Software","blurb":"A KNOuX desktop system, its access, or custom implementation of one."},{"id":"wordpress","label":"WordPress","blurb":"Install, migration, maintenance, performance, security or backup."},{"id":"web","label":"Web","blurb":"A site, store, application, portal, dashboard or interactive build."},{"id":"growth","label":"Growth","blurb":"Campaign structure, measurement, content or discoverability."},{"id":"creative","label":"Creative","blurb":"Identity, interface, art direction, motion or campaign assets."},{"id":"solution","label":"Solution","blurb":"Several divisions combined for one outcome."},{"id":"custom","label":"Something else","blurb":"Anything that does not fit the categories above."}],"options":{"software":["KNOUX ONE","KNOuX Forge","KNOuX Repair","KNOuX SmartOrganizer","KNOuX REC","KNOuX Player X","KNOuX Clipboard AI"],"wordpress":["Install & configuration","Migration","Maintenance","Performance","Security","Backup & recovery","Headless delivery"],"web":["Institutional Website","E-Commerce","Web Application","Customer Portal","Admin & Reporting","Interactive & Spatial"],"growth":["Google Advertising","Meta Advertising","Social Media","Content Systems","SEO & Discoverability"],"creative":["Brand Identity","UI / UX Architecture","Web Art Direction","Campaign Creative","Social Content","Motion & Interaction","Product Visuals","Presentation Systems"],"solution":["Start a Business","Launch a New Product","Build an Online Store","Digitise Operations","Create a Customer Portal","Promote a Local Business","Build an Academy Platform","Modernise an Existing Website"],"custom":[]},"timelines":[{"id":"unknown","label":"Not decided yet"},{"id":"urgent","label":"Urgent — something is broken"},{"id":"quarter","label":"This quarter"},{"id":"year","label":"This year"},{"id":"exploring","label":"Exploring, no date in mind"}],"budgetBands":[{"id":"unstated","label":"Not decided"},{"id":"under-5k","label":"Under 5,000"},{"id":"5k-15k","label":"5,000 – 15,000"},{"id":"15k-50k","label":"15,000 – 50,000"},{"id":"over-50k","label":"Over 50,000"}],"channels":["Google Search","YouTube","Instagram","Facebook","TikTok","Organic search","Not decided"]};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['برقية واحدة لكل طلب — اختار النوع وابدأ'],
+    act: ['البنود هنا من القائمة الحقيقية للنوع ده', 'راجع الموقف قبل ما تختم', 'الختمة بتجهّز mailto: مش بتبعت', 'كل حقل عليه * مطلوب', 'تقدر تعدّل بعد الختمة قبل ما تبعت'],
+    serious: ['مكتب البرقيات مش راضي يفتح دلوقتي، جرّب بعد شوية']
+  };
+  const BUDGET_TYPES = ['growth', 'web', 'wordpress', 'solution'];
+  const CHANNEL_TYPES = ['growth', 'solution', 'creative'];
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  const urlParams = new URLSearchParams(location.search);
+
+  let requestTypes = [];
+  let channelsAll = [];
+  let bubbleCount = 0;
+  let sealedOpen = false;
+  let lastFocus = null;
+  let lastCompose = null;
+  let lastMailto = '';
+  const state = { typeId: '', options: [], items: [], channels: [] };
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function setReadout(t) { $('bar-readout').textContent = t; }
+
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = $('closed-img');
+    img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png';
+    img.alt = empty ? 'KNOUx واقف مستني عند المكتب' : 'KNOUx واقف عند مكتب البرقيات';
+    $('closed-title').textContent = empty ? 'مفيش نموذج جاهز' : 'مكتب البرقيات مقفول';
+    $('closed-msg').textContent = empty
+      ? 'السجل رجع من غير أنواع طلبات — مفيش برقية نجهّزها دلوقتي.'
+      : 'تعذّر قراءة أنواع الطلبات من المصدر. مفيش نموذج جاهز نعرضه.';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed').hidden = false;
+    $('stage').style.visibility = 'hidden';
+    $('bar').style.visibility = 'hidden';
+    $('closed-retry').onclick = () => {
+      const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload();
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  function buildTypes() {
+    const host = $('type-list'); host.textContent = '';
+    requestTypes.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tchip'; b.dataset.id = t.id;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.tabIndex = -1;
+      b.title = t.blurb || '';
+      const n = (DATA.options && Array.isArray(DATA.options[t.id])) ? DATA.options[t.id].length : 0;
+      b.append(el('span', 'tc-idx lat', String(i + 1).padStart(2, '0')), el('span', 'tc-name lat', t.label), el('span', 'tc-n lat', String(n)));
+      b.setAttribute('aria-label', t.label + ' — ' + n + ' بنود');
+      b.addEventListener('click', () => { if (state.typeId !== t.id) setType(t.id); else say('act'); });
+      b.addEventListener('keydown', (e) => {
+        if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const idx = requestTypes.findIndex((x) => x.id === state.typeId);
+        let next = idx;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') next = (idx + 1) % requestTypes.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowRight') next = (idx - 1 + requestTypes.length) % requestTypes.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = requestTypes.length - 1;
+        const target = requestTypes[next];
+        setType(target.id);
+        const btn = host.querySelector('[data-id="' + target.id + '"]');
+        if (btn) btn.focus();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function makeOpt(value, checked, onChange) {
+    const label = document.createElement('label'); label.className = 'opt';
+    const input = document.createElement('input'); input.type = 'checkbox'; input.value = value; input.checked = checked;
+    input.addEventListener('change', () => onChange(input.checked));
+    const tick = document.createElement('span'); tick.className = 'tick'; tick.setAttribute('aria-hidden', 'true');
+    const text = document.createElement('span'); text.className = 'opt-t lat'; text.textContent = value;
+    label.append(input, tick, text);
+    return label;
+  }
+
+  function updateCounts() {
+    $('items-count').textContent = state.items.length + ' من ' + state.options.length;
+    $('bar-items').textContent = String(state.items.length);
+  }
+
+  function renderOptions() {
+    const host = $('opt-list'); host.textContent = '';
+    state.options.forEach((opt) => {
+      const node = makeOpt(opt, state.items.includes(opt), (on) => {
+        if (on) { if (!state.items.includes(opt)) state.items.push(opt); }
+        else { state.items = state.items.filter((v) => v !== opt); }
+        updateCounts();
+        setReadout(state.items.length ? ('بنود مختارة: ' + state.items.join(' · ')) : 'مفيش بنود مختارة — لسه تقدر تختم وتكتب الموقف.');
+        say('act');
+      });
+      host.appendChild(node);
+    });
+  }
+
+  function renderChannels() {
+    const host = $('ch-list'); host.textContent = '';
+    channelsAll.forEach((ch) => {
+      const node = makeOpt(ch, state.channels.includes(ch), (on) => {
+        if (on) { if (!state.channels.includes(ch)) state.channels.push(ch); }
+        else { state.channels = state.channels.filter((v) => v !== ch); }
+        setReadout(state.channels.length ? ('قنوات مفضّلة: ' + state.channels.join(' · ')) : 'مفيش قنوات مفضّلة — اختيارية.');
+        say('act');
+      });
+      node.classList.add('ch');
+      host.appendChild(node);
+    });
+  }
+
+  function setType(id, opts = {}) {
+    if (!requestTypes.length) return;
+    const t = requestTypes.find((x) => x.id === id) || requestTypes[0];
+    state.typeId = t.id;
+    state.options = (DATA.options && Array.isArray(DATA.options[t.id])) ? DATA.options[t.id].filter((v) => typeof v === 'string') : [];
+    state.items = opts.presetItems ? opts.presetItems.filter((v) => state.options.includes(v)) : [];
+    state.channels = [];
+    [...$('type-list').children].forEach((b) => {
+      const on = b.dataset.id === t.id;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $('sheet-type').textContent = t.label;
+    $('bar-type').textContent = t.label;
+    $('type-blurb').textContent = t.blurb || '';
+    const showChannels = CHANNEL_TYPES.includes(t.id);
+    const showBudget = BUDGET_TYPES.includes(t.id);
+    const noItems = state.options.length === 0;
+    $('fs-items').hidden = noItems;
+    $('no-items').hidden = !noItems;
+    $('soft-hint').hidden = t.id !== 'software';
+    $('fs-channels').hidden = !showChannels;
+    $('f-budget').hidden = !showBudget;
+    $('f-timeline').classList.toggle('wide', !showBudget);
+    renderOptions();
+    renderChannels();
+    updateCounts();
+    if (!opts.silent) {
+      setReadout('النوع: ' + t.label + ' — ' + state.options.length + ' بنود متاحة' + (showBudget ? ' · الميزانية اختيارية' : ''));
+      say('act');
+    }
+  }
+  function fillSelect(sel, items, def) {
+    sel.textContent = '';
+    items.forEach((it) => { const o = document.createElement('option'); o.value = it.id; o.textContent = it.label; sel.appendChild(o); });
+    if (def && items.some((it) => it.id === def)) sel.value = def;
+  }
+
+  function collect() {
+    const type = requestTypes.find((x) => x.id === state.typeId) || requestTypes[0];
+    const showBudget = BUDGET_TYPES.includes(type.id);
+    const showChannels = CHANNEL_TYPES.includes(type.id);
+    const budgetId = $('budgetBand').value;
+    const timelineId = $('timeline').value;
+    const budget = (DATA.budgetBands || []).find((b) => b && b.id === budgetId);
+    const tl = (DATA.timelines || []).find((x) => x && x.id === timelineId);
+    return {
+      type,
+      items: state.items.slice(),
+      channels: showChannels ? state.channels.slice() : [],
+      showBudget, showChannels,
+      budgetLabel: budget ? budget.label : '—',
+      timelineLabel: tl ? tl.label : '—',
+      name: $('name').value.trim(),
+      email: $('email').value.trim(),
+      org: $('organisation').value.trim(),
+      message: $('message').value.trim()
+    };
+  }
+
+  function buildCompose(f) {
+    const subject = 'KNOuX request — ' + f.type.label + ' — ' + f.name;
+    const lines = [
+      'KNOuX — request',
+      'Name: ' + f.name,
+      'Email: ' + f.email,
+      'Organisation: ' + (f.org || '—'),
+      'Type: ' + f.type.label,
+      'Items: ' + (f.items.length ? f.items.join(', ') : '—'),
+      'Channels: ' + (f.showChannels ? (f.channels.length ? f.channels.join(', ') : '—') : '—'),
+      'Budget: ' + (f.showBudget ? f.budgetLabel : '—'),
+      'Timeline: ' + f.timelineLabel,
+      '',
+      'Situation:',
+      f.message
+    ];
+    return { subject, text: lines.join('\r\n') };
+  }
+
+  function renderSummary(f) {
+    const host = $('seal-summary'); host.textContent = '';
+    const row = (label, value, opts = {}) => {
+      const r = el('div', 'srow' + (opts.wide ? ' wide' : ''));
+      r.append(el('dt', '', label));
+      const dd = el('dd', opts.lat ? 'lat' : '', value == null || value === '' ? '—' : String(value));
+      if (opts.msg) { dd.classList.add('s-msg'); dd.textContent = value; }
+      r.appendChild(dd);
+      host.appendChild(r);
+    };
+    row('النوع', f.type.label, { lat: true });
+    row('البنود', f.items.length ? f.items.join(' · ') : '—', { lat: true });
+    if (f.showChannels) row('القنوات', f.channels.length ? f.channels.join(' · ') : '—', { lat: true });
+    if (f.showBudget) row('الميزانية', f.budgetLabel, { lat: true });
+    row('الميعاد', f.timelineLabel, { lat: true });
+    row('الاسم', f.name);
+    row('الإيميل', f.email, { lat: true });
+    row('الجهة', f.org || '—');
+    row('الموقف', f.message, { wide: true, msg: true });
+  }
+
+  function openSealed() {
+    const f = collect();
+    const compose = buildCompose(f);
+    lastCompose = compose.text;
+    lastMailto = 'mailto:' + DATA.email + '?subject=' + encodeURIComponent(compose.subject) + '&body=' + encodeURIComponent(compose.text);
+    $('mailto-link').href = lastMailto;
+    renderSummary(f);
+    $('copy-status').textContent = '';
+    $('seal-mark').classList.remove('stamp');
+    lastFocus = document.activeElement;
+    $('sealed').hidden = false;
+    sealedOpen = true;
+    void $('seal-mark').offsetWidth;
+    if (!REDUCE) $('seal-mark').classList.add('stamp');
+    $('sheet-state').textContent = 'متختمة';
+    $('sheet-state').dataset.s = 'sealed';
+    setReadout('البرقية اتختمت — البريد جاهز بـ mailto: ومفيش حاجة اتبعتت.');
+    say('act');
+    $('sealed').focus({ preventScroll: true });
+  }
+
+  function closeSealed() {
+    if (!sealedOpen) return;
+    sealedOpen = false;
+    $('sealed').hidden = true;
+    $('sheet-state').textContent = 'مسوّدة';
+    delete $('sheet-state').dataset.s;
+    setReadout('رجعت للبرقية — عدّل اللي تحبه قبل الختمة.');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  }
+
+  async function copyText(text, statusEl, okMsg, failMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = okMsg;
+        return true;
+      }
+      throw new Error('clipboard unavailable');
+    } catch (error) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) { statusEl.textContent = okMsg; return true; }
+      } catch (inner) { /* fall through */ }
+      statusEl.textContent = failMsg;
+      return false;
+    }
+  }
+
+  function setMobileTab(which) {
+    const formSel = which === 'form';
+    $('stage').classList.toggle('show-office', !formSel);
+    $('mtab-form').setAttribute('aria-selected', formSel ? 'true' : 'false');
+    $('mtab-office').setAttribute('aria-selected', formSel ? 'false' : 'true');
+    $('mtab-form').tabIndex = formSel ? 0 : -1;
+    $('mtab-office').tabIndex = formSel ? -1 : 0;
+  }
+
+  function bind() {
+    const form = $('form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) {
+        setReadout('في حقول ناقصة أو فيها خطأ — راجع الحقول المعلّمة.');
+        say('act');
+        return;
+      }
+      openSealed();
+    });
+    form.addEventListener('invalid', (e) => {
+      const t = e.target;
+      let label = 'حقل مطلوب';
+      if (t && t.labels && t.labels[0]) label = t.labels[0].textContent.replace(/\s+/g, ' ').trim();
+      setReadout('راجع حقل: ' + label);
+    }, true);
+
+    const msg = $('message');
+    msg.addEventListener('input', () => { $('msg-count').textContent = msg.value.length + ' / 4000'; });
+
+    $('copy-btn').addEventListener('click', async () => {
+      if (!lastCompose) return;
+      const ok = await copyText(lastCompose, $('copy-status'), 'اتنسخ نص الطلب — الصقه في أي بريد.', 'مش قادر أنسخ تلقائيًا — انسخ من الملخص فوق أو ابعت من زر البريد.');
+      setReadout(ok ? 'نص البرقية اتنسخ للحافظة.' : 'النسخ التلقائي مش متاح — استخدم زر البريد.');
+    });
+    $('edit-btn').addEventListener('click', closeSealed);
+    $('sealed').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closeSealed(); return; }
+      if (e.key !== 'Tab') return;
+      const items = [...$('sealed').querySelectorAll('a[href],button:not([disabled])')].filter((n) => n.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === $('sealed'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    $('copy-mail').addEventListener('click', async () => {
+      await copyText(DATA.email, $('mail-status'), 'العنوان اتنسخ.', 'مش قادر أنسخ تلقائيًا — حدّد العنوان وانسخه يدوي.');
+    });
+
+    $('mtab-form').addEventListener('click', () => setMobileTab('form'));
+    $('mtab-office').addEventListener('click', () => setMobileTab('office'));
+    [$('mtab-form'), $('mtab-office')].forEach((tab) => {
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const next = (e.key === 'ArrowLeft' || e.key === 'End' || tab === $('mtab-office') && e.key === 'ArrowRight') ? 'office' : 'form';
+        setMobileTab(next);
+        (next === 'office' ? $('mtab-office') : $('mtab-form')).focus();
+      });
+    });
+
+    if (window.matchMedia('(pointer: fine)').matches && !REDUCE) {
+      const host = $('desk'), tilt = $('deskBack');
+      host.addEventListener('pointermove', (e) => {
+        if (sealedOpen) return;
+        const r = host.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        tilt.style.transform = 'translateZ(-14px) rotateX(' + (-ny * 9).toFixed(2) + 'deg) rotateY(' + (nx * 11).toFixed(2) + 'deg)';
+      });
+      host.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+    }
+  }
+
+  function init() {
+    requestTypes = DATA.requestTypes.filter((t) => t && t.id && t.label);
+    channelsAll = Array.isArray(DATA.channels) ? DATA.channels.filter((c) => typeof c === 'string') : [];
+    const divs = Array.isArray(DATA.divisions) ? DATA.divisions.filter((d) => d && d.label) : [];
+    const bands = Array.isArray(DATA.budgetBands) ? DATA.budgetBands.filter((b) => b && b.id) : [];
+    const tls = Array.isArray(DATA.timelines) ? DATA.timelines.filter((t) => t && t.id) : [];
+
+    $('src-at').textContent = DATA.fetchedAt ? fmtStamp.format(new Date(DATA.fetchedAt)) : '—';
+    $('sp-types').textContent = String(requestTypes.length);
+    $('sp-divs').textContent = String(divs.length);
+    $('sp-email').textContent = DATA.email || '—';
+    const mailHref = 'mailto:' + (DATA.email || '');
+    $('mail-direct').textContent = DATA.email || '—';
+    $('mail-direct').href = mailHref;
+    $('mail-link').textContent = DATA.email || '—';
+    $('mail-link').href = mailHref;
+
+    fillSelect($('budgetBand'), bands, 'unstated');
+    fillSelect($('timeline'), tls, 'unknown');
+
+    const dh = $('divs'); dh.textContent = '';
+    divs.forEach((d) => {
+      const s = el('span', 'div-chip');
+      s.append(el('b', 'lat', d.index || ''), el('span', 'lat', d.label || ''));
+      dh.appendChild(s);
+    });
+
+    buildTypes();
+    bind();
+
+    const presetType = urlParams.get('requestType');
+    const presetItem = urlParams.get('items');
+    const initialType = (presetType && requestTypes.some((t) => t.id === presetType))
+      ? presetType
+      : (requestTypes.some((t) => t.id === 'web') ? 'web' : requestTypes[0].id);
+    setType(initialType, { silent: true, presetItems: presetItem ? [presetItem] : [] });
+    setMobileTab('form');
+    setReadout('برقية فاضية — اختار النوع واملأ الاسم والموقف.');
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') showClosed('empty');
+  else if (!DATA || !DATA.email || !Array.isArray(DATA.requestTypes) || !DATA.requestTypes.length) showClosed('error');
+  else init();
+})();
+</script>
+
+</body>
+</html>

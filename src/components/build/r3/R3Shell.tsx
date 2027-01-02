@@ -41,6 +41,21 @@ const VIEW_LABELS: Record<R3View, readonly [string, string]> = {
   registry: ['REGISTRY', 'السجل'],
 };
 
+/**
+ * Content reading direction, per real route.
+ *
+ * The shell chrome (header, sidebar, footer) is Arabic RTL. The content region
+ * follows the language the page is actually written in: the Project Hub
+ * (/build), /build/hub and the agent surfaces are Arabic RTL; every other
+ * Build destination is authored in English and is laid out LTR so English
+ * sentences, punctuation and LTR fields are not reordered by bidi.
+ */
+function contentDirection(pathname: string): 'ltr' | 'rtl' {
+  if (pathname === '/build' || pathname === '/build/hub') return 'rtl';
+  if (pathname === '/build/agents' || pathname.startsWith('/build/agents/')) return 'rtl';
+  return 'ltr';
+}
+
 /** Header facts are real reads. No value is invented for an unread field. */
 function Pill({ label, value, tone }: { label: string; value: string; tone?: 'ok' | 'dim' }) {
   return <span className="r3-pill" data-tone={tone ?? 'default'}><span className="r3-pill__k">{label}</span><span className="r3-pill__v" title={value}>{value}</span></span>;
@@ -51,7 +66,9 @@ function Pill({ label, value, tone }: { label: string; value: string; tone?: 'ok
  * Every child carries min-height:0 and min-width:0, so no descendant can force
  * the frame to grow; content has to be *distributed*, never hidden.
  *
- * It is mounted only on `/build`; the other Build routes keep their legacy shell.
+ * `src/app/build/layout.tsx` mounts it for every Build route: `/build` keeps
+ * the fixed one-viewport hub stage (`data-scroll="stage"`) while the other
+ * destinations scroll inside the content region (`data-scroll="page"`).
  */
 export function R3Shell({ children, projects = [], registryCount }: { children: ReactNode; projects?: readonly { id: string; slug: string; name: string }[]; registryCount?: number }) {
   const pathname = usePathname();
@@ -131,7 +148,6 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
   const surfaceLabel = current ? copy(current.label, current.ar) : copy('Workspace', 'مساحة العمل');
   const devServer = state.runtime.status === 'running';
   const notifications = state.activity.length;
-
   /** Reserved grid slots replace the old fixed floating buttons. */
   const openDocuments = () => window.dispatchEvent(new CustomEvent('knoux:document-hub', { detail: { open: true } }));
   const openGuide = () => window.dispatchEvent(new CustomEvent('knoux:sentinel-guide', { detail: { open: true } }));
@@ -139,6 +155,9 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
      like the legacy shell (DevWorkspaceShell:169-173). cueAtmosphere coalesces
      wakes inside ACTIVATION_DURATION_MS, so repeated gestures never stack. */
   const openLauncher = () => { cueAtmosphere('wake'); setNavOpen(false); setLauncherOpen(true); };
+
+  const menuLabel = copy('MENU', 'القائمة');
+  const menuAriaLabel = `${menuLabel} — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`;
 
   return <div className="r3-shell" data-r3-view={view}>
     {/* OWNER DIRECTIVE (R4): the cosmic backdrop stays visible on /build.
@@ -195,7 +214,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
         <span className="r3-avatar" aria-label={copy('Account', 'الحساب')}>K</span>
         {/* OWNER DIRECTIVE (R9): persistent small system indicator. */}
         <LivingSigil context="indicator" className="r3-indicator" />
-        <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={`MENU — ${copy('Open workspace navigation', 'فتح تنقل مساحة العمل')}`} onClick={() => setNavOpen((v) => !v)}>{copy('MENU', 'القائمة')}</button>
+        <button ref={menuRef} type="button" className="r3-menu" aria-expanded={navOpen} aria-controls="r3-sidebar" aria-label={menuAriaLabel} onClick={() => setNavOpen((v) => !v)}>{menuLabel}</button>
         <details className="r3-details" open={detailsOpen} onToggle={(e) => setDetailsOpen((e.currentTarget as HTMLDetailsElement).open)}>
           <summary>{copy('Details', 'تفاصيل')}</summary>
           <div className="r3-details__pop" role="group" aria-label={copy('Workspace details', 'تفاصيل مساحة العمل')}>
@@ -255,7 +274,7 @@ export function R3Shell({ children, projects = [], registryCount }: { children: 
             The hub keeps the fixed one-viewport stage (VISUAL_R3 C1); every
             other route scrolls inside the content region instead of being
             silently clipped by the fixed frame. */}
-        <div className="r3-warp" data-warp="enter" data-scroll={hub ? 'stage' : 'page'} key={`${pathname}:${view}`}>
+        <div className="r3-warp" dir={contentDirection(pathname)} data-warp="enter" data-scroll={hub ? 'stage' : 'page'} key={`${pathname}:${view}`}>
           <span className="r3-warp__beam" aria-hidden="true" />
           {displayed}
         </div>

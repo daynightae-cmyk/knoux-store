@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T18:20:42.797Z",
+  "generatedAt": "2026-12-31T20:18:43.297Z",
   "pages": {
     "themes": {
       "frames": [
@@ -228,6 +228,1020 @@
         "escapedSample": [],
         "images": "2/2",
         "brokenImages": []
+      },
+      "mobileErrors": []
+    }
+  },
+  "wave2": {
+    "patterns": {
+      "frames": [
+        "04_patterns_origami/story/01-arrival.png",
+        "04_patterns_origami/story/02-unfold.png",
+        "04_patterns_origami/story/03-second-pattern.png",
+        "04_patterns_origami/story/04-folded-again.png"
+      ],
+      "mobile": [
+        "04_patterns_origami/mobile/390x844-01-notebook.png",
+        "04_patterns_origami/mobile/390x844-02-unfolded.png",
+        "04_patterns_origami/mobile/390x844-03-selected.png"
+      ],
+      "states": {
+        "error": "04_patterns_origami/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "04_patterns_origami/states/empty-1440x900.png",
+        "emptyErrors": [],
+        "reducedMotion": "04_patterns_origami/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "Four season produce calendar with kitchen ideas",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "طيّات الأنماط — الأنماط · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "unfolded": {
+        "title": "Workshop card with date, price, and schedule",
+        "blocks": "24",
+        "tag": "مفروشة — خطوط الكتل من النمط"
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "طيّات الأنماط — الأنماط · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "components": {
+      "frames": [
+        "05_components_sandbox/story/01-arrival.png",
+        "05_components_sandbox/story/02-dropped.png",
+        "05_components_sandbox/story/03-dragged.png",
+        "05_components_sandbox/story/04-shake.png"
+      ],
+      "mobile": [
+        "05_components_sandbox/mobile/390x844-01-box.png",
+        "05_components_sandbox/mobile/390x844-02-dropped.png",
+        "05_components_sandbox/mobile/390x844-03-stack.png"
+      ],
+      "states": {
+        "error": "05_components_sandbox/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "05_components_sandbox/states/reduced-motion-1440x900.png",
+        "reducedMotionCount": "4",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "صندوق الرمل — المكوّنات · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "boxState": {
+        "count": "5",
+        "readout": "الصندوق اهتزّ — الكتل بتتبعثر وترجع تتراص."
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "صندوق الرمل — المكوّنات · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "starter": {
+      "frames": [
+        "06_starter_sites_popup/story/01-arrival.png",
+        "06_starter_sites_popup/story/02-store-turn.png",
+        "06_starter_sites_popup/story/03-no-goal.png",
+        "06_starter_sites_popup/story/04-back-turn.png"
+      ],
+      "mobile": [
+        "06_starter_sites_popup/mobile/390x844-01-book.png",
+        "06_starter_sites_popup/mobile/390x844-02-academy.png",
+        "06_starter_sites_popup/mobile/390x844-03-next.png"
+      ],
+      "states": {
+        "error": "06_starter_sites_popup/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "06_starter_sites_popup/states/reduced-motion-1440x900.png",
+        "reducedMotionLabel": "Store",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "كتاب المجسمات — المواقع الأولية · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "storeState": {
+        "label": "Store",
+        "goals": 1
+      },
+      "noGoalState": {
+        "label": "Delivery",
+        "none": false
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "كتاب المجسمات — المواقع الأولية · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "bundles": {
+      "frames": [
+        "07_bundles_suitcase/story/01-arrival.png",
+        "07_bundles_suitcase/story/02-packing.png",
+        "07_bundles_suitcase/story/03-shut.png",
+        "07_bundles_suitcase/story/04-incomplete.png"
+      ],
+      "mobile": [
+        "07_bundles_suitcase/mobile/390x844-01-table.png",
+        "07_bundles_suitcase/mobile/390x844-02-store-case.png",
+        "07_bundles_suitcase/mobile/390x844-03-modernise.png"
+      ],
+      "states": {
+        "error": "07_bundles_suitcase/states/error-1440x900.png",
+        "errorErrors": [
+          "pageerror: TypeError: Cannot read properties of null (reading 'style')"
+        ],
+        "reducedMotion": "07_bundles_suitcase/states/reduced-motion-1440x900.png",
+        "reducedMotionCount": "1",
+        "reducedMotionErrors": []
+      },
+      "desktopAudit": {
+        "title": "حقيبة الباقات — الباقات · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "shutState": {
+        "packed": true,
+        "readout": "الحقيبة اتقفلت — باقة Corporate جاهزة تتسلم. CTA تحت يوصل للنموذج."
+      },
+      "blockedState": {
+        "packed": false,
+        "readout": "الحقيبة ناقصة — أكمل اللستة الأول."
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "حقيبة الباقات — الباقات · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    }
+  },
+  "wave3": {
+    "web": {
+      "frames": [
+        "08_web_blueprint/story/01-arrival.png",
+        "08_web_blueprint/story/02-system-selected.png",
+        "08_web_blueprint/story/03-layer-open.png",
+        "08_web_blueprint/story/04-category-filter.png"
+      ],
+      "mobile": [
+        "08_web_blueprint/mobile/390x844-01-blueprint.png",
+        "08_web_blueprint/mobile/390x844-02-system.png",
+        "08_web_blueprint/mobile/390x844-03-layer.png"
+      ],
+      "states": {
+        "web": {
+          "selected": {
+            "name": "Web Application",
+            "now": "3",
+            "readout": "Web Application — 4 طبقات · 4 مخرجات."
+          },
+          "layer": {
+            "expanded": 1,
+            "detail": "Who may read and write what, enforced on the server and not only in the interface."
+          },
+          "category": {
+            "name": "Institutional Website",
+            "count": 1,
+            "pressed": 0
+          }
+        },
+        "reducedMotion": "08_web_blueprint/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "E-Commerce",
+        "reducedMotionErrors": [],
+        "error": "08_web_blueprint/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "08_web_blueprint/states/empty-1440x900.png",
+        "emptyErrors": []
+      },
+      "desktopAudit": {
+        "title": "مكتبة المخططات — الويب · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "مكتبة المخططات — الويب · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "growth": {
+      "frames": [
+        "09_growth_greenhouse/story/01-arrival.png",
+        "09_growth_greenhouse/story/02-target-marked.png",
+        "09_growth_greenhouse/story/03-watered.png",
+        "09_growth_greenhouse/story/04-module-band.png"
+      ],
+      "mobile": [
+        "09_growth_greenhouse/mobile/390x844-01-greenhouse.png",
+        "09_growth_greenhouse/mobile/390x844-02-watered.png",
+        "09_growth_greenhouse/mobile/390x844-03-target.png"
+      ],
+      "states": {
+        "growth": {
+          "target": {
+            "marked": "2",
+            "cols": 2
+          },
+          "watered": {
+            "name": "Social Media",
+            "readout": "سقيت Social Media — 5 موديول طلعوا على الساق.",
+            "leaves": 5
+          },
+          "note": {
+            "modsOpen": 1,
+            "bandDesc": "Allows a second channel and a creative production line alongside measurement."
+          }
+        },
+        "reducedMotion": "09_growth_greenhouse/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "Meta Advertising",
+        "reducedMotionErrors": [],
+        "error": "09_growth_greenhouse/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "09_growth_greenhouse/states/empty-1440x900.png",
+        "emptyErrors": []
+      },
+      "desktopAudit": {
+        "title": "البيت الزجاجي — النمو · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "البيت الزجاجي — النمو · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "labs": {
+      "frames": [
+        "10_labs_chamber/story/01-arrival.png",
+        "10_labs_chamber/story/02-both-jars.png",
+        "10_labs_chamber/story/03-second-stays.png",
+        "10_labs_chamber/story/04-quill-raised.png"
+      ],
+      "mobile": [
+        "10_labs_chamber/mobile/390x844-01-bench.png",
+        "10_labs_chamber/mobile/390x844-02-both.png",
+        "10_labs_chamber/mobile/390x844-03-one-stays.png"
+      ],
+      "states": {
+        "labs": {
+          "initial": {
+            "open": "1",
+            "name": "KNOuX Quill"
+          },
+          "both": {
+            "open": "2",
+            "name": "KNOuX Crypt",
+            "readout": "رفعت الجرسة — KNOuX Crypt (LAB-02): بحث."
+          },
+          "stays": {
+            "open": "1",
+            "name": "KNOuX Quill",
+            "readout": "نزّلت الجرسة على KNOuX Quill — فضلت تحت الجرسة."
+          },
+          "back": {
+            "open": "2",
+            "name": "KNOuX Quill"
+          }
+        },
+        "reducedMotion": "10_labs_chamber/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "KNOuX Crypt",
+        "reducedMotionErrors": [],
+        "error": "10_labs_chamber/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "10_labs_chamber/states/empty-1440x900.png",
+        "emptyErrors": []
+      },
+      "desktopAudit": {
+        "title": "حجرة المختبر — المختبر · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "حجرة المختبر — المختبر · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "about": {
+      "frames": [
+        "11_about_rotunda/story/01-arrival.png",
+        "11_about_rotunda/story/02-wing-selected.png",
+        "11_about_rotunda/story/03-next-wing.png",
+        "11_about_rotunda/story/04-honest-numbers.png"
+      ],
+      "mobile": [
+        "11_about_rotunda/mobile/390x844-01-rotunda.png",
+        "11_about_rotunda/mobile/390x844-02-wing.png",
+        "11_about_rotunda/mobile/390x844-03-numbers.png"
+      ],
+      "states": {
+        "about": {
+          "wing": {
+            "now": "3",
+            "name": "Web",
+            "active": "wing-2"
+          },
+          "next": {
+            "now": "4",
+            "name": "Growth"
+          },
+          "numbers": {
+            "rows": 12,
+            "visible": true,
+            "readout": "الأعداد الصادقة: 12 رقم قابل للعد من المصدر — مفيش أرقام مختلقة."
+          }
+        },
+        "reducedMotion": "11_about_rotunda/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "WordPress",
+        "reducedMotionErrors": [],
+        "error": "11_about_rotunda/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "11_about_rotunda/states/empty-1440x900.png",
+        "emptyErrors": []
+      },
+      "desktopAudit": {
+        "title": "قاعة الأجنحة — المؤسسة · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "قاعة الأجنحة — المؤسسة · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "work": {
+      "frames": [
+        "12_work_archive/story/01-arrival.png",
+        "12_work_archive/story/02-file-selected.png",
+        "12_work_archive/story/03-file-open.png",
+        "12_work_archive/story/04-second-file.png"
+      ],
+      "mobile": [
+        "12_work_archive/mobile/390x844-01-cover.png",
+        "12_work_archive/mobile/390x844-02-open.png",
+        "12_work_archive/mobile/390x844-03-other-cover.png"
+      ],
+      "states": {
+        "work": {
+          "selected": {
+            "cv": "KNOuX Forge",
+            "now": "2",
+            "coverVisible": true
+          },
+          "opened": {
+            "sheets": 5,
+            "scroll": "525/525",
+            "name": "KNOuX Forge",
+            "openBtnHidden": false,
+            "expanded": "true"
+          },
+          "second": {
+            "now": "5",
+            "status": "active",
+            "sheets": 4
+          }
+        },
+        "reducedMotion": "12_work_archive/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "KNOuX Repair",
+        "reducedMotionErrors": [],
+        "error": "12_work_archive/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "12_work_archive/states/empty-1440x900.png",
+        "emptyErrors": []
+      },
+      "desktopAudit": {
+        "title": "أرشيف الملفات — الأعمال · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "أرشيف الملفات — الأعمال · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileErrors": []
+    },
+    "contact": {
+      "frames": [
+        "13_contact_dispatch/story/01-arrival.png",
+        "13_contact_dispatch/story/02-growth-picked.png",
+        "13_contact_dispatch/story/03-sheet-filled.png",
+        "13_contact_dispatch/story/04-sealed.png"
+      ],
+      "mobile": [
+        "13_contact_dispatch/mobile/390x844-01-sheet.png",
+        "13_contact_dispatch/mobile/390x844-02-office.png",
+        "13_contact_dispatch/mobile/390x844-03-sealed.png"
+      ],
+      "states": {
+        "contact": {
+          "arrival": {
+            "type": "Web",
+            "opts": 6,
+            "budget": true,
+            "channels": false
+          },
+          "picked": {
+            "count": "2 من 5",
+            "bar": "2",
+            "readout": "قنوات مفضّلة: Google Search"
+          },
+          "reset": {
+            "checked": 0,
+            "channelsVisible": false,
+            "bar": "0"
+          },
+          "sealed": {
+            "visible": true,
+            "state": "متختمة",
+            "readout": "البرقية اتختمت — البريد جاهز بـ mailto: ومفيش حاجة اتبعتت.",
+            "startsMailto": true,
+            "hasSubject": true,
+            "hasMessage": true,
+            "hasBudget": true,
+            "rows": 8,
+            "honest": true
+          }
+        },
+        "reducedMotionTilt": "",
+        "reducedMotion": "13_contact_dispatch/states/reduced-motion-1440x900.png",
+        "reducedMotionTitle": "متختمة",
+        "reducedMotionErrors": [],
+        "error": "13_contact_dispatch/states/error-1440x900.png",
+        "errorErrors": [],
+        "empty": "13_contact_dispatch/states/empty-1440x900.png",
+        "emptyErrors": []
+      },
+      "desktopAudit": {
+        "title": "مكتب البرقيات — تواصل · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "مكتب البرقيات — تواصل · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": []
+      },
+      "mobileSealed": true,
+      "mobileErrors": []
+    }
+  },
+  "wave4": {
+    "solutions": {
+      "frames": [
+        "14_solutions_mission/story/01-arrival.png",
+        "14_solutions_mission/story/02-group-filter.png",
+        "14_solutions_mission/story/03-branch-open.png",
+        "14_solutions_mission/story/04-dossier-sol08.png"
+      ],
+      "mobile": [
+        "14_solutions_mission/mobile/390x844-01-core.png",
+        "14_solutions_mission/mobile/390x844-02-branches.png",
+        "14_solutions_mission/mobile/390x844-03-dossier.png"
+      ],
+      "states": {
+        "desktop": {
+          "arrival": {
+            "title": "Start a Business",
+            "code": "SOL-01",
+            "coreCards": 3,
+            "chips": 5,
+            "missingChips": 0,
+            "tags": 8,
+            "filters": 5,
+            "openBranch": 1,
+            "trayTitle": "Paid acquisition",
+            "plate": [
+              "8",
+              "4",
+              "85",
+              "106",
+              "21",
+              "31 Dec 2026, 22:48 UTC"
+            ],
+            "cta": "/contact?requestType=solution&items=Start%20a%20Business",
+            "build": "/build"
+          },
+          "filtered": {
+            "title": "Build an Online Store",
+            "tags": [
+              "SOL-03",
+              "SOL-05",
+              "SOL-07"
+            ],
+            "pressed": [
+              "build"
+            ],
+            "barCount": "3",
+            "barNow": "1",
+            "readout": "Build an Online Store — 3 محاور · 3 فروع · 11 من 13 مرجع مسجّل."
+          },
+          "branch": {
+            "title": "Build an Academy Platform",
+            "code": "SOL-07",
+            "expanded": [
+              "1"
+            ],
+            "trayTitle": "Interface design",
+            "trayChips": 2,
+            "trayMissing": 0,
+            "readout": "الفرع «Interface design» — 2 مرجع مسجّل."
+          },
+          "sol08": {
+            "title": "Modernise an Existing Website",
+            "code": "SOL-08",
+            "coreCards": 2,
+            "trayTitle": "Editorial system",
+            "trayMissing": "+3 غير مسجّل",
+            "unresolvedNote": "و مرجع واحد مرتبط مش مسجّل في السجل.",
+            "cta": "/contact?requestType=solution&items=Modernise%20an%20Existing%20Website",
+            "dossierOverflow": 0
+          },
+          "tilt": "perspective(1100px) rotateX(5.22deg) rotateY(4.25deg) scale(1.008)",
+          "tagStable": true
+        },
+        "reducedMotion": "14_solutions_mission/states/reduced-motion-1440x900.png",
+        "reducedMotionInfo": {
+          "title": "Digitise Operations",
+          "trayTitle": "Data protection",
+          "hitClass": false
+        },
+        "reducedMotionTilt": "",
+        "reducedMotionErrors": [],
+        "error": "14_solutions_mission/states/error-1440x900.png",
+        "errorErrors": [],
+        "errorInfo": {
+          "title": "الطاولة مقفولة",
+          "msg": "تعذّر قراءة الحلول من المصدر — مفيش بيانات نعرضها دلوقتي.",
+          "mascot": "../_assets/mascot/m-error.png",
+          "focus": "closed-retry",
+          "closedVisible": true
+        },
+        "empty": "14_solutions_mission/states/empty-1440x900.png",
+        "emptyErrors": [],
+        "emptyInfo": {
+          "title": "الطاولة فاضية",
+          "msg": "السجل رجع من غير حلول — مفيش مهام على الطاولة.",
+          "mascot": "../_assets/mascot/m-idle.png",
+          "focus": "closed-retry",
+          "closedVisible": true
+        }
+      },
+      "desktopAudit": {
+        "title": "طاولة المهام — الحلول · KNOuX",
+        "viewport": [
+          1440,
+          900
+        ],
+        "scroll": [
+          1440,
+          900
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": [],
+        "panels": {
+          "dossier": {
+            "client": 714,
+            "scroll": 714,
+            "overflow": 0
+          },
+          "boardInner": {
+            "client": 676,
+            "scroll": 676,
+            "overflow": 0
+          },
+          "core": {
+            "client": 421,
+            "scroll": 421,
+            "overflow": 0
+          },
+          "tray": {
+            "client": 236,
+            "scroll": 236,
+            "overflow": 0
+          }
+        }
+      },
+      "desktopErrors": [],
+      "mobileAudit": {
+        "title": "طاولة المهام — الحلول · KNOuX",
+        "viewport": [
+          390,
+          844
+        ],
+        "scroll": [
+          390,
+          844
+        ],
+        "zeroScroll": true,
+        "smallTextCount": 0,
+        "smallTextSample": [],
+        "escapedCount": 0,
+        "escapedSample": [],
+        "images": "2/2",
+        "brokenImages": [],
+        "panels": {
+          "dossier": {
+            "client": 0,
+            "scroll": 0,
+            "overflow": 0
+          },
+          "boardInner": {
+            "client": 606,
+            "scroll": 606,
+            "overflow": 0
+          },
+          "core": {
+            "client": 374,
+            "scroll": 374,
+            "overflow": 0
+          },
+          "tray": {
+            "client": 0,
+            "scroll": 0,
+            "overflow": 0
+          }
+        }
+      },
+      "mobileStates": {
+        "opt": {
+          "title": "طاولة المهام — الحلول · KNOuX",
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll": [
+            390,
+            844
+          ],
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "smallTextSample": [],
+          "escapedCount": 0,
+          "escapedSample": [],
+          "images": "2/2",
+          "brokenImages": [],
+          "panels": {
+            "dossier": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "boardInner": {
+              "client": 606,
+              "scroll": 606,
+              "overflow": 0
+            },
+            "core": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "tray": {
+              "client": 200,
+              "scroll": 200,
+              "overflow": 0
+            }
+          }
+        },
+        "dossier": {
+          "title": "طاولة المهام — الحلول · KNOuX",
+          "viewport": [
+            390,
+            844
+          ],
+          "scroll": [
+            390,
+            844
+          ],
+          "zeroScroll": true,
+          "smallTextCount": 0,
+          "smallTextSample": [],
+          "escapedCount": 0,
+          "escapedSample": [],
+          "images": "2/2",
+          "brokenImages": [],
+          "panels": {
+            "dossier": {
+              "client": 633,
+              "scroll": 633,
+              "overflow": 0
+            },
+            "boardInner": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "core": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            },
+            "tray": {
+              "client": 0,
+              "scroll": 0,
+              "overflow": 0
+            }
+          }
+        },
+        "mtab": "dossier"
       },
       "mobileErrors": []
     }

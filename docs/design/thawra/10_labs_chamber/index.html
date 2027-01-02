@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="labs-chamber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجرة المختبر — المختبر · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--teal:#59d6c4;--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(56% 52% at 20% 14%, rgba(89,214,196,.10), transparent 64%),
+  radial-gradient(54% 54% at 86% 88%, rgba(138,92,243,.17), transparent 70%),
+  linear-gradient(180deg,#060812 0%,#0c1020 48%,#060812 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.38;background-image:radial-gradient(rgba(206,179,250,.12) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,12,.94),rgba(4,6,12,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#f3fbfa;text-shadow:0 2px 24px rgba(89,214,196,.26)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:650px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:480px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(8,10,20,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+.stage{position:absolute;inset:112px 0 64px 0;z-index:5;display:grid;grid-template-columns:262px minmax(0,1fr) 284px;gap:22px;padding:4px 32px 0}
+
+/* ledger rail */
+.ledger{min-width:0;display:flex;flex-direction:column;gap:8px;padding-top:8px;padding-bottom:150px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.ledger h2{margin:0;font-size:16px;font-weight:800;color:#f3fbfa}
+.ledger p{margin:0 0 2px;font-size:12.5px;color:var(--text-3);line-height:1.5}
+.rec{display:flex;flex-direction:column;gap:2px;padding:7px 10px;border-radius:10px;border:1px solid rgba(206,179,250,.15);background:linear-gradient(180deg,rgba(18,20,36,.9),rgba(9,10,20,.94))}
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rec-name{font-size:12.5px;font-weight:700;color:#ece7f8;direction:ltr;unicode-bidi:isolate}
+.rec-cls{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;direction:ltr;unicode-bidi:isolate}
+.cls-LAB{background:rgba(89,214,196,.14);border:1px solid rgba(89,214,196,.4);color:#a9efe4}
+.cls-PLACEHOLDER{background:rgba(229,166,59,.12);border:1px solid rgba(229,166,59,.4);color:#f3d28f}
+.cls-DUPLICATE{background:rgba(138,92,243,.16);border:1px solid rgba(138,92,243,.45);color:#d4c2fb}
+.rec-basis{font-size:12px;color:var(--text-3);direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.4}
+
+/* chamber */
+.chamber{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:20px;border:1px solid rgba(89,214,196,.26);
+  background:linear-gradient(180deg,rgba(12,20,24,.9),rgba(7,9,16,.95));box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,0,0,.45);overflow:hidden}
+.chamber-head{position:absolute;inset-inline:14px;top:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.chamber-head span{font-size:12.5px;color:#d6e8e4;background:rgba(6,10,10,.72);border:1px solid rgba(89,214,196,.3);border-radius:8px;padding:5px 11px}
+.chamber-head b{color:#ffe2a6}
+.bench{position:relative;width:min(94%,600px);height:min(84%,440px);display:flex;align-items:stretch;justify-content:center;gap:clamp(14px,4vw,44px);padding:10px 10px 0;transform-style:preserve-3d;transition:transform .14s linear}
+.bench::after{content:"";position:absolute;inset-inline:0;bottom:22px;height:14px;background:linear-gradient(180deg,#3a2c16,#1d150a);border-top:1px solid rgba(229,166,59,.4);border-radius:4px;box-shadow:0 12px 24px rgba(0,0,0,.5)}
+.jar{position:relative;flex:1 1 0;max-width:236px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:44px;background:none;border:0;cursor:pointer}
+.jar .dome{position:absolute;inset-inline:6%;top:8%;bottom:40px;border-radius:120px 120px 10px 10px;transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(190,240,255,.16),rgba(190,240,255,.05) 40%,rgba(10,20,26,.25));
+  border:1px solid rgba(190,240,255,.36);box-shadow:inset 0 8px 22px rgba(255,255,255,.12), inset 0 -14px 26px rgba(0,0,0,.35), 0 18px 30px rgba(0,0,0,.45);
+  transition:transform .7s cubic-bezier(.3,.9,.2,1),box-shadow .5s}
+.jar .dome::before{content:"";position:absolute;inset-inline-start:14%;top:12%;width:10%;height:30%;border-radius:50%;background:rgba(255,255,255,.24);filter:blur(1px)}
+.jar .knob{position:absolute;top:3%;inset-inline:0;display:flex;justify-content:center;z-index:2;pointer-events:none}
+.jar .knob i{display:block;width:26px;height:14px;border-radius:10px 10px 2px 2px;background:linear-gradient(180deg,#8b6a33,#4d3818);border:1px solid rgba(229,166,59,.5)}
+.jar[aria-pressed="true"] .dome{transform:translateY(-88px) rotateZ(-3deg);box-shadow:inset 0 8px 22px rgba(255,255,255,.12), 0 30px 34px rgba(0,0,0,.4)}
+.jar[aria-pressed="true"] .knob{transform:translateY(-88px) rotateZ(-3deg);transition:transform .7s cubic-bezier(.3,.9,.2,1)}
+.jar .specimen{position:relative;z-index:1;width:66%;height:52%;margin-bottom:19px;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  background:radial-gradient(circle at 50% 34%, rgba(89,214,196,.5), rgba(89,214,196,.12) 52%, transparent 72%);transition:opacity .5s}
+.jar[aria-pressed="false"] .specimen{opacity:.55}
+.jar .specimen .glyph{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:21px;font-weight:800;color:#062420;background:linear-gradient(180deg,#9ff0e2,#3fb8a5);box-shadow:0 12px 26px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.5);direction:ltr;unicode-bidi:isolate}
+.jar .plate{position:absolute;bottom:0;inset-inline:8%;z-index:2;padding:6px 9px;border-radius:8px;border:1px solid rgba(229,166,59,.42);background:rgba(10,8,16,.9);display:flex;flex-direction:column;gap:1px;text-align:center}
+.jar .plate .p-code{font-size:12px;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.jar .plate .p-name{font-size:13px;font-weight:800;color:#f7f3ff;direction:ltr;unicode-bidi:isolate;line-height:1.2}
+.jar .plate .p-st{font-size:12px;color:#a9efe4}
+.jar .hint{position:absolute;bottom:-26px;inset-inline:0;font-size:12px;color:var(--text-3);text-align:center;white-space:nowrap}
+
+/* details */
+.note{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,rgba(16,24,32,.92),rgba(8,11,18,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 5px;font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.65}
+.card .en{direction:ltr;unicode-bidi:isolate;text-align:start}
+.ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ch-head h4{margin:0;font-size:16px;font-weight:800;color:#f4fffd;direction:ltr;unicode-bidi:isolate}
+.ch-head span{font-size:12px;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.st-chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:rgba(89,214,196,.14);border:1px solid rgba(89,214,196,.4);color:#a9efe4;direction:ltr;unicode-bidi:isolate}
+.kv{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.kv .k{font-size:12px;color:var(--text-3)}
+.kv .v{font-size:12.5px;color:#e9e2f7;direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid rgba(206,179,250,.35);background:rgba(17,12,32,.8);color:#f4ecff;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(229,166,59,.6)}
+.btn-gold{border-color:rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;box-shadow:0 12px 26px rgba(229,166,59,.28), inset 0 1px 0 rgba(255,255,255,.35)}
+
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(4,6,10,.7),rgba(4,6,10,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+.walker{position:absolute;z-index:30;inset-inline-end:10px;bottom:10px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(89,214,196,.22))}
+.bubble{margin:0 0 2px;max-width:206px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:222px minmax(0,1fr) 244px;gap:14px;padding-inline:20px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .chamber{order:1;flex:0 0 42%;min-height:0;border-radius:16px}
+  .bench{gap:12px;width:96%;height:92%;padding-bottom:6px}
+  .jar .dome{inset-inline:2%}
+  .jar .specimen .glyph{width:46px;height:46px;font-size:16px;border-radius:13px}
+  .jar .hint{display:none}
+  .jar .plate .p-name{font-size:12px}
+  .jar[aria-pressed="true"] .dome{transform:translateY(-54px) rotateZ(-3deg)}
+  .jar[aria-pressed="true"] .knob{transform:translateY(-54px) rotateZ(-3deg)}
+  .ledger{order:2;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 4px;gap:8px}
+  .ledger h2,.ledger p{display:none}
+  .rec{flex:0 0 auto;width:190px}
+  .note{order:3;flex:1 1 auto;min-height:0;display:flex}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;bottom:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">LABS</span> · حجرة المختبر</p>
+      <h1>حجرة المختبر</h1>
+      <p class="lede">تجربتان بحثيتان حقيقيتان من <span class="lat">labExperiments</span> — تحت جرسين زجاجيين على طاولة واحدة. <b>ارفع الجرسة</b> يظهرلك اللي جوّاها: نص الوصف، حالة الدليل، والتقنيات. وعلى الرف جنبها سجل التصنيف: 8 مستودعات مش منتجات، مكتوب سبب كل واحدة.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">labExperiments · repositoryLedger</span> · <span class="lat">src/data/software.ts</span></span>
+      <span><b>2</b> تجربة بحث</span>
+      <span><b>8</b> سجل مصنّف</span>
+      <span>تدقيق <bdi><b id="audit-at">—</b></bdi></span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="ledger" aria-label="سجل التصنيف">
+      <h2>سجل التصنيف</h2>
+      <p>مستودعات مش منتجات — من <span class="lat">repositoryLedger</span> بتصنيفها وسببه.</p>
+      <div id="ledger-list" style="display:flex;flex-direction:column;gap:6px" data-rail></div>
+    </aside>
+
+    <section class="chamber" aria-label="غرفة العرض" id="chamber">
+      <div class="chamber-head">
+        <span>المعروض: <b id="ch-name">—</b></span>
+        <span><b id="ch-open-count">0</b> من <b id="ch-total">0</b> جرسة مرفوعة</span>
+      </div>
+      <div class="bench" id="bench" role="group" aria-label="تجارب المختبر"></div>
+      <div class="walker">
+        <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+        <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="note" id="note" aria-label="تفاصيل التجربة"></aside>
+  </main>
+
+  <footer class="bar">
+    <div class="bar-info"><span>مرفوع</span><b id="bar-open">0</b><span>من</span><b id="bar-total">0</b></div>
+    <p class="bar-readout" id="bar-readout">ارفع جرسة — التجربة اللي جوّاها مش منتج، وده مكتوب عليها.</p>
+    <p class="bar-hint">اضغط على الجرسة أو Enter · الجرسة المرفوعة بتفضل مكانها</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند الطاولة" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">LABS</span> · حجرة المختبر</p>
+      <h2 id="closed-title">الطاولة فاضية</h2>
+      <p class="closed-msg">تعذّر قراءة تجارب المختبر من المصدر. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn btn-gold" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"labs","source":"src/data/software.ts (labExperiments, repositoryLedger)","fetchedAt":"2026-12-31T21:01:41.237Z","experiments":[{"id":"lab-quill","code":"LAB-01","name":"KNOuX Quill","repository":"https://github.com/daynightae-cmyk/Knoux-Quill","status":"research","statement":"A Streamlit writing application routing six specialised models across fiction, courses, characters, academic prose, poetry and proofreading, with JSON templates for structured output and an Arabic and English shell.","evidence":"replit.md documents the architecture, the six model roles, the template system and a Python 3.11 target.","stack":"Python, Streamlit, OpenAI client, JSON templates"},{"id":"lab-crypt","code":"LAB-02","name":"KNOuX Crypt","repository":"https://github.com/daynightae-cmyk/KnouxCrypt","status":"research","statement":"A local encryption concept written up in Arabic, proposing offline operation, DiskCryptor or VeraCrypt integration, layered ciphers and USB-held keys. The document is a design, not a build.","evidence":"README.md states intended features, stack and project structure; no release or test evidence is present.","stack":"Concept document; React and Electron Builder proposed, not established"}],"nonCanonical":[{"repository":"KnouxCrypt","name":"KNOuX Crypt","classification":"LAB","basis":"Branded but a design document, not a verified build","published":true},{"repository":"Knoux-Quill","name":"KNOuX Quill","classification":"LAB","basis":"Branded writing research application, no published deployment evidence","published":true},{"repository":"knoux","name":"knoux","classification":"PLACEHOLDER","basis":"Default AI Studio scaffold README, no product identity","published":false},{"repository":"knoux-security","name":"knoux-security","classification":"PLACEHOLDER","basis":"Default AI Studio scaffold README, 124 KB repository, no product identity","published":false},{"repository":"knoux-x-Pro","name":"knoux-x-Pro","classification":"PLACEHOLDER","basis":"README only, AI Studio banner, 1 KB repository","published":false},{"repository":"knoux-Repair-X","name":"knoux-Repair-X","classification":"PLACEHOLDER","basis":"Empty repository, no README, no root contents","published":false},{"repository":"Knouxrec","name":"Knouxrec","classification":"DUPLICATE","basis":"Overlap with knoux-rec, older push, superseded by the maintained repository","published":false},{"repository":"KnouxSmartOrganizer","name":"KnouxSmartOrganizer","classification":"DUPLICATE","basis":"Overlap with Knoux-SmartOrganizer, older push, superseded by the maintained repository","published":false}],"auditDate":"2026-09-28"};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['مفيش حاجة هنا بتدّعي إنها منتج'],
+    act: ['الجرسة اترفعت — شوف الدليل', 'دي تجربة، مش إصدار', 'الدليل بيقول اللي موجود واللي لسه', 'سجل التصنيف ده أمانة', 'كل حاجة ليها سبب مكتوب'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  const STATUS_AR = { research: 'بحث', active: 'نشط', 'release-candidate': 'مرشّح إصدار', planned: 'مخطّط', experimental: 'تجريبي' };
+  const GLYPHS = { 'LAB-01': 'Q', 'LAB-02': 'C' };
+
+  let experiments = [];
+  let ledger = [];
+  let openSet = new Set();
+  let active = 0;
+  let bubbleCount = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function setReadout(t) { $('bar-readout').textContent = t; }
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = document.querySelector('.closed-mascot');
+    if (img) { img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png'; img.alt = empty ? 'KNOUx واقف مستني عند طاولة المختبر' : 'KNOUx واقف عند الطاولة'; }
+    $('closed-title').textContent = empty ? 'الطاولة فاضية' : 'المختبر مقفول';
+    const msg = document.querySelector('.closed .closed-msg'); if (msg) msg.textContent = empty ? 'السجل رجع من غير تجارب — المختبر مستني أول تجربة.' : 'تعذّر قراءة تجارب المختبر من المصدر — مفيش جرار نعرضها دلوقتي.';
+    const line = document.querySelector('.closed .closed-line'); if (line) line.textContent = PERSONA.serious[0];
+    $('closed').hidden = false; $('stage').style.visibility = 'hidden';
+    const bar = document.querySelector('.bar'); if (bar) bar.style.visibility = 'hidden';
+    $('closed-retry').onclick = () => { const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload(); };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+  const safeRepo = (u) => { try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : '#'; } catch (e) { return '#'; } };
+
+  function renderLedger() {
+    const host = $('ledger-list'); host.textContent = '';
+    ledger.forEach((r) => {
+      const row = document.createElement('div'); row.className = 'rec';
+      const top = document.createElement('div'); top.className = 'rec-top';
+      const nm = document.createElement('span'); nm.className = 'rec-name'; nm.textContent = r.name;
+      const cl = document.createElement('span'); cl.className = 'rec-cls cls-' + r.classification; cl.textContent = r.classification;
+      top.append(nm, cl);
+      const b = document.createElement('span'); b.className = 'rec-basis'; b.textContent = r.basis;
+      row.append(top, b); host.appendChild(row);
+    });
+  }
+
+  function renderBench() {
+    const host = $('bench'); host.textContent = '';
+    experiments.forEach((exp, i) => {
+      const isOpen = openSet.has(exp.id);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'jar'; btn.dataset.id = exp.id;
+      btn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+      btn.setAttribute('aria-label', 'جرسة ' + exp.name + ' — ' + (isOpen ? 'مرفوعة' : 'مقفولة') + '، اضغط ل' + (isOpen ? 'ترجع تنزّلها' : 'ترفعها'));
+      const knob = document.createElement('span'); knob.className = 'knob'; const ki = document.createElement('i'); knob.appendChild(ki);
+      const dome = document.createElement('span'); dome.className = 'dome';
+      const specimen = document.createElement('span'); specimen.className = 'specimen';
+      const glyph = document.createElement('span'); glyph.className = 'glyph'; glyph.textContent = GLYPHS[exp.code] || exp.code.slice(-1);
+      specimen.appendChild(glyph);
+      const plate = document.createElement('span'); plate.className = 'plate';
+      const pc = document.createElement('span'); pc.className = 'p-code'; pc.textContent = exp.code;
+      const pn = document.createElement('span'); pn.className = 'p-name'; pn.textContent = exp.name;
+      const ps = document.createElement('span'); ps.className = 'p-st'; ps.textContent = STATUS_AR[exp.status] || exp.status;
+      plate.append(pc, pn, ps);
+      const hint = document.createElement('span'); hint.className = 'hint'; hint.textContent = isOpen ? 'الجرسة مرفوعة' : 'ارفع الجرسة';
+      btn.append(knob, dome, specimen, plate, hint);
+      btn.addEventListener('click', () => toggleJar(exp.id));
+      host.appendChild(btn);
+    });
+    $('ch-total').textContent = String(experiments.length);
+    $('bar-total').textContent = String(experiments.length);
+    updateCounts();
+  }
+
+  function updateCounts() {
+    $('ch-open-count').textContent = String(openSet.size);
+    $('bar-open').textContent = String(openSet.size);
+  }
+
+  function toggleJar(id) {
+    const exp = experiments.find((e) => e.id === id); if (!exp) return;
+    active = experiments.indexOf(exp);
+    if (openSet.has(id)) {
+      openSet.delete(id);
+      setReadout('نزّلت الجرسة على ' + exp.name + ' — فضلت تحت الجرسة.');
+    } else {
+      openSet.add(id);
+      setReadout('رفعت الجرسة — ' + exp.name + ' (' + exp.code + '): ' + (STATUS_AR[exp.status] || exp.status) + '.');
+      say('act');
+    }
+    renderBench();
+    renderNote(exp);
+    $('ch-name').textContent = exp.name;
+    const jar = $('bench').children[active];
+    if (jar) jar.focus();
+  }
+
+  function renderNote(exp) {
+    const host = $('note'); host.textContent = '';
+    const c1 = document.createElement('div'); c1.className = 'card';
+    const hh = document.createElement('div'); hh.className = 'ch-head';
+    const h4 = document.createElement('h4'); h4.textContent = exp.name;
+    const code = document.createElement('span'); code.textContent = exp.code;
+    hh.append(h4, code);
+    const chip = document.createElement('span'); chip.className = 'st-chip'; chip.textContent = exp.status;
+    c1.append(hh, chip);
+    host.appendChild(c1);
+
+    const c2 = document.createElement('div'); c2.className = 'card';
+    const h3 = document.createElement('h3'); h3.textContent = 'الوصف';
+    const p1 = document.createElement('p'); p1.className = 'en'; p1.textContent = exp.statement;
+    c2.append(h3, p1); host.appendChild(c2);
+
+    const c3 = document.createElement('div'); c3.className = 'card';
+    const h3b = document.createElement('h3'); h3b.textContent = 'حالة الدليل';
+    const p2 = document.createElement('p'); p2.className = 'en'; p2.textContent = exp.evidence;
+    c3.append(h3b, p2); host.appendChild(c3);
+
+    const c4 = document.createElement('div'); c4.className = 'card';
+    const h3c = document.createElement('h3'); h3c.textContent = 'التقنيات';
+    const p3 = document.createElement('p'); p3.className = 'en'; p3.textContent = exp.stack;
+    c4.append(h3c, p3); host.appendChild(c4);
+
+    const repo = document.createElement('a'); repo.className = 'btn'; repo.href = safeRepo(exp.repository); repo.target = '_blank'; repo.rel = 'noopener noreferrer';
+    repo.textContent = 'المستودع على GitHub ↗';
+    host.appendChild(repo);
+  }
+
+  function bindTilt() {
+    if (!window.matchMedia('(pointer: fine)').matches || REDUCE) return;
+    const chamber = $('chamber'); const bench = $('bench');
+    chamber.addEventListener('pointermove', (e) => {
+      const r = chamber.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      bench.style.transform = 'perspective(1200px) rotateX(' + (5 - ny * 10).toFixed(2) + 'deg) rotateY(' + (nx * 12).toFixed(2) + 'deg)';
+    });
+    chamber.addEventListener('pointerleave', () => { bench.style.transform = ''; });
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.experiments) || !DATA.experiments.length) { showClosed(); return; }
+    experiments = DATA.experiments;
+    ledger = Array.isArray(DATA.nonCanonical) ? DATA.nonCanonical : [];
+    $('src-at').textContent = fmtStamp.format(new Date(DATA.fetchedAt)) + ' UTC';
+    $('audit-at').textContent = DATA.auditDate || '—';
+    renderLedger();
+    openSet = new Set([experiments[0].id]);
+    renderBench();
+    renderNote(experiments[0]);
+    $('ch-name').textContent = experiments[0].name;
+    $('bar-readout').textContent = 'ارفع الجرسة — التجربة اللي جوّاها مش منتج، وده مكتوب عليها.';
+    bindTilt();
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') { showClosed('empty'); }
+  else render();
+})();
+</script>
+</body>
+</html>

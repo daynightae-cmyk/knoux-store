@@ -1,0 +1,85 @@
+{
+  "kind": "components",
+  "source": "src/components/wordpress/journeys/ComposerDocument.tsx (BLOCK_TYPES, STARTING_LAYOUT, DEFAULT_BLOCKS)",
+  "fetchedAt": "2026-12-31T18:27:33.847Z",
+  "copiedAt": "2026-12-31T18:27:33.847Z",
+  "blockTypes": [
+    {
+      "id": "hero",
+      "en": "Hero",
+      "ar": "واجهة"
+    },
+    {
+      "id": "features",
+      "en": "Features",
+      "ar": "مزايا"
+    },
+    {
+      "id": "gallery",
+      "en": "Gallery",
+      "ar": "معرض"
+    },
+    {
+      "id": "text",
+      "en": "Text",
+      "ar": "نص"
+    },
+    {
+      "id": "testimonials",
+      "en": "Testimonials",
+      "ar": "آراء"
+    },
+    {
+      "id": "cta",
+      "en": "Call to action",
+      "ar": "دعوة لإجراء"
+    },
+    {
+      "id": "contact",
+      "en": "Contact",
+      "ar": "تواصل"
+    }
+  ],
+  "startingLayout": [
+    {
+      "key": 1,
+      "type": "hero",
+      "align": "start",
+      "gap": 24
+    },
+    {
+      "key": 2,
+      "type": "text",
+      "align": "start",
+      "gap": 12
+    },
+    {
+      "key": 3,
+      "type": "contact",
+      "align": "start",
+      "gap": 12
+    }
+  ],
+  "defaultBlocks": [
+    {
+      "key": 1,
+      "type": "hero",
+      "align": "center",
+      "gap": 16
+    },
+    {
+      "key": 2,
+      "type": "features",
+      "align": "center",
+      "gap": 16
+    },
+    {
+      "key": 3,
+      "type": "cta",
+      "align": "center",
+      "gap": 16
+    }
+  ],
+  "firstParty": 0,
+  "note": "The seven block types are the local Studio Composer tools; none is a published WordPress.org block. The official Block Directory remained unavailable on the last probe (see phase-1 blocks board and DATA_TRUTH)."
+}

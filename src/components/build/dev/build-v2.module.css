@@ -1,0 +1,248 @@
+/* Build V2 — token-only styling for BuildDashboardV2 (/build/v2).
+   Every colour resolves through the canonical KNOUX tokens (globals.css),
+   colour-mix derivatives of those tokens, or inherited currentColor.
+   No raw hex, no numeric rgb()/rgba(): the colour-token guard must pass. */
+
+.dash {
+  width: 100%;
+  color: var(--text-1);
+  padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.8vw, 24px) 32px;
+}
+
+.dashHead { margin-bottom: 18px; }
+.dashTitle { margin: 0 0 6px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 800; }
+.dashLede { margin: 0; font-size: 15px; color: var(--text-3); }
+
+.searchWrap { position: relative; width: 100%; max-width: 600px; }
+.searchIcon { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--text-4); pointer-events: none; }
+.searchInput {
+  width: 100%;
+  padding: 12px 44px 12px 44px;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--line-strong, var(--line));
+  background: color-mix(in srgb, var(--surface-2, var(--bg-2)) 92%, transparent);
+  color: var(--text-1);
+  font-size: 14px;
+  outline: none;
+}
+.searchInput::placeholder { color: var(--text-4); }
+.searchInput:focus-visible { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 30%, transparent); }
+.searchClear {
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filterRow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong, var(--line));
+  background: color-mix(in srgb, var(--surface-2, var(--bg-2)) 90%, transparent);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+}
+.filterPill:hover { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.filterPill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.filterPill[aria-pressed="true"] {
+  /* Active pill: the brand violet lightened past the 4.5:1 AA threshold with
+     the near-white label (measured contrast 3.9:1 failed axe on /build/v2;
+     mixed toward --bg-0 the label measures 8.1:1). */
+  background: color-mix(in srgb, var(--brand) 58%, var(--bg-0));
+  border-color: color-mix(in srgb, var(--brand) 75%, var(--text-1));
+  color: var(--text-1);
+}
+.pillCount {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--text-1) 14%, transparent);
+}
+/* Active badge: 14% white over the lightened pill measured 2.1:1; the 22% mix
+   lands at ~4.6:1. */
+.pillCountActive { background: color-mix(in srgb, var(--text-1) 22%, transparent); }
+
+.dashGrid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; margin-top: 20px; align-items: start; }
+@media (max-width: 1100px) { .dashGrid { grid-template-columns: 1fr; } .previewSticky { position: static !important; } }
+
+.cardsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-2, var(--bg-2)) 92%, transparent);
+  transition: border-color .18s ease, transform .18s ease;
+  min-width: 0;
+}
+.card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--gold) 55%, transparent); transform: translateY(-1px); }
+
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cardTitle { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--text-1); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--bg-0);
+  background: var(--brand);
+  direction: ltr;
+}
+.badge_web { background: var(--violet-soft); }
+.badge_mobile { background: var(--gold); }
+.badge_backend { background: color-mix(in srgb, var(--gold) 70%, var(--brand)); }
+/* The mixed brand/gold surface put the dark default badge ink at only 3.45:1.
+   Use a deeper brand-tinted surface and readable primary text for WCAG AA. */
+.badge_data {
+  background: color-mix(in srgb, var(--brand) 58%, var(--bg-0));
+  color: var(--text-1);
+}
+.badge_infra { background: var(--text-3); }
+
+.techRow { display: flex; flex-wrap: wrap; gap: 5px; }
+.techChip {
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--violet-soft);
+  direction: ltr;
+}
+.techMore { font-size: 12px; color: var(--text-4); align-self: center; }
+
+.cardMeta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--text-4); }
+.cardActions { display: flex; gap: 8px; margin-top: auto; padding-top: 4px; }
+
+.btnPrimary, .btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: var(--r-sm, 8px);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .16s ease, filter .16s ease, border-color .16s ease;
+}
+.btnPrimary {
+  flex: 1;
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, var(--text-1));
+  background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 62%, var(--bg-0)));
+  color: var(--bg-0);
+}
+.btnGhost {
+  border: 1px solid var(--line-strong, var(--line));
+  background: transparent;
+  color: var(--violet-soft);
+}
+.btnPrimary:hover, .btnGhost:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btnPrimary:focus-visible, .btnGhost:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--text-4);
+  border: 1px dashed var(--line-strong, var(--line));
+  border-radius: var(--r-md, 12px);
+}
+.emptyTitle { margin: 0 0 6px; font-size: 16px; color: var(--text-2); }
+.emptyBody { margin: 0; font-size: 13px; }
+
+.previewSticky { position: sticky; top: 8px; }
+
+.previewEmpty {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-4);
+  border: 1px dashed var(--line-strong, var(--line));
+  border-radius: var(--r-md, 12px);
+  background: color-mix(in srgb, var(--bg-0) 80%, transparent);
+}
+
+.previewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--line-strong, var(--line));
+  background: color-mix(in srgb, var(--surface-2, var(--bg-2)) 94%, transparent);
+}
+.previewArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm, 8px);
+  overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 16%, transparent), color-mix(in srgb, var(--gold) 14%, transparent));
+  color: var(--text-3);
+  font-size: 13px;
+}
+.previewArt img { width: 100%; height: 100%; object-fit: cover; }
+.previewTitle { margin: 0; font-size: 17px; font-weight: 700; color: var(--text-1); }
+.previewDesc { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text-2); }
+.previewMeta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--text-4); border-top: 1px solid var(--line); padding-top: 10px; }
+
+.quickPanel {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-radius: var(--r-md, 12px);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface-1, var(--bg-1)) 70%, transparent);
+}
+.quickTitle { margin: 0 0 12px; font-size: 17px; font-weight: 700; }
+.quickRow { display: flex; gap: 10px; flex-wrap: wrap; }
+.quickLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: var(--r-sm, 8px);
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--violet-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease;
+  border: 1px solid transparent;
+}
+.quickLink:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--gold) 50%, transparent); }
+.quickLink:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .btnPrimary, .btnGhost, .filterPill, .quickLink { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .dash { padding: 16px 14px 32px; }
+  .dashGrid { gap: 16px; }
+}

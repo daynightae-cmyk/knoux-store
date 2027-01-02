@@ -39,7 +39,7 @@ test('one persistent sky follows real request boundaries and returns to ambient 
     await page.locator('.mobile-toggle').click();
     await page.locator('.mobile-panel a[href="/build"]').first().click();
   }
-  await page.waitForURL('**/build');
+  await expect(page).toHaveURL(/\/build$/);
   const sky = page.locator('.store-starfield');
   await sky.evaluate((element) => element.setAttribute('data-persistence-proof', 'canonical-sky'));
   await expect(sky).toHaveAttribute('data-starfield-phase', 'ambient');

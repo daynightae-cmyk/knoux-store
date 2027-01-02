@@ -1,0 +1,86 @@
+{
+  "kind": "labs",
+  "source": "src/data/software.ts (labExperiments, repositoryLedger)",
+  "fetchedAt": "2026-12-31T21:01:41.237Z",
+  "experiments": [
+    {
+      "id": "lab-quill",
+      "code": "LAB-01",
+      "name": "KNOuX Quill",
+      "repository": "https://github.com/daynightae-cmyk/Knoux-Quill",
+      "status": "research",
+      "statement": "A Streamlit writing application routing six specialised models across fiction, courses, characters, academic prose, poetry and proofreading, with JSON templates for structured output and an Arabic and English shell.",
+      "evidence": "replit.md documents the architecture, the six model roles, the template system and a Python 3.11 target.",
+      "stack": "Python, Streamlit, OpenAI client, JSON templates"
+    },
+    {
+      "id": "lab-crypt",
+      "code": "LAB-02",
+      "name": "KNOuX Crypt",
+      "repository": "https://github.com/daynightae-cmyk/KnouxCrypt",
+      "status": "research",
+      "statement": "A local encryption concept written up in Arabic, proposing offline operation, DiskCryptor or VeraCrypt integration, layered ciphers and USB-held keys. The document is a design, not a build.",
+      "evidence": "README.md states intended features, stack and project structure; no release or test evidence is present.",
+      "stack": "Concept document; React and Electron Builder proposed, not established"
+    }
+  ],
+  "nonCanonical": [
+    {
+      "repository": "KnouxCrypt",
+      "name": "KNOuX Crypt",
+      "classification": "LAB",
+      "basis": "Branded but a design document, not a verified build",
+      "published": true
+    },
+    {
+      "repository": "Knoux-Quill",
+      "name": "KNOuX Quill",
+      "classification": "LAB",
+      "basis": "Branded writing research application, no published deployment evidence",
+      "published": true
+    },
+    {
+      "repository": "knoux",
+      "name": "knoux",
+      "classification": "PLACEHOLDER",
+      "basis": "Default AI Studio scaffold README, no product identity",
+      "published": false
+    },
+    {
+      "repository": "knoux-security",
+      "name": "knoux-security",
+      "classification": "PLACEHOLDER",
+      "basis": "Default AI Studio scaffold README, 124 KB repository, no product identity",
+      "published": false
+    },
+    {
+      "repository": "knoux-x-Pro",
+      "name": "knoux-x-Pro",
+      "classification": "PLACEHOLDER",
+      "basis": "README only, AI Studio banner, 1 KB repository",
+      "published": false
+    },
+    {
+      "repository": "knoux-Repair-X",
+      "name": "knoux-Repair-X",
+      "classification": "PLACEHOLDER",
+      "basis": "Empty repository, no README, no root contents",
+      "published": false
+    },
+    {
+      "repository": "Knouxrec",
+      "name": "Knouxrec",
+      "classification": "DUPLICATE",
+      "basis": "Overlap with knoux-rec, older push, superseded by the maintained repository",
+      "published": false
+    },
+    {
+      "repository": "KnouxSmartOrganizer",
+      "name": "KnouxSmartOrganizer",
+      "classification": "DUPLICATE",
+      "basis": "Overlap with Knoux-SmartOrganizer, older push, superseded by the maintained repository",
+      "published": false
+    }
+  ],
+  "auditDate": "2026-09-28"
+}

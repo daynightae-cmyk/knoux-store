@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="solutions-mission">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طاولة المهام — الحلول · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif;
+  --d-creative:#df8bff;--d-growth:#e5a63b;--d-web:#8fb8ff;--d-wordpress:#62d4be;--d-software:#ff9d7a}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+.en{direction:ltr;unicode-bidi:isolate;text-align:start}
+.enr{direction:ltr;unicode-bidi:isolate;text-align:right}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(58% 52% at 16% 12%, rgba(138,92,243,.20), transparent 66%),
+  radial-gradient(46% 44% at 86% 88%, rgba(229,166,59,.13), transparent 70%),
+  radial-gradient(42% 36% at 64% 0%, rgba(206,179,250,.10), transparent 70%),
+  linear-gradient(180deg,#07051a 0%,#0c0920 50%,#07051a 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.36;background-image:radial-gradient(rgba(206,179,250,.13) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 42%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 42%,#000 22%,transparent 100%)}
+
+/* header: title block | source plate | host (mascot + bubble) */
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px 18px;padding:10px 32px 12px;pointer-events:none;background:linear-gradient(180deg,rgba(5,4,14,.96),rgba(5,4,14,.6) 66%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,32px);line-height:1.12;font-weight:800;color:#fbf7ff;text-shadow:0 2px 24px rgba(138,92,243,.32)}
+.lede{margin:4px 0 0;font-size:13px;color:var(--text-2);max-width:640px;line-height:1.5}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px 12px;max-width:404px;padding:8px 12px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(10,7,22,.78);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .src-line{flex:1 1 100%;display:flex;align-items:center;gap:8px;color:#d9cdf2}
+.source-plate .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8)}
+.source-plate b{color:#f3e6c4;font-weight:700}
+.host{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.host img{display:block;height:86px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(229,166,59,.22))}
+.bubble{margin:0 0 2px;max-width:200px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+
+/* stage: mission board | dossier */
+.stage{position:absolute;inset:122px 0 62px 0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:18px;padding:0 28px}
+.board{position:relative;min-width:0;min-height:0}
+
+/* decorative backing plate — this is the only element that tilts with the pointer */
+.map-back{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:26px;overflow:hidden;transform-style:preserve-3d;transform-origin:50% 50%;transition:transform .16s linear;will-change:transform;
+  background:
+    radial-gradient(72% 62% at 12% 4%, rgba(138,92,243,.55), transparent 62%),
+    radial-gradient(58% 62% at 92% 98%, rgba(229,166,59,.44), transparent 68%),
+    linear-gradient(155deg,#261756 0%,#110c2d 46%,#1e1436 100%);
+  border:1px solid rgba(206,179,250,.44);
+  box-shadow:0 26px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,226,160,.16), inset 0 0 46px rgba(138,92,243,.36)}
+.map-back::before{content:"";position:absolute;inset:0;opacity:.55;background-image:linear-gradient(rgba(206,179,250,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(206,179,250,.16) 1px,transparent 1px);background-size:36px 36px}
+.map-back::after{content:"";position:absolute;inset-inline-start:-16%;top:-46%;width:64%;aspect-ratio:1/1;border-radius:50%;border:1px dashed rgba(229,166,59,.38);box-shadow:0 0 0 26px rgba(138,92,243,.09), inset 0 0 44px rgba(229,166,59,.1)}
+.mb-label{position:absolute;top:4px;inset-inline-start:24px;z-index:1;font-size:12px;font-weight:700;letter-spacing:.24em;color:#f3d28f;line-height:1.2}
+.mb-rail{position:absolute;inset-inline:24px;bottom:5px;height:4px;background:repeating-linear-gradient(90deg,rgba(243,210,143,.72) 0 2px,transparent 2px 13px);opacity:.85}
+.mb-glint{position:absolute;inset-inline-start:24px;top:4px;height:12px;width:64px;border-radius:2px;background:linear-gradient(90deg,rgba(229,166,59,.65),transparent);opacity:.7}
+@keyframes backHit{0%{filter:brightness(1)}38%{filter:brightness(1.4)}100%{filter:brightness(1)}}
+.map-back.hit{animation:backHit .6s ease-out}
+
+.board-inner{position:absolute;inset:22px 18px 16px;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px 14px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(16,12,36,.96),rgba(7,6,18,.975));
+  border:1px solid rgba(206,179,250,.2);
+  box-shadow:0 16px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.04)}
+
+/* mission header */
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-width:0}
+.mh-main{min-width:0}
+.mh-kicker{margin:0 0 3px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;font-size:12px;color:var(--text-3)}
+.mh-code{font-size:12px;font-weight:800;color:#1a1005;background:linear-gradient(180deg,#f0b654,#d8942a);border-radius:6px;padding:1px 8px;letter-spacing:.06em}
+.mh-group{font-size:12px;font-weight:700;color:#e8d9ff;background:rgba(138,92,243,.24);border:1px solid rgba(206,179,250,.36);border-radius:999px;padding:1px 9px}
+.mh-score b{color:#f8e8c2;font-weight:800}
+.mh-title{margin:0;font-size:clamp(21px,1.9vw,27px);line-height:1.12;font-weight:800;color:#fbf7ff;text-shadow:0 2px 20px rgba(138,92,243,.3)}
+.mh-obj{margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--text-2);max-width:780px}
+.mh-divs{flex:0 0 auto;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;max-width:340px;padding-top:4px}
+.d-div{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#efe6ff;background:rgba(12,9,28,.7);border:1px solid rgba(206,179,250,.22)}
+.d-div i{width:7px;height:7px;border-radius:50%;background:var(--dc,#ceb3fa);box-shadow:0 0 8px var(--dc,#ceb3fa)}
+
+/* core rails | optional branches */
+.m-main{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:12px;min-height:0}
+.m-core{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-content:center;min-width:0;min-height:0}
+@keyframes railIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rail-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px 12px 12px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(34,24,72,.9),rgba(12,9,28,.95));
+  border:1px solid rgba(206,179,250,.22);border-top:2px solid rgba(229,166,59,.7);
+  box-shadow:0 12px 26px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.05);
+  animation:railIn .46s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+.rail-top{display:flex;align-items:center;gap:8px;min-width:0}
+.rail-no{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#1a1005;background:linear-gradient(180deg,#f0b654,#d8942a);box-shadow:0 4px 12px rgba(229,166,59,.3)}
+.rail-label{margin:0;flex:1 1 auto;min-width:0;font-size:15px;line-height:1.2;font-weight:800;color:#fbf6ff;overflow-wrap:anywhere}
+.rail-tag{flex:0 0 auto;font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--violet-soft)}
+.rail-why{margin:0;font-size:12.5px;line-height:1.55;color:var(--text-2)}
+.rail-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:3px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;max-width:100%;padding:3px 8px;border-radius:8px;font-size:12px;line-height:1.25;text-decoration:none;color:#f1eaff;
+  background:rgba(9,7,22,.72);border:1px solid rgba(206,179,250,.2);border-inline-start:3px solid var(--dc,#ceb3fa)}
+a.chip{transition:border-color .2s,transform .2s,background .2s}
+a.chip:hover{border-color:var(--dc,#ceb3fa);background:rgba(20,14,44,.92);transform:translateY(-1px)}
+.chip-code{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--dc,#f3d28f);letter-spacing:.03em}
+.chip-name{font-weight:600;overflow-wrap:anywhere}
+.chip-missing{color:#c9bde3;background:rgba(20,15,40,.6);border:1px dashed rgba(206,179,250,.42);border-inline-start:3px solid rgba(206,179,250,.42);cursor:help}
+.chip-missing b{color:#f0d9a8;font-weight:800}
+
+.m-opt{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:8px;min-width:0;min-height:0;padding-inline-start:12px;border-inline-start:1px solid rgba(206,179,250,.14)}
+.opt-head{display:flex;align-items:center;gap:8px;min-width:0}
+.opt-tag{flex:0 0 auto;font-size:12px;letter-spacing:.12em;font-weight:700;color:#f3d28f;background:rgba(229,166,59,.16);border:1px solid rgba(229,166,59,.36);border-radius:6px;padding:1px 6px}
+.opt-head h3{margin:0;font-size:13px;font-weight:800;color:#fbf5ff;white-space:nowrap}
+.branches{display:flex;flex-direction:column;gap:5px}
+.branch{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:5px 10px;text-align:start;cursor:pointer;border-radius:11px;border:1px solid rgba(206,179,250,.2);
+  background:linear-gradient(180deg,rgba(26,19,54,.9),rgba(11,8,25,.94));box-shadow:0 6px 14px rgba(0,0,0,.3);transition:border-color .2s,background .2s,box-shadow .2s}
+.branch:hover{border-color:rgba(229,166,59,.55)}
+.branch[aria-expanded="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(58,40,20,.94),rgba(22,15,9,.96));box-shadow:inset 0 0 0 1px rgba(229,166,59,.28),0 8px 18px rgba(0,0,0,.36)}
+.branch .chev{flex:0 0 auto;width:0;height:0;margin-top:2px;border-inline:5px solid transparent;border-top:7px solid #e8d6b0;transition:transform .2s}
+.branch[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.branch .bl{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+.branch .bname{font-size:13px;font-weight:700;line-height:1.25;color:#f6eeff;overflow-wrap:anywhere}
+.branch .bmeta{font-size:12px;line-height:1.3;color:var(--text-3)}
+.tray{display:flex;flex-direction:column;gap:5px;min-height:0;padding:9px 10px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(20,14,44,.85),rgba(9,7,20,.92));border:1px dashed rgba(206,179,250,.3)}
+.tray.open{border-style:solid;border-color:rgba(229,166,59,.5);background:linear-gradient(180deg,rgba(38,26,16,.86),rgba(12,9,20,.94))}
+.tray-empty{margin:auto;padding:4px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--text-3)}
+.tray-code{align-self:flex-start;font-size:12px;letter-spacing:.12em;font-weight:700;color:#f3d28f}
+.tray-title{margin:0;font-size:14.5px;font-weight:800;line-height:1.2;color:#fff7e8}
+.tray-why{margin:0;font-size:12.5px;line-height:1.55;color:#eadfce}
+
+/* task drawer */
+.drawer{display:flex;flex-direction:column;gap:7px;padding:8px 11px 11px;border-radius:14px;min-width:0;
+  background:linear-gradient(180deg,rgba(44,31,18,.72),rgba(16,11,10,.92));
+  border:1px solid rgba(229,166,59,.3);box-shadow:inset 0 1px 0 rgba(255,226,160,.14),0 10px 24px rgba(0,0,0,.36)}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.drawer-label{margin:0;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#f0d9a8;white-space:nowrap}
+.drawer-label .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.drawer-handle{flex:0 0 auto;width:58px;height:5px;border-radius:999px;background:linear-gradient(180deg,#f0b654,#9a6413);opacity:.9}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.gcat{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:3px 10px;border-radius:999px;border:1px solid rgba(206,179,250,.24);background:rgba(14,10,30,.72);color:#e6d9f7;font-size:12px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.gcat:hover{border-color:rgba(229,166,59,.55)}
+.gcat[aria-pressed="true"]{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.8)}
+.gcat .gn{font-size:12px;font-weight:800;opacity:.72}
+.tags{display:flex;gap:6px;min-width:0}
+.tag{flex:1 1 0;min-width:0;min-height:56px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 9px;text-align:start;cursor:pointer;border-radius:10px;
+  border:1px solid rgba(206,179,250,.2);background:linear-gradient(180deg,rgba(30,22,60,.95),rgba(13,10,28,.97));box-shadow:0 5px 12px rgba(0,0,0,.35);transition:border-color .2s,transform .2s,background .2s,box-shadow .2s}
+.tag:hover{border-color:rgba(229,166,59,.55);transform:translateY(-1px)}
+.tag[aria-pressed="true"]{border-color:rgba(255,226,160,.9);background:linear-gradient(180deg,rgba(68,45,20,.96),rgba(24,16,9,.97));box-shadow:inset 0 0 0 1px rgba(229,166,59,.3),0 8px 18px rgba(0,0,0,.4)}
+.tag .tcode{font-size:12px;font-weight:800;line-height:1.2;letter-spacing:.04em;color:#f3d28f;text-align:right}
+.tag .ttl{font-size:12px;font-weight:700;line-height:1.3;color:#f4eeff;overflow-wrap:anywhere}
+.tag[aria-pressed="true"] .ttl{color:#fff3d9}
+
+/* dossier */
+.dossier{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:0;padding:12px 13px 12px;border-radius:18px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent;
+  background:linear-gradient(180deg,rgba(24,17,50,.94),rgba(9,8,21,.965));
+  border:1px solid rgba(206,179,250,.22);
+  box-shadow:0 22px 50px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.05), 0 0 44px rgba(229,166,59,.07)}
+.d-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.d-code{font-size:12px;font-weight:800;letter-spacing:.1em;color:#f3d28f}
+.d-group{font-size:12px;font-weight:700;color:#e8d9ff;background:rgba(138,92,243,.24);border:1px solid rgba(206,179,250,.36);border-radius:999px;padding:1px 9px}
+.d-title{margin:0;font-size:20px;line-height:1.14;font-weight:800;color:#fbf7ff}
+.d-obj{margin:0;font-size:12.5px;line-height:1.45;font-weight:600;color:#f0d9a8}
+.d-sec{padding-top:6px;border-top:1px solid rgba(206,179,250,.14)}
+.d-sec h3{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--gold)}
+.d-sec p{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-2)}
+.d-divs{display:flex;flex-wrap:wrap;gap:6px}
+.d-sec-divs{display:none}
+.d-rel{display:flex;flex-direction:column;gap:4px}
+.rel{display:flex;align-items:center;gap:8px;min-height:26px;padding:2px 9px;border-radius:8px;text-decoration:none;font-size:12.5px;background:rgba(12,9,28,.66);border:1px solid rgba(206,179,250,.18);transition:border-color .2s,background .2s}
+.rel:hover{border-color:rgba(229,166,59,.55);background:rgba(24,16,48,.85)}
+.rel-code{flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.03em;color:#f3d28f}
+.rel-name{font-weight:600;color:#f1e9ff;overflow-wrap:anywhere}
+.d-unres{margin:0;font-size:12px;line-height:1.5;color:var(--text-3)}
+.d-cta{display:flex;flex-direction:column;gap:5px;margin-top:auto;padding-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:7px 16px;border-radius:999px;border:1px solid rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(229,166,59,.26), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:rgba(14,10,32,.78);color:#f2e7d2;border:1px solid rgba(206,179,250,.34);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(229,166,59,.55)}
+
+/* bottom bar */
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(5,4,12,.7),rgba(5,4,12,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:600px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+/* closed (error / empty) */
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.94)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+.mtabs{display:none}
+
+@media (max-width:1120px){
+  .stage{grid-template-columns:minmax(0,1fr) 272px;gap:14px;padding:0 20px}
+  .m-main{grid-template-columns:minmax(0,1fr) 228px;gap:10px}
+  .d-cta{gap:5px}
+  .bar-hint{display:none}
+  .host .bubble{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:10px 14px 0;padding-inline-end:90px}
+  .head h1{font-size:23px}
+  .kicker{font-size:12px}
+  .lede{font-size:12px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .host{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;z-index:50}
+  .host img{height:68px}
+  .host .bubble{display:none}
+  .stage{inset:108px 0 56px 0;display:flex;flex-direction:column;gap:7px;padding:0 10px}
+  .mtabs{display:flex;order:1;flex:0 0 auto;gap:6px}
+  .mtab{flex:1 1 0;min-height:38px;padding:5px 6px;border-radius:10px;border:1px solid rgba(206,179,250,.24);background:rgba(16,12,34,.86);color:#e6d9f7;font-size:12.5px;font-weight:700;cursor:pointer}
+  .mtab[aria-pressed="true"]{background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;border-color:rgba(255,226,160,.8)}
+  .board{order:2;flex:1 1 auto;min-height:0}
+  .map-back{border-radius:18px;transform:none !important}
+  .mb-label{top:3px;inset-inline-start:14px}
+  .mb-rail{inset-inline:14px;bottom:4px}
+  .board-inner{inset:16px 9px 11px;border-radius:12px;padding:9px 10px;gap:8px}
+  .mh-title{font-size:20px}
+  .mh-obj{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mh-divs{display:none}
+  .d-sec-divs{display:block}
+  .m-main{display:flex;flex-direction:column;min-height:0;gap:0}
+  .m-core{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;min-height:0;align-content:flex-start;overflow-y:auto;scrollbar-width:none}
+  .rail-card{padding:8px 9px;gap:4px;animation:none}
+  .rail-top{gap:7px}
+  .rail-no{flex-basis:24px;height:24px}
+  .rail-label{font-size:14px}
+  .rail-why{font-size:12px;line-height:1.45}
+  .rail-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-top:1px;scrollbar-width:none}
+  .chip{flex:0 0 auto;min-height:28px;padding:2px 8px}
+  .m-opt{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;padding-inline-start:0;border-inline-start:0;min-height:0}
+  .branches{flex:0 0 auto;gap:5px}
+  .branch{min-height:40px;padding:4px 9px}
+  .tray{flex:1 1 auto;padding:8px 9px;gap:4px;min-height:0}
+  .tray-empty{font-size:12px}
+  .tray-why{font-size:12px;line-height:1.45}
+  .drawer{padding:7px 8px 8px;gap:6px;flex:0 0 auto}
+  .drawer-label,.drawer-handle{display:none}
+  .drawer-top{gap:0}
+  .filters{flex-wrap:nowrap;gap:4px}
+  .gcat{min-height:28px;padding:2px 8px}
+  .tags{overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none}
+  .tag{flex:0 0 auto;width:106px;min-height:50px;padding:5px 8px}
+  .tag .tcode{display:none}
+  .tag .ttl{font-size:12px}
+  .dossier{order:2;display:none;flex:1 1 auto;border-radius:14px;padding:9px 12px;gap:5px}
+  .d-sec{padding-top:4px}
+  .stage[data-mtab="dossier"] .board{display:none}
+  .stage[data-mtab="dossier"] .dossier{display:flex}
+  .stage[data-mtab="core"] .m-opt{display:none}
+  .stage[data-mtab="opt"] .m-core{display:none}
+  .d-title{font-size:20px}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:1px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">SOLUTIONS</span> · طاولة المهام</p>
+      <h1>طاولة المهام</h1>
+      <p class="lede">تمانية حلول من <span class="lat">solutions.ts</span> على طاولة واحدة. اختار مهمة من الدرج: <b>محاور CORE</b> لكل محور سبب مكتوب، و<b>فروع OPTIONAL</b> بتتفتح في الدرج. المراجع اللي مش مسجّلة في السجل بنقول عليها بصراحة.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="src-line"><span class="dot" aria-hidden="true"></span><span><span class="lat">solutions · solutionGroups</span> · <span class="lat">entityById</span> · <span class="lat">src/data/solutions.ts</span></span></span>
+      <span><b id="sp-sol">—</b> حلول</span>
+      <span><b id="sp-grp">—</b> مجموعات</span>
+      <span><b id="sp-ok">—</b> من <b id="sp-all">—</b> مرجع مسجّل</span>
+      <span><b id="sp-miss">—</b> غير مسجّل</span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+    <div class="host">
+      <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+      <img src="../_assets/mascot/m-idle.png" alt="KNOuX واقف على طاولة المهام" width="420" height="532">
+    </div>
+  </header>
+
+  <main class="stage" id="stage" data-mtab="core">
+    <section class="board" id="board" aria-label="خريطة المهمة">
+      <div class="map-back" id="mapBack" aria-hidden="true">
+        <span class="mb-label">MISSION MAP · SOLUTIONS</span>
+        <span class="mb-glint"></span>
+        <span class="mb-rail"></span>
+      </div>
+      <div class="board-inner">
+        <div class="m-head">
+          <div class="mh-main">
+            <p class="mh-kicker"><span class="mh-code lat" id="mh-code">SOL-00</span><span class="mh-group" id="mh-group">—</span><span class="mh-score" id="mh-score"></span></p>
+            <h2 class="mh-title enr" id="mh-title">—</h2>
+            <p class="mh-obj enr" id="mh-obj">—</p>
+          </div>
+          <div class="mh-divs" id="mhDivs" role="group" aria-label="مجالات الحل"></div>
+        </div>
+        <div class="m-main">
+          <div class="m-core" id="mCore" aria-label="محاور CORE"></div>
+          <div class="m-opt">
+            <div class="opt-head"><span class="opt-tag lat">OPTIONAL</span><h3>فروع اختيارية</h3></div>
+            <div class="branches" id="branches" role="group" aria-label="الفروع الاختيارية"></div>
+            <div class="tray" id="branchTray" role="region" aria-label="درج الفرع الاختياري"></div>
+          </div>
+        </div>
+        <div class="drawer">
+          <div class="drawer-top">
+            <p class="drawer-label"><span class="lat">TASKS</span> درج المهام</p>
+            <div class="filters" id="filters" role="group" aria-label="فلترة المجموعات"></div>
+            <span class="drawer-handle" aria-hidden="true"></span>
+          </div>
+          <div class="tags" id="tags" role="group" aria-label="اختار مهمة" data-rail></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="dossier" id="dossier" aria-label="ملف الحل">
+      <div class="d-kicker"><span class="d-code lat" id="d-code">SOL-00</span><span class="d-group" id="d-group">—</span></div>
+      <h2 class="d-title enr" id="d-title">—</h2>
+      <p class="d-obj enr" id="d-obj">—</p>
+      <div class="d-sec"><h3>الوصف المنشور</h3><p class="enr" id="d-statement">—</p></div>
+      <div class="d-sec"><h3>يناسب</h3><p class="enr" id="d-suits">—</p></div>
+      <div class="d-sec"><h3>الخطوة الأولى</h3><p class="enr" id="d-next">—</p></div>
+      <div class="d-sec d-sec-divs"><h3>المجالات</h3><div class="d-divs" id="d-divs"></div></div>
+      <div class="d-sec"><h3>مراجع مرتبطة</h3><div class="d-rel" id="d-rel"></div><p class="d-unres" id="d-unres" hidden></p></div>
+      <div class="d-cta">
+        <a class="btn" id="cta-request" href="/contact?requestType=solution">اطلب الحل ده ←</a>
+        <a class="btn ghost" id="cta-build" href="/build">كوّنه في الـ Composer</a>
+      </div>
+    </aside>
+
+    <div class="mtabs" role="group" aria-label="أقسام المهمة">
+      <button type="button" class="mtab" id="mtab-core" aria-pressed="true">المحاور</button>
+      <button type="button" class="mtab" id="mtab-opt" aria-pressed="false">الفروع</button>
+      <button type="button" class="mtab" id="mtab-dossier" aria-pressed="false">الملف</button>
+    </div>
+  </main>
+
+  <footer class="bar">
+    <div class="bar-info"><span>الحل</span><b id="bar-now">1</b><span>من</span><b id="bar-count">0</b></div>
+    <p class="bar-readout" id="bar-readout">اختار مهمة من الدرج — المحاور والفروع بتتغير معاها.</p>
+    <p class="bar-hint">أسهم الكيبورد تتنقل بين المهام · Enter يفتح الفرع</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" id="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOuX واقف عند طاولة المهام" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">SOLUTIONS</span> · طاولة المهام</p>
+      <h2 id="closed-title">الطاولة مقفولة</h2>
+      <p class="closed-msg" id="closed-msg">تعذّر قراءة الحلول من المصدر — مفيش بيانات نعرضها دلوقتي.</p>
+      <p class="closed-line" id="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"solutions","source":"src/data/solutions.ts (solutions, solutionGroups) + entityById (src/data/composer-rules.ts)","fetchedAt":"2026-12-31T22:48:54.777Z","counts":{"solutions":8,"groups":4,"layers":47,"totalRefs":106,"resolvedRefs":85,"missingRefs":21,"uniqueRefs":46,"uniqueResolved":33},"groups":[{"id":"launch","label":"Start","statement":"Something new that needs to exist publicly.","count":2},{"id":"build","label":"Build","statement":"A system that has to do real work.","count":3},{"id":"operate","label":"Operate","statement":"Something running that has to stay correct.","count":2},{"id":"reach","label":"Reach","statement":"A service that has to be found and chosen.","count":1}],"solutions":[{"id":"sol-start-business","code":"SOL-01","slug":"start-a-business","group":"launch","title":"Start a Business","shortName":"Start a Business","index":"01","objective":"A new venture needs a credible public presence and a way to receive work.","statement":"The first requirement is rarely the website. It is a coherent identity, a place that states what the business does without ambiguity, and a reliable way for a stranger to make contact. Growth work before there is something to measure tends to waste money.","suits":"Founders and small teams establishing a company, offer or practice.","nextStep":"Describe the business, the offer and who it serves. Scope and sequencing are agreed before any build starts.","searchTerms":["start a business","new company website","launch a company","business setup website","founder website"],"core":[{"label":"Identity","because":"A new entity needs a mark, a name treatment and a visual rule that can be applied without a designer present.","entityIds":["creative-brand-identity","creative-editorial"],"entities":[{"id":"creative-brand-identity","code":"CR-01","name":"Brand Identity","shortName":"Identity","route":"/creative/brand-identity","kind":"creative-capability","division":"creative","summary":"Marks, colour and typographic systems that survive scale"},{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"}],"unresolved":[]},{"label":"Public site","because":"One authoritative place describing the offer, the people and how to reach them.","entityIds":["web-corporate"],"entities":[{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"}],"unresolved":[]},{"label":"Measurement","because":"Events and analytics have to exist before campaigns are launched, not after.","entityIds":["growth-conversion-tracking","growth-analytics"],"entities":[{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."},{"id":"growth-analytics","code":"G-13","name":"Analytics","shortName":"Analytics","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Establishing a measurement baseline that survives staff changes."}],"unresolved":[]}],"optional":[{"label":"Paid acquisition","because":"Only worth committing spend once the site converts and the offer is understood by the market.","entityIds":["growth-google-ads","growth-meta-ads","growth-campaign-strategy"],"entities":[{"id":"growth-google-ads","code":"GR-01","name":"Google Advertising","shortName":"Google Ads","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Paid search, shopping and demand capture"},{"id":"growth-meta-ads","code":"GR-02","name":"Meta Advertising","shortName":"Meta Ads","route":"/growth/meta-ads","kind":"growth-channel","division":"growth","summary":"Paid social on Instagram and Facebook"},{"id":"growth-campaign-strategy","code":"G-01","name":"Campaign Strategy","shortName":"Campaign Strategy","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Deciding what is being pursued, on what evidence, before any spend is committed."}],"unresolved":[]},{"label":"Founding content","because":"Useful when the offer needs explaining in depth before it needs selling.","entityIds":["creative-editorial","growth-content-production"],"entities":[{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"},{"id":"growth-content-production","code":"G-11","name":"Content Production","shortName":"Content Production","route":"/growth/content","kind":"growth-channel","division":"growth","summary":"Producing the material that gives a campaign and a site something to point at."}],"unresolved":[]},{"label":"Internal tooling","because":"Worth considering once a manual process becomes a repeated cost.","entityIds":["software-engineering","web-internal-tools"],"entities":[],"unresolved":["software-engineering","web-internal-tools"]}],"related":[{"id":"creative-brand-identity","code":"CR-01","name":"Brand Identity","shortName":"Identity","route":"/creative/brand-identity","kind":"creative-capability","division":"creative","summary":"Marks, colour and typographic systems that survive scale"},{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"}],"relatedUnresolved":["sol-modernise-website"],"divisions":["creative","web","growth"],"resolvedCount":10,"refCount":12},{"id":"sol-launch-product","code":"SOL-02","slug":"launch-a-new-product","group":"launch","title":"Launch a New Product","shortName":"Launch a Product","index":"02","objective":"A product exists and has to be introduced to people who do not know it.","statement":"A launch is a sequence, not a campaign. The reveal has to work on a phone, in a feed, with sound off, and the destination it points at has to hold attention long enough to explain the product and take an action.","suits":"Teams releasing software, hardware, a physical product or a new service line.","nextStep":"Describe the product, who it is for, and where the launch needs to land.","searchTerms":["launch a product","product launch","product release campaign","new app launch","product reveal"],"core":[{"label":"Destination","because":"A page that explains the product, handles the questions people actually ask, and records interest.","entityIds":["web-landing","web-corporate"],"entities":[{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"}],"unresolved":["web-landing"]},{"label":"Assets","because":"A consistent set of imagery, motion and copy that works across every placement it will appear in.","entityIds":["creative-launch-content","creative-campaign","creative-product-visuals"],"entities":[{"id":"creative-campaign","code":"CR-04","name":"Campaign Creative","shortName":"Campaign","route":"/creative/campaign-creative","kind":"creative-capability","division":"creative","summary":"Assets built to be tested, not admired"},{"id":"creative-product-visuals","code":"CR-07","name":"Product Visuals","shortName":"Visuals","route":"/creative/product-visuals","kind":"creative-capability","division":"creative","summary":"Imagery that shows the actual product"}],"unresolved":["creative-launch-content"]},{"label":"Interest capture","because":"A waitlist or enquiry path that captures structured data rather than a dead link.","entityIds":["growth-conversion-tracking","web-landing"],"entities":[{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."}],"unresolved":["web-landing"]}],"optional":[{"label":"Paid distribution","because":"Determined by whether the audience is addressable or has to be built first.","entityIds":["growth-meta-ads","growth-google-ads","growth-creative-preparation"],"entities":[{"id":"growth-meta-ads","code":"GR-02","name":"Meta Advertising","shortName":"Meta Ads","route":"/growth/meta-ads","kind":"growth-channel","division":"growth","summary":"Paid social on Instagram and Facebook"},{"id":"growth-google-ads","code":"GR-01","name":"Google Advertising","shortName":"Google Ads","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Paid search, shopping and demand capture"},{"id":"growth-creative-preparation","code":"G-07","name":"Creative Preparation","shortName":"Creative Preparation","route":"/growth/meta-ads","kind":"growth-channel","division":"growth","summary":"Producing the assets campaigns need, with a stated variation axis per test."}],"unresolved":[]},{"label":"Interactive demonstration","because":"Warranted when a static image cannot communicate how the product behaves.","entityIds":["web-experience","creative-motion"],"entities":[{"id":"web-experience","code":"WEB-06","name":"Interactive & Spatial","shortName":"Experience","route":"/web/interactive-experience","kind":"web-system","division":"web","summary":"A build where the medium carries the argument"},{"id":"creative-motion","code":"CR-06","name":"Motion & Interaction","shortName":"Motion","route":"/creative/motion","kind":"creative-capability","division":"creative","summary":"A shared grammar so the whole system moves the same way"}],"unresolved":[]},{"label":"Presentation and press","because":"Where the launch needs a document rather than a feed.","entityIds":["creative-presentation","creative-editorial"],"entities":[{"id":"creative-presentation","code":"CR-08","name":"Presentation Systems","shortName":"Presentation","route":"/creative/presentation","kind":"creative-capability","division":"creative","summary":"Decks and documents that carry a decision"},{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"}],"unresolved":[]}],"related":[{"id":"growth-meta-ads","code":"GR-02","name":"Meta Advertising","shortName":"Meta Ads","route":"/growth/meta-ads","kind":"growth-channel","division":"growth","summary":"Paid social on Instagram and Facebook"}],"relatedUnresolved":["creative-launch-content","web-landing"],"divisions":["web","creative","growth"],"resolvedCount":11,"refCount":14},{"id":"sol-online-store","code":"SOL-03","slug":"build-an-online-store","group":"build","title":"Build an Online Store","shortName":"Online Store","index":"03","objective":"A business needs to take money online and know which step of the path loses people.","statement":"The catalogue, the checkout and the measurement are one system. Building the storefront without the tracking means finding out about broken paths from customers instead of from data.","suits":"Retailers, producers and service businesses selling directly.","nextStep":"Describe the catalogue, the markets it sells into and the systems that currently hold orders.","searchTerms":["online store","ecommerce website","shop website","sell products online","build a store","woocommerce"],"core":[{"label":"Storefront","because":"Catalogue structure, product pages, cart and checkout built as one path rather than assembled from templates.","entityIds":["web-ecommerce","wordpress-starter"],"entities":[{"id":"web-ecommerce","code":"WEB-02","name":"E-Commerce","shortName":"Store","route":"/web/ecommerce","kind":"web-system","division":"web","summary":"A storefront where the checkout is the product"}],"unresolved":["wordpress-starter"]},{"label":"Payment and operations","because":"Payment provider, tax, shipping and order flow reconciled with whatever system holds the stock.","entityIds":["web-ecommerce"],"entities":[{"id":"web-ecommerce","code":"WEB-02","name":"E-Commerce","shortName":"Store","route":"/web/ecommerce","kind":"web-system","division":"web","summary":"A storefront where the checkout is the product"}],"unresolved":[]},{"label":"Measurement","because":"Purchase events verified against real orders, deduplicated across browser and server.","entityIds":["growth-conversion-tracking","growth-analytics"],"entities":[{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."},{"id":"growth-analytics","code":"G-13","name":"Analytics","shortName":"Analytics","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Establishing a measurement baseline that survives staff changes."}],"unresolved":[]}],"optional":[{"label":"Product imagery","because":"Product pages convert on imagery, and consistent treatment is cheaper to produce than to retrofit.","entityIds":["creative-product-visuals","creative-editorial"],"entities":[{"id":"creative-product-visuals","code":"CR-07","name":"Product Visuals","shortName":"Visuals","route":"/creative/product-visuals","kind":"creative-capability","division":"creative","summary":"Imagery that shows the actual product"},{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"}],"unresolved":[]},{"label":"Acquisition","because":"Only after the purchase path is known to work end to end.","entityIds":["growth-google-ads","growth-meta-ads","growth-campaign-strategy"],"entities":[{"id":"growth-google-ads","code":"GR-01","name":"Google Advertising","shortName":"Google Ads","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Paid search, shopping and demand capture"},{"id":"growth-meta-ads","code":"GR-02","name":"Meta Advertising","shortName":"Meta Ads","route":"/growth/meta-ads","kind":"growth-channel","division":"growth","summary":"Paid social on Instagram and Facebook"},{"id":"growth-campaign-strategy","code":"G-01","name":"Campaign Strategy","shortName":"Campaign Strategy","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Deciding what is being pursued, on what evidence, before any spend is committed."}],"unresolved":[]},{"label":"Hosting and upkeep","because":"A store that nobody maintains is an availability risk with a brand attached.","entityIds":["wordpress-maintenance","wp-svc-performance","wp-svc-backup"],"entities":[{"id":"wp-svc-performance","code":"WPS-04","name":"Performance","shortName":"Performance","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Measurement-led removal of the specific work that makes a WordPress site slow."},{"id":"wp-svc-backup","code":"WPS-06","name":"Backup & Recovery","shortName":"Backup & Recovery","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Backups that have been restored at least once, because an untested backup is only a hypothesis."}],"unresolved":["wordpress-maintenance"]}],"related":[{"id":"web-ecommerce","code":"WEB-02","name":"E-Commerce","shortName":"Store","route":"/web/ecommerce","kind":"web-system","division":"web","summary":"A storefront where the checkout is the product"},{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."}],"relatedUnresolved":["wordpress-starter"],"divisions":["web","growth","creative","wordpress"],"resolvedCount":11,"refCount":13},{"id":"sol-operations","code":"SOL-04","slug":"digitise-operations","group":"operate","title":"Digitise Operations","shortName":"Digitise Operations","index":"04","objective":"Work is spread across spreadsheets, inboxes and desktop tools that only one person understands.","statement":"The question is rarely \"which app\" but \"what is the actual process, and where does it break\". Consolidating a process onto one system with real permissions is a larger change than adopting new software, and pretending otherwise produces fragile results.","suits":"Organisations with manual handoffs, duplicated data entry or single points of failure.","nextStep":"Describe the process, who performs it today, and what happens when it is done wrong.","searchTerms":["digitise operations","automate operations","internal portal","workflow software","custom admin system","replace spreadsheets"],"core":[{"label":"Process and data model","because":"A written model of the process and the data it produces, before anything is built on top of it.","entityIds":["web-application","web-dashboard"],"entities":[{"id":"web-application","code":"WEB-03","name":"Web Application","shortName":"Application","route":"/web/web-application","kind":"web-system","division":"web","summary":"Software where the user is doing work"},{"id":"web-dashboard","code":"WEB-05","name":"Admin & Reporting","shortName":"Dashboard","route":"/web/admin-dashboard","kind":"web-system","division":"web","summary":"An internal view over operational data"}],"unresolved":[]},{"label":"Authenticated surface","because":"Role-scoped access so people see their own work and cannot alter someone else's.","entityIds":["web-portal","web-dashboard"],"entities":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"},{"id":"web-dashboard","code":"WEB-05","name":"Admin & Reporting","shortName":"Dashboard","route":"/web/admin-dashboard","kind":"web-system","division":"web","summary":"An internal view over operational data"}],"unresolved":[]},{"label":"Workstation tooling","because":"Desktop tools already maintained by KNOuX for maintenance, file organisation and file-level privacy.","entityIds":["sw-repair","sw-organizer","software-maintenance"],"entities":[{"id":"sw-repair","code":"SW-03","name":"KNOuX Repair","shortName":"Repair","route":"/products/knoux-repair","kind":"product","division":"software","summary":"Diagnostics, repair and recovery workstation"},{"id":"sw-organizer","code":"SW-04","name":"KNOuX SmartOrganizer","shortName":"Organizer","route":"/products/knoux-smartorganizer","kind":"product","division":"software","summary":"Local-first file organization utility"}],"unresolved":["software-maintenance"]}],"optional":[{"label":"Interface design","because":"Necessary when staff will use the tool for hours a day; not necessary for an occasional view.","entityIds":["creative-ui-ux","creative-motion"],"entities":[{"id":"creative-ui-ux","code":"CR-02","name":"UI / UX Architecture","shortName":"Interface","route":"/creative/ui-ux","kind":"creative-capability","division":"creative","summary":"The structure of how a system is understood and used"},{"id":"creative-motion","code":"CR-06","name":"Motion & Interaction","shortName":"Motion","route":"/creative/motion","kind":"creative-capability","division":"creative","summary":"A shared grammar so the whole system moves the same way"}],"unresolved":[]},{"label":"Data protection","because":"Relevant wherever the process touches records that must stay private.","entityIds":["software-security","wp-svc-security"],"entities":[{"id":"wp-svc-security","code":"WPS-05","name":"Security","shortName":"Security","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."}],"unresolved":["software-security"]},{"label":"In-house engineering tools","because":"Where a team maintains its own systems and needs verification and release tooling.","entityIds":["sw-forge","software-engineering"],"entities":[{"id":"sw-forge","code":"SW-02","name":"KNOuX Forge","shortName":"Forge","route":"/products/kforge","kind":"product","division":"software","summary":"Local-first engineering command center"}],"unresolved":["software-engineering"]}],"related":[{"id":"web-application","code":"WEB-03","name":"Web Application","shortName":"Application","route":"/web/web-application","kind":"web-system","division":"web","summary":"Software where the user is doing work"},{"id":"web-dashboard","code":"WEB-05","name":"Admin & Reporting","shortName":"Dashboard","route":"/web/admin-dashboard","kind":"web-system","division":"web","summary":"An internal view over operational data"},{"id":"sw-organizer","code":"SW-04","name":"KNOuX SmartOrganizer","shortName":"Organizer","route":"/products/knoux-smartorganizer","kind":"product","division":"software","summary":"Local-first file organization utility"}],"relatedUnresolved":[],"divisions":["web","software","creative","wordpress"],"resolvedCount":10,"refCount":13},{"id":"sol-portal","code":"SOL-05","slug":"create-a-customer-portal","group":"build","title":"Create a Customer Portal","shortName":"Customer Portal","index":"05","objective":"Customers should be able to see and act on their own information without contacting staff.","statement":"A portal succeeds when a support conversation stops being necessary. That means the data shown has to be correct, the actions have to be safe, and the boundary between customers has to hold.","suits":"Businesses with repeat customers, memberships, bookings, subscriptions or long-running orders.","nextStep":"Describe the customers, what they need to see, and which tasks should stop requiring staff.","searchTerms":["customer portal","client portal","member area","customer login","self service portal"],"core":[{"label":"Portal surface","because":"Authenticated pages scoped to one person, verified server-side rather than in the interface.","entityIds":["web-portal"],"entities":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"}],"unresolved":[]},{"label":"Account and recovery","because":"Identity, session handling and account recovery, integrated with any existing system of record.","entityIds":["web-portal","web-application"],"entities":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"},{"id":"web-application","code":"WEB-03","name":"Web Application","shortName":"Application","route":"/web/web-application","kind":"web-system","division":"web","summary":"Software where the user is doing work"}],"unresolved":[]},{"label":"Self-service actions","because":"The specific tasks staff currently handle by email or phone, moved into the portal.","entityIds":["web-portal","web-booking"],"entities":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"}],"unresolved":["web-booking"]}],"optional":[{"label":"Payments","because":"Required only where the portal is also a billing surface.","entityIds":["web-ecommerce","growth-conversion-tracking"],"entities":[{"id":"web-ecommerce","code":"WEB-02","name":"E-Commerce","shortName":"Store","route":"/web/ecommerce","kind":"web-system","division":"web","summary":"A storefront where the checkout is the product"},{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."}],"unresolved":[]},{"label":"Growth work on the public site","because":"A portal that few people reach needs the acquisition work that precedes it.","entityIds":["web-corporate","growth-technical-seo"],"entities":[{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"},{"id":"growth-technical-seo","code":"G-12","name":"Technical SEO","shortName":"Technical SEO","route":"/growth/seo","kind":"growth-channel","division":"growth","summary":"Fixing the parts of a site that decide whether search engines can use it at all."}],"unresolved":[]},{"label":"Content and onboarding","because":"Where the portal needs explanation for first-time users.","entityIds":["creative-editorial","growth-content-production"],"entities":[{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"},{"id":"growth-content-production","code":"G-11","name":"Content Production","shortName":"Content Production","route":"/growth/content","kind":"growth-channel","division":"growth","summary":"Producing the material that gives a campaign and a site something to point at."}],"unresolved":[]}],"related":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"},{"id":"web-application","code":"WEB-03","name":"Web Application","shortName":"Application","route":"/web/web-application","kind":"web-system","division":"web","summary":"Software where the user is doing work"},{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."}],"relatedUnresolved":[],"divisions":["web","growth","creative"],"resolvedCount":10,"refCount":11},{"id":"sol-local","code":"SOL-06","slug":"promote-a-local-business","group":"reach","title":"Promote a Local Business","shortName":"Local Business","index":"06","objective":"A business needs the people who are nearby to find it, understand it and choose it.","statement":"Local acquisition is mostly about being correct and findable: accurate listings, a page that states the practical details, and a route to contact that works on a phone. Volume is rarely the constraint.","suits":"Restaurants, clinics, trades, studios, retailers and any business with a catchment area.","nextStep":"Describe the location, the catchment, and how customers currently find and contact the business.","searchTerms":["local business marketing","restaurant website","clinic website","local seo","shop promotion","near me"],"core":[{"label":"Local presence","because":"A page carrying the practical facts people need: what it is, where it is, when it is open, how to reach it.","entityIds":["web-corporate","creative-editorial"],"entities":[{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"},{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"}],"unresolved":[]},{"label":"Local discoverability","because":"Structured data, consistent listings and a crawlable site so map and search results resolve correctly.","entityIds":["growth-local-visibility","growth-technical-seo"],"entities":[{"id":"growth-technical-seo","code":"G-12","name":"Technical SEO","shortName":"Technical SEO","route":"/growth/seo","kind":"growth-channel","division":"growth","summary":"Fixing the parts of a site that decide whether search engines can use it at all."}],"unresolved":["growth-local-visibility"]},{"label":"Enquiry path","because":"Calls, messages and bookings recorded so the channel can be judged rather than guessed.","entityIds":["growth-conversion-tracking","web-landing"],"entities":[{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."}],"unresolved":["web-landing"]}],"optional":[{"label":"Social presence","because":"Matters where the audience already spends time, and only if production is sustainable.","entityIds":["growth-social","creative-social-content"],"entities":[{"id":"growth-social","code":"GR-03","name":"Social Media","shortName":"Social","route":"/growth/social","kind":"growth-channel","division":"growth","summary":"Organic short-form production and publishing"},{"id":"creative-social-content","code":"CR-05","name":"Social Content","shortName":"Social","route":"/creative/social-content","kind":"creative-capability","division":"creative","summary":"Short-form material built on a publishing rhythm"}],"unresolved":[]},{"label":"Paid local search","because":"Useful for time-limited promotions; less useful as a substitute for being findable.","entityIds":["growth-google-ads","growth-campaign-strategy"],"entities":[{"id":"growth-google-ads","code":"GR-01","name":"Google Advertising","shortName":"Google Ads","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Paid search, shopping and demand capture"},{"id":"growth-campaign-strategy","code":"G-01","name":"Campaign Strategy","shortName":"Campaign Strategy","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Deciding what is being pursued, on what evidence, before any spend is committed."}],"unresolved":[]},{"label":"Menu, catalogue or booking system","because":"Where the business trades on a specific transaction that the site should handle.","entityIds":["wordpress-starter","web-booking","web-portal"],"entities":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"}],"unresolved":["wordpress-starter","web-booking"]}],"related":[{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"},{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"}],"relatedUnresolved":["growth-local-visibility"],"divisions":["web","creative","growth"],"resolvedCount":9,"refCount":13},{"id":"sol-academy","code":"SOL-07","slug":"build-an-academy-platform","group":"build","title":"Build an Academy Platform","shortName":"Academy Platform","index":"07","objective":"Structured knowledge has to be delivered to a defined group of learners.","statement":"An academy is a delivery problem before it is a technology problem. The content hierarchy, the cohort model and the assessment decisions determine the platform; the platform is chosen afterwards to serve them.","suits":"Training providers, professional practices, membership bodies and internal learning programmes.","nextStep":"Describe the subject, the audience, the delivery format and how learners are currently supported.","searchTerms":["academy platform","online course website","learning platform","training website","lms website","sell courses"],"core":[{"label":"Programme design","because":"The curriculum hierarchy and content production plan, established before any platform decision.","entityIds":["creative-editorial","growth-content-production"],"entities":[{"id":"creative-editorial","code":"CR-03","name":"Web Art Direction","shortName":"Art Direction","route":"/creative/art-direction","kind":"creative-capability","division":"creative","summary":"The visual standard a site holds itself to"},{"id":"growth-content-production","code":"G-11","name":"Content Production","shortName":"Content Production","route":"/growth/content","kind":"growth-channel","division":"growth","summary":"Producing the material that gives a campaign and a site something to point at."}],"unresolved":[]},{"label":"Delivery surface","because":"A gated, authenticated surface carrying the syllabus, materials and learner state.","entityIds":["web-portal","web-application","wordpress-starter"],"entities":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"},{"id":"web-application","code":"WEB-03","name":"Web Application","shortName":"Application","route":"/web/web-application","kind":"web-system","division":"web","summary":"Software where the user is doing work"}],"unresolved":["wordpress-starter"]},{"label":"Enrolment path","because":"How a visitor becomes a registered, paying or confirmed learner, and how that is recorded.","entityIds":["web-ecommerce","growth-conversion-tracking","web-landing"],"entities":[{"id":"web-ecommerce","code":"WEB-02","name":"E-Commerce","shortName":"Store","route":"/web/ecommerce","kind":"web-system","division":"web","summary":"A storefront where the checkout is the product"},{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","shortName":"Conversion Tracking Setup","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Making sure the numbers a decision rests on are actually measured, once, without double counting."}],"unresolved":["web-landing"]}],"optional":[{"label":"Enrolment campaigns","because":"Where the audience is not yet known and has to be built before enrolment is possible.","entityIds":["growth-content","growth-google-ads","creative-campaign"],"entities":[{"id":"growth-content","code":"GR-04","name":"Content Systems","shortName":"Content","route":"/growth/content","kind":"growth-channel","division":"growth","summary":"Material that earns attention over time"},{"id":"growth-google-ads","code":"GR-01","name":"Google Advertising","shortName":"Google Ads","route":"/growth/google-ads","kind":"growth-channel","division":"growth","summary":"Paid search, shopping and demand capture"},{"id":"creative-campaign","code":"CR-04","name":"Campaign Creative","shortName":"Campaign","route":"/creative/campaign-creative","kind":"creative-capability","division":"creative","summary":"Assets built to be tested, not admired"}],"unresolved":[]},{"label":"Interface design","because":"A learner-facing surface is a product, and defaults are rarely appropriate for study.","entityIds":["creative-ui-ux","creative-presentation"],"entities":[{"id":"creative-ui-ux","code":"CR-02","name":"UI / UX Architecture","shortName":"Interface","route":"/creative/ui-ux","kind":"creative-capability","division":"creative","summary":"The structure of how a system is understood and used"},{"id":"creative-presentation","code":"CR-08","name":"Presentation Systems","shortName":"Presentation","route":"/creative/presentation","kind":"creative-capability","division":"creative","summary":"Decks and documents that carry a decision"}],"unresolved":[]},{"label":"Media production","because":"Where the curriculum depends on recorded material that does not exist yet.","entityIds":["creative-social-content","creative-motion"],"entities":[{"id":"creative-social-content","code":"CR-05","name":"Social Content","shortName":"Social","route":"/creative/social-content","kind":"creative-capability","division":"creative","summary":"Short-form material built on a publishing rhythm"},{"id":"creative-motion","code":"CR-06","name":"Motion & Interaction","shortName":"Motion","route":"/creative/motion","kind":"creative-capability","division":"creative","summary":"A shared grammar so the whole system moves the same way"}],"unresolved":[]}],"related":[{"id":"web-portal","code":"WEB-04","name":"Customer Portal","shortName":"Portal","route":"/web/customer-portal","kind":"web-system","division":"web","summary":"Authenticated space for customers or members"},{"id":"growth-content","code":"GR-04","name":"Content Systems","shortName":"Content","route":"/growth/content","kind":"growth-channel","division":"growth","summary":"Material that earns attention over time"}],"relatedUnresolved":["wordpress-starter"],"divisions":["creative","growth","web"],"resolvedCount":13,"refCount":15},{"id":"sol-modernise","code":"SOL-08","slug":"modernise-an-existing-website","group":"operate","title":"Modernise an Existing Website","shortName":"Modernise a Site","index":"08","objective":"An existing site is slow, fragile, insecure, or impossible for the team to update safely.","statement":"A rebuild is not automatically the answer. Most sites that feel broken have one or two specific causes, and identifying them is cheaper than replacing the whole thing. Where a rebuild is genuinely required, the migration has to be treated as a project of its own.","suits":"Organisations carrying an ageing site, a compromised install, or a site nobody can safely publish to.","nextStep":"Describe what is failing, when it started, and who maintains the site today.","searchTerms":["website slow","rebuild my website","website redesign","hacked website","website not working","modernise website"],"core":[{"label":"Diagnosis","because":"Measured findings on what is actually slow, broken or unreachable, before any decision is taken.","entityIds":["web-performance-audit","wp-svc-performance","growth-technical-seo"],"entities":[{"id":"wp-svc-performance","code":"WPS-04","name":"Performance","shortName":"Performance","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Measurement-led removal of the specific work that makes a WordPress site slow."},{"id":"growth-technical-seo","code":"G-12","name":"Technical SEO","shortName":"Technical SEO","route":"/growth/seo","kind":"growth-channel","division":"growth","summary":"Fixing the parts of a site that decide whether search engines can use it at all."}],"unresolved":["web-performance-audit"]},{"label":"Remediation","because":"Targeted repair of the identified causes, with a restore path established first.","entityIds":["wp-svc-performance","wp-svc-security","wp-svc-backup","wp-svc-maintenance"],"entities":[{"id":"wp-svc-performance","code":"WPS-04","name":"Performance","shortName":"Performance","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Measurement-led removal of the specific work that makes a WordPress site slow."},{"id":"wp-svc-security","code":"WPS-05","name":"Security","shortName":"Security","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."},{"id":"wp-svc-backup","code":"WPS-06","name":"Backup & Recovery","shortName":"Backup & Recovery","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Backups that have been restored at least once, because an untested backup is only a hypothesis."},{"id":"wp-svc-maintenance","code":"WPS-03","name":"Maintenance","shortName":"Maintenance","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Recurring work that keeps an install patched, current and reversible."}],"unresolved":[]}],"optional":[{"label":"Rebuild","because":"Where the diagnosis shows the platform itself is the constraint.","entityIds":["web-corporate","wp-svc-migration","wp-svc-headless"],"entities":[{"id":"web-corporate","code":"WEB-01","name":"Institutional Website","shortName":"Website","route":"/web/corporate-site","kind":"web-system","division":"web","summary":"A site that has to stay correct for years"},{"id":"wp-svc-migration","code":"WPS-02","name":"Migration","shortName":"Migration","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Moving an existing WordPress site onto a new host or architecture without losing content, URLs or behaviour."},{"id":"wp-svc-headless","code":"WPS-07","name":"Headless & Decoupled","shortName":"Headless & Decoupled","route":"/web","kind":"bundle","division":"wordpress","summary":"WordPress retained as the editorial system while delivery moves to an edge-rendered frontend."}],"unresolved":[]},{"label":"Editorial system","because":"Where the difficulty is publishing rather than serving pages.","entityIds":["wordpress-theme","wordpress-blocks","wordpress-maintenance"],"entities":[],"unresolved":["wordpress-theme","wordpress-blocks","wordpress-maintenance"]},{"label":"Recovery planning","because":"Essential where the site has already been compromised.","entityIds":["wp-svc-backup","wp-svc-security"],"entities":[{"id":"wp-svc-backup","code":"WPS-06","name":"Backup & Recovery","shortName":"Backup & Recovery","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Backups that have been restored at least once, because an untested backup is only a hypothesis."},{"id":"wp-svc-security","code":"WPS-05","name":"Security","shortName":"Security","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Hardening and monitoring of a WordPress install, with a written boundary between protection and intrusion response."}],"unresolved":[]}],"related":[{"id":"wp-svc-performance","code":"WPS-04","name":"Performance","shortName":"Performance","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Measurement-led removal of the specific work that makes a WordPress site slow."},{"id":"wp-svc-migration","code":"WPS-02","name":"Migration","shortName":"Migration","route":"/wordpress","kind":"bundle","division":"wordpress","summary":"Moving an existing WordPress site onto a new host or architecture without losing content, URLs or behaviour."}],"relatedUnresolved":["web-performance-audit"],"divisions":["wordpress","growth","web"],"resolvedCount":11,"refCount":15}]};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FINE = window.matchMedia('(pointer: fine)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['طاولة المهام جاهزة — اختار مهمة من الدرج.'],
+    act: ['كل محور CORE جنبه سبب مكتوب، مش زينة.', 'الفرع الاختياري بيتفتح في درجه، مش بيوسّع الطاولة.', 'المرجع اللي مش مسجّل في السجل بنعدّه ونقوله بصراحة.', 'الحل مهمة كاملة — المحاور بتتوازى، مش قائمة خدمات.', 'الملف على اليسار فيه الوصف والخطوة الأولى.'],
+    serious: ['مفيش بيانات نعرضها دلوقتي — جرّب بعد شوية.']
+  };
+  const DIV_LABEL = { creative: 'Creative', web: 'Web', growth: 'Growth', wordpress: 'WordPress', software: 'Software' };
+  const DIV_COLOR = { creative: '#df8bff', web: '#8fb8ff', growth: '#e5a63b', wordpress: '#62d4be', software: '#ff9d7a' };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const divColor = (d) => DIV_COLOR[d] || '#ceb3fa';
+  const divLabel = (d) => DIV_LABEL[d] || d;
+
+  let solutions = [];
+  let groups = [];
+  let activeGroup = 'all';
+  let filtered = [];
+  let current = 0;
+  let openBranch = -1;
+  let bubbleCount = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function setReadout(text) { const n = $('bar-readout'); if (n) n.textContent = text; }
+
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = $('closed-mascot');
+    if (img) {
+      img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png';
+      img.alt = empty ? 'KNOuX واقف مستني على الطاولة' : 'KNOuX واقف عند الطاولة';
+    }
+    $('closed-title').textContent = empty ? 'الطاولة فاضية' : 'الطاولة مقفولة';
+    $('closed-msg').textContent = empty ? 'السجل رجع من غير حلول — مفيش مهام على الطاولة.' : 'تعذّر قراءة الحلول من المصدر — مفيش بيانات نعرضها دلوقتي.';
+    $('closed-line').textContent = PERSONA.serious[0];
+    $('closed').hidden = false;
+    $('stage').style.visibility = 'hidden';
+    const bar = document.querySelector('.bar'); if (bar) bar.style.visibility = 'hidden';
+    const head = document.querySelector('.head'); if (head) head.style.visibility = 'hidden';
+    $('closed-retry').onclick = () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('state');
+      try { history.replaceState(null, '', url.toString()); location.reload(); }
+      catch (error) { location.href = url.toString(); }
+    };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  function groupLabel(id) {
+    const g = groups.find((x) => x.id === id);
+    return g ? g.label : id;
+  }
+
+  function renderCounts() {
+    const c = (DATA && DATA.counts) || {};
+    const totalRefs = Number.isFinite(c.totalRefs) ? c.totalRefs : solutions.reduce((a, s) => a + (s.refCount || 0), 0);
+    const resolvedRefs = Number.isFinite(c.resolvedRefs) ? c.resolvedRefs : solutions.reduce((a, s) => a + (s.resolvedCount || 0), 0);
+    const missing = Number.isFinite(c.missingRefs) ? c.missingRefs : Math.max(0, totalRefs - resolvedRefs);
+    $('sp-sol').textContent = String(solutions.length);
+    $('sp-grp').textContent = String(groups.length);
+    $('sp-ok').textContent = String(resolvedRefs);
+    $('sp-all').textContent = String(totalRefs);
+    $('sp-miss').textContent = String(missing);
+    const when = new Date(DATA.fetchedAt);
+    if (!Number.isNaN(when.getTime())) { $('src-at').textContent = fmtStamp.format(when) + ' UTC'; $('src-at').title = String(DATA.fetchedAt); }
+  }
+
+  function renderFilters() {
+    const host = $('filters'); host.textContent = '';
+    const add = (id, label, count, title) => {
+      const b = el('button', 'gcat'); b.type = 'button'; b.dataset.group = id;
+      b.setAttribute('aria-pressed', activeGroup === id ? 'true' : 'false');
+      if (title) b.title = title;
+      const gl = el('span', /^[A-Za-z0-9 ]+$/.test(label) ? 'gl lat' : 'gl', label);
+      b.append(gl, el('span', 'gn', String(count)));
+      b.addEventListener('click', () => setGroup(id));
+      host.appendChild(b);
+    };
+    add('all', 'الكل', solutions.length, 'كل الحلول');
+    groups.forEach((g) => add(g.id, g.label, solutions.filter((s) => s.group === g.id).length, g.statement || g.label));
+  }
+
+  function setGroup(id) {
+    activeGroup = id;
+    filtered = solutions.filter((s) => activeGroup === 'all' || s.group === activeGroup);
+    renderFilters();
+    renderTags();
+    if (filtered.length) selectSolution(0, { announce: true });
+    else {
+      $('bar-now').textContent = '0'; $('bar-count').textContent = '0';
+      setReadout('مفيش حلول في المجموعة دي.');
+    }
+  }
+
+  function renderTags() {
+    const host = $('tags'); host.textContent = '';
+    filtered.forEach((s, i) => {
+      const b = el('button', 'tag'); b.type = 'button'; b.dataset.code = s.code; b.dataset.id = s.id;
+      b.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      b.setAttribute('aria-label', s.title + ' — ' + s.code + ' — مجموعة ' + groupLabel(s.group));
+      b.append(el('span', 'tcode lat', s.code), el('span', 'ttl enr', s.title));
+      b.addEventListener('click', () => selectSolution(i, { announce: true }));
+      host.appendChild(b);
+    });
+  }
+
+  function entityChip(e) {
+    const a = el('a', 'chip'); a.href = e.route; a.dataset.entity = e.id;
+    a.style.setProperty('--dc', divColor(e.division));
+    a.title = e.name + ' — ' + e.summary;
+    a.setAttribute('aria-label', e.code + ' ' + e.name + ' — ' + e.summary);
+    a.append(el('span', 'chip-code lat', e.code), el('span', 'chip-name', e.shortName));
+    return a;
+  }
+  function missingChip(ids) {
+    const n = ids.length;
+    const s = el('span', 'chip chip-missing');
+    s.title = 'مرجع مش مسجّل في السجل: ' + ids.join(', ');
+    s.setAttribute('aria-label', n === 1 ? 'مرجع واحد غير مسجّل في السجل' : n + ' مراجع غير مسجّلة في السجل');
+    const num = el('b', 'lat', '+' + n); num.setAttribute('dir', 'ltr');
+    s.append(num, document.createTextNode(' غير مسجّل'));
+    return s;
+  }
+  function branchMeta(layer) {
+    const ok = (layer.entities || []).length;
+    const miss = (layer.unresolved || []).length;
+    return ok + ' مرجع مسجّل' + (miss ? ' · ' + miss + ' غير مسجّل' : '');
+  }
+
+  function fillDivisions(host, divisions) {
+    host.textContent = '';
+    (divisions || []).forEach((d) => {
+      const c = el('span', 'd-div'); c.style.setProperty('--dc', divColor(d));
+      c.append(document.createElement('i'), document.createTextNode(divLabel(d)));
+      host.appendChild(c);
+    });
+  }
+
+  function renderMission(s) {
+    $('mh-code').textContent = s.code;
+    $('mh-group').textContent = groupLabel(s.group);
+    $('mh-title').textContent = s.title;
+    $('mh-obj').textContent = s.objective;
+    const sc = $('mh-score'); sc.textContent = '';
+    sc.append(el('b', null, String(s.resolvedCount)), document.createTextNode(' من '), el('b', null, String(s.refCount)), document.createTextNode(' مرجع مسجّل'));
+    fillDivisions($('mhDivs'), s.divisions);
+
+    const core = $('mCore'); core.textContent = '';
+    (s.core || []).forEach((layer, i) => {
+      const card = el('article', 'rail-card'); card.style.setProperty('--i', String(i));
+      const top = el('div', 'rail-top');
+      top.append(el('span', 'rail-no', String(i + 1).padStart(2, '0')), el('h3', 'rail-label en', layer.label), el('span', 'rail-tag lat', 'CORE'));
+      card.append(top, el('p', 'rail-why enr', layer.because));
+      const chips = el('div', 'rail-chips');
+      (layer.entities || []).forEach((e) => chips.appendChild(entityChip(e)));
+      if (layer.unresolved && layer.unresolved.length) chips.appendChild(missingChip(layer.unresolved));
+      card.appendChild(chips);
+      core.appendChild(card);
+    });
+
+    const branches = $('branches'); branches.textContent = '';
+    (s.optional || []).forEach((layer, i) => {
+      const b = el('button', 'branch'); b.type = 'button'; b.dataset.index = String(i);
+      b.setAttribute('aria-expanded', 'false');
+      b.setAttribute('aria-controls', 'branchTray');
+      b.setAttribute('aria-label', 'فرع اختياري: ' + layer.label + ' — ' + branchMeta(layer));
+      const bl = el('span', 'bl');
+      bl.append(el('span', 'bname en', layer.label), el('span', 'bmeta', branchMeta(layer)));
+      const chev = el('span', 'chev'); chev.setAttribute('aria-hidden', 'true');
+      b.append(bl, chev);
+      b.addEventListener('click', () => toggleBranch(i));
+      branches.appendChild(b);
+    });
+  }
+
+  function renderTray(index) {
+    const tray = $('branchTray'); tray.textContent = '';
+    tray.classList.toggle('open', index != null);
+    const s = filtered[current];
+    const layer = s && index != null ? (s.optional || [])[index] : null;
+    if (!layer) {
+      tray.setAttribute('aria-label', 'درج الفرع الاختياري');
+      tray.appendChild(el('p', 'tray-empty', 'افتح فرع من فوق — السبب والمراجع المسجّلة بيظهروا هنا.'));
+      return;
+    }
+    tray.setAttribute('aria-label', 'الفرع الاختياري: ' + layer.label);
+    tray.append(el('span', 'tray-code lat', 'OPTIONAL · B' + (index + 1)), el('h4', 'tray-title enr', layer.label), el('p', 'tray-why enr', layer.because));
+    const chips = el('div', 'rail-chips');
+    (layer.entities || []).forEach((e) => chips.appendChild(entityChip(e)));
+    if (layer.unresolved && layer.unresolved.length) chips.appendChild(missingChip(layer.unresolved));
+    tray.appendChild(chips);
+  }
+
+  function syncBranches() {
+    const rows = $('branches').children;
+    for (let k = 0; k < rows.length; k++) rows[k].setAttribute('aria-expanded', k === openBranch ? 'true' : 'false');
+  }
+  function toggleBranch(i) {
+    openBranch = openBranch === i ? -1 : i;
+    syncBranches();
+    renderTray(openBranch);
+    const s = filtered[current];
+    const layer = s && openBranch >= 0 ? (s.optional || [])[openBranch] : null;
+    if (layer) {
+      const miss = (layer.unresolved || []).length;
+      setReadout('الفرع «' + layer.label + '» — ' + (layer.entities || []).length + ' مرجع مسجّل' + (miss ? ' · ' + miss + ' غير مسجّل' : '') + '.');
+      say('act');
+    } else if (s) {
+      setReadout(s.title + ' — ' + (s.core || []).length + ' محاور · ' + (s.optional || []).length + ' فروع.');
+    }
+  }
+  function closeBranch() {
+    if (openBranch < 0) return;
+    const i = openBranch; openBranch = -1;
+    syncBranches();
+    renderTray(-1);
+    const rows = $('branches').children;
+    if (rows[i]) rows[i].focus({ preventScroll: true });
+  }
+
+  function renderDossier(s) {
+    $('d-code').textContent = s.code;
+    $('d-group').textContent = groupLabel(s.group);
+    $('d-title').textContent = s.title;
+    $('d-obj').textContent = s.objective;
+    $('d-statement').textContent = s.statement;
+    $('d-suits').textContent = s.suits;
+    $('d-next').textContent = s.nextStep;
+    fillDivisions($('d-divs'), s.divisions);
+    const rel = $('d-rel'); rel.textContent = '';
+    (s.related || []).forEach((e) => {
+      const a = el('a', 'rel'); a.href = e.route; a.dataset.entity = e.id;
+      a.title = e.name + ' — ' + e.summary;
+      a.setAttribute('aria-label', e.code + ' ' + e.name + ' — ' + e.summary);
+      a.append(el('span', 'rel-code lat', e.code), el('span', 'rel-name en', e.name));
+      rel.appendChild(a);
+    });
+    const unres = $('d-unres'); const miss = (s.relatedUnresolved || []).length;
+    unres.hidden = miss === 0;
+    unres.textContent = miss ? (miss === 1 ? 'و مرجع واحد مرتبط مش مسجّل في السجل.' : 'و ' + miss + ' مراجع مرتبطة مش مسجّلة في السجل.') : '';
+    const req = $('cta-request');
+    req.href = '/contact?requestType=solution&items=' + encodeURIComponent(s.title);
+    req.setAttribute('aria-label', 'اطلب ' + s.title + ' — يفتح نموذج التواصل بنوع solution');
+    $('cta-build').href = '/build';
+  }
+
+  function hitBack() {
+    if (REDUCE) return;
+    const back = $('mapBack'); if (!back) return;
+    back.classList.remove('hit');
+    void back.offsetWidth;
+    back.classList.add('hit');
+  }
+
+  function selectSolution(i, { announce = true } = {}) {
+    if (!filtered.length) return;
+    current = (i + filtered.length) % filtered.length;
+    const s = filtered[current];
+    renderMission(s);
+    openBranch = (s.optional || []).length ? 0 : -1;
+    syncBranches();
+    renderTray(openBranch);
+    renderDossier(s);
+    const rows = $('tags').children;
+    for (let k = 0; k < rows.length; k++) rows[k].setAttribute('aria-pressed', k === current ? 'true' : 'false');
+    $('bar-now').textContent = String(current + 1);
+    $('bar-count').textContent = String(filtered.length);
+    setReadout(s.title + ' — ' + (s.core || []).length + ' محاور · ' + (s.optional || []).length + ' فروع · ' + s.resolvedCount + ' من ' + s.refCount + ' مرجع مسجّل.');
+    hitBack();
+    if (announce && bubbleCount < 8) say('act');
+  }
+
+  function setTab(tab) {
+    $('stage').dataset.mtab = tab;
+    [['core', 'mtab-core'], ['opt', 'mtab-opt'], ['dossier', 'mtab-dossier']].forEach(([key, id]) => {
+      const b = $(id); if (b) b.setAttribute('aria-pressed', key === tab ? 'true' : 'false');
+    });
+  }
+
+  function bindKeys() {
+    const tags = $('tags');
+    tags.addEventListener('keydown', (e) => {
+      if (!filtered.length) return;
+      let next = null;
+      if (e.key === 'ArrowLeft') next = current + 1;
+      else if (e.key === 'ArrowRight') next = current - 1;
+      else if (e.key === 'ArrowUp') next = current - 1;
+      else if (e.key === 'ArrowDown') next = current + 1;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = filtered.length - 1;
+      if (next == null) return;
+      e.preventDefault();
+      selectSolution(next, { announce: true });
+      const row = tags.children[current]; if (row) row.focus();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openBranch >= 0) closeBranch(); });
+  }
+
+  function bindTilt() {
+    if (!FINE || REDUCE) return;
+    const area = $('board'); const back = $('mapBack'); if (!area || !back) return;
+    let raf = 0;
+    area.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const r = area.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        back.style.transform = 'perspective(1100px) rotateX(' + (2 - ny * 8).toFixed(2) + 'deg) rotateY(' + (nx * 10).toFixed(2) + 'deg) scale(1.008)';
+      });
+    });
+    area.addEventListener('pointerleave', () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } back.style.transform = ''; });
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.solutions) || !DATA.solutions.length) { showClosed('error'); return; }
+    solutions = DATA.solutions;
+    groups = Array.isArray(DATA.groups) ? DATA.groups : [];
+    renderCounts();
+    filtered = solutions.slice();
+    renderFilters();
+    renderTags();
+    selectSolution(0, { announce: false });
+    $('mtab-core').addEventListener('click', () => setTab('core'));
+    $('mtab-opt').addEventListener('click', () => setTab('opt'));
+    $('mtab-dossier').addEventListener('click', () => setTab('dossier'));
+    bindKeys();
+    bindTilt();
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') { solutions = []; showClosed('empty'); }
+  else render();
+})();
+</script>
+</body>
+</html>

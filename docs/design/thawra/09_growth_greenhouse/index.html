@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-page="growth-greenhouse">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البيت الزجاجي — النمو · KNOuX</title>
+<style>
+:root{--bg-0:#080611;--brand:#8a5cf3;--gold:#e5a63b;--violet-soft:#ceb3fa;--text-1:#f5f1ff;--text-2:#d3c9ea;--text-3:#a99fc5;--line:rgba(206,179,250,.18);--leaf:#7ddc9a;--leaf-2:#2e9a5c;--water:#5fc8e8;--sans:"Segoe UI","Noto Sans Arabic","Tahoma",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{background:var(--bg-0);color:var(--text-1);font-family:var(--sans);font-size:14px;line-height:1.5;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.lat{direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.room{position:fixed;inset:0;overflow:hidden;background:
+  radial-gradient(60% 54% at 22% 16%, rgba(125,220,154,.10), transparent 64%),
+  radial-gradient(54% 54% at 86% 88%, rgba(138,92,243,.18), transparent 70%),
+  radial-gradient(40% 36% at 60% 0%, rgba(229,166,59,.12), transparent 70%),
+  linear-gradient(180deg,#070a12 0%,#0d1220 48%,#070a12 100%)}
+.room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(rgba(206,179,250,.12) 1px,transparent 1.2px);background-size:28px 28px;-webkit-mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%);mask-image:radial-gradient(76% 70% at 50% 44%,#000 22%,transparent 100%)}
+
+.head{position:absolute;inset-inline:0;top:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:16px 34px 22px;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,12,.94),rgba(4,6,12,.55) 62%,transparent)}
+.kicker{margin:0 0 3px;font-size:12.5px;color:var(--violet-soft);display:flex;align-items:center;gap:8px}
+.kicker .lat{font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.head h1{margin:0;font-size:clamp(25px,2.2vw,33px);line-height:1.15;font-weight:800;color:#f7fff9;text-shadow:0 2px 24px rgba(125,220,154,.28)}
+.lede{margin:5px 0 0;font-size:13px;color:var(--text-2);max-width:640px}
+.lede b{color:#f0d9a8;font-weight:600}
+.source-plate{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px;max-width:480px;padding:9px 13px;font-size:12px;line-height:1.5;color:var(--text-2);background:rgba(8,10,20,.76);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(6px)}
+.source-plate .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(229,166,59,.8);align-self:center}
+.source-plate b{color:#f3e6c4;font-weight:600}
+
+.stage{position:absolute;inset:112px 0 64px 0;z-index:5;display:grid;grid-template-columns:242px minmax(0,1fr) 300px;gap:22px;padding:4px 32px 0}
+.rail{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;padding-bottom:150px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.rail h2{margin:0;font-size:16px;font-weight:800;color:#f6fff9}
+.rail p{margin:0 0 2px;font-size:12.5px;color:var(--text-3);line-height:1.5}
+.tgt{display:flex;flex-direction:column;gap:2px;width:100%;min-height:50px;padding:8px 11px;text-align:start;cursor:pointer;border-radius:11px;border:1px solid rgba(206,179,250,.18);background:linear-gradient(180deg,rgba(20,30,42,.92),rgba(10,15,24,.94));box-shadow:0 8px 18px rgba(0,0,0,.38);transition:border-color .2s,transform .2s}
+.tgt:hover{border-color:rgba(125,220,154,.6);transform:translateY(-1px)}
+.tgt[aria-pressed="true"]{border-color:rgba(255,226,160,.85);background:linear-gradient(180deg,rgba(30,48,36,.96),rgba(12,20,14,.96));box-shadow:0 0 0 1px rgba(229,166,59,.3) inset}
+.tgt .tl{font-size:13px;font-weight:700;color:#f2fff6;direction:ltr;unicode-bidi:isolate;text-align:start}
+.tgt .ts{font-size:12px;color:var(--text-3);direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* greenhouse */
+.house{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:20px;border:1px solid rgba(125,220,154,.25);
+  background:linear-gradient(180deg,rgba(12,22,26,.88),rgba(7,10,16,.94));box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 0 90px rgba(0,0,0,.45);overflow:hidden}
+.house-head{position:absolute;inset-inline:14px;top:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.house-head span{font-size:12.5px;color:#d9e8d0;background:rgba(6,10,10,.72);border:1px solid rgba(125,220,154,.32);border-radius:8px;padding:5px 11px}
+.house-head b{color:#ffe2a6}
+.glass{position:relative;width:min(92%,640px);height:min(84%,470px);border-radius:14px 14px 12px 12px;
+  background:linear-gradient(180deg,rgba(190,235,255,.09),rgba(125,220,154,.04) 46%,rgba(8,14,18,.2));
+  border:1px solid rgba(190,235,255,.3);box-shadow:inset 0 0 50px rgba(125,220,154,.08), inset 0 2px 0 rgba(255,255,255,.14), 0 24px 46px rgba(0,0,0,.5);
+  transition:transform .14s linear;transform-style:preserve-3d}
+.glass::before{content:"";position:absolute;inset-inline:0;top:-30px;height:30px;background:linear-gradient(180deg,rgba(190,235,255,.2),rgba(190,235,255,.06));clip-path:polygon(8% 100%,50% 0,92% 100%);border-top:1px solid rgba(190,235,255,.35);pointer-events:none}
+.cols{position:absolute;inset:14px 14px 34px 14px;display:flex;gap:12px;align-items:stretch}
+.col{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;cursor:pointer;background:none;border:0;padding:0;border-radius:12px;text-align:center;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.col:hover{transform:translateY(-4px)}
+.col .tube{position:relative;flex:1 1 auto;border-radius:12px 12px 8px 8px;overflow:hidden;border:1px solid rgba(190,235,255,.35);
+  background:linear-gradient(180deg,rgba(190,235,255,.08),rgba(10,20,26,.5) 40%,rgba(6,10,14,.7));box-shadow:inset 0 0 24px rgba(0,0,0,.5)}
+.col .water{position:absolute;inset-inline:0;bottom:0;height:12%;background:linear-gradient(180deg,rgba(95,200,232,.75),rgba(46,122,154,.85));transition:height .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 18px rgba(95,200,232,.35)}
+.col .water::before{content:"";position:absolute;inset-inline:0;top:-4px;height:8px;border-radius:50%;background:rgba(190,240,255,.55);filter:blur(1px)}
+.col[data-mark="1"] .water{height:26%}
+.col[aria-pressed="true"] .water{height:86%}
+.col[aria-pressed="true"] .tube{border-color:rgba(255,226,160,.85);box-shadow:inset 0 0 30px rgba(125,220,154,.22), 0 0 0 1px rgba(229,166,59,.35), 0 14px 30px rgba(0,0,0,.4)}
+.col .leaves{position:absolute;inset-inline:6%;bottom:12%;display:flex;flex-direction:column-reverse;gap:4px;pointer-events:none}
+.col .leaf{height:7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(90deg,var(--leaf),var(--leaf-2));opacity:.55;transform:scaleX(.4);transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.col[aria-pressed="true"] .leaf{opacity:.95;transform:scaleX(1)}
+.col .cname{margin-top:6px;font-size:12px;font-weight:700;color:#e9fff1;direction:ltr;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col .ccode{font-size:12px;color:#9fc9ae;direction:ltr;unicode-bidi:isolate}
+.col .mark{position:absolute;top:6px;inset-inline:0;display:flex;justify-content:center;pointer-events:none}
+.col .mark i{display:none;font-style:normal;font-size:12px;color:#1a1005;background:linear-gradient(180deg,#f0b654,#d8942a);border-radius:999px;padding:1px 8px;font-weight:700}
+.col[data-mark="1"] .mark i{display:inline-block}
+.soil{position:absolute;inset-inline:0;bottom:0;height:12px;background:linear-gradient(180deg,#2c2114,#17110a);border-top:1px solid rgba(125,220,154,.35);border-radius:0 0 12px 12px}
+.house-btn{position:absolute;inset-inline-start:14px;bottom:12px;z-index:6;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid rgba(255,226,160,.7);cursor:pointer;font-size:13px;font-weight:700;background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;box-shadow:0 12px 26px rgba(229,166,59,.3), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.house-btn:hover{transform:translateY(-1px)}
+.house-btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* details */
+.note{min-width:0;display:flex;flex-direction:column;gap:9px;padding-top:8px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(206,179,250,.3) transparent}
+.card{padding:11px 13px;border-radius:13px;background:linear-gradient(180deg,rgba(18,26,36,.92),rgba(9,12,20,.94));border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.36)}
+.card h3{margin:0 0 5px;font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.02em}
+.card p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.6}
+.card .en{direction:ltr;unicode-bidi:isolate;text-align:start}
+.ch-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ch-head h4{margin:0;font-size:15px;font-weight:800;color:#f4fff8;direction:ltr;unicode-bidi:isolate}
+.ch-head span{font-size:12px;color:var(--gold);direction:ltr;unicode-bidi:isolate}
+.mod{display:flex;flex-direction:column;gap:2px;width:100%;padding:6px 9px;text-align:start;cursor:pointer;border-radius:9px;background:rgba(6,12,10,.55);border:1px solid rgba(125,220,154,.16);transition:border-color .2s}
+.mod:hover{border-color:rgba(125,220,154,.5)}
+.mod[aria-expanded="true"]{border-color:rgba(255,226,160,.7);background:rgba(14,26,18,.8)}
+.mod .mtop{display:flex;align-items:center;gap:7px;justify-content:space-between}
+.mod .mname{font-size:12.5px;font-weight:700;color:#eefaf2;direction:ltr;unicode-bidi:isolate;text-align:start}
+.mod .mcode{flex:0 0 auto;font-size:12px;color:#9fc9ae;direction:ltr;unicode-bidi:isolate}
+.mod .mset{flex:0 0 auto;font-size:12px;border-radius:999px;padding:1px 7px;background:rgba(125,220,154,.12);border:1px solid rgba(125,220,154,.3);color:#bdf0cd}
+.mod .mbody{display:none;font-size:12px;color:var(--text-3);direction:ltr;unicode-bidi:isolate;text-align:start;line-height:1.5;margin-top:3px}
+.mod[aria-expanded="true"] .mbody{display:block}
+.mod .mbody b{display:block;color:#cfe9d8;font-weight:600;margin-top:3px}
+.bands{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.band{padding:4px 9px;border-radius:999px;border:1px solid rgba(206,179,250,.22);background:rgba(8,6,17,.6);color:#e2d7f5;font-size:12px;cursor:pointer}
+.band[aria-pressed="true"]{border-color:rgba(255,226,160,.8);color:#ffe2a6}
+.band-desc{margin-top:6px;font-size:12px;color:var(--text-3);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,226,160,.7);background:linear-gradient(180deg,#f0b654,#d8942a);color:#1a1005;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(229,166,59,.28), inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+
+.bar{position:absolute;inset-inline:0;bottom:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 30px;background:linear-gradient(180deg,rgba(4,6,10,.7),rgba(4,6,10,.97));border-top:1px solid rgba(206,179,250,.14);backdrop-filter:blur(8px)}
+.bar-info{display:flex;align-items:baseline;gap:7px;font-size:13px;color:var(--text-2);white-space:nowrap}
+.bar-info b{font-size:16px;color:#f8e8c2}
+.bar-readout{margin:0;font-size:12.5px;color:#e9d9b0;max-width:560px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-hint{margin:0;font-size:12.5px;color:var(--text-3);white-space:nowrap}
+
+.walker{position:absolute;z-index:30;inset-inline-end:10px;bottom:10px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.walker img{display:block;height:112px;width:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(125,220,154,.22))}
+.bubble{margin:0 0 2px;max-width:206px;padding:7px 12px 8px;font-size:12.5px;line-height:1.55;color:#fbf4e4;background:linear-gradient(180deg,#221740,#140e2a);border:1px solid rgba(229,166,59,.45);border-radius:14px 14px 4px 14px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.bubble[hidden]{display:none}
+
+.closed{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:40px;padding:110px 40px 70px;background:radial-gradient(80% 60% at 50% 30%, rgba(138,92,243,.12), transparent 70%),rgba(4,3,11,.92)}
+.closed[hidden]{display:none}
+.closed-card{max-width:540px}
+.closed-kicker{margin:0 0 6px;font-size:12.5px;color:var(--violet-soft)}
+.closed-kicker .lat{color:var(--gold);letter-spacing:.18em;font-size:12px}
+.closed h2{margin:0;font-size:clamp(25px,2.8vw,36px);line-height:1.2}
+.closed-msg{margin:12px 0 0;font-size:15px;line-height:1.75;color:var(--text-2)}
+.closed-line{margin:10px 0 0;font-size:13.5px;color:#e9cf9a}
+.closed-actions{margin-top:20px}
+.closed-mascot{height:190px;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+
+@media (max-width:1080px){
+  .stage{grid-template-columns:212px minmax(0,1fr) 252px;gap:14px;padding-inline:20px}
+  .bar-hint{display:none}
+}
+@media (max-width:760px){
+  .head{display:block;padding:12px 14px 0;padding-inline-end:98px}
+  .head h1{font-size:24px}
+  .lede{font-size:12.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .source-plate{display:none}
+  .stage{inset:118px 0 56px 0;display:flex;flex-direction:column;gap:8px;padding:0 12px}
+  .house{order:1;flex:0 0 36%;min-height:0;border-radius:16px}
+  .glass{height:88%;width:94%}
+  .cols{gap:7px;inset:10px 10px 28px 10px}
+  .col .cname{font-size:12px}
+  .rail{order:2;flex:0 0 auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:0 0 4px;gap:8px}
+  .rail h2,.rail p{display:none}
+  .tgt{flex:0 0 auto;width:auto;min-height:42px;padding:6px 10px}
+  .tgt .ts{display:none}
+  .note{order:3;flex:1 1 auto;min-height:0;display:flex}
+  .bar{height:56px;padding:0 12px;flex-direction:column;justify-content:center;gap:2px}
+  .bar-info{font-size:12px}
+  .bar-info b{font-size:14px}
+  .bar-readout{font-size:12px;max-width:100%}
+  .bar-hint{display:none}
+  .walker{position:fixed;inset-inline-end:8px;inset-inline-start:auto;top:8px;bottom:auto;z-index:50}
+  .walker img{height:72px}
+  .bubble{display:none}
+  .closed{flex-direction:column;gap:16px;justify-content:flex-end;padding:100px 20px 56px}
+  .closed-mascot{height:128px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="room" id="room">
+  <header class="head">
+    <div>
+      <p class="kicker"><span class="lat">GROWTH</span> · البيت الزجاجي</p>
+      <h1>البيت الزجاجي</h1>
+      <p class="lede">خمس قنوات نمو حقيقية من <span class="lat">growthChannelsDetail</span> — كل قناة عمود زراعة جوّا البيت. اختار الهدف عشان تعرف القنوات المرشّحة، وبعدها <b>اسقي القناة</b> فيطلع الماء وتظهر أوراق الموديولات الحقيقية من <span class="lat">growthModules</span>.</p>
+    </div>
+    <div class="source-plate" aria-label="مصدر البيانات">
+      <span class="dot" aria-hidden="true"></span>
+      <span><span class="lat">growthTargets · growthChannelsDetail · growthModules</span> · <span class="lat">src/data/growth.ts</span></span>
+      <span><b>6</b> أهداف</span>
+      <span><b>5</b> قنوات</span>
+      <span><b>13</b> موديول</span>
+      <span>لقطة <bdi><b id="src-at">—</b></bdi></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <aside class="rail" aria-label="أهداف النمو">
+      <h2>الهدف</h2>
+      <p>خطوة أولى من <span class="lat">growthTargets</span> — شنو بتكبّر؟</p>
+      <div id="targets" style="display:flex;flex-direction:column;gap:8px" data-rail></div>
+    </aside>
+
+    <section class="house" aria-label="البيت الزجاجي" id="house">
+      <div class="house-head">
+        <span>القناة: <b id="hh-name">—</b></span>
+        <span><b id="hh-marked">0</b> قناة مرشّحة للهدف</span>
+      </div>
+      <div class="glass" id="glass">
+        <div class="cols" id="cols" role="group" aria-label="قنوات النمو"></div>
+        <div class="soil" aria-hidden="true"></div>
+      </div>
+      <button type="button" class="house-btn" id="water-btn">اسقي القناة المختارة</button>
+      <div class="walker">
+        <img src="../_assets/mascot/m-idle.png" alt="KNOUx" width="420" height="532">
+        <p class="bubble" id="bubble" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="note" id="note" aria-label="تفاصيل القناة"></aside>
+  </main>
+
+  <footer class="bar">
+    <div class="bar-info"><span>القناة</span><b id="bar-now">1</b><span>من</span><b id="bar-count">0</b></div>
+    <p class="bar-readout" id="bar-readout">اختار هدفًا — القنوات المرشّحة هتتعلّم بالدهبي.</p>
+    <p class="bar-hint">اضغط عمود أو زرار «اسقي» · الأسهم تنقّل بين القنوات</p>
+  </footer>
+
+  <section class="closed" id="closed" hidden aria-labelledby="closed-title">
+    <img class="closed-mascot" src="../_assets/mascot/m-error.png" alt="KNOUx واقف عند البيت الزجاجي" width="420" height="532">
+    <div class="closed-card">
+      <p class="closed-kicker"><span class="lat">GROWTH</span> · البيت الزجاجي</p>
+      <h2 id="closed-title">البيت مقفول</h2>
+      <p class="closed-msg">تعذّر قراءة بيانات النمو من المصدر. مفيش بيانات محفوظة نعرضها.</p>
+      <p class="closed-line"></p>
+      <div class="closed-actions"><button type="button" class="btn" id="closed-retry">حاول تاني</button></div>
+    </div>
+  </section>
+</div>
+
+<script id="snapshot-data">window.__THAWRA_DATA__ = {"kind":"growth","source":"src/data/growth.ts (growthTargets, growthObjectives, growthChannelsDetail, growthModules, growthReaches, budgetBands)","fetchedAt":"2026-12-31T21:01:41.237Z","targets":[{"id":"brand","label":"Brand","statement":"A name or offer that has to become recognisable in a specific market.","capabilityIds":["creative-brand-identity","creative-campaign"],"defaultChannelSlugs":["social","meta-ads"]},{"id":"website","label":"Website","statement":"A site that needs qualified attention rather than raw volume.","capabilityIds":["web-corporate","growth-google-ads"],"defaultChannelSlugs":["google-ads","seo"]},{"id":"store","label":"Store","statement":"A catalogue that needs demand pointed at it and the purchase path measured.","capabilityIds":["web-ecommerce","growth-google-ads"],"defaultChannelSlugs":["google-ads","meta-ads"]},{"id":"application","label":"Application","statement":"A product where the goal is installs or signups rather than page views.","capabilityIds":["web-application","growth-conversion-tracking"],"defaultChannelSlugs":["meta-ads","google-ads"]},{"id":"local","label":"Local Business","statement":"A business whose customers are physically nearby.","capabilityIds":["growth-local-visibility","web-corporate"],"defaultChannelSlugs":["google-ads","seo","social"]},{"id":"product","label":"New Product","statement":"A launch that needs an audience before it has a sales history.","capabilityIds":["creative-launch-content","growth-campaign-strategy"],"defaultChannelSlugs":["meta-ads","social","content"]}],"objectives":[{"id":"sales","label":"Sales","statement":"Completed purchases.","measuredBy":["Completed transactions","Revenue by channel and product","Checkout completion rate"],"capabilityIds":["web-ecommerce","growth-conversion-tracking"]},{"id":"leads","label":"Leads","statement":"Qualified enquiries, with a definition agreed before campaigns start.","measuredBy":["Form submissions by source","Qualified rate after sales review","Cost per qualified enquiry"],"capabilityIds":["growth-conversion-tracking","web-landing"]},{"id":"messages","label":"Messages","statement":"Inbound conversations that need a response.","measuredBy":["Message volume by channel","Response time","Conversation to enquiry rate"],"capabilityIds":["growth-local-visibility","creative-social-content"]},{"id":"traffic","label":"Traffic","statement":"Qualified visits to something that matters.","measuredBy":["Sessions by landing page","Engagement with key content","Assisted conversions"],"capabilityIds":["growth-technical-seo","growth-content"]},{"id":"awareness","label":"Awareness","statement":"Reach and recall in a defined audience.","measuredBy":["Reach within the target audience","Video completion","Branded search growth"],"capabilityIds":["creative-campaign","growth-social"]},{"id":"installs","label":"App Installs","statement":"Product adoption on a specific platform.","measuredBy":["Installs by source","First-run completion","Retention by cohort"],"capabilityIds":["web-application","growth-conversion-tracking"]}],"reaches":[{"id":"google-search","label":"Google Search","channelSlug":"google-ads","note":"Paid search and shopping, plus organic search work."},{"id":"youtube","label":"YouTube","channelSlug":null,"note":"Handled as a destination for video assets produced for social and campaign work."},{"id":"instagram","label":"Instagram","channelSlug":"social","note":"Organic short-form production and paid placement through Meta."},{"id":"facebook","label":"Facebook","channelSlug":"meta-ads","note":"Paid placement through Meta, including retargeting audiences."},{"id":"tiktok","label":"TikTok","channelSlug":"social","note":"Short-form production for organic distribution."},{"id":"organic-search","label":"Organic Search","channelSlug":"seo","note":"Technical and content work rather than paid placement."}],"channels":[{"id":"growth-google-ads","code":"GR-01","slug":"google-ads","name":"Google Advertising","shortName":"Google Ads","index":"01","tagline":"Paid search, shopping and demand capture","moduleIds":["growth-campaign-strategy","growth-account-setup","growth-search-campaign","growth-audience-architecture","growth-conversion-tracking","growth-landing-integration","growth-optimization","growth-reporting","growth-analytics"]},{"id":"growth-meta-ads","code":"GR-02","slug":"meta-ads","name":"Meta Advertising","shortName":"Meta Ads","index":"02","tagline":"Paid social on Instagram and Facebook","moduleIds":["growth-campaign-strategy","growth-account-setup","growth-social-campaign","growth-audience-architecture","growth-creative-preparation","growth-conversion-tracking","growth-optimization","growth-reporting"]},{"id":"growth-social","code":"GR-03","slug":"social","name":"Social Media","shortName":"Social","index":"03","tagline":"Organic short-form production and publishing","moduleIds":["growth-campaign-strategy","growth-social-campaign","growth-creative-preparation","growth-content-production","growth-reporting"]},{"id":"growth-content","code":"GR-04","slug":"content","name":"Content Systems","shortName":"Content","index":"04","tagline":"Material that earns attention over time","moduleIds":["growth-campaign-strategy","growth-content-production","growth-technical-seo","growth-reporting"]},{"id":"growth-technical-seo","code":"GR-05","slug":"seo","name":"SEO & Discoverability","shortName":"SEO","index":"05","tagline":"Making a site legible to search engines","moduleIds":["growth-campaign-strategy","growth-technical-seo","growth-content-production","growth-analytics","growth-reporting"]}],"modules":[{"id":"growth-campaign-strategy","code":"G-01","name":"Campaign Strategy","channelSlugs":["google-ads","meta-ads","social","content","seo"],"setup":true,"statement":"Deciding what is being pursued, on what evidence, before any spend is committed.","activities":["Objective and success definition agreed in writing","Market and competitor review","Channel selection and sequencing","Measurement plan and tracking requirements","Budget allocation logic and review points"]},{"id":"growth-account-setup","code":"G-02","name":"Account & Campaign Setup","channelSlugs":["google-ads","meta-ads"],"setup":true,"statement":"Structuring accounts, campaigns and ad groups so performance can be read later.","activities":["Account structure and naming","Campaign and ad group architecture","Bid and budget configuration","Ad scheduling and geo rules","Launch review"]},{"id":"growth-search-campaign","code":"G-03","name":"Search Campaign Setup","channelSlugs":["google-ads"],"setup":true,"statement":"Search campaigns built around what people are actually typing, and what to refuse to pay for.","activities":["Keyword research and intent grouping","Negative keyword architecture","Responsive search ad copy","Landing page alignment","Search term review process"]},{"id":"growth-social-campaign","code":"G-04","name":"Social Campaign Setup","channelSlugs":["meta-ads","social"],"setup":true,"statement":"Paid social built on audience structure rather than a single broad blast.","activities":["Audience architecture and exclusions","Placement and device configuration","Creative specification and asset requirements","Retargeting windows agreed in advance","Launch review"]},{"id":"growth-audience-architecture","code":"G-05","name":"Audience Architecture","channelSlugs":["meta-ads","google-ads"],"setup":true,"statement":"Deciding who is addressed, in what order, and who is deliberately excluded.","activities":["Audience segment definition","Exclusion and suppression rules","Retargeting window design","Lookalike and interest structure where justified","Privacy and consent review"]},{"id":"growth-conversion-tracking","code":"G-06","name":"Conversion Tracking Setup","channelSlugs":["google-ads","meta-ads","social","seo"],"setup":true,"statement":"Making sure the numbers a decision rests on are actually measured, once, without double counting.","activities":["Event definition and naming","Tag and server-side implementation","Deduplication setup","Consent handling","Verification against a back office or database"]},{"id":"growth-creative-preparation","code":"G-07","name":"Creative Preparation","channelSlugs":["meta-ads","google-ads","social"],"setup":false,"statement":"Producing the assets campaigns need, with a stated variation axis per test.","activities":["Asset specification per placement","Variant production with one variable each","Copy drafting and localisation","Adaptation across formats and aspect ratios","Creative performance review"]},{"id":"growth-landing-integration","code":"G-08","name":"Landing Experience Integration","channelSlugs":["google-ads","meta-ads"],"setup":true,"statement":"Connecting the destination to the campaign so measurement and message survive the click.","activities":["Landing page message alignment","Tracking and event wiring","Form or checkout path review","Mobile path verification","Post-click analytics review"]},{"id":"growth-optimization","code":"G-09","name":"Optimization","channelSlugs":["google-ads","meta-ads"],"setup":false,"statement":"Recurring work that reallocates effort based on what the data actually shows.","activities":["Search term and placement review","Bid and budget reallocation","Creative rotation decisions","Audience refresh","Change log with reasoning"]},{"id":"growth-reporting","code":"G-10","name":"Reporting","channelSlugs":["google-ads","meta-ads","social","content","seo"],"setup":false,"statement":"A readable account of what happened and what it implies for the next decision.","activities":["Reporting format agreed with the client","Source-separated performance view","Annotation of every change made","Written recommendation per period","Raw data access for the client"]},{"id":"growth-content-production","code":"G-11","name":"Content Production","channelSlugs":["content","social"],"setup":false,"statement":"Producing the material that gives a campaign and a site something to point at.","activities":["Editorial direction and topic selection","Drafting and editing","Subject-matter input sessions","Publication and repurposing","Content performance review"]},{"id":"growth-technical-seo","code":"G-12","name":"Technical SEO","channelSlugs":["seo"],"setup":false,"statement":"Fixing the parts of a site that decide whether search engines can use it at all.","activities":["Crawl and indexation review","Core Web Vitals remediation","Structured data implementation","Internal linking and URL architecture","Search Console monitoring"]},{"id":"growth-analytics","code":"G-13","name":"Analytics","channelSlugs":["google-ads","meta-ads","social","content","seo"],"setup":true,"statement":"Establishing a measurement baseline that survives staff changes.","activities":["Property and container configuration","Event and dimension design","Reporting built for the decisions in question","Access and ownership handover","Documentation for the client team"]}],"budgetBands":[{"id":"unstated","label":"Not yet decided","description":"A range is useful but not required to start a conversation."},{"id":"under-5k","label":"Under 5,000","description":"Usually enough to establish a focused single channel with correct measurement."},{"id":"5k-15k","label":"5,000 to 15,000","description":"Allows a second channel and a creative production line alongside measurement."},{"id":"15k-50k","label":"15,000 to 50,000","description":"Suits multi-channel work where creative and audience testing are the constraint rather than budget."},{"id":"over-50k","label":"Over 50,000","description":"Indicates a scope where strategy, tracking and production are all required before spend is committed."},{"id":"not-media","label":"Project budget, not media spend","description":"The figure refers to build cost for web, WordPress or creative work rather than to advertising."}]};</script>
+<script>
+(() => {
+  'use strict';
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const PERSONA = {
+    enter: ['الزرع محتاج صبر، والقناة محتاجة خطة'],
+    act: ['المية وصلت للجذر', 'القناة دي بتشرب مظبوط', 'الأوراق دي موديولات حقيقية مش وعود', 'ركّز على هدف واحد في المرة', 'كل موديول ليه شغله'],
+    serious: ['العطل من عندنا مش من عندك، جرّب بعد شوية']
+  };
+  const DATA = (() => { try { return window.__THAWRA_DATA__ || null; } catch (error) { return null; } })();
+  const forcedState = new URLSearchParams(location.search).get('state');
+  const fmtStamp = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  const LEAF_COUNT = 5;
+
+  let targets = [];
+  let objectives = [];
+  let channels = [];
+  let modules = [];
+  let bands = [];
+  let target = null;
+  let current = 0;
+  let band = 'unstated';
+  let bubbleCount = 0;
+
+  function say(kind, { rotate = true } = {}) {
+    const bubble = $('bubble'); if (!bubble) return;
+    const lines = PERSONA[kind] || PERSONA.act;
+    bubble.textContent = rotate ? lines[(bubbleCount++) % lines.length] : lines[0];
+  }
+  function setReadout(t) { $('bar-readout').textContent = t; }
+  function showClosed(kind) {
+    const empty = kind === 'empty';
+    const img = document.querySelector('.closed-mascot');
+    if (img) { img.src = empty ? '../_assets/mascot/m-idle.png' : '../_assets/mascot/m-error.png'; img.alt = empty ? 'KNOUx واقف مستني عند البيت الزجاجي' : 'KNOUx واقف عند البيت الزجاجي'; }
+    $('closed-title').textContent = empty ? 'البيت فاضي' : 'البيت الزجاجي مقفول';
+    const msg = document.querySelector('.closed .closed-msg'); if (msg) msg.textContent = empty ? 'السجل رجع من غير أهداف ولا قنوات نمو.' : 'تعذّر قراءة بيانات النمو من المصدر — مفيش قنوات نعرضها دلوقتي.';
+    const line = document.querySelector('.closed .closed-line'); if (line) line.textContent = PERSONA.serious[0];
+    $('closed').hidden = false; $('stage').style.visibility = 'hidden';
+    const bar = document.querySelector('.bar'); if (bar) bar.style.visibility = 'hidden';
+    $('closed-retry').onclick = () => { const url = new URL(location.href); url.searchParams.delete('state'); history.replaceState(null, '', url.toString()); location.reload(); };
+    $('closed-retry').focus({ preventScroll: true });
+  }
+
+  const modById = (id) => modules.find((m) => m.id === id);
+  const isMarked = (ch) => !!target && (target.defaultChannelSlugs || []).includes(ch.slug);
+
+  function renderTargets() {
+    const host = $('targets'); host.textContent = '';
+    targets.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tgt'; b.setAttribute('aria-pressed', target && target.id === t.id ? 'true' : 'false');
+      b.setAttribute('aria-label', 'هدف ' + t.label + ' — ' + t.statement);
+      const l = document.createElement('span'); l.className = 'tl'; l.textContent = t.label;
+      const s = document.createElement('span'); s.className = 'ts'; s.textContent = t.statement;
+      b.append(l, s);
+      b.addEventListener('click', () => selectTarget(t.id));
+      host.appendChild(b);
+    });
+  }
+
+  function selectTarget(id) {
+    target = targets.find((t) => t.id === id) || null;
+    renderTargets();
+    renderCols();
+    const marked = channels.filter(isMarked).map((c) => c.shortName);
+    $('hh-marked').textContent = String(marked.length);
+    if (marked.length) setReadout('هدف ' + target.label + ' — القنوات المرشّحة: ' + marked.join('، ') + '.');
+    else setReadout('الهدف مختار — مفيش قنوات مرشّحة محددة.');
+  }
+
+  function renderCols() {
+    const host = $('cols'); host.textContent = '';
+    channels.forEach((ch, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'col'; b.dataset.slug = ch.slug;
+      b.setAttribute('aria-pressed', i === current ? 'true' : 'false');
+      b.dataset.mark = isMarked(ch) ? '1' : '0';
+      b.setAttribute('aria-label', 'قناة ' + ch.name + ' — ' + ch.code + (isMarked(ch) ? ' — مرشّحة للهدف' : ''));
+      const mark = document.createElement('span'); mark.className = 'mark'; const mi = document.createElement('i'); mi.textContent = 'مرشّحة'; mark.appendChild(mi);
+      const tube = document.createElement('span'); tube.className = 'tube';
+      const water = document.createElement('span'); water.className = 'water';
+      const leaves = document.createElement('span'); leaves.className = 'leaves';
+      for (let k = 0; k < LEAF_COUNT; k++) { const lf = document.createElement('i'); lf.className = 'leaf'; leaves.appendChild(lf); }
+      tube.append(water, leaves);
+      const cn = document.createElement('span'); cn.className = 'cname'; cn.textContent = ch.shortName;
+      const cc = document.createElement('span'); cc.className = 'ccode'; cc.textContent = ch.code;
+      b.append(mark, tube, cn, cc);
+      b.addEventListener('click', () => selectChannel(i, true));
+      host.appendChild(b);
+    });
+  }
+
+  function selectChannel(i, announce) {
+    if (!channels.length) return;
+    current = (i + channels.length) % channels.length;
+    const ch = channels[current];
+    const cols = $('cols').children;
+    for (let k = 0; k < cols.length; k++) cols[k].setAttribute('aria-pressed', k === current ? 'true' : 'false');
+    $('hh-name').textContent = ch.name;
+    $('bar-now').textContent = String(current + 1);
+    $('bar-count').textContent = String(channels.length);
+    renderNote(ch);
+    if (announce) setReadout(ch.name + ' (' + ch.code + ') — ' + (ch.moduleIds || []).length + ' موديول.');
+  }
+
+  function renderNote(ch) {
+    const host = $('note'); host.textContent = '';
+    const head = document.createElement('div'); head.className = 'card';
+    const hh = document.createElement('div'); hh.className = 'ch-head';
+    const h4 = document.createElement('h4'); h4.textContent = ch.name;
+    const code = document.createElement('span'); code.textContent = ch.code;
+    hh.append(h4, code);
+    const tag = document.createElement('p'); tag.className = 'en'; tag.textContent = ch.tagline;
+    head.append(hh, tag);
+    host.appendChild(head);
+
+    const modsCard = document.createElement('div'); modsCard.className = 'card';
+    const mh = document.createElement('h3'); mh.textContent = 'الموديولات في القناة (' + (ch.moduleIds || []).length + ')';
+    modsCard.appendChild(mh);
+    (ch.moduleIds || []).forEach((id) => {
+      const m = modById(id); if (!m) return;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mod'; btn.setAttribute('aria-expanded', 'false');
+      btn.style.width = '100%'; btn.style.marginTop = '5px';
+      btn.setAttribute('aria-label', 'موديول ' + m.name + ' — افتح التفصيل');
+      const top = document.createElement('span'); top.className = 'mtop';
+      const nm = document.createElement('span'); nm.className = 'mname'; nm.textContent = m.name;
+      const mc = document.createElement('span'); mc.className = 'mcode'; mc.textContent = m.code;
+      const st = document.createElement('span'); st.className = 'mset'; st.textContent = m.setup ? 'إعداد' : 'مستمر';
+      top.append(nm, mc, st);
+      const body = document.createElement('span'); body.className = 'mbody';
+      const d = document.createElement('span'); d.textContent = m.statement; d.style.display = 'block'; body.appendChild(d);
+      const b = document.createElement('b'); b.textContent = 'الأنشطة: ' + (m.activities || []).join(' · '); body.appendChild(b);
+      btn.append(top, body);
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        setReadout(open ? 'قفلت ' + m.name + '.' : m.code + ' · ' + m.name + ' — ' + m.statement);
+        if (!open) say('act');
+      });
+      modsCard.appendChild(btn);
+    });
+    host.appendChild(modsCard);
+
+    if (bands.length) {
+      const bc = document.createElement('div'); bc.className = 'card';
+      const bh = document.createElement('h3'); bh.textContent = 'نطاق الميزانية (وصف النطاق مش توصية)';
+      const wrap = document.createElement('div'); wrap.className = 'bands'; wrap.setAttribute('data-rail', '');
+      const desc = document.createElement('p'); desc.className = 'band-desc';
+      const showBand = (bnd) => { desc.textContent = bnd.description; $('band-desc') && ($('band-desc').textContent = bnd.description); };
+      const bd = document.createElement('p'); bd.className = 'band-desc'; bd.id = 'band-desc';
+      bands.forEach((bnd) => {
+        const bb = document.createElement('button'); bb.type = 'button'; bb.className = 'band'; bb.textContent = bnd.label;
+        bb.setAttribute('aria-pressed', bnd.id === band ? 'true' : 'false');
+        bb.title = bnd.description;
+        bb.addEventListener('click', () => {
+          band = bnd.id;
+          wrap.querySelectorAll('.band').forEach((x) => x.setAttribute('aria-pressed', x === bb ? 'true' : 'false'));
+          bd.textContent = bnd.description;
+          setReadout('نطاق الميزانية: ' + bnd.label + ' — ' + bnd.description);
+        });
+        wrap.appendChild(bb);
+      });
+      const cur = bands.find((x) => x.id === band); if (cur) bd.textContent = cur.description;
+      bc.append(bh, wrap, bd); host.appendChild(bc);
+    }
+
+    const cta = document.createElement('a'); cta.className = 'btn';
+    const params = new URLSearchParams({ requestType: 'growth', items: [ch.name, ch.code].join(' · ') });
+    cta.href = '/contact?' + params.toString();
+    cta.textContent = 'اطلب القناة دي ←';
+    host.appendChild(cta);
+  }
+
+  function water() {
+    const ch = channels[current];
+    if (!ch) return;
+    const col = $('cols').children[current];
+    if (col) {
+      const waterEl = col.querySelector('.water');
+      waterEl.style.height = '96%';
+      window.setTimeout(() => { waterEl.style.height = ''; }, 900);
+    }
+    setReadout('سقيت ' + ch.name + ' — ' + (ch.moduleIds || []).length + ' موديول طلعوا على الساق.');
+    say('act');
+  }
+
+  function bindTilt() {
+    if (!window.matchMedia('(pointer: fine)').matches || REDUCE) return;
+    const house = $('house');
+    const glass = $('glass');
+    house.addEventListener('pointermove', (e) => {
+      const r = house.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      glass.style.transform = 'perspective(1100px) rotateX(' + (-ny * 8).toFixed(2) + 'deg) rotateY(' + (nx * 12).toFixed(2) + 'deg)';
+    });
+    house.addEventListener('pointerleave', () => { glass.style.transform = ''; });
+  }
+
+  function render() {
+    if (!DATA || !Array.isArray(DATA.channels) || !DATA.channels.length) { showClosed(); return; }
+    targets = Array.isArray(DATA.targets) ? DATA.targets : [];
+    objectives = Array.isArray(DATA.objectives) ? DATA.objectives : [];
+    channels = DATA.channels;
+    modules = Array.isArray(DATA.modules) ? DATA.modules : [];
+    bands = Array.isArray(DATA.budgetBands) ? DATA.budgetBands : [];
+    $('src-at').textContent = fmtStamp.format(new Date(DATA.fetchedAt)) + ' UTC';
+
+    renderTargets();
+    selectTarget(targets[0] ? targets[0].id : null);
+    selectChannel(0, false);
+    $('water-btn').addEventListener('click', water);
+    $('cols').addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      selectChannel(current + (e.key === 'ArrowLeft' ? 1 : -1), true);
+      const col = $('cols').children[current]; if (col) col.focus();
+    });
+    bindTilt();
+    say('enter', { rotate: false });
+  }
+
+  if (forcedState === 'error') showClosed('error');
+  else if (forcedState === 'empty') { showClosed('empty'); }
+  else render();
+})();
+</script>
+</body>
+</html>

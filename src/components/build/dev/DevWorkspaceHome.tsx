@@ -557,7 +557,7 @@ function openHubProject(path: string | null) {
           second page appended under the Hub. The real execution surface lives
           in the Studio's Artifacts tab so its receipts drive the Neon Tube
           Rail, the preview scanline and the ZIP export. */}
-      {plan && view === 'build' ? <div className="r3-plan-banner" role="status" data-region="plan-ready"><strong>{translate('Proposal ready', 'المقترح جاهز')}</strong><span>{translate('Open PREVIEW → Artifacts to review and execute the real generated project.', 'افتح معاينة → المقتطفات لمراجعة وتنفيذ المشروع المولَّد الحقيقي.')}</span><button type="button" onClick={() => setView('preview')}>{translate('Open Studio', 'افتح الاستوديو')}</button></div> : null}
+      {plan && stage === 'PLANNED' && view === 'build' ? <div className="r3-plan-banner" role="status" data-region="plan-ready"><strong>{translate('Proposal ready', 'المقترح جاهز')}</strong><span>{translate('Open PREVIEW → Artifacts to review and execute the real generated project.', 'افتح معاينة → المقتطفات لمراجعة وتنفيذ المشروع المولَّد الحقيقي.')}</span><button type="button" onClick={() => setView('preview')}>{translate('Open Studio', 'افتح الاستوديو')}</button></div> : null}
       {state.access === 'refused' ? <div className="dev-access-note"><span>Project, provider and environment details require an account.</span><Link href="/login?next=%2Fbuild">SIGN IN TO INSPECT ↗</Link></div> : state.error ? <p className="dev-access-note" role="status">{state.error}</p> : null}
     </section>
     {/* One real launcher: the sidebar «New build» event, the dashboard CTA and

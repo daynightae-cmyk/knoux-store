@@ -204,7 +204,7 @@ export function AiModelsPage() {
       : null;
 
   return (
-    <div className={`dev-route ${styles.discovery}`} data-discovering={pending} data-reduced={state.preferences.motion === "reduced" ? "" : undefined}>
+    <div className={`dev-route ${styles.discovery}`} data-discovering={shownPending ? "true" : undefined} data-reduced={state.preferences.motion === "reduced" ? "" : undefined}>
       <section className={styles.shell} aria-label="Model Discovery">
         <header className={styles.bar}>
           <div className={styles.barTitle}>
@@ -220,9 +220,18 @@ export function AiModelsPage() {
               <span className={styles.stat}><b>{buildableCount.toLocaleString()}</b> buildable</span>
             </>}
           </div>
-          <button type="button" className={styles.refresh} data-primary-cta onClick={refreshCatalog} disabled={pending}>
-            <span aria-hidden="true">⟳</span> {pending ? "Discovering…" : "Refresh discovery"}
-          </button>
+          {canRead ? (
+            <button type="button" className={styles.refresh} data-primary-cta onClick={refreshCatalog} disabled={shownPending}>
+              <span aria-hidden="true">⟳</span> {shownPending ? "Discovering…" : "Refresh discovery"}
+            </button>
+          ) : (
+            /* Signed out is not a discovery in progress: the catalog cannot be
+               read without an authenticated workspace, so the action is the
+               real sign-in path instead of a disabled spinner button. */
+            <Link className={styles.refresh} href="/login?next=%2Fbuild%2Fai%2Fmodels">
+              Sign in to discover <span aria-hidden="true">↗</span>
+            </Link>
+          )}
         </header>
 
         <div className={styles.navRow}>
@@ -279,7 +288,7 @@ export function AiModelsPage() {
           </details>
         ) : null}
 
-        <section className={styles.results} aria-labelledby="model-results-heading" aria-busy={shownPending}>
+        <section className={`model-discovery-results ${styles.results}`} aria-labelledby="model-results-heading" aria-busy={shownPending}>
           <div className={styles.resultsHead}>
             <h2 id="model-results-heading">Models <span>({filtered.length.toLocaleString()})</span></h2>
             <div className={styles.pager} role="group" aria-label="Model pages">
@@ -330,9 +339,9 @@ export function AiModelsPage() {
             </div>
           ) : (
             <div className={styles.empty}>
-              {pending ? <LivingSigil context="compact" label="Reading model catalog" /> : null}
+              {shownPending ? <LivingSigil context="compact" label="Reading model catalog" /> : null}
               <p>
-                {pending
+                {shownPending
                   ? "Reading model catalog…"
                   : error && !models.length
                     ? "Catalog unavailable"
@@ -342,8 +351,8 @@ export function AiModelsPage() {
                         ? `${refusals.length} provider${refusals.length > 1 ? "s" : ""} refused discovery — see the reasons above.`
                         : "No models discovered."}
               </p>
-              {!pending && !error && !models.length && !refusals.length ? <small>Refresh discovery or <Link href="/build/providers">inspect providers</Link>.</small> : null}
-              {!pending && !error && !models.length && refusals.length ? <small>Fix the credential or the workspace access, then <Link href="/build/providers">inspect providers</Link>.</small> : null}
+              {!shownPending && !error && !models.length && !refusals.length ? <small>Refresh discovery or <Link href="/build/providers">inspect providers</Link>.</small> : null}
+              {!shownPending && !error && !models.length && refusals.length ? <small>Fix the credential or the workspace access, then <Link href="/build/providers">inspect providers</Link>.</small> : null}
             </div>
           )}
         </section>
