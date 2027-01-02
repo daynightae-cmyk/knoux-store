@@ -112,7 +112,12 @@
 .badge_web { background: var(--violet-soft); }
 .badge_mobile { background: var(--gold); }
 .badge_backend { background: color-mix(in srgb, var(--gold) 70%, var(--brand)); }
-.badge_data { background: color-mix(in srgb, var(--brand) 60%, var(--gold)); }
+/* The mixed brand/gold surface put the dark default badge ink at only 3.45:1.
+   Use a deeper brand-tinted surface and readable primary text for WCAG AA. */
+.badge_data {
+  background: color-mix(in srgb, var(--brand) 58%, var(--bg-0));
+  color: var(--text-1);
+}
 .badge_infra { background: var(--text-3); }
 
 .techRow { display: flex; flex-wrap: wrap; gap: 5px; }
