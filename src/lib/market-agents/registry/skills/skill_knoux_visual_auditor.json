@@ -41,7 +41,7 @@
     { "id": "defects", "label": "قائمة العيوب", "kind": "document" },
     { "id": "measurements", "label": "القياسات الخام", "kind": "data" }
   ],
-  "agentSlugs": ["visual-qa", "ui-designer"],
+  "agentSlugs": ["visual_qa", "ui_designer"],
   "permissionLevel": "read",
   "providerRequirements": {
     "required": false,

@@ -41,7 +41,7 @@
     { "id": "patchPlan", "label": "خطة الإصلاح", "kind": "document" },
     { "id": "proof", "label": "دليل exit 0", "kind": "receipt" }
   ],
-  "agentSlugs": ["code-reviewer", "test-engineer", "frontend-engineer"],
+  "agentSlugs": ["code_reviewer", "test_engineer", "frontend_engineer"],
   "permissionLevel": "modify",
   "providerRequirements": {
     "required": true,

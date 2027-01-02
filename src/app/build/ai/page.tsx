@@ -1,6 +1,11 @@
 import { redirect } from 'next/navigation';
 
-/** Legacy AI entry: forwards the query string (e.g. `?splash=off`) to the Provider catalog hop. */
+/**
+ * Legacy AI entry: forwards the query string (e.g. `?splash=off`) straight to
+ * the Provider observatory. The former hop through `/build/ai/providers` was a
+ * second redirect behind this one; both hops kept the query, but a visitor and
+ * the R3 sidebar paid two round trips for one destination.
+ */
 export default async function Page({
   searchParams,
 }: {
@@ -13,5 +18,5 @@ export default async function Page({
     else if (typeof value === 'string') query.append(key, value);
   }
   const qs = query.toString();
-  redirect(qs ? `/build/ai/providers?${qs}` : '/build/ai/providers');
+  redirect(qs ? `/build/providers?${qs}` : '/build/providers');
 }

@@ -1,14 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { MgIcon } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'استوديو وكلاء KNOuX',
-  description: 'نظرة على الوكلاء والمسارات وسياسات الموافقة ومسارات المزوّدين المسجلة في السجل المحلي.',
-};
+export const metadata = pageMetadata('استوديو وكلاء KNOuX', 'نظرة على الوكلاء والمسارات وسياسات الموافقة ومسارات المزوّدين المسجلة في السجل المحلي.', '/build/agents/studio');
 
 export default function AgentStudioPage() {
   const gates = catalog.agents.filter((agent) => agent.approvalPolicy?.required).length;

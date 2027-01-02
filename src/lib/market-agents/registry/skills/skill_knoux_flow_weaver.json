@@ -41,7 +41,7 @@
     { "id": "gates", "label": "بوابات الموافقة", "kind": "document" },
     { "id": "failurePolicies", "label": "خطط الفشل", "kind": "document" }
   ],
-  "agentSlugs": ["architect", "planner", "test-engineer"],
+  "agentSlugs": ["architect", "planner", "test_engineer"],
   "permissionLevel": "plan",
   "providerRequirements": {
     "required": true,

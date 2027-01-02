@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { StudioWorkbench, type StudioTemplate } from '@/components/market-agents/market/studio-workbench';
@@ -7,10 +7,7 @@ import { MgIcon } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog, templateAsset } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'KNOUX Market — remix lab',
-  description: 'Read a package licence and its customisation slots before remixing. Remix execution requires an authoring runtime that is not connected here.',
-};
+export const metadata = pageMetadata('KNOUX Market — remix lab', 'Read a package licence and its customisation slots before remixing. Remix execution requires an authoring runtime that is not connected here.', '/build/market/remix');
 
 export default function RemixLabPage() {
   const templates: StudioTemplate[] = catalog.templates

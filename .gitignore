@@ -249,3 +249,7 @@ docs/design/phase-1/01_mascot/_assets/_render-src/
 
 # Thawra pages design package — prototype evidence PNGs are tracked deliverables (owner directive 2026-12-31)
 !docs/design/thawra/**/*.png
+
+# OpenCode local session config (machine-local, never shipped)
+opencode.json
+opencode.json.bak.*

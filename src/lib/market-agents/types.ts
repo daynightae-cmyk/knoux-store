@@ -169,7 +169,14 @@ export const skillRecordSchema = z.object({
   steps: z.array(z.object({ n: z.string(), title: z.string(), text: z.string() })).default([]),
   inputs: z.array(z.object({ id: z.string(), label: z.string(), required: z.boolean().default(false), kind: z.string().default('text') })).default([]),
   outputs: z.array(z.object({ id: z.string(), label: z.string(), kind: z.string().default('document') })).default([]),
-  agentSlugs: z.array(z.string()).default([]),
+  agentSlugs: z
+    .array(z.string())
+    .default([])
+    /** Agent slugs resolve against the live agent registry; a slug that fails
+        the lookup is silently dropped by the catalog view. */
+    .refine((slugs) => slugs.every((slug) => /^[a-z0-9_]+$/.test(slug)), {
+      message: 'Agent slugs use snake_case (the registry stores agent_*.json slugs with underscores).',
+    }),
   permissionLevel: z.string(),
   providerRequirements: z
     .object({

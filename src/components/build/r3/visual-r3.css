@@ -182,6 +182,9 @@ body:has(.r3-shell) > div[data-print-hide] { display: none; }
 .r3-nav-more a { font-size: 12px; padding: 5px 8px; border-radius: 6px; color: var(--text-2); }
 .r3-nav-more a:hover { background: color-mix(in srgb, var(--warm-4) 18%, transparent); color: var(--text-1); }
 .r3-sidebar__projects { display: grid; gap: 4px; padding-block-start: 9px; border-block-start: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }
+/* The registry rail lists every product (task 1.2), so the projects corner
+   scrolls its own overflow instead of pushing the dock out of the frame. */
+.r3-sidebar__projects { align-content: start; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; }
 .r3-sidebar__caption { font-size: 12px; color: var(--text-2); letter-spacing: .1em; }
 .r3-sidebar__projects a, .r3-sidebar__empty { font-size: 12px; color: var(--text-2); }
 .r3-sidebar__dock { display: flex; gap: 6px; padding-block-start: 9px; border-block-start: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); }

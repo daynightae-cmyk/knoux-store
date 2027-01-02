@@ -28,10 +28,11 @@ export const dynamic = 'force-dynamic';
 /**
  * The software registry is read here, on the server, and only the facts the
  * shell displays are handed down. The registry itself is the institution's
- * catalogue: a navigation rail that lists four products must not make every
- * Build route download all of it.
+ * catalogue: the rail lists all of it (owner doc task 1.2 — the three products
+ * the old `slice(0, 4)` hid are real registry entries too), while Build routes
+ * download only these three identity fields, never the full records.
  */
-const shellProjects = softwareProducts.slice(0, 4).map((product) => ({ id: product.id, slug: product.slug, name: product.name }));
+const shellProjects = softwareProducts.map((product) => ({ id: product.id, slug: product.slug, name: product.name }));
 const registryCount = softwareProducts.length;
 
 export default async function BuildLayout({ children }: { children: ReactNode }) {

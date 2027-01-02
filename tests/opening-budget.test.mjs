@@ -146,7 +146,11 @@ test('the Build shell does not import the software registry', () => {
 
 test('the Build landing reads the registry count from the server', () => {
   assert.match(read('src/app/build/page.tsx'), /softwareProducts\.length/);
-  assert.match(read('src/app/build/layout.tsx'), /softwareProducts\.slice\(0, 4\)/);
+  // Task 1.2 (owner doc, 2027-01-02): the rail lists every registry product —
+  // the old `slice(0, 4)` hid three real entries behind an arbitrary cap.
+  const layout = read('src/app/build/layout.tsx');
+  assert.match(layout, /softwareProducts\.map\(\(product\) => \(\{ id: product\.id, slug: product\.slug, name: product\.name \}\)\)/);
+  assert.doesNotMatch(layout, /softwareProducts\.slice\(0, 4\)/);
   assert.match(entry, /registryCount/);
   assert.match(home, /registryCount/);
   // R3: the header that renders the registry count is R3Shell.

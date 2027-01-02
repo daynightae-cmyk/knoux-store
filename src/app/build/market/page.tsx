@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
@@ -8,10 +8,7 @@ import { MgIcon, type MgIconName } from '@/components/market-agents/shared/icons
 import { SectionHead, SectionMasthead } from '@/components/market-agents/shared/section';
 import { asset, catalog, categoryAsset, templateAsset } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'KNOUX Market — create, discover, build',
-  description: 'The KNOUX first-party market: eighteen real template records, their technologies, licences and remix rights.',
-};
+export const metadata = pageMetadata('KNOUX Market — create, discover, build', 'The KNOUX first-party market: eighteen real template records, their technologies, licences and remix rights.', '/build/market');
 
 const CATEGORY_ICONS: Record<string, MgIconName> = {
   portfolios: 'user',

@@ -1,14 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { MgIcon } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog, registryIntegrity } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'KNOuX Skills — exclusive skill packs',
-  description: 'Exclusive owner-authored KNOuX skill packs: real steps, inputs, outputs and companion agents from the approved registry.',
-};
+export const metadata = pageMetadata('KNOuX Skills — exclusive skill packs', 'Exclusive owner-authored KNOuX skill packs: real steps, inputs, outputs and companion agents from the approved registry.', '/build/market/skills');
 
 /**
  * The KNOuX Skills storefront.

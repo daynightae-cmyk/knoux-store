@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
@@ -8,11 +8,7 @@ import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { agentAsset, agentRoles, catalog } from '@/lib/market-agents/catalog';
 import { roleLabel } from '@/lib/market-agents/roles';
 
-export const metadata: Metadata = {
-  title: 'وكلاء KNOuX — السجل المعتمد',
-  description:
-    'عشرون تعريف وكيل حقيقي من سجل KNOuX: الأدوار والقدرات والأدوات وسياسة الموافقة ومتطلبات المزوّد.',
-};
+export const metadata = pageMetadata('وكلاء KNOuX — السجل المعتمد', 'عشرون تعريف وكيل حقيقي من سجل KNOuX: الأدوار والقدرات والأدوات وسياسة الموافقة ومتطلبات المزوّد.', '/build/agents');
 
 export default function AgentsDirectoryPage() {
   const agents: AgentCardData[] = catalog.agents.map((agent) => ({

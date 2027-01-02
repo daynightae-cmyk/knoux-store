@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { CatalogBrowser, type TemplateCardData } from '@/components/market-agents/market/catalog-browser';
@@ -6,10 +6,7 @@ import { MgIcon } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog, templateAsset } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'KNOUX Market — storefront catalogue',
-  description: 'Search and filter the KNOUX first-party template registry by category, technology and framework.',
-};
+export const metadata = pageMetadata('KNOUX Market — storefront catalogue', 'Search and filter the KNOUX first-party template registry by category, technology and framework.', '/build/market/catalog');
 
 export default async function MarketCatalogPage({ searchParams }: Readonly<{ searchParams: Promise<{ category?: string; q?: string }> }>) {
   const { category, q } = await searchParams;

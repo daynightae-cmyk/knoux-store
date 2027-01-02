@@ -40,7 +40,7 @@
     { "id": "ledger", "label": "سجل التنفيذ", "kind": "document" },
     { "id": "statusList", "label": "حالة البنود", "kind": "data" }
   ],
-  "agentSlugs": ["copy-studio", "planner"],
+  "agentSlugs": ["copy_studio", "planner"],
   "permissionLevel": "read",
   "providerRequirements": {
     "required": true,

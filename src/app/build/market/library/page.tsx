@@ -1,14 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { MgIcon } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'KNOUX Market — my library',
-  description: 'Owned, saved and installed assets. This deployment has no marketplace account service, so the library reports its real state.',
-};
+export const metadata = pageMetadata('KNOUX Market — my library', 'Owned, saved and installed assets. This deployment has no marketplace account service, so the library reports its real state.', '/build/market/library');
 
 export default function MarketLibraryPage() {
   const collections = catalog.categories;

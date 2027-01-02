@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import Link from 'next/link';
 import styles from '@/components/market-agents/market-agents.module.css';
 import { StudioWorkbench, type StudioTemplate } from '@/components/market-agents/market/studio-workbench';
@@ -7,10 +7,7 @@ import { MgIcon } from '@/components/market-agents/shared/icons';
 import { SectionMasthead } from '@/components/market-agents/shared/section';
 import { catalog, templateAsset } from '@/lib/market-agents/catalog';
 
-export const metadata: Metadata = {
-  title: 'KNOUX Market — creator studio',
-  description: 'Inspect any registered package against its real manifest. The authoring runtime is not connected, and the surface states it.',
-};
+export const metadata = pageMetadata('KNOUX Market — creator studio', 'Inspect any registered package against its real manifest. The authoring runtime is not connected, and the surface states it.', '/build/market/studio');
 
 export default function CreatorStudioPage() {
   const templates: StudioTemplate[] = catalog.templates.map((template) => ({

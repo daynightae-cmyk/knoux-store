@@ -176,7 +176,8 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  /* 12px floor (owner doc task 1.5): status words are read, not decoration. */
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.03em;
 }
